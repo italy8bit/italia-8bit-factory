@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+output/*.mp4
+output/*.wav
+output/tmp/
+reference/*.mp4

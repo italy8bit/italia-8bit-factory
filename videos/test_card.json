@@ -1,0 +1,8 @@
+{
+  "name": "test_card",
+  "lang": "it",
+  "voice": false,
+  "scenes": [
+    {"builder": "test_card", "duration": 3}
+  ]
+}
