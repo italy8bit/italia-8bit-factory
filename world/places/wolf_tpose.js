@@ -7,7 +7,7 @@ import { createWolfSDF, WOLF_COLORS } from '../lib/wolfsdf.js';
 // posa di prova: saluta con la destra, sinistra giù, testa inclinata, gamba avanti, coda che sventola
 export const TEST_POSE = {
   head: [0.08, 0.35, 0.18], chest: [0, 0.1, 0], spine: [0.05, 0, 0],
-  armR_up: [0, 0.55, -0.25], armR_lo: [0, 0, -1.2], handR: [0, 0, -0.2],
+  armR_up: [0, 0.25, -0.12], armR_lo: [0, 0.15, -0.95], handR: [0, 0, -0.35],
   armL_up: [0, -0.3, -1.25], armL_lo: [0, -0.6, -0.4],
   legL_up: [-0.55, 0, 0.08], legL_lo: [0.7, 0, 0], footL: [-0.15, 0, 0],
   legR_up: [0.1, 0, -0.05],

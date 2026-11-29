@@ -5,10 +5,25 @@ import numpy as np
 from PIL import Image, ImageDraw
 from engine.web3d import frames
 
+BORDER = 2          # bordo scuro attorno alla figura, in pixel nativi
+
+
+def border(img: np.ndarray, px: int = BORDER, ink=(39, 29, 25)) -> np.ndarray:
+    """Contorno spesso attorno alla sagoma (la figura su fondo bianco), allargato di px pixel (anche in diagonale)."""
+    fig = np.any(img < 250, axis=-1)
+    grow = fig.copy()
+    for _ in range(px):
+        g = grow.copy()
+        g[1:] |= grow[:-1]; g[:-1] |= grow[1:]; g[:, 1:] |= grow[:, :-1]; g[:, :-1] |= grow[:, 1:]
+        grow = g
+    out = img.copy(); out[grow & ~fig] = ink
+    return out
+
 if __name__ == "__main__":
     W, H = 256, 256
     t0 = time.time()
     views = list(frames({"place": "wolf_tpose", "width": W, "height": H}, [0, 1, 2, 3, 4, 5]))
+    views = [border(v) for v in views[:5]] + views[5:]
     print(f"3 viste in {time.time() - t0:.1f}s")
     k = 4
     ours = [Image.fromarray(v).resize((W * k, H * k), Image.NEAREST) for v in views[:3]]

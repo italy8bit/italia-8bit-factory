@@ -62,19 +62,26 @@ export function wolfParts(P = {}) {
   ring(3, -0.95, -0.45, 0.22, 0.12, 0.11, 0.045, 'ctuft', 0.03);  // guance basse crema (di lato: non toccano le spalle)
   ring(3, 3.6, 4.1, 0.22, 0.12, 0.11, 0.045, 'ctuft', 0.03);
   ring(6, 0.3, 2.85, 0.17, 0.15, 0.13, 0.055, 'hair', -0.15);     // pelo dietro la testa
+  for (const [y, zl, xs] of [[HY + 0.12, 0.16, 0], [HY + 0.02, 0.18, 0.06], [HY - 0.08, 0.16, 0.05], [HY + 0.05, 0.15, -0.1], [HY - 0.05, 0.14, 0.12]]) {
+    for (const sd of [-1, 1]) {                                    // ciuffi che escono all'indietro (sagoma di profilo)
+      if (xs === 0 && sd > 0) continue;
+      tufts.push(['hair', [sd * xs, y, -0.15], [sd * xs * 1.3, y + 0.03, -0.15 - zl], 0.055]);
+    }
+  }
   for (const [tag, a, b, r] of tufts) R(tag, a, b, r, 0.008, 0.016);
   // orecchie grandi a punta, appiattite, ben fuori dal pelo
   for (const sd of [-1, 1]) {
     const a = [sd * 0.16, HY + 0.14, -0.04], b = [sd * 0.25, HY + 0.42, -0.05];
-    parts.push({ tag: 'ear', k: 0.035, f: (x, y, z) => sdRoundCone(x, y, (z + 0.045) * 1.7 - 0.045, a, b, 0.105, 0.01) / 1.6 });
+    parts.push({ tag: 'ear', k: 0.035, f: (x, y, z) => sdRoundCone(x, y, (z + 0.045) * 1.25 - 0.045, a, b, 0.105, 0.012) / 1.2 });
   }
   // braccia in T-pose: più sottili verso il polso, zampa con indice teso e pollice
   for (const sd of [-1, 1]) {
     R('arm', [sd * 0.13, 0.78, -0.01], [sd * 0.36, 0.785, 0.0], 0.065, 0.05, 0.09);
     R('arm', [sd * 0.36, 0.785, 0.0], [sd * 0.55, 0.785, 0.01], 0.05, 0.045, 0.03);
-    E('paw', [sd * 0.6, 0.78, 0.015], [0.07, 0.05, 0.058], 0.035);
-    R('paw', [sd * 0.63, 0.785, 0.03], [sd * 0.715, 0.79, 0.035], 0.024, 0.02, 0.02);
-    R('paw', [sd * 0.59, 0.81, 0.05], [sd * 0.625, 0.84, 0.06], 0.02, 0.016, 0.02);
+    // zampa aperta: palmo piatto (rivolto in avanti), quattro dita unite e pollice in su
+    E('paw', [sd * 0.6, 0.785, 0.012], [0.06, 0.058, 0.036], 0.035);
+    for (const dy of [-0.039, -0.013, 0.013, 0.039]) R('paw', [sd * 0.63, 0.785 + dy * 0.9, 0.012], [sd * (0.69 - Math.abs(dy) * 0.5), 0.785 + dy, 0.012], 0.019, 0.016, 0.01);
+    R('paw', [sd * 0.585, 0.82, 0.02], [sd * 0.605, 0.865, 0.03], 0.02, 0.016, 0.015);
   }
   // gambe corte e grosse, piedi grandi crema un po' divaricati
   for (const sd of [-1, 1]) {
@@ -358,13 +365,18 @@ export function createWolfSDF(opts = {}) {
     const red = toon({ color: new THREE.Color('#c62a24') });
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 5, 14), red); ring.rotation.x = Math.PI / 2 - 0.15; ring.position.set(0, 0.85, -0.01); ring.scale.set(1, 0.85, 1); attach(ring, 'chest');
     const s = surf(0, 0.82, 0.4);
-    const knot = new THREE.Mesh(new THREE.IcosahedronGeometry(0.045, 0), red); knot.scale.set(1.2, 1, 0.7); knot.position.copy(s.p).addScaledVector(s.n, 0.03);
-    const kz = knot.position.z; attach(knot, 'chest');
+    const kz = s.p.z + 0.03;
+    const flat = (pts, x, y, z, rz, d = 0.012) => {                 // pezzo di stoffa piatto con un po' di spessore
+      const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b))), { depth: d, bevelEnabled: false });
+      const m = new THREE.Mesh(g, red); m.position.set(x, y, z); m.rotation.z = rz; attach(m, 'chest'); return m;
+    };
+    const knot = new THREE.Mesh(new THREE.IcosahedronGeometry(0.04, 1), red); knot.scale.set(1.15, 0.95, 0.6);
+    knot.position.set(0, 0.82, kz + 0.006); attach(knot, 'chest');
     for (const sd of [-1, 1]) {
-      const fl = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.2, 3), red); fl.scale.z = 0.3;
-      fl.position.set(sd * 0.065, 0.74, kz - 0.01); fl.rotation.set(0.15, 0, Math.PI + sd * 0.5); attach(fl, 'chest');
-      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.12, 3), red); ear.scale.z = 0.3;
-      ear.position.set(sd * 0.09, 0.84, kz - 0.02); ear.rotation.set(0, 0, -sd * 1.75); attach(ear, 'chest');
+      // ala corta verso l'esterno, un po' in su (come un fiocco)
+      flat([[0, 0.025], [sd * 0.1, 0.05], [sd * 0.115, 0.0], [sd * 0.09, -0.035], [0, -0.025]], sd * 0.02, 0.825, kz - 0.012, 0);
+      // lembo lungo che scende a punta, aperto a V
+      flat([[-0.032, 0], [0.032, 0], [0.024, -0.12], [0, -0.175], [-0.024, -0.12]], sd * 0.03, 0.81, kz - 0.006, sd * 0.42);
     }
     const bk = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.14, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0, -0.15)])),
       new THREE.MeshToonMaterial({ color: new THREE.Color('#c62a24'), side: THREE.DoubleSide }));
