@@ -99,3 +99,19 @@ python3 -m tests.checklist videos/pizza_margherita.json   # checklist di qualit�
 python3 render.py videos/test_gfx.json      # prova di tutti i componenti grafici
 python3 -m tests.test_jitter pizza_hook test_layers   # test pixel stabili
 ```
+
+## MONDO 3D LOW POLY (video "how italy must feel like...")
+Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack scelto e verificato:
+- **three.js** (copia locale in `world/vendor/three`, MIT) dentro **Chromium senza schermo** (Playwright di Node,
+  WebGL2 software SwiftShader: `--use-gl=angle --use-angle=swiftshader`). Nessuna scheda grafica serve.
+- Rendering **deterministico**: `world/main.js` espone `setup(spec)` e `renderFrame(t)`; il tempo arriva solo da fuori.
+- `engine3d/runner.cjs` serve `world/`, apre il browser e scrive i fotogrammi RGB grezzi su stdout.
+- `engine/web3d.py`: `frames(spec, times)` li legge in Python (poi grafica, audio, ffmpeg come per i video 2D).
+- Risoluzione nativa **360x640**, ingrandita **3x nearest** a 1080x1920 (`VideoWriter(size=..., scale=3)`).
+- Pipeline pixel (`world/lib/pixel.js`): texture procedurali 16/32 px con Bayer (`TEX`), materiali toon a 4 gradini,
+  cielo a bande dithered, post-filtro: contorni (profondità + normali) e palette fissa a 64 colori
+  (`world/palette.json`, generata da `python3 -m engine.palette64` insieme a `world/ramps.json`).
+- Luoghi: un modulo per luogo in `world/places/<nome>.js` con `create(spec, ctx)` -> `{scene, camera, update(t)}`.
+- Inquadrature come dati in `shots/`, montaggio in `videos/`.
+- Prova di fattibilità: `python3 -m tests.spike3d` (output/spike3d.png e .mp4, tempi).
+- Tempo misurato (Fase 1): circa 160 ms a fotogramma = circa 5 s di calcolo per secondo di video.

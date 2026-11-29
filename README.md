@@ -43,3 +43,7 @@ Risultati in `output/`: `pizza_margherita.mp4` (40 s), `_contact.png` (un fotogr
 Nel file JSON, ogni scena ha `"subtitle"` (la parola chiave va tra asterischi, es. `"*250°C*"`)
 e una lista `"events"` con i tempi in battute (1 battuta = mezzo secondo). Esempio:
 `{"type": "banner", "beat": 0, "dur": 5, "text": "PIZZA *MARGHERITA*|AT HOME"}` (la `|` va a capo).
+
+## Nuovo: mondo 3D low poly ("how italy must feel like...")
+Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, senza scheda grafica.
+- Fase 1 (fattibilità): fatta. Prova: `python3 -m tests.spike3d` crea `output/spike3d.png` e `output/spike3d.mp4`.

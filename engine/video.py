@@ -27,13 +27,15 @@ class VideoWriter:
     """Apre ffmpeg in pipe e riceve fotogrammi nativi uno alla volta."""
 
     def __init__(self, path: str | Path, fps: int = FPS, audio: str | Path | None = None,
-                 duration: float | None = None, crf: int = 14):
+                 duration: float | None = None, crf: int = 14, size: tuple[int, int] = (NATIVE_W, NATIVE_H),
+                 scale: int = SCALE):
+        self.size = size
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         cmd = [
             "ffmpeg", "-y", "-loglevel", "error",
             "-f", "rawvideo", "-pix_fmt", "rgb24",
-            "-s", f"{NATIVE_W}x{NATIVE_H}", "-r", str(fps), "-i", "-",
+            "-s", f"{size[0]}x{size[1]}", "-r", str(fps), "-i", "-",
         ]
         if audio:
             cmd += ["-i", str(audio)]
@@ -42,7 +44,7 @@ class VideoWriter:
             cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
         cmd += [
             # ingrandimento 4x nearest neighbor fatto da ffmpeg (pixel nitidi)
-            "-vf", f"scale={OUT_W}:{OUT_H}:flags=neighbor",
+            "-vf", f"scale={size[0] * scale}:{size[1] * scale}:flags=neighbor",
             "-map", "0:v", "-map", "1:a",
             "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
             "-tune", "animation", "-pix_fmt", "yuv420p", "-r", str(fps),
@@ -56,7 +58,7 @@ class VideoWriter:
         self.count = 0
 
     def write(self, frame: np.ndarray) -> None:
-        assert frame.shape == (NATIVE_H, NATIVE_W, 3), frame.shape
+        assert frame.shape == (self.size[1], self.size[0], 3), frame.shape
         self.proc.stdin.write(np.ascontiguousarray(frame, dtype=np.uint8).tobytes())
         self.count += 1
 

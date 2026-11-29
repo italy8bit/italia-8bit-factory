@@ -347,6 +347,7 @@ class Scene3D:
 
 
 NEAR = 0.08
+TIME = 0.0                        # tempo di animazione per le texture animate (acqua)
 
 
 def _clip_near(cv, wv):

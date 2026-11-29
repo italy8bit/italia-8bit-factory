@@ -48,6 +48,8 @@ class Look:
     nose: float = 1.0                  # naso "importante"
     scarf: str | None = None
     sunglasses_on_head: bool = False
+    mustache: bool = False
+    hat: str | None = None             # "paglia" (gondoliere), "sole" (cappello a falda larga)
 
 
 @dataclass
@@ -118,6 +120,16 @@ def add_head(sc: Scene3D, to_world, center, R_head, look: Look, t=0.0) -> Head:
         sc.add(hw(cap), "grigi", hobj, bias=0.1)
         bun = Mesh.sphere(0.07, 7, 5).transform(t=(0, 0.17, -0.06))
         sc.add(hw(bun), "grigi", hobj, bias=0.15)
+    if look.hat == "paglia":
+        hat = Mesh.cylinder(0.25, 0.25, 0.02, 12).transform(t=(0, 0.12, 0)) + \
+            Mesh.cylinder(0.15, 0.15, 0.1, 10).transform(t=(0, 0.13, 0))
+        hobj2 = sc.new_obj()
+        sc.add(hw(hat), "oro", hobj2, bias=0.1)
+        sc.add(hw(Mesh.cylinder(0.152, 0.152, 0.035, 10, caps=False).transform(t=(0, 0.14, 0))), "maiolica", hobj2)
+    elif look.hat == "sole":
+        hat = Mesh.cylinder(0.34, 0.3, 0.02, 14).transform(t=(0, 0.1, 0)) + \
+            Mesh.sphere(0.16, 9, 5).transform(s=(1, 0.7, 1), t=(0, 0.14, -0.01))
+        sc.add(hw(hat), "crema", sc.new_obj(), bias=0.1)
     if look.beard:
         stub = Mesh.sphere(r * 0.84, 8, 5).transform(s=(0.95, 0.72, 0.9), t=(0, -0.075, 0.018))
         sc.add(hw(stub), look.skin, obj, bias=look.skin_bias - 0.08, outline=False)
@@ -185,13 +197,14 @@ def add_rider(sc: Scene3D, to_world, look: Look, pose: str = "driver", t: float 
     return head
 
 
-def add_walker(sc: Scene3D, to_world, look: Look, phase: float = 0.0, carry: str | None = None) -> Head:
+def add_walker(sc: Scene3D, to_world, look: Look, phase: float = 0.0, carry: str | None = None,
+               hands=None, head_turn: float = 0.0, stride: float = 1.0) -> Head:
     """Persona in piedi che cammina verso +z (braccia e gambe che oscillano)."""
     sw = math.sin(phase * 2 * math.pi)
     o_shirt, o_leg = sc.new_obj(), sc.new_obj()
     for sd in (-1, 1):
         hip = np.array([sd * 0.1, 0.92, 0])
-        foot = np.array([sd * 0.11, 0.06, sd * sw * 0.28])
+        foot = np.array([sd * 0.11, 0.06, sd * sw * 0.28 * stride])
         knee = (hip + foot) / 2 + np.array([0, 0, 0.06])
         sc.add(to_world(limb(hip, knee, 0.075, 0.065, 6) + limb(knee, foot, 0.062, 0.05, 6)), look.pants, o_leg)
         sc.add(to_world(Mesh.box(0.1, 0.07, 0.22).transform(t=foot + np.array([0, -0.03, 0.05]))), look.shoes,
@@ -202,11 +215,11 @@ def add_walker(sc: Scene3D, to_world, look: Look, phase: float = 0.0, carry: str
         skirt = Mesh.cylinder(0.27, 0.17, 0.42, 8).transform(t=(0, 0.52, 0))
         sc.add(to_world(skirt), look.shirt, o_shirt, tex=look.shirt_tex, bias=-0.05)
     sc.add(to_world(limb((0, 1.45, 0), (0, 1.58, 0.01), 0.05, 0.046, 6)), look.skin, sc.new_obj(), bias=look.skin_bias - 0.08)
-    head = add_head(sc, to_world, np.array([0, 1.72, 0.02]), np.eye(3), look)
+    head = add_head(sc, to_world, np.array([0, 1.72, 0.02]), rot_y(head_turn), look)
     o_arm = sc.new_obj()
     for sd in (-1, 1):
         sh = np.array([sd * 0.21, 1.4, 0])
-        hd = np.array([sd * 0.24, 0.95, -sd * sw * 0.25])
+        hd = np.array([sd * 0.24, 0.95, -sd * sw * 0.25 * stride]) if hands is None else np.asarray(hands[(sd + 1) // 2])
         el = (sh + hd) / 2 + np.array([sd * 0.03, 0, -0.03])
         sc.add(to_world(Mesh.sphere(0.07, 6, 4).transform(t=sh)), look.shirt, o_shirt, tex=look.shirt_tex)
         sc.add(to_world(limb(sh, el, 0.058, 0.05, 6)), look.shirt, o_shirt, tex=look.shirt_tex, bias=-0.03)
@@ -315,6 +328,12 @@ def draw_face(img, sc: Scene3D, cam: Camera3D, head: Head, expr: dict) -> None:
         _put(img, nx + 1.2 * s, ny - j, skin_dark)
     _put(img, nx - 1 * s, ny + 0.8 * s, skin_dark)
     _put(img, nx + 1 * s, ny + 0.8 * s, skin_dark)
+    if head.look.mustache:                                                    # baffi a manubrio
+        bx_, by_, _ = P((0, -0.06, 0.145))
+        for k in range(-int(4.5 * s), int(4.5 * s) + 1):
+            curl = (abs(k) / max(4.5 * s, 1)) ** 3 * -2.0 * s
+            for j in range(max(1, int(1.2 * s))):
+                _put(img, bx_ + k, by_ + j + curl, hair_col)
     # bocca
     mx, my, _ = P((0, -0.085, 0.13))
     mw = 3.6 * s
