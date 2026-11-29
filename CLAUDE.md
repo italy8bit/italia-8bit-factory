@@ -144,3 +144,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Versione attuale tutta in **inglese** (sottotitoli, etichette, voce "perfect"). Gancio allungato di 1 s con
   `world3d.offset`: la regia del luogo usa t - offset, camera/voce/rallentatore nel JSON sono in tempo assoluto.
 - Evento `"title"` (`components.title_card`): titolo grande pixel bold pop-up, righe con `|`, parola chiave in oro.
+- Regia attuale: 0-3 s gancio sul balcone (titolo, niente scritta POP), 3-5 s cucina grandangolo, **stacco a 5,0 s**
+  (due chiavi a 4,966 e 5,0) su primo piano **80 mm** della moka fino a 16,8 s (scomposta, acqua, barattolo, filtro;
+  breve allargamento a 50 mm per il dito "no"), poi raccordo morbido al grandangolo sulla fiamma.
