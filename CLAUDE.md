@@ -180,3 +180,11 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   e `output/lupo_tpose_fronte.png`. Render 256x256 ingrandito 4x (grana come la scheda). Luogo `world/places/wolf_tpose.js`.
 - Regole imparate: i ciuffi sottili che toccano un'altra parte creano buchi (le guance puntano di lato, non verso le spalle);
   i toni d'ombra di pelo e crema sono in `WOLF_COLORS` (altrimenti la palette li rende lilla).
+- Occhi 2D fedeli alla scheda (`eyeShapes`): sclera ovale alta tagliata in alto da una linea che scende verso il naso,
+  iride ambra e pupilla grande spostate verso il naso (sguardo in camera, niente strabismo), luce in alto a sinistra
+  in ENTRAMBI gli occhi, palpebra scura spessa, sopracciglio spesso verso il naso. I piani degli occhi guardano quasi
+  in avanti (normale 35% superficie + 65% asse z), così i due occhi non divergono.
+- Scheletro (`BONES`): hips, spine, chest, head, armX_up/lo, handX, legX_up/lo, footX, tail1-4 (X = R a -x, L a +x).
+  `SkinnedMesh` con pesi morbidi (distanza dal segmento meno il raggio dell'osso, alla quarta; la testa è rigida
+  e si piega solo il collo). I dettagli (occhi, naso, bandana, dita) sono figli dell'osso giusto.
+  `wolf.pose({osso: [rx, ry, rz]})`. Prova: `output/lupo_pose.png` (posa con saluto, gamba avanti, coda).

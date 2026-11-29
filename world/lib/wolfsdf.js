@@ -153,105 +153,225 @@ function faceColor(tag, x, y, z) {
   return new THREE.Color(c);
 }
 
+// ---------------------------------------------------------------- scheletro (ossa snodabili)
+// p = giuntura (coordinate del modello in T-pose), end = fine del segmento, r = raggio (per i pesi), parent.
+// Il lupo destro è a -x (guarda verso +z).
+export const BONES = {
+  hips:    { p: [0, 0.42, 0],          end: [0, 0.6, 0],        r: 0.19, parent: null },
+  spine:   { p: [0, 0.6, 0],           end: [0, 0.76, 0],       r: 0.17, parent: 'hips' },
+  chest:   { p: [0, 0.76, 0],          end: [0, 0.9, 0],        r: 0.13, parent: 'spine' },
+  head:    { p: [0, 0.9, 0],           end: [0, 1.3, 0],        r: 0.24, parent: 'chest' },
+  armR_up: { p: [-0.13, 0.785, 0],     end: [-0.36, 0.785, 0],  r: 0.065, parent: 'chest' },
+  armR_lo: { p: [-0.36, 0.785, 0],     end: [-0.55, 0.785, 0.01], r: 0.05, parent: 'armR_up' },
+  handR:   { p: [-0.55, 0.785, 0.01],  end: [-0.72, 0.79, 0.035], r: 0.05, parent: 'armR_lo' },
+  armL_up: { p: [0.13, 0.785, 0],      end: [0.36, 0.785, 0],   r: 0.065, parent: 'chest' },
+  armL_lo: { p: [0.36, 0.785, 0],      end: [0.55, 0.785, 0.01], r: 0.05, parent: 'armL_up' },
+  handL:   { p: [0.55, 0.785, 0.01],   end: [0.72, 0.79, 0.035], r: 0.05, parent: 'armL_lo' },
+  legR_up: { p: [-0.1, 0.36, 0],       end: [-0.13, 0.22, 0.005], r: 0.105, parent: 'hips' },
+  legR_lo: { p: [-0.13, 0.22, 0.005],  end: [-0.15, 0.1, 0.01], r: 0.095, parent: 'legR_up' },
+  footR:   { p: [-0.15, 0.1, 0.01],    end: [-0.17, 0.04, 0.14], r: 0.1, parent: 'legR_lo' },
+  legL_up: { p: [0.1, 0.36, 0],        end: [0.13, 0.22, 0.005], r: 0.105, parent: 'hips' },
+  legL_lo: { p: [0.13, 0.22, 0.005],   end: [0.15, 0.1, 0.01],  r: 0.095, parent: 'legL_up' },
+  footL:   { p: [0.15, 0.1, 0.01],     end: [0.17, 0.04, 0.14], r: 0.1, parent: 'legL_lo' },
+  tail1:   { p: [-0.06, 0.3, -0.13],   end: [-0.25, 0.2, -0.18], r: 0.07, parent: 'hips' },
+  tail2:   { p: [-0.25, 0.2, -0.18],   end: [-0.43, 0.3, -0.16], r: 0.1, parent: 'tail1' },
+  tail3:   { p: [-0.43, 0.3, -0.16],   end: [-0.47, 0.5, -0.13], r: 0.12, parent: 'tail2' },
+  tail4:   { p: [-0.47, 0.5, -0.13],   end: [-0.4, 0.64, -0.11], r: 0.07, parent: 'tail3' },
+};
+const HEADTAGS = new Set(['head', 'cheek', 'snout', 'hair', 'ctuft', 'ear']);
+function candidates(tag, x) {
+  const S = x < 0 ? 'R' : 'L';
+  if (HEADTAGS.has(tag)) return ['head', 'chest'];
+  if (tag === 'arm') return [`arm${S}_up`, `arm${S}_lo`, 'chest'];
+  if (tag === 'paw') return [`arm${S}_lo`, `hand${S}`];
+  if (tag === 'leg' || tag === 'foot') return [`leg${S}_up`, `leg${S}_lo`, `foot${S}`, 'hips'];
+  if (tag === 'tail' || tag === 'tailtip') return ['tail1', 'tail2', 'tail3', 'tail4', 'hips'];
+  return ['hips', 'spine', 'chest', 'armR_up', 'armL_up', 'legR_up', 'legL_up', 'tail1'];
+}
+function segDist(p, a, b) {
+  const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], ap = [p[0] - a[0], p[1] - a[1], p[2] - a[2]];
+  const t = Math.min(1, Math.max(0, (ap[0] * ab[0] + ap[1] * ab[1] + ap[2] * ab[2]) / (ab[0] ** 2 + ab[1] ** 2 + ab[2] ** 2)));
+  return Math.hypot(ap[0] - ab[0] * t, ap[1] - ab[1] * t, ap[2] - ab[2] * t);
+}
+// pesi morbidi: vicino alla giuntura due ossa si dividono il vertice -> la pelle si piega senza aprirsi
+function skinWeights(tag, p) {
+  let list;
+  if (HEADTAGS.has(tag)) {                                 // la testa è rigida; solo il collo si piega col petto
+    const k = Math.min(1, Math.max(0, (p[1] - 0.84) / 0.09));
+    list = [['head', k], ['chest', 1 - k]];
+  } else {
+    list = candidates(tag, p[0]).map(n => {
+      const B = BONES[n], d = Math.max(segDist(p, B.p, B.end) - B.r, 0) + 0.012;
+      return [n, 1 / d ** 4];
+    });
+  }
+  list.sort((a, b) => b[1] - a[1]); list = list.slice(0, 4);
+  const sum = list.reduce((s, x) => s + x[1], 0) || 1;
+  return list.map(([n, w]) => [n, w / sum]);
+}
+
+// ---------------------------------------------------------------- occhi in 2D, fedeli alla scheda
+// Coordinate dell'occhio: u verso l'esterno del viso, v in alto (metri). Sclera = ovale alto tagliato in alto da una
+// linea che scende verso il naso; iride ambra e pupilla grande spostate verso il naso; luce in alto a sinistra.
+function ellipsePts(cx, cy, rx, ry, n = 28) { const o = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; o.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } return o; }
+function clipPoly(subject, clip) {                          // Sutherland-Hodgman (clip convesso, antiorario)
+  let out = subject;
+  for (let i = 0; i < clip.length; i++) {
+    const A = clip[i], B = clip[(i + 1) % clip.length], inp = out; out = [];
+    const inside = P => (B[0] - A[0]) * (P[1] - A[1]) - (B[1] - A[1]) * (P[0] - A[0]) >= 0;
+    const X = (P, Q) => { const a1 = B[1] - A[1], b1 = A[0] - B[0], c1 = a1 * A[0] + b1 * A[1]; const a2 = Q[1] - P[1], b2 = P[0] - Q[0], c2 = a2 * P[0] + b2 * P[1]; const d = a1 * b2 - a2 * b1; return [(b2 * c1 - b1 * c2) / d, (a1 * c2 - a2 * c1) / d]; };
+    for (let j = 0; j < inp.length; j++) {
+      const P = inp[j], Q = inp[(j + 1) % inp.length];
+      if (inside(Q)) { if (!inside(P)) out.push(X(P, Q)); out.push(Q); } else if (inside(P)) out.push(X(P, Q));
+    }
+    if (!out.length) break;
+  }
+  return out;
+}
+function eyeShapes() {
+  const RX = 0.043, RY = 0.052;
+  const lidIn = [-0.06, 0.02], lidOut = [0.06, 0.056];           // linea della palpebra: bassa verso il naso
+  const cut = pts => clipPoly(pts, [[lidOut[0], lidOut[1]], [lidIn[0], lidIn[1]], [-0.2, -0.3], [0.2, -0.3]]);
+  const sclera = cut(ellipsePts(0, 0, RX, RY));
+  const outline = cut(ellipsePts(0, 0, RX + 0.007, RY + 0.007)).map(([x, y]) => [x, y]);
+  const iris = clipPoly(ellipsePts(-0.012, -0.006, 0.027, 0.037), sclera);
+  const ring = clipPoly(ellipsePts(-0.012, -0.006, 0.023, 0.033), sclera);
+  const pupil = clipPoly(ellipsePts(-0.015, 0.0, 0.017, 0.029), sclera);
+  // palpebra superiore spessa: striscia sopra la linea di taglio, più alta verso il naso
+  const lid = [[lidIn[0] * 0.75, lidIn[1] + 0.003], [lidOut[0] * 0.72, lidOut[1] - 0.006 + 0.003], [lidOut[0] * 0.72, lidOut[1] + 0.006], [lidIn[0] * 0.75, lidIn[1] + 0.02]];
+  // sopracciglio: arco spesso, grosso vicino al naso, sottile e alzato all'esterno
+  const brow = [];
+  const bv = t => 0.04 + 0.036 * Math.sin(t * 2.5) - 0.016 * (1 - t);   // parte bassa vicino al naso, sale all'esterno
+  for (let i = 0; i <= 10; i++) { const t = i / 10; brow.push([-0.055 + t * 0.115, bv(t) + 0.034 * (1 - t * 0.8)]); }
+  for (let i = 10; i >= 0; i--) { const t = i / 10; brow.push([-0.055 + t * 0.115, bv(t) - 0.002]); }
+  return { sclera, outline, iris, ring, pupil, lid, brow, hl: [[-0.03, 0.012], [-0.018, 0.012], [-0.018, 0.024], [-0.03, 0.024]] };
+}
+
 export function createWolfSDF(opts = {}) {
   const h = opts.cell || 0.016;
   const parts = wolfParts();
   const sdf = wolfSDF(parts);
   const { verts, tris } = surfaceNets(sdf, [-0.82, -0.04, -0.42], [0.82, 1.62, 0.4], h);
-  // triangoli separati (facce piatte, look low poly) con colore per faccia; verso corretto dal gradiente della SDF
-  const pos = [], col = [];
+  const names = Object.keys(BONES), idx = Object.fromEntries(names.map((n, i) => [n, i]));
+  const pos = [], col = [], sIdx = [], sW = [];
   const g = (x, y, z) => { const e = 0.002; return [sdf(x + e, y, z)[0] - sdf(x - e, y, z)[0], sdf(x, y + e, z)[0] - sdf(x, y - e, z)[0], sdf(x, y, z + e)[0] - sdf(x, y, z - e)[0]]; };
+  const wCache = new Map();
+  const weightsAt = (v) => {                                 // stessi pesi per vertici coincidenti -> niente crepe
+    const key = v.map(x => x.toFixed(5)).join(',');
+    if (!wCache.has(key)) wCache.set(key, skinWeights(sdf(v[0], v[1], v[2])[1], v));
+    return wCache.get(key);
+  };
   for (let t = 0; t < tris.length; t += 3) {
     const A = tris[t] * 3, Bi = tris[t + 1] * 3, Ci = tris[t + 2] * 3;
-    const a = verts.slice(A, A + 3), b = verts.slice(Bi, Bi + 3), c = verts.slice(Ci, Ci + 3);
+    let a = verts.slice(A, A + 3), b = verts.slice(Bi, Bi + 3), c = verts.slice(Ci, Ci + 3);
     const cx = (a[0] + b[0] + c[0]) / 3, cy = (a[1] + b[1] + c[1]) / 3, cz = (a[2] + b[2] + c[2]) / 3;
     const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
     const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
     const gr = g(cx, cy, cz);
-    const flip = n[0] * gr[0] + n[1] * gr[1] + n[2] * gr[2] < 0;
-    if (flip) pos.push(...a, ...c, ...b); else pos.push(...a, ...b, ...c);
+    if (n[0] * gr[0] + n[1] * gr[1] + n[2] * gr[2] < 0) [b, c] = [c, b];
     const fc = faceColor(sdf(cx, cy, cz)[1], cx, cy, cz);
-    for (let q = 0; q < 3; q++) col.push(fc.r, fc.g, fc.b);
+    for (const vv of [a, b, c]) {
+      pos.push(...vv); col.push(fc.r, fc.g, fc.b);
+      const w = weightsAt(vv);
+      for (let q = 0; q < 4; q++) { sIdx.push(w[q] ? idx[w[q][0]] : 0); sW.push(w[q] ? w[q][1] : 0); }
+    }
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(sIdx, 4));
+  geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sW, 4));
   geo.computeVertexNormals();
-  const body = new THREE.Mesh(geo, toon({ vertexColors: true }));
+  // ossa
+  const bones = {};
+  for (const n of names) { const b = new THREE.Bone(); b.name = n; bones[n] = b; }
+  for (const n of names) {
+    const B = BONES[n], b = bones[n];
+    if (B.parent) { const P = BONES[B.parent].p; b.position.set(B.p[0] - P[0], B.p[1] - P[1], B.p[2] - P[2]); bones[B.parent].add(b); }
+    else b.position.set(...B.p);
+  }
+  const body = new THREE.SkinnedMesh(geo, toon({ vertexColors: true }));
   body.castShadow = body.receiveShadow = true;
+  body.add(bones.hips); body.updateMatrixWorld(true);
+  body.bind(new THREE.Skeleton(names.map(n => bones[n])));
+  body.frustumCulled = false;
   const root = new THREE.Group(); root.add(body);
+  // i dettagli rigidi seguono un osso: si costruiscono in coordinate del modello e poi si agganciano
+  const attach = (m, bone) => { const P = BONES[bone].p; m.position.x -= P[0]; m.position.y -= P[1]; m.position.z -= P[2]; bones[bone].add(m); return m; };
 
-  // superficie davanti: punto e normale in (x, y) cercando lungo -z (per appoggiare occhi, naso, ecc.)
   const surf = (x, y, z0 = 0.6) => {
     let z = z0;
     for (let i = 0; i < 80; i++) { const d = sdf(x, y, z)[0]; if (d < 0.0005) break; z -= Math.max(d, 0.002); }
     const gr = g(x, y, z), L = Math.hypot(...gr) || 1;
     return { p: new THREE.Vector3(x, y, z), n: new THREE.Vector3(gr[0] / L, gr[1] / L, gr[2] / L) };
   };
-  const place = (m, x, y, off = 0.004, rot = 0) => {
-    const s = surf(x, y);
-    m.position.copy(s.p).addScaledVector(s.n, off);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), s.n);
-    if (rot) m.rotateZ(rot);
-    root.add(m); return m;
-  };
   const mb = (hex) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex) });
-  const flat = (w, hh, hex) => new THREE.Mesh(new THREE.PlaneGeometry(w, hh), mb(hex));
-  const disc = (r, hex, sx = 1, sy = 1) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 12), mb(hex)); m.scale.set(sx, sy, 1); return m; };
+  const shapeMesh = (pts, hex, z, mirror) => {
+    const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(mirror * x, y)));
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: new THREE.Color(hex), side: THREE.DoubleSide }));
+    m.position.z = z; return m;
+  };
   const HY = 1.08;
-  // occhi ambra grandi: bianco, iride, pupilla, luce
+  // occhi: piani 2D poggiati sul viso, rivolti quasi in avanti (stesso sguardo per i due occhi, niente strabismo)
+  const E = eyeShapes();
   for (const sd of [-1, 1]) {
-    const ex = sd * 0.09, ey = HY + 0.035;
-    place(disc(0.062, '#fff6ec', 0.82, 1.12), ex, ey, 0.004);
-    place(disc(0.042, '#E08A1C', 0.88, 1.08), ex + sd * 0.01, ey - 0.008, 0.007);
-    place(disc(0.025, '#120a0e', 0.88, 1.12), ex + sd * 0.013, ey - 0.01, 0.009);
-    place(disc(0.01, '#ffffff'), ex + sd * 0.003, ey + 0.014, 0.011);
-    place(flat(0.11, 0.01, '#271D19'), ex, ey + 0.066, 0.006, sd * 0.12);          // contorno superiore dell'occhio
-    // sopracciglio nero spesso a ciuffo (punta interna in giù = sguardo fiero)
-    const brow = new THREE.Group();
-    const bm = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.04, 0.02), mb('#271D19')); brow.add(bm);
-    for (let q = 0; q < 3; q++) { const sp = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.035, 3), mb('#271D19')); sp.position.set(sd * (0.02 + q * 0.025), 0.02, 0); sp.rotation.z = -sd * 0.7; brow.add(sp); }
-    place(brow, sd * 0.095, HY + 0.125, 0.01, sd * 0.3);
+    const eg = new THREE.Group();
+    const s = surf(sd * 0.078, HY + 0.035);
+    const n = s.n.clone().multiplyScalar(0.35).add(new THREE.Vector3(0, 0, 0.65)).normalize();
+    eg.position.copy(s.p).addScaledVector(n, 0.008);
+    eg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+    const m = sd;                                              // u verso l'esterno: x = sd * u
+    eg.add(shapeMesh(E.outline, '#271D19', 0.0, m));
+    eg.add(shapeMesh(E.sclera, '#fff6ec', 0.002, m));
+    eg.add(shapeMesh(E.iris, '#b8640c', 0.004, m));
+    eg.add(shapeMesh(E.ring, '#E08A1C', 0.005, m));
+    eg.add(shapeMesh(E.pupil, '#120a0e', 0.006, m));
+    eg.add(shapeMesh(E.hl.map(([x, y]) => [sd * x, y]), '#ffffff', 0.008, sd));   // luce: in alto a sinistra in entrambi
+    eg.add(shapeMesh(E.lid, '#271D19', 0.009, m));
+    eg.add(shapeMesh(E.brow, '#1c1512', 0.012, m));
+    root.add(eg); attach(eg, 'head');
   }
-  // naso nero lucido sulla punta del muso
+  // naso nero lucido, sorriso, interno orecchie
   const nose = new THREE.Mesh(new THREE.IcosahedronGeometry(0.036, 1), toon({ color: new THREE.Color('#1c1512') })); nose.scale.set(1.35, 0.85, 0.9);
-  place(nose, 0, HY - 0.035, 0.01);
-  place(disc(0.01, '#ffffff', 1.6, 0.7), -0.012, HY - 0.022, 0.035);
-  // sorriso sicuro (linea scura sotto il muso)
+  { const s = surf(0, HY - 0.035); nose.position.copy(s.p).addScaledVector(s.n, 0.01); root.add(nose); attach(nose, 'head'); }
+  { const s = surf(-0.012, HY - 0.02); const hl = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.008), mb('#ffffff')); hl.position.copy(s.p).addScaledVector(s.n, 0.04); root.add(hl); attach(hl, 'head'); }
+  const tube = (pts, r) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, r, 4), mb('#271D19'));
   const sm = [];
   for (let i = 0; i <= 12; i++) { const x = -0.11 + i * 0.22 / 12; const s = surf(x, HY - 0.11 + 0.035 * (Math.abs(x) / 0.11) ** 2); sm.push(s.p.clone().addScaledVector(s.n, 0.004)); }
-  root.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sm), 24, 0.0065, 4), mb('#271D19')));
-  const mid = []; for (let i = 0; i <= 4; i++) { const y = HY - 0.06 - i * 0.012; const s = surf(0, y); mid.push(s.p.clone().addScaledVector(s.n, 0.004)); }
-  root.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(mid), 6, 0.005, 4), mb('#271D19')));
-  // interno crema delle orecchie
+  attach(tube(sm, 0.0065), 'head');
+  const mid = []; for (let i = 0; i <= 4; i++) { const s = surf(0, HY - 0.06 - i * 0.012); mid.push(s.p.clone().addScaledVector(s.n, 0.004)); }
+  attach(tube(mid, 0.005), 'head');
   for (const sd of [-1, 1]) {
     const tri = new THREE.Shape([new THREE.Vector2(-0.055, 0), new THREE.Vector2(0.055, 0), new THREE.Vector2(sd * 0.035, 0.22)]);
     const m = new THREE.Mesh(new THREE.ShapeGeometry(tri), toon({ color: new THREE.Color('#F6D7A3') }));
     const s = surf(sd * 0.2, HY + 0.24, 0.3);
-    m.position.set(sd * 0.185, HY + 0.17, s.p.z + 0.006); m.rotation.z = -sd * 0.3; root.add(m);
+    m.position.set(sd * 0.185, HY + 0.17, s.p.z + 0.006); m.rotation.z = -sd * 0.3; attach(m, 'head');
   }
-  // dita dei piedi (tre linee scure)
+  // dita dei piedi
   for (const sd of [-1, 1]) for (const dx of [-0.04, 0, 0.04]) {
     const s = surf(sd * 0.16 + dx, 0.04, 0.4);
-    const m = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.05, 0.01), mb('#271D19')); m.position.copy(s.p).addScaledVector(s.n, 0.004); root.add(m);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.05, 0.01), mb('#271D19')); m.position.copy(s.p).addScaledVector(s.n, 0.004);
+    attach(m, sd < 0 ? 'footR' : 'footL');
   }
-  // bandana rossa: fascia al collo, nodo e due lembi davanti
+  // bandana (segue il petto)
   if (opts.bandana !== false) {
     const red = toon({ color: new THREE.Color('#c62a24') });
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 5, 14), red); ring.rotation.x = Math.PI / 2 - 0.15; ring.position.set(0, 0.85, -0.01); ring.scale.set(1, 0.85, 1); root.add(ring);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 5, 14), red); ring.rotation.x = Math.PI / 2 - 0.15; ring.position.set(0, 0.85, -0.01); ring.scale.set(1, 0.85, 1); attach(ring, 'chest');
     const s = surf(0, 0.82, 0.4);
-    const knot = new THREE.Mesh(new THREE.IcosahedronGeometry(0.045, 0), red); knot.scale.set(1.2, 1, 0.7); knot.position.copy(s.p).addScaledVector(s.n, 0.03); root.add(knot);
-    for (const sd of [-1, 1]) {                                   // due lembi aperti a V sotto il nodo
+    const knot = new THREE.Mesh(new THREE.IcosahedronGeometry(0.045, 0), red); knot.scale.set(1.2, 1, 0.7); knot.position.copy(s.p).addScaledVector(s.n, 0.03);
+    const kz = knot.position.z; attach(knot, 'chest');
+    for (const sd of [-1, 1]) {
       const fl = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.2, 3), red); fl.scale.z = 0.3;
-      fl.position.set(sd * 0.065, 0.74, knot.position.z - 0.01); fl.rotation.set(0.15, 0, Math.PI + sd * 0.5); root.add(fl);
-      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.12, 3), red); ear.scale.z = 0.3;  // punte del fiocco ai lati
-      ear.position.set(sd * 0.09, 0.84, knot.position.z - 0.02); ear.rotation.set(0, 0, -sd * 1.75); root.add(ear);
+      fl.position.set(sd * 0.065, 0.74, kz - 0.01); fl.rotation.set(0.15, 0, Math.PI + sd * 0.5); attach(fl, 'chest');
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.12, 3), red); ear.scale.z = 0.3;
+      ear.position.set(sd * 0.09, 0.84, kz - 0.02); ear.rotation.set(0, 0, -sd * 1.75); attach(ear, 'chest');
     }
-    const back = new THREE.Shape([new THREE.Vector2(-0.14, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0, -0.15)]);
-    const bk = new THREE.Mesh(new THREE.ShapeGeometry(back), new THREE.MeshToonMaterial({ color: new THREE.Color('#c62a24'), side: THREE.DoubleSide }));
-    const sb = surf(0, 0.8, -0.4);
-    bk.position.set(0, 0.86, -0.135); bk.rotation.set(-0.15, Math.PI, 0); root.add(bk);
+    const bk = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.14, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0, -0.15)])),
+      new THREE.MeshToonMaterial({ color: new THREE.Color('#c62a24'), side: THREE.DoubleSide }));
+    bk.position.set(0, 0.86, -0.135); bk.rotation.set(-0.15, Math.PI, 0); attach(bk, 'chest');
   }
   root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  return { root, sdf, surf, triangles: pos.length / 9 };
+  // posa: {osso: [rx, ry, rz]} in radianti (gli altri tornano a zero)
+  const pose = (P = {}) => { for (const n of names) { const r = P[n] || [0, 0, 0]; bones[n].rotation.set(r[0], r[1], r[2]); } };
+  return { root, sdf, surf, bones, pose, triangles: pos.length / 9 };
 }
