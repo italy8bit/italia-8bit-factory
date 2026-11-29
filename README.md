@@ -24,4 +24,11 @@ Python 3, numpy, Pillow, ffmpeg. Per controllare: `python3 -m engine.envcheck`
   Prova: `python3 render.py videos/test_layers.json`. Test: `python3 -m tests.test_jitter`
 - Fase 3 (scena 1 della pizza, versione di riferimento): fatta.
   `python3 render.py videos/pizza_scena1.json` crea `output/pizza_scena1.mp4`
-- Prossime: Fase 4 (grafica: HUD, banner, sottotitoli, firma), Fase 5 (audio), Fasi 6-7 (altre scene e video completo)
+- Fase 4 (grafica: HUD, banner, badge, etichette, effetti, sottotitoli, firma): fatta.
+  Prova di tutti gli elementi: `python3 render.py videos/test_gfx.json`
+- Prossime: Fase 5 (audio), Fasi 6-7 (altre scene e video completo)
+
+## Come si scrivono testi ed effetti
+Nel file JSON, ogni scena ha `"subtitle"` (la parola chiave va tra asterischi, es. `"*250°C*"`)
+e una lista `"events"` con i tempi in battute (1 battuta = mezzo secondo). Esempio:
+`{"type": "banner", "beat": 0, "dur": 5, "text": "PIZZA *MARGHERITA*|AT HOME"}` (la `|` va a capo).

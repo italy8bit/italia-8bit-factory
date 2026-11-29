@@ -12,6 +12,12 @@
          {"type": "dolly", "start": 0.0, "dur": 2.6, "to": 0.9, "ease": "inOutSine"},
          {"type": "orbit", "start": 0.0, "dur": 2.6, "from": -5, "to": 5, "ease": "inOutSine"},
          {"type": "whip",  "start": 2.6, "dur": 0.4, "to": 320, "ease": "inCubic"}
-       ]}}
+       ]},
+     "subtitle": "5 ingredienti. *250°C*. 8 minuti.",
+     "events": [
+       {"type": "banner", "beat": 0, "dur": 5, "text": "PIZZA *MARGHERITA*|AT HOME"},
+       {"type": "pop", "beat": 2, "text": "POP!", "at": [128, 312]},
+       {"type": "dashed", "beat": 2, "dur": 3, "at": [128, 316], "r": [80, 36]}
+     ]}
   ]
 }

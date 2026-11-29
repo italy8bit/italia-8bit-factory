@@ -1,0 +1,20 @@
+{
+  "name": "test_gfx",
+  "contact_every": 0.5,
+  "scenes": [
+    {"builder": "pizza_hook", "duration": 4.0,
+     "camera": {"focus": [128, 300], "moves": [{"type": "orbit", "start": 0, "dur": 4, "from": -6, "to": 6}],
+                "speed": [{"t": 0, "speed": 0.015625}, {"t": 1.0, "speed": 0.03125}, {"t": 1.5, "speed": 0.0625},
+                          {"t": 2.0, "speed": 0.125}, {"t": 2.5, "speed": 0.25}, {"t": 3.0, "speed": 0.5}, {"t": 3.5, "speed": 1}]},
+     "subtitle": "Mozzarella bagnata, pizza *molle*.",
+     "events": [
+       {"type": "badge", "beat": 0, "number": "2", "x": 22, "y": 50},
+       {"type": "banner", "beat": 0, "dur": 7, "text": "SAUCE & *CHEESE*"},
+       {"type": "callout", "beat": 1, "dur": 5, "text": "DRY THE MOZZARELLA!", "at": [80, 270], "box": [70, 200], "tab": "coral"},
+       {"type": "pop", "beat": 3, "text": "CLICK!", "at": [200, 300], "color": "coral"},
+       {"type": "gauge", "beat": 1, "dur": 6, "from": 0, "to": 1, "label": "{v}°C", "vmax": 250, "pos": [222, 120]},
+       {"type": "counter", "beat": 2, "dur": 5, "values": ["500 g", "325 ml", "10 g", "2 g"], "x": 135, "y": 340},
+       {"type": "rings", "beat": 0, "dur": 7, "at": [128, 316]}
+     ]}
+  ]
+}

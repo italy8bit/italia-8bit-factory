@@ -15,6 +15,7 @@ from pathlib import Path
 import scenes
 from engine.contact import contact_sheet
 from engine.envcheck import check
+from engine.gfx.overlay import Overlay
 from engine.stabilize import Deflicker
 from engine.video import FPS, VideoWriter, probe, upscale
 from PIL import Image
@@ -28,12 +29,12 @@ def load_video(path: Path) -> dict:
 
 
 def build_timeline(spec: dict):
-    """Lista di (inizio, durata, oggetto scena)."""
+    """Lista di (inizio, durata, oggetto scena, spec della scena)."""
     out, t0 = [], 0.0
     for sc in spec["scenes"]:
         mod = scenes.load(sc["builder"])
         obj = mod.build(sc.get("params", {}), sc.get("camera"), int(spec["fps"]))
-        out.append((t0, float(sc["duration"]), obj))
+        out.append((t0, float(sc["duration"]), obj, sc))
         t0 += float(sc["duration"])
     return out, t0
 
@@ -45,6 +46,7 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
     out = out_dir / f"{spec['name']}.mp4"
     writer = VideoWriter(out, fps=fps, audio=spec.get("audio_file"), duration=n / fps)
     stab = Deflicker()
+    overlay = Overlay(spec, timeline, fps) if spec.get("graphics", True) else None
     key_times = {int(round(k * fps)) for k in _frange(0, total, contact_every)} | {n - 1}
     keys, written = [], 0
     started = time.time()
@@ -53,6 +55,9 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
         nonlocal written
         if fr is None:
             return
+        if overlay is not None:
+            fr = fr.copy()
+            overlay.draw(fr, written / fps)
         writer.write(fr)
         if written in key_times:
             keys.append((written / fps, fr))
@@ -62,7 +67,7 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
 
     for i in range(n):
         t = i / fps
-        for t0, dur, obj in timeline:
+        for t0, dur, obj, _ in timeline:
             if t < t0 + dur or obj is timeline[-1][2]:
                 frame = obj.frame(t - t0)
                 # maschera calcolata subito dopo frame(): usa la copertura dei livelli appena disegnati

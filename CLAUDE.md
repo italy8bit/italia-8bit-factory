@@ -30,6 +30,12 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
   - `camera.py`: camera a mosse additive (dolly, pullback, tilt, pan, truck, orbit, whip), easing, time ramping (`speed`, `tau`).
   - `scene.py`: `Layer` (profondità z, funzione draw) e `LayeredScene` (composizione, cache, motion blur orizzontale).
   - `stabilize.py`: stabilizzatore anti-fremito per gli zoom lenti.
+  - `gfx/font.py`: font bitmap originali (SANS 5x7 con accenti, SERIF pesante, LCD 7 segmenti).
+  - `gfx/draw.py`: testo con contorno, parole chiave `*così*`, linee, dischi, maschere.
+  - `gfx/components.py`: HUD, banner, badge, callout, parole-effetto, tachimetro, anelli, onda d'urto,
+    scintille, ellisse tratteggiata, contatore LCD, firma, sottotitoli (2x, zona y 398-460).
+  - `gfx/overlay.py`: legge `subtitle` ed `events` di ogni scena (tempi in battute: 1 battuta = 15 fotogrammi)
+    e disegna tutto sopra la scena; `cues()` fornisce i tempi degli effetti sonori.
 - `scenes/`: un modulo per builder di scena; espone `build(params, camera)` che restituisce
   un oggetto con `frame(t) -> ndarray (480, 270, 3) uint8`.
   - `kitchen.py`: la cucina condivisa da tutte le scene del video pizza (cielo/borgo z=60, muro z=14,
@@ -49,11 +55,18 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 - Test: `python3 -m tests.test_jitter [builder]` deve dare 0 oscillazioni.
 - Profondità: 10 = piano medio (scala 1, parallasse 1). Sfondo > 10, primo piano < 10.
 
+## Grafica (livello separato, mai dentro la scena)
+- HUD sempre in alto (y 6-26): etichetta automatica dalla velocità della camera (REAL SPEED, 64x SLOWER, x2 FASTER!),
+  barra a segmenti = avanzamento del video, contatore LCD = tempo (o `hud.counter`).
+- Banner sotto l'HUD (y 32), firma `@8bititaly` in basso a sinistra (y 465), sottotitoli sopra la firma.
+- Posizioni `at` degli eventi in coordinate del piano medio: seguono la camera.
+
 ## Comandi
 ```bash
 python3 -m engine.envcheck            # controllo ambiente
 python3 render.py videos/test_card.json
 python3 render.py videos/test_layers.json   # prova camera e parallasse
 python3 render.py videos/pizza_scena1.json  # scena 1 pizza (riferimento)
+python3 render.py videos/test_gfx.json      # prova di tutti i componenti grafici
 python3 -m tests.test_jitter pizza_hook test_layers   # test pixel stabili
 ```
