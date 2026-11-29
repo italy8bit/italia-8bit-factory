@@ -160,3 +160,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - HUD: evento `hud` con `color` e `clock` [[battuta della scena, "HH:MM"], ...] (orologio LCD che avanza, anche oltre mezzanotte).
 - Nuovi suoni: steps, crowd, clang, splash. Senza battute di voce non si creano `_novoice.mp4` né `.srt`.
 - Controlli fatti: loop 0 pixel, ffprobe 1080x1920 30 fps h264/AAC, RMS -15 dB, picco -2,4 dB.
+
+### Mascotte lupo dalla scheda (`reference/lupo/*.png`) e prova `videos/lupo_gangster_napoli.json`
+- Modello: `world/lib/mascot.js` (`createMascot({outfit: 'base'|'mafioso'})`), colori fissi `MASCOT_COLORS`
+  (pelo #865236, luce #B38459, crema #F6D7A3, contorno #271D19, ambra #E08A1C) aggiunti alla palette dal luogo con
+  `paletteAdd` (`world/main.js` sostituisce i colori più vicini). Rampe `lupo`, `lupocrema`, `smoking` in `engine/px.py`.
+  API: `face({grin, crook, brows, lids, look, ears})`, `glasses(k)`, `reach(i, punto, pole)`, `hand(i, 'fist'|'point'|'two'|'open')`.
+  Il vecchio `world/lib/wolf.js` (grigio) resta solo per il video del caffè.
+- Scheda di controllo: luogo `mascot_sheet` (t = 0..5 viste). Vicolo dei Quartieri Spagnoli: `world/places/napoli_alley.js`.
+- Controllo qualità 4D senza dipendenze extra: `python3 -m engine.qa output/<nome>.mp4` -> `_qa.txt`/`_qa.json`
+  (CONSEGNABILE / NON CONSEGNABILE). RMS calcolato sulla media dei canali (lo script v4 con `-ac 1` sommava, +3 dB).
+- `engine/world_video.anim_time`: la rampa del loop non parte mai prima di 0 (video corti).

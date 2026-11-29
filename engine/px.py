@@ -86,6 +86,10 @@ RAMPS: dict[str, np.ndarray] = {
     # cielo del mattino a 5 fasce: zenit blu -> orizzonte crema dorato
     "mattino":    ramp("#2a74a0", "#48a0c8", "#7cc8e0", "#bce8f4", "#feebb9"),
     "pelo":       ramp("#2a2430", "#4a4250", "#6e6676", "#958c98", "#b8b0b8", "#d8d2d4"),
+    # mascotte lupo (colori fissi della scheda: pelo #865236, luce #B38459, crema #F6D7A3, contorno #271D19)
+    "lupo":       ramp("#271D19", "#5c3622", "#865236", "#9c6a44", "#B38459", "#cfa070"),
+    "lupocrema":  ramp("#B38459", "#d8b484", "#F6D7A3", "#fbe6c2"),
+    "smoking":    ramp("#120c0a", "#1c1512", "#2e2420", "#4a3c36", "#6a5a52"),
     "caffe":      ramp("#1a0a08", "#2e140c", "#4a2412", "#6a3a1c", "#8e5a2e", "#b4844a"),
 }
 

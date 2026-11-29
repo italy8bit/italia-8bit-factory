@@ -304,6 +304,17 @@ def sfx(kind: str, seed: int = 0) -> np.ndarray:
         out = n * e * 1.1
         out[:len(drop)] += drop * 0.5
         return out
+    if kind == "sparkle":                                 # scintilla sul dente: due toni brillanti (1,8 e 2,7 kHz)
+        d = 0.45
+        s = sine(np.full(int(d * SR), 1800.0), d) + 0.8 * sine(np.full(int(d * SR), 2700.0), d)
+        s[int(0.07 * SR):] += 0.5 * sine(np.full(len(s) - int(0.07 * SR), 2700.0), d - 0.07)
+        return s * env(len(s), 0.001, 0.4, 0.0, 0.02) * 0.28
+    if kind == "ambience":                                # fruscio leggero del vicolo (5 s)
+        d = 5.0
+        n = noise(d, seed + 120)
+        n = onepole(n, 1200) - onepole(n, 200)
+        e = np.minimum(1, np.minimum(np.linspace(0, 10, len(n)), np.linspace(10, 0, len(n))))
+        return n * e * 0.35
     return np.zeros(1)
 
 
@@ -332,6 +343,8 @@ CUE_SOUNDS = {
     "label": [("pop", 0.0), ("ping", 0.06)],
     "swish": [("swish", 0.0)],
     "steps": [("steps", 0.0)],
+    "sparkle": [("sparkle", 0.0)],
+    "ambience": [("ambience", 0.0)],
     "crowd": [("crowd", 0.0)],
     "clang": [("clang", 0.0)],
     "splash": [("splash", 0.0)],

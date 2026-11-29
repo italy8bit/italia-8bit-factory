@@ -25,6 +25,16 @@ window.setup = async (spec) => {
   const mod = await import(`./places/${spec.place}.js`);
   place = await mod.create(spec, { THREE, W, H });
   anchorNames = spec.anchors || [];
+  // colori fissi di un personaggio: ognuno sostituisce il colore più vicino della palette a 64 (solo per questo luogo)
+  if (place.paletteAdd) {
+    const pal = pipe.post.uniforms.pal.value, used = new Set();
+    for (const hex of place.paletteAdd) {
+      const c = new THREE.Color(hex);
+      let best = -1, bd = 1e9;
+      pal.forEach((v, i) => { if (used.has(i)) return; const d = (v.x - c.r) ** 2 + (v.y - c.g) ** 2 + (v.z - c.b) ** 2; if (d < bd) { bd = d; best = i; } });
+      pal[best].set(c.r, c.g, c.b); used.add(best);
+    }
+  }
   return { ok: true, W, H };
 };
 

@@ -42,7 +42,7 @@ def anim_time(spec: dict, t: float) -> float:
     delta = (-end) % P
     if delta > P / 2:
         delta -= P
-    r0 = float(w.get("loop_ramp_start", last - 5.5))
+    r0 = max(0.0, float(w.get("loop_ramp_start", last - 5.5)))     # mai prima di 0: al primo fotogramma tau = 0
     x = min(max((t - r0) / (last - r0), 0.0), 1.0)
     return _raw_tau(spec, t) + delta * (x * x * (3 - 2 * x))
 
@@ -50,11 +50,12 @@ def anim_time(spec: dict, t: float) -> float:
 def world_spec(spec: dict) -> dict:
     """Parametri per la pagina three.js: camera (ultima chiave = primo fotogramma se loop), voce, brew in tau."""
     w = dict(spec["world3d"])
-    total = duration(spec) if spec.get("scenes") else max(k["t"] for k in w["camera"])
-    cam = [dict(k) for k in w["camera"]]
-    if spec.get("loop", True) and cam[-1]["t"] >= total - 1e-6:
-        cam[-1]["t"] = total - 1.0 / FPS
-    w["camera"] = cam
+    total = duration(spec)
+    if w.get("camera") and isinstance(w["camera"][0], dict):      # chiavi {t, eye, target, mm}; altri luoghi usano liste proprie
+        cam = [dict(k) for k in w["camera"]]
+        if spec.get("loop", True) and cam[-1]["t"] >= total - 1e-6:
+            cam[-1]["t"] = total - 1.0 / FPS
+        w["camera"] = cam
     w["loopT"] = total - 1.0 / FPS            # periodo della deriva della camera = durata del loop
     if "brew" in w:
         w["brew"] = [anim_time(spec, float(x)) for x in w["brew"]]
