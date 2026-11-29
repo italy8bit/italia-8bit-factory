@@ -20,9 +20,9 @@ PIZZA = (128.0, 316.0, 70.0, 30.0)       # cx, cy, rx, ry
 BOARD = (132.0, 320.0, 86.0, 37.0)
 
 
-def draw_counter_objects(c: px.Canvas) -> None:
-    K.draw_counter(c)
-    # fila dietro
+def draw_counter_back(c: px.Canvas, oven: str = "closed") -> None:
+    """Piano, forno e oggetti dietro la pizza."""
+    K.draw_counter(c, oven)
     K.oil_bottle(c, 34, 300)
     K.mozzarella_bowl(c, 76, 274)
     K.tomato(c, 176, 288, 9, 0.3)
@@ -30,12 +30,50 @@ def draw_counter_objects(c: px.Canvas) -> None:
     K.tomato(c, 184, 279, 7, 2.0)
     K.basil_vase(c, 232, 300)
     K.flour_dust(c, 60, 352, 40, 10, 70, 4)
-    # tagliere e pizza
-    K.board(c, *BOARD)
-    K.pizza(c, *PIZZA, seed=2)
-    # davanti
+
+
+def draw_counter_front(c: px.Canvas) -> None:
+    """Oggetti davanti alla pizza."""
     K.towel(c, 4, 50, 342)
     K.tomato(c, 236, 358, 10, 0.7)
+
+
+def _wedge(cx, cy, rx, ry, a0=0.35, a1=1.25):
+    def inside(U, V):
+        ang = np.arctan2((V - cy) / ry, (U - cx) / rx)
+        return (ang >= a0) & (ang <= a1)
+    return inside
+
+
+def draw_board_pizza(c: px.Canvas, lift: float = 0.0) -> None:
+    """Tagliere e pizza. lift 0..1 solleva una fetta con la mozzarella filante."""
+    K.board(c, *BOARD)
+    cx, cy, rx, ry = PIZZA
+    if lift <= 0.001:
+        K.pizza(c, cx, cy, rx, ry, seed=2)
+        return
+    wedge = _wedge(cx, cy, rx, ry)
+    c.clip = lambda U, V: ~wedge(U, V)
+    K.pizza(c, cx, cy, rx, ry, seed=2)
+    c.clip = None
+    dy = 26.0 * lift
+    # ombra della fetta sul tagliere
+    sh = px.ellipse(c, cx, cy, rx, ry)
+    px.paint(c, sh.where(wedge(sh.reg.U, sh.reg.V)), "legno", 0.12, outline=False)
+    # fili di mozzarella tra la pizza e la fetta sollevata
+    for k, a in enumerate((0.5, 0.72, 0.95, 1.12)):
+        u = cx + math.cos(a) * rx * 0.45
+        v = cy + math.sin(a) * ry * 0.45
+        sag = 2.5 * math.sin(k * 1.7)
+        ln = px.line(c, u, v, u + sag, v - dy + 2, 2.0)
+        px.paint(c, ln, "mozzarella", 0.7 + 0.25 * (k % 2), outline="sel")
+    # spessore della fetta (bordo di crosta sotto) e fetta
+    c.clip = lambda U, V: wedge(U, V + dy - 3) & ~wedge(U, V + dy)
+    under = px.ellipse(c, cx, cy - dy + 3, rx, ry)
+    px.paint(c, under, "crosta", 0.3, outline=True)
+    c.clip = lambda U, V: wedge(U, V + dy)
+    K.pizza(c, cx, cy - dy, rx, ry, seed=2)
+    c.clip = None
 
 
 def draw_steam(c: px.Canvas) -> None:
@@ -109,11 +147,17 @@ DEFAULT_CAMERA = {
 }
 
 
-def layers() -> list[Layer]:
+def layers(loop: bool = False, oven: str = "closed", lift_fn=None) -> list[Layer]:
+    if lift_fn is None:
+        pizza_layer = Layer("pizza", 10.0, draw_board_pizza)
+    else:
+        pizza_layer = Layer("pizza", 10.0, lambda c: draw_board_pizza(c, lift_fn()), static=False)
     return [
         Layer("far", 60.0, K.draw_far),
         Layer("wall", 14.0, K.draw_wall),
-        Layer("counter", 10.0, draw_counter_objects),
+        Layer("counter", 10.0, lambda c: draw_counter_back(c, oven)),
+        pizza_layer,
+        Layer("counter_front", 10.0, draw_counter_front),
         Layer("steam", 9.9, draw_steam, static=False),
         Layer("sparkles", 9.8, draw_sparkles, static=False),
         Layer("front", 5.0, draw_front),
@@ -121,8 +165,34 @@ def layers() -> list[Layer]:
     ]
 
 
+LOOP_CAMERA = {
+    "focus": [128, 300], "subject_z": 10,
+    "moves": [
+        {"type": "whip", "start": 0.0, "dur": 0.35, "from": -320, "to": 0, "ease": "outCubic"},
+        {"type": "dolly", "start": 0.35, "dur": 3.45, "from": 0.7, "to": 0.0, "ease": "inOutSine"},
+        {"type": "orbit", "start": 0.35, "dur": 3.45, "from": 6, "to": -5, "ease": "inOutSine"},
+    ],
+}
+
+
 def build(params: dict, camera_spec: dict | None = None, fps: int = 30):
-    cam = Camera.from_spec(camera_spec or DEFAULT_CAMERA, fps)
-    if params.get("static"):                       # per i test: solo livelli fissi
-        return LayeredScene([l for l in layers() if l.static], cam)
-    return LayeredScene(layers(), cam)
+    """params.loop = true: scena 7 (ritorno identico alla scena 1, fetta sollevata a metà).
+    params.tau_end = 0 fa coincidere l'ultimo fotogramma col primo della scena 1."""
+    from scenes.common import build_scene
+    loop = bool(params.get("loop"))
+    holder = {}
+    lift_fn = None
+    if loop:
+        dur = float(params.get("duration", 4.0))
+
+        def lift_fn():
+            t = holder["scene"]._t_now
+            x = (t - 0.6) / max(dur - 1.4, 0.1)            # sale e riscende prima della fine
+            return math.sin(math.pi * min(max(x, 0.0), 1.0)) ** 2
+    if loop:
+        params = dict(params)
+        params.setdefault("tau_end", 0.0)
+    scene = build_scene(layers(loop, "closed", lift_fn), params, camera_spec,
+                        LOOP_CAMERA if loop else DEFAULT_CAMERA, fps)
+    holder["scene"] = scene
+    return scene

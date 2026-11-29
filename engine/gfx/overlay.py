@@ -100,8 +100,13 @@ class Overlay:
         C.hud(frame, label, col, (t + 1 / self.fps) / self.total, counter, blink)
         # sottotitolo e firma
         sub = sspec.get("subtitle")
+        if isinstance(sub, str):
+            sub = {"text": sub}
         if sub:
-            C.subtitle(frame, sub, min(1.0, tl / 0.5 + 0.34))
+            s0 = sub.get("beat", 0) * self.beat
+            s1 = s0 + sub.get("dur", 999) * self.beat
+            if s0 <= tl < s1:
+                C.subtitle(frame, sub["text"], min(1.0, (tl - s0) / 0.5 + 0.34))
         C.signature(frame, self.handle)
 
     def _draw_event(self, frame, ev, p, out, scene, tl):

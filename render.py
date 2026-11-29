@@ -34,7 +34,8 @@ def build_timeline(spec: dict):
     out, t0 = [], 0.0
     for sc in spec["scenes"]:
         mod = scenes.load(sc["builder"])
-        obj = mod.build(sc.get("params", {}), sc.get("camera"), int(spec["fps"]))
+        params = dict(sc.get("params", {}), duration=float(sc["duration"]))
+        obj = mod.build(params, sc.get("camera"), int(spec["fps"]))
         out.append((t0, float(sc["duration"]), obj, sc))
         t0 += float(sc["duration"])
     return out, t0

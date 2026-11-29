@@ -25,10 +25,16 @@ class Layer:
 
 
 class LayeredScene:
-    def __init__(self, layers: list[Layer], camera: Camera, blur: bool = True):
+    def __init__(self, layers: list[Layer], camera: Camera, blur: bool = True,
+                 duration: float | None = None, tau_end: float | None = None):
         self.layers = sorted(layers, key=lambda l: -l.z)   # dal più lontano
         self.camera = camera
         self.blur = blur
+        # tau_end: tempo di animazione voluto all'ULTIMO fotogramma (per i loop perfetti)
+        self.tau_shift = 0.0
+        if duration is not None and tau_end is not None:
+            last = duration - 1.0 / camera.fps
+            self.tau_shift = tau_end - camera.tau(last)
         self._cache: dict[str, tuple[tuple, np.ndarray, np.ndarray]] = {}
         self._alpha: dict[str, np.ndarray] = {}         # copertura dei livelli nell'ultimo fotogramma
 
@@ -75,7 +81,8 @@ class LayeredScene:
         return allow
 
     def frame(self, t: float, tau: float | None = None) -> np.ndarray:
-        tau = self.camera.tau(t) if tau is None else tau
+        self._t_now = t                       # i builder possono leggerlo (stati legati al tempo di scena)
+        tau = self.camera.tau(t) + self.tau_shift if tau is None else tau
         out = np.zeros((NATIVE_H, NATIVE_W, 3), np.uint8)
         for layer in self.layers:
             c = self.render_layer(layer, t, tau)

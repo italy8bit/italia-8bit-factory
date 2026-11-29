@@ -19,6 +19,7 @@ from engine.px import Shape
 # geometria condivisa
 WIN_CX, WIN_TOP, WIN_SPRING, WIN_SILL, WIN_R = 135.0, 74.0, 118.0, 196.0, 44.0
 COUNTER_Y, COUNTER_FRONT, CABINET_Y = 262.0, 372.0, 380.0
+FLOOR_Y = 600.0
 WORLD_X0, WORLD_X1 = -420.0, 820.0
 
 
@@ -120,7 +121,8 @@ def draw_wall(c: px.Canvas) -> None:
     r = wall.reg
     opening = _window_open(r)
     # intonaco: luce da alto-sinistra + chiazze + grana + bagliore del tramonto attorno alla finestra
-    light = 0.52 - 0.0011 * (r.U - 40) - 0.0007 * (r.V - 120)
+    light = 0.52 - 0.0011 * np.clip(r.U - 40, -120, 200) - 0.0007 * (r.V - 120) \
+        + 0.05 * np.clip((r.U - 330) / 120, 0, 1)
     patches = 0.12 * (px.smooth_noise(r.U, r.V, 22, 5) - 0.5)
     grain = 0.07 * (px.block_noise(r.U, r.V, 2, 9) - 0.5)
     dw = np.sqrt((r.U - WIN_CX) ** 2 + ((r.V - 140) * 0.8) ** 2)
@@ -143,6 +145,7 @@ def draw_wall(c: px.Canvas) -> None:
     _draw_backsplash(c)
     _draw_lemon_panel(c)
     _draw_copper(c)
+    _draw_shelf(c)
 
 
 def _draw_window_frame(c: px.Canvas) -> None:
@@ -265,6 +268,38 @@ def _draw_copper(c: px.Canvas) -> None:
     px.paint(c, hook, "bordeaux", 0.4, outline=False)
 
 
+def _draw_shelf(c: px.Canvas) -> None:
+    """Mensola a destra (visibile con le panoramiche): piatti di maiolica, vasetti, pasta."""
+    y = 182.0
+    for bx in (350, 500):
+        br = px.polygon(c, [(bx, y + 4), (bx + 6, y + 4), (bx + 6, y + 22), (bx + 2, y + 22)])
+        px.paint(c, br, "legno", 0.3, outline=True)
+    plates = [(374, 26, 0), (420, 22, 1), (548, 24, 2)]
+    for (u, rr, k) in plates:
+        pl = px.ellipse(c, u, y - rr + 2, rr, rr)
+        d = np.sqrt(pl.nx ** 2 + pl.ny ** 2)
+        ang = np.arctan2(pl.ny, pl.nx)
+        petals = (np.abs(np.sin(ang * 4 + k)) > 0.6) & (d > 0.35) & (d < 0.7)
+        rim = (d > 0.82) & (d < 0.92)
+        px.paint(c, pl, "ceramica", 0.6 + 0.3 * np.clip(-(pl.nx + pl.ny) * 0.5, -1, 1), outline=True)
+        px.paint(c, pl.where(petals | rim), "maiolica", 0.45 + 0.2 * (pl.ny < 0), outline=False)
+        px.paint(c, pl.where(d < 0.2), "limone" if k != 1 else "pomodoro", 0.6, outline=False)
+    # barattolo di pasta e bottiglietta
+    jar = px.rrect(c, 452, y - 40, 476, y, 4)
+    r = jar.reg
+    pasta = (r.V > y - 30) & ((np.floor(r.U / 2) + np.floor(r.V / 3)) % 3 != 0)
+    px.paint(c, jar, "vetro", 0.6, outline=True)
+    px.paint(c, jar.where(pasta & ~px.outline_mask(jar.mask)), "oro", 0.55 + 0.25 * (r.U < 460), outline=False)
+    px.paint(c, px.rect(c, 450, y - 46, 478, y - 40), "legno", 0.45, outline=True)
+    vase = px.ellipse(c, 492, y - 14, 10, 14)
+    px.paint(c, vase, "teal", 0.3 + 0.6 * px.dome_light(vase), outline=True)
+    for k in range(3):
+        lf = px.leaf(c, 492 + (k - 1) * 3, y - 26, 16, 4, -math.pi / 2 + (k - 1) * 0.4)
+        px.paint(c, lf, "olio", 0.4 + 0.15 * k, outline=False)
+    board = px.rect(c, 340, y, 600, y + 6)
+    px.paint(c, board, "legno", np.where(board.reg.V < y + 2, 0.75, 0.4), outline=True)
+
+
 def _pan(c: px.Canvas, cx, cy, rad, rail_y) -> None:
     hl = px.rrect(c, cx - 3, rail_y + 2, cx + 3, cy - rad + 3, 2)
     px.paint(c, hl, "rame", px.edge_light(hl, 0.45, 0.6), outline=True)
@@ -288,7 +323,107 @@ def _pan(c: px.Canvas, cx, cy, rad, rail_y) -> None:
 # COUNTER: piano in pietra e mobile in legno
 # ---------------------------------------------------------------------------
 
-def draw_counter(c: px.Canvas) -> None:
+OVEN = (60.0, 390.0, 240.0, 590.0)          # forno sotto il piano: x0, y0, x1, y1
+OVEN_WIN = (78.0, 432.0, 222.0, 560.0)       # vetro della porta
+
+
+def draw_counter(c: px.Canvas, oven: str = "closed") -> None:
+    """oven: 'closed' (porta chiusa), 'xray' (vetro e guscio trasparenti), 'open' (porta aperta), 'none'."""
+    if oven in ("xray", "open"):
+        x0, y0, x1, y1 = OVEN_WIN if oven == "xray" else (OVEN[0] + 10, OVEN[1] + 22, OVEN[2] - 10, OVEN[3] - 8)
+        c.clip = lambda U, V: ~((U >= x0) & (U < x1) & (V >= y0) & (V < y1))
+    _draw_counter_base(c)
+    c.clip = None
+    if oven != "none":
+        oven_front(c, oven)
+
+
+def oven_front(c: px.Canvas, mode: str = "closed") -> None:
+    x0, y0, x1, y1 = OVEN
+    wx0, wy0, wx1, wy1 = OVEN_WIN
+    if mode == "xray":
+        # guscio "a raggi X": acciaio a scacchi (metà pixel) + contorni chiari
+        shell = px.rect(c, x0, y0, x1, y1)
+        r = shell.reg
+        h, w = r.U.shape
+        yy = np.arange(r.ys.start, r.ys.start + h) % 2
+        xx = np.arange(r.xs.start, r.xs.start + w) % 2
+        checker = (yy[:, None] + xx[None, :]) % 2 == 0
+        win = (r.U >= wx0) & (r.U < wx1) & (r.V >= wy0) & (r.V < wy1)
+        px.paint(c, shell.where(~win), "acciaio", 0.55 + 0.25 * np.clip(-shell.nx, 0, 1), outline=True)
+        px.paint(c, shell.where(win & checker & (((r.U + r.V) % 9) < 1)), "frigo", 0.9, outline=False)
+        edge = px.outline_mask(px.rect(c, wx0, wy0, wx1, wy1, r).mask)
+        px.paint(c, Shape(r, edge), "frigo", 1.0, outline=False)
+    elif mode == "open":
+        cav = px.rect(c, x0 + 10, y0 + 22, x1 - 10, y1 - 8)
+        oven_cavity(c, cav, glow=0.8)
+        frame = px.rect(c, x0, y0, x1, y1)
+        inner = (frame.reg.U >= x0 + 10) & (frame.reg.U < x1 - 10) & (frame.reg.V >= y0 + 22) & (frame.reg.V < y1 - 8)
+        px.paint(c, frame.where(~inner), "acciaio", 0.5 + 0.3 * np.clip(-frame.nx, 0, 1), outline=True)
+        # porta abbassata in avanti (trapezio sotto il forno)
+        door = px.polygon(c, [(x0 + 4, y1 - 2), (x1 - 4, y1 - 2), (x1 + 18, y1 + 22), (x0 - 18, y1 + 22)])
+        px.paint(c, door, "acciaio", 0.35 + 0.5 * (door.reg.V < y1 + 4), outline=True)
+        glass = px.polygon(c, [(wx0, y1 + 3), (wx1, y1 + 3), (wx1 + 12, y1 + 18), (wx0 - 12, y1 + 18)])
+        px.paint(c, glass, "brace", 0.25 + 0.15 * (glass.reg.V < y1 + 8), outline=True)
+    else:
+        body = px.rect(c, x0, y0, x1, y1)
+        px.paint(c, body, "acciaio", 0.45 + 0.35 * np.clip(-body.nx * 0.7 - body.ny * 0.3, -1, 1), outline=True)
+        glass = px.rect(c, wx0, wy0, wx1, wy1)
+        r = glass.reg
+        refl = (np.abs((r.U - wx0) - (r.V - wy0) * 0.8 - 20) < 3) | (np.abs((r.U - wx0) - (r.V - wy0) * 0.8 - 30) < 1.5)
+        px.paint(c, glass, "bordeaux", np.where(refl, 0.7, 0.12 + 0.15 * (r.V > wy1 - 20)), outline=True)
+    # pannello comandi, manopole, spia
+    if mode != "open":
+        panel = px.rect(c, x0 + 4, y0 + 4, x1 - 4, y0 + 20)
+        px.paint(c, panel, "acciaio", 0.25 if mode != "xray" else 0.35, outline=True)
+        for k, kx in enumerate((x0 + 24, x0 + 46, x1 - 46, x1 - 24)):
+            kn = px.ellipse(c, kx, y0 + 12, 5.5, 5.5)
+            px.paint(c, kn, "acciaio", 0.2 + 0.75 * px.dome_light(kn), outline=True)
+            px.paint(c, px.line(c, kx, y0 + 12, kx + (3 if k % 2 else -2), y0 + 8, 1), "bordeaux", 0.1, outline=False)
+        lcd = px.rect(c, (x0 + x1) / 2 - 16, y0 + 7, (x0 + x1) / 2 + 16, y0 + 17)
+        px.paint(c, lcd, "bordeaux", 0.05, outline=True)
+        px.dots(c, [((x0 + x1) / 2 - 10 + k * 4, y0 + 12) for k in range(6)], "brace", 0.8)
+        # maniglia
+        hnd = px.rrect(c, x0 + 22, y0 + 26, x1 - 22, y0 + 31, 2)
+        px.paint(c, hnd, "acciaio", np.where(hnd.reg.V < y0 + 28, 0.95, 0.5), outline=True)
+
+
+def oven_cavity(c: px.Canvas, opening: Shape, glow: float = 1.0, t: float = 0.0) -> None:
+    """Interno del forno in prospettiva: pareti incandescenti, resistenze, griglia."""
+    r = opening.reg
+    x0, x1 = OVEN_WIN[0] - 6, OVEN_WIN[2] + 6
+    y0, y1 = OVEN_WIN[1] - 6, OVEN_WIN[3] + 8
+    bx0, bx1, by0, by1 = x0 + 26, x1 - 26, y0 + 18, y1 - 18
+    pulse = 0.5 + 0.5 * math.sin(t * 5.0)
+    heat = glow * (0.75 + 0.25 * pulse)
+    # pareti: fondo più luminoso al centro
+    d = np.sqrt(((r.U - (x0 + x1) / 2) / 90) ** 2 + ((r.V - (y0 + y1) / 2) / 70) ** 2)
+    base = 0.12 + 0.45 * heat * np.clip(1 - d, 0, 1)
+    side = (r.U < bx0) | (r.U > bx1) | (r.V < by0) | (r.V > by1)
+    px.paint(c, opening, "brace", np.where(side, base * 0.8, base + 0.08), outline=False)
+    for (a, b) in (((x0, y0), (bx0, by0)), ((x1, y0), (bx1, by0)), ((x0, y1), (bx0, by1)), ((x1, y1), (bx1, by1))):
+        ln = px.line(c, a[0], a[1], b[0], b[1], 1)
+        px.paint(c, Shape(ln.reg, ln.mask), "bordeaux", 0.1, outline=False)
+    bw = px.rect(c, bx0, by0, bx1, by1)
+    px.paint(c, Shape(bw.reg, px.outline_mask(bw.mask)), "bordeaux", 0.15, outline=False)
+    # resistenze a zig-zag (in alto e in basso)
+    for yy, amp in ((y0 + 9, 4), (y1 - 9, 4)):
+        pts = [(x0 + 14 + k * 13, yy + (amp if k % 2 else -amp)) for k in range(12)]
+        for (a, b) in zip(pts, pts[1:]):
+            if b[0] > x1 - 10:
+                break
+            ln = px.line(c, a[0], a[1], b[0], b[1], 2.2)
+            px.paint(c, ln, "brace", 0.55 + 0.45 * heat, outline=False)
+    # griglia
+    for k in range(9):
+        u = bx0 - 18 + k * ((bx1 - bx0 + 36) / 8)
+        ln = px.line(c, u, (y0 + y1) / 2 + 22, u + (u - (x0 + x1) / 2) * -0.15, (y0 + y1) / 2 + 8, 1)
+        px.paint(c, ln, "acciaio", 0.55, outline=False)
+    front = px.line(c, x0 + 10, (y0 + y1) / 2 + 22, x1 - 10, (y0 + y1) / 2 + 22, 1.5)
+    px.paint(c, front, "acciaio", 0.75, outline=False)
+
+
+def _draw_counter_base(c: px.Canvas) -> None:
     top = full_shape(c, WORLD_X0, COUNTER_Y, WORLD_X1, COUNTER_FRONT)
     r = top.reg
     depth = (r.V - COUNTER_Y) / (COUNTER_FRONT - COUNTER_Y)
@@ -304,12 +439,12 @@ def draw_counter(c: px.Canvas) -> None:
     shadow = px.rect(c, WORLD_X0, CABINET_Y, WORLD_X1, CABINET_Y + 4)
     px.paint(c, shadow, "legno", 0.02, outline=False)
     # mobile: ante in legno con riquadri
-    cab = full_shape(c, WORLD_X0, CABINET_Y + 4, WORLD_X1, 640)
+    cab = full_shape(c, WORLD_X0, CABINET_Y + 4, WORLD_X1, FLOOR_Y)
     rc = cab.reg
     door_w = 66.0
     du = (rc.U + 30) % door_w
     gap = du < 2
-    panel = (du > 9) & (du < door_w - 7) & (rc.V > CABINET_Y + 16) & (rc.V < 560)
+    panel = (du > 9) & (du < door_w - 7) & (rc.V > CABINET_Y + 16) & (rc.V < FLOOR_Y - 24)
     bevel_l = panel & (du < 11)
     bevel_t = panel & (rc.V < CABINET_Y + 18)
     grain = 0.06 * np.sin(rc.U * 0.9 + 3 * px.smooth_noise(rc.U, rc.V, 14, 8)) + \
@@ -318,9 +453,26 @@ def draw_counter(c: px.Canvas) -> None:
     val = np.where(bevel_l | bevel_t, 0.18, val)
     val = val - 0.25 * np.clip((rc.V - CABINET_Y) / 160, 0, 1)
     px.paint(c, cab, "legno", val, outline=False)
+    plinth = px.rect(c, WORLD_X0, FLOOR_Y - 12, WORLD_X1, FLOOR_Y)
+    px.paint(c, plinth, "legno", 0.08, outline=False)
+    draw_floor(c)
     for kx in np.arange(-30 + door_w - 6, WORLD_X1, door_w):
         knob = px.ellipse(c, kx - 3, CABINET_Y + 30, 2.2, 2.2)
         px.paint(c, knob, "oro", px.dome_light(knob), outline=True)
+
+
+def draw_floor(c: px.Canvas) -> None:
+    """Pavimento in cotto a mattonelle esagonali allungate (prospettiva semplice)."""
+    fl = full_shape(c, WORLD_X0, FLOOR_Y, WORLD_X1, 1100)
+    r = fl.reg
+    depth = (r.V - FLOOR_Y)
+    row = np.floor(depth / (10 + depth * 0.04))
+    tu = (r.U - 135) / (1 + depth * 0.004)
+    col = np.floor((tu + (row % 2) * 12) / 24)
+    edge_v = ((depth / (10 + depth * 0.04)) % 1) < 0.12
+    edge_u = (((tu + (row % 2) * 12) / 24) % 1) < 0.06
+    tone = 0.45 + 0.15 * (px.block_noise(col, row, 1, 31) - 0.5) - 0.0008 * depth
+    px.paint(c, fl, "muro", np.where(edge_v | edge_u, 0.12, tone), outline=False)
 
 
 # ---------------------------------------------------------------------------

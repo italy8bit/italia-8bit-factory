@@ -63,6 +63,11 @@ RAMPS: dict[str, np.ndarray] = {
     "bordeaux":   ramp("#1e0810", "#3a0c18", "#5c1f2e", "#7e2c3a", "#a04448"),
     "vetro":      ramp("#1a3030", "#2a4c48", "#3e6e64", "#5c907e", "#86b49c", "#bcdcc4"),
     "tessuto":    ramp("#4a0c14", "#7c141c", "#b01e1e", "#d83424", "#f05a34"),
+    "pelle":      ramp("#4a1e1c", "#7a3a2c", "#a85a3e", "#cc7c56", "#e49e74", "#f4c09a", "#fcdcbc"),
+    "acciaio":    ramp("#1e1a24", "#3a3440", "#5a5260", "#7e7684", "#a49caa", "#cac4cc", "#eceaee"),
+    "brace":      ramp("#3a0c10", "#7a1414", "#b42a14", "#e05418", "#f88a28", "#fcc048", "#fff0a0", "#ffffff"),
+    "impasto":    ramp("#7a5a42", "#a8825e", "#ccaa7e", "#e4c89c", "#f2dcb6", "#faecd2", "#fff8ec"),
+    "frigo":      ramp("#06181c", "#0c3438", "#145250", "#22746c", "#3a9890", "#6cbcb0", "#a8e0d4", "#e4fff8"),
     "farina":     ramp("#b8a890", "#d8ccb4", "#ece4d2", "#faf6ec", "#ffffff"),
     "cipresso":   ramp("#0c1a14", "#14281c", "#1e3a24", "#2c4e2c"),
 }
@@ -103,6 +108,10 @@ class Shape:
     nx: np.ndarray | None = None  # normale (per la luce), opzionale
     ny: np.ndarray | None = None
 
+    def where(self, m: np.ndarray) -> "Shape":
+        """Stessa forma limitata alla maschera m (le normali restano)."""
+        return Shape(self.reg, self.mask & m, self.nx, self.ny)
+
     def __and__(self, other: "Shape") -> "Shape":
         return _combine(self, other, np.logical_and)
 
@@ -126,6 +135,25 @@ class Canvas:
         self.t = t                                   # tempo animazione (secondi "di scena")
         self.rgb = np.zeros((h, w, 3), np.uint8)
         self.alpha = np.zeros((h, w), bool)
+        self.clip = None          # funzione (U, V) -> maschera: limita il disegno (es. una fetta)
+
+    # -- zoom locale -------------------------------------------------------------
+    def zoom(self, k: float, px_: float, py_: float):
+        """Context manager: disegna gli oggetti ingranditi di k attorno al punto mondo (px_, py_)."""
+        canvas = self
+
+        class _Z:
+            def __enter__(self_):
+                self_.saved = (canvas.s, canvas.ox, canvas.oy)
+                s, ox, oy = self_.saved
+                canvas.s = s * k
+                canvas.ox = (canvas.fx + ox - (1 - k) * px_) / k - canvas.fx
+                canvas.oy = (canvas.fy + oy - (1 - k) * py_) / k - canvas.fy
+                return canvas
+
+            def __exit__(self_, *a):
+                canvas.s, canvas.ox, canvas.oy = self_.saved
+        return _Z()
 
     # -- trasformazioni ----------------------------------------------------
     def to_screen(self, u, v):
@@ -163,6 +191,8 @@ class Canvas:
     def put(self, shape: Shape, colors: np.ndarray, mask: np.ndarray | None = None) -> None:
         """Scrive colori (H,W,3) dove la maschera è vera."""
         m = shape.mask if mask is None else mask
+        if self.clip is not None:
+            m = m & self.clip(shape.reg.U, shape.reg.V)
         if not m.any():
             return
         r = shape.reg
