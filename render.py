@@ -26,19 +26,31 @@ def load_video(path: Path) -> dict:
     spec = json.loads(path.read_text(encoding="utf-8"))
     spec.setdefault("name", path.stem)
     spec.setdefault("fps", FPS)
+    spec.setdefault("bpm", 120)
     return spec
 
 
 def build_timeline(spec: dict):
-    """Lista di (inizio, durata, oggetto scena, spec della scena)."""
-    out, t0 = [], 0.0
+    """Lista di (inizio, durata, oggetto scena, spec della scena).
+
+    Le scene possono avere "beats" (durata in battute della canzone, a "bpm" del video) oppure
+    "duration" (secondi). I tagli sono calcolati sul tempo assoluto delle battute e poi agganciati
+    al fotogramma più vicino: niente deriva anche con BPM che non dividono i 30 fps."""
+    fps = int(spec["fps"])
+    beat = 60.0 / float(spec["bpm"])
+    pos = float(spec.get("beat_offset", 0.0))          # secondi della prima battuta nel video
+    cuts = [0]
     for sc in spec["scenes"]:
+        pos += float(sc["beats"]) * beat if "beats" in sc else float(sc["duration"])
+        cuts.append(int(round(pos * fps)))
+    out = []
+    for sc, f0, f1 in zip(spec["scenes"], cuts, cuts[1:]):
+        t0, dur = f0 / fps, (f1 - f0) / fps
         mod = scenes.load(sc["builder"])
-        params = dict(sc.get("params", {}), duration=float(sc["duration"]))
-        obj = mod.build(params, sc.get("camera"), int(spec["fps"]))
-        out.append((t0, float(sc["duration"]), obj, sc))
-        t0 += float(sc["duration"])
-    return out, t0
+        params = dict(sc.get("params", {}), duration=dur)
+        obj = mod.build(params, sc.get("camera"), fps)
+        out.append((t0, dur, obj, sc))
+    return out, cuts[-1] / fps
 
 
 def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.5) -> Path:
@@ -48,7 +60,12 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
     out = out_dir / f"{spec['name']}.mp4"
     overlay = Overlay(spec, timeline, fps) if spec.get("graphics", True) else None
     audio_file = spec.get("audio_file")
-    if audio_file is None and spec.get("audio", True):
+    if audio_file is None and spec.get("audio") == "click":
+        # guida per il montaggio: un clic su ogni battuta (accentato ogni 4), per verificare i tagli
+        audio_file = synth.write_wav(out_dir / "tmp" / f"{spec['name']}.wav",
+                                     synth.click_track(n / fps, float(spec["bpm"]), float(spec.get("beat_offset", 0))))
+        print(f"  audio: clic guida a {spec['bpm']} BPM")
+    elif audio_file is None and spec.get("audio", True):
         cues = [(c.t, c.kind) for c in (Overlay(spec, timeline, fps).cues())]
         audio_file = out_dir / "tmp" / f"{spec['name']}.wav"
         data, aac_peak = synth.mix_safe(n / fps, cues, audio_file)

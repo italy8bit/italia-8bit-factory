@@ -76,6 +76,13 @@ sotto il piano, time ramping), `pizza_sauce` (4, mozzarella a x 436), `pizza_ove
 `pizza_finale` (6, pull-back). Il forno sta sotto il piano (x 60-240) in tutte le scene frontali.
 Ogni scena entra con un whip-pan da -320 e la 1 e la 6 escono con un whip-pan a +320.
 
+## Montaggio a tempo di musica
+- `"bpm"` nel JSON del video (predefinito 120) e `"beat_offset"` (secondi della prima battuta).
+- Una scena può avere `"beats"` invece di `"duration"`: i tagli si agganciano al fotogramma più vicino alla
+  battuta assoluta (niente deriva). Anche gli eventi grafici usano le battute del BPM del video.
+- `"audio": "click"` = clic guida su ogni battuta (controllo); `"audio": false` = traccia muta (la canzone
+  la aggiunge l'utente nell'app social).
+
 ## Loop
 La scena 7 usa `tau_end = 0` (animazioni identiche al fotogramma 0) e la camera finisce nello stato iniziale
 della scena 1: `render.py` stampa i pixel diversi tra primo e ultimo fotogramma (deve essere 0).

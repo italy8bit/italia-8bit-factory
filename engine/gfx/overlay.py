@@ -38,7 +38,7 @@ class Cue:
 class Overlay:
     def __init__(self, spec: dict, timeline: list, fps: int = 30):
         self.fps = fps
-        self.beat = BEAT_FRAMES / fps
+        self.beat = 60.0 / float(spec.get("bpm", 120))     # secondi per battuta
         self.spec = spec
         self.timeline = timeline           # [(t0, dur, scena, spec_scena)]
         self.total = sum(d for _, d, _, _ in timeline)

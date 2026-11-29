@@ -13,15 +13,21 @@ Luce: sempre alba, tramonto oppure ora blu con lampioni accesi. Mai luce piatta 
 - L'ultima inquadratura è la prima: il video gira in loop.
 - Ogni cartolina ha un movimento minimo (camera lenta) e piccole animazioni di vita.
 
-## 2. Adattamento al nostro motore (griglia a 120 BPM, 30 fps)
-- Raffica iniziale: 6 inquadrature da 10 fotogrammi (0,33 s = terzine sulla battuta) = 2 s.
-- Corpo: 15 inquadrature da 15 fotogrammi (1 battuta = 0,5 s) = 7,5 s.
-- Chiusura: 1 inquadratura da 30 fotogrammi (2 battute) = 1 s, uguale alla prima.
-- Totale 10,5 s, 22 inquadrature, circa 13 luoghi diversi (gli altri sono ripetizioni con un'altra camera).
+## 2. Adattamento: tagli a tempo della canzone
+- Canzone scelta dall'utente (aggiunta poi nell'app social). Il riferimento misurato va a **104 BPM**:
+  1 battuta = 0,577 s = 17,3 fotogrammi. Se la canzone ha un altro BPM basta cambiare `"bpm"` nel JSON.
+- Le scene si scrivono in battute (`"beats"`); il motore aggancia ogni taglio al fotogramma più vicino
+  alla battuta vera (errore massimo ±16 ms, mezzo fotogramma), senza deriva.
+- Raffica iniziale: 6 inquadrature da mezza battuta (0,29 s) = 3 battute.
+- Corpo: 15 inquadrature da 1 battuta (0,58 s) = 15 battute.
+- Chiusura: 2 battute (1,15 s), identica alla prima inquadratura, per il loop.
+- Totale 20 battute = 11,5 s, 22 inquadrature (circa 13-16 luoghi, il resto ripetizioni con un'altra camera).
 - Ogni inquadratura: micro-dolly o parallasse laterale (mai ferma), 2-3 animazioni di vita.
-- Grafica: solo la frase in alto (font pixel sans, corsivo finto con i puntini) + firma @8bititaly.
-  Niente HUD, banner o badge: è un video "atmosfera".
-- Audio: chiptune originale, più morbida e nostalgica (mandolino a onda quadra, arpeggi), stacchi sui tagli.
+- Grafica: solo la frase in alto + firma @8bititaly. Niente HUD, banner o badge.
+- Audio dell'MP4: due versioni. Quella da pubblicare è muta (la canzone la aggiunge l'utente nell'app);
+  quella di controllo ha un clic su ogni battuta (`"audio": "click"`) per verificare i tagli.
+- In pubblicazione: scegliere l'inizio del pezzo di canzone su un colpo forte (battere). Se l'attacco
+  cade in mezzo, si sposta tutto il montaggio con `"beat_offset"` (secondi).
 
 ## 3. Scenari proposti (scegline 12-14)
 Ogni scena ha: luogo, momento di vita, luce, i tre piani, le animazioni e la camera.
@@ -115,31 +121,31 @@ I mezzi e gli oggetti sono disegni originali "in stile anni '60", senza loghi n�
 - **D4. Matera all'ora blu**: i Sassi illuminati come un presepe.
 - **D5. Fontana di Trevi all'alba, vuota**: una moneta che vola.
 
-## 4. Sequenza proposta (10,5 s, 22 inquadrature)
-| # | tempo | durata | scena | camera |
-|---|---|---|---|---|
-| 1 | 0,00 | 10 f | B1 Positano (con la frase) | dolly verso il mare |
-| 2 | 0,33 | 10 f | A1 scooter a Trastevere | carrellata laterale |
-| 3 | 0,67 | 10 f | D1 gondola a Venezia | parallasse lenta |
-| 4 | 1,00 | 10 f | C2 Dolomiti, escursionisti | dolly avanti |
-| 5 | 1,33 | 10 f | B4 tuffo a Polignano | tilt |
-| 6 | 1,67 | 10 f | D2 Firenze dal Piazzale | orbita |
-| 7 | 2,00 | 15 f | A3 Napoli, paniere | tilt giù |
-| 8 | 2,50 | 15 f | C1 Val d'Orcia nella nebbia | parallasse |
-| 9 | 3,00 | 15 f | A1 scooter (seconda volta, altra angolazione) | carrellata |
-| 10 | 3,50 | 15 f | B3 Manarola all'ora blu | dolly |
-| 11 | 4,00 | 15 f | A5 aperitivo e brindisi | dolly in |
-| 12 | 4,50 | 15 f | B6 lago di Como, motoscafo | parallasse |
-| 13 | 5,00 | 15 f | C3 Etna e Taormina | pull-back |
-| 14 | 5,50 | 15 f | B4 tuffo (seconda volta, lo spruzzo) | tilt |
-| 15 | 6,00 | 15 f | A2 Colosseo all'alba | dolly |
-| 16 | 6,50 | 15 f | B5 sott'acqua in Sardegna | deriva |
-| 17 | 7,00 | 15 f | C4 trulli e gatto | dolly |
-| 18 | 7,50 | 15 f | B2 tornanti in Costiera | carrellata |
-| 19 | 8,00 | 15 f | D1 gondola (seconda volta) | parallasse |
-| 20 | 8,50 | 15 f | A4 Navona all'ora blu | orbita |
-| 21 | 9,00 | 15 f | C2 Dolomiti in enrosadira | pull-back |
-| 22 | 9,50 | 30 f | B1 Positano, identica alla #1 | dolly, poi loop |
+## 4. Sequenza proposta (104 BPM, 20 battute = 11,5 s, 22 inquadrature)
+| # | battuta | tempo | durata | scena | camera |
+|---|---|---|---|---|---|
+| 1 | 0 | 0.00 s | 0.5 batt. | B1 Positano (con la frase) | dolly verso il mare |
+| 2 | 0.5 | 0.29 s | 0.5 batt. | A1 scooter a Trastevere | carrellata laterale |
+| 3 | 1 | 0.58 s | 0.5 batt. | D1 gondola a Venezia | parallasse lenta |
+| 4 | 1.5 | 0.87 s | 0.5 batt. | C2 Dolomiti, escursionisti | dolly avanti |
+| 5 | 2 | 1.15 s | 0.5 batt. | B4 tuffo a Polignano | tilt |
+| 6 | 2.5 | 1.44 s | 0.5 batt. | D2 Firenze dal Piazzale | orbita |
+| 7 | 3 | 1.73 s | 1 batt. | A3 Napoli, paniere | tilt giù |
+| 8 | 4 | 2.31 s | 1 batt. | C1 Val d'Orcia nella nebbia | parallasse |
+| 9 | 5 | 2.88 s | 1 batt. | A1 scooter (altra angolazione) | carrellata |
+| 10 | 6 | 3.46 s | 1 batt. | B3 Manarola all'ora blu | dolly |
+| 11 | 7 | 4.04 s | 1 batt. | A5 aperitivo e brindisi | dolly in |
+| 12 | 8 | 4.62 s | 1 batt. | B6 lago di Como, motoscafo | parallasse |
+| 13 | 9 | 5.19 s | 1 batt. | C3 Etna e Taormina | pull-back |
+| 14 | 10 | 5.77 s | 1 batt. | B4 tuffo (lo spruzzo) | tilt |
+| 15 | 11 | 6.35 s | 1 batt. | A2 Colosseo all'alba | dolly |
+| 16 | 12 | 6.92 s | 1 batt. | B5 sott'acqua in Sardegna | deriva |
+| 17 | 13 | 7.50 s | 1 batt. | C4 trulli e gatto | dolly |
+| 18 | 14 | 8.08 s | 1 batt. | B2 tornanti in Costiera | carrellata |
+| 19 | 15 | 8.65 s | 1 batt. | D1 gondola (seconda volta) | parallasse |
+| 20 | 16 | 9.23 s | 1 batt. | A4 Navona all'ora blu | orbita |
+| 21 | 17 | 9.81 s | 1 batt. | C2 Dolomiti in enrosadira | pull-back |
+| 22 | 18 | 10.38 s | 2 batt. | B1 Positano, identica alla #1 | dolly, poi loop |
 
 ## 5. Note di produzione
 - Scene uniche in questa sequenza: 16. Per restare veloci possiamo partire da 12 (le ⭐ più A2, A5, B3, C3).

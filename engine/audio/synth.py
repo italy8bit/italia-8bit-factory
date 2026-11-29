@@ -313,6 +313,19 @@ def mix_safe(duration: float, cues: list, path: Path, rms_db: float = -15.0, tar
     return data, p
 
 
+def click_track(duration: float, bpm: float, offset: float = 0.0) -> np.ndarray:
+    """Clic su ogni battuta (più acuto ogni 4): serve solo a controllare il montaggio."""
+    buf = np.zeros((int(duration * SR), 2))
+    beat = 60.0 / bpm
+    k = 0
+    while offset + k * beat < duration:
+        f = 1760.0 if k % 4 == 0 else 1100.0
+        s = sine(np.full(int(0.04 * SR), f), 0.04) * env(int(0.04 * SR), 0.001, 0.035, 0.0, 0.004)
+        add(buf, s, offset + k * beat, 0.5)
+        k += 1
+    return np.clip(buf, -1, 1)
+
+
 def write_wav(path: str | Path, data: np.ndarray) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
