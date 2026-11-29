@@ -378,9 +378,26 @@ export function createWolfSDF(opts = {}) {
       // lembo lungo che scende a punta, aperto a V
       flat([[-0.032, 0], [0.032, 0], [0.024, -0.12], [0, -0.175], [-0.024, -0.12]], sd * 0.03, 0.81, kz - 0.006, sd * 0.42);
     }
-    const bk = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.14, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0, -0.15)])),
-      new THREE.MeshToonMaterial({ color: new THREE.Color('#c62a24'), side: THREE.DoubleSide }));
-    bk.position.set(0, 0.86, -0.135); bk.rotation.set(-0.15, Math.PI, 0); attach(bk, 'chest');
+    // triangolo dietro: stoffa che si appoggia sulla nuca e sulla schiena (segue la superficie, punta in basso)
+    const back = (x, y) => {
+      let z = -0.6;
+      for (let i = 0; i < 90; i++) { const d = sdf(x, y, z)[0]; if (d < 0.0005) break; z += Math.max(d, 0.002); }
+      const gr = g(x, y, z), L = Math.hypot(...gr) || 1;
+      return [x + gr[0] / L * 0.012, y + gr[1] / L * 0.012, z + gr[2] / L * 0.012];
+    };
+    const N = 10, bp = [], bi = [];
+    for (let j = 0; j <= N; j++) {
+      const t = j / N, y = 0.875 - 0.17 * t, hw = 0.155 * (1 - t) + 0.004;
+      for (let i = 0; i <= N; i++) bp.push(...back(-hw + 2 * hw * i / N, y));
+    }
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1;
+      bi.push(a, c, b, b, c, d);
+    }
+    const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(bp, 3)); bg.setIndex(bi);
+    const bgn = bg.toNonIndexed(); bgn.computeVertexNormals();
+    const bk = new THREE.Mesh(bgn, new THREE.MeshToonMaterial({ color: new THREE.Color('#c62a24'), side: THREE.DoubleSide }));
+    attach(bk, 'chest');
   }
   root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   // posa: {osso: [rx, ry, rz]} in radianti (gli altri tornano a zero)

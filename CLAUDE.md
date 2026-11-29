@@ -191,4 +191,5 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Zampe APERTE (palmo piatto, quattro dita unite, pollice): mai un dito solo teso, perché a braccio alzato sembra
   un gesto volgare. Bandana a fiocco (nodo, due ali corte, due lembi a punta a V, triangolo dietro).
   Orecchie meno schiacciate e ciuffi all'indietro per la sagoma di profilo.
+  Il triangolo dietro della bandana è una stoffa che segue la superficie della schiena (`back(x, y)`), non un piano.
 - Bordo scuro esterno attorno alla figura su fondo bianco: `tests/wolf_sheet.border`, 2 px nativi (3 era troppo).
