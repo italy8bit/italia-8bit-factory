@@ -17,6 +17,7 @@ Ogni scena nel JSON può avere:
   gauge    from, to (0..1), label ("{v}°C" con v da vmin a vmax), vmin, vmax, at [x,y] schermo, dur
   hud      label, counter       sovrascrive l'HUD per la durata
   sfx      sound                solo suono (nessuna grafica)
+  title    text ('riga1|riga2', *chiave*), y, dur   titolo grande pop-up
 "at" può anche essere il nome di un punto di aggancio del mondo 3D (la scena espone anchor(nome, t)).
 "sound" su qualunque evento sostituisce il suono predefinito del tipo. "subtitle" può essere una lista.
 Il motore non contiene nulla di specifico di un singolo video.
@@ -127,6 +128,8 @@ class Overlay:
             has_badge = any(e["type"] == "badge" for e in self._events)
             C.banner(frame, ev["text"], ev.get("y", 32), min(1.0, p / 1.0), out,
                      D.KEY_COLORS.get(ev.get("key", "coral")), shift=14 if has_badge else 0)
+        elif kind == "title":
+            C.title_card(frame, ev["text"], ev.get("y", 90), p, out, D.KEY_COLORS.get(ev.get("key", "gold")))
         elif kind == "caption":
             D.text(frame, 135, ev.get("y", 120), ev["text"], D.WHITE, "sans", ev.get("scale", 1), align="center")
         elif kind == "badge":

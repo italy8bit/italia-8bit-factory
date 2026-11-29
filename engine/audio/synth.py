@@ -291,6 +291,7 @@ CUE_SOUNDS = {
     "pour": [("pour", 0.0)],
     "label": [("pop", 0.0), ("ping", 0.06)],
     "swish": [("swish", 0.0)],
+    "title": [("swish", -0.05), ("pop", 0.1), ("pop", 0.27), ("pop", 0.45), ("ping", 0.5)],
 }
 
 

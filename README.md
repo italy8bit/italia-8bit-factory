@@ -54,11 +54,11 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 
 ## Video: How Italians make coffee (mondo 3D con il lupo)
 ```bash
-python3 render.py videos/coffee.json      # circa 2 minuti e mezzo
+python3 render.py videos/coffee.json      # circa 2 minuti e mezzo (31 s, tutto in inglese)
 ```
 Un solo mondo 3D continuo (cucina anni '80-'90 + balcone sui tetti, mattino), camera che non taglia mai,
 lupo mascotte 3D con bandana rossa, moka a raggi X, rallentatore 64x, loop perfetto. Risultati in `output/`:
-- `how_italians_make_coffee.mp4`: video finale 30 s con musica, effetti e voce **segnaposto 8-bit** (sillabe a tempo).
+- `how_italians_make_coffee.mp4`: video finale 31 s (titolo pop-up HOW ITALIANS DRINK COFFEE, sottotitoli in inglese) con musica, effetti e voce **segnaposto 8-bit** (sillabe a tempo).
 - `how_italians_make_coffee_novoice.mp4`: stesso video, musica già abbassata dove parla il lupo: qui va la voce vera.
 - `how_italians_make_coffee_voice.srt`: copione inglese con i tempi esatti, per registrare o generare la voce a tempo.
 - `_contact.png` (un fotogramma al secondo), `_loop.png`, `_frame0.png`, `_caption.txt`.

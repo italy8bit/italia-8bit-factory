@@ -608,7 +608,9 @@ export async function create(spec, { THREE: _T, W, H }) {
   const prev = { t: -1, flap: 0, tail: 0, rootRy: 0 };
   const v3 = new THREE.Vector3();
 
-  function update(t, tau) {
+  const OFF = spec.offset || 0;                   // secondi in più all'inizio (gancio più lungo): la regia parte dopo
+  function update(tAbs, tau) {
+    const t = Math.max(0, tAbs - OFF);
     // --- lupo: radice, corpo, camminata
     const [wx, wy, wz, wry] = wolfRoot(t);
     wolf.root.position.set(wx, wy, wz); wolf.root.rotation.y = wry;
@@ -636,7 +638,7 @@ export async function create(spec, { THREE: _T, W, H }) {
     wolf.head.rotation.set(0, hy * 0.5, 0);
     if (t > 0.62 && t < 0.9) wolf.head.rotation.z = 0.15 * Math.sin((t - 0.62) * 20) * (0.9 - t) / 0.28;
     // --- viso
-    const [jaw, width, round] = mouthAt(lines, t);
+    const [jaw, width, round] = mouthAt(lines, tAbs);
     const brow = track(browKeys, t);
     const [oL, oR] = eyesAt(t, tau);
     const sip = t > 28.38 && t < 28.7;
@@ -778,11 +780,11 @@ export async function create(spec, { THREE: _T, W, H }) {
     dustGeo.attributes.position.needsUpdate = true;
 
     // --- camera (+ colpo sul battito: il campo si stringe di 1,5° e rientra in 0,35 s)
-    const c = camAt(t);
+    const c = camAt(tAbs);
     let fovKick = 0;
-    for (const p of punches) if (t >= p && t < p + 0.4) fovKick = Math.max(fovKick, 1.5 * (1 - (t - p) / 0.4) ** 2);
+    for (const p of punches) if (tAbs >= p && tAbs < p + 0.4) fovKick = Math.max(fovKick, 1.5 * (1 - (tAbs - p) / 0.4) ** 2);
     const TT = spec.loopT || 30, w0 = 2 * Math.PI / TT;     // deriva periodica: identica a inizio e fine del loop
-    const drift = [0.006 * Math.sin(t * w0 * 4), 0.004 * Math.sin(t * w0 * 6 + 1), 0];
+    const drift = [0.006 * Math.sin(tAbs * w0 * 4), 0.004 * Math.sin(tAbs * w0 * 6 + 1), 0];
     camera.position.set(c.eye[0] + drift[0], c.eye[1] + drift[1], c.eye[2]);
     camera.up.set(Math.sin(c.roll), Math.cos(c.roll), 0);
     camera.lookAt(c.target[0] + drift[0] * 0.5, c.target[1], c.target[2]);

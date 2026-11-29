@@ -326,3 +326,45 @@ def subtitle(frame, s: str, p: float = 1.0, key_color=None, y: int = 398, scale:
         lw = D.line_width(ln, "sans", scale)
         D.rich_line(frame, W // 2 - lw // 2, y + 4 + i * lh, vis, D.CREAM, key_color, "sans", scale,
                     shadow=False)
+
+
+# ---------------------------------------------------------------------------
+# Titolo grande pop-up (prima scena)
+# ---------------------------------------------------------------------------
+
+def title_card(frame, text: str, y: int, p: float, out: float = 0.0, key_color=None) -> None:
+    """Titolo in caratteri pixel pesanti, una riga dopo l'altra ('|' va a capo, *parola* in oro).
+    Ogni riga entra con un pop (ease-out-back, ingrandimento nearest) ed esce verso l'alto.
+    La riga più corta viene scritta più grande: il blocco resta largo quanto lo schermo."""
+    if p <= 0 or out >= 1:
+        return
+    key_color = D.GOLD if key_color is None else key_color
+    rows = text.split("|")
+    yy = y
+    for i, row in enumerate(rows):
+        toks = D.tokens(row)
+        plain = " ".join("".join(seg for seg, _ in w) for w in toks)
+        key = any(k for w in toks for _, k in w)
+        on, _ = F.render_mask(plain, "serif", 1)
+        scale = max(1, min(3, (W - 24) // max(on.shape[1], 1)))
+        on = np.repeat(np.repeat(on, scale, 0), scale, 1)
+        h, w = on.shape
+        q = (p - i * 0.35) / 0.9                          # ingresso a cascata (in battute)
+        if q > 0:
+            k = D.ease_out_back(min(1.0, q)) * (1 - D.ease_out(min(1.0, out)))
+            if k > 0.05:
+                hh, ww = max(1, int(round(h * k))), max(1, int(round(w * k)))
+                iy = (np.arange(hh) * h / hh).astype(int)
+                ix = (np.arange(ww) * w / ww).astype(int)
+                m = on[iy][:, ix]
+                x0, y0 = W // 2 - ww // 2, yy + h // 2 - hh // 2 - int(30 * D.ease_out(min(1.0, out)))
+                t3 = max(1, scale // 2 + 1)
+                D.blit(frame, D.dilate(m, t3 + 1), x0 - t3 - 1, y0 - t3 + 2, D.PLUM_D)     # ombra
+                D.blit(frame, D.dilate(m, t3 + 1), x0 - t3 - 1, y0 - t3 - 1, D.INK)       # contorno spesso
+                D.blit(frame, D.dilate(m, 1), x0 - 1, y0 - 1, D.WHITE)                    # filo bianco
+                col = key_color if key else D.CREAM
+                D.blit(frame, m, x0, y0, col)
+                lower = m.copy()
+                lower[: hh * 3 // 5] = False                                            # banda in basso più scura
+                D.blit(frame, lower, x0, y0, D.CORAL if key else D.CREAM_D)
+        yy += h + 8

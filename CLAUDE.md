@@ -141,3 +141,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Voce: `synth.chip_voice` (segnaposto 8-bit) o `"voice_file"`; ducking della musica sulle battute (`synth.duck_env`).
 - Prova veloce: `python3 -m tests.still_world videos/coffee.json 0,6.5,18 output/x.png`.
 - Controlli fatti: loop 0 pixel, ffprobe 1080x1920 30 fps h264 yuv420p AAC 48 kHz, RMS -15 dB, picco -2,1 dB.
+- Versione attuale tutta in **inglese** (sottotitoli, etichette, voce "perfect"). Gancio allungato di 1 s con
+  `world3d.offset`: la regia del luogo usa t - offset, camera/voce/rallentatore nel JSON sono in tempo assoluto.
+- Evento `"title"` (`components.title_card`): titolo grande pixel bold pop-up, righe con `|`, parola chiave in oro.
