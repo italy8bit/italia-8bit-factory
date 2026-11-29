@@ -36,6 +36,9 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
     scintille, ellisse tratteggiata, contatore LCD, firma, sottotitoli (2x, zona y 398-460).
   - `gfx/overlay.py`: legge `subtitle` ed `events` di ogni scena (tempi in battute: 1 battuta = 15 fotogrammi)
     e disegna tutto sopra la scena; `cues()` fornisce i tempi degli effetti sonori.
+  - `audio/synth.py`: musica chiptune originale 120 BPM (basso 55-65 Hz su ogni battuta, melodia quadra
+    400-1100 Hz), effetti (pop, click, tick, ping, whoosh, boom, riser, swish), tape-stop, mix a -15 dB RMS.
+    `render.py` genera l'audio da solo dagli eventi (`Overlay.cues()`); `"audio": false` nel JSON lo spegne.
 - `scenes/`: un modulo per builder di scena; espone `build(params, camera)` che restituisce
   un oggetto con `frame(t) -> ndarray (480, 270, 3) uint8`.
   - `kitchen.py`: la cucina condivisa da tutte le scene del video pizza (cielo/borgo z=60, muro z=14,
@@ -60,6 +63,11 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
   barra a segmenti = avanzamento del video, contatore LCD = tempo (o `hud.counter`).
 - Banner sotto l'HUD (y 32), firma `@8bititaly` in basso a sinistra (y 465), sottotitoli sopra la firma.
 - Posizioni `at` degli eventi in coordinate del piano medio: seguono la camera.
+
+## Audio
+- Picchi: il WAV esce a circa -3 dBFS perché la codifica AAC alza i picchi; misurato sull'MP4 resta sotto -1,5 dBFS.
+- Micro-dissolvenze di 20 ms all'inizio e alla fine (senza, l'AAC "spara" un picco sopra 0 dB).
+- Controllo: `ffmpeg -i output/<nome>.mp4 -af astats -f null -` (RMS circa -15 dB, picco circa -1,5/-2 dB).
 
 ## Comandi
 ```bash

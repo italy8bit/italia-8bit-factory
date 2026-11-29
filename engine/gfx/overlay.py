@@ -158,11 +158,15 @@ class Overlay:
         out = []
         for t0, dur, scene, sspec in self.timeline:
             for ev in sspec.get("events", []):
-                out.append(Cue(t0 + ev.get("beat", 0) * self.beat, ev["type"]))
+                start = t0 + ev.get("beat", 0) * self.beat
+                out.append(Cue(start, ev["type"]))
+                if ev["type"] == "counter":                     # un tick a ogni cambio di valore
+                    for k in range(1, len(ev["values"])):
+                        out.append(Cue(start + k * ev.get("every", 1) * self.beat, "tick"))
             cam = getattr(scene, "camera", None)
             if cam is not None:
                 for m in cam.moves:
-                    if m.field == "pan_x" and m.ease == "inCubic" or m.dur <= 0.5:
+                    if m.kind == "whip":
                         out.append(Cue(t0 + m.start, "whoosh"))
                 prev = None
                 for kt, ks in cam.speed_keys:

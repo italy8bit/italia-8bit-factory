@@ -14,6 +14,7 @@ from pathlib import Path
 
 import scenes
 from engine.contact import contact_sheet
+from engine.audio import synth
 from engine.envcheck import check
 from engine.gfx.overlay import Overlay
 from engine.stabilize import Deflicker
@@ -44,9 +45,16 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
     timeline, total = build_timeline(spec)
     n = int(round(total * fps))
     out = out_dir / f"{spec['name']}.mp4"
-    writer = VideoWriter(out, fps=fps, audio=spec.get("audio_file"), duration=n / fps)
-    stab = Deflicker()
     overlay = Overlay(spec, timeline, fps) if spec.get("graphics", True) else None
+    audio_file = spec.get("audio_file")
+    if audio_file is None and spec.get("audio", True):
+        cues = [(c.t, c.kind) for c in (Overlay(spec, timeline, fps).cues())]
+        data = synth.mix(n / fps, cues)
+        audio_file = synth.write_wav(out_dir / "tmp" / f"{spec['name']}.wav", data)
+        rms, peak = synth.levels(data)
+        print(f"  audio: {len(cues)} effetti, RMS {rms:.1f} dB, picco {peak:.1f} dBFS")
+    writer = VideoWriter(out, fps=fps, audio=audio_file, duration=n / fps)
+    stab = Deflicker()
     key_times = {int(round(k * fps)) for k in _frange(0, total, contact_every)} | {n - 1}
     keys, written = [], 0
     started = time.time()

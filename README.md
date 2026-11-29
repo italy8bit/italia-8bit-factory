@@ -26,7 +26,9 @@ Python 3, numpy, Pillow, ffmpeg. Per controllare: `python3 -m engine.envcheck`
   `python3 render.py videos/pizza_scena1.json` crea `output/pizza_scena1.mp4`
 - Fase 4 (grafica: HUD, banner, badge, etichette, effetti, sottotitoli, firma): fatta.
   Prova di tutti gli elementi: `python3 render.py videos/test_gfx.json`
-- Prossime: Fase 5 (audio), Fasi 6-7 (altre scene e video completo)
+- Fase 5 (audio: musica chiptune originale ed effetti sonori generati in codice): fatta.
+  La musica e gli effetti si creano da soli a ogni render, agganciati agli eventi grafici.
+- Prossime: Fasi 6-7 (altre scene e video completo)
 
 ## Come si scrivono testi ed effetti
 Nel file JSON, ogni scena ha `"subtitle"` (la parola chiave va tra asterischi, es. `"*250°C*"`)

@@ -60,6 +60,7 @@ class Move:
     v0: float
     v1: float
     ease: str
+    kind: str = ""
 
     def value(self, t: float) -> float:
         if t <= self.start:
@@ -96,7 +97,7 @@ class Camera:
         for m in spec.get("moves", []):
             fld, ease = MOVE_FIELDS[m["type"]]
             moves.append(Move(fld, float(m.get("start", 0)), float(m.get("dur", 1)),
-                              float(m.get("from", 0)), float(m["to"]), m.get("ease", ease)))
+                              float(m.get("from", 0)), float(m["to"]), m.get("ease", ease), m["type"]))
         speed = [(float(k["t"]), float(k["speed"])) for k in spec.get("speed", [{"t": 0, "speed": 1}])]
         return cls(moves, tuple(spec.get("focus", (135, 240))), float(spec.get("subject_z", Z_REF)),
                    sorted(speed), fps)
