@@ -67,7 +67,19 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 ## Audio
 - Picchi: il WAV esce a circa -3 dBFS perché la codifica AAC alza i picchi; misurato sull'MP4 resta sotto -1,5 dBFS.
 - Micro-dissolvenze di 20 ms all'inizio e alla fine (senza, l'AAC "spara" un picco sopra 0 dB).
-- Controllo: `ffmpeg -i output/<nome>.mp4 -af astats -f null -` (RMS circa -15 dB, picco circa -1,5/-2 dB).
+- `mix_safe()` codifica in AAC, misura il picco reale e abbassa il limitatore finché resta sotto -1,5 dBFS.
+- Controllo: `ffmpeg -i output/<nome>.mp4 -af astats -f null -` (RMS circa -15 dB, picco circa -2 dB).
+
+## Scene del video pizza (builder)
+`pizza_hook` (1, e 7 con `params.loop`), `pizza_ingredients` (2, vista dall'alto), `pizza_dough` (3, frigo a destra
+sotto il piano, time ramping), `pizza_sauce` (4, mozzarella a x 436), `pizza_oven` (5, forno a raggi X),
+`pizza_finale` (6, pull-back). Il forno sta sotto il piano (x 60-240) in tutte le scene frontali.
+Ogni scena entra con un whip-pan da -320 e la 1 e la 6 escono con un whip-pan a +320.
+
+## Loop
+La scena 7 usa `tau_end = 0` (animazioni identiche al fotogramma 0) e la camera finisce nello stato iniziale
+della scena 1: `render.py` stampa i pixel diversi tra primo e ultimo fotogramma (deve essere 0).
+Il sottotitolo della scena 1 parte dalla battuta 1 e quello della 7 finisce prima: così anche la grafica coincide.
 
 ## Comandi
 ```bash
@@ -75,6 +87,8 @@ python3 -m engine.envcheck            # controllo ambiente
 python3 render.py videos/test_card.json
 python3 render.py videos/test_layers.json   # prova camera e parallasse
 python3 render.py videos/pizza_scena1.json  # scena 1 pizza (riferimento)
+python3 render.py videos/pizza_margherita.json   # video completo (40 s, 7 scene)
+python3 -m tests.checklist videos/pizza_margherita.json   # checklist di qualità (sezione 7)
 python3 render.py videos/test_gfx.json      # prova di tutti i componenti grafici
 python3 -m tests.test_jitter pizza_hook test_layers   # test pixel stabili
 ```

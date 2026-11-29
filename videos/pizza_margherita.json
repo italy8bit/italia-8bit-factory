@@ -1,0 +1,90 @@
+{
+  "name": "pizza_margherita",
+  "title": "Pizza Margherita at home",
+  "lang": "en",
+  "subtitles": "it",
+  "voice": false,
+  "handle": "@8bititaly",
+  "caption": "Pizzeria quality in a home oven 🍕 Basil before or after baking? Argue below. #pizza #italianfood #8bititaly",
+  "contact_every": 1.5,
+  "scenes": [
+    {
+      "builder": "pizza_hook", "duration": 3.0,
+      "camera": {
+        "focus": [128, 300], "subject_z": 10,
+        "moves": [
+          {"type": "dolly", "start": 0.0, "dur": 2.6, "to": 0.9, "ease": "inOutSine"},
+          {"type": "orbit", "start": 0.0, "dur": 2.6, "from": -5, "to": 5, "ease": "inOutSine"},
+          {"type": "whip", "start": 2.6, "dur": 0.4, "to": 320, "ease": "inCubic"}
+        ]},
+      "subtitle": {"text": "5 ingredienti. *250°C*. 8 minuti.", "beat": 1},
+      "events": [
+        {"type": "banner", "beat": 0, "dur": 5, "text": "PIZZA *MARGHERITA*|AT HOME"},
+        {"type": "pop", "beat": 2, "text": "POP!", "at": [128, 312]},
+        {"type": "dashed", "beat": 2, "dur": 3, "at": [128, 316], "r": [80, 36]}
+      ]
+    },
+    {
+      "builder": "pizza_ingredients", "duration": 4.0,
+      "subtitle": {"text": "Entra tutto in una sola *busta della spesa*.", "beat": 1},
+      "events": [
+        {"type": "banner", "beat": 0, "dur": 7, "text": "*SUPERMARKET* ONLY", "key": "blue"},
+        {"type": "callout", "beat": 1, "dur": 6, "text": "FLOUR 00", "at": [66, 150], "z": 8.5, "box": [10, 200], "tab": "gold"},
+        {"type": "callout", "beat": 2, "dur": 5, "text": "YEAST", "at": [216, 112], "z": 8.5, "box": [148, 78], "tab": "coral"},
+        {"type": "callout", "beat": 3, "dur": 4, "text": "PASSATA", "at": [216, 222], "z": 8.5, "box": [186, 258], "tab": "red"},
+        {"type": "callout", "beat": 4, "dur": 3, "text": "MOZZARELLA", "at": [69, 309], "z": 8.5, "box": [8, 352], "tab": "blue"},
+        {"type": "callout", "beat": 5, "dur": 2, "text": "BASIL", "at": [151, 336], "z": 8.5, "box": [118, 364], "tab": "teal"}
+      ]
+    },
+    {
+      "builder": "pizza_dough", "duration": 8.0,
+      "subtitle": {"text": "Impasta, riposa e lascia *raddoppiare*.", "beat": 1},
+      "events": [
+        {"type": "badge", "beat": 0, "dur": 15, "number": "1"},
+        {"type": "banner", "beat": 0, "dur": 9, "text": "THE *DOUGH*"},
+        {"type": "counter", "beat": 1, "dur": 6, "every": 1.5, "values": ["500 g", "325 ml", "10 g", "2 g"], "x": 135, "y": 64},
+        {"type": "dashed", "beat": 10, "dur": 5, "at": [390, 532], "r": [50, 30]},
+        {"type": "pop", "beat": 15, "text": "x2", "at": [390, 520], "color": "gold"}
+      ]
+    },
+    {
+      "builder": "pizza_sauce", "duration": 6.0,
+      "subtitle": {"text": "Mozzarella bagnata, pizza *molle*.", "beat": 7},
+      "events": [
+        {"type": "badge", "beat": 0, "dur": 11, "number": "2"},
+        {"type": "banner", "beat": 0, "dur": 11, "text": "SAUCE & *CHEESE*"},
+        {"type": "callout", "beat": 7, "dur": 4, "text": "DRY THE MOZZARELLA!", "at": [436, 318], "box": [30, 236], "tab": "coral"},
+        {"type": "pop", "beat": 7, "text": "CLICK!", "at": [436, 316], "color": "coral", "offset": [0, -40]}
+      ]
+    },
+    {
+      "builder": "pizza_oven", "duration": 8.0,
+      "subtitle": {"text": "Preriscalda la teglia per *un'ora*.", "beat": 1},
+      "events": [
+        {"type": "badge", "beat": 0, "dur": 15, "number": "3"},
+        {"type": "banner", "beat": 0, "dur": 15, "text": "FULL *HEAT*"},
+        {"type": "gauge", "beat": 1, "dur": 8, "from": 0, "to": 1, "label": "{v}°C", "vmin": 0, "vmax": 250, "pos": [226, 104]},
+        {"type": "counter", "beat": 2, "dur": 13, "values": ["8:00"], "x": 52, "y": 80},
+        {"type": "callout", "beat": 4, "dur": 7, "text": "PREHEAT THE TRAY", "at": [150, 500], "z": 10.8, "box": [96, 186], "tab": "coral"},
+        {"type": "rings", "beat": 8, "dur": 7, "at": [150, 500], "z": 10.8}
+      ]
+    },
+    {
+      "builder": "pizza_finale", "duration": 7.0,
+      "subtitle": {"text": "Il tuo forno *può farcela*.", "beat": 2},
+      "events": [
+        {"type": "banner", "beat": 1, "dur": 11, "text": "NO *PIZZERIA*|NEEDED"},
+        {"type": "counter", "beat": 2, "dur": 9, "every": 1, "values": ["0:30", "1:00", "2:00", "4:00", "6:00", "8:00"], "x": 135, "y": 88},
+        {"type": "pop", "beat": 6, "text": "x2", "at": [128, 300]},
+        {"type": "pop", "beat": 9, "text": "x4", "at": [128, 300], "color": "coral"},
+        {"type": "burst", "beat": 11, "at": [128, 300]}
+      ]
+    },
+    {
+      "builder": "pizza_hook", "duration": 4.0,
+      "params": {"loop": true},
+      "subtitle": {"text": "Basilico prima o *dopo* la cottura?", "beat": 1, "dur": 5},
+      "events": []
+    }
+  ]
+}

@@ -241,7 +241,7 @@ def tape_stop(buf: np.ndarray, t: float, dur: float = 0.6) -> None:
 # Mix finale
 # ---------------------------------------------------------------------------
 
-def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -2.0) -> np.ndarray:
+def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.2) -> np.ndarray:
     """cues: lista di (tempo, tipo). Restituisce stereo float -1..1."""
     mus = music(duration)
     slow_spans = []
@@ -284,6 +284,33 @@ def band_limit(x: np.ndarray, cutoff: float) -> np.ndarray:
     f = np.fft.rfftfreq(x.shape[0], 1 / SR)
     g = 1 / np.sqrt(1 + (f / cutoff) ** 8)
     return np.fft.irfft(X * g[:, None], n=x.shape[0], axis=0)
+
+
+def aac_peak(wav: Path) -> float:
+    """Picco (dBFS) dopo codifica AAC 192k e decodifica: quello che sentirà davvero chi guarda."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        m4a = Path(td) / "a.m4a"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                        str(m4a)], check=True)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(m4a), "-f", "f32le", "-ac", "2", "-ar", "48000", "-"],
+                             capture_output=True, check=True).stdout
+    d = np.frombuffer(raw, np.float32)
+    return 20 * math.log10(np.abs(d).max() + 1e-12)
+
+
+def mix_safe(duration: float, cues: list, path: Path, rms_db: float = -15.0, target_peak: float = -1.5):
+    """Mix + verifica del picco dopo l'AAC; se serve, abbassa il limitatore e rifà (max 4 volte)."""
+    peak_db = -3.2
+    for _ in range(4):
+        data = mix(duration, cues, rms_db, peak_db)
+        write_wav(path, data)
+        p = aac_peak(path)
+        if p <= target_peak:
+            break
+        peak_db -= (p - target_peak) + 0.3
+    return data, p
 
 
 def write_wav(path: str | Path, data: np.ndarray) -> Path:

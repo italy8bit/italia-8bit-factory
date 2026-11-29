@@ -50,23 +50,30 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
     audio_file = spec.get("audio_file")
     if audio_file is None and spec.get("audio", True):
         cues = [(c.t, c.kind) for c in (Overlay(spec, timeline, fps).cues())]
-        data = synth.mix(n / fps, cues)
-        audio_file = synth.write_wav(out_dir / "tmp" / f"{spec['name']}.wav", data)
+        audio_file = out_dir / "tmp" / f"{spec['name']}.wav"
+        data, aac_peak = synth.mix_safe(n / fps, cues, audio_file)
         rms, peak = synth.levels(data)
-        print(f"  audio: {len(cues)} effetti, RMS {rms:.1f} dB, picco {peak:.1f} dBFS")
+        print(f"  audio: {len(cues)} effetti, RMS {rms:.1f} dB, picco {peak:.1f} dBFS (dopo AAC {aac_peak:.1f})")
     writer = VideoWriter(out, fps=fps, audio=audio_file, duration=n / fps)
     stab = Deflicker()
     key_times = {int(round(k * fps)) for k in _frange(0, total, contact_every)} | {n - 1}
     keys, written = [], 0
+    ends = {}                                   # primo/ultimo fotogramma (per il controllo del loop)
     started = time.time()
 
     def emit(fr):
         nonlocal written
         if fr is None:
             return
+        if written == 0:
+            ends["scene_first"] = fr.copy()
+        ends["scene_last"] = fr.copy()
         if overlay is not None:
             fr = fr.copy()
             overlay.draw(fr, written / fps)
+        if written == 0:
+            ends["first"] = fr
+        ends["last"] = fr
         writer.write(fr)
         if written in key_times:
             keys.append((written / fps, fr))
@@ -91,7 +98,24 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
           f"(stabilizzati {stab.fixed} pixel isolati)")
     contact_sheet(keys, out_dir / f"{spec['name']}_contact.png", cols=min(len(keys), 6),
                   title=f"{spec['name']}  ({total:.1f}s)")
+    loop_report(spec, ends, out_dir)
     return out
+
+
+def loop_report(spec: dict, ends: dict, out_dir: Path) -> dict:
+    """Confronta primo e ultimo fotogramma: scena pura e con la grafica (HUD escluso)."""
+    import numpy as np
+    a, b = ends["scene_first"].astype(int), ends["scene_last"].astype(int)
+    scene_diff = int(np.any(a != b, axis=-1).sum())
+    fa, fb = ends["first"].astype(int), ends["last"].astype(int)
+    gfx_diff = int(np.any(fa[30:] != fb[30:], axis=-1).sum())
+    sheet = np.concatenate([ends["first"], ends["last"],
+                            (np.any(fa != fb, axis=-1)[..., None] * np.array([255, 60, 60])).astype(np.uint8)], 1)
+    Image.fromarray(sheet).resize((sheet.shape[1] * 2, sheet.shape[0] * 2), Image.NEAREST).save(
+        out_dir / f"{spec['name']}_loop.png")
+    print(f"  loop: pixel diversi tra primo e ultimo fotogramma = {scene_diff} (scena), "
+          f"{gfx_diff} (con grafica, HUD escluso)")
+    return {"scene": scene_diff, "graphics": gfx_diff}
 
 
 def upscale_png(frame, path: Path) -> None:

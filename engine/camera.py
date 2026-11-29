@@ -127,14 +127,16 @@ class Camera:
 
     def is_fast(self, t: float, limit: float = 2.0) -> bool:
         """True durante mosse veloci (whip-pan): lì lo stabilizzatore non interviene."""
-        a, b = self.state(t), self.state(t - 1.0 / self.fps)
-        return any(abs(a[k] - b[k]) > limit for k in ("pan_x", "pan_y", "truck_x", "truck_y", "orbit"))
+        a, b, n = self.state(t), self.state(t - 1.0 / self.fps), self.state(t + 1.0 / self.fps)
+        return any(abs(a[k] - b[k]) > limit or abs(n[k] - a[k]) > limit for k in ("pan_x", "pan_y", "truck_x", "truck_y", "orbit"))
 
     def screen_velocity_x(self, t: float) -> float:
         """Velocità orizzontale della panoramica in pixel/fotogramma (per il motion blur)."""
+        dt = 1.0 / self.fps
         a = self.state(t)["pan_x"]
-        b = self.state(t - 1.0 / self.fps)["pan_x"]
-        return a - b
+        back = a - self.state(t - dt)["pan_x"]
+        fwd = self.state(t + dt)["pan_x"] - a          # il primo fotogramma di un whip è già "mosso"
+        return back if abs(back) >= abs(fwd) else fwd
 
     # -- time ramping --------------------------------------------------------
     def tau(self, t: float) -> float:

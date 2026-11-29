@@ -7,7 +7,7 @@ Tutto è disegnato in codice: niente intelligenza artificiale per le immagini, n
 Un video è descritto da un file di testo in `videos/` (formato JSON). Per crearlo:
 
 ```bash
-python3 render.py videos/test_card.json
+python3 render.py videos/pizza_margherita.json
 ```
 
 Il risultato finisce in `output/`:
@@ -28,7 +28,16 @@ Python 3, numpy, Pillow, ffmpeg. Per controllare: `python3 -m engine.envcheck`
   Prova di tutti gli elementi: `python3 render.py videos/test_gfx.json`
 - Fase 5 (audio: musica chiptune originale ed effetti sonori generati in codice): fatta.
   La musica e gli effetti si creano da soli a ogni render, agganciati agli eventi grafici.
-- Prossime: Fasi 6-7 (altre scene e video completo)
+- Fase 6 (scene 2-7: ingredienti, impasto e frigo, salsa e mozzarella, forno a raggi X, finale, loop): fatta.
+- Fase 7 (video completo e controllo qualità): fatta.
+
+## Il primo video: Pizza Margherita
+```bash
+python3 render.py videos/pizza_margherita.json          # circa 1 minuto e mezzo
+python3 -m tests.checklist videos/pizza_margherita.json  # checklist di qualità
+```
+Risultati in `output/`: `pizza_margherita.mp4` (40 s), `_contact.png` (un fotogramma ogni 1,5 s),
+`_loop.png` (primo e ultimo fotogramma affiancati), `_caption.txt` (testo per il post).
 
 ## Come si scrivono testi ed effetti
 Nel file JSON, ogni scena ha `"subtitle"` (la parola chiave va tra asterischi, es. `"*250°C*"`)
