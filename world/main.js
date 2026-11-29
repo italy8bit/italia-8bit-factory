@@ -6,6 +6,9 @@ import { loadColors, PixelPipeline } from './lib/pixel.js';
 
 let renderer, pipe, place, W, H;
 
+// i colori scritti nel codice sono già quelli della palette: niente conversioni automatiche
+THREE.ColorManagement.enabled = false;
+
 window.setup = async (spec) => {
   await loadColors();
   W = spec.width || 360; H = spec.height || 640;
@@ -16,6 +19,8 @@ window.setup = async (spec) => {
   renderer.setSize(W, H, false);
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.BasicShadowMap;          // ombre nette, a pixel
   pipe = new PixelPipeline(renderer, W, H);
   const mod = await import(`./places/${spec.place}.js`);
   place = await mod.create(spec, { THREE, W, H });
@@ -24,6 +29,10 @@ window.setup = async (spec) => {
 
 window.renderFrame = (t) => {
   place.update(t);
+  if (place.post) for (const [k, v] of Object.entries(place.post)) {
+    const u = pipe.post.uniforms[k];
+    if (u) { if (Array.isArray(v)) u.value.set(...v); else u.value = v; }
+  }
   pipe.render(place.scene, place.camera);
   const gl = renderer.getContext();
   const buf = new Uint8Array(W * H * 4);

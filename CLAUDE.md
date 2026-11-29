@@ -115,3 +115,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Inquadrature come dati in `shots/`, montaggio in `videos/`.
 - Prova di fattibilità: `python3 -m tests.spike3d` (output/spike3d.png e .mp4, tempi).
 - Tempo misurato (Fase 1): circa 160 ms a fotogramma = circa 5 s di calcolo per secondo di video.
+- Look scelto (Fase 2): versione **B** = colori pieni e saturi (sat 1.2), dithering del filtro solo nei passaggi
+  (ditherBias 0.55), luce toon a 4 gradini, ombre nette `BasicShadowMap`, nebbia a 4 gradini.
+- `THREE.ColorManagement.enabled = false`: i colori nel codice sono già quelli della palette (niente conversioni).
+- Il cielo (`skyDome`) segue la camera (altrimenti viene tagliato dal piano lontano).
+- Texture: mipmap "nearest" in lontananza + stabilizzatore A->B->A (`engine/web3d.stabilized`) per il formicolio:
+  `python3 -m tests.jitter3d lookdev B` (grezzo circa 3,7% dei pixel, dopo lo stabilizzatore 0).
+- Tempo (Fase 2): circa 4 s di calcolo per secondo di video.

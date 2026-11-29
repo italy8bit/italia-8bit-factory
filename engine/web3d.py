@@ -42,3 +42,39 @@ def frames(spec: dict, times):
         proc.stdout.close()
         proc.wait()
         os.unlink(sp)
+
+
+def stabilized(frame_iter, allow=True):
+    """Applica lo stabilizzatore anti-formicolio (A->B->A di un solo fotogramma) a una sequenza.
+    allow=False per le mosse veloci (whip-pan), dove i salti sono movimento vero."""
+    from engine.stabilize import Deflicker
+    st = Deflicker()
+    for fr in frame_iter:
+        out = st.push(fr, None, allow)
+        if out is not None:
+            yield out
+    last = st.flush()
+    if last is not None:
+        yield last
+
+
+def render_clip(spec: dict, duration: float, path, fps: int = 30, scale: int = 3, contact=None, audio=None):
+    """Renderizza un'inquadratura in MP4 (con stabilizzatore) e, se richiesto, il foglio di contatto."""
+    import time
+    from engine.contact import contact_sheet
+    from engine.video import VideoWriter
+    W, H = int(spec.get("width", 360)), int(spec.get("height", 640))
+    n = int(round(duration * fps))
+    t0 = time.time()
+    out = VideoWriter(path, fps, audio, n / fps, size=(W, H), scale=scale)
+    keys = []
+    for i, fr in enumerate(stabilized(frames(spec, [spec.get("t0", 0.0) + i / fps for i in range(n)]),
+                                      spec.get("stabilize", True))):
+        out.write(fr)
+        if contact and i % int(fps * contact) == 0:
+            keys.append((i / fps, fr))
+    out.close()
+    dt = time.time() - t0
+    if contact:
+        contact_sheet(keys, str(path).replace(".mp4", "_contact.png"), cols=min(6, len(keys)), title=str(spec.get("place")))
+    return dt

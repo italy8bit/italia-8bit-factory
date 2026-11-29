@@ -44,7 +44,8 @@ export function pixelTexture(size, fn, repeat = [1, 1]) {
   }
   ctx.putImageData(img, 0, 0);
   const tex = new THREE.CanvasTexture(cv);
-  tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false;
+  // vicino: texel nitidi (Nearest); lontano: livello di mipmap "nearest" -> niente formicolio quando ci si muove
+  tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.NearestMipmapNearestFilter; tex.generateMipmaps = true;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(repeat[0], repeat[1]);
   tex.colorSpace = THREE.NoColorSpace;
@@ -121,8 +122,45 @@ export function skyDome(rampName, opts = {}) {
         gl_FragColor = vec4(c,1.0);
       }`,
   });
-  const geo = new THREE.SphereGeometry(900, 24, 12);
-  return new THREE.Mesh(geo, mat);
+  const geo = new THREE.SphereGeometry(500, 24, 12);
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.frustumCulled = false;
+  mesh.renderOrder = -1;
+  mesh.onBeforeRender = (r, s, cam) => { mesh.position.copy(cam.position); mesh.updateMatrixWorld(); };
+  return mesh;
+}
+
+// Nuvole a pixel: sagome piatte (sprite) con pancia accesa dal sole, sempre rivolte alla camera
+export function cloud(THREE_, w, h, rampName, seed = 1, tone = 0.55) {
+  const size = 64;
+  const tex = pixelTexture(size, (x, y) => {
+    let inside = false, lit = 0;
+    for (let k = 0; k < 5; k++) {
+      const cx = 10 + k * 11 + hash(k, seed, 3) * 4, cy = 38 - Math.abs(k - 2) * 5 + hash(k, seed, 4) * 4;
+      const rx = 9 + hash(k, seed, 5) * 5, ry = 7 + hash(k, seed, 6) * 4;
+      const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
+      if (d < 1) { inside = true; lit = Math.max(lit, (y - cy) / ry); }
+    }
+    if (!inside) return [rampName, 0];
+    return [rampName, tone + (lit > 0.2 ? 0.3 : lit < -0.4 ? -0.12 : 0)];
+  });
+  // trasparenza: dove la funzione ha restituito -1 il pixel resta trasparente
+  const ctx = tex.image.getContext('2d');
+  const img = ctx.getImageData(0, 0, size, size);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    let inside = false;
+    for (let k = 0; k < 5; k++) {
+      const cx = 10 + k * 11 + hash(k, seed, 3) * 4, cy = 38 - Math.abs(k - 2) * 5 + hash(k, seed, 4) * 4;
+      const rx = 9 + hash(k, seed, 5) * 5, ry = 7 + hash(k, seed, 6) * 4;
+      if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1) inside = true;
+    }
+    if (!inside) img.data[(y * size + x) * 4 + 3] = 0;
+  }
+  ctx.putImageData(img, 0, 0); tex.needsUpdate = true;
+  tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false;
+  const mat = new THREE.SpriteMaterial({ map: tex, alphaTest: 0.5, fog: false, depthWrite: false });
+  const s = new THREE.Sprite(mat); s.scale.set(w, h, 1); s.userData.noNormals = true;
+  return s;
 }
 
 // Post: contorni (profondità + normali) e palette a 64 colori con dithering Bayer
@@ -143,12 +181,16 @@ export class PixelPipeline {
         tColor: { value: this.rtColor.texture }, tDepth: { value: this.rtColor.depthTexture }, tNormal: { value: this.rtNormal.texture },
         pal: { value: pal }, res: { value: new THREE.Vector2(W, H) }, near: { value: 0.1 }, far: { value: 1000 },
         ink: { value: new THREE.Vector3(0x2a / 255, 0x10 / 255, 0x18 / 255) }, outline: { value: 1.0 }, dither: { value: 1.0 },
+        fogColor: { value: new THREE.Vector3(1, 0.8, 0.5) }, fogNear: { value: 40 }, fogFar: { value: 300 },
+        fogSteps: { value: 4 }, fogMax: { value: 0.65 }, sat: { value: 1.0 }, ditherBias: { value: 0.35 },
       },
       vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0);} `,
       fragmentShader: `
         uniform sampler2D tColor; uniform sampler2D tDepth; uniform sampler2D tNormal;
         uniform vec3 pal[64]; uniform vec2 res; uniform float near; uniform float far; uniform vec3 ink;
         uniform float outline; uniform float dither; varying vec2 vUv;
+        uniform vec3 fogColor; uniform float fogNear; uniform float fogFar; uniform float fogSteps; uniform float fogMax;
+        uniform float sat; uniform float ditherBias;
         float lin(float d){ float z=d*2.0-1.0; return (2.0*near*far)/(far+near-z*(far-near)); }
         float bayer(vec2 p){ int x=int(mod(p.x,4.0)), y=int(mod(p.y,4.0)); int i=y*4+x;
           int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); return (float(m[i])+0.5)/16.0; }
@@ -165,11 +207,20 @@ export class PixelPipeline {
             vec3 n1 = texture2D(tNormal, vUv+offs[k]).rgb*2.0-1.0;
             if (dot(n0,n1) < 0.75 && abs(d1-d0) < 0.04*d0+0.05) crease = 1.0;
           }
-          if (texture2D(tDepth, vUv).r >= 0.99999) { edge = 0.0; crease = 0.0; }
+          bool skyPx = texture2D(tDepth, vUv).r >= 0.99999;
+          if (skyPx) { edge = 0.0; crease = 0.0; }
           if (outline > 0.5) {
-            if (edge > 0.5) c = c*0.35 + ink*0.55;
-            else if (crease > 0.5) c = c*0.78;
+            if (edge > 0.5) c = c*0.25 + ink*0.7;
+            else if (crease > 0.5) c = c*0.72;
           }
+          // nebbia a gradini (con dithering tra un gradino e l'altro)
+          if (!skyPx) {
+            float f = clamp((d0 - fogNear) / (fogFar - fogNear), 0.0, 1.0) * fogSteps;
+            float fs = floor(f) + ((fract(f) > bayer(gl_FragCoord.xy)) ? 1.0 : 0.0);
+            c = mix(c, fogColor, min(fs / fogSteps, 1.0) * fogMax);
+          }
+          // saturazione (controllo di look)
+          float l = dot(c, vec3(0.3,0.59,0.11)); c = mix(vec3(l), c, sat);
           // palette: i due colori più vicini, scelta con dithering Bayer
           float b1=1e9, b2=1e9; vec3 p1=pal[0], p2=pal[0];
           for (int k=0;k<64;k++){
@@ -178,7 +229,7 @@ export class PixelPipeline {
             if (e < b1){ b2=b1; p2=p1; b1=e; p1=pal[k]; } else if (e < b2){ b2=e; p2=pal[k]; }
           }
           float r = sqrt(b1)/(sqrt(b1)+sqrt(b2)+1e-6);
-          vec3 outc = (dither > 0.5 && r*2.0 > bayer(gl_FragCoord.xy) + 0.35) ? p2 : p1;
+          vec3 outc = (dither > 0.5 && r*2.0 > bayer(gl_FragCoord.xy) + ditherBias) ? p2 : p1;
           gl_FragColor = vec4(outc, 1.0);
         }`,
       depthTest: false, depthWrite: false,
@@ -200,3 +251,6 @@ export class PixelPipeline {
     r.setRenderTarget(null); r.render(this.quadScene, this.quadCam);
   }
 }
+
+// Texture extra per strade bianche e intonaci colorati
+TEX.gravel = () => pixelTexture(32, (x, y) => ['crema', 0.55 + 0.15 * smooth(x, y, 6, 3) + (hash(x, y, 2) > 0.88 ? 0.15 : 0) - (hash(x, y, 4) > 0.9 ? 0.2 : 0)]);

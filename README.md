@@ -47,3 +47,5 @@ e una lista `"events"` con i tempi in battute (1 battuta = mezzo secondo). Esemp
 ## Nuovo: mondo 3D low poly ("how italy must feel like...")
 Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, senza scheda grafica.
 - Fase 1 (fattibilità): fatta. Prova: `python3 -m tests.spike3d` crea `output/spike3d.png` e `output/spike3d.mp4`.
+- Fase 2 (look: luce a bande, ombre, nebbia, nuvole, palette): fatta. Confronto delle 3 versioni:
+  `python3 -m tests.lookdev3d B` crea `output/lookdev_ABC.png` e `output/lookdev_B.mp4`.
