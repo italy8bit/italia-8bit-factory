@@ -23,8 +23,11 @@ def _node_env():
     return env
 
 
-def frames(spec: dict, times):
-    spec = dict(spec, times=[float(t) for t in times])
+def frames(spec: dict, times, with_anchors: bool = False):
+    """times: lista di secondi oppure di coppie (t, tau). Con with_anchors=True restituisce
+    (fotogramma, {nome: (x, y)}) per i punti di aggancio in spec["anchors"]."""
+    spec = dict(spec, times=[[float(a) for a in t] if isinstance(t, (tuple, list)) else float(t) for t in times])
+    names = list(spec.get("anchors", []))
     W, H = int(spec.get("width", 360)), int(spec.get("height", 640))
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         json.dump(spec, f)
@@ -32,12 +35,18 @@ def frames(spec: dict, times):
     proc = subprocess.Popen(["node", str(ROOT / "engine3d" / "runner.cjs"), sp], stdout=subprocess.PIPE,
                             env=_node_env(), cwd=ROOT)
     n = W * H * 3
+    extra = 8 * len(names)
     try:
         for _ in spec["times"]:
-            buf = proc.stdout.read(n)
-            if len(buf) < n:
+            buf = proc.stdout.read(n + extra)
+            if len(buf) < n + extra:
                 raise RuntimeError("il mondo 3D si è fermato (vedi messaggi sopra)")
-            yield np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+            img = np.frombuffer(buf[:n], np.uint8).reshape(H, W, 3)
+            if with_anchors:
+                xy = np.frombuffer(buf[n:], np.float32).reshape(-1, 2)
+                yield img, {k: (float(x), float(y)) for k, (x, y) in zip(names, xy)}
+            else:
+                yield img
     finally:
         proc.stdout.close()
         proc.wait()

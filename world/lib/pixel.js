@@ -94,9 +94,11 @@ export function toon(opts = {}) {
 // Cielo a bande con dithering (sfondo): rampa dal colore dell'orizzonte allo zenit
 export function skyDome(rampName, opts = {}) {
   const ramp = RAMPS[rampName].map(h => new THREE.Color(h));
+  const nRamp = ramp.length;
+  while (ramp.length < 8) ramp.push(ramp[ramp.length - 1]);      // l'uniform ha sempre 8 posti
   const uniforms = {
     ramp: { value: ramp.map(c => new THREE.Vector3(c.r, c.g, c.b)) },
-    n: { value: ramp.length },
+    n: { value: nRamp },
     hor: { value: opts.hor ?? 0.98 }, top: { value: opts.top ?? 0.1 },
     sunDir: { value: (opts.sunDir ?? new THREE.Vector3(0, 0.1, -1)).clone().normalize() },
   };

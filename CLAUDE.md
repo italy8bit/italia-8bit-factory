@@ -125,3 +125,19 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Fase 3: luoghi `colosseo` (anche `time: "notte"`), `milano`, `trecime` in `world/places/`; camera a chiavi con
   `world/lib/cam.js` (Catmull-Rom, focale in mm, lieve "a mano"); folle a blocchi e piccioni in `world/lib/people.js`.
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
+
+### Video 3D completo: `videos/coffee.json` (How Italians make coffee, con il lupo su richiesta)
+- `render.py` riconosce il blocco `"world3d"` e usa `engine/world_video.py`: mondo unico (`world/places/coffee.js`),
+  render a **270x480 x4** (così la grafica 2D funziona uguale), stabilizzatore, overlay, audio, versione senza voce, SRT.
+- `"scenes"` qui sono solo tratti di tempo per sottotitoli ed eventi; `"subtitle"` può essere una lista.
+- Eventi: `"at"` può essere il nome di un punto di aggancio 3D (`world3d.anchors`, proiettati da `main.js` dopo i pixel);
+  tipo `"sfx"` = solo suono; `"sound"` cambia il suono di un evento. Nuovi suoni: water, spoon, clink, flame, gurgle, sip, pour.
+- Tempo: la pagina riceve `[t, tau]`; `tau` = rallentatore (`world3d.speed`) + correzione finale per il loop
+  (`loop_period` 8 s: tutte le animazioni d'ambiente devono essere periodiche di 8 s, anche la deriva della camera).
+- Lupo: `world/lib/wolf.js` (IK a 2 ossa per le zampe, visemi A/E/O/U/M/F/C dalla stessa mappa della voce,
+  palpebre, sopracciglia, orecchie; bandana e coda in ritardo). Scala 0,76 in cucina: deve stare nel quadro con la moka.
+- Inquadratura verticale stretta: il lupo sta accanto al fornello quasi alla stessa profondità della moka,
+  camera davanti (z circa 0) con 30-34 mm. Le camere sono chiavi nel JSON (`ease` per tratto, `punch` = colpi di camera).
+- Voce: `synth.chip_voice` (segnaposto 8-bit) o `"voice_file"`; ducking della musica sulle battute (`synth.duck_env`).
+- Prova veloce: `python3 -m tests.still_world videos/coffee.json 0,6.5,18 output/x.png`.
+- Controlli fatti: loop 0 pixel, ffprobe 1080x1920 30 fps h264 yuv420p AAC 48 kHz, RMS -15 dB, picco -2,1 dB.

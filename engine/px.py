@@ -83,6 +83,10 @@ RAMPS: dict[str, np.ndarray] = {
     "jeans":      ramp("#141c34", "#1e2c50", "#2a406e", "#3c588c", "#5a76a8", "#86a0c8"),
     "farina":     ramp("#b8a890", "#d8ccb4", "#ece4d2", "#faf6ec", "#ffffff"),
     "cipresso":   ramp("#0c1a14", "#14281c", "#1e3a24", "#2c4e2c"),
+    # cielo del mattino a 5 fasce: zenit blu -> orizzonte crema dorato
+    "mattino":    ramp("#2a74a0", "#48a0c8", "#7cc8e0", "#bce8f4", "#feebb9"),
+    "pelo":       ramp("#2a2430", "#4a4250", "#6e6676", "#958c98", "#b8b0b8", "#d8d2d4"),
+    "caffe":      ramp("#1a0a08", "#2e140c", "#4a2412", "#6a3a1c", "#8e5a2e", "#b4844a"),
 }
 
 # Matrice di Bayer 4x4 (soglie 0..1)

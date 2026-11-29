@@ -16,6 +16,9 @@ Ogni scena nel JSON può avere:
   counter  values [...], every (battute per valore), unit, y, dur   contatore LCD grande
   gauge    from, to (0..1), label ("{v}°C" con v da vmin a vmax), vmin, vmax, at [x,y] schermo, dur
   hud      label, counter       sovrascrive l'HUD per la durata
+  sfx      sound                solo suono (nessuna grafica)
+"at" può anche essere il nome di un punto di aggancio del mondo 3D (la scena espone anchor(nome, t)).
+"sound" su qualunque evento sostituisce il suono predefinito del tipo. "subtitle" può essere una lista.
 Il motore non contiene nulla di specifico di un singolo video.
 """
 from __future__ import annotations
@@ -53,6 +56,8 @@ class Overlay:
         return self.timeline[-1]
 
     def _to_screen(self, scene, tl, at, z=10.0):
+        if isinstance(at, str):
+            return scene.anchor(at, tl) if hasattr(scene, "anchor") else None
         if scene is None or not hasattr(scene, "camera"):
             return int(at[0]), int(at[1])
         v = scene.camera.view(tl, z)
@@ -100,10 +105,11 @@ class Overlay:
         if self.spec.get("hud", True):
             C.hud(frame, label, col, (t + 1 / self.fps) / self.total, counter, blink)
         # sottotitolo e firma
-        sub = sspec.get("subtitle")
-        if isinstance(sub, str):
-            sub = {"text": sub}
-        if sub:
+        subs = sspec.get("subtitle")
+        subs = subs if isinstance(subs, list) else [subs] if subs else []
+        for sub in subs:
+            if isinstance(sub, str):
+                sub = {"text": sub}
             s0 = sub.get("beat", 0) * self.beat
             s1 = s0 + sub.get("dur", 999) * self.beat
             if s0 <= tl < s1:
@@ -114,6 +120,8 @@ class Overlay:
         kind = ev["type"]
         at = ev.get("at")
         pos = self._to_screen(scene, tl, at, ev.get("z", 10.0)) if at else None
+        if kind == "sfx" or (at and pos is None):
+            return
         frames_in = p * BEAT_FRAMES
         if kind == "banner":
             has_badge = any(e["type"] == "badge" for e in self._events)
@@ -167,13 +175,13 @@ class Overlay:
         for t0, dur, scene, sspec in self.timeline:
             for ev in sspec.get("events", []):
                 start = t0 + ev.get("beat", 0) * self.beat
-                out.append(Cue(start, ev["type"]))
+                out.append(Cue(start, ev.get("sound", ev["type"])))
                 if ev["type"] == "counter":                     # un tick a ogni cambio di valore
                     for k in range(1, len(ev["values"])):
                         out.append(Cue(start + k * ev.get("every", 1) * self.beat, "tick"))
             cam = getattr(scene, "camera", None)
             if cam is not None:
-                for m in cam.moves:
+                for m in getattr(cam, "moves", []):
                     if m.kind == "whip":
                         out.append(Cue(t0 + m.start, "whoosh"))
                 prev = None

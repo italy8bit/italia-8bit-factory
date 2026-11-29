@@ -205,6 +205,65 @@ def sfx(kind: str, seed: int = 0) -> np.ndarray:
         n = noise(d, seed + 3)
         n = n - onepole(n, 1500)
         return n * np.sin(np.linspace(0, np.pi, len(n))) * 0.45
+    if kind == "water":                                   # acqua versata: gorgoglio filtrato
+        d = 1.1
+        n = noise(d, seed + 21)
+        n = onepole(n, 2200) - onepole(n, 300)
+        bub = np.zeros_like(n)
+        rng = np.random.default_rng(seed + 4)
+        for k in range(26):
+            t0 = rng.uniform(0, d - 0.06)
+            b = sine(np.linspace(500 + rng.uniform(0, 500), 1400 + rng.uniform(0, 600), int(0.04 * SR)), 0.04)
+            i0 = int(t0 * SR)
+            bub[i0:i0 + len(b)] += b * env(len(b), 0.002, 0.035, 0.0, 0.003) * 0.35
+        e = np.minimum(1, np.linspace(0, 8, len(n))) * np.minimum(1, np.linspace(6, 0, len(n)))
+        return (n * 1.6 + bub) * e * 0.5
+    if kind == "spoon":                                   # cucchiaino nel barattolo/filtro: fruscio + tic metallico
+        d = 0.18
+        n = noise(d, seed + 30)
+        n = n - onepole(n, 1800)
+        tic = sine(np.full(int(0.05 * SR), 3200.0), 0.05) * env(int(0.05 * SR), 0.0005, 0.04, 0.0, 0.005)
+        out = n * env(len(n), 0.005, 0.15, 0.0, 0.02) * 0.35
+        out[:len(tic)] += tic * 0.3
+        return out
+    if kind == "clink":                                   # tintinnio sulla tazzina
+        d = 0.5
+        s = sum(sine(np.full(int(d * SR), f), d) * a for f, a in ((2950, 1.0), (4430, 0.5), (6120, 0.25)))
+        return s * env(len(s), 0.0005, 0.45, 0.0, 0.02) * 0.22
+    if kind == "flame":                                   # accensione del gas: scatto + soffio
+        d = 0.7
+        n = noise(d, seed + 40)
+        n = onepole(n, 900)
+        click = square(np.full(int(0.03 * SR), 1500.0), 0.03) * env(int(0.03 * SR), 0.0005, 0.025, 0.0, 0.003)
+        e = np.minimum(1, np.linspace(0, 6, len(n))) * np.linspace(1, 0.3, len(n))
+        out = n * e * 1.4
+        out[:len(click)] += click * 0.4
+        return out
+    if kind == "gurgle":                                  # borbottio della moka: bolle che salgono
+        d = 1.4
+        out = np.zeros(int(d * SR))
+        rng = np.random.default_rng(seed + 50)
+        for k in range(22):
+            t0 = rng.uniform(0, d - 0.12)
+            ln = rng.uniform(0.05, 0.11)
+            f0 = rng.uniform(140, 260)
+            b = sine(np.linspace(f0, f0 * 2.6, int(ln * SR)), ln)
+            i0 = int(t0 * SR)
+            out[i0:i0 + len(b)] += b * env(len(b), 0.004, ln * 0.8, 0.0, 0.01) * 0.5
+        hiss = onepole(noise(d, seed + 51), 3000) - onepole(noise(d, seed + 51), 800)
+        return (out + hiss * 0.25 * np.linspace(0.3, 1, len(out))) * 0.7
+    if kind == "sip":                                     # sorso: risucchio che sale
+        d = 0.45
+        n = noise(d, seed + 60)
+        n = onepole(n, 1400) - onepole(n, 400)
+        e = np.sin(np.linspace(0, np.pi, len(n))) ** 2
+        return n * e * 1.2
+    if kind == "pour":                                    # caffè versato nella tazzina
+        d = 0.6
+        n = noise(d, seed + 70)
+        n = onepole(n, 1500) - onepole(n, 250)
+        e = np.minimum(1, np.linspace(0, 10, len(n))) * np.minimum(1, np.linspace(5, 0, len(n)))
+        return n * e * 0.9
     return np.zeros(1)
 
 
@@ -221,6 +280,17 @@ CUE_SOUNDS = {
     "whoosh": [("whoosh", -0.05)],
     "speedup": [("riser", -BEAT), ("ping", 0.0)],
     "tick": [("tick", 0.0)],
+    "ping": [("ping", 0.0)],
+    "click": [("click", 0.0)],
+    "water": [("water", 0.0)],
+    "spoon": [("spoon", 0.0)],
+    "clink": [("clink", 0.0), ("clink", 0.18)],
+    "flame": [("click", 0.0), ("flame", 0.04)],
+    "gurgle": [("gurgle", 0.0)],
+    "sip": [("sip", 0.0)],
+    "pour": [("pour", 0.0)],
+    "label": [("pop", 0.0), ("ping", 0.06)],
+    "swish": [("swish", 0.0)],
 }
 
 
@@ -241,9 +311,24 @@ def tape_stop(buf: np.ndarray, t: float, dur: float = 0.6) -> None:
 # Mix finale
 # ---------------------------------------------------------------------------
 
-def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.2) -> np.ndarray:
-    """cues: lista di (tempo, tipo). Restituisce stereo float -1..1."""
+def duck_env(duration: float, spans, depth: float = 0.35, fade: float = 0.08) -> np.ndarray:
+    """Guadagno della musica: scende a `depth` durante gli intervalli (la voce), con rampe di `fade` s."""
+    n = int(duration * SR)
+    g = np.ones(n)
+    t = np.arange(n) / SR
+    for a, b in spans:
+        k = np.clip(np.minimum((t - (a - fade)) / fade, ((b + fade) - t) / fade), 0, 1)
+        g = np.minimum(g, 1 - (1 - depth) * k)
+    return g
+
+
+def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.2,
+        voice: np.ndarray | None = None, duck=None) -> np.ndarray:
+    """cues: lista di (tempo, tipo). voice: stereo (opzionale). duck: intervalli in cui la musica scende.
+    Restituisce stereo float -1..1."""
     mus = music(duration)
+    if duck:
+        mus *= duck_env(duration, duck)[: mus.shape[0], None]
     slow_spans = []
     for t, kind in cues:
         if kind == "tapestop":
@@ -255,6 +340,11 @@ def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.
         for name, dt in CUE_SOUNDS.get(kind, []):
             add(fx, sfx(name, i), t + dt, 0.9, 0.15 * math.sin(i))
     out = mus * 0.85 + fx
+    if voice is not None:
+        vv = np.zeros_like(out)
+        m = min(len(vv), len(voice))
+        vv[:m] = voice[:m]
+        out = out + vv * 1.1
     out = band_limit(out, 11000)            # spigoli delle onde quadre: evita picchi dopo l'AAC
     # porta l'RMS al livello richiesto, poi limitatore morbido per i picchi
     rms = np.sqrt(np.mean(out ** 2)) + 1e-9
@@ -300,11 +390,12 @@ def aac_peak(wav: Path) -> float:
     return 20 * math.log10(np.abs(d).max() + 1e-12)
 
 
-def mix_safe(duration: float, cues: list, path: Path, rms_db: float = -15.0, target_peak: float = -1.5):
+def mix_safe(duration: float, cues: list, path: Path, rms_db: float = -15.0, target_peak: float = -1.5,
+             voice=None, duck=None):
     """Mix + verifica del picco dopo l'AAC; se serve, abbassa il limitatore e rifà (max 4 volte)."""
     peak_db = -3.2
     for _ in range(4):
-        data = mix(duration, cues, rms_db, peak_db)
+        data = mix(duration, cues, rms_db, peak_db, voice, duck)
         write_wav(path, data)
         p = aac_peak(path)
         if p <= target_peak:
@@ -342,3 +433,69 @@ def levels(data: np.ndarray) -> tuple[float, float]:
     rms = 20 * math.log10(np.sqrt(np.mean(data ** 2)) + 1e-12)
     peak = 20 * math.log10(np.abs(data).max() + 1e-12)
     return rms, peak
+
+
+# ---------------------------------------------------------------------------
+# Voce: segnaposto "8-bit" a sillabe (stessa mappa di lettere della bocca del lupo) o file vero
+# ---------------------------------------------------------------------------
+
+def _viseme(ch: str) -> str:
+    c = ch.lower()
+    if c in "aà": return "A"
+    if c in "eièéy": return "E"
+    if c in "oò": return "O"
+    if c in "uùwq": return "U"
+    if c in "mbp": return "M"
+    if c in "fv": return "F"
+    if c.isalpha(): return "C"
+    return "rest"
+
+
+VOWEL_F = {"A": 1.0, "E": 1.12, "O": 0.92, "U": 0.84}
+
+
+def chip_voice(lines: list, duration: float, base: float = 150.0) -> np.ndarray:
+    """Voce segnaposto in stile videogioco: ogni vocale è un "bip" a onda quadra filtrata (tono medio-basso,
+    sale sui punti esclamativi e scende alla fine della frase), consonanti = brevi soffi. Tempi identici
+    al lip sync del lupo (ogni carattere occupa lo stesso tempo della battuta)."""
+    buf = np.zeros((int(duration * SR), 2))
+    for ln in lines:
+        text, t0, t1 = ln["text"], float(ln["t0"]), float(ln["t1"])
+        n = len(text)
+        step = (t1 - t0) / max(n, 1)
+        excl = text.strip().endswith("!")
+        for i, ch in enumerate(text):
+            v = _viseme(ch)
+            t = t0 + i * step
+            pos = i / max(n - 1, 1)
+            f = base * (1.25 if excl else 1.0) * (1.08 - 0.22 * pos ** 2)
+            if v in VOWEL_F:
+                d = step * 1.6
+                k = int(d * SR)
+                fr = np.full(k, f * VOWEL_F[v]) * (1 + 0.04 * np.sin(np.linspace(0, 9, k)))
+                sig = square(fr, d, 0.35) * 0.6 + triangle(fr * 2, d) * 0.3
+                sig = onepole(sig, 1800 if v in "AE" else 1100)
+                add(buf, sig * env(k, 0.006, d * 0.5, 0.5, 0.02), t, 0.55)
+            elif v == "M":
+                d = step * 1.3
+                k = int(d * SR)
+                sig = onepole(square(np.full(k, f * 0.9), d, 0.5), 500)
+                add(buf, sig * env(k, 0.005, d * 0.6, 0.3, 0.02), t, 0.5)
+            elif v in ("C", "F"):
+                d = step * 0.7
+                nz = noise(d, i + 7)
+                nz = nz - onepole(nz, 2500 if v == "F" else 1500)
+                add(buf, nz * env(len(nz), 0.002, d * 0.6, 0.0, 0.01), t, 0.18)
+    return np.clip(buf, -1, 1)
+
+
+def load_wav(path, duration: float) -> np.ndarray:
+    """Legge un file audio qualsiasi (via ffmpeg) come stereo 48 kHz float, lungo `duration`."""
+    import subprocess
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    d = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+    out = np.zeros((int(duration * SR), 2))
+    m = min(len(out), len(d))
+    out[:m] = d[:m]
+    return out

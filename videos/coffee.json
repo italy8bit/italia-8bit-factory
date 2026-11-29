@@ -1,0 +1,145 @@
+{
+  "name": "how_italians_make_coffee",
+  "title": "How Italians make coffee",
+  "lang": "en",
+  "subtitles": "it",
+  "handle": "@8bititaly",
+  "bpm": 120,
+  "caption": "How Italians make coffee at home ☕ Moka or espresso machine? Tell us below 👇 #coffee #moka #italianfood #8bititaly",
+  "contact_every": 1.0,
+  "world3d": {
+    "place": "coffee",
+    "width": 270, "height": 480,
+    "loop_period": 8,
+    "brew": [17.3, 21.7],
+    "punch": [0.62, 3.0, 4.0, 10.0, 16.3, 22.15, 23.4, 28.0],
+    "whips": [[2.0, 2.4]],
+    "anchors": ["cup", "moka", "boiler", "filter", "top", "jar", "flame", "wolfHead", "sugar"],
+    "camera": [
+      {"t": 0.0,  "eye": [3.2, 1.22, 0.25],   "target": [3.26, 0.98, -1.7], "mm": 38},
+      {"t": 2.0,  "eye": [3.2, 1.18, -0.05],  "target": [3.26, 0.98, -1.7], "mm": 42},
+      {"t": 2.4,  "eye": [0.5, 1.45, 0.9], "target": [0.45, 1.12, -2.1], "mm": 30, "ease": "inOutWhip"},
+      {"t": 4.0,  "eye": [0.48, 1.42, 0.6], "target": [0.45, 1.12, -2.1], "mm": 32},
+      {"t": 4.6,  "eye": [-0.05, 1.42, 0.15], "target": [0.4, 1.1, -2.05], "mm": 30},
+      {"t": 7.2,  "eye": [0.2, 1.45, 0.05], "target": [0.42, 1.1, -2.05], "mm": 31},
+      {"t": 10.0, "eye": [0.45, 1.42, 0.1], "target": [0.44, 1.1, -2.05], "mm": 31},
+      {"t": 11.2, "eye": [0.1, 1.62, -0.25], "target": [0.1, 1.5, -2.4], "mm": 52},
+      {"t": 12.4, "eye": [0.15, 1.6, 0.0], "target": [0.4, 1.1, -2.05], "mm": 31},
+      {"t": 15.8, "eye": [0.1, 1.45, 0.15], "target": [0.42, 1.08, -2.05], "mm": 30},
+      {"t": 17.2, "eye": [0.15, 1.15, 0.0], "target": [0.42, 1.02, -2.05], "mm": 31},
+      {"t": 22.0, "eye": [0.18, 1.12, -0.15], "target": [0.4, 1.02, -2.08], "mm": 33},
+      {"t": 22.3, "eye": [0.2, 1.1, -0.75], "target": [0.25, 1.05, -2.1], "mm": 50, "ease": "out"},
+      {"t": 24.0, "eye": [0.45, 1.35, 0.3], "target": [0.48, 1.05, -2.05], "mm": 30},
+      {"t": 26.3, "eye": [0.6, 1.35, 0.35], "target": [0.65, 1.0, -2.0], "mm": 30},
+      {"t": 28.0, "eye": [3.1, 1.25, 0.35],   "target": [3.2, 0.98, -1.7], "mm": 34},
+      {"t": 30.0, "eye": [3.2, 1.22, 0.25],   "target": [3.26, 0.98, -1.7], "mm": 38}
+    ],
+    "speed": [
+      {"t": 0, "speed": 1}, {"t": 17.3, "speed": 0.015625},
+      {"t": 19.0, "speed": 0.03125}, {"t": 19.5, "speed": 0.0625}, {"t": 20.0, "speed": 0.125},
+      {"t": 20.5, "speed": 0.25}, {"t": 21.0, "speed": 0.5}, {"t": 21.5, "speed": 1}
+    ],
+    "voice": [
+      {"t0": 0.25, "t1": 0.55, "text": "Stop!"},
+      {"t0": 0.75, "t1": 1.85, "text": "You're making coffee wrong."},
+      {"t0": 2.45, "t1": 3.85, "text": "Italians don't need a fancy machine."},
+      {"t0": 3.95, "t1": 4.4, "text": "Just this."},
+      {"t0": 4.6, "t1": 5.5, "text": "Three parts."},
+      {"t0": 6.6, "t1": 9.2, "text": "Water in the bottom, just under the valve."},
+      {"t0": 10.3, "t1": 11.3, "text": "Ground coffee."},
+      {"t0": 11.9, "t1": 12.9, "text": "Fill the filter..."},
+      {"t0": 13.75, "t1": 15.3, "text": "and never, ever press it."},
+      {"t0": 16.4, "t1": 17.2, "text": "Low flame."},
+      {"t0": 21.5, "t1": 22.0, "text": "Be patient."},
+      {"t0": 22.15, "t1": 22.95, "text": "Hear that gurgle?"},
+      {"t0": 23.0, "t1": 23.35, "text": "Turn it off."},
+      {"t0": 23.4, "t1": 23.65, "text": "Now!"},
+      {"t0": 24.3, "t1": 24.9, "text": "Small cup."},
+      {"t0": 25.3, "t1": 26.5, "text": "A little sugar, if you like."},
+      {"t0": 28.75, "t1": 29.0, "text": "Ahh..."},
+      {"t0": 29.05, "t1": 29.45, "text": "perfetto."}
+    ]
+  },
+  "scenes": [
+    {"duration": 2.0,
+     "subtitle": {"text": "Fermo! Stai sbagliando il *caffè*.", "beat": 0.5},
+     "events": [
+       {"type": "pop", "beat": 1.25, "text": "POP!", "at": "wolfHead", "offset": [30, -20]},
+       {"type": "rings", "beat": 1.25, "dur": 2.5, "at": "cup"},
+       {"type": "sfx", "beat": 3.9, "sound": "whoosh"}
+     ]},
+    {"duration": 2.0,
+     "subtitle": {"text": "Non serve una macchina. Basta la *moka*.", "beat": 0.9},
+     "events": [
+       {"type": "banner", "beat": 0.8, "dur": 3.0, "text": "THE *MOKA*"},
+       {"type": "pop", "beat": 2, "text": "CLICK!", "at": "moka", "color": "coral", "offset": [0, -40]}
+     ]},
+    {"duration": 6.0,
+     "subtitle": [
+       {"text": "*Tre* parti.", "beat": 0.4, "dur": 4},
+       {"text": "Acqua in basso, sotto la *valvola*.", "beat": 5}
+     ],
+     "events": [
+       {"type": "badge", "beat": 0, "dur": 12, "number": "1"},
+       {"type": "banner", "beat": 0, "dur": 4, "text": "*3* PARTS"},
+       {"type": "callout", "beat": 4.2, "dur": 7.6, "text": "TOP", "at": "top", "box": [184, 118], "tab": "coral", "sound": "label"},
+       {"type": "callout", "beat": 4.8, "dur": 7.0, "text": "FILTER", "at": "filter", "box": [10, 150], "tab": "gold", "sound": "label"},
+       {"type": "callout", "beat": 5.4, "dur": 6.4, "text": "BOILER", "at": "boiler", "box": [10, 236], "tab": "blue", "sound": "label"},
+       {"type": "sfx", "beat": 8.6, "sound": "water"}
+     ]},
+    {"duration": 6.0,
+     "subtitle": [
+       {"text": "*Caffè* macinato.", "beat": 0.6, "dur": 3.2},
+       {"text": "Riempi il *filtro*...", "beat": 3.8, "dur": 3.6},
+       {"text": "...e non pressarlo *mai*.", "beat": 7.5}
+     ],
+     "events": [
+       {"type": "badge", "beat": 0, "dur": 12, "number": "2"},
+       {"type": "banner", "beat": 0, "dur": 4, "text": "THE *COFFEE*"},
+       {"type": "sfx", "beat": 1.0, "sound": "spoon"},
+       {"type": "sfx", "beat": 2.7, "sound": "spoon"},
+       {"type": "sfx", "beat": 4.4, "sound": "spoon"},
+       {"type": "pop", "beat": 5.8, "text": "WOW!", "at": "filter", "color": "gold", "offset": [24, -40]},
+       {"type": "callout", "beat": 7.6, "dur": 4.2, "text": "NO PRESSING!", "at": "filter", "box": [128, 330], "tab": "red"},
+       {"type": "sfx", "beat": 9.8, "sound": "swish"}
+     ]},
+    {"duration": 6.0,
+     "subtitle": [
+       {"text": "*Fiamma* bassa.", "beat": 0.6, "dur": 9},
+       {"text": "Abbi *pazienza*.", "beat": 10.8}
+     ],
+     "events": [
+       {"type": "badge", "beat": 0, "dur": 12, "number": "3"},
+       {"type": "banner", "beat": 0, "dur": 4, "text": "LOW *FLAME*"},
+       {"type": "sfx", "beat": 0.6, "sound": "flame"},
+       {"type": "hud", "beat": 2.0, "dur": 0.6, "label": "SLOWING..."},
+       {"type": "dashed", "beat": 3.0, "dur": 8.5, "at": "top", "r": [30, 22]},
+       {"type": "sfx", "beat": 9.2, "sound": "gurgle"}
+     ]},
+    {"duration": 2.0,
+     "subtitle": {"text": "Senti che borbotta? *Spegni*. Ora!", "beat": 0.4},
+     "events": [
+       {"type": "pop", "beat": 0.3, "text": "BLUB BLUB!", "at": "moka", "color": "coral", "offset": [0, -48], "sound": "gurgle"},
+       {"type": "rings", "beat": 0.3, "dur": 2.6, "at": "moka"},
+       {"type": "sfx", "beat": 2.8, "sound": "click"}
+     ]},
+    {"duration": 4.0,
+     "subtitle": [
+       {"text": "Tazzina *piccola*.", "beat": 0.6, "dur": 1.8},
+       {"text": "Un po' di *zucchero*, se vuoi.", "beat": 2.6}
+     ],
+     "events": [
+       {"type": "sfx", "beat": 0.95, "sound": "pour"},
+       {"type": "callout", "beat": 2.9, "dur": 2.0, "text": "ZUCCHERO?", "at": "sugar", "box": [150, 300], "tab": "teal"},
+       {"type": "sfx", "beat": 3.3, "sound": "spoon"},
+       {"type": "sfx", "beat": 4.1, "sound": "clink"},
+       {"type": "sfx", "beat": 4.9, "sound": "swish"}
+     ]},
+    {"duration": 2.0,
+     "subtitle": {"text": "Ahh... *perfetto*.", "beat": 1.4, "dur": 1.9},
+     "events": [
+       {"type": "sfx", "beat": 0.75, "sound": "sip"},
+       {"type": "sfx", "beat": 3.0, "sound": "clink"}
+     ]}
+  ]
+}

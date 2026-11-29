@@ -1,0 +1,190 @@
+"""Video in un mondo 3D continuo (three.js) con grafica, audio e controlli come i video 2D.
+
+Il JSON del video ha un blocco "world3d" (luogo, camera a chiavi, rallentatore, battute della voce,
+punti di aggancio per la grafica) e una lista "scenes" usata SOLO per tagliare il tempo in segmenti
+con i loro sottotitoli ed eventi grafici (il mondo e la camera non si interrompono mai).
+
+Tempo di animazione (tau): integrale della velocità ("speed", come le scene 2D). Per il loop,
+tau viene corretto con dolcezza nella parte finale così all'ultimo fotogramma vale 0 (modulo
+"loop_period"): tutte le animazioni d'ambiente sono periodiche e tornano identiche al primo fotogramma.
+"""
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+from engine.camera import Camera
+
+FPS = 30
+
+
+def duration(spec: dict) -> float:
+    beat = 60.0 / float(spec.get("bpm", 120))
+    return sum(float(s["beats"]) * beat if "beats" in s else float(s["duration"]) for s in spec["scenes"])
+
+
+def speed_camera(spec: dict) -> Camera:
+    w = spec["world3d"]
+    return Camera.from_spec({"speed": w.get("speed", [{"t": 0, "speed": 1}])}, FPS)
+
+
+def _raw_tau(spec: dict, t: float) -> float:
+    return speed_camera(spec).tau(t)
+
+
+def anim_time(spec: dict, t: float) -> float:
+    w = spec["world3d"]
+    P = float(w.get("loop_period", 0) or 0)
+    if not P:
+        return _raw_tau(spec, t)
+    last = duration(spec) - 1.0 / FPS
+    end = _raw_tau(spec, last)
+    delta = (-end) % P
+    if delta > P / 2:
+        delta -= P
+    r0 = float(w.get("loop_ramp_start", last - 5.5))
+    x = min(max((t - r0) / (last - r0), 0.0), 1.0)
+    return _raw_tau(spec, t) + delta * (x * x * (3 - 2 * x))
+
+
+def world_spec(spec: dict) -> dict:
+    """Parametri per la pagina three.js: camera (ultima chiave = primo fotogramma se loop), voce, brew in tau."""
+    w = dict(spec["world3d"])
+    total = duration(spec) if spec.get("scenes") else max(k["t"] for k in w["camera"])
+    cam = [dict(k) for k in w["camera"]]
+    if spec.get("loop", True) and cam[-1]["t"] >= total - 1e-6:
+        cam[-1]["t"] = total - 1.0 / FPS
+    w["camera"] = cam
+    w["loopT"] = total - 1.0 / FPS            # periodo della deriva della camera = durata del loop
+    if "brew" in w:
+        w["brew"] = [anim_time(spec, float(x)) for x in w["brew"]]
+    return w
+
+
+# ---------------------------------------------------------------------------------------------
+# Render completo: mondo 3D -> stabilizzatore -> grafica -> MP4 con audio
+# ---------------------------------------------------------------------------------------------
+class Segment:
+    """Un tratto di tempo del video (per sottotitoli ed eventi). Il mondo è unico e continuo:
+    il segmento sa solo dove sono i punti di aggancio e che velocità ha la camera."""
+
+    def __init__(self, spec: dict, t0: float, dur: float, anchors: dict):
+        self.t0, self.dur = t0, dur
+        self._anchors = anchors                    # {t_assoluto_in_fotogrammi: {nome: (x, y)}}
+        keys = speed_camera(spec).speed_keys
+        local = [(k - t0, s) for k, s in keys if t0 - 1e-6 <= k < t0 + dur]
+        before = [s for k, s in keys if k < t0 - 1e-6]
+        if before or not local or local[0][0] > 0:
+            local.insert(0, (-t0, before[-1] if before else keys[0][1]))
+        self.camera = Camera.from_spec({"speed": [{"t": k, "speed": s} for k, s in local]}, FPS)
+
+    def anchor(self, name: str, tl: float):
+        f = int(round((self.t0 + tl) * FPS))
+        a = self._anchors.get(f, {}).get(name)
+        return None if a is None or a[0] < -999 else (int(round(a[0])), int(round(a[1])))
+
+
+def render(spec: dict, out_dir: Path) -> Path:
+    import time
+
+    import numpy as np
+
+    from engine.audio import synth
+    from engine.contact import contact_sheet
+    from engine.gfx.overlay import Overlay
+    from engine.scene import hblur
+    from engine.stabilize import Deflicker
+    from engine.video import VideoWriter
+    from engine.web3d import frames
+    from render import loop_report, upscale_png
+
+    total = duration(spec)
+    n = int(round(total * FPS))
+    ws = world_spec(spec)
+    anchors: dict = {}
+    timeline, t0 = [], 0.0
+    for sc in spec["scenes"]:
+        d = float(sc["duration"]) if "duration" in sc else float(sc["beats"]) * 60.0 / float(spec.get("bpm", 120))
+        timeline.append((t0, d, Segment(spec, t0, d, anchors), sc))
+        t0 += d
+    overlay = Overlay(spec, timeline, FPS)
+    name = spec["name"]
+    # audio: musica + effetti dagli eventi + voce segnaposto 8-bit (o un file vero) con ducking
+    cues = [(c.t, c.kind) for c in overlay.cues()]
+    lines = ws.get("voice", [])
+    voice_file = spec.get("voice_file")
+    tmp = out_dir / "tmp"
+    voice = synth.load_wav(voice_file, total) if voice_file else synth.chip_voice(lines, total)
+    duck = [(ln["t0"] - 0.08, ln["t1"] + 0.12) for ln in lines]
+    wav_voice = tmp / f"{name}.wav"
+    data, aac_peak = synth.mix_safe(total, cues, wav_voice, voice=voice, duck=duck)
+    rms, peak = synth.levels(data)
+    print(f"  audio: {len(cues)} effetti, voce {'file' if voice_file else '8-bit segnaposto'}, RMS {rms:.1f} dB, "
+          f"picco {peak:.1f} dBFS (dopo AAC {aac_peak:.1f})")
+    wav_novoice = tmp / f"{name}_novoice.wav"
+    synth.mix_safe(total, cues, wav_novoice, voice=None, duck=duck)
+
+    out = out_dir / f"{name}.mp4"
+    writer = VideoWriter(out, FPS, wav_voice, n / FPS, size=(int(ws["width"]), int(ws["height"])), scale=4)
+    whips = ws.get("whips", [])
+    stab = Deflicker()
+    every = float(spec.get("contact_every", 1.0))
+    key_frames = {int(round(k * FPS)) for k in np.arange(0, total, every)} | {n - 1}
+    keys, ends, written = [], {}, 0
+    started = time.time()
+
+    def emit(fr):
+        nonlocal written
+        if fr is None:
+            return
+        if written == 0:
+            ends["scene_first"] = fr.copy()
+        ends["scene_last"] = fr.copy()
+        fr = fr.copy()
+        overlay.draw(fr, written / FPS)
+        if written == 0:
+            ends["first"] = fr
+            upscale_png(fr, out_dir / f"{name}_frame0.png")
+        ends["last"] = fr
+        writer.write(fr)
+        if written in key_frames:
+            keys.append((written / FPS, fr))
+        written += 1
+
+    times = [(i / FPS, anim_time(spec, i / FPS)) for i in range(n)]
+    for i, (img, anc) in enumerate(frames(ws, times, with_anchors=True)):
+        anchors[i] = anc
+        t = i / FPS
+        fast = any(a - 0.05 <= t <= b + 0.05 for a, b in whips)
+        for a, b in whips:                      # scia di movimento solo orizzontale durante il whip-pan
+            if a <= t <= b:
+                img = hblur(img, int(round(46 * math.sin(math.pi * (t - a) / (b - a)))))
+        emit(stab.push(img, None, not fast))
+        if i % 30 == 0:
+            print(f"\r  fotogramma {i + 1}/{n}", end="", flush=True)
+    emit(stab.flush())
+    writer.close()
+    print(f"\r  {n} fotogrammi in {time.time() - started:.1f}s (stabilizzati {stab.fixed} pixel isolati)")
+    # versione senza voce (per aggiungere la voce vera nell'app): stesso video, altro audio
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-i", str(wav_novoice), "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart",
+                    str(out_dir / f"{name}_novoice.mp4")], check=True)
+    contact_sheet(keys, out_dir / f"{name}_contact.png", cols=6, title=f"{name}  ({total:.1f}s)")
+    loop_report(spec, ends, out_dir)
+    write_voice_script(spec, out_dir / f"{name}_voice.srt")
+    if spec.get("caption"):
+        (out_dir / f"{name}_caption.txt").write_text(spec["caption"] + "\n", encoding="utf-8")
+    return out
+
+
+def write_voice_script(spec: dict, path: Path) -> Path:
+    """Copione della voce con i tempi esatti (SRT): per registrare o generare la voce del lupo a tempo."""
+    def ts(x):
+        ms = int(round(x * 1000))
+        return "%02d:%02d:%02d,%03d" % (ms // 3600000, ms // 60000 % 60, ms // 1000 % 60, ms % 1000)
+    out = []
+    for i, ln in enumerate(spec["world3d"].get("voice", []), 1):
+        out.append(f"{i}\n{ts(ln['t0'])} --> {ts(ln['t1'])}\n{ln['text']}\n")
+    path.write_text("\n".join(out), encoding="utf-8")
+    return path

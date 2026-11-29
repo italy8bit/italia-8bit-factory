@@ -4,7 +4,7 @@
 import * as THREE from './vendor/three/three.module.js';
 import { loadColors, PixelPipeline } from './lib/pixel.js';
 
-let renderer, pipe, place, W, H;
+let renderer, pipe, place, W, H, anchorNames = [];
 
 // i colori scritti nel codice sono già quelli della palette: niente conversioni automatiche
 THREE.ColorManagement.enabled = false;
@@ -24,11 +24,14 @@ window.setup = async (spec) => {
   pipe = new PixelPipeline(renderer, W, H);
   const mod = await import(`./places/${spec.place}.js`);
   place = await mod.create(spec, { THREE, W, H });
+  anchorNames = spec.anchors || [];
   return { ok: true, W, H };
 };
 
-window.renderFrame = (t) => {
-  place.update(t);
+// t: tempo (secondi) oppure [t, tau] = tempo della camera e tempo di animazione (rallentatore)
+window.renderFrame = (tt) => {
+  const [t, tau] = Array.isArray(tt) ? tt : [tt, tt];
+  place.update(t, tau);
   if (place.post) for (const [k, v] of Object.entries(place.post)) {
     const u = pipe.post.uniforms[k];
     if (u) { if (Array.isArray(v)) u.value.set(...v); else u.value = v; }
@@ -38,7 +41,21 @@ window.renderFrame = (t) => {
   const buf = new Uint8Array(W * H * 4);
   gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, buf);
   // RGB, righe dall'alto verso il basso, in base64
-  const rgb = new Uint8Array(W * H * 3);
+  // dopo i pixel: posizione sullo schermo (x, y in pixel) dei punti di aggancio richiesti (float32)
+  const rgb = new Uint8Array(W * H * 3 + anchorNames.length * 8);
+  if (anchorNames.length) {
+    const fa = new Float32Array(anchorNames.length * 2);
+    const v = new THREE.Vector3();
+    anchorNames.forEach((name, i) => {
+      const a = place.anchors && place.anchors[name];
+      if (!a) { fa[i * 2] = fa[i * 2 + 1] = -9999; return; }
+      if (a.isObject3D) { a.updateMatrixWorld(true); a.getWorldPosition(v); } else v.copy(typeof a === 'function' ? a() : a);
+      v.project(place.camera);
+      fa[i * 2] = (v.x * 0.5 + 0.5) * W; fa[i * 2 + 1] = (0.5 - v.y * 0.5) * H;
+      if (v.z > 1) fa[i * 2] = fa[i * 2 + 1] = -9999;
+    });
+    rgb.set(new Uint8Array(fa.buffer), W * H * 3);
+  }
   for (let y = 0; y < H; y++) {
     const src = (H - 1 - y) * W * 4, dst = y * W * 3;
     for (let x = 0; x < W; x++) {

@@ -51,3 +51,15 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
   `python3 -m tests.lookdev3d B` crea `output/lookdev_ABC.png` e `output/lookdev_B.mp4`.
 - Fase 3 (tre inquadrature di prova): fatta. `python3 -m tests.phase3` crea `output/shot_colosseo_tramonto.mp4`,
   `output/shot_milano_notte.mp4`, `output/shot_trecime_alba.mp4` e i fogli di contatto.
+
+## Video: How Italians make coffee (mondo 3D con il lupo)
+```bash
+python3 render.py videos/coffee.json      # circa 2 minuti e mezzo
+```
+Un solo mondo 3D continuo (cucina anni '80-'90 + balcone sui tetti, mattino), camera che non taglia mai,
+lupo mascotte 3D con bandana rossa, moka a raggi X, rallentatore 64x, loop perfetto. Risultati in `output/`:
+- `how_italians_make_coffee.mp4`: video finale 30 s con musica, effetti e voce **segnaposto 8-bit** (sillabe a tempo).
+- `how_italians_make_coffee_novoice.mp4`: stesso video, musica già abbassata dove parla il lupo: qui va la voce vera.
+- `how_italians_make_coffee_voice.srt`: copione inglese con i tempi esatti, per registrare o generare la voce a tempo.
+- `_contact.png` (un fotogramma al secondo), `_loop.png`, `_frame0.png`, `_caption.txt`.
+Per usare una voce vera: metti il file in `audio/` e aggiungi `"voice_file": "audio/voce_lupo.wav"` al JSON.
