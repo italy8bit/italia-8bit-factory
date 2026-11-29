@@ -1,0 +1,11 @@
+{
+  "name": "proto_scooter",
+  "bpm": 104,
+  "hud": false,
+  "audio": false,
+  "contact_every": 0.5,
+  "scenes": [
+    {"builder": "italy.proto_scooter", "duration": 2.0,
+     "events": [{"type": "caption", "beat": 0, "text": "how italy must feel like...", "y": 128}]}
+  ]
+}

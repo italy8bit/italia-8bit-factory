@@ -97,7 +97,8 @@ class Overlay:
         if hud_override:
             label = hud_override.get("label", label)
             counter = hud_override.get("counter", counter)
-        C.hud(frame, label, col, (t + 1 / self.fps) / self.total, counter, blink)
+        if self.spec.get("hud", True):
+            C.hud(frame, label, col, (t + 1 / self.fps) / self.total, counter, blink)
         # sottotitolo e firma
         sub = sspec.get("subtitle")
         if isinstance(sub, str):
@@ -118,6 +119,8 @@ class Overlay:
             has_badge = any(e["type"] == "badge" for e in self._events)
             C.banner(frame, ev["text"], ev.get("y", 32), min(1.0, p / 1.0), out,
                      D.KEY_COLORS.get(ev.get("key", "coral")), shift=14 if has_badge else 0)
+        elif kind == "caption":
+            D.text(frame, 135, ev.get("y", 120), ev["text"], D.WHITE, "sans", ev.get("scale", 1), align="center")
         elif kind == "badge":
             C.badge(frame, ev.get("x", 24), ev.get("y", 46), str(ev["number"]), min(1.0, p / 0.8) if out <= 0 else 1 - out)
         elif kind == "callout":

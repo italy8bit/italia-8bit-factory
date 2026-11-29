@@ -88,6 +88,10 @@ class LayeredScene:
             c = self.render_layer(layer, t, tau)
             out[c.alpha] = c.rgb[c.alpha]
             self._alpha[layer.name] = c.alpha
+        if getattr(self, "grade", None) is not None:
+            # "luce" della scena: moltiplica e solleva i canali (colori pieni, nessuna sfumatura)
+            mul, add = self.grade
+            out = np.clip(out.astype(np.float32) * np.array(mul) + np.array(add), 0, 255).astype(np.uint8)
         if self.blur:
             vx = abs(self.camera.screen_velocity_x(t))
             if vx > 2.0:
