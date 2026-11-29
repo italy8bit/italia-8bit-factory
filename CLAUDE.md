@@ -8,10 +8,12 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 - Tutto disegnato e animato **in codice**: niente AI per immagini o video, niente API a pagamento.
 - Prima di ogni fase: piano in 3-5 righe. Dopo: test reali (`ffprobe`, foglio di contatto, test dei pixel).
 - Un commit per fase. Tenere aggiornati `README.md` e questo file.
-- Lo stile segue la "Code Render Spec" (sezione 3 del prompt master). Il MASTER VISUAL PROMPT non si modifica.
+- Lo stile segue la "Code Render Spec" (sezione 3 del prompt master). Il MASTER VISUAL PROMPT non si modifica
+  (unica eccezione, voluta dal titolare in v5: la frase sul lupo ora lo richiede sempre).
 - Niente testo dentro le scene: HUD, banner, firma e sottotitoli sono un livello grafico separato.
 - Zone sicure: 15% in alto (y < 72 nativi) e 20% in basso (y > 384 nativi) libere da cose importanti.
-- Niente mascotte lupo, salvo richiesta esplicita.
+- **Mascotte lupo 8BIT ITALY in OGNI video** (gancio, chiusura/loop e come guida nel mezzo), sempre il modello
+  `world/lib/wolfsdf.js` fedele alle schede `reference/lupo/`. Regole complete: `docs/master/MASTER_PROJECT_INSTRUCTIONS_v5.md`, sezione 3G.
 
 ## Stack
 - Python 3 + numpy + Pillow + ffmpeg. Nessun'altra dipendenza.
@@ -194,3 +196,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Il triangolo dietro della bandana è una stoffa che segue la superficie della schiena (`back(x, y)`), non un piano.
   Coda a ricciolo: 7 punti (`T`) e raggi (`TR`), punta crema con bordo a denti di sega (`saw`), 4 ossa tail1-4 lungo la curva.
 - Bordo scuro esterno attorno alla figura su fondo bianco: `tests/wolf_sheet.border`, 2 px nativi (3 era troppo).
+
+### Prompt master v5 (`docs/master/MASTER_PROJECT_INSTRUCTIONS_v5.md`)
+- È la v4 (copiata dal ramo `feat/master-v4`, tenuta accanto per confronto) più la mascotte obbligatoria: novità in testa,
+  frase del MASTER VISUAL PROMPT sul lupo, regola visiva, nuova sezione 3G (aspetto, colori, costruzione, regia),
+  controllo del foglio di contatto (4D), storyboard (FASE C) e dashboard.
+- I video già fatti (caffè col vecchio lupo grigio, Roma senza lupo) sono precedenti alla v5.

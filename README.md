@@ -72,3 +72,10 @@ Giornata in soggettiva in un unico mondo 3D di Roma antica: terrazza all'alba (g
 Subura (8:00, si prende il pane), Foro (12:00), Colosseo dagli spalti (15:00), terme al tramonto (18:30), terrazza
 di notte (21:00) e time-lapse fino all'alba: l'ultimo fotogramma è uguale al primo. HUD con orologio LCD che avanza.
 Risultati: `output/a_day_in_ancient_rome.mp4`, `_contact.png`, `_loop.png`, `_frame0.png`, `_caption.txt`.
+
+## Mascotte: il lupo 8BIT ITALY (in ogni video)
+Dal prompt master v5 (`docs/master/MASTER_PROJECT_INSTRUCTIONS_v5.md`, sezione 3G) il lupo compare in tutti i video.
+Schede di riferimento in `reference/lupo/`, modello in codice in `world/lib/wolfsdf.js` (un solo pezzo, scheletro snodabile).
+```bash
+python3 -m tests.wolf_sheet     # output/lupo_tpose.png (fronte, profilo, retro) e output/lupo_pose.png (posa di prova)
+```
