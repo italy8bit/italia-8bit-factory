@@ -192,4 +192,5 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   un gesto volgare. Bandana a fiocco (nodo, due ali corte, due lembi a punta a V, triangolo dietro).
   Orecchie meno schiacciate e ciuffi all'indietro per la sagoma di profilo.
   Il triangolo dietro della bandana è una stoffa che segue la superficie della schiena (`back(x, y)`), non un piano.
+  Coda a ricciolo: 7 punti (`T`) e raggi (`TR`), punta crema con bordo a denti di sega (`saw`), 4 ossa tail1-4 lungo la curva.
 - Bordo scuro esterno attorno alla figura su fondo bianco: `tests/wolf_sheet.border`, 2 px nativi (3 era troppo).

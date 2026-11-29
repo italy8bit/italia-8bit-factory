@@ -89,10 +89,13 @@ export function wolfParts(P = {}) {
     E('foot', [sd * 0.17, 0.05, 0.05], [0.12, 0.06, 0.13], 0.06);
   }
   // coda folta a fiamma: esce dal bacino, scende di lato e risale; punta crema
-  R('tail', [-0.06, 0.3, -0.13], [-0.25, 0.2, -0.18], 0.06, 0.1, 0.06);
-  R('tail', [-0.25, 0.2, -0.18], [-0.43, 0.3, -0.16], 0.1, 0.12, 0.05);
-  R('tailtip', [-0.43, 0.3, -0.16], [-0.47, 0.5, -0.13], 0.125, 0.07, 0.05);
-  R('tailtip', [-0.47, 0.5, -0.13], [-0.4, 0.64, -0.11], 0.07, 0.008, 0.04);
+  // coda folta a ricciolo: esce dal fianco, scende, si gonfia, risale e la punta crema curva verso il corpo
+  const T = [[-0.06, 0.3, -0.13], [-0.2, 0.19, -0.18], [-0.36, 0.19, -0.19], [-0.47, 0.32, -0.18], [-0.47, 0.49, -0.16], [-0.39, 0.6, -0.15], [-0.31, 0.63, -0.14]];
+  const TR = [0.05, 0.08, 0.105, 0.105, 0.08, 0.04, 0.006];
+  for (let i = 0; i < T.length - 1; i++) R(i < 3 ? 'tail' : 'tailtip', T[i], T[i + 1], TR[i], TR[i + 1], 0.05);
+  // ciuffi sul bordo esterno della coda (sagoma seghettata come nella scheda)
+  for (const [a, b, tag] of [[[-0.3, 0.12, -0.19], [-0.34, 0.06, -0.19], 'tail'], [[-0.44, 0.2, -0.19], [-0.52, 0.17, -0.19], 'tail'],
+    [[-0.53, 0.36, -0.18], [-0.6, 0.38, -0.18], 'tailtip'], [[-0.52, 0.5, -0.16], [-0.57, 0.57, -0.16], 'tailtip']]) R(tag, a, b, 0.035, 0.006, 0.015);
   return parts;
 }
 
@@ -153,7 +156,10 @@ function faceColor(tag, x, y, z) {
   const HY = 1.08;
   let c = COL.fur;
   if (tag === 'ctuft' || tag === 'snout' || tag === 'foot') c = COL.cream;
-  if (tag === 'tailtip' && y > 0.4 - 0.05 * Math.sin(x * 40)) c = COL.cream;
+  if (tag === 'tail' || tag === 'tailtip') {                    // punta crema con bordo a denti di sega
+    const saw = ((((x * 22 + z * 9) % 1) + 1) % 1) - 0.5;
+    if (y + 0.07 * saw > 0.44) c = COL.cream; else c = COL.fur;
+  }
   if ((tag === 'cheek' || tag === 'head') && z > 0.03 && y < HY - 0.035 + 0.04 * (Math.abs(x) / 0.25) ** 2 && Math.abs(x) < 0.25) c = COL.cream;
   if ((tag === 'belly' || tag === 'body') && z > 0.05 && Math.abs(x) < 0.1 + 0.04 * Math.sin(Math.min(1, Math.max(0, (y - 0.28) / 0.55)) * Math.PI) && y > 0.28 && y < 0.86) c = COL.cream;
   if (tag === 'paw') c = COL.light;
@@ -180,10 +186,10 @@ export const BONES = {
   legL_up: { p: [0.1, 0.36, 0],        end: [0.13, 0.22, 0.005], r: 0.105, parent: 'hips' },
   legL_lo: { p: [0.13, 0.22, 0.005],   end: [0.15, 0.1, 0.01],  r: 0.095, parent: 'legL_up' },
   footL:   { p: [0.15, 0.1, 0.01],     end: [0.17, 0.04, 0.14], r: 0.1, parent: 'legL_lo' },
-  tail1:   { p: [-0.06, 0.3, -0.13],   end: [-0.25, 0.2, -0.18], r: 0.07, parent: 'hips' },
-  tail2:   { p: [-0.25, 0.2, -0.18],   end: [-0.43, 0.3, -0.16], r: 0.1, parent: 'tail1' },
-  tail3:   { p: [-0.43, 0.3, -0.16],   end: [-0.47, 0.5, -0.13], r: 0.12, parent: 'tail2' },
-  tail4:   { p: [-0.47, 0.5, -0.13],   end: [-0.4, 0.64, -0.11], r: 0.07, parent: 'tail3' },
+  tail1:   { p: [-0.06, 0.3, -0.13],   end: [-0.2, 0.19, -0.18], r: 0.06, parent: 'hips' },
+  tail2:   { p: [-0.2, 0.19, -0.18],   end: [-0.36, 0.19, -0.19], r: 0.09, parent: 'tail1' },
+  tail3:   { p: [-0.36, 0.19, -0.19],  end: [-0.47, 0.32, -0.18], r: 0.105, parent: 'tail2' },
+  tail4:   { p: [-0.47, 0.32, -0.18],  end: [-0.31, 0.63, -0.14], r: 0.09, parent: 'tail3' },
 };
 const HEADTAGS = new Set(['head', 'cheek', 'snout', 'hair', 'ctuft', 'ear']);
 function candidates(tag, x) {
