@@ -1,0 +1,17 @@
+{
+  "name": "pizza_scena1",
+  "lang": "en",
+  "subtitles": "it",
+  "voice": false,
+  "contact_every": 0.5,
+  "scenes": [
+    {"builder": "pizza_hook", "duration": 3.0,
+     "camera": {
+       "focus": [128, 300], "subject_z": 10,
+       "moves": [
+         {"type": "dolly", "start": 0.0, "dur": 2.6, "to": 0.9, "ease": "inOutSine"},
+         {"type": "orbit", "start": 0.0, "dur": 2.6, "from": -5, "to": 5, "ease": "inOutSine"},
+         {"type": "whip",  "start": 2.6, "dur": 0.4, "to": 320, "ease": "inCubic"}
+       ]}}
+  ]
+}

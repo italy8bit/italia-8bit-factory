@@ -16,7 +16,8 @@ import scenes
 from engine.contact import contact_sheet
 from engine.envcheck import check
 from engine.stabilize import Deflicker
-from engine.video import FPS, VideoWriter, probe
+from engine.video import FPS, VideoWriter, probe, upscale
+from PIL import Image
 
 
 def load_video(path: Path) -> dict:
@@ -55,6 +56,8 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
         writer.write(fr)
         if written in key_times:
             keys.append((written / fps, fr))
+        if written == 0:
+            upscale_png(fr, out_dir / f"{spec['name']}_frame0.png")
         written += 1
 
     for i in range(n):
@@ -77,6 +80,11 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
     return out
 
 
+def upscale_png(frame, path: Path) -> None:
+    """Primo fotogramma a 1080x1920 (pixel 4x4), per guardarlo nel dettaglio."""
+    Image.fromarray(upscale(frame)).save(path)
+
+
 def _frange(a: float, b: float, step: float):
     x = a
     while x < b - 1e-9:
@@ -94,7 +102,7 @@ def main() -> int:
         return 1
     spec = load_video(args.video)
     print(f"Render di {spec['name']} ...")
-    out = render(spec, args.out)
+    out = render(spec, args.out, float(spec.get("contact_every", 1.5)))
     info = probe(out)
     print(f"OK  {out}  {info['width']}x{info['height']}  {info['fps']:.0f} fps  "
           f"{info['duration']:.2f}s  audio={'si' if info['audio'] else 'no'}")

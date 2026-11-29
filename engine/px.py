@@ -257,7 +257,7 @@ def leaf(c: Canvas, x0, y0, length, width, angle, curl=0.0, reg: Region | None =
     a = (du * ca + dv * sa) / length                  # 0 alla base, 1 in punta
     b = -du * sa + dv * ca                            # distanza laterale
     b = b - curl * length * a * a                     # nervatura curva
-    half = width * 0.5 * np.clip(np.sin(np.pi * np.clip(a, 0, 1)) ** 0.75, 0, 1) * (1 - 0.25 * a)
+    half = width * 0.5 * np.clip(np.sin(np.pi * np.clip(a, 0, 1)), 0, 1) ** 0.75 * (1 - 0.25 * a)
     m = (a >= 0) & (a <= 1) & (np.abs(b) <= half)
     side = np.where(half > 0, b / np.maximum(half, 1e-3), 0)
     return Shape(r, m, a, side)
@@ -321,7 +321,7 @@ def edge_light(shape: Shape, base=0.5, amount=0.35) -> np.ndarray:
 def tone(reg: Region, rmp: np.ndarray, value, dither: bool = True) -> np.ndarray:
     n = len(rmp)
     v = np.broadcast_to(np.asarray(value, np.float32), reg.U.shape)
-    t = np.clip(v, 0, 1) * (n - 1)
+    t = np.clip(np.nan_to_num(v, nan=0.5), 0, 1) * (n - 1)
     base = np.floor(t)
     frac = t - base
     if dither:

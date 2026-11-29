@@ -19,7 +19,8 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 - Export: H.264 `yuv420p`, AAC, `+faststart`.
 
 ## Struttura
-- `render.py`: comando unico, legge `videos/<nome>.json` e scrive `output/<nome>.mp4` + `_contact.png`.
+- `render.py`: comando unico, legge `videos/<nome>.json` e scrive `output/<nome>.mp4`,
+  `_contact.png` (foglio di contatto) e `_frame0.png` (primo fotogramma a 1080x1920).
 - `engine/`: motore generico (niente di specifico di un video).
   - `video.py`: scrittura MP4 via ffmpeg, `probe()`.
   - `contact.py`: foglio di contatto.
@@ -31,7 +32,13 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
   - `stabilize.py`: stabilizzatore anti-fremito per gli zoom lenti.
 - `scenes/`: un modulo per builder di scena; espone `build(params, camera)` che restituisce
   un oggetto con `frame(t) -> ndarray (480, 270, 3) uint8`.
-- `videos/`: video come dati (JSON).
+  - `kitchen.py`: la cucina condivisa da tutte le scene del video pizza (cielo/borgo z=60, muro z=14,
+    piano z=10, basilico in primo piano z=5) e gli oggetti riusabili (tagliere, pizza, bottiglia d'olio,
+    ciotola di mozzarelle, pomodori, vaso di basilico, canovaccio, farina).
+  - `pizza_hook.py`: scena 1 (e base della scena 7, loop). Vapore, scintille e farina nell'aria
+    sono livelli non statici che usano `canvas.t` (tempo di animazione, rallentabile).
+- `videos/`: video come dati (JSON). Campi: `name`, `lang`, `subtitles`, `voice`, `contact_every`,
+  `scenes[]` con `builder`, `duration`, `params`, `camera` (`focus`, `subject_z`, `moves[]`, `speed[]`).
 - `audio/`, `reference/`, `tests/`, `output/`.
 
 ## Pixel stabili (regola tecnica, non cambiarla senza rifare il test)
@@ -47,5 +54,6 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 python3 -m engine.envcheck            # controllo ambiente
 python3 render.py videos/test_card.json
 python3 render.py videos/test_layers.json   # prova camera e parallasse
-python3 -m tests.test_jitter               # test pixel stabili
+python3 render.py videos/pizza_scena1.json  # scena 1 pizza (riferimento)
+python3 -m tests.test_jitter pizza_hook test_layers   # test pixel stabili
 ```
