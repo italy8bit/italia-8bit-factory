@@ -1,5 +1,8 @@
 # MASTER v4: testo da incollare nelle istruzioni del progetto Claude
 
+> **Nota:** la versione completa e unica (sostituisce tutta la v3) è `docs/master/MASTER_PROJECT_INSTRUCTIONS_v4.md`.
+> Questo file contiene solo le sezioni B2-B9 dell'analisi, per riferimento.
+
 Copia tutto da qui in giù nelle istruzioni del progetto (sostituisce o integra le sezioni indicate della v3;
 il resto della v3 resta com'è). La sezione B1 (aggiunta al MASTER VISUAL PROMPT) NON è qui:
 è una proposta separata in `docs/master/master_visual_prompt_3d_proposta.md`, da approvare.

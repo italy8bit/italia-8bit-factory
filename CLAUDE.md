@@ -22,6 +22,7 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 - **QA obbligatoria prima di consegnare**: `python3 tools/qa_report.py output/<nome>.mp4` (gira da sola alla fine
   di `render.py`). Esito "NON CONSEGNABILE" = non si consegna. Obiettivi: movimento medio 5,5-10, fermi < 1 %,
   tagli <= 1 ogni 5 s, rapporto on/off 1,03-1,8, RMS -17..-13 dB, 120 BPM ±3, loop, foglio di contatto guardato.
+- Istruzioni master del progetto (testo unico per tutti i video): `docs/master/MASTER_PROJECT_INSTRUCTIONS_v4.md`.
 - Il MASTER VISUAL PROMPT resta intatto. Proposta 3D (non approvata): `docs/master/master_visual_prompt_3d_proposta.md`.
 - Dipendenze solo per la QA: `requirements-qa.txt` (scipy, opencv-python-headless). Il motore resta numpy+Pillow+ffmpeg.
 - Test automatici: `python3 -m pytest tests/v4 -q`. Tremolio con camera lenta: `python3 -m tests.v4.jitter_camera`.
