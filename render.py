@@ -151,6 +151,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Renderizza un video descritto in JSON")
     ap.add_argument("video", type=Path, help="videos/<nome>.json")
     ap.add_argument("--out", type=Path, default=Path("output"))
+    ap.add_argument("--no-qa", action="store_true", help="salta il controllo qualità (solo per prove veloci)")
     args = ap.parse_args()
     if not check(verbose=False):
         check()
@@ -161,7 +162,22 @@ def main() -> int:
     info = probe(out)
     print(f"OK  {out}  {info['width']}x{info['height']}  {info['fps']:.0f} fps  "
           f"{info['duration']:.2f}s  audio={'si' if info['audio'] else 'no'}")
+    if spec.get("qa", True) and not args.no_qa:
+        return quality_check(out, spec)
     return 0
+
+
+def quality_check(out: Path, spec: dict) -> int:
+    """Ultimo passo obbligatorio (v4): misure, confronto col riferimento, foglio di contatto, esito."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+        import qa_report
+    except ImportError as e:            # scipy/opencv mancanti: lo diciamo chiaramente, non si salta in silenzio
+        print(f"QA NON ESEGUITA ({e}): pip install -r requirements-qa.txt")
+        return 1
+    print("Controllo qualità v4 ...")
+    rep = qa_report.run(out, need_loop=spec.get("loop", True))
+    return 0 if rep["esito"] == "CONSEGNABILE" else 3
 
 
 if __name__ == "__main__":
