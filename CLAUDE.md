@@ -24,13 +24,28 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
   - `video.py`: scrittura MP4 via ffmpeg, `probe()`.
   - `contact.py`: foglio di contatto.
   - `envcheck.py`: controllo ambiente.
+  - `px.py`: primitive pixel art (ellisse, rettangolo, poligono, linea, foglia, rumore a blocchi,
+    luce da alto-sinistra, `paint(forma, rampa, valore)` con dithering Bayer e contorno scuro), rampe `RAMPS`.
+  - `camera.py`: camera a mosse additive (dolly, pullback, tilt, pan, truck, orbit, whip), easing, time ramping (`speed`, `tau`).
+  - `scene.py`: `Layer` (profondità z, funzione draw) e `LayeredScene` (composizione, cache, motion blur orizzontale).
+  - `stabilize.py`: stabilizzatore anti-fremito per gli zoom lenti.
 - `scenes/`: un modulo per builder di scena; espone `build(params, camera)` che restituisce
   un oggetto con `frame(t) -> ndarray (480, 270, 3) uint8`.
 - `videos/`: video come dati (JSON).
 - `audio/`, `reference/`, `tests/`, `output/`.
 
+## Pixel stabili (regola tecnica, non cambiarla senza rifare il test)
+- I livelli NON sono bitmap ingrandite: ogni livello è una funzione `draw(canvas)` ridisegnata a ogni
+  fotogramma sulla griglia nativa con la trasformazione `schermo = F + s*(mondo - F - o)`.
+- Scala costante (pan, tilt, orbita, whip): spostamento arrotondato a pixel interi di schermo, il livello scorre rigido.
+- Scala che cambia (dolly): dithering fisso sullo schermo + stabilizzatore A->B->A solo sui pixel lenti (< 1 px/fotogramma).
+- Test: `python3 -m tests.test_jitter [builder]` deve dare 0 oscillazioni.
+- Profondità: 10 = piano medio (scala 1, parallasse 1). Sfondo > 10, primo piano < 10.
+
 ## Comandi
 ```bash
 python3 -m engine.envcheck            # controllo ambiente
 python3 render.py videos/test_card.json
+python3 render.py videos/test_layers.json   # prova camera e parallasse
+python3 -m tests.test_jitter               # test pixel stabili
 ```

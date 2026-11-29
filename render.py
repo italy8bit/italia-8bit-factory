@@ -15,6 +15,7 @@ from pathlib import Path
 import scenes
 from engine.contact import contact_sheet
 from engine.envcheck import check
+from engine.stabilize import Deflicker
 from engine.video import FPS, VideoWriter, probe
 
 
@@ -30,7 +31,7 @@ def build_timeline(spec: dict):
     out, t0 = [], 0.0
     for sc in spec["scenes"]:
         mod = scenes.load(sc["builder"])
-        obj = mod.build(sc.get("params", {}), sc.get("camera"))
+        obj = mod.build(sc.get("params", {}), sc.get("camera"), int(spec["fps"]))
         out.append((t0, float(sc["duration"]), obj))
         t0 += float(sc["duration"])
     return out, t0
@@ -42,25 +43,45 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
     n = int(round(total * fps))
     out = out_dir / f"{spec['name']}.mp4"
     writer = VideoWriter(out, fps=fps, audio=spec.get("audio_file"), duration=n / fps)
-    keys, next_key = [], 0.0
+    stab = Deflicker()
+    key_times = {int(round(k * fps)) for k in _frange(0, total, contact_every)} | {n - 1}
+    keys, written = [], 0
     started = time.time()
+
+    def emit(fr):
+        nonlocal written
+        if fr is None:
+            return
+        writer.write(fr)
+        if written in key_times:
+            keys.append((written / fps, fr))
+        written += 1
+
     for i in range(n):
         t = i / fps
         for t0, dur, obj in timeline:
-            if t < t0 + dur or (t0, dur, obj) == timeline[-1]:
+            if t < t0 + dur or obj is timeline[-1][2]:
                 frame = obj.frame(t - t0)
+                # maschera calcolata subito dopo frame(): usa la copertura dei livelli appena disegnati
+                allow = getattr(obj, "stable", lambda _t: False)(t - t0)
                 break
-        writer.write(frame)
-        if t + 1e-9 >= next_key or i == n - 1:
-            keys.append((t, frame))
-            next_key += contact_every
+        emit(stab.push(frame, obj, allow))
         if i % 30 == 0:
             print(f"\r  fotogramma {i + 1}/{n}", end="", flush=True)
+    emit(stab.flush())
     writer.close()
-    print(f"\r  {n} fotogrammi in {time.time() - started:.1f}s          ")
+    print(f"\r  {n} fotogrammi in {time.time() - started:.1f}s "
+          f"(stabilizzati {stab.fixed} pixel isolati)")
     contact_sheet(keys, out_dir / f"{spec['name']}_contact.png", cols=min(len(keys), 6),
                   title=f"{spec['name']}  ({total:.1f}s)")
     return out
+
+
+def _frange(a: float, b: float, step: float):
+    x = a
+    while x < b - 1e-9:
+        yield x
+        x += step
 
 
 def main() -> int:

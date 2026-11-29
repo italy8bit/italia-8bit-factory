@@ -1,0 +1,17 @@
+{
+  "name": "test_layers",
+  "lang": "it",
+  "voice": false,
+  "scenes": [
+    {"builder": "test_layers", "duration": 6,
+     "camera": {
+       "focus": [135, 240], "subject_z": 10,
+       "moves": [
+         {"type": "dolly",  "start": 0.0, "dur": 2.5, "to": 1.2},
+         {"type": "orbit",  "start": 0.0, "dur": 2.5, "from": -10, "to": 10},
+         {"type": "tilt",   "start": 2.5, "dur": 1.5, "to": 30},
+         {"type": "whip",   "start": 4.2, "dur": 0.4, "to": 260},
+         {"type": "pullback", "start": 4.6, "dur": 1.4, "to": -1.2}
+       ]}}
+  ]
+}

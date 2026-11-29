@@ -30,5 +30,5 @@ class TestCard:
         return f
 
 
-def build(params: dict, camera=None):
+def build(params: dict, camera=None, fps: int = 30):
     return TestCard(params, camera)

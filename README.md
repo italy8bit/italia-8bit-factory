@@ -19,3 +19,5 @@ Python 3, numpy, Pillow, ffmpeg. Per controllare: `python3 -m engine.envcheck`
 
 ## Stato
 - Fase 1 (struttura e video di prova): fatta
+- Fase 2 (motore: forme pixel art, livelli, camera 3D, pixel stabili): fatta.
+  Prova: `python3 render.py videos/test_layers.json`. Test: `python3 -m tests.test_jitter`
