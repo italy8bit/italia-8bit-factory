@@ -1,0 +1,29 @@
+"""Scheda del lupo a superficie unica: fronte, profilo, retro su fondo bianco, accanto alla scheda di riferimento.
+Uso: python3 -m tests.wolf_sheet -> output/lupo_tpose.png"""
+import time
+import numpy as np
+from PIL import Image, ImageDraw
+from engine.web3d import frames
+
+if __name__ == "__main__":
+    W, H = 256, 256
+    t0 = time.time()
+    views = list(frames({"place": "wolf_tpose", "width": W, "height": H}, [0, 1, 2]))
+    print(f"3 viste in {time.time() - t0:.1f}s")
+    k = 4
+    ours = [Image.fromarray(v).resize((W * k, H * k), Image.NEAREST) for v in views]
+    ref = Image.open("reference/lupo/lupo_master_tpose.png").convert("RGB")
+    ref = ref.resize((int(ref.width * H * k / ref.height), H * k), Image.NEAREST)
+    pad, top = 16, 44
+    Wt = max(sum(o.width for o in ours) + pad * 4, ref.width + pad * 2)
+    sheet = Image.new("RGB", (Wt, top * 2 + ours[0].height + ref.height + pad * 3), (255, 255, 255))
+    d = ImageDraw.Draw(sheet)
+    d.text((pad, 14), "CODICE: lupo a superficie unica (T-pose fronte / profilo / retro)", fill=(39, 29, 25))
+    x = pad
+    for o in ours:
+        sheet.paste(o, (x, top)); x += o.width + pad
+    y2 = top + ours[0].height + pad
+    d.text((pad, y2 + 14), "REFERENCE: lupo_master_tpose.png", fill=(39, 29, 25))
+    sheet.paste(ref, (pad, y2 + top))
+    sheet.save("output/lupo_tpose.png")
+    Image.fromarray(views[0]).resize((W * 6, H * 6), Image.NEAREST).save("output/lupo_tpose_fronte.png")

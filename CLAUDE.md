@@ -171,3 +171,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Controllo qualità 4D senza dipendenze extra: `python3 -m engine.qa output/<nome>.mp4` -> `_qa.txt`/`_qa.json`
   (CONSEGNABILE / NON CONSEGNABILE). RMS calcolato sulla media dei canali (lo script v4 con `-ac 1` sommava, +3 dB).
 - `engine/world_video.anim_time`: la rampa del loop non parte mai prima di 0 (video corti).
+
+### Lupo a superficie unica (`world/lib/wolfsdf.js`) - lavoro in corso sulla sagoma
+- Il lupo è UNA sola mesh: forme SDF (ellissoidi, coni arrotondati) fuse con `smin` e trasformate con surface nets.
+  Testa, busto, braccia, gambe, coda, orecchie e ciuffi non sono pezzi separati. Colore per faccia (`faceColor`).
+  Occhi, naso, sopracciglia, sorriso, interno orecchie, dita dei piedi e bandana sono dettagli appoggiati (`surf`).
+- Scheda di controllo: `python3 -m tests.wolf_sheet` -> `output/lupo_tpose.png` (fronte/profilo/retro + reference)
+  e `output/lupo_tpose_fronte.png`. Render 256x256 ingrandito 4x (grana come la scheda). Luogo `world/places/wolf_tpose.js`.
+- Regole imparate: i ciuffi sottili che toccano un'altra parte creano buchi (le guance puntano di lato, non verso le spalle);
+  i toni d'ombra di pelo e crema sono in `WOLF_COLORS` (altrimenti la palette li rende lilla).
