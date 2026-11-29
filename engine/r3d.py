@@ -147,6 +147,14 @@ class Camera3D:
     fov: float = 40.0                  # gradi, verticale
     up: tuple = (0, 1, 0)
 
+    @classmethod
+    def lens(cls, eye, target, mm: float, roll: float = 0.0):
+        """Obiettivo in millimetri (pieno formato, inquadratura verticale: lato lungo 36 mm).
+        24 mm grandangolo, 35 mm racconto, 50 mm normale, 85 mm ritratto."""
+        fov = math.degrees(2 * math.atan(18.0 / mm))
+        up = (math.sin(roll), math.cos(roll), 0.0)
+        return cls(tuple(eye), tuple(target), fov, up)
+
     def basis(self):
         e = np.asarray(self.eye, float)
         fwd = norm(np.asarray(self.target, float) - e)
@@ -219,8 +227,21 @@ class Scene3D:
         ys, xs = np.mgrid[0:H, 0:W]
         xs = xs + 0.5
         ys = ys + 0.5
+        tanv = (H / 2) / fl
+        tanh_ = (W / 2) / fl
         for it_i, it in enumerate(self.items):
             v = it.mesh.v
+            tris_item += [it_i] * len(it.mesh.f)
+            # scarto veloce: sfera che contiene l'oggetto fuori dall'inquadratura
+            c0 = v.mean(0)
+            rad = np.sqrt(((v - c0) ** 2).sum(1).max())
+            dc = c0 - e
+            ccx, ccy, ccz = dc @ r, dc @ u, dc @ f
+            if ccz + rad < NEAR or abs(ccx) - rad > (ccz + rad) * tanh_ * 1.05 or \
+                    abs(ccy) - rad > (ccz + rad) * tanv * 1.05:
+                tris_n.append(np.zeros((len(it.mesh.f), 3)))
+                base += len(it.mesh.f)
+                continue
             d = v - e
             cx, cy, cz = d @ r, d @ u, d @ f
             sx = W / 2 + fl * cx / np.maximum(cz, 1e-4)
@@ -231,7 +252,6 @@ class Scene3D:
             cen = (p0 + p1 + p2) / 3
             flip = ((e - cen) * n).sum(1) < 0
             n[flip] *= -1                                   # normale verso la camera
-            tris_item += [it_i] * len(F)
             tris_n.append(n)
             camv = np.stack([cx, cy, cz], 1)
             for k, tri in enumerate(F):

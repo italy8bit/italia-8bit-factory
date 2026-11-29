@@ -120,7 +120,7 @@ def add_head(sc: Scene3D, to_world, center, R_head, look: Look, t=0.0) -> Head:
         sc.add(hw(bun), "grigi", hobj, bias=0.15)
     if look.beard:
         stub = Mesh.sphere(r * 0.84, 8, 5).transform(s=(0.95, 0.72, 0.9), t=(0, -0.075, 0.018))
-        sc.add(hw(stub), look.skin, obj, bias=look.skin_bias - 0.14, outline=False)
+        sc.add(hw(stub), look.skin, obj, bias=look.skin_bias - 0.08, outline=False)
     if look.earrings:
         for sd in (-1, 1):
             ring = Mesh.sphere(0.018, 6, 4).transform(t=(sd * 0.14, -0.055, 0.0))
@@ -185,6 +185,39 @@ def add_rider(sc: Scene3D, to_world, look: Look, pose: str = "driver", t: float 
     return head
 
 
+def add_walker(sc: Scene3D, to_world, look: Look, phase: float = 0.0, carry: str | None = None) -> Head:
+    """Persona in piedi che cammina verso +z (braccia e gambe che oscillano)."""
+    sw = math.sin(phase * 2 * math.pi)
+    o_shirt, o_leg = sc.new_obj(), sc.new_obj()
+    for sd in (-1, 1):
+        hip = np.array([sd * 0.1, 0.92, 0])
+        foot = np.array([sd * 0.11, 0.06, sd * sw * 0.28])
+        knee = (hip + foot) / 2 + np.array([0, 0, 0.06])
+        sc.add(to_world(limb(hip, knee, 0.075, 0.065, 6) + limb(knee, foot, 0.062, 0.05, 6)), look.pants, o_leg)
+        sc.add(to_world(Mesh.box(0.1, 0.07, 0.22).transform(t=foot + np.array([0, -0.03, 0.05]))), look.shoes,
+               sc.new_obj())
+    torso = Mesh.cylinder(0.15, 0.19, 0.55, 6).transform(s=(1.0, 1.0, 0.72), t=(0, 0.92, 0))
+    sc.add(to_world(torso), look.shirt, o_shirt, tex=look.shirt_tex)
+    if look.pants == look.shirt:
+        skirt = Mesh.cylinder(0.27, 0.17, 0.42, 8).transform(t=(0, 0.52, 0))
+        sc.add(to_world(skirt), look.shirt, o_shirt, tex=look.shirt_tex, bias=-0.05)
+    sc.add(to_world(limb((0, 1.45, 0), (0, 1.58, 0.01), 0.05, 0.046, 6)), look.skin, sc.new_obj(), bias=look.skin_bias - 0.08)
+    head = add_head(sc, to_world, np.array([0, 1.72, 0.02]), np.eye(3), look)
+    o_arm = sc.new_obj()
+    for sd in (-1, 1):
+        sh = np.array([sd * 0.21, 1.4, 0])
+        hd = np.array([sd * 0.24, 0.95, -sd * sw * 0.25])
+        el = (sh + hd) / 2 + np.array([sd * 0.03, 0, -0.03])
+        sc.add(to_world(Mesh.sphere(0.07, 6, 4).transform(t=sh)), look.shirt, o_shirt, tex=look.shirt_tex)
+        sc.add(to_world(limb(sh, el, 0.058, 0.05, 6)), look.shirt, o_shirt, tex=look.shirt_tex, bias=-0.03)
+        sc.add(to_world(limb(el, hd, 0.043, 0.04, 6)), look.skin, o_arm, bias=look.skin_bias)
+        sc.add(to_world(Mesh.sphere(0.05, 6, 4).transform(t=hd)), look.skin, o_arm, bias=look.skin_bias + 0.05)
+    if carry == "bread":                                   # filone sotto il braccio
+        sc.add(to_world(Mesh.sphere(0.07, 7, 4).transform(s=(1, 1, 4.0), t=(0.27, 1.18, 0.05))), "crosta", sc.new_obj(),
+               bias=0.1)
+    return head
+
+
 # ---------------------------------------------------------------------------
 # Faccia in pixel (decalcomania proiettata sulla testa)
 # ---------------------------------------------------------------------------
@@ -215,6 +248,8 @@ def draw_face(img, sc: Scene3D, cam: Camera3D, head: Head, expr: dict) -> None:
     facing = float(fwd @ to_cam)
     if facing < 0.15:
         return
+    if cam.focal() * head.r / max(cam.project(head.center)[2], 1e-3) < 4.5:
+        return                                              # troppo piccola: niente faccia
     def P(lp):
         w = head.center + head.R @ np.asarray(lp, float)
         x, y, z = cam.project(w)
@@ -227,48 +262,91 @@ def draw_face(img, sc: Scene3D, cam: Camera3D, head: Head, expr: dict) -> None:
     lip = px.hx("#b03a3a") if head.look.lipstick else px.RAMPS[head.look.skin][2]
     hair_col = px.RAMPS[head.look.hair if head.look.hair_style != "grigi_chignon" else "grigi"][1]
     blink = expr.get("blink", 0.0)
+    fem = head.look.lipstick
+    iris = px.hx("#5a3018")
     for sd in (-1, 1):
         ex, ey, _ = P((sd * 0.055, 0.012, 0.135))
-        w_ = 3.2 * s * (0.6 + 0.4 * facing)
-        h_ = 2.6 * s * (1 - blink)
+        w_ = 3.3 * s * (0.6 + 0.4 * facing)
+        h_ = 2.3 * s * (1 - blink)
+        lx, ly = ex + look[0] * s * 0.8, ey + look[1] * s * 0.6
         if h_ >= 0.8:
-            _blob(img, ex, ey, w_, h_, WHITE)
-            _blob(img, ex + look[0] * s + 0.3 * sd, ey + look[1] * s + 0.3, 1.5 * s, 2.0 * s * (1 - blink), px.hx("#3a1e14"))
-            _blob(img, ex + look[0] * s + 0.3 * sd, ey + look[1] * s + 0.5, 0.8 * s, 1.1 * s, INK)
-            _put(img, ex + look[0] * s - 0.6 + 0.3 * sd, ey + look[1] * s - 0.6, WHITE)
-            for k in range(-int(w_), int(w_) + 1):                   # palpebra superiore scura
-                _put(img, ex + k, ey - h_ + 0.3, INK)
+            # bianco a mandorla (angoli appuntiti)
+            for yy in range(int(math.floor(ey - h_)), int(math.ceil(ey + h_)) + 1):
+                for xx in range(int(math.floor(ex - w_)), int(math.ceil(ex + w_)) + 1):
+                    u = abs(xx + 0.5 - ex) / w_
+                    v = (yy + 0.5 - ey) / h_
+                    if u <= 1 and abs(v) <= (1 - u ** 1.8) ** 0.8:
+                        _put(img, xx, yy, WHITE)
+                        if (xx + 0.5 - lx) ** 2 / (1.7 * s) ** 2 + (yy + 0.5 - ly) ** 2 / (2.0 * s) ** 2 <= 1:
+                            _put(img, xx, yy, iris)
+                        if (xx + 0.5 - lx) ** 2 + (yy + 0.5 - ly) ** 2 <= (0.9 * s) ** 2:
+                            _put(img, xx, yy, INK)
+            _put(img, lx - 0.7 * s, ly - 0.8 * s, WHITE)                       # riflesso
+            # palpebra superiore spessa (e ciglia all'angolo esterno per lei)
+            for xx in range(int(math.floor(ex - w_)), int(math.ceil(ex + w_)) + 1):
+                u = (xx + 0.5 - ex) / w_
+                if abs(u) > 1:
+                    continue
+                top = ey - h_ * (1 - abs(u) ** 1.8) ** 0.8
+                for j in range(max(1, int(round(0.7 * s * (1.6 if fem else 1.0))))):
+                    _put(img, xx, top - j, INK)
+            if fem:
+                ox = ex + sd * w_
+                _put(img, ox + sd * 1, ey - h_ * 0.4 - 1, INK)
+                _put(img, ox + sd * 2, ey - h_ * 0.4 - 2, INK)
+            for xx in range(int(ex - w_ * 0.6), int(ex + w_ * 0.6) + 1):         # piega inferiore
+                _put(img, xx, ey + h_ + 1, skin_dark)
         else:
-            for k in range(-int(w_), int(w_) + 1):
-                _put(img, ex + k, ey + 0.5, INK)
-        # sopracciglio folto, inclinato secondo l'espressione
-        bx, by, _ = P((sd * 0.058, 0.058, 0.13))
+            for k in range(-int(w_), int(w_) + 1):                               # occhio chiuso: arco
+                _put(img, ex + k, ey + 0.5 + abs(k) / max(w_, 1) * -1.2 * s * 0.5, INK)
+        bx, by, _ = P((sd * 0.058, 0.06, 0.13))
         brow = expr.get("brow", 0.0)
-        bw = 3.8 * s
-        th = max(1, int(round(1.6 * s * head.look.brows)))
+        bw = 3.9 * s
+        th = max(1, int(round(1.5 * s * head.look.brows * (0.7 if fem else 1.0))))
         for k in range(-int(bw), int(bw) + 1):
+            arch = -abs(k / max(bw, 1) - 0.2 * sd) ** 2 * 0.0 + (1 - (k * sd / max(bw, 1) + 0.2) ** 2) * 1.2 * s
             tilt = (k * sd) * 0.18 * brow
-            for j in range(th):
-                _put(img, bx + k, by - j + tilt - brow * 1.2, hair_col)
-    # naso: ombra laterale + narici
+            thick = th if k * sd < bw * 0.5 else max(1, th - 1)
+            for j in range(thick):
+                _put(img, bx + k, by - j + tilt - brow * 1.2 - arch * 0.6, hair_col)
+    # naso: ombra sul lato in ombra + narici
     nx, ny, _ = P((0, -0.03, 0.15))
-    _put(img, nx - 1, ny + 1, skin_dark)
-    _put(img, nx + 1, ny + 1, skin_dark)
+    for j in range(int(2 * s)):
+        _put(img, nx + 1.2 * s, ny - j, skin_dark)
+    _put(img, nx - 1 * s, ny + 0.8 * s, skin_dark)
+    _put(img, nx + 1 * s, ny + 0.8 * s, skin_dark)
     # bocca
     mx, my, _ = P((0, -0.085, 0.13))
-    mw = 3.5 * s
+    mw = 3.6 * s
     smile = expr.get("smile", 0.5)
     opened = expr.get("open", 0.0)
-    if opened > 0.2:
-        _blob(img, mx, my + 0.5, mw * 0.9, 1.4 * s * opened + 1, px.hx("#5c1f2e"))
-        for k in range(-int(mw * 0.6), int(mw * 0.6) + 1):
-            _put(img, mx + k, my - 0.6 * s * opened, WHITE)
+    lip_d = px.hx("#8a2232") if fem else px.RAMPS[head.look.skin][1]
+    lip_l = px.hx("#c84448") if fem else px.RAMPS[head.look.skin][2]
+    curve = lambda k: -smile * (k / max(mw, 1)) ** 2 * 1.8 * s
+    oh = 2.2 * s * opened
     for k in range(-int(mw), int(mw) + 1):
-        curve = -smile * (k / max(mw, 1)) ** 2 * 1.6 * s
-        _put(img, mx + k, my + curve + (0 if opened <= 0.2 else -1.4 * s * opened), lip if head.look.lipstick else INK)
-    if head.look.lipstick:
-        for k in range(-int(mw * 0.7), int(mw * 0.7) + 1):
-            _put(img, mx + k, my + 1, lip)
+        y0 = my + curve(k)
+        if opened > 0.2 and abs(k) < mw * 0.85:
+            depth = oh * (1 - (k / mw) ** 2)
+            for j in range(int(depth) + 1):
+                _put(img, mx + k, y0 + j, px.hx("#5c1f2e"))
+            if abs(k) < mw * 0.6:
+                _put(img, mx + k, y0, WHITE)                                       # denti
+                if s > 2.5:
+                    _put(img, mx + k, y0 + 1, WHITE)
+            if fem:
+                _put(img, mx + k, y0 + depth + 1, lip_l)                           # labbro inferiore
+                _put(img, mx + k, y0 + depth + 2, lip_l if abs(k) < mw * 0.5 else lip_d)
+        else:
+            _put(img, mx + k, y0, INK if not fem else lip_d)
+            if fem and abs(k) < mw * 0.7:
+                _put(img, mx + k, y0 + 1, lip_l)
+                if s > 2.5:
+                    _put(img, mx + k, y0 + 2, lip_l)
+        if fem and abs(k) < mw * 0.75:
+            _put(img, mx + k, y0 - 1, lip_d)                                       # labbro superiore
+    for sd in (-1, 1):                                                             # fossette agli angoli
+        _put(img, mx + sd * (mw + 1), my + curve(mw) - 1, skin_dark)
     # guance rosate quando sorride
     if smile > 0.6:
         for sd in (-1, 1):

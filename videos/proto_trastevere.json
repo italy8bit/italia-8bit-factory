@@ -1,0 +1,12 @@
+{
+  "name": "proto_trastevere",
+  "bpm": 104,
+  "hud": false,
+  "audio": false,
+  "contact_every": 0.29,
+  "scenes": [
+    {"builder": "italy.trastevere3d", "beats": 5, "params": {"shot": "crane", "t0": 0.0},
+     "events": [{"type": "caption", "beat": 0, "dur": 5, "text": "how italy must feel like...", "y": 150}]},
+    {"builder": "italy.trastevere3d", "beats": 3, "params": {"shot": "closeup", "t0": 2.885}}
+  ]
+}
