@@ -4,3 +4,6 @@ output/*.mp4
 output/*.wav
 output/tmp/
 reference/*.mp4
+# v4: niente video e output grandi nei commit (i PNG di confronto vanno in docs/v4/confronti/)
+output/
+*.mp4

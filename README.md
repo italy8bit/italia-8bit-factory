@@ -51,3 +51,24 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
   `python3 -m tests.lookdev3d B` crea `output/lookdev_ABC.png` e `output/lookdev_B.mp4`.
 - Fase 3 (tre inquadrature di prova): fatta. `python3 -m tests.phase3` crea `output/shot_colosseo_tramonto.mp4`,
   `output/shot_milano_notte.mp4`, `output/shot_trecime_alba.mp4` e i fogli di contatto.
+
+## Controllo qualità (v4)
+Ogni video, prima di essere consegnato, passa un controllo automatico che lo misura e lo confronta con il
+video di riferimento ("spazzolino"). Si lancia così:
+
+```bash
+pip install -r requirements-qa.txt                       # una volta sola
+python3 tools/analyze_video.py output/mio_video.mp4      # solo le misure
+python3 tools/qa_report.py output/mio_video.mp4          # misure + confronto + foglio di contatto + esito
+```
+
+Cosa guarda, in parole semplici:
+- **movimento medio** (deve stare tra 5,5 e 10; il riferimento fa 7,9): quanto è "vivo" il video;
+- **fotogrammi fermi** (meno dell'1 %): la camera non si ferma mai;
+- **tagli netti** (al massimo 1 ogni 5 secondi): si passa da un'idea all'altra con la camera;
+- **rapporto on/off del battito** (tra 1,03 e 1,8): si vede che le cose si muovono a tempo di musica;
+- **audio**: c'è, ha il volume giusto (RMS tra -17 e -13 dB) e va a 120 BPM.
+
+Il risultato è un file `output/mio_video_qa.txt` con scritto **CONSEGNABILE** oppure **NON CONSEGNABILE**
+(con l'elenco di cosa non va), e un foglio di contatto `output/mio_video_qa_contact.png` con un fotogramma
+ogni mezzo secondo, da guardare a occhio. `render.py` lancia il controllo da solo alla fine di ogni video.

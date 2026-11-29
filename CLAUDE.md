@@ -4,6 +4,28 @@ Brand 8BIT ITALY, firma @8bititaly. Video verticali 9:16 in pixel art 16-bit sul
 L'utente lavora da iPad e non è uno sviluppatore: risposte in italiano semplice, brevi,
 e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 
+## REGOLE v4 (valgono per ogni video nuovo; specifica completa: `docs/v4/MASTER_v4_analisi_e_aggiornamento.md`)
+- **Griglia 120 BPM a 30 fps**: 1 battito = 15 fotogrammi, 1 battuta = 4 battiti = 60 fotogrammi (2 s),
+  ottavi = 7-8 fotogrammi. Ogni evento visivo e sonoro cade su un battito (`engine/motion/beat.py`, `BeatClock`).
+  Nota: nel vecchio overlay 2D "beat" nel JSON = 15 fotogrammi, cioè proprio un battito a 120 BPM.
+- **Ease obbligatorio**: nessun movimento lineare. Curve in `engine/motion/easing.py` (smootherstep di default).
+  Una funzione lineare è ammessa solo se esplicita e commentata (es. scorrimento del tempo).
+- **Colpetti a ritmo** (`engine/motion/hit.py`): anticipo 2 f, attacco 3 f ease-out, massimo SUL battito,
+  rilascio 9-12 f a molla smorzata, secondario in ritardo 2-4 f, variazione con seme fisso, max 3-5 per battuta.
+- **Mondo continuo**: si passa da un'idea all'altra con la camera (`engine/motion/director.py`), una mossa
+  principale ogni battuta + secondaria, colpo di camera sul battito forte, deriva quando è ferma.
+  Massimo 1 taglio netto ogni 5 s, solo su una battuta.
+- **Ogni elemento ha un materiale** (intonaco, terracotta, travertino, sanpietrini, legno, ferro, vetro, stoffa,
+  metallo verniciato, acqua, vegetazione, pelle/vestiti, neve). Nessuna superficie a colore unico.
+- **Audio obbligatorio**: 120 BPM, cassa e sub su ogni battito, RMS circa -15 dB, picco circa -2,4 dB.
+  Gli effetti nascono dalla stessa lista di eventi che muove colpetti e grafica. Un video muto non si consegna.
+- **QA obbligatoria prima di consegnare**: `python3 tools/qa_report.py output/<nome>.mp4` (gira da sola alla fine
+  di `render.py`). Esito "NON CONSEGNABILE" = non si consegna. Obiettivi: movimento medio 5,5-10, fermi < 1 %,
+  tagli <= 1 ogni 5 s, rapporto on/off 1,03-1,8, RMS -17..-13 dB, 120 BPM ±3, loop, foglio di contatto guardato.
+- Il MASTER VISUAL PROMPT resta intatto. Proposta 3D (non approvata): `docs/master/master_visual_prompt_3d_proposta.md`.
+- Dipendenze solo per la QA: `requirements-qa.txt` (scipy, opencv-python-headless). Il motore resta numpy+Pillow+ffmpeg.
+- Test automatici: `python3 -m pytest tests/v4 -q`.
+
 ## Regole
 - Tutto disegnato e animato **in codice**: niente AI per immagini o video, niente API a pagamento.
 - Prima di ogni fase: piano in 3-5 righe. Dopo: test reali (`ffprobe`, foglio di contatto, test dei pixel).

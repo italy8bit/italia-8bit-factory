@@ -1,0 +1,137 @@
+{
+ "493fb077-Video-10939.mp4": {
+  "video": {
+   "durata_s": 32.0,
+   "fps": 30.0,
+   "movimento_medio": 7.91,
+   "fermi_pct": 0.0,
+   "tagli_netti": [
+    1.23,
+    2.47,
+    15.67,
+    20.63,
+    27.97,
+    30.97
+   ],
+   "n_tagli_netti": 6,
+   "movimento_per_fase_battito": [
+    5.88,
+    6.09,
+    6.3,
+    5.87,
+    5.42,
+    5.66,
+    5.57,
+    6.12
+   ],
+   "rapporto_on_off_battito": 1.05
+  },
+  "audio": {
+   "rms_db": -15.1,
+   "picco_db": -2.4,
+   "centroide_hz": 1735,
+   "energia_bande_db_rel": {
+    "sub_20_60": -8.4,
+    "basso_60_250": -1.9,
+    "medio_basso_250_500": -10.0,
+    "melodia_500_1100": -11.4,
+    "alti_1100_4000": -15.3,
+    "aria_4000_10000": -21.9
+   },
+   "intervallo_colpi_bassi_s": 0.499,
+   "bpm_stimato": 120,
+   "n_colpi_bassi": 56
+  },
+  "esito": [
+   "OK"
+  ]
+ },
+ "37ec08e5-pizza_margherita.mp4": {
+  "video": {
+   "durata_s": 40.0,
+   "fps": 30.0,
+   "movimento_medio": 3.82,
+   "fermi_pct": 8.0,
+   "tagli_netti": [
+    2.67,
+    2.97,
+    6.97,
+    10.53,
+    10.8,
+    11.07,
+    11.33,
+    11.6,
+    11.87,
+    14.97,
+    18.1,
+    20.97,
+    28.97,
+    29.23,
+    35.77,
+    36.07
+   ],
+   "n_tagli_netti": 16,
+   "movimento_per_fase_battito": [
+    2.53,
+    1.96,
+    1.89,
+    1.81,
+    2.19,
+    1.73,
+    1.64,
+    1.49
+   ],
+   "rapporto_on_off_battito": 1.08
+  },
+  "audio": {
+   "rms_db": -15.2,
+   "picco_db": -3.2,
+   "centroide_hz": 2150,
+   "energia_bande_db_rel": {
+    "sub_20_60": -7.8,
+    "basso_60_250": -3.1,
+    "medio_basso_250_500": -15.8,
+    "melodia_500_1100": -10.1,
+    "alti_1100_4000": -9.3,
+    "aria_4000_10000": -12.0
+   },
+   "intervallo_colpi_bassi_s": 0.499,
+   "bpm_stimato": 120,
+   "n_colpi_bassi": 79
+  },
+  "esito": [
+   "TROPPO FERMO: movimento medio < 5.5 (riferimento 7.9)",
+   "fotogrammi fermi > 1%: la camera non deve mai stare ferma"
+  ]
+ },
+ "deccf3b9-proto_trastevere.mp4": {
+  "video": {
+   "durata_s": 4.6,
+   "fps": 30.0,
+   "movimento_medio": 14.04,
+   "fermi_pct": 0.0,
+   "tagli_netti": [],
+   "n_tagli_netti": 0,
+   "movimento_per_fase_battito": [
+    8.22,
+    8.44,
+    9.11,
+    9.53,
+    9.45,
+    10.01,
+    9.78,
+    9.88
+   ],
+   "rapporto_on_off_battito": 0.92
+  },
+  "audio": {
+   "audio": "SILENZIO",
+   "rms_db": null,
+   "picco_db": null
+  },
+  "esito": [
+   "colpetti a ritmo poco leggibili o troppo meccanici (rapporto on/off fuori 1.03-1.8)",
+   "AUDIO ASSENTE: ogni video deve avere musica ed effetti"
+  ]
+ }
+}
