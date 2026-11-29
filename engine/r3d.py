@@ -198,12 +198,14 @@ class Item:
     bias: float = 0.0
     outline: bool = True
     gain: float = 1.0
+    dither: float = 0.75                 # 0 = colori pieni (personaggi), 1 = dithering pieno
 
 
 class Scene3D:
     def __init__(self):
         self.items: list[Item] = []
         self._obj = 0
+        self.cur_dither = 0.75
         self.textures = dict(TEXTURES)
 
     def new_obj(self) -> int:
@@ -211,9 +213,10 @@ class Scene3D:
         return self._obj
 
     def add(self, mesh: Mesh, ramp: str, obj: int | None = None, tex: str | None = None, bias: float = 0.0,
-            outline: bool = True, gain: float = 1.0) -> int:
+            outline: bool = True, gain: float = 1.0, dither: float | None = None) -> int:
         obj = self.new_obj() if obj is None else obj
-        self.items.append(Item(mesh, ramp, obj, tex, bias, outline, gain))
+        self.items.append(Item(mesh, ramp, obj, tex, bias, outline, gain,
+                               self.cur_dither if dither is None else dither))
         return obj
 
     def render(self, cam: Camera3D, lights: Lights = Lights(), bg=None):
@@ -280,19 +283,40 @@ class Scene3D:
         rim = lights.rim_w * np.clip(nn @ L3, 0, 1) * (1 - np.clip((nn * view).sum(-1), 0, 1)) ** 1.5
         val = lam + rim
         objb = np.full((H, W), -1, np.int64)
+        tone_idx = np.zeros((H, W), np.int64)            # indice nella rampa (per contorni e spigoli)
+        ramp_of = np.full((H, W), -1, np.int64)
+        ramp_names = []
+        # occlusione ambientale semplice: più scuro vicino a terra
+        ao = -0.13 * np.clip(1 - posb[..., 1] / 1.3, 0, 1)
+        th = px.BAYER4[ys.astype(int) % 4, xs.astype(int) % 4]
         for it_i, it in enumerate(self.items):
             m = ii == it_i
             if not m.any():
                 continue
             objb[m] = it.obj
-            v_ = val[m] * it.gain + it.bias
+            v_ = val[m] * it.gain + it.bias + ao[m]
             if it.tex:
                 v_ = v_ + self.textures[it.tex](posb[m], nn[m])
             rmp = px.RAMPS[it.ramp]
             n_ = len(rmp)
-            idx = np.clip(np.round(np.clip(v_, 0, 1) * (n_ - 1)), 0, n_ - 1).astype(int)
+            # tono con dithering ordinato (Bayer): le sfumature diventano trame di pixel
+            tt = np.clip(v_, 0, 1) * (n_ - 1)
+            base_ = np.floor(tt)
+            # dithering solo vicino al passaggio tra due toni (come un pixel artist), non ovunque
+            k_ = it.dither
+            idx = np.clip(np.floor(tt + 0.5 + (th[m] - 0.5) * k_), 0, n_ - 1).astype(int)
             img[m] = rmp[idx]
-        # contorno: pixel della sagoma più vicina dove cambia l'oggetto
+            tone_idx[m] = idx
+            if it.ramp not in ramp_names:
+                ramp_names.append(it.ramp)
+            ramp_of[m] = ramp_names.index(it.ramp)
+        # spigoli interni: dove la normale gira di colpo, una riga un tono più scura (tratto "a mano")
+        crease = np.zeros((H, W), bool)
+        for dy, dx in ((0, 1), (1, 0)):
+            nb_n = np.roll(np.roll(nn, dy, 0), dx, 1)
+            nb_obj = np.roll(np.roll(objb, dy, 0), dx, 1)
+            crease |= alpha & (nb_obj == objb) & ((nn * nb_n).sum(-1) < 0.8)
+        # contorno della sagoma: il tono più scuro del materiale, mescolato all'inchiostro
         outl = np.zeros((H, W), bool)
         for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)):
             nb_obj = np.roll(np.roll(objb, dy, 0), dx, 1)
@@ -303,8 +327,14 @@ class Scene3D:
             if not it.outline:
                 no_out |= ii == it_i
         outl &= ~no_out
+        crease &= ~outl & ~no_out
         ink = px.hx(px.INK).astype(np.float32)
-        img[outl] = (img[outl].astype(np.float32) * 0.35 + ink * 0.65).astype(np.uint8)
+        for k, name in enumerate(ramp_names):
+            rmp = px.RAMPS[name]
+            mk = crease & (ramp_of == k)
+            img[mk] = rmp[np.maximum(tone_idx[mk] - 1, 0)]
+            mo = outl & (ramp_of == k)
+            img[mo] = (rmp[0].astype(np.float32) * 0.55 + ink * 0.45).astype(np.uint8)
         self.objb = objb
         return img, alpha, zbuf
 
@@ -412,5 +442,104 @@ def tex_flowers(p, n):
     return np.where(cell & spot, 0.45, 0.0)
 
 
+def _sn(a, b, size, seed):
+    """Rumore morbido 0..1 su due coordinate (per macchie e chiazze)."""
+    return px.smooth_noise(a, b, size, seed)
+
+
+def tex_plaster_old(p, n):
+    """Intonaco vecchio: chiazze, grana a pixel, colature sotto i davanzali, crepe, mattoni a vista."""
+    u = p[:, 0] + p[:, 2]
+    y = p[:, 1]
+    patch = _sn(u * 8, y * 8, 9, 3) - 0.5
+    grain = _hash3(u * 22, y * 22, 4)
+    out = 0.09 * patch + 0.06 * (grain > 0.9) - 0.06 * (grain < 0.07)
+    # colature d'umidità: strisce verticali sotto i davanzali (finestre ogni 3 m di altezza)
+    fy = (y - 0.45) % 3.0
+    col = _hash3(u * 3.0, np.zeros_like(u), 9)
+    streak = (fy > 1.9) & (fy < 2.9) & (col > 0.55) & (((u * 3.0) % 1) < 0.35)
+    out = out - 0.08 * streak * (1 - (fy - 1.9))
+    # crepe sottili
+    crack = np.abs(np.sin(u * 7 + _sn(u * 6, y * 6, 5, 8) * 6) - (y * 0.7 % 2 - 1)) < 0.025
+    out = out - 0.18 * (crack & (_sn(u * 2, y * 2, 4, 2) > 0.62))
+    # intonaco caduto: mattoni a vista
+    hole = _sn(u * 1.6, y * 1.6, 3, 21) > 0.74
+    row = np.floor(y / 0.09)
+    brick_u = (u + (row % 2) * 0.1) / 0.2
+    mortar = ((y / 0.09) % 1 < 0.2) | (brick_u % 1 < 0.12)
+    out = np.where(hole, np.where(mortar, 0.15, -0.18 + 0.08 * (_hash3(np.floor(brick_u), row, 5) - 0.5)), out)
+    edge = (_sn(u * 1.6, y * 1.6, 3, 21) > 0.7) & ~hole
+    return np.where(edge, out + 0.12, out)
+
+
+def tex_shutter(p, n):
+    """Scuri in legno a lamelle orizzontali: fessure scure, bordo superiore acceso, venature."""
+    y = p[:, 1]
+    u = p[:, 0] + p[:, 2]
+    slat = (y / 0.075) % 1
+    out = np.where(slat < 0.22, -0.3, np.where(slat > 0.82, 0.14, 0.0))
+    out = out + 0.05 * np.sin(u * 60 + _hash3(np.floor(y / 0.075), u * 0, 2) * 6) * (slat >= 0.22)
+    return out + 0.05 * (_hash3(u * 30, y * 30, 6) > 0.92)
+
+
+def tex_door(p, n):
+    u = p[:, 0] + p[:, 2]
+    y = p[:, 1]
+    plank = (u / 0.16) % 1
+    out = np.where(plank < 0.1, -0.25, 0.0) + 0.07 * np.sin(y * 40 + np.floor(u / 0.16) * 3.1 + _sn(u * 10, y * 4, 3, 4) * 4)
+    stud = ((y % 0.5) < 0.04) & (plank > 0.4) & (plank < 0.6)
+    return np.where(stud, 0.35, out)
+
+
+def tex_glass(p, n):
+    """Vetri che riflettono il tramonto: telaio a croce, riflesso diagonale, una scintilla."""
+    u = p[:, 0] + p[:, 2]
+    y = p[:, 1]
+    fu = (u % 0.78) / 0.78
+    fy = ((y - 0.45) % 3.0) / 1.35
+    frame = (np.abs(fu - 0.5) < 0.06) | (np.abs(fy - 0.5) < 0.05) | (fu < 0.07) | (fu > 0.93) | (fy < 0.06) | (fy > 0.94)
+    refl = np.abs(((fu - fy * 0.8) % 1) - 0.5) < 0.08
+    out = 0.25 + 0.35 * (1 - fy) + 0.25 * refl
+    return np.where(frame, -0.45, out) - 0.4
+
+
+def tex_stone(p, n):
+    u = p[:, 0] + p[:, 2] + p[:, 1]
+    chip = _hash3(u * 25, p[:, 1] * 25, 12)
+    return -0.12 * (chip > 0.88) + 0.06 * (chip < 0.1) + 0.05 * (_sn(u * 10, p[:, 1] * 10, 4, 3) - 0.5)
+
+
+def tex_terracotta(p, n):
+    y = p[:, 1]
+    u = p[:, 0] + p[:, 2]
+    return 0.07 * (_hash3(u * 16, y * 16, 14) - 0.5) + 0.12 * ((y * 12) % 1 > 0.85)
+
+
+def tex_tile(p, n):
+    u = p[:, 0] + p[:, 2]
+    return 0.1 * (_hash3(u * 4.2, p[:, 1] * 2, 15) - 0.5) - 0.12 * ((u * 4.2) % 1 < 0.15)
+
+
+def tex_cobbles2(p, n):
+    """Sampietrini consumati: pietre a ventaglio, fughe scure con muschio, lucidi sul bordo."""
+    row = np.floor(p[:, 2] / 0.2)
+    off = (row % 2) * 0.1
+    col = np.floor((p[:, 0] + off) / 0.2)
+    gu = ((p[:, 0] + off) / 0.2) % 1
+    gv = (p[:, 2] / 0.2) % 1
+    gap = (gu < 0.13) | (gv < 0.13)
+    moss = gap & (_hash3(col * 3 + gu * 2, row, 30) > 0.8)
+    stone = 0.12 * (_hash3(col, row, 7) - 0.5) + 0.1 * ((gu > 0.75) & (gv > 0.2)) - 0.06 * (gv > 0.8)
+    out = np.where(gap, -0.24, stone)
+    return np.where(moss, -0.12, out)
+
+
+def tex_fabric(p, n):
+    u = p[:, 0] + p[:, 2]
+    return 0.05 * ((np.floor(u * 40) + np.floor(p[:, 1] * 40)) % 2) - 0.02
+
+
 TEXTURES = {"plaster": tex_plaster, "cobbles": tex_cobbles, "wood": tex_wood, "brick": tex_brick,
-            "flowers": tex_flowers}
+            "flowers": tex_flowers, "plaster_old": tex_plaster_old, "shutter": tex_shutter, "door": tex_door,
+            "glass": tex_glass, "stone": tex_stone, "terracotta": tex_terracotta, "tile": tex_tile,
+            "cobbles2": tex_cobbles2, "fabric": tex_fabric}

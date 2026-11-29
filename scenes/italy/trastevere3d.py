@@ -54,7 +54,7 @@ def gem(r):
 
 def flower_box(sc, x_face, side, y, zc, length, rng):
     planter = Mesh.box(0.28, 0.2, length).transform(t=(x_face - side * 0.16, y, zc))
-    o = sc.add(planter, "muro", bias=-0.05)
+    o = sc.add(planter, "muro", tex="terracotta", bias=-0.05)
     leaves = None
     flowers = {}
     for k in range(int(length / 0.13)):
@@ -80,7 +80,7 @@ def build_street(seed=5):
     rng = np.random.default_rng(seed)
     # selciato a riquadri (per il taglio sul piano vicino) e marciapiedi di pietra
     for z in np.arange(16, -80, -4.0):
-        sc.add(Mesh.quad((-HALF, 0, z), (HALF, 0, z), (HALF, 0, z - 4), (-HALF, 0, z - 4)), "pietra", 1, tex="cobbles",
+        sc.add(Mesh.quad((-HALF, 0, z), (HALF, 0, z), (HALF, 0, z - 4), (-HALF, 0, z - 4)), "pietra", 1, tex="cobbles2",
                bias=-0.3, gain=0.85, outline=False)
     houses = []
     for side in (-1, 1):
@@ -92,10 +92,10 @@ def build_street(seed=5):
             col = HOUSE_COLORS[int(rng.integers(len(HOUSE_COLORS)))]
             x = side * (HALF + 1.5)
             xf = side * HALF
-            house = sc.add(Mesh.box(3, Hh, L).transform(t=(x, Hh / 2, z - L / 2)), col, tex="plaster",
+            house = sc.add(Mesh.box(3, Hh, L).transform(t=(x, Hh / 2, z - L / 2)), col, tex="plaster_old",
                            bias=rng.uniform(-0.04, 0.06))
             # zoccolo, marcapiano, cornicione
-            sc.add(Mesh.box(3.06, 0.9, L).transform(t=(x, 0.45, z - L / 2)), "pietra", house, bias=-0.05)
+            sc.add(Mesh.box(3.06, 0.9, L).transform(t=(x, 0.45, z - L / 2)), "pietra", house, tex="stone", bias=-0.05)
             sc.add(Mesh.box(3.12, 0.14, L).transform(t=(x - side * 0.04, 3.05, z - L / 2)), col, house, bias=0.15)
             sc.add(Mesh.box(3.5, 0.28, L).transform(t=(x - side * 0.2, Hh, z - L / 2)), col, house, bias=0.18)
             # tetto a coppi: file di mezze canne di terracotta che sporgono sul vicolo
@@ -105,7 +105,7 @@ def build_street(seed=5):
                 cp = Mesh.cylinder(0.1, 0.1, 0.6, 4, caps=False).transform(rot_z(side * math.pi / 2 - side * 0.25),
                                                                            (xf - side * 0.15, Hh + 0.2, zz))
                 roof = cp if roof is None else roof + cp
-            sc.add(roof, "muro", bias=0.05)
+            sc.add(roof, "muro", tex="tile", bias=0.05)
             sc.add(limb((xf - side * 0.55, Hh - 0.08, z), (xf - side * 0.55, Hh - 0.08, z - L), 0.06, 0.06, 5), "rame",
                    bias=-0.05)
             sc.add(limb((xf - side * 0.1, Hh, z - 0.25), (xf - side * 0.1, 0.4, z - 0.25), 0.05, 0.05, 5), "rame", bias=-0.1)
@@ -114,14 +114,23 @@ def build_street(seed=5):
                 y = fl * 3.0 + 0.45
                 for k in range(nwin):
                     zc = z - (k + 0.5) * L / nwin
-                    win = sc.add(Mesh.box(0.12, 1.35, 0.78).transform(t=(xf, y + 0.68, zc)), "bordeaux", bias=-0.1)
-                    sc.add(Mesh.box(0.2, 0.1, 1.0).transform(t=(xf - side * 0.04, y - 0.03, zc)), "pietra", win, bias=0.2)
-                    sc.add(Mesh.box(0.16, 0.1, 0.96).transform(t=(xf - side * 0.02, y + 1.4, zc)), "pietra", win, bias=0.1)
+                    if rng.random() < 0.55:                    # vetri che riflettono il tramonto
+                        win = sc.add(Mesh.box(0.12, 1.35, 0.78).transform(t=(xf, y + 0.68, zc)), "cielo", tex="glass",
+                                     bias=0.05)
+                    else:                                      # finestra aperta, buio dentro, tenda
+                        win = sc.add(Mesh.box(0.12, 1.35, 0.78).transform(t=(xf, y + 0.68, zc)), "bordeaux", bias=-0.15)
+                        if rng.random() < 0.6:
+                            sc.add(Mesh.box(0.04, 1.1, 0.3).transform(t=(xf - side * 0.07, y + 0.75, zc - 0.22)),
+                                   "lino", win, tex="fabric", bias=0.05)
+                    sc.add(Mesh.box(0.2, 0.1, 1.0).transform(t=(xf - side * 0.04, y - 0.03, zc)), "pietra", win,
+                           tex="stone", bias=0.2)
+                    sc.add(Mesh.box(0.16, 0.1, 0.96).transform(t=(xf - side * 0.02, y + 1.4, zc)), "pietra", win,
+                           tex="stone", bias=0.1)
                     if rng.random() < 0.85:
                         for sd in (-1, 1):
                             sh = Mesh.box(0.06, 1.38, 0.44).transform(rot_y(side * sd * 0.55),
                                                                       (xf - side * 0.13, y + 0.68, zc + sd * 0.62))
-                            sc.add(sh, "persiana", bias=0.05)
+                            sc.add(sh, "persiana", tex="shutter", bias=0.08)
                     r_ = rng.random()
                     if fl <= 2 and r_ < 0.3:                   # balcone con ringhiera e vasi
                         bal = sc.add(Mesh.box(0.7, 0.1, 1.3).transform(t=(xf - side * 0.35, y - 0.06, zc)), "pietra",
@@ -135,12 +144,13 @@ def build_street(seed=5):
                         flower_box(sc, xf, side, y + 0.06, zc, 0.85, rng)
             # piano terra: portone ad arco con gradino; a volte vaso di limone o gatto
             zc = z - L * rng.uniform(0.3, 0.7)
-            door = sc.add(Mesh.box(0.1, 2.3, 1.3).transform(t=(xf, 1.15, zc)), "legno", tex="wood", bias=-0.1)
+            door = sc.add(Mesh.box(0.1, 2.3, 1.3).transform(t=(xf, 1.15, zc)), "legno", tex="door", bias=0.0)
             sc.add(Mesh.cylinder(0.65, 0.65, 0.1, 10).transform(rot_z(math.pi / 2), (xf + 0.05 * -side, 2.3, zc)), "legno",
                    door, bias=-0.05)
             sc.add(Mesh.box(0.45, 0.14, 1.5).transform(t=(xf - side * 0.2, 0.07, zc)), "pietra", bias=0.1)
             if rng.random() < 0.5:
-                pot = sc.add(Mesh.cylinder(0.22, 0.28, 0.5, 8).transform(t=(xf - side * 0.4, 0, zc + 1.1)), "muro")
+                pot = sc.add(Mesh.cylinder(0.22, 0.28, 0.5, 8).transform(t=(xf - side * 0.4, 0, zc + 1.1)), "muro",
+                             tex="terracotta")
                 sc.add(Mesh.sphere(0.45, 7, 5).transform(t=(xf - side * 0.45, 1.05, zc + 1.1)), "basilico", bias=0.05)
                 lem = None
                 for j in range(7):
@@ -169,7 +179,7 @@ def build_street(seed=5):
     for j in range(12):
         z0 = -14.5 - j * 0.5
         stripe = Mesh.quad((HALF, 2.75, z0), (HALF, 2.75, z0 - 0.5), (HALF - 1.4, 2.25, z0 - 0.5), (HALF - 1.4, 2.25, z0))
-        sc.add(stripe, "tessuto" if j % 2 == 0 else "crema", 2000, bias=0.08 if j % 2 else 0.0)
+        sc.add(stripe, "tessuto" if j % 2 == 0 else "crema", 2000, tex="fabric", bias=0.08 if j % 2 else 0.0)
     sc.add(Mesh.box(0.04, 0.25, 6.0).transform(t=(HALF - 1.4, 2.13, -17.5)), "tessuto", 2000, bias=-0.1)
     for z in (-15.5, -17.9, -20.1):
         tb = sc.add(Mesh.cylinder(0.4, 0.4, 0.05, 10).transform(t=(1.75, 0.76, z)), "tessuto", bias=0.15)
@@ -177,12 +187,14 @@ def build_street(seed=5):
         sc.add(limb((1.75, 0.81, z + 0.1), (1.75, 0.98, z + 0.1), 0.028, 0.04, 6), "salsa", bias=0.25)   # vino rosso
         sc.add(Mesh.cylinder(0.08, 0.08, 0.03, 8).transform(t=(1.6, 0.81, z - 0.12)), "crema", bias=0.3)   # tazzina
     # clienti seduti al bar
+    sc.cur_dither = 0.15
     for (z, look, turn) in ((-15.5, P.Look(hair_style="grigi_chignon", shirt="lino", pants="jeans", beard=False, brows=1.4,
                                           nose=1.3), -1.3),
                             (-17.9, P.Look(hair_style="mossi", shirt="maiolica", pants="legno", beard=True, brows=1.2), -1.4)):
         seat = P.T(rot_y(-math.pi / 2 + 0.2), (2.25, 0.5, z))
         P.add_rider(sc, seat, look, "passenger", 0.0, head_turn=turn * 0.3, hands=[np.array([-0.15, 0.32, 0.38]),
                                                                                  np.array([0.12, 0.34, 0.4])])
+    sc.cur_dither = 0.75
     # scooter parcheggiati e una bici
     P.add_scooter(sc, P.T(rot_y(0.35), (-1.9, 0, -8.5)), "teal")
     P.add_scooter(sc, P.T(rot_y(-0.3), (-2.0, 0, -19.0)), "pomodoro")
@@ -355,6 +367,7 @@ class Trastevere3D:
         sc.items = list(self.items)
         sc._obj = self.nobj + 5000
         base, yaw = scooter_base(tt)
+        sc.cur_dither = 0.15                    # personaggi e scooter: colori puliti
         Rs = rot_y(yaw) @ rot_z(0.03 * math.sin(tt * 1.3))
         seat = P.add_scooter(sc, P.T(Rs, base), "azzurro", tt)
         bob = 0.012 * math.sin(tt * 17)
@@ -370,6 +383,7 @@ class Trastevere3D:
             zz = z + 1.1 * tt * dirz
             R = rot_y(0 if dirz > 0 else math.pi)
             heads.append(P.add_walker(sc, P.T(R, (x, 0, zz)), look, tt * 0.9, carry))
+        sc.cur_dither = 0.75
         add_flag(sc, tt)
         add_pigeons(sc, tt)
         cam = shot_camera(self.shot, t, self.dur, self.t0)
