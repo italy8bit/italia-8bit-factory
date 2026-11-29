@@ -49,3 +49,5 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 - Fase 1 (fattibilità): fatta. Prova: `python3 -m tests.spike3d` crea `output/spike3d.png` e `output/spike3d.mp4`.
 - Fase 2 (look: luce a bande, ombre, nebbia, nuvole, palette): fatta. Confronto delle 3 versioni:
   `python3 -m tests.lookdev3d B` crea `output/lookdev_ABC.png` e `output/lookdev_B.mp4`.
+- Fase 3 (tre inquadrature di prova): fatta. `python3 -m tests.phase3` crea `output/shot_colosseo_tramonto.mp4`,
+  `output/shot_milano_notte.mp4`, `output/shot_trecime_alba.mp4` e i fogli di contatto.

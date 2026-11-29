@@ -1,0 +1,4 @@
+{"id": "trecime_alba", "place": "trecime", "time": "alba", "duration": 3.0,
+ "camera": [{"t": 0, "eye": [-3, 3.0, 40], "target": [0, 4, 10], "mm": 30},
+            {"t": 3, "eye": [-4, 9.0, 34], "target": [0, 160, -620], "mm": 26}],
+ "label": "TRE CIME DI LAVAREDO"}

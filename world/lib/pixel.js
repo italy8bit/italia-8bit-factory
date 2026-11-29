@@ -254,3 +254,13 @@ export class PixelPipeline {
 
 // Texture extra per strade bianche e intonaci colorati
 TEX.gravel = () => pixelTexture(32, (x, y) => ['crema', 0.55 + 0.15 * smooth(x, y, 6, 3) + (hash(x, y, 2) > 0.88 ? 0.15 : 0) - (hash(x, y, 4) > 0.9 ? 0.2 : 0)]);
+
+// Facciate di vetro di notte: griglia di finestre, alcune accese (deterministico)
+TEX.nightGlass = (seed = 1, lit = 0.35) => pixelTexture(32, (x, y) => {
+  const cx = Math.floor(x / 2), cy = Math.floor(y / 3);
+  const frame = (x % 2 === 0) || (y % 3 === 0);
+  if (frame) return ['notte', 0.18];
+  return hash(cx, cy, seed) < lit ? ['oro', 0.7 + 0.3 * hash(cx, cy, seed + 1)] : ['notte', 0.3 + 0.12 * hash(cx, cy, seed + 2)];
+});
+TEX.asphaltWet = () => pixelTexture(32, (x, y) => { const pud = smooth(x, y, 10, 7) > 0.62; return ['notte', (pud ? 0.34 : 0.2) + 0.06 * smooth(x, y, 5, 3) + (hash(x, y, 4) > 0.95 ? 0.2 : 0)]; });
+TEX.bark = () => pixelTexture(16, (x, y) => ['legno', 0.3 + 0.2 * hash(x, Math.floor(y / 3), 2)]);

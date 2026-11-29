@@ -86,8 +86,17 @@ export function umbrellaPine(h = 7, r = 3) {
   const g = new THREE.Group();
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, h, 6), mat('wood'));
   trunk.position.y = h / 2; trunk.rotation.z = 0.08; g.add(trunk);
-  const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), color('#46702a'));
-  crown.scale.set(1, 0.38, 1); crown.position.set(0.5, h + 0.2, 0); g.add(crown);
+  // chioma a ombrello: più ciuffi schiacciati, con texture di aghi
+  const needles = mat('grass', [2, 2], { color: new THREE.Color('#c8e0a0') });
+  const tufts = [[0, 0, 0, 1], [0.55, 0.1, 0.2, 0.62], [-0.5, 0.05, -0.25, 0.6], [0.1, 0.12, -0.6, 0.55], [-0.2, 0.08, 0.6, 0.55]];
+  for (const [dx, dy, dz, k] of tufts) {
+    const c = new THREE.Mesh(new THREE.IcosahedronGeometry(r * k, 1), needles);
+    c.scale.set(1, 0.32, 1); c.position.set(0.5 + dx * r, h + 0.2 + dy * r, dz * r); g.add(c);
+  }
+  for (const sd of [-1, 1]) {                       // rami principali
+    const br = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, r * 0.9, 5), mat('wood'));
+    br.position.set(0.5 + sd * r * 0.3, h - 0.3, 0); br.rotation.z = -sd * 0.9; g.add(br);
+  }
   return shadowy(g);
 }
 

@@ -1,0 +1,4 @@
+{"id": "colosseo_tramonto", "place": "colosseo", "time": "tramonto", "duration": 3.0,
+ "camera": [{"t": 0, "eye": [6, 1.9, 140], "target": [-2, 34, 0], "mm": 24},
+            {"t": 3, "eye": [3, 2.1, 130], "target": [-3, 35, 0], "mm": 25}],
+ "label": "COLOSSEUM, ROME"}
