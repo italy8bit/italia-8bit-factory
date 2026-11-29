@@ -15,7 +15,7 @@ Ogni scena nel JSON può avere:
   dashed   at [u,v], r [rx,ry], dur   ellisse tratteggiata che ruota
   counter  values [...], every (battute per valore), unit, y, dur   contatore LCD grande
   gauge    from, to (0..1), label ("{v}°C" con v da vmin a vmax), vmin, vmax, at [x,y] schermo, dur
-  hud      label, counter       sovrascrive l'HUD per la durata
+  hud      label, counter       sovrascrive l'HUD per la durata (color; clock [[battuta, "HH:MM"], ...])
   sfx      sound                solo suono (nessuna grafica)
   title    text ('riga1|riga2', *chiave*), y, dur   titolo grande pop-up
 "at" può anche essere il nome di un punto di aggancio del mondo 3D (la scena espone anchor(nome, t)).
@@ -103,6 +103,10 @@ class Overlay:
         if hud_override:
             label = hud_override.get("label", label)
             counter = hud_override.get("counter", counter)
+            if "color" in hud_override:
+                col = D.KEY_COLORS.get(hud_override["color"], col)
+            if "clock" in hud_override:                     # orologio: chiavi [battuta, "HH:MM"], anche oltre le 24
+                counter = self._clock(hud_override, tl)
         if self.spec.get("hud", True):
             C.hud(frame, label, col, (t + 1 / self.fps) / self.total, counter, blink)
         # sottotitolo e firma
@@ -116,6 +120,17 @@ class Overlay:
             if s0 <= tl < s1:
                 C.subtitle(frame, sub["text"], min(1.0, (tl - s0) / 0.5 + 0.34))
         C.signature(frame, self.handle)
+
+    def _clock(self, ev, tl):
+        p = tl / self.beat                          # battute dall'inizio della scena
+        keys = [(float(b), int(v.split(":")[0]) * 60 + int(v.split(":")[1])) for b, v in ev["clock"]]
+        keys = [(b, m if i == 0 or m >= keys[i - 1][1] else m + 1440) for i, (b, m) in enumerate(keys)]
+        m = keys[0][1]
+        for (b0, m0), (b1, m1) in zip(keys, keys[1:]):
+            if p >= b0:
+                m = m0 + (m1 - m0) * min(1.0, (p - b0) / max(b1 - b0, 1e-6))
+        m = int(m) % 1440
+        return "%02d:%02d" % divmod(m, 60)
 
     def _draw_event(self, frame, ev, p, out, scene, tl):
         kind = ev["type"]

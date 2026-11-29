@@ -147,3 +147,16 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Regia attuale: 0-3 s gancio sul balcone (titolo, niente scritta POP), 3-5 s cucina grandangolo, **stacco a 5,0 s**
   (due chiavi a 4,966 e 5,0) su primo piano **80 mm** della moka fino a 16,8 s (scomposta, acqua, barattolo, filtro;
   breve allargamento a 50 mm per il dito "no"), poi raccordo morbido al grandangolo sulla fiamma.
+
+### Video 3D: `videos/rome.json` (A Day in Ancient Rome at 64x Speed, soggettiva, solo inglese)
+- Luogo `world/places/rome.js`: 5 aree lontane nello stesso mondo (BAL x=0, STREET 1000, FORUM 2000, COLOS 3000,
+  BATHS 4000), si vede solo quella di `world3d.areas` ([t, nome]). Figure romane in `world/lib/romans.js`
+  (tunica, toga, stola, gladiatore, soldato; modi walk/talk/cheer/fight/idle).
+- Ora del giorno `world3d.hours` ([t, ore], anche oltre 24): cielo a 8 fasce interpolato (`SKIES`), sole, emisfero,
+  nebbia, lampade e finestre (`glow`), stelle e luna (`LIGHT_KEYS`). 30:00 = alba del giorno dopo = primo fotogramma.
+- Soggettiva: chiavi camera con `ease` whipOut/whipIn per i passaggi (stacco a metà del whip, sfocatura da `whips`),
+  passo automatico quando la camera avanza; mano in soggettiva da `world3d.hand` (spazio camera, `item: "bread"`).
+- Animazioni d'ambiente periodiche in 8 s (nuvole: giri interi di 900 m in 8 s, effetto time-lapse).
+- HUD: evento `hud` con `color` e `clock` [[battuta della scena, "HH:MM"], ...] (orologio LCD che avanza, anche oltre mezzanotte).
+- Nuovi suoni: steps, crowd, clang, splash. Senza battute di voce non si creano `_novoice.mp4` né `.srt`.
+- Controlli fatti: loop 0 pixel, ffprobe 1080x1920 30 fps h264/AAC, RMS -15 dB, picco -2,4 dB.

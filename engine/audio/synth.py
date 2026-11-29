@@ -264,6 +264,46 @@ def sfx(kind: str, seed: int = 0) -> np.ndarray:
         n = onepole(n, 1500) - onepole(n, 250)
         e = np.minimum(1, np.linspace(0, 10, len(n))) * np.minimum(1, np.linspace(5, 0, len(n)))
         return n * e * 0.9
+    if kind == "steps":                                   # passi in soggettiva: 8 tonfi morbidi su sandali
+        d = 4.0
+        out = np.zeros(int(d * SR))
+        for k in range(8):
+            ln = 0.09
+            th = onepole(noise(ln, seed + 80 + k), 500) * 2 + sine(np.linspace(90, 60, int(ln * SR)), ln) * 0.6
+            th = th * env(len(th), 0.002, ln * 0.8, 0.0, 0.01)
+            i0 = int(k * BEAT * SR)
+            out[i0:i0 + len(th)] += th * (0.8 if k % 2 else 1.0)
+        return out * 0.5
+    if kind == "crowd":                                   # folla dell'arena: boato che cresce e cala
+        d = 2.4
+        n = noise(d, seed + 90)
+        n = onepole(n, 1400) - onepole(n, 250)
+        vox = np.zeros_like(n)
+        rng = np.random.default_rng(seed + 91)
+        for k in range(14):
+            f0 = rng.uniform(180, 420)
+            ln = rng.uniform(0.4, 1.0)
+            t0 = rng.uniform(0, d - ln)
+            v = square(np.linspace(f0, f0 * rng.uniform(1.1, 1.5), int(ln * SR)), ln, 0.4)
+            v = onepole(v, 900) * env(len(v), 0.05, ln * 0.6, 0.3, 0.1)
+            i0 = int(t0 * SR)
+            vox[i0:i0 + len(v)] += v * 0.08
+        e = np.sin(np.linspace(0, np.pi, len(n))) ** 0.7
+        return (n * 1.6 + vox) * e
+    if kind == "clang":                                   # spade e scudi
+        d = 0.35
+        s = sum(sine(np.full(int(d * SR), f), d) * a for f, a in ((1870, 1.0), (2630, 0.6), (3920, 0.4), (5210, 0.2)))
+        s = s + noise(d, seed + 95) * 0.3
+        return s * env(len(s), 0.0005, 0.3, 0.0, 0.02) * 0.35
+    if kind == "splash":                                  # tuffo in piscina
+        d = 0.8
+        n = noise(d, seed + 99)
+        n = n - onepole(n, 700)
+        e = np.exp(-np.linspace(0, 6, len(n)))
+        drop = sine(np.linspace(900, 300, int(0.12 * SR)), 0.12) * env(int(0.12 * SR), 0.001, 0.1, 0.0, 0.01)
+        out = n * e * 1.1
+        out[:len(drop)] += drop * 0.5
+        return out
     return np.zeros(1)
 
 
@@ -291,6 +331,10 @@ CUE_SOUNDS = {
     "pour": [("pour", 0.0)],
     "label": [("pop", 0.0), ("ping", 0.06)],
     "swish": [("swish", 0.0)],
+    "steps": [("steps", 0.0)],
+    "crowd": [("crowd", 0.0)],
+    "clang": [("clang", 0.0)],
+    "splash": [("splash", 0.0)],
     "title": [("swish", -0.05), ("pop", 0.1), ("pop", 0.27), ("pop", 0.45), ("ping", 0.5)],
 }
 

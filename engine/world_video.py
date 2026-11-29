@@ -114,15 +114,16 @@ def render(spec: dict, out_dir: Path) -> Path:
     lines = ws.get("voice", [])
     voice_file = spec.get("voice_file")
     tmp = out_dir / "tmp"
-    voice = synth.load_wav(voice_file, total) if voice_file else synth.chip_voice(lines, total)
+    voice = synth.load_wav(voice_file, total) if voice_file else (synth.chip_voice(lines, total) if lines else None)
     duck = [(ln["t0"] - 0.08, ln["t1"] + 0.12) for ln in lines]
     wav_voice = tmp / f"{name}.wav"
     data, aac_peak = synth.mix_safe(total, cues, wav_voice, voice=voice, duck=duck)
     rms, peak = synth.levels(data)
-    print(f"  audio: {len(cues)} effetti, voce {'file' if voice_file else '8-bit segnaposto'}, RMS {rms:.1f} dB, "
+    print(f"  audio: {len(cues)} effetti, voce {'file' if voice_file else '8-bit segnaposto' if lines else 'nessuna'}, RMS {rms:.1f} dB, "
           f"picco {peak:.1f} dBFS (dopo AAC {aac_peak:.1f})")
     wav_novoice = tmp / f"{name}_novoice.wav"
-    synth.mix_safe(total, cues, wav_novoice, voice=None, duck=duck)
+    if lines:
+        synth.mix_safe(total, cues, wav_novoice, voice=None, duck=duck)
 
     out = out_dir / f"{name}.mp4"
     writer = VideoWriter(out, FPS, wav_voice, n / FPS, size=(int(ws["width"]), int(ws["height"])), scale=4)
@@ -167,12 +168,14 @@ def render(spec: dict, out_dir: Path) -> Path:
     print(f"\r  {n} fotogrammi in {time.time() - started:.1f}s (stabilizzati {stab.fixed} pixel isolati)")
     # versione senza voce (per aggiungere la voce vera nell'app): stesso video, altro audio
     import subprocess
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-i", str(wav_novoice), "-map", "0:v", "-map", "1:a",
+    if lines:
+      subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-i", str(wav_novoice), "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart",
                     str(out_dir / f"{name}_novoice.mp4")], check=True)
     contact_sheet(keys, out_dir / f"{name}_contact.png", cols=6, title=f"{name}  ({total:.1f}s)")
     loop_report(spec, ends, out_dir)
-    write_voice_script(spec, out_dir / f"{name}_voice.srt")
+    if lines:
+        write_voice_script(spec, out_dir / f"{name}_voice.srt")
     if spec.get("caption"):
         (out_dir / f"{name}_caption.txt").write_text(spec["caption"] + "\n", encoding="utf-8")
     return out

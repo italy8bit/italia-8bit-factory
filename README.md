@@ -63,3 +63,12 @@ lupo mascotte 3D con bandana rossa, moka a raggi X, rallentatore 64x, loop perfe
 - `how_italians_make_coffee_voice.srt`: copione inglese con i tempi esatti, per registrare o generare la voce a tempo.
 - `_contact.png` (un fotogramma al secondo), `_loop.png`, `_frame0.png`, `_caption.txt`.
 Per usare una voce vera: metti il file in `audio/` e aggiungi `"voice_file": "audio/voce_lupo.wav"` al JSON.
+
+## Video: A Day in Ancient Rome at 64x Speed (soggettiva 3D)
+```bash
+python3 render.py videos/rome.json        # circa 2 minuti e mezzo (30 s, tutto in inglese)
+```
+Giornata in soggettiva in un unico mondo 3D di Roma antica: terrazza all'alba (gancio con titolo), mercato della
+Subura (8:00, si prende il pane), Foro (12:00), Colosseo dagli spalti (15:00), terme al tramonto (18:30), terrazza
+di notte (21:00) e time-lapse fino all'alba: l'ultimo fotogramma è uguale al primo. HUD con orologio LCD che avanza.
+Risultati: `output/a_day_in_ancient_rome.mp4`, `_contact.png`, `_loop.png`, `_frame0.png`, `_caption.txt`.
