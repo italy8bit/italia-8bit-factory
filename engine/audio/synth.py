@@ -129,11 +129,11 @@ def music(duration: float, seed: int = 8) -> np.ndarray:
         dur = BEAT * 0.92
         bs = 0.75 * triangle(f, dur) + 0.25 * square(f, dur, 0.5)
         add(buf, bs * env(len(bs), 0.003, 0.12, 0.55, 0.05), t0, 0.55)
-        # cassa sui tempi 1 e 3, rullante a rumore sui 2 e 4, charleston in levare
-        if b % 2 == 0:
-            k = sine(np.linspace(140, 42, int(0.16 * SR)), 0.16)
-            add(buf, k * env(len(k), 0.001, 0.14, 0.0, 0.01), t0, 0.7)
-        else:
+        # v4: cassa e sub-basso su OGNI battito (42-65 Hz, coda breve), rullante a rumore sui 2 e 4,
+        # charleston in levare
+        k = sine(np.linspace(140, 42, int(0.16 * SR)), 0.16)
+        add(buf, k * env(len(k), 0.001, 0.14, 0.0, 0.01), t0, 0.7 if b % 2 == 0 else 0.6)
+        if b % 2 == 1:
             sn = noise(0.12, b) * env(int(0.12 * SR), 0.001, 0.1, 0.0, 0.01)
             add(buf, sn, t0, 0.18)
         hh = np.diff(noise(0.04, b + 999), prepend=0) * env(int(0.04 * SR), 0.0005, 0.03, 0.0, 0.005)
@@ -221,6 +221,7 @@ CUE_SOUNDS = {
     "whoosh": [("whoosh", -0.05)],
     "speedup": [("riser", -BEAT), ("ping", 0.0)],
     "tick": [("tick", 0.0)],
+    "tapestop": [("whoosh", 0.0)],
 }
 
 

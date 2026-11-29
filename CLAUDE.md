@@ -24,7 +24,14 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
   tagli <= 1 ogni 5 s, rapporto on/off 1,03-1,8, RMS -17..-13 dB, 120 BPM ±3, loop, foglio di contatto guardato.
 - Il MASTER VISUAL PROMPT resta intatto. Proposta 3D (non approvata): `docs/master/master_visual_prompt_3d_proposta.md`.
 - Dipendenze solo per la QA: `requirements-qa.txt` (scipy, opencv-python-headless). Il motore resta numpy+Pillow+ffmpeg.
-- Test automatici: `python3 -m pytest tests/v4 -q`.
+- Test automatici: `python3 -m pytest tests/v4 -q`. Tremolio con camera lenta: `python3 -m tests.v4.jitter_camera`.
+- Prova v4 (5 s, scooter a Trastevere): `python3 render.py videos/v4_prova_trastevere.json` (circa 3 minuti).
+  Builder `italy.trastevere_v4`: camera dal `Director` (`params.camera3d`), colpetti dalla lista `events`
+  (`"hit": "scooter"`), rallentatore `params.speed`, etichette agganciate a punti 3D con `project(t, at)`.
+- `render.py`: le scene ricevono `events` e `bpm` nei params; `"workers": 4` calcola i fotogrammi in parallelo;
+  `"loop": false` solo per le prove (la QA segnala il loop come non richiesto).
+- Lezione della prova: con texture fitte anche la deriva lenta "conta" molto nel movimento medio. Mosse corte
+  (pochi metri per battuta), camera che aspetta il soggetto invece di inseguirlo, rallentatore nelle parti dense.
 
 ## Regole
 - Tutto disegnato e animato **in codice**: niente AI per immagini o video, niente API a pagamento.

@@ -148,10 +148,17 @@ class Director:
         self.secondary: list[Secondary] = []
         prev = _state(spec["start"], None)
         self.start_rel = bool(spec["start"].get("rel", False))
+        prev_rel = self.start_rel
         t = 0.0
         for m in spec.get("moves", []):
             start = self._time(m, "start", t)
             dur = self._time(m, "dur", None) if ("dur" in m or "beats" in m) else self.clock.bar_s
+            rel = bool(m.get("rel", False))
+            if rel != prev_rel:          # passaggio assoluto <-> relativo al soggetto: niente salti
+                s0 = self.subject(start)
+                sign = -1 if rel else 1
+                prev = CamState(prev.eye + sign * s0, prev.target + sign * s0, prev.fov, prev.roll)
+            prev_rel = rel
             b = _state(m.get("to"), prev)
             mv = Move(m["type"], start, dur, prev.copy(), b, m.get("ease", "smootherstep"), bool(m.get("rel", False)),
                       {k: v for k, v in m.items() if k not in ("type", "start", "dur", "to", "ease", "rel", "beats", "at_beat")})

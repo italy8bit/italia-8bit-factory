@@ -53,6 +53,8 @@ class Overlay:
         return self.timeline[-1]
 
     def _to_screen(self, scene, tl, at, z=10.0):
+        if scene is not None and hasattr(scene, "project"):      # scene 3D: punto 3D o nome di un aggancio
+            return scene.project(tl, at)
         if scene is None or not hasattr(scene, "camera"):
             return int(at[0]), int(at[1])
         v = scene.camera.view(tl, z)
@@ -171,8 +173,13 @@ class Overlay:
                 if ev["type"] == "counter":                     # un tick a ogni cambio di valore
                     for k in range(1, len(ev["values"])):
                         out.append(Cue(start + k * ev.get("every", 1) * self.beat, "tick"))
+            director = getattr(scene, "director", None)          # scene 3D v4: whip e tuffi -> whoosh
+            if director is not None:
+                for m in director.moves:
+                    if m.kind in ("whip", "dive"):
+                        out.append(Cue(t0 + m.start, "whoosh"))
             cam = getattr(scene, "camera", None)
-            if cam is not None:
+            if cam is not None and hasattr(cam, "moves"):
                 for m in cam.moves:
                     if m.kind == "whip":
                         out.append(Cue(t0 + m.start, "whoosh"))

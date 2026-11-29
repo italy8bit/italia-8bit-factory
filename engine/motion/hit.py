@@ -35,9 +35,16 @@ MATERIAL_RESPONSE = {
 }
 
 
-def envelope(frames_from_peak: float, release_f: float = 10.5, zeta: float = 0.6) -> float:
-    """Forma del colpetto in funzione dei fotogrammi dal massimo (negativi = prima del battito)."""
+def envelope(frames_from_peak: float, release_f: float = 10.5, zeta: float = 0.6, antic: bool = True) -> float:
+    """Forma del colpetto in funzione dei fotogrammi dal massimo (negativi = prima del battito).
+    antic=False: niente contro-movimento (luci che si accendono: un lampo non "prende la rincorsa")."""
     f = frames_from_peak
+    if not antic:
+        if f <= -ATTACK_F or f >= release_f:
+            return 0.0
+        if f <= 0:
+            return out_quart((f + ATTACK_F) / ATTACK_F)
+        return spring_release(f / release_f, zeta)
     a0 = -(ANTIC_F + ATTACK_F)
     if f <= a0 or f >= release_f:
         return 0.0
@@ -93,7 +100,7 @@ class Hit:
     def value(self, t: float) -> float:
         """Spostamento principale (es. +0,06 = +6 % di scala) al tempo t."""
         f = (t - self.t) * self.fps
-        return self.amp * self.var.amp * envelope(f, self.release_f * self.var.dur)
+        return self.amp * self.var.amp * envelope(f, self.release_f * self.var.dur, antic=self.response not in ("glow", "reflect"))
 
     def secondary(self, t: float, lag_f: float = 3.0) -> float:
         """Parti morbide: in ritardo di 2-4 fotogrammi (più la fase dell'oggetto), oscillano più a lungo."""
