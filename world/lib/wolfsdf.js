@@ -174,6 +174,8 @@ export const BONES = {
   spine:   { p: [0, 0.6, 0],           end: [0, 0.76, 0],       r: 0.17, parent: 'hips' },
   chest:   { p: [0, 0.76, 0],          end: [0, 0.9, 0],        r: 0.13, parent: 'spine' },
   head:    { p: [0, 0.9, 0],           end: [0, 1.3, 0],        r: 0.24, parent: 'chest' },
+  earR:    { p: [-0.16, 1.2, -0.04],    end: [-0.25, 1.5, -0.05], r: 0.06, parent: 'head' },
+  earL:    { p: [0.16, 1.2, -0.04],     end: [0.25, 1.5, -0.05], r: 0.06, parent: 'head' },
   armR_up: { p: [-0.13, 0.785, 0],     end: [-0.36, 0.785, 0],  r: 0.065, parent: 'chest' },
   armR_lo: { p: [-0.36, 0.785, 0],     end: [-0.55, 0.785, 0.01], r: 0.05, parent: 'armR_up' },
   handR:   { p: [-0.55, 0.785, 0.01],  end: [-0.72, 0.79, 0.035], r: 0.05, parent: 'armR_lo' },
@@ -209,7 +211,10 @@ function segDist(p, a, b) {
 // pesi morbidi: vicino alla giuntura due ossa si dividono il vertice -> la pelle si piega senza aprirsi
 function skinWeights(tag, p) {
   let list;
-  if (HEADTAGS.has(tag)) {                                 // la testa è rigida; solo il collo si piega col petto
+  if (tag === 'ear') {                                     // orecchie: rigide sul loro osso, raccordo alla base
+    const k = Math.min(1, Math.max(0, (p[1] - 1.2) / 0.07)), e = p[0] < 0 ? 'earR' : 'earL';
+    list = [[e, k], ['head', 1 - k]];
+  } else if (HEADTAGS.has(tag)) {                          // la testa è rigida; solo il collo si piega col petto
     const k = Math.min(1, Math.max(0, (p[1] - 0.84) / 0.09));
     list = [['head', k], ['chest', 1 - k]];
   } else {
@@ -327,6 +332,7 @@ export function createWolfSDF(opts = {}) {
   const HY = 1.08;
   // occhi: piani 2D poggiati sul viso, rivolti quasi in avanti (stesso sguardo per i due occhi, niente strabismo)
   const E = eyeShapes();
+  const eyesR = [];
   for (const sd of [-1, 1]) {
     const eg = new THREE.Group();
     const s = surf(sd * 0.078, HY + 0.035);
@@ -341,7 +347,16 @@ export function createWolfSDF(opts = {}) {
     eg.add(shapeMesh(E.pupil, '#120a0e', 0.006, m));
     eg.add(shapeMesh(E.hl.map(([x, y]) => [sd * x, y]), '#ffffff', 0.008, sd));   // luce: in alto a sinistra in entrambi
     eg.add(shapeMesh(E.lid, '#271D19', 0.009, m));
-    eg.add(shapeMesh(E.brow, '#1c1512', 0.012, m));
+    // palpebra mobile: pelo che scende dall'alto (scala in y da 0 a 1) con il bordo scuro sotto
+    const top = Math.max(...E.outline.map(q => q[1]));
+    const lidPivot = new THREE.Group(); lidPivot.position.y = top; eg.add(lidPivot);
+    lidPivot.add(shapeMesh(E.outline.map(([x, y]) => [x, y - top]), '#865236', 0.0095, m));
+    const lidEdge = shapeMesh([[-0.05, -0.004], [0.05, -0.004], [0.05, 0.004], [-0.05, 0.004]], '#271D19', 0.0098, 1);
+    eg.add(lidEdge);
+    lidPivot.scale.y = 0.001; lidPivot.visible = false; lidEdge.visible = false;
+    const browG = new THREE.Group(); browG.position.set(m * -0.05, 0.05, 0); eg.add(browG);
+    const bm = shapeMesh(E.brow.map(([x, y]) => [x + 0.05, y - 0.05]), '#1c1512', 0.012, m); browG.add(bm);
+    eyesR.push({ lidPivot, lidEdge, top, browG, sd, bottom: Math.min(...E.outline.map(q => q[1])) });
     root.add(eg); attach(eg, 'head');
   }
   // naso nero lucido, sorriso, interno orecchie
@@ -358,8 +373,16 @@ export function createWolfSDF(opts = {}) {
     const tri = new THREE.Shape([new THREE.Vector2(-0.055, 0), new THREE.Vector2(0.055, 0), new THREE.Vector2(sd * 0.035, 0.22)]);
     const m = new THREE.Mesh(new THREE.ShapeGeometry(tri), toon({ color: new THREE.Color('#F6D7A3') }));
     const s = surf(sd * 0.2, HY + 0.24, 0.3);
-    m.position.set(sd * 0.185, HY + 0.17, s.p.z + 0.006); m.rotation.z = -sd * 0.3; attach(m, 'head');
+    m.position.set(sd * 0.185, HY + 0.17, s.p.z + 0.006); m.rotation.z = -sd * 0.3; attach(m, sd < 0 ? 'earR' : 'earL');
   }
+  // bocca che si apre (lip sync): interno scuro, lingua, denti; scala con apertura, larghezza, arrotondamento
+  const mouthG = new THREE.Group();
+  { const s = surf(0, HY - 0.1); const n = s.n.clone().multiplyScalar(0.4).add(new THREE.Vector3(0, 0, 0.6)).normalize();
+    mouthG.position.copy(s.p).addScaledVector(n, 0.009); mouthG.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); }
+  const mouthIn = shapeMesh(ellipsePts(0, -0.5, 1, 0.5, 20), '#6e201c', 0, 1); mouthG.add(mouthIn);
+  const tongue = shapeMesh(ellipsePts(0, -0.78, 0.55, 0.22, 14), '#e9707a', 0.001, 1); mouthG.add(tongue);
+  const teeth = shapeMesh([[-0.7, -0.02], [0.7, -0.02], [0.6, -0.17], [-0.6, -0.17]], '#fff6ec', 0.002, 1); mouthG.add(teeth);
+  mouthG.visible = false; root.add(mouthG); attach(mouthG, 'head');
   // dita dei piedi
   for (const sd of [-1, 1]) for (const dx of [-0.04, 0, 0.04]) {
     const s = surf(sd * 0.16 + dx, 0.04, 0.4);
@@ -408,5 +431,46 @@ export function createWolfSDF(opts = {}) {
   root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   // posa: {osso: [rx, ry, rz]} in radianti (gli altri tornano a zero)
   const pose = (P = {}) => { for (const n of names) { const r = P[n] || [0, 0, 0]; bones[n].rotation.set(r[0], r[1], r[2]); } };
-  return { root, sdf, surf, bones, pose, triangles: pos.length / 9 };
+  // espressione: jaw 0..1 (bocca aperta), width, round (O/U), brows [destro, sinistro] (-1 aggrottato .. 1 alzato),
+  // lids [destro, sinistro] (0 aperto .. 1 chiuso), ears 0..1 (dritte)
+  const face = ({ jaw = 0, width = 1, round = 0, brows = [0, 0], lids = [0, 0], ears = 0 } = {}) => {
+    mouthG.visible = jaw > 0.04;
+    const w = 0.055 * width * (1 - 0.4 * round), hgt = 0.012 + 0.06 * jaw;
+    mouthG.scale.set(w, hgt, 1);
+    teeth.visible = jaw > 0.1 && round < 0.6; tongue.visible = jaw > 0.3;
+    for (const e of eyesR) {
+      const i = e.sd < 0 ? 0 : 1, cl = Math.min(1, Math.max(0, lids[i]));
+      e.lidPivot.visible = cl > 0.02; e.lidPivot.scale.y = Math.max(0.001, cl);
+      e.lidEdge.visible = cl > 0.02; e.lidEdge.position.y = e.top - (e.top - e.bottom) * cl;
+      const b = brows[i];
+      e.browG.position.y = 0.05 + 0.02 * b - 0.012 * cl; e.browG.rotation.z = e.sd * 0.18 * b;
+    }
+    bones.earR.rotation.z = -0.25 * ears; bones.earL.rotation.z = 0.25 * ears;
+  };
+  // IK a due ossa per un braccio: la mano (polso) va al punto 'target' (mondo); pole = verso del gomito
+  const vS = new THREE.Vector3(), qP = new THREE.Quaternion();
+  const reach = (side, target, pole) => {
+    const S = side < 0 ? 'R' : 'L', up = bones[`arm${S}_up`], lo = bones[`arm${S}_lo`];
+    root.updateMatrixWorld(true);
+    const sc = root.getWorldScale(new THREE.Vector3()).x;
+    const L1 = 0.23 * sc, L2 = 0.19 * sc;
+    const Sh = up.getWorldPosition(vS).clone();
+    const d0 = target.clone().sub(Sh); let d = d0.length();
+    if (d > L1 + L2 - 0.002) { d0.multiplyScalar((L1 + L2 - 0.002) / d); d = L1 + L2 - 0.002; }
+    d = Math.max(d, Math.abs(L1 - L2) + 0.01);
+    const dir = d0.clone().normalize();
+    const A = Math.acos(Math.min(1, Math.max(-1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))));
+    const pp = pole.clone().sub(dir.clone().multiplyScalar(pole.dot(dir))); if (pp.lengthSq() < 1e-6) pp.set(0, -1, 0); pp.normalize();
+    const u = dir.clone().multiplyScalar(Math.cos(A)).add(pp.multiplyScalar(Math.sin(A))).normalize();
+    const E = Sh.clone().addScaledVector(u, L1);
+    const f = Sh.clone().add(d0).sub(E).normalize();
+    const rest = new THREE.Vector3(side, 0, 0);
+    // asse "su" del braccio: tiene il palmo rivolto in avanti
+    const Qu = new THREE.Quaternion().setFromUnitVectors(rest, u);
+    up.parent.getWorldQuaternion(qP);
+    up.quaternion.copy(qP.clone().invert().multiply(Qu));
+    const Qf = new THREE.Quaternion().setFromUnitVectors(rest, f);
+    lo.quaternion.copy(Qu.clone().invert().multiply(Qf));
+  };
+  return { root, sdf, surf, bones, pose, face, reach, triangles: pos.length / 9 };
 }

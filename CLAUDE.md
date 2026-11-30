@@ -201,4 +201,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - È la v4 (copiata dal ramo `feat/master-v4`, tenuta accanto per confronto) più la mascotte obbligatoria: novità in testa,
   frase del MASTER VISUAL PROMPT sul lupo, regola visiva, nuova sezione 3G (aspetto, colori, costruzione, regia),
   controllo del foglio di contatto (4D), storyboard (FASE C) e dashboard.
-- I video già fatti (caffè col vecchio lupo grigio, Roma senza lupo) sono precedenti alla v5.
+- Il video del caffè usa ora la mascotte ufficiale (`createWolfSDF` in `world/places/coffee.js`, scala 1,05, ossa
+  `WB.*`, `mw.face`, `mw.reach`; braccia conserte con gomiti in fuori e in avanti; colpetto di camera 0,5° a ogni
+  battito, nullo sul battito per il loop). Controllo qualità: CONSEGNABILE. Roma (senza lupo) è precedente alla v5.
+- API del lupo per la recitazione: `face({jaw, width, round, brows: [destro, sinistro], lids, ears})` (bocca 2D per il
+  lip sync, palpebre che scendono, sopracciglia mobili, ossa earR/earL), `reach(lato, puntoMondo, pole)` (IK delle braccia).

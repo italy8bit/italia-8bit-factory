@@ -6,7 +6,8 @@
 import * as THREE from '../vendor/three/three.module.js';
 import { skyDome, cloud, TEX, toon, hash, smooth, pixelTexture } from '../lib/pixel.js';
 import { mat, color, shadowy } from '../lib/kit.js';
-import { createWolf, mouthAt } from '../lib/wolf.js';
+import { mouthAt } from '../lib/wolf.js';
+import { createWolfSDF, WOLF_COLORS } from '../lib/wolfsdf.js';
 
 // ---------------------------------------------------------------------------------------------
 // texture della cucina
@@ -427,7 +428,12 @@ export async function create(spec, { THREE: _T, W, H }) {
   }
 
   // ======================= LUPO ===============================================================
-  const wolf = createWolf(); wolf.root.scale.setScalar(0.76); scene.add(wolf.root);
+  // la mascotte ufficiale (superficie unica con scheletro, world/lib/wolfsdf.js); scala 1,05: spalle all'altezza del piano
+  const WS = 1.05;
+  const mw = createWolfSDF(); const WB = mw.bones;
+  const wolf = { root: mw.root, head: new THREE.Group() };
+  WB.head.add(wolf.head); wolf.head.position.y = 0.18;
+  wolf.root.scale.setScalar(WS); scene.add(wolf.root);
 
   // ======================= REGIA ==============================================================
   const lines = spec.voice || [];
@@ -484,8 +490,8 @@ export async function create(spec, { THREE: _T, W, H }) {
     if (t < 2.2) return ON_TABLE;
     const CUP_K = [0.5, CT, -2.32];
     if (t < 26.3) return CUP_K;
-    const carry = () => W.localToWorld([-0.16, 1.0, 0.34]);
-    const mouth = () => W.localToWorld([-0.04, 1.37, 0.33]);
+    const carry = () => W.localToWorld([-0.2, 0.74, 0.32]);
+    const mouth = () => W.localToWorld([-0.05, 0.95, 0.36]);
     return track([[26.3, CUP_K], [26.6, carry], [28.1, carry], [28.4, mouth], [28.75, mouth], [29.0, carry], [29.3, carry],
       [29.5, ON_TABLE, 'out']], t);
   };
@@ -515,23 +521,23 @@ export async function create(spec, { THREE: _T, W, H }) {
   };
 
   // mani: [t, bersaglio, tipo di mano]; bersaglio = funzione (mondo) o array (coordinate del lupo)
-  const R_IDLE = [-0.3, 0.66, 0.1], L_IDLE = [0.3, 0.66, 0.1];
+  const R_IDLE = [-0.27, 0.42, 0.08], L_IDLE = [0.27, 0.42, 0.08];
   const handOn = (obj, off = [0, 0, 0]) => () => { obj.updateMatrixWorld(true); return obj.localToWorld(new THREE.Vector3(...off)).toArray(); };
   let handTracks = null;
   const buildHands = (W) => {
     const L = (a) => () => W.localToWorld(a);
     const knob = () => { KNOB.updateMatrixWorld(true); return KNOB.getWorldPosition(new THREE.Vector3()).toArray().map((v, i) => v + [0, -0.03, 0.06][i]); };
-    const crossR = L([0.1, 0.98, 0.24]), crossL = L([-0.1, 1.02, 0.27]);
-    const wag = () => { const tt = W.t; return W.localToWorld([0.16 + 0.06 * Math.sin((tt - 13.8) * 14), 1.48, 0.42]); };
+    const crossR = L([0.1, 0.62, 0.3]), crossL = L([-0.1, 0.67, 0.33]);
+    const wag = () => { const tt = W.t; return W.localToWorld([0.3 + 0.06 * Math.sin((tt - 13.8) * 14), 1.1, 0.3]); };
     const lev = () => { const tt = W.t, x = MOKA_HOME.x + 0.07 * Math.sin((tt - 13.0) * 9); return [x, MOKA_HOME.y + 0.148 * S + 0.05, MOKA_HOME.z + 0.04]; };
     const right = [
-      [0, L(R_IDLE), 'fist'], [0.45, L(R_IDLE)], [0.62, L([-0.5, 1.4, 0.55]), 'point'], [1.9, L([-0.48, 1.36, 0.55]), 'point'], [2.15, L(R_IDLE), 'fist'],
-      [2.2, handOn(handle, [-0.06, 0.0, 0])], [3.05, handOn(handle, [-0.06, 0.0, 0])], [3.4, L([-0.28, 0.95, 0.25])],
-      [4.5, L([-0.28, 0.95, 0.25])], [4.65, handOn(top, [0, 0.24, 0])], [6.0, handOn(top, [0, 0.24, 0])], [6.4, L([-0.28, 0.95, 0.25])],
-      [7.5, L([-0.28, 0.95, 0.25])], [7.65, handOn(carafe, [0.0, 0.12, -0.06])], [9.9, handOn(carafe, [0.0, 0.12, -0.06])], [10.2, L([-0.28, 0.95, 0.25])],
-      [10.45, handOn(spoon, [0, 0.01, -0.02])], [13.3, handOn(spoon, [0, 0.01, -0.02])], [13.6, L([-0.28, 0.95, 0.25])],
-      [14.85, L([-0.28, 0.95, 0.25])], [15.0, handOn(top, [0, 0.24, 0])], [15.8, handOn(top, [0, 0.24, 0])], [16.0, knob],
-      [16.35, knob], [16.7, crossR], [22.4, crossR], [22.8, L(R_IDLE)], [23.05, knob], [23.45, knob], [23.75, L([-0.28, 0.95, 0.25])],
+      [0, L(R_IDLE), 'fist'], [0.45, L(R_IDLE)], [0.62, L([-0.36, 0.95, 0.42]), 'point'], [1.9, L([-0.35, 0.93, 0.42]), 'point'], [2.15, L(R_IDLE), 'fist'],
+      [2.2, handOn(handle, [-0.06, 0.0, 0])], [3.05, handOn(handle, [-0.06, 0.0, 0])], [3.4, L([-0.27, 0.62, 0.22])],
+      [4.5, L([-0.27, 0.62, 0.22])], [4.65, handOn(top, [0, 0.24, 0])], [6.0, handOn(top, [0, 0.24, 0])], [6.4, L([-0.27, 0.62, 0.22])],
+      [7.5, L([-0.27, 0.62, 0.22])], [7.65, handOn(carafe, [0.0, 0.12, -0.06])], [9.9, handOn(carafe, [0.0, 0.12, -0.06])], [10.2, L([-0.27, 0.62, 0.22])],
+      [10.45, handOn(spoon, [0, 0.01, -0.02])], [13.3, handOn(spoon, [0, 0.01, -0.02])], [13.6, L([-0.27, 0.62, 0.22])],
+      [14.85, L([-0.27, 0.62, 0.22])], [15.0, handOn(top, [0, 0.24, 0])], [15.8, handOn(top, [0, 0.24, 0])], [16.0, knob],
+      [16.35, knob], [16.7, crossR], [22.4, crossR], [22.8, L(R_IDLE)], [23.05, knob], [23.45, knob], [23.75, L([-0.27, 0.62, 0.22])],
       [23.95, handOn(handle, [-0.06, 0, 0])], [25.45, handOn(handle, [-0.06, 0, 0])],
       [25.4, handOn(spoon, [0, 0.01, -0.02])], [26.4, handOn(spoon, [0, 0.01, -0.02])],
       [26.4, handOn(cupBody, [0.06, 0.04, 0])], [29.45, handOn(cupBody, [0.06, 0.04, 0])], [29.7, L(R_IDLE)],
@@ -542,7 +548,7 @@ export async function create(spec, { THREE: _T, W, H }) {
       [9.9, L(L_IDLE)], [10.0, handOn(top, [0, 0.24, 0])], [10.5, handOn(top, [0, 0.24, 0])], [10.8, L(L_IDLE)],
       [12.9, L(L_IDLE)], [13.05, lev, 'point'], [13.6, lev, 'point'], [13.8, wag, 'point'], [14.8, wag, 'point'], [15.0, L(L_IDLE), 'fist'],
       [16.4, L(L_IDLE)], [16.75, crossL], [22.4, crossL], [22.8, L(L_IDLE)],
-      [28.9, L(L_IDLE)], [29.1, L([0.2, 1.28, 0.38]), 'thumb'], [29.45, L([0.2, 1.28, 0.38]), 'thumb'], [29.7, L(L_IDLE), 'fist'],
+      [28.9, L(L_IDLE)], [29.1, L([0.3, 0.95, 0.3]), 'thumb'], [29.45, L([0.3, 0.95, 0.3]), 'thumb'], [29.7, L(L_IDLE), 'fist'],
     ];
     // le chiavi uguali nello stesso istante: la seconda vince (cambio di presa)
     return [right, left];
@@ -617,41 +623,41 @@ export async function create(spec, { THREE: _T, W, H }) {
     wolf.t = t;
     wolf.localToWorld = (a) => { wolf.root.updateMatrixWorld(true); return wolf.root.localToWorld(new THREE.Vector3(...a)).toArray(); };
     const breath = Math.sin(tau * 2.6) * 0.012;
-    wolf.torso.scale.set(1 + breath * 0.5, 1 + breath, 1 + breath * 0.5);
+    WB.spine.scale.set(1 + breath * 0.5, 1 + breath, 1 + breath * 0.5);
     const walkPh = walking(t) ? (t - 26.6) * 2 * Math.PI * 1.9 : 0;
     const wAmp = walking(t) ? 1 : 0;
-    wolf.hips.position.y = 0.62 + wAmp * Math.abs(Math.sin(walkPh)) * 0.03;
-    wolf.legs[0].leg.rotation.x = wAmp * Math.sin(walkPh) * 0.55;
-    wolf.legs[1].leg.rotation.x = -wAmp * Math.sin(walkPh) * 0.55;
+    WB.hips.position.y = 0.42 + wAmp * Math.abs(Math.sin(walkPh)) * 0.03;
+    WB.legR_up.rotation.x = -wAmp * Math.sin(walkPh) * 0.5; WB.legR_lo.rotation.x = wAmp * Math.max(0, Math.sin(walkPh)) * 0.6;
+    WB.legL_up.rotation.x = wAmp * Math.sin(walkPh) * 0.5; WB.legL_lo.rotation.x = wAmp * Math.max(0, -Math.sin(walkPh)) * 0.6;
     // battito del piede a tempo (sulle battute, in tau: rallenta col rallentatore)
     const tapping = t > 16.8 && t < 22.0;
     const tp = (tau * 2) % 1;
-    wolf.legs[1].foot.rotation.x = tapping ? -0.45 * Math.max(0, Math.sin(Math.min(tp / 0.35, 1) * Math.PI)) : 0;
+    WB.footL.rotation.x = tapping ? -0.4 * Math.max(0, Math.sin(Math.min(tp / 0.35, 1) * Math.PI)) : 0;
     // inclinazione del busto: si sporge verso il piano quando lavora
     const lean = t < 2.2 ? track([[0.3, 0.25], [0.7, -0.05, 'back'], [1.9, -0.05], [2.1, 0]], t)
-      : t < 26.4 ? 0.18 + 0.08 * Math.sin(tau * 1.3) * 0.3 : walking(t) ? 0.08 : 0.02;
-    wolf.torso.rotation.x = lean;
-    wolf.torso.rotation.y = t > 2.2 && t < 26.4 ? -0.15 : 0;
+      : t < 26.4 ? 0.12 + 0.05 * Math.sin(tau * 1.3) * 0.3 : walking(t) ? 0.06 : 0.02;
+    WB.spine.rotation.set(lean * 0.6, t > 2.2 && t < 26.4 ? -0.1 : 0, 0);
+    WB.chest.rotation.set(lean * 0.4, t > 2.2 && t < 26.4 ? -0.05 : 0, 0);
     // --- testa
     const [hy, hp, hr] = track(headKeys, t);
-    wolf.neck.rotation.set(hp, hy * 0.5, hr);
-    wolf.head.rotation.set(0, hy * 0.5, 0);
-    if (t > 0.62 && t < 0.9) wolf.head.rotation.z = 0.15 * Math.sin((t - 0.62) * 20) * (0.9 - t) / 0.28;
+    let wob = 0;
+    if (t > 0.62 && t < 0.9) wob = 0.15 * Math.sin((t - 0.62) * 20) * (0.9 - t) / 0.28;
+    WB.head.rotation.set(hp * 0.8, hy * 0.8, hr + wob);
     // --- viso
     const [jaw, width, round] = mouthAt(lines, tAbs);
     const brow = track(browKeys, t);
     const [oL, oR] = eyesAt(t, tau);
     const sip = t > 28.38 && t < 28.7;
-    wolf.face({ jaw: sip ? 0.1 : jaw, width, round: sip ? 1 : round, browL: brow, browR: t > 29.05 && t < 29.4 ? -0.6 : brow,
-      openL: oL, openR: oR, ears: track(earKeys, t), look: t > 2.2 && t < 26.4 ? [-0.6, -0.4] : [0, 0] });
-    // bandana e coda in ritardo (molla sul movimento)
+    const browR = t > 29.05 && t < 29.4 ? -0.6 : brow;
+    mw.face({ jaw: sip ? 0.1 : jaw, width, round: sip ? 1 : round, brows: [browR, brow],
+      lids: [1 - Math.min(1, oR), 1 - Math.min(1, oL)], ears: track(earKeys, t) });
+    // coda in ritardo (molla sul movimento)
     const dt = Math.max(1 / 30, t - prev.t);
     const swing = (wry - prev.rootRy) / dt;
-    prev.flap += ((-lean * 0.8 + 0.1 * Math.sin(tau * 3)) - prev.flap) * 0.35;
-    wolf.flapPivot.rotation.x = prev.flap; wolf.flapPivot.rotation.z = Math.max(-0.4, Math.min(0.4, -swing * 0.05));
     const wagT = (t > 28.6 && t < 29.5) ? Math.sin(t * 14) * 0.5 : Math.sin(tau * 2.2) * 0.18;
-    prev.tail += (wagT + (walking(t) ? Math.sin(walkPh) * 0.2 : 0) - prev.tail) * 0.4;
-    wolf.tail[0].rotation.set(-2.2, 0, prev.tail); wolf.tail[1].rotation.set(0.25, 0, prev.tail * 0.8); wolf.tail[2].rotation.set(0.3, 0, prev.tail * 0.6);
+    prev.tail += (wagT + (walking(t) ? Math.sin(walkPh) * 0.2 : 0) - swing * 0.02 - prev.tail) * 0.4;
+    WB.tail1.rotation.set(0, prev.tail * 0.6, 0); WB.tail2.rotation.set(0, prev.tail * 0.5, prev.tail * 0.2);
+    WB.tail3.rotation.set(0, prev.tail * 0.4, prev.tail * 0.3); WB.tail4.rotation.set(0, prev.tail * 0.3, prev.tail * 0.3);
     prev.t = t; prev.rootRy = wry;
 
     // --- moka
@@ -756,9 +762,9 @@ export async function create(spec, { THREE: _T, W, H }) {
       const [p, kind] = handAt(handTracks[i], t);
       const sd = i === 0 ? -1 : 1;
       wolf.root.updateMatrixWorld(true);
-      const pole = new THREE.Vector3(sd * 0.6, -0.6, -0.5).applyQuaternion(wolf.root.quaternion);
-      wolf.reach(i, V(p), pole);
-      wolf.hand(i, kind);
+      const crossed = t > 16.6 && t < 22.8;                    // braccia conserte: gomiti in fuori e in avanti
+      const pole = (crossed ? new THREE.Vector3(sd, -0.3, 0.7) : new THREE.Vector3(sd * 0.6, -0.6, -0.5)).applyQuaternion(wolf.root.quaternion);
+      mw.reach(sd, V(p), pole);
     }
 
     // --- ambiente (periodico: si ripete uguale ogni 8 s di tau)
@@ -781,7 +787,9 @@ export async function create(spec, { THREE: _T, W, H }) {
 
     // --- camera (+ colpo sul battito: il campo si stringe di 1,5° e rientra in 0,35 s)
     const c = camAt(tAbs);
-    let fovKick = 0;
+    // colpetto a ogni battito: il campo si stringe appena 2 fotogrammi dopo il battito e torna (zero sul battito: loop esatto)
+    const bph = ((tAbs % 0.5) + 0.5) % 0.5 / 0.5;
+    let fovKick = 0.5 * Math.sin(Math.PI * Math.min(bph / 0.3, 1));
     for (const p of punches) if (tAbs >= p && tAbs < p + 0.4) fovKick = Math.max(fovKick, 1.5 * (1 - (tAbs - p) / 0.4) ** 2);
     const TT = spec.loopT || 30, w0 = 2 * Math.PI / TT;     // deriva periodica: identica a inizio e fine del loop
     const drift = [0.006 * Math.sin(tAbs * w0 * 4), 0.004 * Math.sin(tAbs * w0 * 6 + 1), 0];
@@ -794,6 +802,7 @@ export async function create(spec, { THREE: _T, W, H }) {
 
   return {
     scene, camera, anchors,
+    paletteAdd: WOLF_COLORS,
     post: { fogColor: [0.86, 0.93, 0.98], fogNear: 14, fogFar: 160, fogSteps: 4, fogMax: 0.55, sat: 1.15, ditherBias: 0.55, dither: 1.0 },
     update,
   };
