@@ -943,7 +943,7 @@ export async function create(spec, { THREE: _T, W, H }) {
     // rollio sul battito: un battito ruota a destra e torna, il successivo a sinistra e torna (morbido, 0 sul battito)
     const ROLL = (spec.beat_roll || 0) * Math.PI / 180;
     const bIdx = Math.floor(tAbs / 0.5 + 1e-6), bph2 = tAbs / 0.5 - bIdx;
-    const rollK = ROLL * (bIdx % 2 ? -1 : 1) * Math.sin(Math.PI * bph2) ** 2;
+    const rollK = ROLL * (bIdx % 2 ? -1 : 1) * Math.sin(Math.PI * Math.min(1, bph2 / 0.86)) ** 2;   // torna a 0 prima del battito dopo: loop esatto
     const rr = c.roll + rollK;
     camera.up.set(Math.sin(rr), Math.cos(rr), 0);
     camera.lookAt(c.target[0] + drift[0] * 0.5, c.target[1], c.target[2]);
