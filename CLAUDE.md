@@ -248,3 +248,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   sul battito `world3d.beat_kick` (1,9°, sale in 2 fotogrammi, 0 sul battito); bagliore blu `world3d.glow`
   (gusci azzurri dietro moka, barattolo, tazzina, zuccheriera, manopola); titoli col font ARCADE.
   Regia del parlato tutta calcolata dalle battute in `tools/build_coffee_talk.py`.
+- Modalità "funzionamento" della moka (`world3d.isolate` = [{t0, t1, bg, cam}] in `world/places/coffee.js`): sfondo
+  uniforme, resta solo la moka sulla fiamma, gusci IN SEZIONE (metà posteriore + bordo del taglio), acqua e caffè
+  tagliati con la faccia piatta, caffè macinato nel filtro. Fotogramma di prova: `output/moka_funzionamento.png`.

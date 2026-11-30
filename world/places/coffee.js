@@ -351,7 +351,21 @@ export async function create(spec, { THREE: _T, W, H }) {
     const g = geo.toNonIndexed(); g.computeVertexNormals();
     const m = new THREE.Mesh(g, aluM); m.position.y = y; m.castShadow = m.receiveShadow = true; parent.add(m);
     const e = new THREE.Mesh(new THREE.EdgesGeometry(geo), glassEdgeM); e.visible = false; e.position.y = y; e.userData.noNormals = true; parent.add(e);
-    shells.push([m, e]); return m;
+    // sezione: metà posteriore (lato lontano dalla camera) aperta, alluminio dentro e fuori, bordo di taglio spesso
+    const P = geo.parameters, cut = new THREE.Group(); cut.position.y = y; cut.visible = false; parent.add(cut);
+    if (P && P.radiusTop !== undefined) {
+      const half = new THREE.CylinderGeometry(P.radiusTop, P.radiusBottom, P.height, 16, 1, true, -Math.PI / 2, Math.PI);
+      const hm = new THREE.Mesh(half, toon({ color: new THREE.Color('#a49caa'), side: THREE.DoubleSide })); cut.add(hm);
+      const inner = new THREE.Mesh(new THREE.CylinderGeometry(P.radiusTop * 0.93, P.radiusBottom * 0.93, P.height, 16, 1, true, -Math.PI / 2, Math.PI),
+        toon({ color: new THREE.Color('#8a8494'), side: THREE.DoubleSide })); cut.add(inner);
+      for (const sd of [-1, 1]) {                                    // fascia del taglio (spessore della parete)
+        const w = Math.max(P.radiusTop, P.radiusBottom) * 0.08;
+        const sh = new THREE.Shape([new THREE.Vector2(sd * P.radiusBottom, -P.height / 2), new THREE.Vector2(sd * P.radiusBottom * 0.93, -P.height / 2),
+          new THREE.Vector2(sd * P.radiusTop * 0.93, P.height / 2), new THREE.Vector2(sd * P.radiusTop, P.height / 2)]);
+        const f = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: new THREE.Color('#e4e0ea'), side: THREE.DoubleSide })); cut.add(f);
+      }
+    }
+    shells.push([m, e, cut]); return m;
   };
   shell(new THREE.CylinderGeometry(0.07 * S, 0.085 * S, 0.13 * S, 8), boiler, 0.065 * S);
   const valve = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.02, 6), color('#cac4cc'));
@@ -359,6 +373,14 @@ export async function create(spec, { THREE: _T, W, H }) {
   valve.rotation.set(Math.PI / 2, 0, 0);
   const waterB = new THREE.Mesh(new THREE.CylinderGeometry(0.066 * S, 0.078 * S, 1, 8), color('#4994c6'));
   waterB.position.y = 0.01; boiler.add(waterB);
+  const liquidCut = (rt, rb, hex, hexFace) => {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, 1, 16, 1, false, -Math.PI / 2, Math.PI), toon({ color: new THREE.Color(hex), side: THREE.DoubleSide })));
+    const face = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-rb, -0.5), new THREE.Vector2(rb, -0.5), new THREE.Vector2(rt, 0.5), new THREE.Vector2(-rt, 0.5)])),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(hexFace), side: THREE.DoubleSide }));
+    g.add(face); g.visible = false; return g;
+  };
+  const waterCut = liquidCut(0.068 * S, 0.079 * S, '#4994c6', '#6cc0ec'); boiler.add(waterCut);
   // filtro: cestello + tubo che scende nella caldaia
   const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.066 * S, 0.05 * S, 0.035 * S, 8, 1, true), color('#a49caa', { side: THREE.DoubleSide }));
   basket.position.y = 0.13 * S; filter.add(basket);
@@ -377,6 +399,7 @@ export async function create(spec, { THREE: _T, W, H }) {
   const column = new THREE.Mesh(new THREE.CylinderGeometry(0.012 * S, 0.014 * S, 0.11 * S, 6), color('#a49caa')); column.position.y = 0.205 * S; top.add(column);
   const coffeeTop = new THREE.Mesh(new THREE.CylinderGeometry(0.09 * S, 0.072 * S, 1, 8), color('#4a2412'));
   coffeeTop.position.y = 0.155 * S; top.add(coffeeTop);
+  const coffeeCut = liquidCut(0.088 * S, 0.072 * S, '#6a3a1c', '#8e5a2e'); top.add(coffeeCut);
   // getto di caffè dalla colonnina (gocce)
   const jetN = 18, jets = [];
   for (let i = 0; i < jetN; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.012, 0.008), color('#8e5a2e')); top.add(d); jets.push(d); }
@@ -646,7 +669,15 @@ export async function create(spec, { THREE: _T, W, H }) {
   const actW = (a, T) => { const r = a.ramp || 0.25; if (T < a.t0 - r || T > a.t1 + r) return 0; return sstep(Math.min((T - (a.t0 - r)) / r, ((a.t1 + r) - T) / r, 1)); };
   const acts = (T, key) => ACT.filter(a => a[key] !== undefined).map(a => [a, actW(a, T)]).filter(([, w]) => w > 0);
   const ENV = spec.mouth_env || null;                 // apertura della bocca dal volume reale della voce (30 fps)
+  // MODALITÀ "FUNZIONAMENTO": spec.isolate = [{t0, t1, bg, cam: {eye, target, mm}}]: sfondo uniforme, resta solo la moka
+  // (con la fiamma), così si capisce il meccanismo senza distrazioni.
+  const ISO = spec.isolate || [];
+  const isoKeep = new Set([moka, flame, steam]);
+  const isoHidden = [];
+  const isoBg = new THREE.Color('#f4e1cd');
   function update(tAbs, tau) {
+    while (isoHidden.length) isoHidden.pop().visible = true;
+    scene.background = null;
     const t = mapT(tAbs);
     // --- lupo: radice, corpo, camminata
     let [wx, wy, wz, wry] = wolfRoot(t);
@@ -860,6 +891,21 @@ export async function create(spec, { THREE: _T, W, H }) {
     camera.lookAt(c.target[0] + drift[0] * 0.5, c.target[1], c.target[2]);
     camera.fov = 2 * Math.atan(18 / c.mm) * 180 / Math.PI - fovKick;
     camera.updateProjectionMatrix();
+    const iso = ISO.find(i => tAbs >= i.t0 && tAbs < i.t1);
+    if (iso) {
+      for (const o of scene.children) if (!o.isLight && !isoKeep.has(o) && o.visible) { o.visible = false; isoHidden.push(o); }
+      scene.background = isoBg.set(iso.bg || '#f4e1cd');
+      for (const [m, e, c] of shells) { m.visible = false; e.visible = false; c.visible = true; isoHidden.push(m, { set visible(v) { c.visible = !v; } }); }
+      for (const [full, cut] of [[waterB, waterCut], [coffeeTop, coffeeCut]]) {
+        cut.visible = full.visible; cut.position.copy(full.position); cut.scale.copy(full.scale); full.visible = false;
+      }
+      flame.scale.set(1.9, 0.9, 1.9); basket.visible = false; grounds.visible = true;
+      isoHidden.push({ set visible(v) { flame.scale.set(1, 1, 1); basket.visible = true; waterCut.visible = false; coffeeCut.visible = false; } });
+      if (iso.cam) {
+        camera.position.set(...iso.cam.eye); camera.up.set(0, 1, 0); camera.lookAt(...iso.cam.target);
+        camera.fov = 2 * Math.atan(18 / iso.cam.mm) * 180 / Math.PI; camera.updateProjectionMatrix();
+      }
+    }
   }
 
   return {
