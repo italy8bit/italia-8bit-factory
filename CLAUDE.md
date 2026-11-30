@@ -213,3 +213,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   parolaccia, coperta da beep), battute e giochi di parole sugli italiani, pause comiche, a parte in camera.
 - Copioni in `docs/scripts/`. Primo: `docs/scripts/how_italians_make_coffee_v2.md` (76 s). Voce: sintesi vocale con
   voce italiana che legge l'inglese (da collegare).
+- Voce Google TTS: `engine/tts.py` (voce italiana che legge l'inglese = accento italo-inglese; copione -> SSML con
+  pause, enfasi sulle MAIUSCOLE, *italiano* un filo più lento e alto; cache in `audio/tts_cache/`, fuori da git;
+  `voice_track` restituisce anche le durate vere per il lip sync). Chiave: segreto di rete dell'ambiente
+  "italia-8bit-factory", host texttospeech.googleapis.com, intestazione X-Goog-Api-Key (mai nel codice).
+  Provini delle voci maschili: `python3 -m engine.tts voci` -> `output/voce_provini.wav`.
