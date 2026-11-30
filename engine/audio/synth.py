@@ -315,6 +315,46 @@ def sfx(kind: str, seed: int = 0) -> np.ndarray:
         n = onepole(n, 1200) - onepole(n, 200)
         e = np.minimum(1, np.minimum(np.linspace(0, 10, len(n)), np.linspace(10, 0, len(n))))
         return n * e * 0.35
+    if kind == "badum":                                   # ba-dum-tss dopo la battuta
+        out = np.zeros(int(0.9 * SR))
+        for k, f in enumerate((180, 140)):
+            d = 0.12
+            x = sine(np.linspace(f * 1.6, f, int(d * SR)), d) + 0.4 * onepole(noise(d, seed + k), 2500)
+            add1 = x * env(len(x), 0.001, 0.1, 0.0, 0.01)
+            i0 = int(k * 0.16 * SR); out[i0:i0 + len(add1)] += add1 * 0.7
+        cym = noise(0.5, seed + 9); cym = cym - onepole(cym, 6000)
+        i0 = int(0.32 * SR); out[i0:i0 + len(cym)] += cym * env(len(cym), 0.001, 0.45, 0.0, 0.03) * 0.5
+        return out
+    if kind == "scratch":                                 # disco graffiato (la musica si ferma di colpo)
+        d = 0.35
+        f = 300 + 900 * np.abs(np.sin(np.linspace(0, 3 * np.pi, int(d * SR))))
+        x = square(f, d, 0.3) * 0.4 + (noise(d, seed + 3) - onepole(noise(d, seed + 3), 1500)) * 0.6
+        return x * env(len(x), 0.002, 0.3, 0.0, 0.03) * 0.8
+    if kind == "sadviolin":                               # violino triste chiptune (tre note che scendono)
+        out = np.zeros(int(1.5 * SR))
+        for k, n in enumerate(("E5", "D5", "B4")):
+            d = 0.48
+            fr = np.full(int(d * SR), note(n)) * (1 + 0.012 * np.sin(np.linspace(0, 40, int(d * SR))))
+            x = onepole(square(fr, d, 0.25), 2500) * env(int(d * SR), 0.05, 0.35, 0.6, 0.08)
+            i0 = int(k * 0.5 * SR); out[i0:i0 + len(x)] += x * 0.35
+        return out
+    if kind == "dundun":                                  # dun-dun-DUUUN
+        out = np.zeros(int(1.6 * SR))
+        for k, (n, d) in enumerate((("A2", 0.25), ("A2", 0.25), ("D#3", 0.9))):
+            x = square(np.full(int(d * SR), note(n)), d, 0.5) * 0.5 + triangle(np.full(int(d * SR), note(n) / 2), d)
+            x = onepole(x, 1200) * env(len(x), 0.005, d * 0.8, 0.4, 0.05)
+            i0 = int((0, 0.3, 0.6)[k] * SR); out[i0:i0 + len(x)] += x * 0.6
+        return out
+    if kind == "horn":                                    # clacson chiptune (parcheggio)
+        d = 0.5
+        x = square(np.full(int(d * SR), 392.0), d, 0.5) + square(np.full(int(d * SR), 494.0), d, 0.5)
+        x = x * env(len(x), 0.005, 0.1, 0.8, 0.05); x[int(0.22 * SR):int(0.28 * SR)] = 0
+        return onepole(x, 3000) * 0.3
+    if kind == "choir":                                   # coro "aaah" (la moka come una reliquia)
+        d = 1.2
+        x = sum(onepole(square(np.full(int(d * SR), note(n)) * (1 + 0.004 * np.sin(np.linspace(0, 30, int(d * SR)) + i)), d, 0.5), 1400)
+                for i, n in enumerate(("C5", "E5", "G5", "C6")))
+        return x * env(len(x), 0.25, 0.6, 0.6, 0.3) * 0.12
     return np.zeros(1)
 
 
@@ -344,6 +384,12 @@ CUE_SOUNDS = {
     "swish": [("swish", 0.0)],
     "steps": [("steps", 0.0)],
     "sparkle": [("sparkle", 0.0)],
+    "badum": [("badum", 0.0)],
+    "scratch": [("scratch", 0.0)],
+    "sadviolin": [("sadviolin", 0.0)],
+    "dundun": [("dundun", 0.0)],
+    "horn": [("horn", 0.0)],
+    "choir": [("choir", 0.0)],
     "ambience": [("ambience", 0.0)],
     "crowd": [("crowd", 0.0)],
     "clang": [("clang", 0.0)],
@@ -374,9 +420,11 @@ def duck_env(duration: float, spans, depth: float = 0.35, fade: float = 0.08) ->
     n = int(duration * SR)
     g = np.ones(n)
     t = np.arange(n) / SR
-    for a, b in spans:
+    for sp in spans:                                     # (inizio, fine) oppure (inizio, fine, profondità)
+        a, b = sp[0], sp[1]
+        dp = sp[2] if len(sp) > 2 else depth
         k = np.clip(np.minimum((t - (a - fade)) / fade, ((b + fade) - t) / fade), 0, 1)
-        g = np.minimum(g, 1 - (1 - depth) * k)
+        g = np.minimum(g, 1 - (1 - dp) * k)
     return g
 
 

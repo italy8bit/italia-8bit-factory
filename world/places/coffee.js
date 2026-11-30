@@ -615,10 +615,28 @@ export async function create(spec, { THREE: _T, W, H }) {
   const v3 = new THREE.Vector3();
 
   const OFF = spec.offset || 0;                   // secondi in più all'inizio (gancio più lungo): la regia parte dopo
+  // RIMAPPATURA DEL TEMPO (video parlati): la regia "di base" (azioni con la moka) usa il tempo t, che si ricava dal
+  // tempo del video T con spec.timemap [[T, t], ...] (lineare a tratti: tratti piatti = azione in pausa mentre il lupo parla)
+  const TM = spec.timemap;
+  const mapT = (T) => {
+    if (!TM) return Math.max(0, T - OFF);
+    if (T <= TM[0][0]) return TM[0][1];
+    for (let i = 0; i < TM.length - 1; i++) if (T < TM[i + 1][0]) return TM[i][1] + (TM[i + 1][1] - TM[i][1]) * (T - TM[i][0]) / (TM[i + 1][0] - TM[i][0]);
+    return TM[TM.length - 1][1];
+  };
+  // RECITAZIONE: spec.acting = [{t0, t1, ...}] sopra la regia di base, con entrata/uscita morbida di 0,25 s.
+  //   turn (yaw del lupo), lean (passo verso la camera), hand: {side, at: [x,y,z] modello, wave|tremble|count|rub},
+  //   face: {brows, lids, ears}, head: [pitch, yaw, roll] in più, mokaLift (metri)
+  const ACT = spec.acting || [];
+  const actW = (a, T) => { const r = a.ramp || 0.25; if (T < a.t0 - r || T > a.t1 + r) return 0; return sstep(Math.min((T - (a.t0 - r)) / r, ((a.t1 + r) - T) / r, 1)); };
+  const acts = (T, key) => ACT.filter(a => a[key] !== undefined).map(a => [a, actW(a, T)]).filter(([, w]) => w > 0);
+  const ENV = spec.mouth_env || null;                 // apertura della bocca dal volume reale della voce (30 fps)
   function update(tAbs, tau) {
-    const t = Math.max(0, tAbs - OFF);
+    const t = mapT(tAbs);
     // --- lupo: radice, corpo, camminata
-    const [wx, wy, wz, wry] = wolfRoot(t);
+    let [wx, wy, wz, wry] = wolfRoot(t);
+    for (const [a, w] of acts(tAbs, 'turn')) wry += (a.turn - wry) * w;
+    for (const [a, w] of acts(tAbs, 'lean')) { wx += Math.sin(wry) * a.lean * w; wz += Math.cos(wry) * a.lean * w; }
     wolf.root.position.set(wx, wy, wz); wolf.root.rotation.y = wry;
     wolf.t = t;
     wolf.localToWorld = (a) => { wolf.root.updateMatrixWorld(true); return wolf.root.localToWorld(new THREE.Vector3(...a)).toArray(); };
@@ -643,14 +661,22 @@ export async function create(spec, { THREE: _T, W, H }) {
     let wob = 0;
     if (t > 0.62 && t < 0.9) wob = 0.15 * Math.sin((t - 0.62) * 20) * (0.9 - t) / 0.28;
     WB.head.rotation.set(hp * 0.8, hy * 0.8, hr + wob);
+    for (const [a, w] of acts(tAbs, 'head')) { WB.head.rotation.x += a.head[0] * w; WB.head.rotation.y += a.head[1] * w; WB.head.rotation.z += a.head[2] * w; }
     // --- viso
-    const [jaw, width, round] = mouthAt(lines, tAbs);
+    let [jaw, width, round] = mouthAt(lines, tAbs);
+    if (ENV) { const e = ENV[Math.min(ENV.length - 1, Math.max(0, Math.round(tAbs * 30)))] || 0; jaw = e; if (e < 0.05) { width = 1; round = 0; } }
     const brow = track(browKeys, t);
     const [oL, oR] = eyesAt(t, tau);
     const sip = t > 28.38 && t < 28.7;
     const browR = t > 29.05 && t < 29.4 ? -0.6 : brow;
-    mw.face({ jaw: sip ? 0.1 : jaw, width, round: sip ? 1 : round, brows: [browR, brow],
-      lids: [1 - Math.min(1, oR), 1 - Math.min(1, oL)], ears: track(earKeys, t) });
+    let F = { brows: [browR, brow], lids: [1 - Math.min(1, oR), 1 - Math.min(1, oL)], ears: track(earKeys, t) };
+    for (const [a, w] of acts(tAbs, 'face')) {
+      const f = a.face, L = (x, y) => x + (y - x) * w;
+      if (f.brows) F.brows = [L(F.brows[0], f.brows[0]), L(F.brows[1], f.brows[1])];
+      if (f.lids) F.lids = [L(F.lids[0], f.lids[0]), L(F.lids[1], f.lids[1])];
+      if (f.ears !== undefined) F.ears = L(F.ears, f.ears);
+    }
+    mw.face({ jaw: sip ? 0.1 : jaw, width, round: sip ? 1 : round, ...F });
     // coda in ritardo (molla sul movimento)
     const dt = Math.max(1 / 30, t - prev.t);
     const swing = (wry - prev.rootRy) / dt;
@@ -663,6 +689,7 @@ export async function create(spec, { THREE: _T, W, H }) {
     // --- moka
     const mp = mokaPose(t);
     moka.position.set(...mp.p); moka.rotation.set(0, mp.ry, mp.tilt);
+    for (const [a, w] of acts(tAbs, 'mokaLift')) moka.position.y += a.mokaLift * w;
     const ex = explode(t);
     filter.position.y = filterUp(t) * 0.09 * S;
     const to = topOff(t);
@@ -759,8 +786,18 @@ export async function create(spec, { THREE: _T, W, H }) {
     // --- mani (IK)
     if (!handTracks) handTracks = buildHands(wolf);
     for (let i = 0; i < 2; i++) {
-      const [p, kind] = handAt(handTracks[i], t);
+      let [p, kind] = handAt(handTracks[i], t);
       const sd = i === 0 ? -1 : 1;
+      for (const [a, w] of acts(tAbs, 'hand')) {
+        const h = a.hand; if (h.side !== sd) continue;
+        const at = [...(h.at || h.world)], ph = tAbs * Math.PI * 2;
+        if (h.wave) at[0] += 0.06 * Math.sin(ph * 2.5);
+        if (h.tremble) { at[0] += 0.008 * Math.sin(tAbs * 57); at[1] += 0.006 * Math.sin(tAbs * 43); }
+        if (h.count) at[1] += 0.035 * Math.abs(Math.sin(ph * 1.5));
+        if (h.rub) at[1] += 0.012 * Math.sin(ph * 4);
+        const q = h.world ? at : wolf.localToWorld(at);
+        p = p.map((v, j) => v + (q[j] - v) * w);
+      }
       wolf.root.updateMatrixWorld(true);
       const crossed = t > 16.6 && t < 22.8;                    // braccia conserte: gomiti in fuori e in avanti
       const pole = (crossed ? new THREE.Vector3(sd, -0.3, 0.7) : new THREE.Vector3(sd * 0.6, -0.6, -0.5)).applyQuaternion(wolf.root.quaternion);

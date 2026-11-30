@@ -1,0 +1,1787 @@
+{
+ "name": "how_italians_make_coffee_talk",
+ "title": "How Italians make coffee (talking)",
+ "lang": "en",
+ "subtitles": "en",
+ "handle": "@8bititaly",
+ "bpm": 120,
+ "contact_every": 1.5,
+ "caption": "How Italians make coffee at home ☕ Moka or espresso machine? Wrong answers only 👇 #coffee #moka #italy #8bititaly",
+ "world3d": {
+  "place": "coffee",
+  "width": 270,
+  "height": 480,
+  "loop_period": 8,
+  "voice_layout": "audio/voice/coffee_talk/layout.json",
+  "timemap": [
+   [
+    0,
+    0
+   ],
+   [
+    1.9,
+    1.9
+   ],
+   [
+    3.9,
+    1.9
+   ],
+   [
+    4.2,
+    2.15
+   ],
+   [
+    9.6,
+    2.19
+   ],
+   [
+    9.8,
+    2.2
+   ],
+   [
+    10.6,
+    2.4
+   ],
+   [
+    12.2,
+    2.45
+   ],
+   [
+    12.45,
+    3.0
+   ],
+   [
+    12.5,
+    4.4
+   ],
+   [
+    14.5,
+    6.0
+   ],
+   [
+    24.564,
+    6.3
+   ],
+   [
+    24.664,
+    7.5
+   ],
+   [
+    27.064,
+    9.9
+   ],
+   [
+    34.4,
+    9.95
+   ],
+   [
+    34.5,
+    10.0
+   ],
+   [
+    37.2,
+    12.95
+   ],
+   [
+    38.942,
+    13.6
+   ],
+   [
+    41.776,
+    13.62
+   ],
+   [
+    43.776,
+    14.8
+   ],
+   [
+    44.139,
+    14.85
+   ],
+   [
+    45.939,
+    15.0
+   ],
+   [
+    47.803,
+    15.8
+   ],
+   [
+    52.9,
+    15.85
+   ],
+   [
+    53.0,
+    16.0
+   ],
+   [
+    53.4,
+    16.35
+   ],
+   [
+    54.0,
+    16.7
+   ],
+   [
+    63.564,
+    22.0
+   ],
+   [
+    65.164,
+    22.9
+   ],
+   [
+    65.58000000000001,
+    23.05
+   ],
+   [
+    66.18,
+    23.5
+   ],
+   [
+    67.08000000000001,
+    24.0
+   ],
+   [
+    67.969,
+    25.4
+   ],
+   [
+    70.769,
+    26.35
+   ],
+   [
+    75.9,
+    26.38
+   ],
+   [
+    76.8,
+    28.1
+   ],
+   [
+    77.5,
+    28.75
+   ],
+   [
+    78.0,
+    28.97
+   ],
+   [
+    87.6,
+    29.0
+   ],
+   [
+    88.4,
+    29.45
+   ],
+   [
+    89.35,
+    29.55
+   ],
+   [
+    89.8,
+    29.95
+   ],
+   [
+    90.0,
+    30.0
+   ]
+  ],
+  "acting": [
+   {
+    "t0": 1.429,
+    "t1": 3.629,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.26,
+      0.92,
+      0.42
+     ]
+    },
+    "face": {
+     "brows": [
+      1,
+      0.2
+     ]
+    }
+   },
+   {
+    "t0": 4.5,
+    "t1": 6.3,
+    "head": [
+     0.05,
+     0.25,
+     0.1
+    ]
+   },
+   {
+    "t0": 6.539,
+    "t1": 8.039,
+    "hand": {
+     "side": 1,
+     "at": [
+      0.32,
+      0.92,
+      0.36
+     ]
+    },
+    "face": {
+     "brows": [
+      0.6,
+      0.6
+     ]
+    }
+   },
+   {
+    "t0": 8.639,
+    "t1": 10.039,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.12,
+      1.25,
+      0.3
+     ]
+    },
+    "head": [
+     -0.2,
+     0,
+     0
+    ]
+   },
+   {
+    "t0": 10.785,
+    "t1": 12.185,
+    "mokaLift": 0.22,
+    "ramp": 0.35,
+    "face": {
+     "brows": [
+      1,
+      1
+     ]
+    },
+    "turn": -0.2
+   },
+   {
+    "t0": 15.054,
+    "t1": 16.554,
+    "hand": {
+     "side": 1,
+     "at": [
+      -0.42,
+      0.98,
+      -0.32
+     ],
+     "rub": true
+    },
+    "ramp": 0.3
+   },
+   {
+    "t0": 22.062,
+    "t1": 24.464,
+    "turn": -0.2,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.32,
+      1.02,
+      0.32
+     ],
+     "wave": true
+    },
+    "face": {
+     "brows": [
+      0.8,
+      0.8
+     ]
+    }
+   },
+   {
+    "t0": 27.086,
+    "t1": 29.315,
+    "turn": -0.2,
+    "lean": 0.12,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.1,
+      0.98,
+      0.34
+     ]
+    },
+    "face": {
+     "brows": [
+      -0.5,
+      0.6
+     ]
+    },
+    "head": [
+     0.05,
+     0,
+     -0.15
+    ]
+   },
+   {
+    "t0": 30.0,
+    "t1": 34.352,
+    "turn": -0.2,
+    "lean": 0.15
+   },
+   {
+    "t0": 30.6,
+    "t1": 31.6,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.1,
+      1.1,
+      0.33
+     ],
+     "rub": true
+    },
+    "face": {
+     "lids": [
+      0.6,
+      0.6
+     ],
+     "brows": [
+      0.8,
+      0.8
+     ]
+    }
+   },
+   {
+    "t0": 32.472,
+    "t1": 33.072,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.08,
+      1.1,
+      0.38
+     ]
+    },
+    "face": {
+     "lids": [
+      0.3,
+      0.3
+     ]
+    }
+   },
+   {
+    "t0": 33.172,
+    "t1": 34.252,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.24,
+      0.98,
+      0.55
+     ]
+    },
+    "face": {
+     "brows": [
+      -0.6,
+      -0.6
+     ],
+     "lids": [
+      0.35,
+      0.35
+     ]
+    }
+   },
+   {
+    "t0": 39.827,
+    "t1": 41.726,
+    "hand": {
+     "side": -1,
+     "world": [
+      0.24,
+      1.42,
+      -2.1
+     ],
+     "tremble": true
+    },
+    "face": {
+     "brows": [
+      -1,
+      -1
+     ],
+     "lids": [
+      0.25,
+      0.25
+     ]
+    },
+    "ramp": 0.3
+   },
+   {
+    "t0": 44.339,
+    "t1": 46.339,
+    "turn": -0.2,
+    "hand": {
+     "side": 1,
+     "at": [
+      0.07,
+      0.66,
+      0.27
+     ]
+    },
+    "face": {
+     "brows": [
+      0.9,
+      0.9
+     ]
+    }
+   },
+   {
+    "t0": 46.903,
+    "t1": 47.603,
+    "face": {
+     "lids": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "t0": 48.5,
+    "t1": 50.605,
+    "turn": -0.2,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.24,
+      0.98,
+      0.36
+     ],
+     "count": true
+    },
+    "face": {
+     "brows": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   {
+    "t0": 50.755,
+    "t1": 51.755,
+    "turn": -0.2,
+    "lean": 0.1,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.26,
+      0.9,
+      0.55
+     ]
+    },
+    "face": {
+     "brows": [
+      1,
+      -0.3
+     ]
+    }
+   },
+   {
+    "t0": 51.755,
+    "t1": 52.827,
+    "turn": -0.2,
+    "hand": {
+     "side": -1,
+     "at": [
+      0.1,
+      0.62,
+      0.3
+     ]
+    },
+    "face": {
+     "brows": [
+      -0.8,
+      -0.8
+     ]
+    }
+   },
+   {
+    "t0": 51.755,
+    "t1": 52.827,
+    "hand": {
+     "side": 1,
+     "at": [
+      -0.1,
+      0.67,
+      0.33
+     ]
+    }
+   },
+   {
+    "t0": 53.5,
+    "t1": 54.2,
+    "face": {
+     "brows": [
+      1,
+      1
+     ]
+    },
+    "head": [
+     0.1,
+     0,
+     0
+    ]
+   },
+   {
+    "t0": 60.024,
+    "t1": 62.681,
+    "face": {
+     "lids": [
+      0.5,
+      0.5
+     ]
+    },
+    "head": [
+     -0.15,
+     0,
+     0.1
+    ]
+   },
+   {
+    "t0": 72.298,
+    "t1": 73.598,
+    "turn": -0.2,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.02,
+      0.98,
+      0.38
+     ]
+    },
+    "face": {
+     "lids": [
+      0.2,
+      0.2
+     ],
+     "brows": [
+      1,
+      1
+     ],
+     "ears": 1
+    }
+   },
+   {
+    "t0": 73.598,
+    "t1": 75.913,
+    "turn": -0.2,
+    "head": [
+     0,
+     0.35,
+     0
+    ],
+    "face": {
+     "brows": [
+      0.4,
+      0.4
+     ]
+    }
+   },
+   {
+    "t0": 77.6,
+    "t1": 79.4,
+    "face": {
+     "lids": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "t0": 81.517,
+    "t1": 83.222,
+    "hand": {
+     "side": -1,
+     "at": [
+      -0.2,
+      0.55,
+      0.48
+     ]
+    },
+    "face": {
+     "brows": [
+      0.7,
+      0.7
+     ]
+    }
+   },
+   {
+    "t0": 84.242,
+    "t1": 86.164,
+    "face": {
+     "brows": [
+      1,
+      -0.4
+     ]
+    },
+    "head": [
+     0,
+     0.15,
+     0.12
+    ]
+   }
+  ],
+  "camera": [
+   {
+    "t": 0.0,
+    "eye": [
+     3.2,
+     1.24,
+     0.45
+    ],
+    "target": [
+     3.26,
+     0.99,
+     -1.7
+    ],
+    "mm": 36
+   },
+   {
+    "t": 1.0,
+    "eye": [
+     3.2,
+     1.22,
+     0.25
+    ],
+    "target": [
+     3.26,
+     0.98,
+     -1.7
+    ],
+    "mm": 38
+   },
+   {
+    "t": 5.0,
+    "eye": [
+     3.18,
+     1.2,
+     0.1
+    ],
+    "target": [
+     3.26,
+     1.0,
+     -1.7
+    ],
+    "mm": 42
+   },
+   {
+    "t": 9.4,
+    "eye": [
+     3.2,
+     1.18,
+     -0.05
+    ],
+    "target": [
+     3.26,
+     0.98,
+     -1.7
+    ],
+    "mm": 44
+   },
+   {
+    "t": 9.8,
+    "eye": [
+     0.5,
+     1.45,
+     0.9
+    ],
+    "target": [
+     0.45,
+     1.12,
+     -2.1
+    ],
+    "mm": 30,
+    "ease": "inOutWhip"
+   },
+   {
+    "t": 10.8,
+    "eye": [
+     0.48,
+     1.42,
+     0.6
+    ],
+    "target": [
+     0.5,
+     1.2,
+     -2.0
+    ],
+    "mm": 32
+   },
+   {
+    "t": 12.2,
+    "eye": [
+     0.48,
+     1.4,
+     0.55
+    ],
+    "target": [
+     0.55,
+     1.25,
+     -1.95
+    ],
+    "mm": 36
+   },
+   {
+    "t": 12.466,
+    "eye": [
+     0.48,
+     1.4,
+     0.55
+    ],
+    "target": [
+     0.55,
+     1.25,
+     -1.95
+    ],
+    "mm": 36
+   },
+   {
+    "t": 12.5,
+    "eye": [
+     0.02,
+     1.22,
+     -0.1
+    ],
+    "target": [
+     0.17,
+     1.2,
+     -2.18
+    ],
+    "mm": 80,
+    "ease": "lin"
+   },
+   {
+    "t": 14.6,
+    "eye": [
+     0.1,
+     1.27,
+     -0.12
+    ],
+    "target": [
+     0.17,
+     1.27,
+     -2.18
+    ],
+    "mm": 80
+   },
+   {
+    "t": 21.562,
+    "eye": [
+     0.16,
+     1.28,
+     -0.14
+    ],
+    "target": [
+     0.18,
+     1.25,
+     -2.18
+    ],
+    "mm": 80
+   },
+   {
+    "t": 22.362,
+    "eye": [
+     0.35,
+     1.32,
+     0.2
+    ],
+    "target": [
+     0.5,
+     1.15,
+     -1.9
+    ],
+    "mm": 42
+   },
+   {
+    "t": 24.264,
+    "eye": [
+     0.33,
+     1.32,
+     0.18
+    ],
+    "target": [
+     0.5,
+     1.15,
+     -1.9
+    ],
+    "mm": 42
+   },
+   {
+    "t": 25.264,
+    "eye": [
+     0.12,
+     1.28,
+     -0.14
+    ],
+    "target": [
+     0.18,
+     1.24,
+     -2.18
+    ],
+    "mm": 80
+   },
+   {
+    "t": 27.064,
+    "eye": [
+     0.3,
+     1.3,
+     -0.15
+    ],
+    "target": [
+     0.19,
+     1.27,
+     -2.18
+    ],
+    "mm": 82
+   },
+   {
+    "t": 27.486,
+    "eye": [
+     0.42,
+     1.22,
+     -0.3
+    ],
+    "target": [
+     0.72,
+     1.12,
+     -1.78
+    ],
+    "mm": 42
+   },
+   {
+    "t": 29.315,
+    "eye": [
+     0.43,
+     1.22,
+     -0.35
+    ],
+    "target": [
+     0.72,
+     1.12,
+     -1.78
+    ],
+    "mm": 44
+   },
+   {
+    "t": 34.052,
+    "eye": [
+     0.45,
+     1.2,
+     -0.45
+    ],
+    "target": [
+     0.72,
+     1.12,
+     -1.78
+    ],
+    "mm": 50
+   },
+   {
+    "t": 35.0,
+    "eye": [
+     0.25,
+     1.3,
+     -0.15
+    ],
+    "target": [
+     0.17,
+     1.16,
+     -2.18
+    ],
+    "mm": 80
+   },
+   {
+    "t": 35.7,
+    "eye": [
+     0.1,
+     1.42,
+     -0.25
+    ],
+    "target": [
+     0.05,
+     1.52,
+     -2.45
+    ],
+    "mm": 80
+   },
+   {
+    "t": 36.9,
+    "eye": [
+     0.12,
+     1.48,
+     -0.25
+    ],
+    "target": [
+     0.18,
+     1.14,
+     -2.18
+    ],
+    "mm": 80
+   },
+   {
+    "t": 38.542,
+    "eye": [
+     0.14,
+     1.5,
+     -0.2
+    ],
+    "target": [
+     0.18,
+     1.12,
+     -2.18
+    ],
+    "mm": 86
+   },
+   {
+    "t": 40.127,
+    "eye": [
+     0.25,
+     1.45,
+     -0.2
+    ],
+    "target": [
+     0.3,
+     1.25,
+     -2.1
+    ],
+    "mm": 55
+   },
+   {
+    "t": 41.676,
+    "eye": [
+     0.25,
+     1.46,
+     -0.25
+    ],
+    "target": [
+     0.3,
+     1.27,
+     -2.1
+    ],
+    "mm": 62
+   },
+   {
+    "t": 42.176,
+    "eye": [
+     0.35,
+     1.4,
+     -0.05
+    ],
+    "target": [
+     0.42,
+     1.22,
+     -2.0
+    ],
+    "mm": 50,
+    "ease": "out"
+   },
+   {
+    "t": 47.803,
+    "eye": [
+     0.37,
+     1.4,
+     -0.05
+    ],
+    "target": [
+     0.44,
+     1.2,
+     -2.0
+    ],
+    "mm": 48
+   },
+   {
+    "t": 49.1,
+    "eye": [
+     0.42,
+     1.22,
+     -0.3
+    ],
+    "target": [
+     0.72,
+     1.12,
+     -1.78
+    ],
+    "mm": 40
+   },
+   {
+    "t": 52.427,
+    "eye": [
+     0.45,
+     1.2,
+     -0.45
+    ],
+    "target": [
+     0.72,
+     1.12,
+     -1.78
+    ],
+    "mm": 48
+   },
+   {
+    "t": 53.6,
+    "eye": [
+     0.15,
+     1.15,
+     0.0
+    ],
+    "target": [
+     0.42,
+     1.02,
+     -2.05
+    ],
+    "mm": 31
+   },
+   {
+    "t": 63.464,
+    "eye": [
+     0.18,
+     1.12,
+     -0.15
+    ],
+    "target": [
+     0.4,
+     1.02,
+     -2.08
+    ],
+    "mm": 33
+   },
+   {
+    "t": 63.764,
+    "eye": [
+     0.2,
+     1.1,
+     -0.75
+    ],
+    "target": [
+     0.25,
+     1.05,
+     -2.1
+    ],
+    "mm": 50,
+    "ease": "out"
+   },
+   {
+    "t": 66.98,
+    "eye": [
+     0.45,
+     1.35,
+     0.3
+    ],
+    "target": [
+     0.48,
+     1.05,
+     -2.05
+    ],
+    "mm": 30
+   },
+   {
+    "t": 70.998,
+    "eye": [
+     0.6,
+     1.35,
+     0.35
+    ],
+    "target": [
+     0.65,
+     1.0,
+     -2.0
+    ],
+    "mm": 30
+   },
+   {
+    "t": 72.198,
+    "eye": [
+     0.55,
+     1.25,
+     -0.25
+    ],
+    "target": [
+     0.72,
+     1.12,
+     -1.78
+    ],
+    "mm": 38
+   },
+   {
+    "t": 75.913,
+    "eye": [
+     0.55,
+     1.25,
+     -0.3
+    ],
+    "target": [
+     0.72,
+     1.12,
+     -1.78
+    ],
+    "mm": 40
+   },
+   {
+    "t": 77.0,
+    "eye": [
+     3.1,
+     1.25,
+     0.35
+    ],
+    "target": [
+     3.2,
+     0.98,
+     -1.7
+    ],
+    "mm": 34
+   },
+   {
+    "t": 80.0,
+    "eye": [
+     3.15,
+     1.23,
+     0.3
+    ],
+    "target": [
+     3.22,
+     1.0,
+     -1.7
+    ],
+    "mm": 38
+   },
+   {
+    "t": 84.0,
+    "eye": [
+     3.12,
+     1.22,
+     0.2
+    ],
+    "target": [
+     3.2,
+     1.02,
+     -1.7
+    ],
+    "mm": 42
+   },
+   {
+    "t": 88.0,
+    "eye": [
+     3.18,
+     1.25,
+     0.4
+    ],
+    "target": [
+     3.24,
+     0.99,
+     -1.7
+    ],
+    "mm": 37
+   },
+   {
+    "t": 90.0,
+    "eye": [
+     3.2,
+     1.24,
+     0.45
+    ],
+    "target": [
+     3.26,
+     0.99,
+     -1.7
+    ],
+    "mm": 36
+   }
+  ],
+  "brew": [
+   59.224,
+   63.523999999999994
+  ],
+  "speed": [
+   {
+    "t": 0,
+    "speed": 1
+   },
+   {
+    "t": 59.123999999999995,
+    "speed": 0.015625
+   },
+   {
+    "t": 61.123999999999995,
+    "speed": 0.03125
+   },
+   {
+    "t": 61.623999999999995,
+    "speed": 0.0625
+   },
+   {
+    "t": 62.123999999999995,
+    "speed": 0.125
+   },
+   {
+    "t": 62.623999999999995,
+    "speed": 0.25
+   },
+   {
+    "t": 63.123999999999995,
+    "speed": 0.5
+   },
+   {
+    "t": 63.623999999999995,
+    "speed": 1
+   }
+  ],
+  "punch": [
+   0.62,
+   9.8,
+   12.5,
+   10.785,
+   41.776,
+   52.477,
+   63.664,
+   72.39800000000001,
+   77.6
+  ],
+  "whips": [
+   [
+    9.4,
+    9.8
+   ]
+  ],
+  "music_stops": [
+   [
+    0.5499999999999999,
+    1.2,
+    0.05
+   ],
+   [
+    40.776,
+    41.776,
+    0.0
+   ],
+   [
+    72.298,
+    73.598,
+    0.05
+   ]
+  ],
+  "anchors": [
+   "cup",
+   "moka",
+   "boiler",
+   "filter",
+   "top",
+   "jar",
+   "flame",
+   "wolfHead",
+   "sugar"
+  ]
+ },
+ "scenes": [
+  {
+   "name": "HOOK",
+   "duration": 4.5,
+   "subtitle": [
+    {
+     "text": "*STOP!*",
+     "beat": 1.2,
+     "dur": 1.958
+    },
+    {
+     "text": "Put down the *capsule*. Slowly.",
+     "beat": 2.858,
+     "dur": 5.492
+    }
+   ],
+   "events": [
+    {
+     "type": "title",
+     "dur": 8.8,
+     "text": "HOW|ITALIANS|MAKE|*COFFEE*",
+     "y": 76,
+     "sound": "title",
+     "beat": 1.8
+    },
+    {
+     "type": "rings",
+     "dur": 5.0,
+     "at": "cup",
+     "beat": 1.2
+    },
+    {
+     "type": "sfx",
+     "sound": "scratch",
+     "beat": 6.4
+    }
+   ]
+  },
+  {
+   "name": "LEAD",
+   "duration": 8.0,
+   "subtitle": [
+    {
+     "text": "In Italy, coffee is not a *drink*.",
+     "beat": 0.0,
+     "dur": 4.678
+    },
+    {
+     "text": "It's a *religion*. And today... you go to church.",
+     "beat": 4.278,
+     "dur": 8.192
+    },
+    {
+     "text": "Ecco! The *moka*.",
+     "beat": 12.57,
+     "dur": 3.546
+    }
+   ],
+   "events": [
+    {
+     "type": "sfx",
+     "sound": "whoosh",
+     "beat": 9.8
+    },
+    {
+     "type": "sfx",
+     "sound": "choir",
+     "beat": 12.57
+    },
+    {
+     "type": "banner",
+     "dur": 6.0,
+     "text": "THE *MOKA*",
+     "beat": 13.57
+    }
+   ]
+  },
+  {
+   "name": "BODY 1",
+   "duration": 17.5,
+   "subtitle": [
+    {
+     "text": "Three pieces. Like every Italian *family*.",
+     "beat": 0.0,
+     "dur": 5.508
+    },
+    {
+     "text": "The bottom does all the *work*...",
+     "beat": 5.108,
+     "dur": 4.272
+    },
+    {
+     "text": "The middle filters all the *drama*...",
+     "beat": 8.98,
+     "dur": 4.978
+    },
+    {
+     "text": "and the top takes all the *credit*.",
+     "beat": 13.558,
+     "dur": 4.266
+    },
+    {
+     "text": "Like my uncle *Franco*. Ciao, zio!",
+     "beat": 18.124,
+     "dur": 6.104
+    },
+    {
+     "text": "Water. Up to the *valve*. Not one drop more.",
+     "beat": 24.328,
+     "dur": 5.244
+    },
+    {
+     "text": "Over the valve, in Naples, is a *crime*.",
+     "beat": 29.172,
+     "dur": 5.158
+    }
+   ],
+   "events": [
+    {
+     "type": "badge",
+     "dur": 44,
+     "number": "1",
+     "beat": 0.0
+    },
+    {
+     "type": "callout",
+     "dur": 18.0,
+     "text": "BOILER",
+     "at": "boiler",
+     "box": [
+      10,
+      236
+     ],
+     "tab": "blue",
+     "sound": "label",
+     "beat": 5.708
+    },
+    {
+     "type": "callout",
+     "dur": 14.0,
+     "text": "FILTER",
+     "at": "filter",
+     "box": [
+      10,
+      150
+     ],
+     "tab": "gold",
+     "sound": "label",
+     "beat": 9.58
+    },
+    {
+     "type": "callout",
+     "dur": 10.0,
+     "text": "TOP",
+     "at": "top",
+     "box": [
+      184,
+      118
+     ],
+     "tab": "coral",
+     "sound": "label",
+     "beat": 14.158
+    },
+    {
+     "type": "sfx",
+     "sound": "badum",
+     "beat": 23.128
+    },
+    {
+     "type": "sfx",
+     "sound": "water",
+     "beat": 25.928
+    }
+   ]
+  },
+  {
+   "name": "OPEN LOOP 1",
+   "duration": 4.5,
+   "subtitle": [
+    {
+     "text": "But the real *mistake*...",
+     "beat": 0.0,
+     "dur": 3.544
+    },
+    {
+     "text": "is coming. *Stay*. I see you.",
+     "beat": 3.144,
+     "dur": 5.66
+    }
+   ],
+   "events": [
+    {
+     "type": "sfx",
+     "sound": "sadviolin",
+     "beat": 0.0
+    }
+   ]
+  },
+  {
+   "name": "BODY 2",
+   "duration": 14.0,
+   "subtitle": [
+    {
+     "text": "Ground coffee. Make a little *mountain*.",
+     "beat": 0.0,
+     "dur": 4.484
+    },
+    {
+     "text": "Level it, gently... like a *nonna* making a bed.",
+     "beat": 4.084,
+     "dur": 6.97
+    },
+    {
+     "text": "And *now*...",
+     "beat": 10.654,
+     "dur": 2.598
+    },
+    {
+     "text": "you *don't* press it! Mamma mia!",
+     "beat": 14.552,
+     "dur": 4.826
+    },
+    {
+     "text": "In Italy we press only two things: garlic... and the *referee*.",
+     "beat": 19.278,
+     "dur": 8.028
+    }
+   ],
+   "events": [
+    {
+     "type": "badge",
+     "dur": 56,
+     "number": "2",
+     "beat": 0.0
+    },
+    {
+     "type": "sfx",
+     "sound": "spoon",
+     "beat": 1.2
+    },
+    {
+     "type": "sfx",
+     "sound": "spoon",
+     "beat": 3.0
+    },
+    {
+     "type": "sfx",
+     "sound": "spoon",
+     "beat": 4.6
+    },
+    {
+     "type": "sfx",
+     "sound": "scratch",
+     "beat": 14.552
+    },
+    {
+     "type": "pop",
+     "text": "NO!",
+     "at": "filter",
+     "color": "coral",
+     "offset": [
+      -40,
+      -40
+     ],
+     "sound": "pop",
+     "beat": 14.752
+    },
+    {
+     "type": "callout",
+     "dur": 8.0,
+     "text": "NO PRESSING!",
+     "at": "filter",
+     "box": [
+      128,
+      330
+     ],
+     "tab": "red",
+     "beat": 15.352
+    },
+    {
+     "type": "sfx",
+     "sound": "badum",
+     "beat": 26.406
+    }
+   ]
+  },
+  {
+   "name": "OPEN LOOP 2",
+   "duration": 4.5,
+   "subtitle": [
+    {
+     "text": "Next part: *ninety* percent of you fail.",
+     "beat": 0.0,
+     "dur": 4.91
+    },
+    {
+     "text": "Yes. You. With the big *flame*.",
+     "beat": 4.51,
+     "dur": 4.044
+    }
+   ],
+   "events": [
+    {
+     "type": "sfx",
+     "sound": "dundun",
+     "beat": 7.954
+    }
+   ]
+  },
+  {
+   "name": "BODY 3",
+   "duration": 22.9,
+   "subtitle": [
+    {
+     "text": "*Low* flame. Low!",
+     "beat": 0.0,
+     "dur": 2.98
+    },
+    {
+     "text": "Italians are never in a hurry... except when *parking*.",
+     "beat": 3.08,
+     "dur": 8.468
+    },
+    {
+     "text": "The moka is like the Italian *government*.",
+     "beat": 11.648,
+     "dur": 5.414
+    },
+    {
+     "text": "but *eventually*, something comes out.",
+     "beat": 16.662,
+     "dur": 4.566
+    },
+    {
+     "text": "You hear? She is *singing*!",
+     "beat": 21.328,
+     "dur": 3.532
+    },
+    {
+     "text": "Turn it off now, before she starts the *opera*!",
+     "beat": 24.36,
+     "dur": 5.478
+    },
+    {
+     "text": "A little sugar... and no milk after *eleven*.",
+     "beat": 29.738,
+     "dur": 6.658
+    },
+    {
+     "text": "Cappuccino after lunch? C@#%o! I mean... che *peccato*.",
+     "beat": 35.996,
+     "dur": 10.53
+    }
+   ],
+   "events": [
+    {
+     "type": "badge",
+     "dur": 56,
+     "number": "3",
+     "beat": 0.0
+    },
+    {
+     "type": "sfx",
+     "sound": "flame",
+     "beat": 0.6
+    },
+    {
+     "type": "sfx",
+     "sound": "horn",
+     "beat": 9.648
+    },
+    {
+     "type": "hud",
+     "dur": 1.2,
+     "label": "SLOWING...",
+     "beat": 12.248
+    },
+    {
+     "type": "dashed",
+     "dur": 8.0,
+     "at": "top",
+     "r": [
+      30,
+      22
+     ],
+     "beat": 12.848
+    },
+    {
+     "type": "pop",
+     "text": "BLUB BLUB!",
+     "at": "moka",
+     "color": "coral",
+     "offset": [
+      0,
+      -48
+     ],
+     "sound": "gurgle",
+     "beat": 21.328
+    },
+    {
+     "type": "rings",
+     "dur": 5.0,
+     "at": "moka",
+     "beat": 21.328
+    },
+    {
+     "type": "sfx",
+     "sound": "click",
+     "beat": 25.76
+    },
+    {
+     "type": "sfx",
+     "sound": "pour",
+     "beat": 28.16
+    },
+    {
+     "type": "callout",
+     "dur": 5.2,
+     "text": "SUGAR?",
+     "at": "sugar",
+     "box": [
+      150,
+      300
+     ],
+     "tab": "teal",
+     "beat": 30.138
+    },
+    {
+     "type": "sfx",
+     "sound": "spoon",
+     "beat": 30.938
+    },
+    {
+     "type": "sfx",
+     "sound": "clink",
+     "beat": 32.538
+    },
+    {
+     "type": "sfx",
+     "sound": "badum",
+     "beat": 45.626
+    }
+   ]
+  },
+  {
+   "name": "CTA",
+   "duration": 14.1,
+   "subtitle": [
+    {
+     "text": "Ahh... *perfetto*. Evviva!",
+     "beat": 3.2,
+     "dur": 6.634
+    },
+    {
+     "text": "Moka or machine? Tell me in the *comments*.",
+     "beat": 9.634,
+     "dur": 5.11
+    },
+    {
+     "text": "Wrong answers only... especially from *France*.",
+     "beat": 14.284,
+     "dur": 6.944
+    },
+    {
+     "text": "*Follow* for more rules you are breaking. Ciao ciao!",
+     "beat": 20.768,
+     "dur": 6.468
+    }
+   ],
+   "events": [
+    {
+     "type": "sfx",
+     "sound": "swish",
+     "beat": 1.4
+    },
+    {
+     "type": "sfx",
+     "sound": "sip",
+     "beat": 2.2
+    },
+    {
+     "type": "pop",
+     "text": "COMMENT!",
+     "at": "cup",
+     "color": "gold",
+     "offset": [
+      0,
+      -70
+     ],
+     "sound": "pop",
+     "beat": 12.034
+    },
+    {
+     "type": "sfx",
+     "sound": "badum",
+     "beat": 20.328
+    },
+    {
+     "type": "sfx",
+     "sound": "clink",
+     "beat": 26.8
+    }
+   ]
+  }
+ ]
+}
