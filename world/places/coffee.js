@@ -75,6 +75,7 @@ const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 export async function create(spec, { THREE: _T, W, H }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 900);
+  scene.add(camera);
   const sunDir = new THREE.Vector3(-0.55, 0.28, -0.8).normalize();
   const sky = skyDome('mattino', { sunDir, hor: 0.99, top: 0.02 });
   sky.userData.noNormals = true; scene.add(sky);
@@ -386,6 +387,8 @@ export async function create(spec, { THREE: _T, W, H }) {
   basket.position.y = 0.13 * S; filter.add(basket);
   const fRim = new THREE.Mesh(new THREE.TorusGeometry(0.067 * S, 0.006, 4, 8), color('#cac4cc')); fRim.rotation.x = Math.PI / 2; fRim.position.y = 0.148 * S; filter.add(fRim);
   const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.012 * S, 0.012 * S, 0.11 * S, 6), color('#a49caa')); tube.position.y = 0.06 * S; filter.add(tube);
+  const tubeWater = new THREE.Mesh(new THREE.CylinderGeometry(0.0095 * S, 0.0095 * S, 1, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color('#7bbbdc') }));
+  tubeWater.visible = false; tubeWater.renderOrder = 2; filter.add(tubeWater);
   const grounds = new THREE.Mesh(new THREE.ConeGeometry(0.064 * S, 0.06 * S, 8), color('#4b2c0f'));
   grounds.position.y = 0.13 * S; filter.add(grounds);
   // parte superiore: raccoglitore a facce, colonnina, coperchio, beccuccio, manico
@@ -402,6 +405,16 @@ export async function create(spec, { THREE: _T, W, H }) {
   const coffeeCut = liquidCut(0.088 * S, 0.072 * S, '#6a3a1c', '#8e5a2e'); top.add(coffeeCut);
   // getto di caffè dalla colonnina (gocce)
   const jetN = 18, jets = [];
+  // bolle nell'acqua (riscaldamento) e frecce del vapore che spinge giù l'acqua (solo nella scena "funzionamento")
+  const bubbles = [];
+  for (let i = 0; i < 9; i++) { const bq = new THREE.Mesh(new THREE.IcosahedronGeometry(0.006 * S, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color('#e4f6ff') })); bq.visible = false; boiler.add(bq); bubbles.push(bq); }
+  const arrows = [];
+  for (let i = 0; i < 3; i++) {
+    const ar = new THREE.Group(); ar.visible = false; boiler.add(ar);
+    const sh = new THREE.Mesh(new THREE.BoxGeometry(0.006 * S, 0.02 * S, 0.004), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff6ec') })); sh.position.y = 0.012 * S; ar.add(sh);
+    const hd = new THREE.Mesh(new THREE.ConeGeometry(0.01 * S, 0.014 * S, 3), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff6ec') })); hd.rotation.x = Math.PI; ar.add(hd);
+    arrows.push(ar);
+  }
   for (let i = 0; i < jetN; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.012, 0.008), color('#8e5a2e')); top.add(d); jets.push(d); }
   // vapore (punti) dal beccuccio
   const steamN = 26, steamPos = new Float32Array(steamN * 3);
@@ -672,11 +685,37 @@ export async function create(spec, { THREE: _T, W, H }) {
   // MODALITÀ "FUNZIONAMENTO": spec.isolate = [{t0, t1, bg, cam: {eye, target, mm}}]: sfondo uniforme, resta solo la moka
   // (con la fiamma), così si capisce il meccanismo senza distrazioni.
   const ISO = spec.isolate || [];
+  // fondale blueprint: piano agganciato alla camera, dietro la moka; griglia in pixel di schermo; dissolvenza a retino
+  const bpMat = new THREE.ShaderMaterial({
+    uniforms: { fade: { value: 0 } },
+    vertexShader: `void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform float fade;
+      float bayer(vec2 p){ int x=int(mod(p.x,4.0)), y=int(mod(p.y,4.0)); int i=y*4+x;
+        int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); return (float(m[i])+0.5)/16.0; }
+      void main(){
+        vec2 q = floor(gl_FragCoord.xy / 2.0);
+        if (bayer(q) > fade) discard;
+        vec2 p = floor(gl_FragCoord.xy);
+        vec3 c = vec3(0.118, 0.282, 0.533);
+        if (mod(p.x, 8.0) < 1.0 || mod(p.y, 8.0) < 1.0) c = vec3(0.165, 0.4, 0.667);
+        if (mod(p.x, 32.0) < 1.0 || mod(p.y, 32.0) < 1.0) c = vec3(0.29, 0.533, 0.769);
+        gl_FragColor = vec4(c, 1.0);
+      }`,
+  });
+  // il fondale si disegna DOPO la cucina e SOPRA di essa (niente test di profondità, scrive la sua profondità),
+  // poi si ridisegnano moka e fiamma (ordine 1001): resta solo la moka davanti al blueprint
+  bpMat.depthTest = false; bpMat.depthWrite = true;
+  const bp = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bpMat);
+  bp.visible = false; bp.userData.noNormals = true; bp.frustumCulled = false; bp.renderOrder = 1000; camera.add(bp);
+  const ISO_FRONT = [moka, flame, steam];
   const isoKeep = new Set([moka, flame, steam]);
   const isoHidden = [];
   const isoBg = new THREE.Color('#f4e1cd');
+  for (const g of ISO_FRONT) g.traverse(o => { o.renderOrder = Math.max(o.renderOrder, 1001); });
+  const isoNoNormals = [];
   function update(tAbs, tau) {
     while (isoHidden.length) isoHidden.pop().visible = true;
+    while (isoNoNormals.length) isoNoNormals.pop().userData.noNormals = false;
     scene.background = null;
     const t = mapT(tAbs);
     // --- lupo: radice, corpo, camminata
@@ -892,7 +931,41 @@ export async function create(spec, { THREE: _T, W, H }) {
     camera.fov = 2 * Math.atan(18 / c.mm) * 180 / Math.PI - fovKick;
     camera.updateProjectionMatrix();
     const iso = ISO.find(i => tAbs >= i.t0 && tAbs < i.t1);
-    if (iso) {
+    if (iso && iso.style === 'blueprint') {
+      const fd = iso.fade || 0.5;
+      const k = Math.min(1, (tAbs - iso.t0) / fd, (iso.t1 - tAbs) / fd);
+      bp.visible = true; bpMat.uniforms.fade.value = k;
+      const D = 1.35; bp.position.set(0, 0, -D);
+      const hgt = 2 * D * Math.tan(camera.fov * Math.PI / 360) * 1.1; bp.scale.set(hgt * W / H * 1.1, hgt, 1);
+      isoHidden.push({ set visible(v) { bp.visible = false; } });
+      if (k >= 0.5) {                                             // la cucina non deve lasciare pieghe di contorno sul blueprint
+        for (const o of scene.children) if (!o.isLight && !ISO_FRONT.includes(o) && o !== camera && !o.userData.noNormals) { o.userData.noNormals = true; isoNoNormals.push(o); }
+      }
+      if (k > 0.5) {
+        for (const [m, e, c] of shells) { m.visible = false; e.visible = false; c.visible = true; isoHidden.push(m, { set visible(v) { c.visible = !v; } }); }
+        for (const [full, cut] of [[waterB, waterCut], [coffeeTop, coffeeCut]]) {
+          cut.visible = full.visible; cut.position.copy(full.position); cut.scale.copy(full.scale); full.visible = false;
+        }
+        basket.visible = false; grounds.visible = true;
+        const b = brew(tau, t), wl = waterLevel(t, tau), WMAX = 0.085 * S;
+        bubbles.forEach((bq, i) => {
+          const ph = ((tAbs * 0.9 + i / bubbles.length) % 1);
+          bq.visible = wl > 0.05;
+          bq.position.set(Math.cos(i * 2.4) * 0.045 * S, 0.012 + ph * wl * WMAX * 0.95, Math.sin(i * 2.4) * 0.02 * S - 0.02 * S);
+        });
+        arrows.forEach((ar, i) => {
+          ar.visible = b > 0.03 && b < 0.97;
+          const bob = 0.006 * Math.sin(tAbs * 12 + i);
+          ar.position.set((i - 1) * 0.04 * S, 0.012 + wl * WMAX + 0.02 * S + bob, -0.01 * S);
+        });
+        tube.visible = false; isoHidden.push(tube);
+        const filled = b > 0.01 ? Math.min(1, b * 6) : 0;
+        const tb = 0.008, tt = tb + filled * 0.13 * S;
+        tubeWater.visible = filled > 0 && b < 0.99; tubeWater.scale.y = Math.max(0.001, tt - tb); tubeWater.position.y = (tb + tt) / 2 - filter.position.y;
+        grounds.material.color.set(b > 0.12 ? '#2e140c' : '#4b2c0f');
+        isoHidden.push(basket, { set visible(v) { waterCut.visible = false; coffeeCut.visible = false; tubeWater.visible = false; bubbles.forEach(x => x.visible = false); arrows.forEach(x => x.visible = false); grounds.material.color.set('#4b2c0f'); } });
+      }
+    } else if (iso) {
       for (const o of scene.children) if (!o.isLight && !isoKeep.has(o) && o.visible) { o.visible = false; isoHidden.push(o); }
       scene.background = isoBg.set(iso.bg || '#f4e1cd');
       for (const [m, e, c] of shells) { m.visible = false; e.visible = false; c.visible = true; isoHidden.push(m, { set visible(v) { c.visible = !v; } }); }

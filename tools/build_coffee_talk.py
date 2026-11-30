@@ -96,7 +96,12 @@ EV = [
     {"t": T["L28"] + 0.3, "type": "sfx", "sound": "flame"},
     {"t": E["L29"] + 0.1, "type": "sfx", "sound": "horn"},
     {"t": T["L30"] + 0.3, "type": "hud", "dur": 0.6, "label": "SLOWING..."},
-    {"t": T["L30"] + 0.6, "type": "dashed", "dur": 5.0, "at": "top", "r": [30, 22]},
+    # scena "funzionamento" su blueprint (5 s): banner e passaggi numerati
+    {"t": T["L30"] + 0.2, "type": "banner", "dur": 4.4, "text": "HOW IT *WORKS*", "key": "blue"},
+    {"t": T["L30"] + 0.6, "type": "callout", "dur": 3.8, "text": "1 HEAT", "at": "flame", "box": [12, 330], "tab": "coral", "sound": "label"},
+    {"t": T["L30"] + 1.4, "type": "callout", "dur": 3.0, "text": "2 STEAM PUSHES", "at": "boiler", "box": [160, 290], "tab": "blue", "sound": "label"},
+    {"t": T["L30"] + 2.2, "type": "callout", "dur": 2.2, "text": "3 UP THROUGH COFFEE", "at": "filter", "box": [8, 200], "tab": "gold", "sound": "label"},
+    {"t": T["L30"] + 3.1, "type": "callout", "dur": 1.3, "text": "4 COFFEE RISES!", "at": "top", "box": [150, 104], "tab": "teal", "sound": "label"},
     {"t": T["L33"], "type": "pop", "text": "BLUB BLUB!", "at": "moka", "color": "coral", "offset": [45, -55], "sound": "gurgle"},
     {"t": T["L33"], "type": "rings", "dur": 2.5, "at": "moka"},
     {"t": T["L34"] + 0.8, "type": "sfx", "sound": "click"},
@@ -185,7 +190,8 @@ act(T["L39"] + 0.8, E["L39"] + 0.3, hand={"side": -1, "at": [-0.2, 0.55, 0.48]},
 act(T["L40"] + 1.2, E["L40"] + 0.3, face={"brows": [1, -0.4]}, head=[0, 0.15, 0.12])
 
 # ------------------------------------------------------------------ bagliore blu sugli oggetti di cui si parla
-GLOW = [{"t0": T["L06"], "t1": E["L07"], "obj": "moka"}, {"t0": T["L08"], "t1": E["L08"] + 0.5, "obj": "moka"},
+B0 = T["L30"] - 0.1                                  # scena "funzionamento" su blueprint: 5 s
+GLOW = [{"t0": B0, "t1": B0 + 5.0, "obj": "moka"}, {"t0": T["L06"], "t1": E["L07"], "obj": "moka"}, {"t0": T["L08"], "t1": E["L08"] + 0.5, "obj": "moka"},
         {"t0": T["L19"], "t1": E["L19"], "obj": "jar"}, {"t0": T["L22"], "t1": E["L23"], "obj": "moka"},
         {"t0": T["L28"], "t1": E["L28"] + 0.6, "obj": "knob"}, {"t0": T["L33"], "t1": E["L34"], "obj": "moka"},
         {"t0": T["L35"], "t1": E["L35"], "obj": "cup"}, {"t0": T["L36"], "t1": E["L36"], "obj": "sugar"}]
@@ -210,7 +216,9 @@ cam = [
     K(T["L22"] + 0.3, [0.25, 1.45, -0.2], [0.3, 1.25, -2.1], 55), K(T["L23"] - 0.1, [0.25, 1.46, -0.25], [0.3, 1.27, -2.1], 62),
     K(T["L23"] + 0.5, [0.35, 1.4, -0.05], [0.42, 1.22, -2.0], 50, ease="out"), K(E["L25"], [0.37, 1.4, -0.05], [0.44, 1.2, -2.0], 48),
     K(T["L26"] + 0.6, [0.42, 1.22, -0.3], WOLF_K, 40), K(E["L27"], [0.45, 1.2, -0.45], WOLF_K, 48),
-    K(T["L28"] + 0.7, [0.15, 1.15, 0.0], [0.42, 1.02, -2.05], 31), K(T["L33"] - 0.2, [0.18, 1.12, -0.15], [0.4, 1.02, -2.08], 33),
+    K(T["L28"] + 0.7, [0.15, 1.15, 0.0], [0.42, 1.02, -2.05], 31),
+    K(B0 - 0.1, [0.18, 1.2, -1.2], [0.18, 1.14, -2.18], 44), K(B0 + 5.0, [0.18, 1.2, -1.21], [0.18, 1.14, -2.18], 44),
+    K(T["L33"] - 0.2, [0.18, 1.12, -0.15], [0.4, 1.02, -2.08], 33),
     K(T["L33"] + 0.15, [0.2, 1.1, -0.75], [0.25, 1.05, -2.1], 50, ease="out"),
     K(T["L35"] + 0.3, [0.45, 1.35, 0.3], [0.48, 1.05, -2.05], 30), K(T["L37"], [0.6, 1.35, 0.35], [0.65, 1.0, -2.0], 30),
     K(T["L37"] + 1.2, [0.55, 1.25, -0.25], WOLF_K, 38), K(E["L37"] + 0.3, [0.55, 1.25, -0.3], WOLF_K, 40),
@@ -233,7 +241,8 @@ spec = {
         "place": "coffee", "width": 270, "height": 480, "loop_period": 8, "beat_kick": 1.9,
         "voice_layout": str(VOICE_DIR / "layout.json"),
         "timemap": timemap, "acting": A, "camera": cam, "glow": GLOW,
-        "brew": [s0 + 0.1, s0 + 4.4],
+        "isolate": [{"t0": B0, "t1": B0 + 5.0, "style": "blueprint", "fade": 0.5}],
+        "brew": [s0 + 0.1, s0 + 3.7],
         "speed": [{"t": 0, "speed": 1}, {"t": s0, "speed": 0.015625}, {"t": s0 + 2.0, "speed": 0.03125},
                   {"t": s0 + 2.5, "speed": 0.0625}, {"t": s0 + 3.0, "speed": 0.125}, {"t": s0 + 3.5, "speed": 0.25},
                   {"t": s0 + 4.0, "speed": 0.5}, {"t": s0 + 4.5, "speed": 1}],

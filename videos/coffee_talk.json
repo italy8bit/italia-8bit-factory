@@ -1151,6 +1151,34 @@
     "mm": 31
    },
    {
+    "t": 90.539,
+    "eye": [
+     0.18,
+     1.2,
+     -1.2
+    ],
+    "target": [
+     0.18,
+     1.14,
+     -2.18
+    ],
+    "mm": 44
+   },
+   {
+    "t": 95.639,
+    "eye": [
+     0.18,
+     1.2,
+     -1.21
+    ],
+    "target": [
+     0.18,
+     1.14,
+     -2.18
+    ],
+    "mm": 44
+   },
+   {
     "t": 98.459,
     "eye": [
      0.18,
@@ -1308,6 +1336,11 @@
   ],
   "glow": [
    {
+    "t0": 90.63900000000001,
+    "t1": 95.63900000000001,
+    "obj": "moka"
+   },
+   {
     "t0": 16.404,
     "t1": 20.211,
     "obj": "moka"
@@ -1348,9 +1381,17 @@
     "obj": "sugar"
    }
   ],
+  "isolate": [
+   {
+    "t0": 90.63900000000001,
+    "t1": 95.63900000000001,
+    "style": "blueprint",
+    "fade": 0.5
+   }
+  ],
   "brew": [
    91.139,
-   95.43900000000001
+   94.739
   ],
   "speed": [
    {
@@ -1865,14 +1906,63 @@
      "beat": 15.078
     },
     {
-     "type": "dashed",
-     "dur": 10.0,
-     "at": "top",
-     "r": [
-      30,
-      22
+     "type": "banner",
+     "dur": 8.8,
+     "text": "HOW IT *WORKS*",
+     "key": "blue",
+     "beat": 14.878
+    },
+    {
+     "type": "callout",
+     "dur": 7.6,
+     "text": "1 HEAT",
+     "at": "flame",
+     "box": [
+      12,
+      330
      ],
+     "tab": "coral",
+     "sound": "label",
      "beat": 15.678
+    },
+    {
+     "type": "callout",
+     "dur": 6.0,
+     "text": "2 STEAM PUSHES",
+     "at": "boiler",
+     "box": [
+      160,
+      290
+     ],
+     "tab": "blue",
+     "sound": "label",
+     "beat": 17.278
+    },
+    {
+     "type": "callout",
+     "dur": 4.4,
+     "text": "3 UP THROUGH COFFEE",
+     "at": "filter",
+     "box": [
+      8,
+      200
+     ],
+     "tab": "gold",
+     "sound": "label",
+     "beat": 18.878
+    },
+    {
+     "type": "callout",
+     "dur": 2.6,
+     "text": "4 COFFEE RISES!",
+     "at": "top",
+     "box": [
+      150,
+      104
+     ],
+     "tab": "teal",
+     "sound": "label",
+     "beat": 20.678
     },
     {
      "type": "pop",
