@@ -1,52 +1,26 @@
 {
  "video": {
-  "durata_s": 135.0,
-  "movimento_medio": 7.2,
+  "durata_s": 134.0,
+  "movimento_medio": 7.62,
   "fermi_pct": 0.0,
   "tagli_netti": [
-   5.5,
-   15.7,
-   21.47,
-   23.5,
-   24.0,
-   24.5,
-   25.0,
-   25.5,
-   26.0,
-   26.5,
-   27.0,
-   27.5,
-   28.0,
-   28.5,
-   29.0,
-   29.5,
-   30.0,
-   30.5,
-   31.0,
-   31.5,
-   32.57,
-   36.0,
-   36.5,
-   37.0,
-   38.5,
-   39.03,
-   55.0,
-   55.27,
-   55.53,
-   66.47,
-   98.47,
-   115.8,
-   116.1,
-   116.6
+   14.7,
+   20.47,
+   54.23,
+   54.5,
+   65.47,
+   97.47,
+   114.8,
+   115.17
   ],
-  "rapporto_on_off_battito": 1.37,
-  "loop_diff": 0.26
+  "rapporto_on_off_battito": 0.98,
+  "loop_diff": 2.03
  },
  "audio": {
   "rms_db": -15.0,
   "picco_db": -3.5,
-  "bpm_stimato": 59,
-  "n_colpi_bassi": 90
+  "bpm_stimato": 48,
+  "n_colpi_bassi": 91
  },
  "consegnabile": false
 }
