@@ -2,7 +2,7 @@
 // t = 0 fronte, 1 profilo, 2 retro (T-pose); 3 fronte in posa, 4 tre quarti in posa (prova delle giunture);
 // 5 primo piano degli occhi.
 import * as THREE from '../vendor/three/three.module.js';
-import { createWolfSDF, WOLF_COLORS } from '../lib/wolfsdf.js';
+import { createWolfSDF, WOLF_COLORS, MOUTH_SHAPES } from '../lib/wolfsdf.js';
 
 // posa di prova: saluta con la destra, sinistra giù, testa inclinata, gamba avanti, coda che sventola
 export const TEST_POSE = {
@@ -28,6 +28,14 @@ export async function create(spec, { W, H }) {
     post: { outline: 1.0, dither: 1.0, ditherBias: 0.55, sat: 1.0, fogMax: 0.0, ink: [0x27 / 255, 0x1d / 255, 0x19 / 255] },
     update(t) {
       const v = Math.round(t);
+      if (v >= 10) {                                   // primo piano del viso con una forma della bocca
+        const names = ['SMILE', 'BMP', ...Object.keys(MOUTH_SHAPES)];
+        wolf.pose({}); wolf.root.rotation.y = 0;
+        wolf.face({ mouth: names[v - 10] || 'SMILE', brows: [0.15, 0.15] });
+        camera.fov = 2.6; camera.position.set(0, 1.04, 11); camera.lookAt(0, 1.04, 0); camera.updateProjectionMatrix();
+        return;
+      }
+      wolf.face({});
       wolf.pose(v === 3 || v === 4 ? TEST_POSE : {});
       wolf.root.rotation.y = [0, Math.PI / 2, Math.PI, 0, -0.6, 0][v] || 0;
       camera.fov = v === 5 ? 1.9 : 8.3;

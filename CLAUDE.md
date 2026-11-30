@@ -223,3 +223,21 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `/home/user/voci/.venv` (fuori dal progetto; si rifanno con uv: torch, kokoro, misaki[en], vocos,
   vector_quantize_pytorch, pybase16384 + espeak-ng). Script dei provini: `tools/voce_provini*.py`,
   provini in `output/voce_provini/*.m4a`. Modelli da Hugging Face (host aperti nell'ambiente "italia-8bit-factory").
+
+### Lupo: bocche, sopracciglio, bandana (`world/lib/wolfsdf.js`)
+- Bocche dalla tavola di lip sync (`MOUTH_SHAPES`): AEI, O, CDG, TH, L, FV, QW, UW, CH, S, R, SHOUT + SMILE e BMP chiuse.
+  `face({mouth: 'AEI', open: 0..1})` oppure da jaw/width/round. Con la bocca aperta il sorriso chiuso e la linea
+  centrale spariscono (un solo movimento). Scheda: `python3 -m tests.wolf_mouths` -> `output/lupo_bocche.png`.
+- Un solo sopracciglio (quello animato), appoggiato all'occhio; tolta la linea scura fissa sopra l'occhio.
+- Bandana con contorno scuro di circa 1 px (gusci scuri dietro ogni pezzo, `hull`), come il contorno del lupo.
+
+### Font titoli ARCADE (`engine/gfx/arcade_font.py`)
+- Ogni carattere disegnato a mano su griglia 6x7 (7 per M, W, #, %), ingrandito 2x, angoli smussati, bordo scuro 2 px,
+  ombra 2 px in basso; crema a 3 bande per i titoli, gradiente giallo-arancio per numeri e parole chiave (`style="gold"`).
+  `render(text, style, scale)` -> RGBA, `draw(frame, x, y, text, style, scale, align)`. Scheda: `output/font_arcade.png`.
+  Da collegare a `components.title_card` al prossimo video.
+
+### Da fare (richieste dell'utente, prossimo giro sul video parlato)
+- Tempi più lenti ed espressivi (si può superare 90 s); recitazione più ampia.
+- Musica chiptune meno ripetitiva e più italiana; effetti sonori più bassi; voce del lupo più alta ed espressiva.
+- Colpo di camera su ogni battito più deciso; piccolo bagliore blu attorno ai contorni della moka e degli oggetti importanti.

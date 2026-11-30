@@ -346,7 +346,6 @@ export function createWolfSDF(opts = {}) {
     eg.add(shapeMesh(E.ring, '#E08A1C', 0.005, m));
     eg.add(shapeMesh(E.pupil, '#120a0e', 0.006, m));
     eg.add(shapeMesh(E.hl.map(([x, y]) => [sd * x, y]), '#ffffff', 0.008, sd));   // luce: in alto a sinistra in entrambi
-    eg.add(shapeMesh(E.lid, '#271D19', 0.009, m));
     // palpebra mobile: pelo che scende dall'alto (scala in y da 0 a 1) con il bordo scuro sotto
     const top = Math.max(...E.outline.map(q => q[1]));
     const lidPivot = new THREE.Group(); lidPivot.position.y = top; eg.add(lidPivot);
@@ -354,7 +353,7 @@ export function createWolfSDF(opts = {}) {
     const lidEdge = shapeMesh([[-0.05, -0.004], [0.05, -0.004], [0.05, 0.004], [-0.05, 0.004]], '#271D19', 0.0098, 1);
     eg.add(lidEdge);
     lidPivot.scale.y = 0.001; lidPivot.visible = false; lidEdge.visible = false;
-    const browG = new THREE.Group(); browG.position.set(m * -0.05, 0.05, 0); eg.add(browG);
+    const browG = new THREE.Group(); browG.position.set(m * -0.05, 0.04, 0); eg.add(browG);
     const bm = shapeMesh(E.brow.map(([x, y]) => [x + 0.05, y - 0.05]), '#1c1512', 0.012, m); browG.add(bm);
     eyesR.push({ lidPivot, lidEdge, top, browG, sd, bottom: Math.min(...E.outline.map(q => q[1])) });
     root.add(eg); attach(eg, 'head');
@@ -366,23 +365,24 @@ export function createWolfSDF(opts = {}) {
   const tube = (pts, r) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, r, 4), mb('#271D19'));
   const sm = [];
   for (let i = 0; i <= 12; i++) { const x = -0.11 + i * 0.22 / 12; const s = surf(x, HY - 0.11 + 0.035 * (Math.abs(x) / 0.11) ** 2); sm.push(s.p.clone().addScaledVector(s.n, 0.004)); }
-  attach(tube(sm, 0.0065), 'head');
+  const smileM = attach(tube(sm, 0.0065), 'head');
   const mid = []; for (let i = 0; i <= 4; i++) { const s = surf(0, HY - 0.06 - i * 0.012); mid.push(s.p.clone().addScaledVector(s.n, 0.004)); }
-  attach(tube(mid, 0.005), 'head');
+  const midM = attach(tube(mid, 0.005), 'head');
   for (const sd of [-1, 1]) {
     const tri = new THREE.Shape([new THREE.Vector2(-0.055, 0), new THREE.Vector2(0.055, 0), new THREE.Vector2(sd * 0.035, 0.22)]);
     const m = new THREE.Mesh(new THREE.ShapeGeometry(tri), toon({ color: new THREE.Color('#F6D7A3') }));
     const s = surf(sd * 0.2, HY + 0.24, 0.3);
     m.position.set(sd * 0.185, HY + 0.17, s.p.z + 0.006); m.rotation.z = -sd * 0.3; attach(m, sd < 0 ? 'earR' : 'earL');
   }
-  // bocca che si apre (lip sync): interno scuro, lingua, denti; scala con apertura, larghezza, arrotondamento
+  // BOCCHE (tavola di lip sync): ogni forma è un gruppo 2D appoggiato sul muso: contorno scuro, interno, denti,
+  // lingua. Il bordo alto segue la curva del sorriso. Con la bocca aperta il sorriso chiuso sparisce (un solo movimento).
   const mouthG = new THREE.Group();
-  { const s = surf(0, HY - 0.1); const n = s.n.clone().multiplyScalar(0.4).add(new THREE.Vector3(0, 0, 0.6)).normalize();
+  { const s = surf(0, HY - 0.098); const n = s.n.clone().multiplyScalar(0.4).add(new THREE.Vector3(0, 0, 0.6)).normalize();
     mouthG.position.copy(s.p).addScaledVector(n, 0.009); mouthG.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); }
-  const mouthIn = shapeMesh(ellipsePts(0, -0.5, 1, 0.5, 20), '#6e201c', 0, 1); mouthG.add(mouthIn);
-  const tongue = shapeMesh(ellipsePts(0, -0.78, 0.55, 0.22, 14), '#e9707a', 0.001, 1); mouthG.add(tongue);
-  const teeth = shapeMesh([[-0.7, -0.02], [0.7, -0.02], [0.6, -0.17], [-0.6, -0.17]], '#fff6ec', 0.002, 1); mouthG.add(teeth);
-  mouthG.visible = false; root.add(mouthG); attach(mouthG, 'head');
+  root.add(mouthG); attach(mouthG, 'head');
+  const MOUTHS = MOUTH_SHAPES;
+  const mouthSets = {};
+  for (const [name, P] of Object.entries(MOUTHS)) { const gq = buildMouth(P, shapeMesh); gq.visible = false; mouthG.add(gq); mouthSets[name] = gq; }
   // dita dei piedi
   for (const sd of [-1, 1]) for (const dx of [-0.04, 0, 0.04]) {
     const s = surf(sd * 0.16 + dx, 0.04, 0.4);
@@ -392,15 +392,28 @@ export function createWolfSDF(opts = {}) {
   // bandana (segue il petto)
   if (opts.bandana !== false) {
     const red = toon({ color: new THREE.Color('#c62a24') });
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 5, 14), red); ring.rotation.x = Math.PI / 2 - 0.15; ring.position.set(0, 0.85, -0.01); ring.scale.set(1, 0.85, 1); attach(ring, 'chest');
+    const INK = new THREE.MeshBasicMaterial({ color: new THREE.Color('#271D19'), side: THREE.BackSide });
+    const OL = 0.0065;                                              // circa 1 pixel del contorno del lupo
+    const hull = (m, bone) => {                                     // guscio scuro un filo più grande, visto solo dal retro
+      const gq = m.geometry.clone(); gq.computeBoundingBox();
+      const b = gq.boundingBox, c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3());
+      gq.translate(-c.x, -c.y, -c.z);
+      gq.scale((sz.x + 2 * OL / m.scale.x) / Math.max(sz.x, 1e-4), (sz.y + 2 * OL / m.scale.y) / Math.max(sz.y, 1e-4), (sz.z + 2 * OL / m.scale.z) / Math.max(sz.z, 1e-4));
+      gq.translate(c.x, c.y, c.z);
+      const h = new THREE.Mesh(gq, INK); h.position.copy(m.position); h.rotation.copy(m.rotation); h.scale.copy(m.scale);
+      h.castShadow = false; h.userData.noNormals = true; attach(h, bone); return h;
+    };
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 5, 14), red); ring.rotation.x = Math.PI / 2 - 0.15; ring.position.set(0, 0.85, -0.01); ring.scale.set(1, 0.85, 1);
+    { const h = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035 + OL, 5, 14), INK); h.rotation.copy(ring.rotation); h.position.copy(ring.position); h.scale.copy(ring.scale); h.userData.noNormals = true; attach(h, 'chest'); }
+    attach(ring, 'chest');
     const s = surf(0, 0.82, 0.4);
     const kz = s.p.z + 0.03;
     const flat = (pts, x, y, z, rz, d = 0.012) => {                 // pezzo di stoffa piatto con un po' di spessore
       const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b))), { depth: d, bevelEnabled: false });
-      const m = new THREE.Mesh(g, red); m.position.set(x, y, z); m.rotation.z = rz; attach(m, 'chest'); return m;
+      const m = new THREE.Mesh(g, red); m.position.set(x, y, z); m.rotation.z = rz; hull(m, 'chest'); attach(m, 'chest'); return m;
     };
     const knot = new THREE.Mesh(new THREE.IcosahedronGeometry(0.04, 1), red); knot.scale.set(1.15, 0.95, 0.6);
-    knot.position.set(0, 0.82, kz + 0.006); attach(knot, 'chest');
+    knot.position.set(0, 0.82, kz + 0.006); hull(knot, 'chest'); attach(knot, 'chest');
     for (const sd of [-1, 1]) {
       // ala corta verso l'esterno, un po' in su (come un fiocco)
       flat([[0, 0.025], [sd * 0.1, 0.05], [sd * 0.115, 0.0], [sd * 0.09, -0.035], [0, -0.025]], sd * 0.02, 0.825, kz - 0.012, 0);
@@ -419,6 +432,18 @@ export function createWolfSDF(opts = {}) {
       const t = j / N, y = 0.875 - 0.17 * t, hw = 0.155 * (1 - t) + 0.004;
       for (let i = 0; i <= N; i++) bp.push(...back(-hw + 2 * hw * i / N, y));
     }
+    { // bordo scuro del triangolo dietro: stessa stoffa un filo più grande, appena sotto
+      const op = [];
+      for (let j = 0; j <= N; j++) {
+        const t = j / N, y = 0.875 + OL - (0.17 + 2.4 * OL) * t, hw = (0.155 + OL) * (1 - t) + 0.004 + OL * 0.6;
+        for (let i = 0; i <= N; i++) { const q = back(-hw + 2 * hw * i / N, y); op.push(q[0], q[1], q[2] + 0.004 * Math.sign(q[2] - 0) * 0 - 0.0); }
+      }
+      const og = new THREE.BufferGeometry(); og.setAttribute('position', new THREE.Float32BufferAttribute(op, 3));
+      const oi = []; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1; oi.push(a, c, b, b, c, d); }
+      og.setIndex(oi);
+      const om = new THREE.Mesh(og, new THREE.MeshBasicMaterial({ color: new THREE.Color('#271D19'), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }));
+      om.userData.noNormals = true; attach(om, 'chest');
+    }
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
       const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1;
       bi.push(a, c, b, b, c, d);
@@ -433,17 +458,21 @@ export function createWolfSDF(opts = {}) {
   const pose = (P = {}) => { for (const n of names) { const r = P[n] || [0, 0, 0]; bones[n].rotation.set(r[0], r[1], r[2]); } };
   // espressione: jaw 0..1 (bocca aperta), width, round (O/U), brows [destro, sinistro] (-1 aggrottato .. 1 alzato),
   // lids [destro, sinistro] (0 aperto .. 1 chiuso), ears 0..1 (dritte)
-  const face = ({ jaw = 0, width = 1, round = 0, brows = [0, 0], lids = [0, 0], ears = 0 } = {}) => {
-    mouthG.visible = jaw > 0.04;
-    const w = 0.055 * width * (1 - 0.4 * round), hgt = 0.012 + 0.06 * jaw;
-    mouthG.scale.set(w, hgt, 1);
-    teeth.visible = jaw > 0.1 && round < 0.6; tongue.visible = jaw > 0.3;
+  // mouth: nome della forma (MOUTH_SHAPES); se manca si sceglie da jaw/width/round (compatibile col lip sync dal volume)
+  const face = ({ jaw = 0, width = 1, round = 0, brows = [0, 0], lids = [0, 0], ears = 0, mouth = null, open = null } = {}) => {
+    let name = mouth;
+    if (!name) name = jaw < 0.06 ? 'SMILE' : round > 0.5 ? (jaw > 0.5 ? 'O' : 'UW') : width > 1.15 ? 'CDG' : jaw > 0.6 ? 'AEI' : 'CDG';
+    const k = open === null ? (mouth ? 1 : Math.min(1, 0.45 + jaw)) : open;
+    const closed = name === 'SMILE' || name === 'BMP';
+    for (const [n, gq] of Object.entries(mouthSets)) { gq.visible = !closed && n === name; gq.scale.y = Math.max(0.2, k); }
+    smileM.visible = closed; midM.visible = closed;
+    smileM.scale.set(name === 'BMP' ? 0.72 : 1, 1, 1); midM.visible = closed && name !== 'BMP';
     for (const e of eyesR) {
       const i = e.sd < 0 ? 0 : 1, cl = Math.min(1, Math.max(0, lids[i]));
       e.lidPivot.visible = cl > 0.02; e.lidPivot.scale.y = Math.max(0.001, cl);
       e.lidEdge.visible = cl > 0.02; e.lidEdge.position.y = e.top - (e.top - e.bottom) * cl;
       const b = brows[i];
-      e.browG.position.y = 0.05 + 0.02 * b - 0.012 * cl; e.browG.rotation.z = e.sd * 0.18 * b;
+      e.browG.position.y = 0.04 + 0.022 * b - 0.012 * cl; e.browG.rotation.z = e.sd * 0.18 * b;
     }
     bones.earR.rotation.z = -0.25 * ears; bones.earL.rotation.z = 0.25 * ears;
   };
@@ -473,4 +502,57 @@ export function createWolfSDF(opts = {}) {
     lo.quaternion.copy(Qu.clone().invert().multiply(Qf));
   };
   return { root, sdf, surf, bones, pose, face, reach, triangles: pos.length / 9 };
+}
+
+// ---------------------------------------------------------------- forme della bocca (dalla tavola di lip sync)
+// w = mezza larghezza, h = apertura, round = 0 rettangolo morbido .. 1 ovale, top = quanto salgono gli angoli del
+// labbro superiore (sorriso), teethT/teethB = denti sopra/sotto, tongue = lingua (0..1), tongueUp = lingua in alto (L),
+// tongueOut = lingua tra i denti (TH). Unità in metri sul muso del lupo.
+export const MOUTH_SHAPES = {
+  AEI:  { w: 0.075, h: 0.05,  round: 0.2, top: 0.012, teethT: 0.011, teethB: 0,     tongue: 0.6 },
+  O:    { w: 0.04,  h: 0.055, round: 1,   top: 0.0,   teethT: 0.007, teethB: 0,     tongue: 0.5 },
+  CDG:  { w: 0.075, h: 0.024, round: 0.1, top: 0.012, teethT: 0.009, teethB: 0.008, tongue: 0 },
+  TH:   { w: 0.07,  h: 0.018, round: 0.2, top: 0.01,  teethT: 0.006, teethB: 0,     tongue: 0, tongueOut: true },
+  L:    { w: 0.07,  h: 0.04,  round: 0.3, top: 0.01,  teethT: 0.009, teethB: 0,     tongue: 0, tongueUp: true },
+  FV:   { w: 0.065, h: 0.014, round: 0.0, top: 0.008, teethT: 0.011, teethB: 0,     tongue: 0 },
+  QW:   { w: 0.075, h: 0.045, round: 0.5, top: 0.006, teethT: 0.01,  teethB: 0.007, tongue: 0.6 },
+  UW:   { w: 0.032, h: 0.04,  round: 1,   top: 0.0,   teethT: 0.006, teethB: 0,     tongue: 0.5 },
+  CH:   { w: 0.07,  h: 0.028, round: 0.1, top: 0.01,  teethT: 0.014, teethB: 0.014, tongue: 0 },
+  S:    { w: 0.06,  h: 0.018, round: 0.0, top: 0.008, teethT: 0.009, teethB: 0.009, tongue: 0 },
+  R:    { w: 0.07,  h: 0.03,  round: 0.4, top: 0.012, teethT: 0.009, teethB: 0,     tongue: 0.5 },
+  SHOUT:{ w: 0.085, h: 0.075, round: 0.45,top: 0.016, teethT: 0.012, teethB: 0.009, tongue: 0.7 },
+};
+
+function buildMouth(P, shapeMesh) {
+  const g = new THREE.Group();
+  const N = 24, up = [], lo = [];
+  const topY = x => P.top * (x / P.w) ** 2 - 0.004;                         // labbro superiore (curva del sorriso)
+  const ex = 2 + 6 * (1 - P.round);                                         // ovale -> rettangolo morbido
+  const botY = x => topY(x) - P.h * Math.pow(Math.max(0, 1 - Math.abs(x / P.w) ** ex), 1 / ex) - 0.002;
+  for (let i = 0; i <= N; i++) { const x = -P.w + 2 * P.w * i / N; up.push([x, topY(x)]); lo.push([x, botY(x)]); }
+  const poly = [...lo, ...up.reverse()];
+  const OL = 0.007;
+  const grow = poly.map(([x, y]) => { const cy = topY(0) - P.h / 2; const k = 1 + OL / P.w; return [x * k, cy + (y - cy) * (1 + OL / (P.h / 2 + 0.003))]; });
+  g.add(shapeMesh(grow, '#271D19', 0.0, 1));
+  g.add(shapeMesh(poly, '#5c1f2e', 0.001, 1));
+  const band = (h0, h1, fromTop) => {                                       // striscia di denti che segue il bordo
+    const a = [], b = [];
+    for (let i = 0; i <= N; i++) {
+      const x = -P.w * 0.92 + 1.84 * P.w * i / N, yt = topY(x), yb = botY(x), d = yt - yb;
+      if (fromTop) { a.push([x, yt - 0.0005]); b.push([x, yt - Math.min(h0, d * 0.6)]); }
+      else { a.push([x, yb + Math.min(h0, d * 0.6)]); b.push([x, yb + 0.0005]); }
+    }
+    return [...a, ...b.reverse()];
+  };
+  if (P.tongue > 0) {
+    const tw = P.w * 0.55 * Math.min(1, 0.6 + P.tongue * 0.5), th = P.h * 0.32 * P.tongue + 0.006;
+    const cy = botY(0) + th * 0.6;
+    const pts = ellipsePts(0, cy, tw, th, 18).filter(([x, y]) => y < topY(x) - P.teethT - 0.001 && y > botY(x) + 0.0008);
+    if (pts.length > 4) g.add(shapeMesh(pts, '#e9707a', 0.002, 1));
+  }
+  if (P.tongueUp) g.add(shapeMesh(ellipsePts(0, topY(0) - P.teethT - 0.008, P.w * 0.35, 0.009, 14), '#e9707a', 0.0025, 1));
+  if (P.teethT > 0) g.add(shapeMesh(band(P.teethT, 0, true), '#fff6ec', 0.003, 1));
+  if (P.teethB > 0) g.add(shapeMesh(band(P.teethB, 0, false), '#fff6ec', 0.003, 1));
+  if (P.tongueOut) g.add(shapeMesh(ellipsePts(0, topY(0) - P.teethT - 0.006, P.w * 0.45, 0.01, 14), '#e9707a', 0.004, 1));
+  return g;
 }
