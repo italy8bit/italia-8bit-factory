@@ -251,3 +251,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Modalità "funzionamento" della moka (`world3d.isolate` = [{t0, t1, bg, cam}] in `world/places/coffee.js`): sfondo
   uniforme, resta solo la moka sulla fiamma, gusci IN SEZIONE (metà posteriore + bordo del taglio), acqua e caffè
   tagliati con la faccia piatta, caffè macinato nel filtro. Fotogramma di prova: `output/moka_funzionamento.png`.
+
+### Video 3D: `videos/beer_mountain.json` (lupo gangster al bar di montagna, 5 s, loop)
+- Luogo `world/places/mountain_bar.js`: terrazza di legno, fiume con schiuma che scorre, abeti, montagne innevate,
+  chalet, ombrelloni, clienti seduti, cameriere, passanti; amica a blocchi con IK a due ossa (`aimArm`), boccale in mano.
+- Lupo `createWolfSDF({outfit: 'gangster'})`: gilet scuro, camicia, cravatta sottile, fedora con nastro rosso (niente bandana).
+- Dialogo a due voci: `tools/voice_kokoro.py` accetta `voice`/`who` per battuta (im_nicola lupo, if_sara amica);
+  `voice_from_layout` crea una bocca per chi parla (`mouth_env` lupo, `mouth_env_b` l'altro). Voci in `audio/voice/beer/`.
+- `"hud": false` nel JSON del video toglie l'HUD. Loop 0 pixel (tutto in `tau`, anche lo scatto di camera).
+- QA: BPM non rilevato (voce e risata coprono il battito, come nel video del caffè), movimento 5,1.

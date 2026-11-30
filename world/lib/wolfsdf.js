@@ -152,7 +152,7 @@ export function surfaceNets(sdf, bmin, bmax, h) {
 
 // ---------------------------------------------------------------- colore per faccia (pelo, crema, zampe)
 const COL = { fur: '#865236', light: '#B38459', cream: '#F6D7A3' };
-function faceColor(tag, x, y, z) {
+function faceColor(tag, x, y, z, outfit = 'base') {
   const HY = 1.08;
   let c = COL.fur;
   if (tag === 'ctuft' || tag === 'snout' || tag === 'foot') c = COL.cream;
@@ -163,6 +163,13 @@ function faceColor(tag, x, y, z) {
   if ((tag === 'cheek' || tag === 'head') && z > 0.03 && y < HY - 0.035 + 0.04 * (Math.abs(x) / 0.25) ** 2 && Math.abs(x) < 0.25) c = COL.cream;
   if ((tag === 'belly' || tag === 'body') && z > 0.05 && Math.abs(x) < 0.1 + 0.04 * Math.sin(Math.min(1, Math.max(0, (y - 0.28) / 0.55)) * Math.PI) && y > 0.28 && y < 0.86) c = COL.cream;
   if (tag === 'paw') c = COL.light;
+  if (outfit === 'gangster' && (tag === 'belly' || tag === 'body') && y > 0.3 && y < 0.88) {
+    // gilet antracite chiuso, camicia bianca nello scollo a V, bottoni (sobrio: niente giacca)
+    const v = Math.abs(x) < 0.075 * Math.max(0, (y - 0.62) / 0.26) && z > 0.0;
+    c = v ? '#fff6ec' : '#2e2a30';
+    if (!v && z > 0.12 && Math.abs(x) < 0.012 && (Math.round(y * 30) % 3 === 0)) c = '#aba1ac';
+    if (y < 0.36) c = '#3a3440';                                 // pantaloni (fascia bassa)
+  }
   return new THREE.Color(c);
 }
 
@@ -287,7 +294,7 @@ export function createWolfSDF(opts = {}) {
     const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
     const gr = g(cx, cy, cz);
     if (n[0] * gr[0] + n[1] * gr[1] + n[2] * gr[2] < 0) [b, c] = [c, b];
-    const fc = faceColor(sdf(cx, cy, cz)[1], cx, cy, cz);
+    const fc = faceColor(sdf(cx, cy, cz)[1], cx, cy, cz, opts.outfit || 'base');
     for (const vv of [a, b, c]) {
       pos.push(...vv); col.push(fc.r, fc.g, fc.b);
       const w = weightsAt(vv);
@@ -390,7 +397,24 @@ export function createWolfSDF(opts = {}) {
     attach(m, sd < 0 ? 'footR' : 'footL');
   }
   // bandana (segue il petto)
-  if (opts.bandana !== false) {
+  if (opts.outfit === 'gangster') {
+    // fedora scura con fascia rossa, un po' inclinata, tra le orecchie; cravatta sottile nera
+    const hat = new THREE.Group(); hat.position.set(0.02, HY + 0.2, -0.01); hat.rotation.set(-0.12, 0, -0.12);
+    const black = toon({ color: new THREE.Color('#1c1512') });
+    const INK = new THREE.MeshBasicMaterial({ color: new THREE.Color('#271D19'), side: THREE.BackSide });
+    const part = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y; hat.add(o);
+      const h = new THREE.Mesh(geo, INK); h.position.y = y; h.scale.setScalar(1.06); h.userData.noNormals = true; hat.add(h); return o; };
+    part(new THREE.CylinderGeometry(0.29, 0.29, 0.02, 16), black, 0);
+    part(new THREE.CylinderGeometry(0.135, 0.16, 0.15, 10), black, 0.08);
+    part(new THREE.CylinderGeometry(0.163, 0.163, 0.035, 10), toon({ color: new THREE.Color('#9a1e1a') }), 0.025);
+    const dent = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.18), new THREE.MeshBasicMaterial({ color: new THREE.Color('#3a3440') })); dent.position.y = 0.155; hat.add(dent);
+    attach(hat, 'head');
+    const s0 = surf(0, 0.8, 0.4);
+    const tie = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.24, 0.012), black);
+    tie.position.set(0, 0.7, s0.p.z + 0.018); tie.rotation.x = -0.12; attach(tie, 'chest');
+    const knot = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.035, 0.02), black); knot.position.set(0, 0.825, s0.p.z + 0.02); attach(knot, 'chest');
+  }
+  if (opts.bandana !== false && opts.outfit !== 'gangster') {
     const red = toon({ color: new THREE.Color('#c62a24') });
     const INK = new THREE.MeshBasicMaterial({ color: new THREE.Color('#271D19'), side: THREE.BackSide });
     const OL = 0.0065;                                              // circa 1 pixel del contorno del lupo

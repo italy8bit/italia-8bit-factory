@@ -119,6 +119,10 @@ def render(spec: dict, out_dir: Path) -> Path:
     if spec["world3d"].get("voice_layout"):              # voce vera montata a tempo (es. Kokoro): bocca dal volume
         voice, lines, env = voice_from_layout(spec["world3d"]["voice_layout"], total)
         ws["voice"], ws["mouth_env"] = lines, env
+        envs = getattr(voice_from_layout, "envs", {})
+        if len(envs) > 1:                                  # dialogo: bocca del lupo e bocca dell'altro personaggio
+            ws["mouth_env"] = envs.get("wolf", env)
+            ws["mouth_env_b"] = next(v for k, v in envs.items() if k != "wolf")
         voice_file = "kokoro"
     else:
         voice = synth.load_wav(voice_file, total) if voice_file else (synth.chip_voice(lines, total) if lines else None)
@@ -213,9 +217,11 @@ def voice_from_layout(layout_path: str, total: float):
     from engine.audio import synth
     SR = synth.SR
     d = Path(layout_path).parent
-    files = {x["id"]: x["file"] for x in _json.loads((d / "lines.json").read_text())}
+    meta = {x["id"]: x for x in _json.loads((d / "lines.json").read_text())}
+    files = {k: v["file"] for k, v in meta.items()}
     lay = _json.loads(Path(layout_path).read_text())
     buf = np.zeros((int(total * SR), 2))
+    who_buf: dict = {}                                          # una traccia per chi parla (bocche separate)
     beeps, lines = [], []
     for ln in lay:
         raw = _sp.run(["ffmpeg", "-v", "error", "-i", str(d / files[ln["id"]]), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
@@ -223,21 +229,29 @@ def voice_from_layout(layout_path: str, total: float):
         x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
         x = x * float(ln.get("gain", 1.0))
         i0 = int(ln["t0"] * SR); n = min(len(x), len(buf) - i0)
+        who = ln.get("who", meta[ln["id"]].get("who", "wolf"))
         if n > 0:
             buf[i0:i0 + n] += x[:n]
+            who_buf.setdefault(who, np.zeros_like(buf))[i0:i0 + n] += x[:n]
         for a, b in ln.get("beeps", []):
             beeps.append((ln["t0"] + a, ln["t0"] + b))
         txt = _re.sub(r"\{/?beep\}|\*|\(pausa( lunga)?\)|\[[^\]]*\]", "", ln["text"]).strip()
-        lines.append({"t0": ln["t0"], "t1": ln["t0"] + n / SR, "text": txt})
+        lines.append({"t0": ln["t0"], "t1": ln["t0"] + n / SR, "text": txt, "who": who})
     speech = np.abs(buf).max(axis=1) > 0.01
     rms = np.sqrt((buf[speech] ** 2).mean()) if speech.any() else 1.0
     buf *= 10 ** (-16 / 20) / rms                              # voce a -16 dB RMS mentre parla
     # bocca: volume per fotogramma (finestra di 2 fotogrammi), normalizzato e con un po' di compressione
     hop = SR // FPS
     nfr = int(total * FPS)
-    e = np.array([np.sqrt((buf[max(0, i * hop - hop // 2): i * hop + hop + hop // 2] ** 2).mean()) for i in range(nfr)])
-    env = np.clip(e / (np.percentile(e[e > 1e-4], 90) + 1e-9), 0, 1) ** 0.7 if (e > 1e-4).any() else e
-    env[e < 0.004] = 0
+    gain = 10 ** (-16 / 20) / rms
+
+    def mouth(b):
+        e = np.array([np.sqrt((b[max(0, i * hop - hop // 2): i * hop + hop + hop // 2] ** 2).mean()) for i in range(nfr)])
+        v = np.clip(e / (np.percentile(e[e > 1e-4], 90) + 1e-9), 0, 1) ** 0.7 if (e > 1e-4).any() else e
+        v[e < 0.004] = 0
+        return v
+    env = mouth(buf)
+    voice_from_layout.envs = {w: [round(float(v), 3) for v in mouth(b * gain)] for w, b in who_buf.items()}
     for a, b in beeps:                                          # beep chiptune sopra la parolaccia
         i0, i1 = int(a * SR), int(b * SR)
         buf[i0:i1] = 0
