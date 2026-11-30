@@ -14,14 +14,16 @@ from pathlib import Path
 VOICE_DIR = Path("audio/voice/coffee_talk")
 SECTION_START = {"L04": "LEAD", "L08": "BODY 1", "L16": "OPEN LOOP 1", "L19": "BODY 2", "L26": "OPEN LOOP 2", "L28": "BODY 3"}
 # pause DOPO ogni battuta (secondi): lunghe dopo le battute forti (tempi comici), corte nelle frasi spezzate
-GAP = {"L01": 0.35, "L02": 0.6, "L03": 1.2, "L04": 0.5, "L05": 0.0, "L06": 0.4, "L07": 1.0, "L08": 0.6, "L09": 0.35,
+GAP = {"L01": 0.35, "L02": 0.6, "L03": 1.2, "L04": 3.0, "L05": 0.0, "L06": 0.4, "L07": 1.0, "L08": 0.6, "L09": 0.35,
        "L10": 0.35, "L11": 0.9, "L12": 1.3, "L13": 0.7, "L14": 0.6, "L15": 1.1, "L16": 0.35, "L17": 0.5, "L18": 1.1,
        "L19": 0.6, "L20": 1.0, "L21": 0.5, "L22": 1.5, "L23": 0.6, "L24": 0.5, "L25": 1.4, "L26": 0.5, "L27": 1.1,
        "L28": 0.6, "L29": 1.3, "L30": 0.4, "L31": 0.3, "L32": 0.9, "L33": 0.3, "L34": 0.7, "L35": 0.8, "L36": 0.6,
        "L37": 0.0, "L38": 0.8, "L39": 0.6, "L40": 1.2, "L41": 0.0}
 
 meta = json.loads((VOICE_DIR / "lines.json").read_text())
-t, lay = 0.6, []
+# l'inizio è solo il titolo: le battute "STOP... Nobody has to get hurt" non ci sono più
+meta = [x for x in meta if x["id"] not in ("L01", "L02", "L03")]
+t, lay = 4.5, []
 WH0 = WH1 = CS = None
 for x in meta:
     lid = x["id"]
@@ -70,9 +72,10 @@ bounds = [("HOOK", 0.0), ("LEAD", T["L04"]), ("BODY 1", T["L08"]), ("OPEN LOOP 1
 bounds = [(n, round(b * 30) / 30) for n, b in bounds]
 
 EV = [
-    {"t": 0.9, "type": "title", "dur": 4.6, "text": "HOW|ITALIANS|MAKE|*COFFEE*", "y": 70, "sound": "title"},
+    {"t": 0.9, "type": "title", "dur": 4.6, "text": "HOW|ITALIANS|DRINK|*COFFEE*", "y": 70, "sound": "title"},
     {"t": 0.6, "type": "rings", "dur": 2.5, "at": "cup"},
-    {"t": E["L03"] + 0.1, "type": "sfx", "sound": "scratch"},
+    {"t": E["L04"] + 1.3, "type": "sfx", "sound": "sip"},
+    {"t": E["L04"] + 2.4, "type": "sfx", "sound": "clink"},
     {"t": WH0, "type": "sfx", "sound": "whoosh"},
     {"t": T["L06"], "type": "sfx", "sound": "choir"},
     {"t": T["L06"] + 0.5, "type": "banner", "dur": 3.0, "text": "THE *MOKA*"},
@@ -150,8 +153,9 @@ FACE_CAM = -0.2
 A = []
 def act(t0, t1, **k): A.append({"t0": round(t0, 3), "t1": round(t1, 3), **k})
 # HOOK sul balcone
-act(T["L02"], E["L02"] + 0.3, hand={"side": -1, "at": [-0.26, 0.92, 0.42]}, face={"brows": [1, 0.2]})
-act(T["L03"], E["L03"] + 0.4, head=[0.15, 0.1, -0.12], face={"brows": [-0.7, -0.7], "lids": [0.35, 0.35]})
+# il sorso tra "coffee is not a drink" e "it's a religion": prende la tazzina, beve a occhi chiusi, la riappoggia
+act(E["L04"] + 0.15, E["L04"] + 2.45, sip=1, ramp=0.5)
+act(E["L04"] + 0.9, E["L04"] + 1.8, face={"lids": [1, 1], "brows": [0.6, 0.6]}, head=[-0.12, 0, 0.05])
 act(T["L04"], T["L04"] + 1.8, head=[0.05, 0.25, 0.1])
 act(T["L05"] - 0.1, T["L05"] + 1.4, hand={"side": 1, "at": [0.32, 0.92, 0.36]}, face={"brows": [0.6, 0.6]})
 act(T["L05"] + 2.0, E["L05"] + 0.3, hand={"side": -1, "at": [-0.12, 1.25, 0.3]}, head=[-0.2, 0, 0])
@@ -201,7 +205,7 @@ K = lambda t, e, g, mm, **k: {"t": round(t, 3), "eye": e, "target": g, "mm": mm,
 WOLF_K = [0.72, 1.12, -1.78]
 cam = [
     K(0.0, [3.2, 1.24, 0.45], [3.26, 0.99, -1.7], 36), K(1.0, [3.2, 1.22, 0.25], [3.26, 0.98, -1.7], 38),
-    K(E["L03"], [3.17, 1.2, 0.08], [3.26, 1.02, -1.7], 44), K(WH0, [3.2, 1.18, -0.05], [3.26, 0.98, -1.7], 44),
+    K(T["L04"], [3.17, 1.2, 0.08], [3.26, 1.02, -1.7], 44), K(WH0, [3.2, 1.18, -0.05], [3.26, 0.98, -1.7], 44),
     K(WH1, [0.5, 1.45, 0.9], [0.45, 1.12, -2.1], 30, ease="inOutWhip"),
     K(WH1 + 1.0, [0.48, 1.42, 0.6], [0.5, 1.2, -2.0], 32), K(C8 - 0.3, [0.48, 1.4, 0.55], [0.55, 1.25, -1.95], 36),
     K(C8 - 0.034, [0.48, 1.4, 0.55], [0.55, 1.25, -1.95], 36),
@@ -236,9 +240,9 @@ spec = {
     "name": "how_italians_make_coffee_talk", "title": "How Italians make coffee (talking)", "lang": "en", "subtitles": "en",
     "handle": "@8bititaly", "bpm": 120, "contact_every": 2.0,
     "caption": "How Italians make coffee at home ☕ Moka or espresso machine? Wrong answers only 👇 #coffee #moka #italy #8bititaly",
-    "mix": {"style": "italian", "plan": plan, "music": 0.6, "fx": 0.38, "voice": 2.0, "duck": 0.22},
+    "mix": {"style": "italian", "plan": plan, "music": 0.42, "fx": 0.38, "voice": 2.0, "duck": 0.62, "duck_fade": 0.5, "duck_merge": 2.0},
     "world3d": {
-        "place": "coffee", "width": 270, "height": 480, "loop_period": 8, "beat_kick": 1.9,
+        "place": "coffee", "width": 270, "height": 480, "loop_period": 8, "beat_kick": 0.5, "beat_roll": 2.2,
         "voice_layout": str(VOICE_DIR / "layout.json"),
         "timemap": timemap, "acting": A, "camera": cam, "glow": GLOW,
         "isolate": [{"t0": B0, "t1": B0 + 5.0, "style": "blueprint", "fade": 0.5}],
@@ -248,8 +252,7 @@ spec = {
                   {"t": s0 + 4.0, "speed": 0.5}, {"t": s0 + 4.5, "speed": 1}],
         "punch": [0.62, WH1, C8, T["L06"], T["L23"], E["L27"] + 0.05, T["L33"], T["L37"] + 1.4, CS + 1.75],
         "whips": [[WH0, WH1]],
-        "music_stops": [[T["L01"] - 0.05, T["L01"] + 0.7, 0.05], [E["L22"], T["L23"], 0.0], [T["L37"] + 1.3, T["L37"] + 2.8, 0.05],
-                        [E["L03"], E["L03"] + 0.8, 0.1], [E["L25"], E["L25"] + 1.0, 0.15]],
+        "music_stops": [[E["L22"], T["L23"], 0.0], [T["L37"] + 1.3, T["L37"] + 2.8, 0.05], [E["L25"], E["L25"] + 1.0, 0.15]],
         "anchors": ["cup", "moka", "boiler", "filter", "top", "jar", "flame", "wolfHead", "sugar"],
     },
     "scenes": scenes,

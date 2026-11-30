@@ -1,296 +1,272 @@
 [
  {
-  "id": "L01",
-  "t0": 0.6,
-  "t1": 1.191,
-  "text": "STOP!",
-  "beeps": [],
-  "gain": 1.25
- },
- {
-  "id": "L02",
-  "t0": 1.541,
-  "t1": 4.297,
-  "text": "Put down the capsule. (pausa) Slowly.",
-  "beeps": [],
-  "gain": 1.0
- },
- {
-  "id": "L03",
-  "t0": 4.897,
-  "t1": 6.887,
-  "text": "Nobody has to get hurt.",
-  "beeps": [],
-  "gain": 0.75
- },
- {
   "id": "L04",
-  "t0": 8.5,
-  "t1": 10.61,
+  "t0": 5.0,
+  "t1": 7.11,
   "text": "In Italy, coffee is not a drink.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L05",
-  "t0": 11.11,
-  "t1": 15.204,
+  "t0": 10.11,
+  "t1": 14.204,
   "text": "It's a religion. (pausa) And today... you go to church.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L06",
-  "t0": 16.404,
-  "t1": 17.896,
+  "t0": 15.404,
+  "t1": 16.896,
   "text": "*Ecco!* The moka.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L07",
-  "t0": 18.296,
-  "t1": 20.211,
+  "t0": 17.296,
+  "t1": 19.211,
   "text": "Older than my nonna's secrets.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L08",
-  "t0": 21.5,
-  "t1": 23.997,
+  "t0": 20.5,
+  "t1": 22.997,
   "text": "Three pieces. Like every Italian family.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L09",
-  "t0": 24.597,
-  "t1": 26.437,
+  "t0": 23.597,
+  "t1": 25.437,
   "text": "The bottom does all the work...",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L10",
-  "t0": 26.787,
-  "t1": 28.927,
+  "t0": 25.787,
+  "t1": 27.927,
   "text": "The middle filters all the drama...",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L11",
-  "t0": 29.277,
-  "t1": 31.099,
+  "t0": 28.277,
+  "t1": 30.099,
   "text": "and the top takes all the credit.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L12",
-  "t0": 31.999,
-  "t1": 34.943,
+  "t0": 30.999,
+  "t1": 33.943,
   "text": "(pausa) Like my uncle Franco. *Ciao, zio!*",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L13",
-  "t0": 36.243,
-  "t1": 38.594,
+  "t0": 35.243,
+  "t1": 37.594,
   "text": "Water. Up to the valve. Not one drop more.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L14",
-  "t0": 39.294,
-  "t1": 41.776,
+  "t0": 38.294,
+  "t1": 40.776,
   "text": "Over the valve, in Naples, is a crime.",
   "beeps": [],
   "gain": 0.72
  },
  {
   "id": "L15",
-  "t0": 42.376,
-  "t1": 44.165,
+  "t0": 41.376,
+  "t1": 43.165,
   "text": "Seriously. They have a hotline.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L16",
-  "t0": 45.5,
-  "t1": 47.159,
+  "t0": 44.5,
+  "t1": 46.159,
   "text": "But the real mistake...",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L17",
-  "t0": 47.509,
-  "t1": 49.904,
+  "t0": 46.509,
+  "t1": 48.904,
   "text": "the one that makes Italians cry...",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L18",
-  "t0": 50.404,
-  "t1": 53.142,
+  "t0": 49.404,
+  "t1": 52.142,
   "text": "is coming. Stay. (pausa) I see you.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L19",
-  "t0": 54.5,
-  "t1": 56.521,
+  "t0": 53.5,
+  "t1": 55.521,
   "text": "Ground coffee. Make a little mountain.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L20",
-  "t0": 57.121,
-  "t1": 59.017,
+  "t0": 56.121,
+  "t1": 58.017,
   "text": "Like the Alps. But you can eat it.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L21",
-  "t0": 60.017,
-  "t1": 63.487,
+  "t0": 59.017,
+  "t1": 62.487,
   "text": "Level it, gently... like a nonna making a bed.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L22",
-  "t0": 63.987,
-  "t1": 65.07,
+  "t0": 62.987,
+  "t1": 64.07,
   "text": "And now...",
   "beeps": [],
   "gain": 0.9
  },
  {
   "id": "L23",
-  "t0": 66.57,
-  "t1": 68.632,
+  "t0": 65.57,
+  "t1": 67.632,
   "text": "you don't press it! *Mamma mia!*",
   "beeps": [],
   "gain": 1.2
  },
  {
   "id": "L24",
-  "t0": 69.232,
-  "t1": 71.413,
+  "t0": 68.232,
+  "t1": 70.413,
   "text": "You press it, the coffee cannot breathe.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L25",
-  "t0": 71.913,
-  "t1": 75.925,
+  "t0": 70.913,
+  "t1": 74.925,
   "text": "In Italy we press only two things: garlic... and the referee.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L26",
-  "t0": 77.5,
-  "t1": 79.659,
+  "t0": 76.5,
+  "t1": 78.659,
   "text": "Next part: ninety percent of you fail.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L27",
-  "t0": 80.159,
-  "t1": 82.045,
+  "t0": 79.159,
+  "t1": 81.045,
   "text": "Yes. You. With the big flame.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L28",
-  "t0": 83.5,
-  "t1": 84.611,
+  "t0": 82.5,
+  "t1": 83.611,
   "text": "Low flame. Low!",
   "beeps": [],
   "gain": 1.2
  },
  {
   "id": "L29",
-  "t0": 85.211,
-  "t1": 89.439,
+  "t0": 84.211,
+  "t1": 88.439,
   "text": "Italians are never in a hurry... (pausa) except when parking.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L30",
-  "t0": 90.739,
-  "t1": 93.154,
+  "t0": 89.739,
+  "t1": 92.154,
   "text": "The moka is like the Italian government.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L31",
-  "t0": 93.554,
-  "t1": 95.471,
+  "t0": 92.554,
+  "t1": 94.471,
   "text": "Slow, slow, slow...",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L32",
-  "t0": 95.771,
-  "t1": 97.759,
+  "t0": 94.771,
+  "t1": 96.759,
   "text": "but eventually, something comes out.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L33",
-  "t0": 98.659,
-  "t1": 100.007,
+  "t0": 97.659,
+  "t1": 99.007,
   "text": "You hear? She is singing!",
   "beeps": [],
   "gain": 1.1
  },
  {
   "id": "L34",
-  "t0": 100.307,
-  "t1": 102.548,
+  "t0": 99.307,
+  "t1": 101.548,
   "text": "Turn it off now, before she starts the opera!",
   "beeps": [],
   "gain": 1.15
  },
  {
   "id": "L35",
-  "t0": 103.248,
-  "t1": 105.476,
+  "t0": 102.248,
+  "t1": 104.476,
   "text": "Small cup. Is espresso, not a bucket.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L36",
-  "t0": 106.276,
-  "t1": 109.409,
+  "t0": 105.276,
+  "t1": 108.409,
   "text": "A little sugar... and no milk after eleven.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L37",
-  "t0": 110.009,
-  "t1": 115.125,
+  "t0": 109.009,
+  "t1": 114.125,
   "text": "Cappuccino after lunch? {beep}*Cazzo!*{/beep} (pausa) I mean... *che peccato.*",
   "beeps": [
    [
@@ -302,32 +278,32 @@
  },
  {
   "id": "L38",
-  "t0": 118.25,
-  "t1": 121.967,
+  "t0": 117.25,
+  "t1": 120.967,
   "text": "Ahh... (pausa) *perfetto.* *Evviva!*",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L39",
-  "t0": 122.767,
-  "t1": 125.066,
+  "t0": 121.767,
+  "t1": 124.066,
   "text": "Moka or machine? Tell me in the comments.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L40",
-  "t0": 125.666,
-  "t1": 128.967,
+  "t0": 124.666,
+  "t1": 127.967,
   "text": "Wrong answers only... especially from France.",
   "beeps": [],
   "gain": 1.0
  },
  {
   "id": "L41",
-  "t0": 130.167,
-  "t1": 133.228,
+  "t0": 129.167,
+  "t1": 132.228,
   "text": "Follow for more rules you are breaking. *Ciao ciao!*",
   "beeps": [],
   "gain": 1.0

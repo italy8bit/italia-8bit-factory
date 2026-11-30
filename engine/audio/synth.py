@@ -521,7 +521,16 @@ def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.
     Livelli e stile della musica da MIX (impostati dal video). Restituisce stereo float -1..1."""
     mus = music_italian(duration, MIX["plan"]) if MIX["style"] == "italian" else music(duration)
     if duck:
-        mus *= duck_env(duration, duck, MIX["duck"])[: mus.shape[0], None]
+        # le battute vicine (pausa < duck_merge s) diventano un solo tratto: la musica non "pompa" tra una frase e l'altra
+        spans = sorted([tuple(x) for x in duck if len(x) == 2])
+        merged = []
+        for a0, b0 in spans:
+            if merged and a0 - merged[-1][1] < MIX.get("duck_merge", 0.0):
+                merged[-1] = (merged[-1][0], max(merged[-1][1], b0))
+            else:
+                merged.append((a0, b0))
+        merged += [tuple(x) for x in duck if len(x) > 2]                    # stop della musica: restano come sono
+        mus *= duck_env(duration, merged, MIX["duck"], MIX.get("duck_fade", 0.08))[: mus.shape[0], None]
     slow_spans = []
     for t, kind in cues:
         if kind == "tapestop":

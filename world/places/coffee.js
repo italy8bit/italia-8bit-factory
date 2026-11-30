@@ -822,11 +822,20 @@ export async function create(spec, { THREE: _T, W, H }) {
 
     // --- tazzina
     cupG.position.set(...cupPose(t, wolf));
+    let sipW = 0, sipK = 0;
+    for (const [a, w] of acts(tAbs, 'sip')) {
+      sipW = Math.max(sipW, w);
+      const mid = (a.t0 + a.t1) / 2, half = (a.t1 - a.t0) / 2;
+      sipK = Math.max(sipK, sstep(1 - Math.abs(tAbs - mid) / half) * 1.0);
+      const m = V(wolf.localToWorld([-0.06, 0.96, 0.38]));
+      cupG.position.lerp(m, sstep(Math.min(1, w * 1.2)) * Math.min(1, sipK * 1.6));
+    }
     cupG.rotation.set(0, t > 26.3 && t < 29.5 ? wry : 0, 0);
     const fill = cupFill(t);
     cupCoffee.visible = fill > 0.05; crema.visible = fill > 0.9;
     cupCoffee.position.y = 0.03 + 0.045 * fill;
     cupBody.rotation.x = (t > 28.35 && t < 28.75) ? -0.5 : 0;
+    if (sipK > 0) cupBody.rotation.x = -0.6 * sstep((sipK - 0.55) / 0.45);
     const hot = fill > 0.9;
     cupSteam.visible = hot;
     cupBody.updateMatrixWorld(true);
@@ -873,6 +882,11 @@ export async function create(spec, { THREE: _T, W, H }) {
     for (let i = 0; i < 2; i++) {
       let [p, kind] = handAt(handTracks[i], t);
       const sd = i === 0 ? -1 : 1;
+      if (sd === -1 && sipW > 0) {                          // la zampa destra tiene la tazzina durante il sorso
+        cupBody.updateMatrixWorld(true);
+        const q = cupBody.localToWorld(new THREE.Vector3(0.06, 0.04, 0)).toArray();
+        p = p.map((v, j) => v + (q[j] - v) * sipW);
+      }
       for (const [a, w] of acts(tAbs, 'hand')) {
         const h = a.hand; if (h.side !== sd) continue;
         const at = [...(h.at || h.world)], ph = tAbs * Math.PI * 2;
@@ -926,7 +940,12 @@ export async function create(spec, { THREE: _T, W, H }) {
     const TT = spec.loopT || 30, w0 = 2 * Math.PI / TT;     // deriva periodica: identica a inizio e fine del loop
     const drift = [0.006 * Math.sin(tAbs * w0 * 4), 0.004 * Math.sin(tAbs * w0 * 6 + 1), 0];
     camera.position.set(c.eye[0] + drift[0], c.eye[1] + drift[1], c.eye[2]);
-    camera.up.set(Math.sin(c.roll), Math.cos(c.roll), 0);
+    // rollio sul battito: un battito ruota a destra e torna, il successivo a sinistra e torna (morbido, 0 sul battito)
+    const ROLL = (spec.beat_roll || 0) * Math.PI / 180;
+    const bIdx = Math.floor(tAbs / 0.5 + 1e-6), bph2 = tAbs / 0.5 - bIdx;
+    const rollK = ROLL * (bIdx % 2 ? -1 : 1) * Math.sin(Math.PI * bph2) ** 2;
+    const rr = c.roll + rollK;
+    camera.up.set(Math.sin(rr), Math.cos(rr), 0);
     camera.lookAt(c.target[0] + drift[0] * 0.5, c.target[1], c.target[2]);
     camera.fov = 2 * Math.atan(18 / c.mm) * 180 / Math.PI - fovKick;
     camera.updateProjectionMatrix();
