@@ -1,12 +1,12 @@
 CONTROLLO QUALITÀ 4D: how_italians_make_coffee_talk.mp4
 
-  OK    movimento medio 7.62 (obiettivo 5.5-10.0, riferimento 7,9)
+  OK    movimento medio 6.67 (obiettivo 5.5-10.0, riferimento 7,9)
   OK    fotogrammi fermi 0.0% (obiettivo < 1.0%)
-  OK    tagli netti 8 in 134.0 s (massimo 26)
-  NO    rapporto on/off del battito 0.98 (obiettivo 1.03-1.8)
+  OK    tagli netti 18 in 134.0 s (massimo 26)
+  OK    rapporto on/off del battito 1.19 (obiettivo 1.03-1.8)
   OK    audio RMS -15.0 dB (obiettivo -17..-13), picco -3.5 dB
   NO    tempo 48 BPM (obiettivo 120 ±3)
-  OK    loop: differenza primo/ultimo fotogramma 2.03 (obiettivo <= 3.0)
+  OK    loop: differenza primo/ultimo fotogramma 0.22 (obiettivo <= 3.0)
 
 ESITO: NON CONSEGNABILE
-Motivo: rapporto on/off del battito 0.98 (obiettivo 1.03-1.8); tempo 48 BPM (obiettivo 120 ±3)
+Motivo: tempo 48 BPM (obiettivo 120 ±3)

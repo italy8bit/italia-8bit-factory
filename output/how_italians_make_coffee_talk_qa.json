@@ -1,26 +1,36 @@
 {
  "video": {
   "durata_s": 134.0,
-  "movimento_medio": 7.62,
+  "movimento_medio": 6.67,
   "fermi_pct": 0.0,
   "tagli_netti": [
+   0.6,
    14.7,
+   15.03,
    20.47,
-   54.23,
-   54.5,
+   31.57,
+   35.0,
+   35.5,
+   37.93,
+   54.2,
+   54.47,
+   55.8,
    65.47,
+   94.37,
    97.47,
    114.8,
-   115.17
+   115.07,
+   115.33,
+   115.6
   ],
-  "rapporto_on_off_battito": 0.98,
-  "loop_diff": 2.03
+  "rapporto_on_off_battito": 1.19,
+  "loop_diff": 0.22
  },
  "audio": {
   "rms_db": -15.0,
   "picco_db": -3.5,
   "bpm_stimato": 48,
-  "n_colpi_bassi": 91
+  "n_colpi_bassi": 89
  },
  "consegnabile": false
 }
