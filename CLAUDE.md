@@ -13,7 +13,7 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 - Niente testo dentro le scene: HUD, banner, firma e sottotitoli sono un livello grafico separato.
 - Zone sicure: 15% in alto (y < 72 nativi) e 20% in basso (y > 384 nativi) libere da cose importanti.
 - **Mascotte lupo 8BIT ITALY in OGNI video** (gancio, chiusura/loop e come guida nel mezzo), sempre il modello
-  `world/lib/wolfsdf.js` fedele alle schede `reference/lupo/`. Regole complete: `docs/master/MASTER_PROJECT_INSTRUCTIONS_v5.md`, sezione 3G.
+  `world/lib/wolfsdf.js` fedele alle schede `reference/lupo/`. Regole complete: `docs/master/MASTER_PROJECT_INSTRUCTIONS_v6.md`, sezione 3G.
 
 ## Stack
 - Python 3 + numpy + Pillow + ffmpeg. Nessun'altra dipendenza.
@@ -206,3 +206,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   battito, nullo sul battito per il loop). Controllo qualità: CONSEGNABILE. Roma (senza lupo) è precedente alla v5.
 - API del lupo per la recitazione: `face({jaw, width, round, brows: [destro, sinistro], lids, ears})` (bocca 2D per il
   lip sync, palpebre che scendono, sopracciglia mobili, ossa earR/earL), `reach(lato, puntoMondo, pole)` (IK delle braccia).
+
+### Prompt master v6: video parlati (`docs/master/MASTER_PROJECT_INSTRUCTIONS_v6.md`, sezione 4E)
+- Percorso fisso: hook, lead, body 1, open loop, body 2, open loop, body 3, CTA; 60-90 s; tempi in battute da 2 s.
+- Lupo conduttore: inglese semplice con accento italiano, esclamazioni italiane circa ogni 10-15 s (al massimo una
+  parolaccia, coperta da beep), battute e giochi di parole sugli italiani, pause comiche, a parte in camera.
+- Copioni in `docs/scripts/`. Primo: `docs/scripts/how_italians_make_coffee_v2.md` (76 s). Voce: sintesi vocale con
+  voce italiana che legge l'inglese (da collegare).
