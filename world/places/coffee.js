@@ -614,6 +614,21 @@ export async function create(spec, { THREE: _T, W, H }) {
   const prev = { t: -1, flap: 0, tail: 0, rootRy: 0 };
   const v3 = new THREE.Vector3();
 
+  // BAGLIORE BLU attorno agli oggetti importanti: guscio azzurro (lato posteriore) un filo più grande, pulsa sul battito.
+  // spec.glow = [{t0, t1, obj: 'moka'|'jar'|'cup'|'sugar'|'knob'}]
+  const GLOWS = spec.glow || [];
+  const glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#8fe0ff'), side: THREE.BackSide, transparent: true, opacity: 1, depthWrite: false });
+  const glowSets = {};
+  const makeGlow = (name, group) => {
+    const list = [];
+    group.traverse(o => {
+      if (!o.isMesh || o.userData.noNormals || o.material?.wireframe) return;
+      const gm = new THREE.Mesh(o.geometry, glowMat); gm.userData.noNormals = true; gm.renderOrder = -1;
+      gm.castShadow = false; gm.visible = false; o.add(gm); list.push(gm);
+    });
+    glowSets[name] = list;
+  };
+  makeGlow('moka', moka); makeGlow('jar', jar); makeGlow('cup', cupG); makeGlow('sugar', sugar); makeGlow('knob', KNOB);
   const OFF = spec.offset || 0;                   // secondi in più all'inizio (gancio più lungo): la regia parte dopo
   // RIMAPPATURA DEL TEMPO (video parlati): la regia "di base" (azioni con la moka) usa il tempo t, che si ricava dal
   // tempo del video T con spec.timemap [[T, t], ...] (lineare a tratti: tratti piatti = azione in pausa mentre il lupo parla)
@@ -822,11 +837,21 @@ export async function create(spec, { THREE: _T, W, H }) {
     }
     dustGeo.attributes.position.needsUpdate = true;
 
+    // --- bagliore blu
+    for (const [name, list] of Object.entries(glowSets)) {
+      let w = 0;
+      for (const gq of GLOWS) if (gq.obj === name) { const r = 0.25; if (tAbs > gq.t0 - r && tAbs < gq.t1 + r) w = Math.max(w, sstep(Math.min((tAbs - (gq.t0 - r)) / r, ((gq.t1 + r) - tAbs) / r, 1))); }
+      const bp = ((tAbs % 0.5) + 0.5) % 0.5 / 0.5;
+      const sc = 1 + w * (0.07 + 0.04 * Math.exp(-bp * 5) * (1 - bp));
+      for (const gm of list) { gm.visible = w > 0.02; gm.scale.setScalar(sc); }
+    }
     // --- camera (+ colpo sul battito: il campo si stringe di 1,5° e rientra in 0,35 s)
     const c = camAt(tAbs);
     // colpetto a ogni battito: il campo si stringe appena 2 fotogrammi dopo il battito e torna (zero sul battito: loop esatto)
     const bph = ((tAbs % 0.5) + 0.5) % 0.5 / 0.5;
-    let fovKick = 0.5 * Math.sin(Math.PI * Math.min(bph / 0.3, 1));
+    // scatto deciso: sale in 2 fotogrammi e ricade a molla; vale 0 sul battito (loop esatto)
+    const KICK = spec.beat_kick ?? 0.5;
+    let fovKick = KICK * (bph < 0.12 ? Math.sin(Math.PI / 2 * bph / 0.12) : Math.exp(-(bph - 0.12) * 7) * (1 - bph) ** 0.3);
     for (const p of punches) if (tAbs >= p && tAbs < p + 0.4) fovKick = Math.max(fovKick, 1.5 * (1 - (tAbs - p) / 0.4) ** 2);
     const TT = spec.loopT || 30, w0 = 2 * Math.PI / TT;     // deriva periodica: identica a inizio e fine del loop
     const drift = [0.006 * Math.sin(tAbs * w0 * 4), 0.004 * Math.sin(tAbs * w0 * 6 + 1), 0];

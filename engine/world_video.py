@@ -112,6 +112,7 @@ def render(spec: dict, out_dir: Path) -> Path:
     name = spec["name"]
     # audio: musica + effetti dagli eventi + voce segnaposto 8-bit (o un file vero) con ducking
     cues = [(c.t, c.kind) for c in overlay.cues()]
+    synth.MIX.update(spec.get("mix", {}))                     # livelli musica/effetti/voce, stile e sezioni della musica
     lines = ws.get("voice", [])
     voice_file = spec.get("voice_file")
     tmp = out_dir / "tmp"
@@ -220,6 +221,7 @@ def voice_from_layout(layout_path: str, total: float):
         raw = _sp.run(["ffmpeg", "-v", "error", "-i", str(d / files[ln["id"]]), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
                       capture_output=True, check=True).stdout
         x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+        x = x * float(ln.get("gain", 1.0))
         i0 = int(ln["t0"] * SR); n = min(len(x), len(buf) - i0)
         if n > 0:
             buf[i0:i0 + n] += x[:n]

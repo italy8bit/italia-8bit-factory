@@ -333,38 +333,31 @@ def subtitle(frame, s: str, p: float = 1.0, key_color=None, y: int = 398, scale:
 # ---------------------------------------------------------------------------
 
 def title_card(frame, text: str, y: int, p: float, out: float = 0.0, key_color=None) -> None:
-    """Titolo in caratteri pixel pesanti, una riga dopo l'altra ('|' va a capo, *parola* in oro).
-    Ogni riga entra con un pop (ease-out-back, ingrandimento nearest) ed esce verso l'alto.
-    La riga più corta viene scritta più grande: il blocco resta largo quanto lo schermo."""
+    """Titolo grande con il font ARCADE (engine/gfx/arcade_font.py): righe con '|', *parola chiave* in oro a bande.
+    Ogni riga entra con un pop (ease-out-back) a cascata ed esce verso l'alto."""
+    from . import arcade_font as AF
     if p <= 0 or out >= 1:
         return
-    key_color = D.GOLD if key_color is None else key_color
-    rows = text.split("|")
     yy = y
-    for i, row in enumerate(rows):
-        toks = D.tokens(row)
-        plain = " ".join("".join(seg for seg, _ in w) for w in toks)
-        key = any(k for w in toks for _, k in w)
-        on, _ = F.render_mask(plain, "serif", 1)
-        scale = max(1, min(3, (W - 24) // max(on.shape[1], 1)))
-        on = np.repeat(np.repeat(on, scale, 0), scale, 1)
-        h, w = on.shape
-        q = (p - i * 0.35) / 0.9                          # ingresso a cascata (in battute)
+    for i, row in enumerate(text.split("|")):
+        key = "*" in row
+        plain = row.replace("*", "")
+        base = AF.render(plain, "gold" if key else "cream")
+        scale = 2 if base.width * 2 <= W - 12 else 1
+        im = np.asarray(AF.render(plain, "gold" if key else "cream", scale))
+        h, w = im.shape[:2]
+        q = (p - i * 0.35) / 0.9
         if q > 0:
             k = D.ease_out_back(min(1.0, q)) * (1 - D.ease_out(min(1.0, out)))
             if k > 0.05:
                 hh, ww = max(1, int(round(h * k))), max(1, int(round(w * k)))
-                iy = (np.arange(hh) * h / hh).astype(int)
-                ix = (np.arange(ww) * w / ww).astype(int)
-                m = on[iy][:, ix]
-                x0, y0 = W // 2 - ww // 2, yy + h // 2 - hh // 2 - int(30 * D.ease_out(min(1.0, out)))
-                t3 = max(1, scale // 2 + 1)
-                D.blit(frame, D.dilate(m, t3 + 1), x0 - t3 - 1, y0 - t3 + 2, D.PLUM_D)     # ombra
-                D.blit(frame, D.dilate(m, t3 + 1), x0 - t3 - 1, y0 - t3 - 1, D.INK)       # contorno spesso
-                D.blit(frame, D.dilate(m, 1), x0 - 1, y0 - 1, D.WHITE)                    # filo bianco
-                col = key_color if key else D.CREAM
-                D.blit(frame, m, x0, y0, col)
-                lower = m.copy()
-                lower[: hh * 3 // 5] = False                                            # banda in basso più scura
-                D.blit(frame, lower, x0, y0, D.CORAL if key else D.CREAM_D)
-        yy += h + 8
+                sub = im[(np.arange(hh) * h / hh).astype(int)][:, (np.arange(ww) * w / ww).astype(int)]
+                x0 = W // 2 - ww // 2
+                y0 = yy + h // 2 - hh // 2 - int(30 * D.ease_out(min(1.0, out)))
+                Hh, Ww = frame.shape[:2]
+                xa, ya, xb, yb = max(0, x0), max(0, y0), min(Ww, x0 + ww), min(Hh, y0 + hh)
+                if xb > xa and yb > ya:
+                    s2 = sub[ya - y0:yb - y0, xa - x0:xb - x0]
+                    a = s2[..., 3] > 0
+                    frame[ya:yb, xa:xb][a] = s2[..., :3][a]
+        yy += h - 2

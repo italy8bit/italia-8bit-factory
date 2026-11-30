@@ -163,6 +163,90 @@ def music(duration: float, seed: int = 8) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
+# Musica "italiana": tarantella chiptune a sezioni (mandolino a tremolo, fisarmonica, basso alternato)
+# ---------------------------------------------------------------------------
+# Progressioni (una battuta = 4 battiti, 2 s): minore napoletano con la sesta napoletana e la dominante.
+IT_SECTIONS = {
+    "A": [("A2", "E2", ["A4", "C5", "E5"]), ("D2", "A2", ["D5", "F5", "A5"]), ("E2", "B1", ["E4", "G#4", "B4", "D5"]), ("A2", "E2", ["A4", "C5", "E5"])],
+    "B": [("F2", "C3", ["F4", "A4", "C5"]), ("C2", "G2", ["E4", "G4", "C5"]), ("Bb1", "F2", ["D4", "F4", "Bb4"]), ("E2", "B1", ["E4", "G#4", "B4", "D5"])],
+    "C": [("A2", "E2", ["A4", "C#5", "E5"]), ("D2", "A2", ["D5", "F#5", "A5"]), ("E2", "B1", ["E5", "G#5", "B5"]), ("A2", "E2", ["A4", "C#5", "E5"])],
+    "D": [("D2", "A2", ["D5", "F5", "A5"]), ("A2", "E2", ["C5", "E5", "A5"]), ("E2", "B1", ["B4", "D5", "G#5"]), ("A2", "E2", ["A4", "C5", "E5"])],
+}
+# melodia: gradi (indici nelle note dell'accordo, +3 = ottava sopra) per ottavi; None = pausa. Diversa per sezione.
+IT_MELODY = {
+    "A": [0, 1, 2, None, 2, 1, 0, 1], "B": [2, None, 1, 2, 3, 2, 1, None],
+    "C": [3, 2, 1, 2, 0, None, 1, 2], "D": [2, 2, 3, None, 1, 0, None, 1],
+}
+
+
+def _mandolin(f, dur, gain=1.0):
+    """Nota di mandolino: quadra sottile ripetuta a tremolo (circa 12 colpi al secondo), con piccolo vibrato."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    fr = f * (1 + 0.006 * np.sin(2 * np.pi * 5.5 * t))
+    x = square(fr, dur, 0.18)
+    trem = 0.55 + 0.45 * (np.sin(2 * np.pi * 12 * t) > -0.2)
+    return onepole(x * trem, 3800) * env(n, 0.004, dur * 0.7, 0.6, 0.03) * gain
+
+
+def _accordion(freqs, dur):
+    """Fisarmonica: due quadre leggermente stonate per nota (battimento), attacco morbido."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = sum(square(np.full(n, f), dur, 0.4) + square(np.full(n, f * 1.004), dur, 0.4) for f in freqs)
+    x = onepole(x / (2 * len(freqs)), 1800)
+    return x * env(n, 0.04, dur * 0.5, 0.75, 0.06) * (1 + 0.08 * np.sin(2 * np.pi * 4 * t))
+
+
+def music_italian(duration: float, plan=None) -> np.ndarray:
+    """plan: lista di (secondo d'inizio, sezione 'A'|'B'|'C'|'D'|'stop'). Ogni sezione dura finché inizia la successiva.
+    'stop' = solo un pedale leggero (pause comiche lunghe). Senza plan: A A B B C C D D a giro."""
+    n = int(duration * SR) + SR
+    buf = np.zeros((n, 2))
+    if not plan:
+        plan = [(i * 8 * BEAT, "AABBCCDD"[i % 8]) for i in range(int(duration / (8 * BEAT)) + 2)]
+    beats = int(math.ceil(duration / BEAT)) + 1
+    for b in range(beats):
+        t0 = b * BEAT
+        sec = [p for p in plan if p[0] <= t0 + 1e-6]
+        name = sec[-1][1] if sec else plan[0][1]
+        if name == "stop":
+            continue
+        prog = IT_SECTIONS[name]
+        bar = b // 4
+        root, fifth, tones = prog[bar % 4]
+        k = b % 4
+        # basso alternato tonica-quinta (sui battiti), con "oom" corto
+        fb = note(root if k % 2 == 0 else fifth)
+        d = BEAT * 0.45
+        bs = 0.8 * triangle(fb, d) + 0.2 * square(fb, d, 0.5)
+        add(buf, bs * env(len(bs), 0.003, 0.15, 0.3, 0.04), t0, 0.5)
+        # cassa leggera sull'1 e sul 3, tamburello (rumore acuto) sugli ottavi in levare
+        if k % 2 == 0:
+            kk = sine(np.linspace(130, 45, int(0.14 * SR)), 0.14)
+            add(buf, kk * env(len(kk), 0.001, 0.12, 0.0, 0.01), t0, 0.55)
+        tb = noise(0.05, b + 77); tb = tb - onepole(tb, 5000)
+        add(buf, tb * env(len(tb), 0.001, 0.045, 0.0, 0.005), t0 + BEAT / 2, 0.09, 0.4)
+        # fisarmonica sui levare ("pa" del oom-pa), accordo a 3 voci un'ottava sotto
+        acc = _accordion([note(x) / 2 for x in tones[:3]], BEAT * 0.38)
+        add(buf, acc, t0 + BEAT / 2, 0.16, -0.3)
+        # mandolino: melodia a ottavi con tremolo
+        mel = IT_MELODY[name]
+        for j in range(2):
+            idx = mel[(k * 2 + j) % 8]
+            if idx is None:
+                continue
+            f = note(tones[idx % len(tones)]) * (2 if idx >= 3 else 1)
+            while f > 1250:
+                f /= 2
+            while f < 420:
+                f *= 2
+            m = _mandolin(f, BEAT / 2 * 0.95)
+            add(buf, m, t0 + j * BEAT / 2, 0.13, 0.3)
+    return buf[: int(duration * SR)]
+
+
+# ---------------------------------------------------------------------------
 # Effetti sonori
 # ---------------------------------------------------------------------------
 
@@ -428,13 +512,16 @@ def duck_env(duration: float, spans, depth: float = 0.35, fade: float = 0.08) ->
     return g
 
 
+MIX = {"music": 0.85, "fx": 0.9, "voice": 1.1, "duck": 0.35, "style": "classic", "plan": None}
+
+
 def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.2,
         voice: np.ndarray | None = None, duck=None) -> np.ndarray:
     """cues: lista di (tempo, tipo). voice: stereo (opzionale). duck: intervalli in cui la musica scende.
-    Restituisce stereo float -1..1."""
-    mus = music(duration)
+    Livelli e stile della musica da MIX (impostati dal video). Restituisce stereo float -1..1."""
+    mus = music_italian(duration, MIX["plan"]) if MIX["style"] == "italian" else music(duration)
     if duck:
-        mus *= duck_env(duration, duck)[: mus.shape[0], None]
+        mus *= duck_env(duration, duck, MIX["duck"])[: mus.shape[0], None]
     slow_spans = []
     for t, kind in cues:
         if kind == "tapestop":
@@ -444,13 +531,13 @@ def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.
     fx = np.zeros_like(mus)
     for i, (t, kind) in enumerate(cues):
         for name, dt in CUE_SOUNDS.get(kind, []):
-            add(fx, sfx(name, i), t + dt, 0.9, 0.15 * math.sin(i))
-    out = mus * 0.85 + fx
+            add(fx, sfx(name, i), t + dt, MIX["fx"], 0.15 * math.sin(i))
+    out = mus * MIX["music"] + fx
     if voice is not None:
         vv = np.zeros_like(out)
         m = min(len(vv), len(voice))
         vv[:m] = voice[:m]
-        out = out + vv * 1.1
+        out = out + vv * MIX["voice"]
     out = band_limit(out, 11000)            # spigoli delle onde quadre: evita picchi dopo l'AAC
     # porta l'RMS al livello richiesto, poi limitatore morbido per i picchi
     rms = np.sqrt(np.mean(out ** 2)) + 1e-9

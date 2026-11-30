@@ -52,7 +52,8 @@ def main(video, outdir):
     meta = []
     for i, ln in enumerate(lines):
         lid = ln.get("id", f"L{i + 1:02d}")
-        key = hashlib.sha1((VOICE + str(SPEED) + ln["text"]).encode()).hexdigest()[:10]
+        sp = float(ln.get("speed", SPEED))
+        key = hashlib.sha1((VOICE + str(sp) + ln["text"]).encode()).hexdigest()[:10]
         wav, info = out / f"{lid}_{key}.wav", out / f"{lid}_{key}.json"
         if not wav.exists():
             buf, beeps, beep_on = [], [], None
@@ -64,14 +65,15 @@ def main(video, outdir):
                     if val: beep_on = pos
                     else: beeps.append([beep_on, pos])
                 else:
-                    a = np.concatenate([np.asarray(x) for _, _, x in pipes[kind](val, voice=VOICE, speed=SPEED)])
+                    a = np.concatenate([np.asarray(x) for _, _, x in pipes[kind](val, voice=VOICE, speed=sp * (0.94 if kind == "it" else 1.0))])
                     buf.append(trim(a.astype(np.float32)))
                     buf.append(np.zeros(int(0.06 * SR), np.float32))
             x = np.concatenate(buf)
             sf.write(wav, x, SR)
             info.write_text(json.dumps({"dur": len(x) / SR, "beeps": beeps}))
         d = json.loads(info.read_text())
-        meta.append({"id": lid, "file": wav.name, "dur": round(d["dur"], 3), "beeps": d["beeps"], "text": ln["text"]})
+        meta.append({"id": lid, "file": wav.name, "dur": round(d["dur"], 3), "beeps": d["beeps"], "text": ln["text"],
+                     "gain": ln.get("gain", 1.0), "speed": sp})
         print(f"{lid}: {d['dur']:.2f}s  {ln['text'][:60]}")
     (out / "lines.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
 

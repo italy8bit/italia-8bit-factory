@@ -1,0 +1,252 @@
+{
+ "world3d": {
+  "voice": [
+   {
+    "id": "L01",
+    "text": "STOP!",
+    "speed": 1.0,
+    "gain": 1.25
+   },
+   {
+    "id": "L02",
+    "text": "Put down the capsule. (pausa) Slowly.",
+    "speed": 0.82,
+    "gain": 1.0
+   },
+   {
+    "id": "L03",
+    "text": "Nobody has to get hurt.",
+    "speed": 0.8,
+    "gain": 0.75
+   },
+   {
+    "id": "L04",
+    "text": "In Italy, coffee is not a drink.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L05",
+    "text": "It's a religion. (pausa) And today... you go to church.",
+    "speed": 0.85,
+    "gain": 1.0
+   },
+   {
+    "id": "L06",
+    "text": "*Ecco!* The moka.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L07",
+    "text": "Older than my nonna's secrets.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L08",
+    "text": "Three pieces. Like every Italian family.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L09",
+    "text": "The bottom does all the work...",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L10",
+    "text": "The middle filters all the drama...",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L11",
+    "text": "and the top takes all the credit.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L12",
+    "text": "(pausa) Like my uncle Franco. *Ciao, zio!*",
+    "speed": 0.88,
+    "gain": 1.0
+   },
+   {
+    "id": "L13",
+    "text": "Water. Up to the valve. Not one drop more.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L14",
+    "text": "Over the valve, in Naples, is a crime.",
+    "speed": 0.84,
+    "gain": 0.72
+   },
+   {
+    "id": "L15",
+    "text": "Seriously. They have a hotline.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L16",
+    "text": "But the real mistake...",
+    "speed": 0.82,
+    "gain": 1.0
+   },
+   {
+    "id": "L17",
+    "text": "the one that makes Italians cry...",
+    "speed": 0.8,
+    "gain": 1.0
+   },
+   {
+    "id": "L18",
+    "text": "is coming. Stay. (pausa) I see you.",
+    "speed": 0.82,
+    "gain": 1.0
+   },
+   {
+    "id": "L19",
+    "text": "Ground coffee. Make a little mountain.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L20",
+    "text": "Like the Alps. But you can eat it.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L21",
+    "text": "Level it, gently... like a nonna making a bed.",
+    "speed": 0.84,
+    "gain": 1.0
+   },
+   {
+    "id": "L22",
+    "text": "And now...",
+    "speed": 0.72,
+    "gain": 0.9
+   },
+   {
+    "id": "L23",
+    "text": "you don't press it! *Mamma mia!*",
+    "speed": 1.0,
+    "gain": 1.2
+   },
+   {
+    "id": "L24",
+    "text": "You press it, the coffee cannot breathe.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L25",
+    "text": "In Italy we press only two things: garlic... and the referee.",
+    "speed": 0.84,
+    "gain": 1.0
+   },
+   {
+    "id": "L26",
+    "text": "Next part: ninety percent of you fail.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L27",
+    "text": "Yes. You. With the big flame.",
+    "speed": 0.84,
+    "gain": 1.0
+   },
+   {
+    "id": "L28",
+    "text": "Low flame. Low!",
+    "speed": 1.0,
+    "gain": 1.2
+   },
+   {
+    "id": "L29",
+    "text": "Italians are never in a hurry... (pausa) except when parking.",
+    "speed": 0.86,
+    "gain": 1.0
+   },
+   {
+    "id": "L30",
+    "text": "The moka is like the Italian government.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L31",
+    "text": "Slow, slow, slow...",
+    "speed": 0.72,
+    "gain": 1.0
+   },
+   {
+    "id": "L32",
+    "text": "but eventually, something comes out.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L33",
+    "text": "You hear? She is singing!",
+    "speed": 1.0,
+    "gain": 1.1
+   },
+   {
+    "id": "L34",
+    "text": "Turn it off now, before she starts the opera!",
+    "speed": 1.05,
+    "gain": 1.15
+   },
+   {
+    "id": "L35",
+    "text": "Small cup. Is espresso, not a bucket.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L36",
+    "text": "A little sugar... and no milk after eleven.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L37",
+    "text": "Cappuccino after lunch? {beep}*Cazzo!*{/beep} (pausa) I mean... *che peccato.*",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L38",
+    "text": "Ahh... (pausa) *perfetto.* *Evviva!*",
+    "speed": 0.72,
+    "gain": 1.0
+   },
+   {
+    "id": "L39",
+    "text": "Moka or machine? Tell me in the comments.",
+    "speed": 0.9,
+    "gain": 1.0
+   },
+   {
+    "id": "L40",
+    "text": "Wrong answers only... especially from France.",
+    "speed": 0.86,
+    "gain": 1.0
+   },
+   {
+    "id": "L41",
+    "text": "Follow for more rules you are breaking. *Ciao ciao!*",
+    "speed": 0.9,
+    "gain": 1.0
+   }
+  ]
+ }
+}

@@ -241,3 +241,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Tempi più lenti ed espressivi (si può superare 90 s); recitazione più ampia.
 - Musica chiptune meno ripetitiva e più italiana; effetti sonori più bassi; voce del lupo più alta ed espressiva.
 - Colpo di camera su ogni battito più deciso; piccolo bagliore blu attorno ai contorni della moka e degli oggetti importanti.
+- Giro "audio e tempi" fatto: musica `synth.music_italian` (tarantella chiptune a sezioni A/B/C/D: mandolino a tremolo,
+  fisarmonica sui levare, basso alternato, progressioni napoletane; `mix.plan` = sezione per tappa); livelli in
+  `synth.MIX` dal JSON (`mix`: music 0.6, fx 0.38, voice 2.0, duck 0.22); voce Kokoro con velocità e volume per
+  battuta (`audio/voice/coffee_talk/script.json`); tutte le 41 battute con pause di reazione (135 s); scatto di camera
+  sul battito `world3d.beat_kick` (1,9°, sale in 2 fotogrammi, 0 sul battito); bagliore blu `world3d.glow`
+  (gusci azzurri dietro moka, barattolo, tazzina, zuccheriera, manopola); titoli col font ARCADE.
+  Regia del parlato tutta calcolata dalle battute in `tools/build_coffee_talk.py`.
