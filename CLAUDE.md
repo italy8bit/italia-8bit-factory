@@ -218,3 +218,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `voice_track` restituisce anche le durate vere per il lip sync). Chiave: segreto di rete dell'ambiente
   "italia-8bit-factory", host texttospeech.googleapis.com, intestazione X-Goog-Api-Key (mai nel codice).
   Provini delle voci maschili: `python3 -m engine.tts voci` -> `output/voce_provini.wav`.
+- Voci gratuite locali (in prova): ChatTTS (solo inglese e cinese, niente accento italiano) e Kokoro con la voce
+  italiana `im_nicola` (B = pronuncia inglese + esclamazioni italiane, C = tutto letto all'italiana). Installate in
+  `/home/user/voci/.venv` (fuori dal progetto; si rifanno con uv: torch, kokoro, misaki[en], vocos,
+  vector_quantize_pytorch, pybase16384 + espeak-ng). Script dei provini: `tools/voce_provini*.py`,
+  provini in `output/voce_provini/*.m4a`. Modelli da Hugging Face (host aperti nell'ambiente "italia-8bit-factory").
