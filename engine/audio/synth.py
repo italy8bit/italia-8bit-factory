@@ -531,6 +531,16 @@ def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.
                 merged.append((a0, b0))
         merged += [tuple(x) for x in duck if len(x) > 2]                    # stop della musica: restano come sono
         mus *= duck_env(duration, merged, MIX["duck"], MIX.get("duck_fade", 0.08))[: mus.shape[0], None]
+    if MIX.get("kick"):                                   # cassa a ogni battito fuori dal ducking (il ritmo resta)
+        stops = [x for x in duck if len(x) > 2]
+        kb = np.zeros_like(mus)
+        for b in range(int(duration / BEAT) + 1):
+            tb = b * BEAT
+            if any(a0 <= tb <= b1 for a0, b1, *_ in stops):
+                continue
+            k = sine(np.linspace(120, 42, int(0.16 * SR)), 0.16)
+            add(kb, k * env(len(k), 0.001, 0.14, 0.0, 0.01), tb, MIX["kick"])
+        mus = mus + kb
     slow_spans = []
     for t, kind in cues:
         if kind == "tapestop":

@@ -23,10 +23,12 @@ GAP = {"L01": 0.35, "L02": 0.6, "L03": 1.2, "L04": 3.0, "L05": 0.0, "L06": 0.4, 
 meta = json.loads((VOICE_DIR / "lines.json").read_text())
 # l'inizio è solo il titolo: le battute "STOP... Nobody has to get hurt" non ci sono più
 meta = [x for x in meta if x["id"] not in ("L01", "L02", "L03")]
-t, lay = 4.5, []
+t, lay = 1.0, []                                     # L00: il titolo detto con enfasi mentre appare
 WH0 = WH1 = CS = None
 for x in meta:
     lid = x["id"]
+    if lid == "L04":
+        t = max(t, 4.5)
     if lid in SECTION_START:
         t = math.ceil((t + 0.1) / 0.5) * 0.5
     if lid == "L06":                                     # dopo il whip-pan verso la cucina
@@ -122,7 +124,7 @@ scenes = []
 for i, (name, b0) in enumerate(bounds):
     b1 = bounds[i + 1][1] if i + 1 < len(bounds) else TOTAL
     subs = [{"text": sub_text(x), "beat": round((x["t0"] - b0) * 2, 3), "dur": round((x["t1"] - x["t0"] + 0.45) * 2, 3)}
-            for x in lay if b0 <= x["t0"] < b1]
+            for x in lay if b0 <= x["t0"] < b1 and x["id"] != "L00"]     # il titolo è già scritto a schermo
     evs = []
     for e in EV:
         if b0 <= e["t"] < b1:
@@ -240,9 +242,9 @@ spec = {
     "name": "how_italians_make_coffee_talk", "title": "How Italians make coffee (talking)", "lang": "en", "subtitles": "en",
     "handle": "@8bititaly", "bpm": 120, "contact_every": 2.0,
     "caption": "How Italians make coffee at home ☕ Moka or espresso machine? Wrong answers only 👇 #coffee #moka #italy #8bititaly",
-    "mix": {"style": "italian", "plan": plan, "music": 0.42, "fx": 0.38, "voice": 2.0, "duck": 0.62, "duck_fade": 0.5, "duck_merge": 2.0},
+    "mix": {"style": "italian", "plan": plan, "music": 0.42, "fx": 0.38, "voice": 2.0, "duck": 0.62, "duck_fade": 0.5, "duck_merge": 2.0, "kick": 0.32},
     "world3d": {
-        "place": "coffee", "width": 270, "height": 480, "loop_period": 8, "beat_kick": 0.5, "beat_roll": 2.2,
+        "place": "coffee", "width": 270, "height": 480, "loop_period": 8, "beat_kick": 1.0, "beat_roll": 0.8,
         "voice_layout": str(VOICE_DIR / "layout.json"),
         "timemap": timemap, "acting": A, "camera": cam, "glow": GLOW,
         "isolate": [{"t0": B0, "t1": B0 + 5.0, "style": "blueprint", "fade": 0.5}],

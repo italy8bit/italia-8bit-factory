@@ -2,6 +2,12 @@
  "world3d": {
   "voice": [
    {
+    "id": "L00",
+    "text": "How Italians... drink COFFEE!",
+    "speed": 0.82,
+    "gain": 1.3
+   },
+   {
     "id": "L01",
     "text": "STOP!",
     "speed": 1.0,

@@ -44,15 +44,16 @@
   "voice": 2.0,
   "duck": 0.62,
   "duck_fade": 0.5,
-  "duck_merge": 2.0
+  "duck_merge": 2.0,
+  "kick": 0.32
  },
  "world3d": {
   "place": "coffee",
   "width": 270,
   "height": 480,
   "loop_period": 8,
-  "beat_kick": 0.5,
-  "beat_roll": 2.2,
+  "beat_kick": 1.0,
+  "beat_roll": 0.8,
   "voice_layout": "audio/voice/coffee_talk/layout.json",
   "timemap": [
    [
