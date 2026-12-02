@@ -260,3 +260,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `voice_from_layout` crea una bocca per chi parla (`mouth_env` lupo, `mouth_env_b` l'altro). Voci in `audio/voice/beer/`.
 - `"hud": false` nel JSON del video toglie l'HUD. Loop 0 pixel (tutto in `tau`, anche lo scatto di camera).
 - QA: BPM non rilevato (voce e risata coprono il battito, come nel video del caffè), movimento 5,1.
+
+### Abilità Anatomy (`.claude/skills/anatomy/`, MIT, da github.com/wheresryan22/anatomy)
+- Figure isometriche dettagliate e interattive (SVG/WebGL in pagina HTML) che spiegano un oggetto pezzo per pezzo.
+- Si usa **solo quando l'utente lo chiede** (es. la moka "in dettaglio" dentro un video), mai di default.
+- Nel video: la pagina si può fotografare con il Chromium già usato per il 3D e montare come inserto; da collegare
+  la prima volta che serve. Origine e cosa è stato tolto: `.claude/skills/anatomy/ORIGINE.md`.
