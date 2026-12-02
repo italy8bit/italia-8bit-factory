@@ -280,3 +280,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Blu elettrico #336ba3 con macchie #254987 in dithering Bayer, grana a pixel, griglia a puntini/crocette, cornice,
   vignettatura; solo colori della tavolozza. Titolo font ARCADE stile `"blue"` (nuovo: azzurri chiari, contorno blu
   notte) a y 76, firma `@8bititaly` in SANS sotto, con due righelli ai lati. `background()` e `title_card()` riusabili.
+- Testi allineati a SINISTRA a x 18 (titolo e firma una riga sotto); titolo scelto "HOW IT WORKS" (più giusto di
+  "How It's Made", che vuol dire "come è fabbricato" ed è anche il nome di un programma TV). File: `output/bg_how_it_works.png`.
+
+### Bibbia delle texture (`docs/texture_bible.md`, `engine/gfx/texture_bible.py`)
+- Grana del blueprint (stelline 5 px su griglia 50, puntini ogni 10, blocchi 2x2 + Bayer) su ogni superficie, scurendo
+  di UN gradino nella stessa rampa (`world/ramps.json` -> tavolozza): 10% in luce, 50% in ombra, 70% in ombra fonda.
+  Dose decisa dal colore (posizione nella rampa: >= 0,5 luce, >= 0,25 ombra). Motivi fissi sullo schermo e annidati.
+- Video 3D: `"texture_bible": true` nel JSON (applicata in `world_video.emit` prima di sottotitoli e grafica).
+  Prova: `python3 -m engine.gfx.texture_bible output/<nome>_frame0.png` -> `output/texture_bible_<nome>.png`.

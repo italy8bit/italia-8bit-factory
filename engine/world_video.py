@@ -140,6 +140,9 @@ def render(spec: dict, out_dir: Path) -> Path:
     writer = VideoWriter(out, FPS, wav_voice, n / FPS, size=(int(ws["width"]), int(ws["height"])), scale=4)
     whips = ws.get("whips", [])
     stab = Deflicker()
+    from engine.gfx import texture_bible
+    tb = spec.get("texture_bible", False)
+    tb_levels = tuple(tb.get("levels", texture_bible.LEVELS)) if isinstance(tb, dict) else (texture_bible.LEVELS if tb else None)
     every = float(spec.get("contact_every", 1.0))
     key_frames = {int(round(k * FPS)) for k in np.arange(0, total, every)} | {n - 1}
     keys, ends, written = [], {}, 0
@@ -149,6 +152,8 @@ def render(spec: dict, out_dir: Path) -> Path:
         nonlocal written
         if fr is None:
             return
+        if tb_levels:                               # bibbia delle texture (grana 10/50/70% secondo l'ombra)
+            fr = texture_bible.apply(fr, tb_levels)
         if written == 0:
             ends["scene_first"] = fr.copy()
         ends["scene_last"] = fr.copy()

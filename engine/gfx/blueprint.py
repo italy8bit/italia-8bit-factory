@@ -1,8 +1,9 @@
 """Sfondo BLUEPRINT 8BIT ITALY per le scene "come funziona" (es. la moka in sezione).
 Blu elettrico (tavolozza world/palette.json) con grana a pixel più scura, macchie morbide in dithering Bayer,
 griglia da tavola tecnica a puntini, cornice con tacche agli angoli, vignettatura in dithering.
-Titolo in tono (font ARCADE stile 'blue') e firma @8bititaly sotto, in alto ma sotto la zona sicura (y >= 72).
-Uso: python3 -m engine.gfx.blueprint ["HOW IT'S MADE"] -> output/bg_how_its_made.png (1080x1920) e _native.png
+Titolo in tono (font ARCADE stile 'blue') e firma @8bititaly una riga sotto, allineati a sinistra (x 18),
+in alto ma sotto la zona sicura (y >= 72).
+Uso: python3 -m engine.gfx.blueprint ["HOW IT WORKS"] -> output/bg_how_it_works.png (1080x1920) e _native.png
 """
 import sys
 from pathlib import Path
@@ -78,15 +79,17 @@ def _paste(img, rgba, x, y):
     img[y:y + hh, x:x + ww][m] = a[..., :3][m]
 
 
-def title_card(img, title="HOW IT'S MADE", handle="@8bititaly", y=76):
+MARGIN_X = 18          # margine sinistro (cornice a 6 px + aria): lontano dai bordi e dai pulsanti dei social
+TITLE_Y = 76           # sotto la zona sicura alta (y < 72)
+
+
+def title_card(img, title="HOW IT WORKS", handle="@8bititaly", x=MARGIN_X, y=TITLE_Y):
+    """Titolo e firma allineati a SINISTRA, firma una riga sotto il titolo."""
     t = arcade_font.render(title, "blue", 1)
-    _paste(img, t, (W - t.width) // 2, y)
-    # firma: font SANS in azzurro chiaro con contorno blu notte, centrata sotto il titolo
-    mk = font.render_mask(handle, "sans", 1)
-    mk = mk[0] if isinstance(mk, tuple) else mk
-    mk = np.asarray(mk, bool)
+    _paste(img, t, x - 5, y)                      # -5: margine interno del font (bordo 2 + ombra 2 + 1)
+    mk = np.asarray(font.render_mask(handle, "sans", 1)[0], bool)
     hh, ww = mk.shape
-    x0, y0 = (W - ww) // 2, y + t.height + 3
+    x0, y0 = x, y + t.height + 3
     pad = np.pad(mk, 1)
     ring = np.zeros_like(pad)
     for dy in (-1, 0, 1):
@@ -94,18 +97,17 @@ def title_card(img, title="HOW IT'S MADE", handle="@8bititaly", y=76):
             ring |= np.roll(np.roll(pad, dy, 0), dx, 1)
     sub = img[y0 - 1:y0 + hh + 1, x0 - 1:x0 + ww + 1]
     sub[ring] = C["navy"]; sub[pad] = C["pale"]
-    # due righelli a tacche ai lati della firma, come in una tavola tecnica
+    # righello a tacche dopo la firma, come in una tavola tecnica
     yy = y0 + hh // 2
-    for sx, ex in ((x0 - 34, x0 - 6), (x0 + ww + 6, x0 + ww + 34)):
-        img[yy, sx:ex] = C["light"]
-        img[yy - 1, sx:ex:4] = C["light"]
+    img[yy, x0 + ww + 6:x0 + ww + 46] = C["light"]
+    img[yy - 1, x0 + ww + 6:x0 + ww + 46:4] = C["light"]
     return img
 
 
 if __name__ == "__main__":
-    title = sys.argv[1] if len(sys.argv) > 1 else "HOW IT'S MADE"
+    title = sys.argv[1] if len(sys.argv) > 1 else "HOW IT WORKS"
     img = title_card(background(), title)
     out = Path("output"); out.mkdir(exist_ok=True)
-    Image.fromarray(img).save(out / "bg_how_its_made_native.png")
-    Image.fromarray(img).resize((W * 4, H * 4), Image.NEAREST).save(out / "bg_how_its_made.png")
-    print("scritto output/bg_how_its_made.png (1080x1920)")
+    Image.fromarray(img).save(out / "bg_how_it_works_native.png")
+    Image.fromarray(img).resize((W * 4, H * 4), Image.NEAREST).save(out / "bg_how_it_works.png")
+    print("scritto output/bg_how_it_works.png (1080x1920)")
