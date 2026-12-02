@@ -482,3 +482,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Il lupo del balcone (`world3d.wolf`) non fa mai alone (`noGlow`); lampada sopra il tavolo più debole (base 2,2).
 - Prova: `python3 -m tools.clean_test` -> `output/balcone_pulito.png` (prima | dopo giorno | dopo notte) e `_zoom.png`.
 
+
+### Prove di PROFONDITÀ (`tools/depth_test.py` -> `output/profondita_prove.png` e `_zoom.png`, solo immagini)
+- Sfondo separato rendendo una seconda volta con `world3d.hideBg` (nasconde le mesh oltre la ringhiera, z < -1,7):
+  dove compare il colore chiave c'è sfondo. Primo piano (lupo, tavolo, balcone) invariato.
+- Varianti: A attuale; B prospettiva aerea (velo azzurro 35%, contrasto 0,7, denoise forte); C aerea forte (8 toni);
+  D sfondo in soli azzurri analoghi; E palette corta 16 colori (11 caldi primo piano + 5 azzurri sfondo). In attesa.
+- Cielo "giorno" più chiaro (parte da #4994c6), cipressi e pini più chiari (#25552b/#367331, #367331/#4c923e).
