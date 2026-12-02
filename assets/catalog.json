@@ -247,5 +247,42 @@
     22
    ]
   }
+ },
+ "windows": {
+  "persiana": {
+   "file": "windows/persiana.png",
+   "size": [
+    16,
+    48
+   ]
+  },
+  "persiana_chiusa": {
+   "file": "windows/persiana_chiusa.png",
+   "size": [
+    32,
+    48
+   ]
+  },
+  "finestra_vetro": {
+   "file": "windows/finestra_vetro.png",
+   "size": [
+    32,
+    48
+   ]
+  },
+  "finestra_tende_chiuse": {
+   "file": "windows/finestra_tende_chiuse.png",
+   "size": [
+    32,
+    48
+   ]
+  },
+  "finestra_tende_aperte": {
+   "file": "windows/finestra_tende_aperte.png",
+   "size": [
+    32,
+    48
+   ]
+  }
  }
 }

@@ -548,10 +548,93 @@ PROPS = {"lampione": lampione, "lanterna_muro": lanterna_muro, "scooter_menta": 
          "tavolino_bar": tavolino, "balcone_gerani": balcone, "vaso_basilico": vaso, "vaso_geranio": lambda: vaso("geranio")}
 
 
+# ---------------------------------------------------------------- 5. FINESTRE (32x48) e PERSIANE in legno verde
+WIN_W, WIN_H = 32, 48
+
+
+def shutter_leaf(w=16, h=WIN_H, seed=1):
+    """Anta di persiana in legno verde: cornice, stecche orizzontali (luce sopra, ombra sotto), venatura del legno."""
+    g = [near(c) for c in ("#122b26", "#25552b", "#367331", "#4c923e", "#78a860")]
+    y, x = np.mgrid[0:h, 0:w]
+    slat = (y - 3) % 3                                      # stecche alte 3 px: luce sopra, corpo, ombra sotto
+    grain = _hash(x // 3 + seed * 7, y // 3, 40) > 0.7     # venatura: qualche tratto più scuro lungo la stecca
+    img = np.empty((h, w, 3), np.uint8)
+    img[:] = g[3]
+    img[slat == 0] = g[4]
+    img[slat == 2] = g[1]
+    img[(slat == 1) & grain] = g[2]
+    frame = (x <= 1) | (x >= w - 2) | (y <= 2) | (y >= h - 3) | (np.abs(y - h // 2) <= 1)
+    fv = 0.5 + 0.1 * np.sin(y * 0.9 + seed) - 0.25 * ((x == w - 2) | (y == h - 3))
+    img[frame] = tones(fv, g[1:])[frame]
+    img[(x == 0) | (x == w - 1) | (y == 0) | (y == h - 1)] = g[0]
+    img[(x == 1) & ~((y == 0) | (y == h - 1))] = g[3]               # luce sul bordo sinistro
+    img[(y == h // 2 - 1) & (x > 1) & (x < w - 2)] = g[3]
+    img[h // 2 - 4:h // 2 - 1, w - 4:w - 3] = near("#120a0e")          # maniglia / fermo
+    return img
+
+
+def pnoise_rect(w, h, cell, seed):
+    t = max(w, h)
+    t = ((t + cell - 1) // cell) * cell
+    return pnoise(t, cell, seed, size=t)[:h, :w]
+
+
+def shutter_closed():
+    return np.concatenate([shutter_leaf(16, WIN_H, 1), shutter_leaf(16, WIN_H, 2)[:, ::-1]], 1)
+
+
+def window(kind="vetro"):
+    """Finestra a due ante: cornice bianca, traverse, vetro con riflessi del cielo; tende chiuse o aperte."""
+    W_, H_ = WIN_W, WIN_H
+    y, x = np.mgrid[0:H_, 0:W_]
+    white = [near(c) for c in ("#817788", "#aba1ac", "#d1c9cb", "#fff6ec")]
+    glass = [near(c) for c in ("#120a0e", "#123953", "#1a556a", "#336ba3", "#4994c6", "#7bbbdc", "#b8deef")]
+    img = np.zeros((H_, W_, 3), np.uint8)
+    # vetro: interno scuro in basso, riflesso del cielo in alto, sfumato a bande
+    v = 0.75 - 0.55 * (y / H_)
+    img[:] = tones(v, glass[1:6])
+    # interno della stanza visto attraverso (solo "vetro"): soffitto scuro e un quadro appeso
+    if kind == "vetro":
+        img[(y > H_ * 0.55)] = tones(np.full((H_, W_), 0.18), glass[0:3])[(y > H_ * 0.55)]
+    if kind == "tende_chiuse":
+        cur = [near(c) for c in ("#aba1ac", "#d1c9cb", "#f4e1cd", "#fff6ec")]
+        fold = 0.55 + 0.35 * np.sin(2 * np.pi * x / 4) - 0.15 * (y / H_)
+        img[:] = tones(fold, cur)
+        img[(y >= H_ - 6) & ((x + y) % 3 == 0)] = cur[1]          # orlo
+    if kind == "tende_aperte":
+        cur = [near(c) for c in ("#aba1ac", "#d1c9cb", "#f4e1cd", "#fff6ec")]
+        img[(y > H_ * 0.5)] = tones(np.full((H_, W_), 0.2), glass[0:3])[(y > H_ * 0.5)]
+        for cx, sgn in ((3, 1), (W_ - 4, -1)):                     # tende raccolte ai lati, legate a metà
+            wid = np.where(y < H_ * 0.55, 6 - 3.5 * (y / (H_ * 0.55)) ** 2, 2.5 + 2.5 * (y - H_ * 0.55) / (H_ * 0.45))
+            m = (np.abs(x - cx) <= wid) & (y >= 3) & (y <= H_ - 3)
+            fold = 0.6 + 0.3 * np.sin(2 * np.pi * (x - cx) / 3)
+            img[m] = tones(fold, cur)[m]
+            tie = (np.abs(y - H_ * 0.55) <= 0.6) & (np.abs(x - cx) <= 3)
+            img[tie] = near("#d23424")
+    # riflessi diagonali sul vetro (sempre, anche davanti alle tende)
+    refl = (((x + y) % 23) < 2) & (y < H_ * 0.7) & ((x + y) % 46 < 23)
+    img[refl] = glass[6] if kind != "tende_chiuse" else white[3]
+    img[(((x + y) % 23) == 3) & (y < H_ * 0.6) & ((x + y) % 46 < 23) & (kind != "tende_chiuse")] = glass[5]
+    # telaio: cornice esterna, montante centrale, traverse a 1/3 e 2/3
+    frame = (x <= 1) | (x >= W_ - 2) | (y <= 1) | (y >= H_ - 2) | (np.abs(x - W_ / 2 + 0.5) <= 1)
+    bars = ((y == H_ // 3) | (y == 2 * H_ // 3)) & ~frame
+    img[frame | bars] = white[2]
+    img[((x == 0) | (y == 0)) | ((np.abs(x - W_ / 2 + 0.5) <= 1) & (x == W_ // 2 - 1))] = white[3]       # luce
+    img[(x == W_ - 1) | (y == H_ - 1) | ((x == W_ // 2) & ~((y == 0) | (y == H_ - 1)))] = white[1]      # ombra
+    img[bars & (np.roll(bars, -1, 0) == False) & False] = white[1]
+    img[(y == H_ // 3 + 1) | (y == 2 * H_ // 3 + 1)] = np.where(frame[(y == H_ // 3 + 1) | (y == 2 * H_ // 3 + 1)][:, None], img[(y == H_ // 3 + 1) | (y == 2 * H_ // 3 + 1)], white[0])
+    img[H_ // 2 - 2:H_ // 2 + 1, W_ // 2 + 1] = near("#dca024")       # maniglia in ottone
+    return img
+
+
+WINDOWS = {"persiana": shutter_leaf, "persiana_chiusa": shutter_closed, "finestra_vetro": lambda: window("vetro"),
+           "finestra_tende_chiuse": lambda: window("tende_chiuse"), "finestra_tende_aperte": lambda: window("tende_aperte")}
+
+
 # ---------------------------------------------------------------- salvataggio e caricamento
 def export():
     cat = json.loads((ASSETS / "catalog.json").read_text()) if (ASSETS / "catalog.json").exists() else {}
-    for g in ("materials", "water", "fx", "props"):
+    for g in ("materials", "water", "fx", "props", "windows"):
         (ASSETS / g).mkdir(parents=True, exist_ok=True)
     cat["materials"] = {}
     for n, fn in MATERIALS.items():
@@ -572,6 +655,11 @@ def export():
         im = fn()
         Image.fromarray(im, "RGBA").save(ASSETS / "props" / f"{n}.png")
         cat["props"][n] = {"file": f"props/{n}.png", "size": [im.shape[1], im.shape[0]]}
+    cat["windows"] = {}
+    for n, fn in WINDOWS.items():
+        im = fn()
+        Image.fromarray(im).save(ASSETS / "windows" / f"{n}.png")
+        cat["windows"][n] = {"file": f"windows/{n}.png", "size": [im.shape[1], im.shape[0]]}
     (ASSETS / "catalog.json").write_text(json.dumps(cat, indent=1, ensure_ascii=False))
     return cat
 
@@ -641,6 +729,39 @@ def _label(img, text, x, y):
     sub = img[y - 1:y + h + 1, x - 1:x + w + 1]
     if sub.shape[:2] == p.shape:
         sub[ring] = (18, 10, 14); sub[p] = (255, 246, 236)
+
+
+def window_preview():
+    """Le texture delle finestre da sole (4x) e montate su un muro d'intonaco: vetro, tende chiuse, tende aperte,
+    persiane chiuse; davanzale e cornice di travertino."""
+    out = ROOT / "output"
+    names = list(WINDOWS)
+    pad = 6
+    row1 = []
+    for n in names:
+        im = load("windows", n)
+        cell = np.full((WIN_H + 14, 46, 3), 24, np.uint8)
+        cell[2:2 + im.shape[0], (46 - im.shape[1]) // 2:(46 - im.shape[1]) // 2 + im.shape[1]] = im
+        row1.append(cell)
+    top = np.concatenate(row1, 1)
+    for i, n in enumerate(["anta", "2 ante", "vetro", "tende", "aperte"]):
+        _label(top, n, i * 46 + 3, WIN_H + 4)
+    WW = 8 + 3 * 74
+    top = np.concatenate([top, np.full((top.shape[0], WW - top.shape[1], 3), 24, np.uint8)], 1)
+    wall = tiled(load("materials", "intonaco_ocra"), WW, 70)
+    trav = load("materials", "travertino")
+    leaf = load("windows", "persiana")
+    for i, kind in enumerate(["finestra_vetro", "finestra_tende_chiuse", "finestra_tende_aperte"]):
+        x0 = 8 + i * 74 + 19
+        y0 = 14
+        wall[y0 - 3:y0 + WIN_H + 4, x0 - 3:x0 + WIN_W + 3] = tiled(trav, WIN_W + 6, WIN_H + 7)       # cornice in pietra
+        wall[y0:y0 + WIN_H, x0:x0 + WIN_W] = load("windows", kind)
+        wall[y0 + WIN_H + 1:y0 + WIN_H + 4, x0 - 5:x0 + WIN_W + 5] = near("#d1c9cb")               # davanzale
+        wall[y0 + WIN_H + 3, x0 - 5:x0 + WIN_W + 5] = near("#817788")
+        wall[y0:y0 + WIN_H, x0 - 19:x0 - 3] = leaf                                                  # persiane aperte
+        wall[y0:y0 + WIN_H, x0 + WIN_W + 3:x0 + WIN_W + 19] = leaf[:, ::-1]
+    sheet = np.concatenate([top, np.full((4, top.shape[1], 3), 24, np.uint8), wall], 0)
+    Image.fromarray(sheet).resize((sheet.shape[1] * 5, sheet.shape[0] * 5), Image.NEAREST).save(out / "libreria_finestre.png")
 
 
 def previews():
@@ -726,5 +847,6 @@ if __name__ == "__main__":
     cat = export()
     _catalog.cache_clear(); _image.cache_clear()
     previews()
+    window_preview()
     print("libreria:", {k: len(v) for k, v in cat.items()})
     print("prove: output/libreria_materiali.png, libreria_oggetti.png, libreria_via.png, libreria_animati.mp4")

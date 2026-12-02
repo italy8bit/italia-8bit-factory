@@ -321,3 +321,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `engine3d/runner.cjs`). Prova: luogo `world/places/piazzetta.js` (UV "a scatola" in metri, `TILE` = 1,2 m per
   quadrotto, così 1 texel è circa 1 pixel a 10 m) e `videos/libreria_3d.json` (5 s, loop 0 pixel, cielo "giorno").
   QA: movimento 11,8 (camera un po' veloce) e battito 0,97: è una prova tecnica, non un video da pubblicare.
+- Finestre (`assets/windows/`, 32x48 e anta 16x48): `persiana` (anta in legno verde a stecche: luce sopra, ombra sotto,
+  venatura, cornice, fermo), `persiana_chiusa` (due ante), `finestra_vetro` (cornice bianca, montante, traverse, vetro
+  con cielo riflesso e stanza scura), `finestra_tende_chiuse`, `finestra_tende_aperte` (tende raccolte con laccio rosso).
+  Mai più il "blocco marrone vuoto" al posto del vetro. Prova: `output/libreria_finestre.png`.
