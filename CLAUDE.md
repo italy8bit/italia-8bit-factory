@@ -429,3 +429,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
     indipendenti; se non concordano o non si trovano, NON va nel video (meglio dire meno che dire sbagliato).
   - Le fonti si salvano in `docs/fonti/<oggetto>.md` (titolo, sito, link, cosa conferma) prima di fare la scena.
 
+
+### SET FISSO: il balcone (`world/places/balcone.js`, riutilizzabile in altri video)
+- Tavolo rotondo con TOVAGLIA a quadretti rossi e bianchi come strato vero appoggiato (piano + falda con pieghe),
+  posacenere in ceramica con sigaretta e piantina in vasetto al centro, due sedie bistrot; pavimento in cotto,
+  ringhiera in ferro battuto con riccioli e fioriera di gerani, vasi (gerani, limone, basilico), muro con portafinestra,
+  persiane, lanterna, edera, filo di lucine (si accendono con la scheda luce: `userData.practical`, `userData.dark`).
+- Sfondo 3D low poly: 6 file di case che salgono verso la cupola (finestre e persiane della libreria, alcune accese di
+  notte, balconcini fioriti, comignoli, panni stesi), cupola a 8 spicchi con costoloni e lanterna, campanile a fasce,
+  colline e cipressi. Inquadrature fisse in `SHOTS` (largo, tavolo, città, angolo) o `spec.shots`.
+- Prova: `videos/balcone_v2.json`; foglio senza video `python3 -m tools.set_sheet videos/balcone_v2.json giorno,notte
+  "LARGO,TAVOLO,CITTÀ,ANGOLO" output/balcone_storyboard.png`.
