@@ -96,7 +96,11 @@ export async function create(spec, { W, H }) {
   for (let i = 0; i < 6; i++) { B(0.05, 0.6, 0.05, mat('wood'), -2.5 + i, 3.6, 3.55, chalet); }
   for (let i = 0; i < 5; i++) { const f = C(0.2, 0.15, 0.25, 7, mat('wood'), -2 + i, 3.45, 3.5, chalet); for (let k = 0; k < 3; k++) { const fl = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), color(k % 2 ? '#d23424' : '#e99a9d')); fl.position.set(-2.1 + i + k * 0.1, 3.65, 3.5); chalet.add(fl); } }
   B(1.3, 2.1, 0.1, color('#3e171e'), -1, 1.05, 2.51, chalet);
-  for (const x of [0.8, 1.8]) B(0.7, 0.8, 0.1, new THREE.MeshBasicMaterial({ color: new THREE.Color('#fceb7d') }), x, 1.7, 2.51, chalet);
+  for (const x of [0.8, 1.8]) B(0.7, 0.8, 0.1, new THREE.MeshBasicMaterial({ color: new THREE.Color('#fceb7d') }), x, 1.7, 2.51, chalet).userData.practical = 'window';
+  // luci della città per lo stile v2 (spente in v1: intensità 0; le accende la scheda luce del cielo)
+  for (const [x, y, z, b] of [[0, 2.3, 0.6, 7], [5.2, 2.6, 1.6, 10], [-2.6, 2.2, -1.8, 6]]) {
+    const L = new THREE.PointLight(0xffc870, 0, 9, 1.4); L.position.set(x, y, z); L.userData = { practical: 'lamp', base: b }; scene.add(L);
+  }
   const sign = B(1.2, 0.5, 0.08, mat('wood'), 0.4, 2.7, 2.6, chalet);
   // bancone esterno con cameriere
   B(2.2, 1.05, 0.6, mat('wood', [3, 2]), 0.3, 0.52, 3.3, chalet);

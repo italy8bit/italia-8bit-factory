@@ -15,12 +15,15 @@ from engine.world_video import anim_time, put_sky, sky_backdrop, world_spec
 NAMES = [("alba", "ALBA  06:30"), ("giorno", "GIORNO  13:00"), ("tramonto", "TRAMONTO  19:30"), ("notte", "NOTTE  22:30")]
 
 
-def main(t=1.0):
-    base = json.loads(Path("videos/piazza_v2.json").read_text())
+def main(video="videos/piazza_v2.json", t=1.0, out="output/cieli_v2_piazza.png", title="la stessa piazza"):
+    base = json.loads(Path(video).read_text())
+    base["style"] = "v2"
     tops, bots = [], []
     for n, cap in NAMES:
         spec = copy.deepcopy(base); spec["sky"] = n
-        spec["scenes"][0]["events"] = []
+        spec.get("world3d", {}).pop("sky", None)
+        for sc in spec["scenes"]:
+            sc["events"] = []
         ws = world_spec(spec)
         bd = sky_backdrop(spec)
         tops.append(bd.frame(t))
@@ -36,7 +39,7 @@ def main(t=1.0):
         f = ImageFont.truetype("DejaVuSans-Bold.ttf", 26); s = ImageFont.truetype("DejaVuSans.ttf", 17)
     except OSError:
         f = s = ImageFont.load_default()
-    dr.text((gap, 14), "CIELI + LUCE  -  stile v2  (sopra: cielo e nuvole, sotto: la stessa piazza con la sua scheda luce)", font=f, fill=(236, 244, 248))
+    dr.text((gap, 14), f"CIELI + LUCE  -  stile v2  (sopra: cielo e nuvole, sotto: {title} con la sua scheda luce)", font=f, fill=(236, 244, 248))
     L = json.loads(Path("styles/lights.json").read_text())
     for i, ((n, cap), a, b) in enumerate(zip(NAMES, tops, bots)):
         x = gap + i * (W + gap)
@@ -46,10 +49,14 @@ def main(t=1.0):
                 f"lampioni {'accesi' if l['lamps'] else 'spenti'}, finestre accese {int(l['windows'] * 100)}%"]
         for k, line in enumerate(info):
             dr.text((x, 56 + 2 * H + 2 * gap + k * 22), line, font=s, fill=(110, 200, 224))
-    out = Path("output/cieli_v2_piazza.png")
+    out = Path(out)
     sheet.save(out)
     print("scritto", out, sheet.size)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 1:
+        main(sys.argv[1], float(sys.argv[2]), sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else "il luogo")
+    else:
+        main()

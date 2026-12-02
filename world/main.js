@@ -3,8 +3,9 @@
 // per ogni fotogramma; il tempo t viene SOLO da fuori (niente orologio reale).
 import * as THREE from './vendor/three/three.module.js';
 import { loadColors, PixelPipeline } from './lib/pixel.js';
+import { lightRig } from './lib/lighting.js';
 
-let renderer, pipe, place, W, H, anchorNames = [];
+let renderer, pipe, place, W, H, anchorNames = [], rig = null;
 
 // i colori scritti nel codice sono già quelli della palette: niente conversioni automatiche
 THREE.ColorManagement.enabled = false;
@@ -33,6 +34,9 @@ window.setup = async (spec) => {
     if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material);
   });
   window.__spec = spec;
+  // stile v2: la scheda luce del cielo comanda sole, cielo, suolo e luci della città di QUALSIASI luogo
+  // (la piazzetta la legge già da sola; per gli altri luoghi la applica qui, dopo ogni update)
+  if (spec.light && !place.ownsLight) rig = lightRig(place, spec.light);
   if (spec.skyKey) pipe.post.uniforms.skyKey.value = 1.0;     // il cielo lo mette il montaggio (libreria assets/sky)
   // colori fissi di un personaggio: ognuno sostituisce il colore più vicino della palette a 64 (solo per questo luogo)
   if (place.paletteAdd) {
@@ -51,6 +55,7 @@ window.setup = async (spec) => {
 window.renderFrame = (tt) => {
   const [t, tau] = Array.isArray(tt) ? tt : [tt, tt];
   place.update(t, tau);
+  if (rig) rig();
   const postAll = Object.assign({}, place.post || {}, (window.__spec && window.__spec.stylePost) || {});
   for (const [k, v] of Object.entries(postAll)) {
     const u = pipe.post.uniforms[k];

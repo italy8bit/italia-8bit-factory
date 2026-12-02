@@ -1,5 +1,5 @@
 {
- "_descr": "Schede luce per cielo (stile v2). Il cielo comanda: sole/luna dallo stesso lato del disco disegnato nel cielo (side -1 sinistra, +1 destra, sempre dietro la scena), altezza in gradi, colori, nebbia = orizzonte, filo di luce = colore del cielo, luci della città (lampioni, finestre accese, fontana). front: +1 il sole illumina le facciate verso la camera (giorno), -1 controluce da dietro la scena.",
+ "_descr": "Schede luce per cielo (stile v2). Il cielo comanda: sole/luna dallo stesso lato del disco disegnato nel cielo (side -1 sinistra, +1 destra, sempre dietro la scena), altezza in gradi, colori, nebbia = orizzonte, filo di luce = colore del cielo, luci della città (lampioni, finestre accese, fontana). front: +1 il sole illumina le facciate verso la camera (giorno), -1 controluce da dietro la scena. fill: luce di riempimento senza ombre dal lato della camera (i personaggi restano leggibili col sole basso o di notte), colore fill_col.",
  "alba": {
   "side": 1,
   "elev": 10,
@@ -24,7 +24,9 @@
   "lamps": 0,
   "windows": 0.15,
   "fountain": 0,
-  "front": -0.3
+  "front": -0.3,
+  "fill": 1.1,
+  "fill_col": "#e8b8c8"
  },
  "giorno": {
   "side": -1,
@@ -50,7 +52,9 @@
   "lamps": 0,
   "windows": 0.0,
   "fountain": 0,
-  "front": 1
+  "front": 1,
+  "fill": 0.3,
+  "fill_col": "#fff0d8"
  },
  "tramonto": {
   "side": -1,
@@ -76,7 +80,9 @@
   "lamps": 16,
   "windows": 0.35,
   "fountain": 8,
-  "front": -0.6
+  "front": -0.6,
+  "fill": 1.2,
+  "fill_col": "#ffb080"
  },
  "notte": {
   "side": 1,
@@ -102,6 +108,8 @@
   "lamps": 30,
   "windows": 0.5,
   "fountain": 18,
-  "front": -0.5
+  "front": -0.5,
+  "fill": 0.9,
+  "fill_col": "#8fa8e8"
  }
 }

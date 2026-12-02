@@ -376,3 +376,13 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Foglio: `python3 -m tools.sky_light_sheet` -> `output/cieli_v2_piazza.png` (sopra cielo e nuvole, sotto la piazza).
 - Da fare: portare la scheda luce negli altri luoghi (cucina del caffè, bar in montagna) e mescolare le schede quando
   l'orario cambia durante un video.
+- Scheda luce collegata a TUTTI i luoghi (stile v2): `world/lib/lighting.js` `lightRig(place, scheda)` applicato da
+  `world/main.js` dopo ogni update (tranne i luoghi con `ownsLight`, come la piazzetta): sole del luogo (prima
+  DirectionalLight) con colore/forza/direzione della scheda rispetto alla camera iniziale, HemisphereLight, luce di
+  riempimento senza ombre dal lato camera (`fill`, `fill_col` nella scheda: i personaggi restano leggibili col sole
+  basso e di notte), luci della città segnate dai luoghi con `userData.practical` = 'lamp' | 'fountain' | 'window'
+  (`userData.base` = forza piena). In v2 il cielo c'è sempre (`"auto"` se il video non lo dice).
+- Luci segnate finora: bar in montagna (3 lampade, 2 finestre dello chalet), cucina del caffè (lampada al soffitto).
+  In v1 sono a intensità 0: verificato che il fotogramma v1 del bar è identico pixel per pixel.
+- Fogli: `output/cieli_v2_bar_montagna.png`, `cieli_v2_balcone_caffe.png`, `cieli_v2_cucina_caffe.png`
+  (`python3 -m tools.sky_light_sheet <video.json> <t> <out.png> "<titolo>"`).

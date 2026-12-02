@@ -63,7 +63,8 @@ def world_spec(spec: dict) -> dict:
     if cfg["name"] != "v1":                    # stile v2: risoluzione, materiali e post-filtro dello stile
         w["width"], w["height"] = cfg["width"], cfg["height"]
         w["style"], w["styleCfg"], w["stylePost"] = cfg["name"], cfg, cfg["post"]
-        skc = spec.get("sky") or w.get("sky")
+        skc = spec.get("sky") or w.get("sky") or "auto"       # in v2 c'è sempre un cielo della libreria
+        w["skyKey"] = 1
         if skc:
             import json as _j
             from engine.gfx import sky as SKY
@@ -87,6 +88,8 @@ KEY = np.array([255, 0, 255], np.uint8)
 def sky_backdrop(spec: dict):
     """Cielo + nuvole della libreria per questo video (o None). "sky" nel JSON del video o in world3d."""
     cfg = spec.get("sky") or spec.get("world3d", {}).get("sky")
+    if not cfg and spec.get("style") == "v2":
+        cfg = "auto"
     if not cfg:
         return None
     from engine.gfx import sky as SKY

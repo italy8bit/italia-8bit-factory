@@ -189,7 +189,7 @@ export async function create(spec, { W, H }) {
     travertino: new THREE.Vector3(-2.3, 0.55, 1.4), sampietrini: new THREE.Vector3(3.5, 0, 6), lampione: new THREE.Vector3(-5.5, 4.4, -5),
     finestra: new THREE.Vector3(-1.25, 5.3, -9.9) };
   return {
-    scene, camera, anchors,
+    scene, camera, anchors, ownsLight: !!LT,
     post: SERA ? { fogColor: [0.07, 0.1, 0.19], fogNear: 12, fogFar: 70, fogSteps: 6, fogMax: 0.55, sat: 1.0, ditherBias: 0.25, dither: 1.0,
       rimMode: 1, rim: [0.72, 0.87, 0.94] }
       : { fogColor: [0.72, 0.87, 0.94], fogNear: 30, fogFar: 260, fogSteps: 4, fogMax: 0.5, sat: 1.1, ditherBias: 0.55, dither: 1.0 },

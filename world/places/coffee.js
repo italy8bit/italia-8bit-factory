@@ -86,6 +86,8 @@ export async function create(spec, { THREE: _T, W, H }) {
   Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 30 });
   sun.shadow.bias = -0.0008;
   scene.add(sun);
+  // lampada della cucina per lo stile v2 (spenta in v1: intensità 0; la accende la scheda luce di sera e di notte)
+  { const L = new THREE.PointLight(0xffd090, 0, 5, 1.4); L.position.set(0.6, 2.5, -0.4); L.userData = { practical: 'lamp', base: 7 }; scene.add(L); }
 
   const add = (m, parent = scene) => { parent.add(m); return m; };
   const box = (w, h, d, material, x, y, z, parent = scene) => {
