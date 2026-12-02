@@ -447,3 +447,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   (asta inclinata, telo con onda leggera, texture 12x8 verde/bianco/rosso).
 - Prova: `videos/balcone_v2.json`; foglio senza video `python3 -m tools.set_sheet videos/balcone_v2.json giorno,notte
   "LARGO,TAVOLO,CITTÀ,ANGOLO" output/balcone_storyboard.png`.
+
+### GLOW a pixel (prova per lo stile v2, dal 2° video di riferimento; `engine/gfx/glow.py`)
+- Analisi del riferimento: nucleo chiaro, alone a BANDE con dithering (pieno, scacchiera 50%, puntini 25%), colore che
+  va dal colore della luce verso arancio e poi rosa/magenta al bordo (luci fredde: blu -> viola), filo di luce sui bordi.
+- `glow(frame, strength, threshold, radius)`: solo luci vere (calde o fredde: |R-B| alto), mai le superfici bianche
+  illuminate; sfocature a 3 raggi, 3 bande con soglie Bayer fisse, colori riportati alla tavolozza + 9 colori di alone.
+- Prova sul balcone: `python3 -m tools.glow_sheet` -> `output/balcone_glow_storyboard.png` (giorno/notte, senza/con) e
+  `output/balcone_glow_zoom.png`. Di giorno quasi invisibile (nessuna luce accesa), di notte su finestre, lucine, lampade.
+  NON ancora dentro lo stile v2: si collega dopo l'ok del titolare (in `world_video.emit`, dopo `put_sky`).
