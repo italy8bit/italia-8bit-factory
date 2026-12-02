@@ -182,6 +182,19 @@ export async function create(spec, { W, H }) {
   coppi.repeat.set(10, 3);
   const roof = surf({ map: coppi }), roofD = col('#833d26');
   const glowMat = () => new THREE.MeshBasicMaterial({ color: new THREE.Color('#fceb7d'), transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+  // bandiera italiana appesa: asta inclinata che esce dalla facciata, telo con un'onda leggera (verde, bianco, rosso)
+  let flagsLeft = 6;
+  const flagTex = (() => { const c = document.createElement('canvas'); c.width = 12; c.height = 8; const g = c.getContext('2d');
+    [['#367331', 0], ['#fff6ec', 4], ['#d23424', 8]].forEach(([h, x0]) => { g.fillStyle = h; g.fillRect(x0, 0, 4, 8); });
+    g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, 7, 12, 1);
+    const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.NoColorSpace; return t; })();
+  function flag(x, y, z) {
+    const pole = put(new THREE.CylinderGeometry(0.025, 0.025, 1.6, 5), iron, x, y, z + 0.5, scene, false); pole.rotation.x = 0.9;
+    const g = new THREE.PlaneGeometry(1.2, 0.8, 6, 1), pp = g.attributes.position;
+    for (let i = 0; i < pp.count; i++) { const u = (pp.getX(i) + 0.6) / 1.2; pp.setZ(i, 0.08 * Math.sin(u * Math.PI * 1.6) * u); pp.setY(i, pp.getY(i) - 0.18 * u * u); }
+    g.computeVertexNormals();
+    const fl = new THREE.Mesh(g, surf({ map: flagTex, side: THREE.DoubleSide })); fl.position.set(x + 0.6, y + 0.1, z + 1.05); scene.add(fl);
+  }
   function house(x, z, w, h, d, seed, base = -9) {
     const wall = M[walls[seed % walls.length]];
     putW(new THREE.BoxGeometry(w, h, d), wall, x, base + h / 2, z);
@@ -201,6 +214,7 @@ export async function create(spec, { W, H }) {
         const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.8), glowMat()); gl.position.set(px, py, pz + 0.01); gl.userData.practical = 'window'; gl.userData.bias = 0.25; scene.add(gl);
         for (const s of [-1, 1]) { const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 2.0), surf({ map: W_.persiana })); sh.position.set(px + s * 0.97, py, pz + 0.015); scene.add(sh); }
       }
+      if (flagsLeft > 0 && f === 0 && base + h > 3 && hash(seed * 3, c, 41) > 0.72) { flag(px + 0.9, py + 0.6, pz); flagsLeft--; }
       if (hash(seed, f * 5 + c, 13) > 0.62 && f > 0) {           // balconcino con ringhiera e gerani
         put(new THREE.BoxGeometry(1.5, 0.1, 0.6), M.travertino, px, py - 0.78, pz + 0.3, scene, false);
         put(new THREE.BoxGeometry(1.5, 0.55, 0.04), iron, px, py - 0.47, pz + 0.58, scene, false);
@@ -242,8 +256,10 @@ export async function create(spec, { W, H }) {
   put(new THREE.BoxGeometry(5.8, 0.8, 5.8), col('#d1c9cb'), CX, 49.4, CZ);
   // alberi italiani tra le case: cipressi (coni stretti a 2 toni), pini a ombrello (tronco + chioma piatta), ulivi
   const cyp = [col('#14281c'), col('#25552b')], pineTop = [col('#25552b'), col('#367331')], trunk = col('#4e2218'), olive = col('#6e8c30');
-  const cypress = (x, y, z, h) => { put(new THREE.ConeGeometry(h * 0.13, h, 7), cyp[0], x, y + h / 2, z, scene, false);
-    put(new THREE.ConeGeometry(h * 0.09, h * 0.8, 7), cyp[1], x - h * 0.03, y + h * 0.5, z + h * 0.06, scene, false); };
+  // cipresso smussato: sagoma a fiamma (base stretta, pancia, punta arrotondata), due toni, low poly a 7 lati
+  const cypProfile = (h, w) => { const pts = []; for (let k = 0; k <= 10; k++) { const u = k / 10; const r = w * Math.pow(Math.sin(Math.PI * Math.min(1, 0.08 + u * 0.92)), 0.55) * (1 - 0.35 * u); pts.push(new THREE.Vector2(Math.max(0.001, r), u * h)); } return new THREE.LatheGeometry(pts, 7); };
+  const cypress = (x, y, z, h) => { put(cypProfile(h, h * 0.15), cyp[0], x, y, z, scene, false);
+    put(cypProfile(h * 0.82, h * 0.11), cyp[1], x - h * 0.03, y + h * 0.08, z + h * 0.07, scene, false); };
   const pine = (x, y, z, h) => { put(new THREE.CylinderGeometry(h * 0.04, h * 0.06, h * 0.8, 5), trunk, x, y + h * 0.4, z, scene, false);
     const c = put(new THREE.SphereGeometry(h * 0.42, 8, 4), pineTop[0], x, y + h * 0.88, z, scene, false); c.scale.y = 0.38;
     const c2 = put(new THREE.SphereGeometry(h * 0.3, 7, 4), pineTop[1], x - h * 0.1, y + h * 0.98, z + h * 0.08, scene, false); c2.scale.y = 0.35; };
