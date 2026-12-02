@@ -414,5 +414,17 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   4,5-6,6 funzionamento, 6,4-7,4 dissolvenza a solida, fino a 7,8 ritorno alla rotazione di partenza.
 - 3D vero e fluido (non la sezione a metà): luogo `world/places/howitworks_moka.js` (moka low poly in cm, `shell()` =
   guscio con opacità e spigoli, liquidi come solidi che crescono, tempi in `spec.timeline`), montaggio
-  `python3 -m tools.how_it_works_3d` -> `output/how_it_works_moka_3d.mp4` (6 s, 360x640 x3, AAC).
+  `python3 -m tools.how_it_works_3d` -> `output/how_it_works_moka_3d.mp4` (8 s, 360x640 x3, AAC).
   Per un altro oggetto: nuovo luogo con gli stessi 4 tempi (xray, apart, funzionamento, ritorno) e lo stesso montaggio.
+- FONTI (regola del titolare): ogni "how it works" spiega come funziona DAVVERO l'oggetto (es. una chitarra), con
+  nozioni prese online SOLO da fonti attendibili, niente "fuffa":
+  - SI: produttori e loro manuali tecnici, università e corsi universitari, musei della scienza e della tecnica,
+    enti di normazione e organismi pubblici, enciclopedie con redazione (es. Britannica, Treccani), libri e articoli
+    scientifici o tecnici, riviste specializzate serie.
+  - NO come fonte unica: blog e siti anonimi, siti pieni di pubblicità o scritti per i motori di ricerca, social,
+    forum, video senza fonti, testi generati in automatico. Wikipedia solo come punto di partenza: si controllano le
+    fonti che cita e si usano quelle.
+  - Ogni fatto (pezzi, come funziona, numeri come pressioni o temperature) confermato da almeno 2 fonti attendibili
+    indipendenti; se non concordano o non si trovano, NON va nel video (meglio dire meno che dire sbagliato).
+  - Le fonti si salvano in `docs/fonti/<oggetto>.md` (titolo, sito, link, cosa conferma) prima di fare la scena.
+
