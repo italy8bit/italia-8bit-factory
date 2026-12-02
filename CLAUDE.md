@@ -266,3 +266,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Si usa **solo quando l'utente lo chiede** (es. la moka "in dettaglio" dentro un video), mai di default.
 - Nel video: la pagina si può fotografare con il Chromium già usato per il 3D e montare come inserto; da collegare
   la prima volta che serve. Origine e cosa è stato tolto: `.claude/skills/anatomy/ORIGINE.md`.
+- Prima figura: moka esplosa `tools/anatomy/moka/build.mjs` (`--apart`) -> `output/moka_anatomy*.html`; corpi ottagonali
+  con `octa()` (tronco di piramide a facce piatte, il tornio dell'abilità darebbe un contorno tondo). Colori SOLO dalla
+  tavolozza `world/palette.json` (classi `.mk-*`). Pixel art: `python3 -m tools.anatomy.pixelize a.png [b.png] out.png`
+  (270x480, colori della tavolozza, contorno 1 px, 4x) -> `output/moka_anatomy_pixel.png`.
