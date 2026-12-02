@@ -4,7 +4,7 @@ import json, sys, time
 from pathlib import Path
 from PIL import Image, ImageDraw
 from engine.web3d import frames
-from engine.world_video import world_spec, anim_time, sky_backdrop, put_sky, style_glow
+from engine.world_video import world_spec, anim_time, sky_backdrop, put_sky, style_glow, noglow_mask
 
 if __name__ == "__main__":
     spec = json.loads(Path(sys.argv[1]).read_text())
@@ -13,7 +13,7 @@ if __name__ == "__main__":
     ws = world_spec(spec)
     t0 = time.time()
     bd = sky_backdrop(spec)
-    fr = [style_glow(put_sky(f, bd, t), spec) for f, t in zip(frames(ws, [(t, anim_time(spec, t)) for t in ts]), ts)]
+    fr = [style_glow(put_sky(f, bd, t), spec, noglow_mask(f, spec)) for f, t in zip(frames(ws, [(t, anim_time(spec, t)) for t in ts]), ts)]
     print(f"{len(fr)} fotogrammi in {time.time() - t0:.1f}s")
     h, w = fr[0].shape[:2]
     sheet = Image.new("RGB", (w * 2 * len(fr), h * 2 + 16), (20, 16, 24))

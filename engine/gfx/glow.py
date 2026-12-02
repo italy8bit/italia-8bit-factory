@@ -55,7 +55,7 @@ def _tint(rgb, t):
 
 
 def glow(frame: np.ndarray, strength: float = 1.0, threshold: float = 0.78, radius: int = 6,
-         mask: np.ndarray | None = None) -> np.ndarray:
+         mask: np.ndarray | None = None, exclude: np.ndarray | None = None) -> np.ndarray:
     """frame (H, W, 3) uint8 -> con alone a pixel. `mask` facoltativa: True dove ci sono fonti di luce."""
     if strength <= 0:
         return frame
@@ -67,6 +67,8 @@ def glow(frame: np.ndarray, strength: float = 1.0, threshold: float = 0.78, radi
     # Le superfici bianche illuminate (tovaglia, marmo, intonaco chiaro) NON emettono luce.
     tint = np.abs(f[..., 0] - f[..., 2]) / 255
     src = src * np.clip((tint - 0.09) / 0.1, 0, 1)
+    if exclude is not None:                                   # oggetti segnati 'niente glow' (es. la tovaglia)
+        src = src * ~exclude
     if mask is not None:
         src = np.maximum(src * 0.3, mask.astype(np.float32))
     if src.max() <= 0.01:

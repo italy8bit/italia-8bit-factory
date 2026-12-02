@@ -458,3 +458,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   DENTRO lo stile v2 (ok del titolare): `styles/v2.json` -> `glow` con forza/soglia/raggio per alba, giorno, tramonto,
   notte; `world_video.style_glow(fr, spec)` dopo `put_sky` (prima di sottotitoli e grafica), anche in `tests.still_world`
   e `tools.set_sheet`. In v1 nessun glow.
+- Oggetti SENZA glow: `userData.noGlow = true` sulla mesh (es. la tovaglia del balcone). In v2 (`glowMask`) il post-filtro
+  mette il bit basso del blu a 1 su quei pixel (secondo giro delle normali con alfa 0, differenza di 1/255 invisibile);
+  `world_video.noglow_mask(fr, spec)` lo legge PRIMA di `put_sky` e `style_glow(fr, spec, maschera)` li esclude.

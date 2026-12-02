@@ -63,6 +63,8 @@ def world_spec(spec: dict) -> dict:
     if cfg["name"] != "v1":                    # stile v2: risoluzione, materiali e post-filtro dello stile
         w["width"], w["height"] = cfg["width"], cfg["height"]
         w["style"], w["styleCfg"], w["stylePost"] = cfg["name"], cfg, cfg["post"]
+        if cfg.get("glow"):
+            w["glowMask"] = 1
         skc = spec.get("sky") or w.get("sky") or "auto"       # in v2 c'è sempre un cielo della libreria
         w["skyKey"] = 1
         if skc:
@@ -110,7 +112,15 @@ def put_sky(fr, backdrop, t):
     return fr
 
 
-def style_glow(fr, spec):
+def noglow_mask(fr, spec):
+    """Pixel degli oggetti segnati userData.noGlow (bit basso del blu, solo stile v2): da leggere PRIMA di put_sky."""
+    from engine import style as STYLE
+    if not STYLE.of(spec).get("glow"):
+        return None
+    return ((fr[..., 2] & 1) == 1) & ~(fr == KEY).all(-1)
+
+
+def style_glow(fr, spec, noglow=None):
     """Stile v2: glow a pixel sulle luci vere, con la forza scelta per il cielo del video (styles/v2.json -> glow)."""
     from engine import style as STYLE
     cfg = STYLE.of(spec)
@@ -120,7 +130,7 @@ def style_glow(fr, spec):
     from engine.gfx import sky as SKY
     from engine.gfx.glow import glow
     name = SKY.resolve(spec.get("sky") or spec.get("world3d", {}).get("sky") or "auto", spec)["name"]
-    return glow(fr, **gl.get(name, gl["giorno"]))
+    return glow(fr, exclude=noglow, **gl.get(name, gl["giorno"]))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -219,8 +229,9 @@ def render(spec: dict, out_dir: Path) -> Path:
         nonlocal written
         if fr is None:
             return
+        ng = noglow_mask(fr, spec)
         fr = put_sky(fr, backdrop, written / FPS)
-        fr = style_glow(fr, spec)
+        fr = style_glow(fr, spec, ng)
         if written == 0:
             ends["scene_first"] = fr.copy()
         ends["scene_last"] = fr.copy()

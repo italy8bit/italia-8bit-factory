@@ -37,7 +37,8 @@ window.setup = async (spec) => {
   // stile v2: la scheda luce del cielo comanda sole, cielo, suolo e luci della città di QUALSIASI luogo
   // (la piazzetta la legge già da sola; per gli altri luoghi la applica qui, dopo ogni update)
   if (spec.light && !place.ownsLight) rig = lightRig(place, spec.light);
-  if (spec.skyKey) pipe.post.uniforms.skyKey.value = 1.0;     // il cielo lo mette il montaggio (libreria assets/sky)
+  if (spec.skyKey) pipe.post.uniforms.skyKey.value = 1.0;
+  if (spec.glowMask) pipe.post.uniforms.glowMask.value = 1.0;   // stile v2: maschera degli oggetti senza glow     // il cielo lo mette il montaggio (libreria assets/sky)
   // colori fissi di un personaggio: ognuno sostituisce il colore più vicino della palette a 64 (solo per questo luogo)
   if (place.paletteAdd) {
     const pal = pipe.post.uniforms.pal.value, used = new Set();

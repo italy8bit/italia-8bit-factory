@@ -133,7 +133,7 @@ export async function create(spec, { W, H }) {
   checks.repeat.set(4, 4);
   const cloth = surf({ map: checks, side: THREE.DoubleSide });
   const CR = TR + 0.03;
-  put(new THREE.CylinderGeometry(CR, CR, 0.006, 32), cloth, 0, TOP + 0.004, -0.2);
+  put(new THREE.CylinderGeometry(CR, CR, 0.006, 32), cloth, 0, TOP + 0.004, -0.2).userData.noGlow = true;   // la tovaglia non fa alone
   const skirtGeo = new THREE.CylinderGeometry(CR, CR + 0.06, 0.24, 48, 4, true);
   { const p = skirtGeo.attributes.position, uv = skirtGeo.attributes.uv;
     for (let i = 0; i < p.count; i++) {
@@ -144,7 +144,7 @@ export async function create(spec, { W, H }) {
     }
     skirtGeo.computeVertexNormals(); }
   const skirtTex = checks.clone(); skirtTex.needsUpdate = true; skirtTex.repeat.set(1, 1);
-  put(skirtGeo, surf({ map: skirtTex, side: THREE.DoubleSide }), 0, TOP - 0.11, -0.2);
+  put(skirtGeo, surf({ map: skirtTex, side: THREE.DoubleSide }), 0, TOP - 0.11, -0.2).userData.noGlow = true;
   // posacenere in ceramica bianca con 3 tacche e una sigaretta appoggiata
   const ash = new THREE.Group(); ash.position.set(-0.08, TOP + 0.007, -0.24); scene.add(ash);
   put(new THREE.CylinderGeometry(0.075, 0.065, 0.028, 16), col('#fff6ec'), 0, 0.014, 0, ash);

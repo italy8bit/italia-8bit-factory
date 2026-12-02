@@ -185,7 +185,7 @@ export class PixelPipeline {
         ink: { value: new THREE.Vector3(0x2a / 255, 0x10 / 255, 0x18 / 255) }, outline: { value: 1.0 }, dither: { value: 1.0 },
         fogColor: { value: new THREE.Vector3(1, 0.8, 0.5) }, fogNear: { value: 40 }, fogFar: { value: 300 },
         fogSteps: { value: 4 }, fogMax: { value: 0.65 }, sat: { value: 1.0 }, ditherBias: { value: 0.35 }, skyKey: { value: 0.0 },
-        rimMode: { value: 0.0 }, rim: { value: new THREE.Vector3(0.72, 0.87, 0.94) },
+        glowMask: { value: 0.0 }, rimMode: { value: 0.0 }, rim: { value: new THREE.Vector3(0.72, 0.87, 0.94) },
       },
       vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0);} `,
       fragmentShader: `
@@ -193,7 +193,7 @@ export class PixelPipeline {
         uniform vec3 pal[64]; uniform vec2 res; uniform float near; uniform float far; uniform vec3 ink;
         uniform float outline; uniform float dither; varying vec2 vUv;
         uniform vec3 fogColor; uniform float fogNear; uniform float fogFar; uniform float fogSteps; uniform float fogMax;
-        uniform float sat; uniform float ditherBias; uniform float skyKey; uniform float rimMode; uniform vec3 rim;
+        uniform float sat; uniform float ditherBias; uniform float skyKey; uniform float rimMode; uniform float glowMask; uniform vec3 rim;
         float lin(float d){ float z=d*2.0-1.0; return (2.0*near*far)/(far+near-z*(far-near)); }
         float bayer(vec2 p){ int x=int(mod(p.x,4.0)), y=int(mod(p.y,4.0)); int i=y*4+x;
           int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); return (float(m[i])+0.5)/16.0; }
@@ -237,6 +237,13 @@ export class PixelPipeline {
           }
           float r = sqrt(b1)/(sqrt(b1)+sqrt(b2)+1e-6);
           vec3 outc = (dither > 0.5 && r*2.0 > bayer(gl_FragCoord.xy) + ditherBias) ? p2 : p1;
+          // maschera "niente glow" (stile v2): bit più basso del blu = 1 sugli oggetti con userData.noGlow
+          // (la normale ha alfa 0), 0 altrove; differenza di 1/255, invisibile
+          if (glowMask > 0.5) {
+            float bb = floor(outc.b * 255.0 + 0.5); bb -= mod(bb, 2.0);
+            if (texture2D(tNormal, vUv).a < 0.5) bb += 1.0;
+            outc.b = bb / 255.0;
+          }
           gl_FragColor = vec4(outc, 1.0);
         }`,
       depthTest: false, depthWrite: false,
@@ -254,6 +261,15 @@ export class PixelPipeline {
     scene.traverse(o => { if (o.userData.noNormals && o.visible) { o.visible = false; hidden.push(o); } });
     scene.overrideMaterial = this.normalMat;
     r.setRenderTarget(this.rtNormal); r.setClearColor(0x8080ff, 1); r.clear(); r.render(scene, camera);
+    if (this.post.uniforms.glowMask.value > 0.5) {         // secondo giro: solo gli oggetti senza glow, normale con alfa 0
+      const ng = [], off = [];
+      scene.traverse(o => { if (o.isMesh && o.visible) { if (o.userData.noGlow) ng.push(o); else { o.visible = false; off.push(o); } } });
+      if (ng.length) {
+        if (!this.normalMatNG) this.normalMatNG = new THREE.MeshNormalMaterial({ opacity: 0, side: THREE.DoubleSide });
+        scene.overrideMaterial = this.normalMatNG; r.autoClear = false; r.render(scene, camera); r.autoClear = true;
+      }
+      off.forEach(o => o.visible = true);
+    }
     scene.overrideMaterial = null; scene.background = bg; hidden.forEach(o => o.visible = true);
     r.setRenderTarget(null); r.render(this.quadScene, this.quadCam);
   }

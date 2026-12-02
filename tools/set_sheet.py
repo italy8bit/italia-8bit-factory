@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from engine.web3d import frames
-from engine.world_video import anim_time, put_sky, sky_backdrop, style_glow, world_spec
+from engine.world_video import anim_time, put_sky, sky_backdrop, style_glow, noglow_mask, world_spec
 
 
 def main(video, skies, names, out):
@@ -20,7 +20,7 @@ def main(video, skies, names, out):
         spec = copy.deepcopy(base); spec["sky"] = sk
         ws = world_spec(spec); bd = sky_backdrop(spec)
         ts = [i + 0.5 for i in range(len(names))]
-        rows.append((sk, [style_glow(put_sky(f, bd, t), spec) for f, t in zip(frames(ws, [(t, anim_time(spec, t)) for t in ts]), ts)]))
+        rows.append((sk, [style_glow(put_sky(f, bd, t), spec, noglow_mask(f, spec)) for f, t in zip(frames(ws, [(t, anim_time(spec, t)) for t in ts]), ts)]))
     W, H = rows[0][1][0].shape[1], rows[0][1][0].shape[0]
     g = 10
     sheet = Image.new("RGB", (len(names) * (W + g) + g, len(rows) * (H + 40 + g) + 60), (14, 18, 28))
