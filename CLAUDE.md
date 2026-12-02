@@ -488,8 +488,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   dove compare il colore chiave c'è sfondo. Primo piano (lupo, tavolo, balcone) invariato.
 - Varianti: A attuale; B prospettiva aerea (velo azzurro 35%, contrasto 0,7, denoise forte); C aerea forte (8 toni);
   D sfondo in soli azzurri analoghi; E palette corta 16 colori (11 caldi primo piano + 5 azzurri sfondo). In attesa.
-- Cielo "giorno" più chiaro (parte da #4994c6), cipressi e pini più chiari (#25552b/#367331, #367331/#4c923e).
+- Cielo "giorno" più chiaro e alberi più chiari: provati e poi ANNULLATI su richiesta del titolare (si torna allo stato
+  della "pulizia dello stile v2": cielo da #254987, cipressi #14281c/#25552b, pini #25552b/#367331).
 - Palette di RIFERIMENTO del titolare (costa ligure, 8 colori): #7E0808 #DB6E5F #213253 #638FB3 #6C8569 #C9C8A3
   #E9AB42 #F7DC89. Prova `python3 -m tools.palette_ref_test` -> `output/palette_riferimento.png`: 1 case in palette,
   2 tutta la scena in palette (lupo con i suoi colori di pelo), 3 case in palette più accesa (+35% saturazione) e lupo
   con contorno. Quantizzazione a 2 colori più vicini con dithering Bayer SOLO tra colori vicini. In attesa di scelta.
+- 4 MOMENTI del balcone col lupo seduto (stesse pose, inquadrature e focali diverse): `python3 -m tools.four_moments`
+  -> `output/balcone_4_momenti.png` (alba 22 mm da destra, giorno 35 mm frontale, tramonto 30 mm tre quarti da
+  sinistra, notte 50 mm dal basso).

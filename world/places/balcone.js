@@ -255,7 +255,7 @@ export async function create(spec, { W, H }) {
   for (let k = 3; k < 9; k += 2) put(new THREE.BoxGeometry(1.4, 2.4, 0.2), col('#3e171e'), CX, 11 + k * 4.2 + 2.1, CZ + 2.55, scene, false);
   put(new THREE.BoxGeometry(5.8, 0.8, 5.8), col('#d1c9cb'), CX, 49.4, CZ);
   // alberi italiani tra le case: cipressi (coni stretti a 2 toni), pini a ombrello (tronco + chioma piatta), ulivi
-  const cyp = [col('#25552b'), col('#367331')], pineTop = [col('#367331'), col('#4c923e')], trunk = col('#4e2218'), olive = col('#6e8c30');
+  const cyp = [col('#14281c'), col('#25552b')], pineTop = [col('#25552b'), col('#367331')], trunk = col('#4e2218'), olive = col('#6e8c30');
   // cipresso smussato: sagoma a fiamma (base stretta, pancia, punta arrotondata), due toni, low poly a 7 lati
   const cypProfile = (h, w) => { const pts = []; for (let k = 0; k <= 10; k++) { const u = k / 10; const r = w * Math.pow(Math.sin(Math.PI * Math.min(1, 0.08 + u * 0.92)), 0.55) * (1 - 0.35 * u); pts.push(new THREE.Vector2(Math.max(0.001, r), u * h)); } return new THREE.LatheGeometry(pts, 7); };
   const cypress = (x, y, z, h) => { put(cypProfile(h, h * 0.15), cyp[0], x, y, z, scene, false);
