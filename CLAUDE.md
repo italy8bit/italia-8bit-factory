@@ -489,3 +489,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Varianti: A attuale; B prospettiva aerea (velo azzurro 35%, contrasto 0,7, denoise forte); C aerea forte (8 toni);
   D sfondo in soli azzurri analoghi; E palette corta 16 colori (11 caldi primo piano + 5 azzurri sfondo). In attesa.
 - Cielo "giorno" più chiaro (parte da #4994c6), cipressi e pini più chiari (#25552b/#367331, #367331/#4c923e).
+- Palette di RIFERIMENTO del titolare (costa ligure, 8 colori): #7E0808 #DB6E5F #213253 #638FB3 #6C8569 #C9C8A3
+  #E9AB42 #F7DC89. Prova `python3 -m tools.palette_ref_test` -> `output/palette_riferimento.png`: 1 case in palette,
+  2 tutta la scena in palette (lupo con i suoi colori di pelo), 3 case in palette più accesa (+35% saturazione) e lupo
+  con contorno. Quantizzazione a 2 colori più vicini con dithering Bayer SOLO tra colori vicini. In attesa di scelta.
