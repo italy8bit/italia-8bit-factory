@@ -497,3 +497,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - 4 MOMENTI del balcone col lupo seduto (stesse pose, inquadrature e focali diverse): `python3 -m tools.four_moments`
   -> `output/balcone_4_momenti.png` (alba 22 mm da destra, giorno 35 mm frontale, tramonto 30 mm tre quarti da
   sinistra, notte 50 mm dal basso).
+- PROVA "golden hour" dal riferimento del titolare (solo test, stili invariati): `python3 -m tools.golden_test` ->
+  `output/prova_golden.png` (attuale | prova | riferimento) e `_solo.png`. Solo per la prova: 540x960, scheda luce
+  dorata bassa da sinistra-davanti (`GOLDEN`), ombre morbide (`spec.softShadows` -> PCFSoftShadowMap, opzione nuova in
+  `world/main.js`, spenta di default), filo di luce dorato, grade in Python (ombre blu, luci oro, vignettatura).

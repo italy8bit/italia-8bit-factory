@@ -22,6 +22,7 @@ window.setup = async (spec) => {
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.BasicShadowMap;          // ombre nette, a pixel
+  if (spec.softShadows) renderer.shadowMap.type = THREE.PCFSoftShadowMap;   // solo prove: ombre morbide
   pipe = new PixelPipeline(renderer, W, H);
   const mod = await import(`./places/${spec.place}.js`);
   place = await mod.create(spec, { THREE, W, H });
