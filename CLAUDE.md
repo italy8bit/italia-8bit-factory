@@ -307,3 +307,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `world_video.put_sky` lo sostituisce con `sky.Backdrop` (cielo + nuvole) prima della grafica. `skyName` arriva alla
   pagina: i luoghi dovrebbero adattare luce e nebbia all'ora (da fare luogo per luogo; ora la luce resta quella del luogo).
   Prova: `tests.still_world` fa lo stesso. `videos/beer_mountain.json` ha `"sky": "giorno"` (pomeriggio di sole).
+- Libreria allargata (`engine/library.py`, `python3 -m engine.library` rifà tutto + prove):
+  `assets/materials/` 14 quadrotti 32x32 senza giunte (intonaco ocra/rosa/giallo/bianco, mattoni, pietra a vista, tufo,
+  travertino, sampietrini, cotto, maiolica, marmo, lastricato, parquet); `assets/water/` mare, fiume, fontana, laguna
+  (strisce di 12 fotogrammi, loop, 8 fps); `assets/fx/` vapore, fumo, fiamma_gas, fuoco (RGBA, 12 fps);
+  `assets/props/` lampione, lanterna_muro, scooter_menta/rosso/azzurro (scooter generico anni '60, mai il nome di un
+  marchio), tavolino_bar, balcone_gerani, vaso_basilico, vaso_geranio (contorno #120a0e).
+  API: `load(gruppo, nome)`, `frames`, `frame_at(gruppo, nome, t)`, `tiled(quadrotto, w, h, ox, oy)`, `blit`.
+  Prove: `output/libreria_materiali.png`, `libreria_oggetti.png`, `libreria_via.png`, `libreria_animati.mp4`.
+  Ultimo passo deciso dal titolare: schede di luce per i 4 cieli (dopo la libreria).

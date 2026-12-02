@@ -60,5 +60,192 @@
    "sky/clouds/notte_near_2.png",
    "sky/clouds/notte_near_3.png"
   ]
+ },
+ "materials": {
+  "intonaco_ocra": {
+   "file": "materials/intonaco_ocra.png",
+   "tile": 32
+  },
+  "intonaco_rosa": {
+   "file": "materials/intonaco_rosa.png",
+   "tile": 32
+  },
+  "intonaco_giallo": {
+   "file": "materials/intonaco_giallo.png",
+   "tile": 32
+  },
+  "intonaco_bianco": {
+   "file": "materials/intonaco_bianco.png",
+   "tile": 32
+  },
+  "mattoni": {
+   "file": "materials/mattoni.png",
+   "tile": 32
+  },
+  "pietra_a_vista": {
+   "file": "materials/pietra_a_vista.png",
+   "tile": 32
+  },
+  "tufo": {
+   "file": "materials/tufo.png",
+   "tile": 32
+  },
+  "travertino": {
+   "file": "materials/travertino.png",
+   "tile": 32
+  },
+  "sampietrini": {
+   "file": "materials/sampietrini.png",
+   "tile": 32
+  },
+  "cotto": {
+   "file": "materials/cotto.png",
+   "tile": 32
+  },
+  "maiolica": {
+   "file": "materials/maiolica.png",
+   "tile": 32
+  },
+  "marmo": {
+   "file": "materials/marmo.png",
+   "tile": 32
+  },
+  "lastricato": {
+   "file": "materials/lastricato.png",
+   "tile": 32
+  },
+  "parquet": {
+   "file": "materials/parquet.png",
+   "tile": 32
+  }
+ },
+ "water": {
+  "mare": {
+   "file": "water/mare.png",
+   "tile": 32,
+   "frames": 12,
+   "fps": 8
+  },
+  "fiume": {
+   "file": "water/fiume.png",
+   "tile": 32,
+   "frames": 12,
+   "fps": 8
+  },
+  "fontana": {
+   "file": "water/fontana.png",
+   "tile": 32,
+   "frames": 12,
+   "fps": 8
+  },
+  "laguna": {
+   "file": "water/laguna.png",
+   "tile": 32,
+   "frames": 12,
+   "fps": 8
+  }
+ },
+ "fx": {
+  "vapore": {
+   "file": "fx/vapore.png",
+   "size": [
+    16,
+    32
+   ],
+   "frames": 12,
+   "fps": 12
+  },
+  "fumo": {
+   "file": "fx/fumo.png",
+   "size": [
+    24,
+    48
+   ],
+   "frames": 12,
+   "fps": 12
+  },
+  "fiamma_gas": {
+   "file": "fx/fiamma_gas.png",
+   "size": [
+    32,
+    12
+   ],
+   "frames": 8,
+   "fps": 12
+  },
+  "fuoco": {
+   "file": "fx/fuoco.png",
+   "size": [
+    24,
+    32
+   ],
+   "frames": 8,
+   "fps": 12
+  }
+ },
+ "props": {
+  "lampione": {
+   "file": "props/lampione.png",
+   "size": [
+    18,
+    66
+   ]
+  },
+  "lanterna_muro": {
+   "file": "props/lanterna_muro.png",
+   "size": [
+    26,
+    26
+   ]
+  },
+  "scooter_menta": {
+   "file": "props/scooter_menta.png",
+   "size": [
+    50,
+    34
+   ]
+  },
+  "scooter_rosso": {
+   "file": "props/scooter_rosso.png",
+   "size": [
+    50,
+    34
+   ]
+  },
+  "scooter_azzurro": {
+   "file": "props/scooter_azzurro.png",
+   "size": [
+    50,
+    34
+   ]
+  },
+  "tavolino_bar": {
+   "file": "props/tavolino_bar.png",
+   "size": [
+    50,
+    34
+   ]
+  },
+  "balcone_gerani": {
+   "file": "props/balcone_gerani.png",
+   "size": [
+    50,
+    42
+   ]
+  },
+  "vaso_basilico": {
+   "file": "props/vaso_basilico.png",
+   "size": [
+    18,
+    22
+   ]
+  },
+  "vaso_geranio": {
+   "file": "props/vaso_geranio.png",
+   "size": [
+    18,
+    22
+   ]
+  }
  }
 }
