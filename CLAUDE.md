@@ -335,3 +335,11 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Prova: luogo `world/places/particelle_test.js` (zampillo, fumo, fiamma, scintille) -> `output/particelle_prova.png`.
 - Limite: un sistema di particelle non torna identico dopo un periodo; per i loop esatti serve una dissolvenza o
   emettitori periodici (da fare quando serve). Gli effetti 2D della libreria (`assets/fx`) restano per gli inserti.
+
+### Prova di stile "illustrazione" (dal video di riferimento del titolare; SOLO prova, prompt master invariato)
+- `python3 -m tools.style_test` -> `output/stile_piazza_sera.mp4` (5 s). Piazzetta con `look: "sera"`: 360x640 (x3),
+  luce morbida (Lambert, niente gradini toon), texture calmate (`matTex(..., {soft: 0.45})`), filo di luce chiaro al
+  posto del contorno scuro (`rimMode` nel post-filtro), notte blu con lampioni caldi (PointLight), finestre della
+  libreria (alcune accese), particelle three.quarks (zampillo, scintille sull'acqua), HUD in stile riferimento
+  (didascalia che si scrive, riquadro ZOOM con scala, etichette sottolineate con linea guida verso il punto 3D).
+- Tutto opzionale: senza `look`/`rimMode` i video esistenti non cambiano.

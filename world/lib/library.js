@@ -14,10 +14,17 @@ function canvasTex(cv, repeat) {
   t.repeat.set(repeat[0], repeat[1]);
   return t;
 }
-export async function matTex(name, repeat = [1, 1]) {
-  const im = await image(`/assets/materials/${name}.png`);
+// soft (0..1): avvicina ogni pixel al colore medio del quadrotto (texture più calma, stile "illustrazione")
+export async function matTex(name, repeat = [1, 1], { soft = 0, group = 'materials' } = {}) {
+  const im = await image(`/assets/${group}/${name}.png`);
   const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height;
-  cv.getContext('2d').drawImage(im, 0, 0);
+  const ctx = cv.getContext('2d'); ctx.drawImage(im, 0, 0);
+  if (soft > 0) {
+    const d = ctx.getImageData(0, 0, cv.width, cv.height), a = d.data, m = [0, 0, 0], n = a.length / 4;
+    for (let i = 0; i < a.length; i += 4) { m[0] += a[i]; m[1] += a[i + 1]; m[2] += a[i + 2]; }
+    for (let i = 0; i < a.length; i += 4) for (let k = 0; k < 3; k++) a[i + k] = a[i + k] + (m[k] / n - a[i + k]) * soft;
+    ctx.putImageData(d, 0, 0);
+  }
   return canvasTex(cv, repeat);
 }
 // acqua: striscia di N fotogrammi -> una tela che si ridisegna col fotogramma giusto (loop di `cycle` secondi)

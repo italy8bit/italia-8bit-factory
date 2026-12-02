@@ -8,6 +8,7 @@ import * as THREE from '../vendor/three/three.module.js';
 import { toon } from '../lib/pixel.js';
 import { color } from '../lib/kit.js';
 import { matTex, waterTex } from '../lib/library.js';
+import { particles } from '../lib/particles.js';
 
 const TILE = 1.2;                                   // metri coperti da un quadrotto 32x32 (circa 1 texel = 1 pixel a 10 m)
 
@@ -34,17 +35,24 @@ export async function create(spec, { W, H }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(58, W / H, 0.1, 800);
   scene.add(camera);
-  scene.add(new THREE.HemisphereLight(0xdff2ff, 0x8a6a50, 1.2));
-  const sun = new THREE.DirectionalLight(0xfff0d8, 2.3);
+  // look "sera" (prova di stile illustrazione): luce morbida (Lambert, niente gradini toon), luna fredda, lampioni caldi
+  const SERA = spec.look === 'sera';
+  const surf = (opts) => SERA ? new THREE.MeshLambertMaterial(opts) : toon(opts);
+  scene.add(SERA ? new THREE.HemisphereLight(0x5a72b8, 0x241828, 1.1) : new THREE.HemisphereLight(0xdff2ff, 0x8a6a50, 1.2));
+  const sun = SERA ? new THREE.DirectionalLight(0xa8c4ff, 1.6) : new THREE.DirectionalLight(0xfff0d8, 2.3);
   sun.position.set(-14, 22, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006;
   Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 80 });
   scene.add(sun, sun.target);
 
   const M = {};
   for (const n of ['sampietrini', 'lastricato', 'travertino', 'marmo', 'intonaco_ocra', 'intonaco_rosa', 'intonaco_giallo',
-    'intonaco_bianco', 'mattoni', 'pietra_a_vista', 'tufo', 'cotto', 'maiolica', 'parquet']) M[n] = toon({ map: await matTex(n) });
+    'intonaco_bianco', 'mattoni', 'pietra_a_vista', 'tufo', 'cotto', 'maiolica', 'parquet']) M[n] = surf({ map: await matTex(n, [1, 1], { soft: SERA ? 0.45 : 0 }) });
   const fontana = await waterTex('fontana'), mare = await waterTex('mare', [1, 1], 1.25);
-  M.fontana = toon({ map: fontana.tex }); M.mare = toon({ map: mare.tex });
+  M.fontana = SERA ? new THREE.MeshBasicMaterial({ map: fontana.tex, color: new THREE.Color('#9fd8e8') }) : toon({ map: fontana.tex });
+  M.mare = toon({ map: mare.tex });
+  const W_ = {};
+  if (SERA) for (const n of ['finestra_vetro', 'finestra_tende_chiuse', 'finestra_tende_aperte', 'persiana', 'persiana_chiusa'])
+    W_[n] = await matTex(n, [1, 1], { group: 'windows' });
 
   const put = (geo, mat, x = 0, y = 0, z = 0, ry = 0) => {
     if (ry) geo.rotateY(ry);
@@ -82,9 +90,22 @@ export async function create(spec, { W, H }) {
     for (let f = 0; f < floors; f++) for (let c = 0; c < cols; c++) {
       const s = (c - (cols - 1) / 2) * (w / cols), y = 2.2 + f * (h - 2.6) / floors;
       const px = x + ux * s + fx * (d / 2 + 0.05), pz = z + uz * s + fz * (d / 2 + 0.05);
+      if (SERA) {                                    // finestre vere dalla libreria: alcune accese (luce calda), persiane in legno
+        const h = Math.abs(Math.sin(px * 12.9898 + pz * 78.233 + y * 3.7) * 43758.5453) % 1;
+        const kind = h < 0.25 ? 'persiana_chiusa' : h < 0.55 ? 'finestra_tende_chiuse' : h < 0.8 ? 'finestra_tende_aperte' : 'finestra_vetro';
+        const lit = kind !== 'persiana_chiusa' && h > 0.3 && h < 0.75;
+        const wm = lit ? new THREE.MeshBasicMaterial({ map: W_[kind], color: new THREE.Color('#fceb7d') }) : surf({ map: W_[kind] });
+        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.4), wm);
+        pl.position.set(px, y + 0.7, pz); pl.rotation.y = ry; scene.add(pl);
+        if (kind !== 'persiana_chiusa') for (const sd of [-1, 1]) {
+          const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 1.4), surf({ map: W_.persiana }));
+          sh.position.set(px + ux * sd * 0.7 + fx * 0.02, y + 0.7, pz + uz * sd * 0.7 + fz * 0.02); sh.rotation.y = ry; scene.add(sh);
+        }
+      } else {
       box(0.9, 1.4, 0.1, winDark, px, y, pz, ry);
       box(0.35, 1.5, 0.12, shutter, px - ux * 0.65, y - 0.05, pz - uz * 0.65, ry);
       box(0.35, 1.5, 0.12, shutter, px + ux * 0.65, y - 0.05, pz + uz * 0.65, ry);
+      }
       if (balcony && f === 1) {
         box(1.6, 0.12, 0.7, M.marmo, px + fx * 0.3, y - 0.12, pz + fz * 0.3, ry);
         box(1.6, 0.6, 0.06, iron, px + fx * 0.62, y, pz + fz * 0.62, ry);
@@ -124,21 +145,44 @@ export async function create(spec, { W, H }) {
     put(new THREE.CylinderGeometry(0.09, 0.12, 3.6, 6), iron, lx, 2.3, lz);
     put(new THREE.CylinderGeometry(0.22, 0.32, 0.55, 6), glass, lx, 4.35, lz);
     put(new THREE.CylinderGeometry(0.02, 0.38, 0.35, 6), iron, lx, 4.8, lz);
+    if (SERA) { const L = new THREE.PointLight(0xffc870, 30, 12, 1.6); L.position.set(lx, 4.2, lz); scene.add(L); }
+  }
+  let pfx = null;
+  if (SERA) {
+    const fl = new THREE.PointLight(0x7fe0f0, 18, 9, 1.6); fl.position.set(0, 1.9, 2.2); scene.add(fl);   // l'acqua illumina il bordo
+    const px1 = (() => { const c = document.createElement('canvas'); c.width = c.height = 2; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 2, 2); const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; return t; })();
+    pfx = particles(scene, (Q, br) => {
+      const V4 = (h, a = 1) => { const c = new THREE.Color(h); return new Q.Vector4(c.r, c.g, c.b, a); };
+      const mk = (o, pos) => { const ps = new Q.ParticleSystem({ material: new THREE.MeshBasicMaterial({ map: px1, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), renderMode: Q.RenderMode.BillBoard, duration: 1, looping: true, ...o }); ps.emitter.position.set(...pos); ps.emitter.rotation.set(-Math.PI / 2, 0, 0); br.addSystem(ps); scene.add(ps.emitter); return ps; };
+      return [
+        mk({ startLife: new Q.IntervalValue(0.7, 0.9), startSpeed: new Q.IntervalValue(3.2, 3.8), startSize: new Q.IntervalValue(0.03, 0.05),
+          startColor: new Q.RandomColor(V4('#7bbbdc'), V4('#fff6ec')), emissionOverTime: new Q.ConstantValue(110),
+          shape: new Q.ConeEmitter({ radius: 0.05, angle: 0.18 }), behaviors: [new Q.ApplyForce(new THREE.Vector3(0, -1, 0), new Q.ConstantValue(9.8))] }, [0, 3.3, 0]),
+        mk({ startLife: new Q.IntervalValue(1.5, 2.5), startSpeed: new Q.IntervalValue(0.15, 0.4), startSize: new Q.ConstantValue(0.04),
+          startColor: new Q.RandomColor(V4('#b8deef'), V4('#fff6ec')), emissionOverTime: new Q.ConstantValue(40),
+          shape: new Q.ConeEmitter({ radius: 2.3, angle: 0.6 }) }, [0, 1.15, 0]),
+      ];
+    }, { warm: 2 });
   }
 
   const T = (t) => ((t % P) + P) % P;
   function update(t, tau) {
     const tt = T(tau);
-    fontana.set(tt); mare.set(tt);
+    fontana.set(tt); mare.set(tt); if (pfx) pfx.at(tau);
     const k = Math.sin(2 * Math.PI * tt / P);
-    const th = 0.25 + 0.65 * k, R = 14.5 - 1.6 * Math.cos(2 * Math.PI * tt / P);
+    const th = SERA ? 0.2 + 0.35 * k : 0.25 + 0.65 * k;
+    const R = SERA ? 12.5 - 2.5 * Math.cos(2 * Math.PI * tt / P) : 14.5 - 1.6 * Math.cos(2 * Math.PI * tt / P);
     camera.position.set(-R * Math.sin(th), 4.2 + 0.6 * Math.cos(2 * Math.PI * tt / P), R * Math.cos(th));
     camera.lookAt(-3 * Math.max(0, -k), 3.4, -1);
   }
-  const anchors = { fountain: new THREE.Vector3(0, 3.2, 0) };
+  const anchors = { fountain: new THREE.Vector3(0, 3.2, 0), marmo: new THREE.Vector3(2.0, 1.05, 1.9),
+    travertino: new THREE.Vector3(-2.3, 0.55, 1.4), sampietrini: new THREE.Vector3(3.5, 0, 6), lampione: new THREE.Vector3(-5.5, 4.4, -5),
+    finestra: new THREE.Vector3(-1.25, 5.3, -9.9) };
   return {
     scene, camera, anchors,
-    post: { fogColor: [0.72, 0.87, 0.94], fogNear: 30, fogFar: 260, fogSteps: 4, fogMax: 0.5, sat: 1.1, ditherBias: 0.55, dither: 1.0 },
+    post: SERA ? { fogColor: [0.07, 0.1, 0.19], fogNear: 12, fogFar: 70, fogSteps: 6, fogMax: 0.55, sat: 1.0, ditherBias: 0.25, dither: 1.0,
+      rimMode: 1, rim: [0.72, 0.87, 0.94] }
+      : { fogColor: [0.72, 0.87, 0.94], fogNear: 30, fogFar: 260, fogSteps: 4, fogMax: 0.5, sat: 1.1, ditherBias: 0.55, dither: 1.0 },
     update,
   };
 }

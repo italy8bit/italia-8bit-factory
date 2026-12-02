@@ -185,6 +185,7 @@ export class PixelPipeline {
         ink: { value: new THREE.Vector3(0x2a / 255, 0x10 / 255, 0x18 / 255) }, outline: { value: 1.0 }, dither: { value: 1.0 },
         fogColor: { value: new THREE.Vector3(1, 0.8, 0.5) }, fogNear: { value: 40 }, fogFar: { value: 300 },
         fogSteps: { value: 4 }, fogMax: { value: 0.65 }, sat: { value: 1.0 }, ditherBias: { value: 0.35 }, skyKey: { value: 0.0 },
+        rimMode: { value: 0.0 }, rim: { value: new THREE.Vector3(0.72, 0.87, 0.94) },
       },
       vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0);} `,
       fragmentShader: `
@@ -192,7 +193,7 @@ export class PixelPipeline {
         uniform vec3 pal[64]; uniform vec2 res; uniform float near; uniform float far; uniform vec3 ink;
         uniform float outline; uniform float dither; varying vec2 vUv;
         uniform vec3 fogColor; uniform float fogNear; uniform float fogFar; uniform float fogSteps; uniform float fogMax;
-        uniform float sat; uniform float ditherBias; uniform float skyKey;
+        uniform float sat; uniform float ditherBias; uniform float skyKey; uniform float rimMode; uniform vec3 rim;
         float lin(float d){ float z=d*2.0-1.0; return (2.0*near*far)/(far+near-z*(far-near)); }
         float bayer(vec2 p){ int x=int(mod(p.x,4.0)), y=int(mod(p.y,4.0)); int i=y*4+x;
           int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); return (float(m[i])+0.5)/16.0; }
@@ -214,7 +215,9 @@ export class PixelPipeline {
           if (skyKey > 0.5 && skyPx) { gl_FragColor = vec4(1.0, 0.0, 1.0, 1.0); return; }
           if (skyPx) { edge = 0.0; crease = 0.0; }
           if (outline > 0.5) {
-            if (edge > 0.5) c = c*0.25 + ink*0.7;
+            // rimMode 1 (prova di stile "illustrazione"): niente inchiostro scuro, filo di luce chiaro sul bordo
+            if (rimMode > 0.5) { if (edge > 0.5) c = mix(c, rim, 0.55); else if (crease > 0.5) c = c*0.9 + rim*0.06; }
+            else if (edge > 0.5) c = c*0.25 + ink*0.7;
             else if (crease > 0.5) c = c*0.72;
           }
           // nebbia a gradini (con dithering tra un gradino e l'altro)
