@@ -354,3 +354,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Luci, movimenti e texture restano quelli del luogo (la piazzetta in v2 usa la sua versione serale).
 - Riferimento: `videos/piazza_v2.json` -> `output/piazza_v2.mp4` (render normale con `render.py`).
 - Controllo fatto: in v1 la scena è identica a prima (unica differenza la firma, che lo still di prova non disegna).
+- Luoghi nati in v1 usati in v2: `world/main.js` converte i materiali toon in Lambert morbidi (stessi colori e texture)
+  quando lo stile chiede `material: "soft"`. Attenzione: se un luogo cambia un materiale a ogni fotogramma tenendo il
+  riferimento al vecchio toon, in v2 quel cambio si perde (da controllare luogo per luogo prima del render finale).
+
+### Storyboard (`tools/storyboard.py`)
+- `python3 -m tools.storyboard videos/<video>.json v2` -> `output/<nome>_storyboard_v2.png`: un fotogramma 3D per
+  momento chiave (2 battute per tappa, 1 nel gancio) con la grafica dello stile, numero, tempo, tappa e battuta.
+  Al posto del "funzionamento" (`world3d.isolate`) mette gli inserti Anatomy (moka esplosa con etichette, moka in
+  sezione: l'acqua sale, il caffè esce) su fondo blu notte v2, ridotti alla tavolozza. Nessun video renderizzato.

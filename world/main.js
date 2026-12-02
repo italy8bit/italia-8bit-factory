@@ -25,6 +25,13 @@ window.setup = async (spec) => {
   const mod = await import(`./places/${spec.place}.js`);
   place = await mod.create(spec, { THREE, W, H });
   anchorNames = spec.anchors || [];
+  // stile v2 su un luogo nato in v1: i materiali toon diventano morbidi (Lambert) con gli stessi colori e texture
+  if (spec.styleCfg && spec.styleCfg.material === 'soft') place.scene.traverse(o => {
+    const conv = (mm) => mm && mm.isMeshToonMaterial ? Object.assign(new THREE.MeshLambertMaterial({ color: mm.color, map: mm.map,
+      emissive: mm.emissive, emissiveMap: mm.emissiveMap, transparent: mm.transparent, opacity: mm.opacity, side: mm.side,
+      alphaTest: mm.alphaTest, vertexColors: mm.vertexColors }), { userData: mm.userData }) : mm;
+    if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material);
+  });
   window.__spec = spec;
   if (spec.skyKey) pipe.post.uniforms.skyKey.value = 1.0;     // il cielo lo mette il montaggio (libreria assets/sky)
   // colori fissi di un personaggio: ognuno sostituisce il colore più vicino della palette a 64 (solo per questo luogo)
