@@ -270,3 +270,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   con `octa()` (tronco di piramide a facce piatte, il tornio dell'abilità darebbe un contorno tondo). Colori SOLO dalla
   tavolozza `world/palette.json` (classi `.mk-*`). Pixel art: `python3 -m tools.anatomy.pixelize a.png [b.png] out.png`
   (270x480, colori della tavolozza, contorno 1 px, 4x) -> `output/moka_anatomy_pixel.png`.
+- Moka in sezione: `tools/anatomy/moka/cutaway.mjs` -> `output/moka_sezione_{0,1,2}.html` (0 acqua in caldaia, 1 l'acqua
+  sale nel tubo e bagna il caffè, 2 il caffè esce dal camino). Taglio con un piano verticale rivolto a chi guarda:
+  `body()` disegna pareti interne della metà dietro (`clipBack`), corona e sezione delle pareti; `liquid()` = superficie
+  (metà dietro) + sezione. Foglio pixel: `output/moka_sezione_pixel.png`.
