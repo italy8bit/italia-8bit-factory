@@ -276,16 +276,19 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   (metà dietro) + sezione. Foglio pixel: `output/moka_sezione_pixel.png`.
 
 ### Sfondo BLUEPRINT per le scene "come funziona" (`engine/gfx/blueprint.py`)
-- `python3 -m engine.gfx.blueprint ["TITOLO"]` -> `output/bg_how_its_made.png` (1080x1920) e `_native.png` (270x480).
+- `python3 -m engine.gfx.blueprint ["TITOLO"]` -> `output/bg_how_it_works.png` (1080x1920) e `_native.png` (270x480).
 - Blu elettrico #336ba3 con macchie #254987 in dithering Bayer, grana a pixel, griglia a puntini/crocette, cornice,
   vignettatura; solo colori della tavolozza. Titolo font ARCADE stile `"blue"` (nuovo: azzurri chiari, contorno blu
   notte) a y 76, firma `@8bititaly` in SANS sotto, con due righelli ai lati. `background()` e `title_card()` riusabili.
 - Testi allineati a SINISTRA a x 18 (titolo e firma una riga sotto); titolo scelto "HOW IT WORKS" (più giusto di
   "How It's Made", che vuol dire "come è fabbricato" ed è anche il nome di un programma TV). File: `output/bg_how_it_works.png`.
+- La "bibbia delle texture" a percentuali (10/50/70%) è stata provata e SCARTATA dal titolare: non riproporla.
 
-### Bibbia delle texture (`docs/texture_bible.md`, `engine/gfx/texture_bible.py`)
-- Grana del blueprint (stelline 5 px su griglia 50, puntini ogni 10, blocchi 2x2 + Bayer) su ogni superficie, scurendo
-  di UN gradino nella stessa rampa (`world/ramps.json` -> tavolozza): 10% in luce, 50% in ombra, 70% in ombra fonda.
-  Dose decisa dal colore (posizione nella rampa: >= 0,5 luce, >= 0,25 ombra). Motivi fissi sullo schermo e annidati.
-- Video 3D: `"texture_bible": true` nel JSON (applicata in `world_video.emit` prima di sottotitoli e grafica).
-  Prova: `python3 -m engine.gfx.texture_bible output/<nome>_frame0.png` -> `output/texture_bible_<nome>.png`.
+### Cieli base 2D e nuvole (`engine/gfx/sky.py`)
+- `sky.sky(nome, t)` con nome "alba", "giorno", "tramonto", "notte" -> (480, 270, 3): sfumatura a bande (colori della
+  tavolozza, passaggi in dithering Bayer), sole con alone (alba/tramonto con righe orizzontali sul disco), luna con
+  crateri, stelle che brillano in modo periodico (alcune a croce).
+- `sky.Clouds(nome, seed, period=8)`: nuvole sprite RGBA in codice (sbuffi di cerchi, base piatta, 4 toni per ora del
+  giorno in `CLOUD_COLORS`) su 3 livelli `far`/`mid`/`near` con velocità diverse (1, 2, 3 giri per periodo), a pixel
+  interi. `draw(frame, t)` o `draw_layer(frame, t, livello)` per metterci oggetti in mezzo. Loop 0 pixel a t = period.
+- Prova: `python3 -m engine.gfx.sky` -> `output/cieli.png` (cielo / nuvole / insieme) e `output/cieli_loop.mp4` (8 s).
