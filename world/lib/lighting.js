@@ -48,7 +48,7 @@ export function lightRig(place, L) {
       else if (k === 'fountain' && o.isLight) o.intensity = base * (L.fountain / 18);
       else if (k === 'window' && o.material) {
         const p = o.getWorldPosition(new THREE.Vector3());
-        o.material.color.copy(h01(p) < L.windows ? o.userData._lit : (o.userData.dark ? new THREE.Color(o.userData.dark) : winCol));
+        o.material.color.copy(h01(p) < L.windows + (L.windows > 0.2 ? (o.userData.bias || 0) : 0) ? o.userData._lit : (o.userData.dark ? new THREE.Color(o.userData.dark) : winCol));
       }
     }
   };

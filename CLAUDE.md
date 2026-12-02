@@ -438,5 +438,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Sfondo 3D low poly: 6 file di case che salgono verso la cupola (finestre e persiane della libreria, alcune accese di
   notte, balconcini fioriti, comignoli, panni stesi), cupola a 8 spicchi con costoloni e lanterna, campanile a fasce,
   colline e cipressi. Inquadrature fisse in `SHOTS` (largo, tavolo, città, angolo) o `spec.shots`.
+- Giro 2: finestre più grandi (1,3x2 m) messe dall'alto verso il basso (le file in alto sono quelle visibili tra i
+  tetti), file di case più sfalsate in salita (cupola e campanile alzati di conseguenza), più finestre accese di notte
+  (`userData.bias` 0,25 sopra la quota della scheda luce, alone più forte), tetti a COPPI (texture `coppi`: canale scuro,
+  dorso chiaro, bordo d'ombra della tegola sopra), alberi tra le case: cipressi, pini a ombrello, ulivi.
 - Prova: `videos/balcone_v2.json`; foglio senza video `python3 -m tools.set_sheet videos/balcone_v2.json giorno,notte
   "LARGO,TAVOLO,CITTÀ,ANGOLO" output/balcone_storyboard.png`.

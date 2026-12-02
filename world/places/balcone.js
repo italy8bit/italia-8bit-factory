@@ -12,9 +12,9 @@ import { matTex } from '../lib/library.js';
 import { styleOf } from '../lib/style.js';
 
 const SHOTS = [
-  { eye: [0.3, 1.6, 2.9], target: [-0.6, 1.1, -6], mm: 22 },       // largo: tavolo, balcone, città dietro
+  { eye: [0.3, 1.6, 2.9], target: [-0.6, 1.5, -6], mm: 22 },       // largo: tavolo, balcone, città dietro
   { eye: [0.62, 1.2, 0.85], target: [0, 0.74, -0.2], mm: 34 },     // tavolo: tovaglia, posacenere, piantina
-  { eye: [0.4, 1.6, -0.6], target: [-4, 5, -60], mm: 30 },        // città e cupola oltre la ringhiera
+  { eye: [0.4, 1.6, -0.6], target: [-4, 10, -60], mm: 30 },        // città e cupola oltre la ringhiera
   { eye: [-1.2, 1.3, 1.6], target: [0.8, 0.9, -1.0], mm: 28 },     // angolo: vasi, limone, ringhiera
 ];
 const TILE = 1.2;
@@ -170,25 +170,36 @@ export async function create(spec, { W, H }) {
   // ================= LA CITTÀ (sfondo): case, tetti, comignoli, balconcini, finestre (alcune si accendono)
   const kinds = ['finestra_vetro', 'finestra_tende_chiuse', 'finestra_tende_aperte', 'persiana_chiusa'];
   const walls = ['intonaco_ocra', 'intonaco_rosa', 'intonaco_giallo', 'intonaco_bianco', 'intonaco_ocra', 'mattoni'];
-  const roof = col('#ae5835'), roofD = col('#833d26');
-  const glowMat = () => new THREE.MeshBasicMaterial({ color: new THREE.Color('#fceb7d'), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false });
+  // tetti a COPPI: file di tegole curve lungo la falda (luce sul dorso, ombra nel canale), sovrapposte a righe
+  const coppi = pixelTexture(16, (x, y) => {
+    const c = x % 4, r = y % 6;
+    let v = [0.28, 0.62, 0.78, 0.5][c];                 // canale scuro, dorso chiaro
+    if (r === 0) v -= 0.28;                             // bordo della tegola sopra (ombra della sovrapposizione)
+    if (r === 1) v += 0.1;
+    v += 0.12 * (hash(Math.floor(x / 4), Math.floor(y / 6), 21) - 0.5);   // tegole un po' diverse
+    return ['muro', v];
+  });
+  coppi.repeat.set(10, 3);
+  const roof = surf({ map: coppi }), roofD = col('#833d26');
+  const glowMat = () => new THREE.MeshBasicMaterial({ color: new THREE.Color('#fceb7d'), transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
   function house(x, z, w, h, d, seed, base = -9) {
     const wall = M[walls[seed % walls.length]];
     putW(new THREE.BoxGeometry(w, h, d), wall, x, base + h / 2, z);
     // tetto a due falde + gronda + comignolo
-    const r = new THREE.CylinderGeometry(0.01, (d + 0.6) * 0.62, 1.6, 4, 1); r.rotateY(Math.PI / 4); r.scale(w / d * 0.92, 1, 1);
+    const r = new THREE.CylinderGeometry(0.01, (d + 0.6) * 0.62, 1.6, 4, 1).toNonIndexed(); r.rotateY(Math.PI / 4); r.scale(w / d * 0.92, 1, 1); r.computeVertexNormals();
     put(r, roof, x, base + h + 0.8, z);
     put(new THREE.BoxGeometry(w + 0.5, 0.15, d + 0.5), roofD, x, base + h + 0.05, z);
     if (seed % 2 === 0) { put(new THREE.BoxGeometry(0.45, 1.0, 0.45), M.intonaco_bianco, x + w * 0.25, base + h + 1.2, z - d * 0.2); put(new THREE.BoxGeometry(0.6, 0.12, 0.6), roofD, x + w * 0.25, base + h + 1.75, z - d * 0.2); }
     // finestre sulla facciata verso il balcone (+z), persiane aperte, qualche balconcino fiorito
     const floors = Math.max(2, Math.floor(h / 3)), cols = Math.max(1, Math.floor(w / 2.2));
     for (let f = 0; f < floors; f++) for (let c = 0; c < cols; c++) {
-      const px = x + (c - (cols - 1) / 2) * (w / cols), py = base + 1.8 + f * (h - 2.4) / floors, pz = z + d / 2 + 0.02;
+      const px = x + (c - (cols - 1) / 2) * (w / cols), py = base + h - 1.5 - f * 3.0, pz = z + d / 2 + 0.02;
+      if (py < base + 1.2) continue;
       const hh = hash(seed * 7 + f, c, 11), kind = kinds[Math.floor(hh * 4) % 4];
-      const win = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.4), surf({ map: W_[kind] })); win.position.set(px, py, pz); scene.add(win);
+      const win = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.0), surf({ map: W_[kind] })); win.position.set(px, py, pz); scene.add(win);
       if (kind !== 'persiana_chiusa') {
-        const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.25), glowMat()); gl.position.set(px, py, pz + 0.01); gl.userData.practical = 'window'; scene.add(gl);
-        for (const s of [-1, 1]) { const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 1.4), surf({ map: W_.persiana })); sh.position.set(px + s * 0.68, py, pz + 0.015); scene.add(sh); }
+        const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.8), glowMat()); gl.position.set(px, py, pz + 0.01); gl.userData.practical = 'window'; gl.userData.bias = 0.25; scene.add(gl);
+        for (const s of [-1, 1]) { const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 2.0), surf({ map: W_.persiana })); sh.position.set(px + s * 0.97, py, pz + 0.015); scene.add(sh); }
       }
       if (hash(seed, f * 5 + c, 13) > 0.62 && f > 0) {           // balconcino con ringhiera e gerani
         put(new THREE.BoxGeometry(1.5, 0.1, 0.6), M.travertino, px, py - 0.78, pz + 0.3, scene, false);
@@ -199,10 +210,10 @@ export async function create(spec, { W, H }) {
     // panni stesi o vasi sul davanzale, a caso
     if (seed % 3 === 1) for (let k = 0; k < 4; k++) put(new THREE.BoxGeometry(0.35, 0.5, 0.02), col(['#fff6ec', '#4994c6', '#e99a9d', '#f4d13c'][k]), x - w * 0.3 + k * 0.5, base + h - 1.3, z + d / 2 + 0.4, scene, false);
   }
-  const DX = -14, DZ = -95, DY = 4;
+  const DX = -14, DZ = -95, DY = 13;
   // file di tetti che scendono e poi risalgono verso la cupola (il balcone è al terzo piano: la prima fila è sotto di noi)
   let sd = 1;
-  for (const [row, z, top] of [[0, -11, -1.5], [1, -19, -1.0], [2, -28, 0.8], [3, -40, 3.2], [4, -54, 6.2], [5, -70, 9.2]]) {
+  for (const [row, z, top] of [[0, -11, -1.5], [1, -19, 1.2], [2, -28, 4.4], [3, -40, 8.0], [4, -54, 11.8], [5, -70, 15.6]]) {
     let x = -34 - (row % 2) * 3;
     while (x < 34) {
       const w = 4.2 + 3.2 * hash(sd, row, 1), h = 7 + 6 * hash(sd, row, 2), d = 5 + 2 * hash(sd, row, 5);
@@ -226,9 +237,25 @@ export async function create(spec, { W, H }) {
   put(new THREE.SphereGeometry(0.6, 8, 6), col('#dca024'), DX, DY + 30.2, DZ);
   // campanile a fasce di marmo bianco, verde e rosa
   const CX = 4, CZ = -88;
-  for (let k = 0; k < 9; k++) putW(new THREE.BoxGeometry(5, 4.2, 5), [M.marmo, M.intonaco_rosa, M.marmo][k % 3], CX, 2 + k * 4.2 + 2.1, CZ);
-  for (let k = 3; k < 9; k += 2) put(new THREE.BoxGeometry(1.4, 2.4, 0.2), col('#3e171e'), CX, 2 + k * 4.2 + 2.1, CZ + 2.55, scene, false);
-  put(new THREE.BoxGeometry(5.8, 0.8, 5.8), col('#d1c9cb'), CX, 40.4, CZ);
+  for (let k = 0; k < 9; k++) putW(new THREE.BoxGeometry(5, 4.2, 5), [M.marmo, M.intonaco_rosa, M.marmo][k % 3], CX, 11 + k * 4.2 + 2.1, CZ);
+  for (let k = 3; k < 9; k += 2) put(new THREE.BoxGeometry(1.4, 2.4, 0.2), col('#3e171e'), CX, 11 + k * 4.2 + 2.1, CZ + 2.55, scene, false);
+  put(new THREE.BoxGeometry(5.8, 0.8, 5.8), col('#d1c9cb'), CX, 49.4, CZ);
+  // alberi italiani tra le case: cipressi (coni stretti a 2 toni), pini a ombrello (tronco + chioma piatta), ulivi
+  const cyp = [col('#14281c'), col('#25552b')], pineTop = [col('#25552b'), col('#367331')], trunk = col('#4e2218'), olive = col('#6e8c30');
+  const cypress = (x, y, z, h) => { put(new THREE.ConeGeometry(h * 0.13, h, 7), cyp[0], x, y + h / 2, z, scene, false);
+    put(new THREE.ConeGeometry(h * 0.09, h * 0.8, 7), cyp[1], x - h * 0.03, y + h * 0.5, z + h * 0.06, scene, false); };
+  const pine = (x, y, z, h) => { put(new THREE.CylinderGeometry(h * 0.04, h * 0.06, h * 0.8, 5), trunk, x, y + h * 0.4, z, scene, false);
+    const c = put(new THREE.SphereGeometry(h * 0.42, 8, 4), pineTop[0], x, y + h * 0.88, z, scene, false); c.scale.y = 0.38;
+    const c2 = put(new THREE.SphereGeometry(h * 0.3, 7, 4), pineTop[1], x - h * 0.1, y + h * 0.98, z + h * 0.08, scene, false); c2.scale.y = 0.35; };
+  const oliveT = (x, y, z, h) => { put(new THREE.CylinderGeometry(h * 0.05, h * 0.08, h * 0.5, 5), trunk, x, y + h * 0.25, z, scene, false);
+    for (let k = 0; k < 3; k++) put(new THREE.IcosahedronGeometry(h * 0.28, 0), olive, x + h * 0.2 * Math.cos(k * 2.1), y + h * 0.65 + h * 0.08 * k, z + h * 0.2 * Math.sin(k * 2.1), scene, false); };
+  for (const [row, z, top] of [[2, -34, 4.4], [3, -47, 8.0], [4, -62, 11.8], [5, -78, 15.6]]) {
+    for (let i = 0; i < 9; i++) {
+      const x = -32 + i * 7.5 + 5 * hash(i, row, 31), k = hash(i, row, 32), y = top - 1 + 1.5 * hash(i, row, 33);
+      if (row >= 3 && Math.abs(x - DX) < 13) continue;
+      if (k < 0.55) cypress(x, y, z, 5 + 2.5 * hash(i, row, 34)); else if (k < 0.8) pine(x, y, z, 4.5 + 1.5 * hash(i, row, 35)); else oliveT(x, y, z, 3 + hash(i, row, 36));
+    }
+  }
   // colline e cipressi
   for (let i = 0; i < 6; i++) put(new THREE.SphereGeometry(60, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), col(i % 2 ? '#4c923e' : '#6e8c30'), -150 + i * 65, -30, -260 - 30 * (i % 2), scene, false);
   for (let i = 0; i < 18; i++) put(new THREE.ConeGeometry(1.4, 9, 6), col('#25552b'), -120 + i * 14 + 5 * hash(i, 1, 9), -10 + 3 * hash(i, 2, 9), -150 - 30 * hash(i, 3, 9), scene, false);
