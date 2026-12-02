@@ -1,0 +1,17 @@
+{
+ "video": {
+  "durata_s": 5.0,
+  "movimento_medio": 11.76,
+  "fermi_pct": 0.0,
+  "tagli_netti": [],
+  "rapporto_on_off_battito": 0.97,
+  "loop_diff": 0.26
+ },
+ "audio": {
+  "rms_db": -15.199999809265137,
+  "picco_db": -3.0999999046325684,
+  "bpm_stimato": 119,
+  "n_colpi_bassi": 5
+ },
+ "consegnabile": false
+}

@@ -316,3 +316,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   API: `load(gruppo, nome)`, `frames`, `frame_at(gruppo, nome, t)`, `tiled(quadrotto, w, h, ox, oy)`, `blit`.
   Prove: `output/libreria_materiali.png`, `libreria_oggetti.png`, `libreria_via.png`, `libreria_animati.mp4`.
   Ultimo passo deciso dal titolare: schede di luce per i 4 cieli (dopo la libreria).
+- Il mondo resta 3D low poly in stile 8-bit: la libreria serve a VESTIRE forme 3D. `world/lib/library.js`:
+  `matTex(nome, repeat)` e `waterTex(nome)` (acqua animata, `set(tau)`) caricano i PNG da `/assets/` (servito da
+  `engine3d/runner.cjs`). Prova: luogo `world/places/piazzetta.js` (UV "a scatola" in metri, `TILE` = 1,2 m per
+  quadrotto, così 1 texel è circa 1 pixel a 10 m) e `videos/libreria_3d.json` (5 s, loop 0 pixel, cielo "giorno").
+  QA: movimento 11,8 (camera un po' veloce) e battito 0,97: è una prova tecnica, non un video da pubblicare.

@@ -1,0 +1,14 @@
+{
+ "name": "libreria_3d",
+ "title": "Library test: sky, clouds and materials",
+ "lang": "en",
+ "subtitles": "en",
+ "handle": "@8bititaly",
+ "bpm": 120,
+ "hud": false,
+ "contact_every": 0.5,
+ "sky": "giorno",
+ "mix": {"style": "italian", "plan": [[0.0, "A"]], "music": 0.5, "fx": 0.4},
+ "world3d": {"place": "piazzetta", "width": 270, "height": 480, "loop_period": 5, "anchors": ["fountain"]},
+ "scenes": [{"name": "PIAZZETTA", "duration": 5.0, "subtitle": [], "events": []}]
+}
