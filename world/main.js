@@ -25,6 +25,7 @@ window.setup = async (spec) => {
   const mod = await import(`./places/${spec.place}.js`);
   place = await mod.create(spec, { THREE, W, H });
   anchorNames = spec.anchors || [];
+  window.__spec = spec;
   if (spec.skyKey) pipe.post.uniforms.skyKey.value = 1.0;     // il cielo lo mette il montaggio (libreria assets/sky)
   // colori fissi di un personaggio: ognuno sostituisce il colore più vicino della palette a 64 (solo per questo luogo)
   if (place.paletteAdd) {
@@ -43,7 +44,8 @@ window.setup = async (spec) => {
 window.renderFrame = (tt) => {
   const [t, tau] = Array.isArray(tt) ? tt : [tt, tt];
   place.update(t, tau);
-  if (place.post) for (const [k, v] of Object.entries(place.post)) {
+  const postAll = Object.assign({}, place.post || {}, (window.__spec && window.__spec.stylePost) || {});
+  for (const [k, v] of Object.entries(postAll)) {
     const u = pipe.post.uniforms[k];
     if (u) { if (Array.isArray(v)) u.value.set(...v); else u.value = v; }
   }

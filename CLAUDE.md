@@ -343,3 +343,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   libreria (alcune accese), particelle three.quarks (zampillo, scintille sull'acqua), HUD in stile riferimento
   (didascalia che si scrive, riquadro ZOOM con scala, etichette sottolineate con linea guida verso il punto 3D).
 - Tutto opzionale: senza `look`/`rimMode` i video esistenti non cambiano.
+
+### STILI: v1 (predefinito) e v2 (`styles/v1.json`, `styles/v2.json`, `engine/style.py`)
+- **v1** = tutto il lavoro originale (270x480 x4, toon, contorno scuro, grafica v1). Senza `"style"` nel JSON resta v1.
+- **v2** = `"style": "v2"` nel JSON del video: la grafica "illustrazione" fusa col mondo 3D low poly. 360x640 x3,
+  materiali morbidi (Lambert) e texture calmate (`world/lib/style.js` -> `styleOf(spec).surf/soft`), post-filtro dello
+  stile (`stylePost`: `rimMode` filo di luce, dithering fitto, nebbia a 6 gradini) sommato a quello del luogo,
+  grafica `engine/gfx/hud_v2.py` (`OverlayV2`): per scena `"caption"` (si scrive), `"zoom"` [[battuta, valore]],
+  eventi `{"type": "label", "text", "at": punto 3D, "offset": [dx, dy], "beat"}`, sottotitoli in riquadro, firma.
+  Luci, movimenti e texture restano quelli del luogo (la piazzetta in v2 usa la sua versione serale).
+- Riferimento: `videos/piazza_v2.json` -> `output/piazza_v2.mp4` (render normale con `render.py`).
+- Controllo fatto: in v1 la scena è identica a prima (unica differenza la firma, che lo still di prova non disegna).

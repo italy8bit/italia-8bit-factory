@@ -58,6 +58,11 @@ def world_spec(spec: dict) -> dict:
             cam[-1]["t"] = total - 1.0 / FPS
         w["camera"] = cam
     w["loopT"] = total - 1.0 / FPS            # periodo della deriva della camera = durata del loop
+    from engine import style as STYLE
+    cfg = STYLE.of(spec)
+    if cfg["name"] != "v1":                    # stile v2: risoluzione, materiali e post-filtro dello stile
+        w["width"], w["height"] = cfg["width"], cfg["height"]
+        w["style"], w["styleCfg"], w["stylePost"] = cfg["name"], cfg, cfg["post"]
     if spec.get("sky") or w.get("sky"):        # cielo 2D dalla libreria: la pagina lascia il cielo in colore chiave
         from engine.gfx import sky as SKY
         w["skyKey"] = 1
@@ -77,7 +82,8 @@ def sky_backdrop(spec: dict):
         return None
     from engine.gfx import sky as SKY
     period = spec["world3d"].get("loop_period") if spec.get("loop", True) else None
-    return SKY.Backdrop(cfg, spec, period=float(period) if period else None)
+    ws = world_spec(spec)
+    return SKY.Backdrop(cfg, spec, period=float(period) if period else None, w=int(ws["width"]), h=int(ws["height"]))
 
 
 def put_sky(fr, backdrop, t):
@@ -166,7 +172,13 @@ def render(spec: dict, out_dir: Path) -> Path:
         synth.mix_safe(total, cues, wav_novoice, voice=None, duck=duck)
 
     out = out_dir / f"{name}.mp4"
-    writer = VideoWriter(out, FPS, wav_voice, n / FPS, size=(int(ws["width"]), int(ws["height"])), scale=4)
+    from engine import style as STYLE
+    scfg = STYLE.of(spec)
+    writer = VideoWriter(out, FPS, wav_voice, n / FPS, size=(int(ws["width"]), int(ws["height"])), scale=int(scfg["scale"]))
+    ov2 = None
+    if scfg["hud"] == "v2":
+        from engine.gfx.hud_v2 import OverlayV2
+        ov2 = OverlayV2(spec, timeline, FPS)
     whips = ws.get("whips", [])
     stab = Deflicker()
     backdrop = sky_backdrop(spec)
@@ -186,10 +198,17 @@ def render(spec: dict, out_dir: Path) -> Path:
             ends["scene_first"] = fr.copy()
         ends["scene_last"] = fr.copy()
         fr = fr.copy()
-        overlay.draw(fr, written / FPS)
+        if ov2 is not None:
+            ov2.draw(fr, written / FPS, anchors.get(written, {}))
+        else:
+            overlay.draw(fr, written / FPS)
         if written == 0:
             ends["first"] = fr
-            upscale_png(fr, out_dir / f"{name}_frame0.png")
+            if ov2 is not None:
+                from PIL import Image as _I
+                _I.fromarray(fr).resize((1080, 1920), _I.NEAREST).save(out_dir / f"{name}_frame0.png")
+            else:
+                upscale_png(fr, out_dir / f"{name}_frame0.png")
         ends["last"] = fr
         writer.write(fr)
         if written in key_frames:

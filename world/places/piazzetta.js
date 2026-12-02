@@ -36,7 +36,7 @@ export async function create(spec, { W, H }) {
   const camera = new THREE.PerspectiveCamera(58, W / H, 0.1, 800);
   scene.add(camera);
   // look "sera" (prova di stile illustrazione): luce morbida (Lambert, niente gradini toon), luna fredda, lampioni caldi
-  const SERA = spec.look === 'sera';
+  const SERA = spec.look === 'sera' || spec.style === 'v2';
   const surf = (opts) => SERA ? new THREE.MeshLambertMaterial(opts) : toon(opts);
   scene.add(SERA ? new THREE.HemisphereLight(0x5a72b8, 0x241828, 1.1) : new THREE.HemisphereLight(0xdff2ff, 0x8a6a50, 1.2));
   const sun = SERA ? new THREE.DirectionalLight(0xa8c4ff, 1.6) : new THREE.DirectionalLight(0xfff0d8, 2.3);

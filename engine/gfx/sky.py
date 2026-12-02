@@ -280,13 +280,16 @@ def resolve(cfg, spec: dict | None = None) -> dict:
 class Backdrop:
     """Cielo + nuvole pronti per il montaggio: frame(t) -> (480, 270, 3)."""
 
-    def __init__(self, cfg, spec=None, period=None):
+    def __init__(self, cfg, spec=None, period=None, w=W, h=H):
         self.cfg = resolve(cfg, spec)
-        self.period = period
-        self.clouds = Clouds(self.cfg["name"], self.cfg["seed"], period, self.cfg["count"], self.cfg["speed"]) if self.cfg["clouds"] else None
+        self.period, self.w, self.h = period, w, h
+        self.clouds = Clouds(self.cfg["name"], self.cfg["seed"], period, self.cfg["count"], self.cfg["speed"], w, h) if self.cfg["clouds"] else None
 
     def frame(self, t: float) -> np.ndarray:
-        img = base(self.cfg["name"], t, self.period or 8.0)
+        if (self.w, self.h) == (W, H):
+            img = base(self.cfg["name"], t, self.period or 8.0)
+        else:                                       # altre risoluzioni (stile v2): ridisegnato in codice
+            img = sky(self.cfg["name"], t, self.period or 8.0, self.w, self.h)
         return self.clouds.draw(img, t) if self.clouds else img
 
 
