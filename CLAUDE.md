@@ -461,3 +461,11 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Oggetti SENZA glow: `userData.noGlow = true` sulla mesh (es. la tovaglia del balcone). In v2 (`glowMask`) il post-filtro
   mette il bit basso del blu a 1 su quei pixel (secondo giro delle normali con alfa 0, differenza di 1/255 invisibile);
   `world_video.noglow_mask(fr, spec)` lo legge PRIMA di `put_sky` e `style_glow(fr, spec, maschera)` li esclude.
+
+### Prove di PALETTE (`tools/palette_test.py` -> `output/palette_prove.png`, solo immagine)
+- Stessa scena (balcone v2 di giorno con il lupo: `world3d.wolf`, inquadratura frontale) separata in sfondo e lupo con
+  la maschera (`wolfMask` = `userData.noGlow` sul lupo). 4 varianti: 1 sfondo 15 colori caldi smorzati + lupo pieno con
+  contorno; 2 sfondo in UNA rampa blu (ombre blu notte, luci quasi bianche) + lupo caldo; 3 italiana sciapa (toni
+  polverosi e chiari); 4 poster duotono (ombre viola, luci pesca) + filo di luce azzurro sul lupo. In attesa di scelta.
+- Correzione importante: la maschera `noGlow` prima NON funzionava (three forza alfa 1 sui materiali opachi: `OPAQUE`);
+  ora il secondo giro usa `MeshNormalMaterial({opacity: 0, transparent: true, blending: NoBlending})`.

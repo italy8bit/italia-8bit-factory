@@ -265,10 +265,11 @@ export class PixelPipeline {
       const ng = [], off = [];
       scene.traverse(o => { if (o.isMesh && o.visible) { if (o.userData.noGlow) ng.push(o); else { o.visible = false; off.push(o); } } });
       if (ng.length) {
-        if (!this.normalMatNG) this.normalMatNG = new THREE.MeshNormalMaterial({ opacity: 0, side: THREE.DoubleSide });
+        if (!this.normalMatNG) this.normalMatNG = new THREE.MeshNormalMaterial({ opacity: 0, transparent: true, blending: THREE.NoBlending, side: THREE.DoubleSide });   // transparent: altrimenti three forza alfa 1 (OPAQUE)
         scene.overrideMaterial = this.normalMatNG; r.autoClear = false; r.render(scene, camera); r.autoClear = true;
       }
       off.forEach(o => o.visible = true);
+      if (window.__dbg) { const b = new Uint8Array(this.W * this.H * 4); r.readRenderTargetPixels(this.rtNormal, 0, 0, this.W, this.H, b); let z = 0; for (let i = 3; i < b.length; i += 4) if (b[i] < 128) z++; console.log('DBG ng', ng.length, 'alpha0', z); }
     }
     scene.overrideMaterial = null; scene.background = bg; hidden.forEach(o => o.visible = true);
     r.setRenderTarget(null); r.render(this.quadScene, this.quadCam);
