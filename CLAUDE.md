@@ -325,3 +325,13 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   venatura, cornice, fermo), `persiana_chiusa` (due ante), `finestra_vetro` (cornice bianca, montante, traverse, vetro
   con cielo riflesso e stanza scura), `finestra_tende_chiuse`, `finestra_tende_aperte` (tende raccolte con laccio rosso).
   Mai più il "blocco marrone vuoto" al posto del vetro. Prova: `output/libreria_finestre.png`.
+
+### Particelle 3D: three.quarks (`world/vendor/quarks/`, MIT, v0.18.0 da npm, per three >= r182; noi r188)
+- File: `three.quarks.esm.js` (import di 'three' e 'quarks.core' riscritti in percorsi relativi) e `quarks.core.esm.js`.
+- `world/lib/particles.js`: `particles(scene, build, {seed, dt, warm})` -> `fx.at(tau)` in `update()`. Deterministico:
+  Math.random con seme solo durante quarks, passi fissi da 1/60 s, si ricomincia da 0 se il tempo torna indietro
+  (`warm` = secondi di pre-riscaldamento). Verificato: due render dello stesso istante sono identici.
+- Particelle quadrate (texture 2x2 bianca, colore per particella): il post-filtro le porta alla tavolozza = pixel art.
+- Prova: luogo `world/places/particelle_test.js` (zampillo, fumo, fiamma, scintille) -> `output/particelle_prova.png`.
+- Limite: un sistema di particelle non torna identico dopo un periodo; per i loop esatti serve una dissolvenza o
+  emettitori periodici (da fare quando serve). Gli effetti 2D della libreria (`assets/fx`) restano per gli inserti.
