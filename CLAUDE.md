@@ -396,3 +396,15 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   puntini, titolo ARCADE "blue" e firma a sinistra a y 100) -> `output/bg_how_it_works_v2.png`.
 - Grafica: passi 1-4 nel riquadro v2 in basso (sottotitoli), etichette WATER, VALVE, FILTER, STEAM, CHIMNEY con
   linea guida (OverlayV2), suoni water, flame, gurgle, pop. La moka è ridotta alla tavolozza (pixel), fondo trasparente.
+
+### REGOLA delle scene "HOW IT WORKS" (decisa dal titolare)
+1. Soggetto al centro, SOLIDO, su sfondo blueprint v2 (titolo e firma a sinistra in alto).
+2. Il soggetto si scompone un po' e diventa TRASLUCIDO (gusci semitrasparenti + spigoli azzurri): si vedono tutti i pezzi,
+   con le etichette.
+3. Si richiude e mostra il FUNZIONAMENTO (per la moka: fiamma, bolle e vapore, l'acqua sale nel tubo, il caffè sale
+   nel camino ed esce a fontana, la caldaia si svuota). Passi scritti nel riquadro v2 in basso.
+4. Torna SOLIDO e alla POSIZIONE DI PARTENZA (primo e ultimo fotogramma quasi uguali: si attacca alla scena dopo).
+- 3D vero e fluido (non la sezione a metà): luogo `world/places/howitworks_moka.js` (moka low poly in cm, `shell()` =
+  guscio con opacità e spigoli, liquidi come solidi che crescono, tempi in `spec.timeline`), montaggio
+  `python3 -m tools.how_it_works_3d` -> `output/how_it_works_moka_3d.mp4` (6 s, 360x640 x3, AAC).
+  Per un altro oggetto: nuovo luogo con gli stessi 4 tempi (xray, apart, funzionamento, ritorno) e lo stesso montaggio.
