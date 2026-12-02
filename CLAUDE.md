@@ -455,4 +455,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   illuminate; sfocature a 3 raggi, 3 bande con soglie Bayer fisse, colori riportati alla tavolozza + 9 colori di alone.
 - Prova sul balcone: `python3 -m tools.glow_sheet` -> `output/balcone_glow_storyboard.png` (giorno/notte, senza/con) e
   `output/balcone_glow_zoom.png`. Di giorno quasi invisibile (nessuna luce accesa), di notte su finestre, lucine, lampade.
-  NON ancora dentro lo stile v2: si collega dopo l'ok del titolare (in `world_video.emit`, dopo `put_sky`).
+  DENTRO lo stile v2 (ok del titolare): `styles/v2.json` -> `glow` con forza/soglia/raggio per alba, giorno, tramonto,
+  notte; `world_video.style_glow(fr, spec)` dopo `put_sky` (prima di sottotitoli e grafica), anche in `tests.still_world`
+  e `tools.set_sheet`. In v1 nessun glow.

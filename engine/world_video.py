@@ -110,6 +110,19 @@ def put_sky(fr, backdrop, t):
     return fr
 
 
+def style_glow(fr, spec):
+    """Stile v2: glow a pixel sulle luci vere, con la forza scelta per il cielo del video (styles/v2.json -> glow)."""
+    from engine import style as STYLE
+    cfg = STYLE.of(spec)
+    gl = cfg.get("glow")
+    if not gl:
+        return fr
+    from engine.gfx import sky as SKY
+    from engine.gfx.glow import glow
+    name = SKY.resolve(spec.get("sky") or spec.get("world3d", {}).get("sky") or "auto", spec)["name"]
+    return glow(fr, **gl.get(name, gl["giorno"]))
+
+
 # ---------------------------------------------------------------------------------------------
 # Render completo: mondo 3D -> stabilizzatore -> grafica -> MP4 con audio
 # ---------------------------------------------------------------------------------------------
@@ -207,6 +220,7 @@ def render(spec: dict, out_dir: Path) -> Path:
         if fr is None:
             return
         fr = put_sky(fr, backdrop, written / FPS)
+        fr = style_glow(fr, spec)
         if written == 0:
             ends["scene_first"] = fr.copy()
         ends["scene_last"] = fr.copy()
