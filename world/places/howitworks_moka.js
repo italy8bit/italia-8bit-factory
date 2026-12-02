@@ -7,8 +7,10 @@ import * as THREE from '../vendor/three/three.module.js';
 const sm = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
 
 export async function create(spec, { W, H }) {
-  const T = Object.assign({ xray: [0.8, 1.5, 4.9, 5.6], apart: [1.0, 1.8, 2.6, 3.2], flame: [3.0, 3.3, 5.0, 5.4],
-    tube: [3.3, 3.9], wet: [3.8, 4.1], col: [4.0, 4.5], pool: [4.4, 5.3], drain: [3.3, 5.0], spin: [0.5, 2.8, 4.2, 5.8] }, spec.timeline || {});
+  // tempi (s): entrata solida, DISSOLVENZA a traslucido (1 s), apertura a strati sfalsati, PAUSA ferma (hold),
+  // ricomposizione, funzionamento, DISSOLVENZA di ritorno a solido, ritorno alla posizione di partenza
+  const T = Object.assign({ xray: [0.8, 1.8, 6.4, 7.4], apart: [1.6, 2.4, 3.9, 4.5], stagger: 0.15, flame: [4.5, 4.8, 6.8, 7.2],
+    tube: [4.7, 5.2], wet: [5.1, 5.4], col: [5.3, 5.8], pool: [5.7, 6.6], drain: [4.7, 6.6], spin: [0.5, 2.4, 3.9, 7.8] }, spec.timeline || {});
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, W / H, 1, 400);
   camera.position.set(0, 17, 72); camera.lookAt(0, 9.6, 0); scene.add(camera);
@@ -21,10 +23,24 @@ export async function create(spec, { W, H }) {
   const shells = [], edges = [];
   // guscio: si può rendere traslucido (opacità) e mostra i suoi spigoli in azzurro quando è "a raggi X"
   const shell = (geo, hex, parent) => {
-    const m = new THREE.Mesh(geo, lam(hex, { transparent: true }));
+    const m = new THREE.Mesh(geo, ditherMat(hex));                    // dissolvenza a puntini Bayer fissi sullo schermo
     const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), new THREE.LineBasicMaterial({ color: new THREE.Color('#b8deef'), transparent: true, opacity: 0 }));
     m.add(e); parent.add(m); shells.push(m); edges.push(e); return m;
   };
+  // DISSOLVENZA 8-bit: il guscio scarta i pixel con la matrice Bayer 4x4 fissa sullo schermo (come tutto il dithering
+  // del progetto): opacità 1 = pieno, 0,18 = traslucido a puntini. Nessun formicolio quando la moka ruota.
+  function ditherMat(hex) {
+    const m = lam(hex);
+    m.userData.op = { value: 1 };
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uOp = m.userData.op;
+      sh.fragmentShader = 'uniform float uOp;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
+        { int bx = int(mod(gl_FragCoord.x, 4.0)), by = int(mod(gl_FragCoord.y, 4.0));
+          int bm[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
+          if ((float(bm[by * 4 + bx]) + 0.5) / 16.0 > uOp) discard; }`);
+    };
+    return m;
+  }
   const solid = (geo, hex, parent) => { const m = new THREE.Mesh(geo, lam(hex)); parent.add(m); return m; };
   const frustum = (r0, r1, h, seg = 8) => { const g = new THREE.CylinderGeometry(r1, r0, h, seg); g.rotateY(Math.PI / 8); return g; };
   const at = (g, y) => { g.translate(0, y, 0); return g; };
@@ -97,11 +113,13 @@ export async function create(spec, { W, H }) {
     const tt = tau;
     const xr = sm(T.xray[0], T.xray[1], tt) - sm(T.xray[2], T.xray[3], tt);                 // 0 solido -> 1 raggi X
     const ap = sm(T.apart[0], T.apart[1], tt) - sm(T.apart[2], T.apart[3], tt);             // scomposizione
+    const S = T.stagger, apL = (k) => sm(T.apart[0] + k * S, T.apart[1] + k * S, tt) - sm(T.apart[2] + (2 - k) * S, T.apart[3] + (2 - k) * S, tt);
     const fl = sm(T.flame[0], T.flame[1], tt) - sm(T.flame[2], T.flame[3], tt);
     moka.rotation.y = 0.35 + 0.8 * (sm(T.spin[0], T.spin[1], tt) - sm(T.spin[2], T.spin[3], tt));
-    funnel.position.y = 1.9 * ap; upper.position.y = 3.9 * ap; lid.position.y = 1.2 * ap;
-    for (const m of shells) { m.material.opacity = 1 - 0.8 * xr; m.material.depthWrite = xr < 0.05; }
-    for (const e of edges) e.material.opacity = 0.9 * xr;
+    // strati: prima il filtro, poi la parte alta, poi il coperchio (e al contrario quando si richiude)
+    funnel.position.y = 1.9 * apL(0); upper.position.y = 3.9 * apL(1); lid.position.y = 1.2 * apL(2);
+    for (const m of shells) m.material.userData.op.value = 1 - 0.82 * xr;
+    for (const e of edges) e.material.opacity = 0.9 * sm(0.35, 1, xr);
     // liquidi
     const lvl = 4.2 - 2.6 * sm(T.drain[0], T.drain[1], tt);
     water.scale.y = lvl; water.position.y = 0.25 + lvl / 2;

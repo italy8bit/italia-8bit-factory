@@ -404,6 +404,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 3. Si richiude e mostra il FUNZIONAMENTO (per la moka: fiamma, bolle e vapore, l'acqua sale nel tubo, il caffè sale
    nel camino ed esce a fontana, la caldaia si svuota). Passi scritti nel riquadro v2 in basso.
 4. Torna SOLIDO e alla POSIZIONE DI PARTENZA (primo e ultimo fotogramma quasi uguali: si attacca alla scena dopo).
+- DISSOLVENZA (non stacco): da solido a traslucido e ritorno in circa 1 s, a puntini Bayer 4x4 FISSI sullo schermo
+  (`ditherMat` in `howitworks_moka.js`: il guscio scarta i pixel sotto la soglia di opacità; niente formicolio quando
+  l'oggetto ruota); gli spigoli azzurri entrano nella seconda metà della dissolvenza.
+- SCOMPOSIZIONE A STRATI sfalsati (`stagger` 0,15 s: filtro, parte alta, coperchio; al contrario quando si richiude).
+- PAUSA: appena aperto il soggetto si BLOCCA (niente rotazione né movimento) per circa 1,5 s con le etichette dei pezzi,
+  poi si ricompone e mostra il funzionamento. Controllo: durante la pausa cambiano solo i pixel delle etichette.
+- Scaletta moka (8 s): 0-0,8 solida, 0,8-1,8 dissolvenza, 1,6-2,4 apertura, 2,4-3,9 pausa, 3,9-4,5 chiusura,
+  4,5-6,6 funzionamento, 6,4-7,4 dissolvenza a solida, fino a 7,8 ritorno alla rotazione di partenza.
 - 3D vero e fluido (non la sezione a metà): luogo `world/places/howitworks_moka.js` (moka low poly in cm, `shell()` =
   guscio con opacità e spigoli, liquidi come solidi che crescono, tempi in `spec.timeline`), montaggio
   `python3 -m tools.how_it_works_3d` -> `output/how_it_works_moka_3d.mp4` (6 s, 360x640 x3, AAC).
