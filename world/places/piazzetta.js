@@ -38,9 +38,16 @@ export async function create(spec, { W, H }) {
   // look "sera" (prova di stile illustrazione): luce morbida (Lambert, niente gradini toon), luna fredda, lampioni caldi
   const SERA = spec.look === 'sera' || spec.style === 'v2';
   const surf = (opts) => SERA ? new THREE.MeshLambertMaterial(opts) : toon(opts);
-  scene.add(SERA ? new THREE.HemisphereLight(0x5a72b8, 0x241828, 1.1) : new THREE.HemisphereLight(0xdff2ff, 0x8a6a50, 1.2));
-  const sun = SERA ? new THREE.DirectionalLight(0xa8c4ff, 1.6) : new THREE.DirectionalLight(0xfff0d8, 2.3);
-  sun.position.set(-14, 22, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006;
+  // scheda luce del cielo (styles/lights.json, passata dal montaggio): comanda sole/luna, cielo, suolo e luci della città
+  const LT = spec.light || null;
+  scene.add(LT ? new THREE.HemisphereLight(new THREE.Color(LT.hemi_sky), new THREE.Color(LT.hemi_ground), LT.hemi_i)
+    : SERA ? new THREE.HemisphereLight(0x5a72b8, 0x241828, 1.1) : new THREE.HemisphereLight(0xdff2ff, 0x8a6a50, 1.2));
+  const sun = LT ? new THREE.DirectionalLight(new THREE.Color(LT.sun), LT.sun_i)
+    : SERA ? new THREE.DirectionalLight(0xa8c4ff, 1.6) : new THREE.DirectionalLight(0xfff0d8, 2.3);
+  if (LT) {                                           // stesso lato del disco nel cielo, sempre un po' dietro la scena
+    const e = LT.elev * Math.PI / 180;
+    sun.position.set(LT.side * 26 * Math.cos(e), 3 + 40 * Math.sin(e), (LT.front ?? -1) * 22 * Math.cos(e));
+  } else sun.position.set(-14, 22, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006;
   Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 80 });
   scene.add(sun, sun.target);
 
@@ -93,7 +100,8 @@ export async function create(spec, { W, H }) {
       if (SERA) {                                    // finestre vere dalla libreria: alcune accese (luce calda), persiane in legno
         const h = Math.abs(Math.sin(px * 12.9898 + pz * 78.233 + y * 3.7) * 43758.5453) % 1;
         const kind = h < 0.25 ? 'persiana_chiusa' : h < 0.55 ? 'finestra_tende_chiuse' : h < 0.8 ? 'finestra_tende_aperte' : 'finestra_vetro';
-        const lit = kind !== 'persiana_chiusa' && h > 0.3 && h < 0.75;
+        const h2 = Math.abs(Math.sin(px * 3.17 + pz * 9.41 + y * 1.3) * 24634.6345) % 1;
+        const lit = kind !== 'persiana_chiusa' && (LT ? h2 < LT.windows : (h > 0.3 && h < 0.75));
         const wm = lit ? new THREE.MeshBasicMaterial({ map: W_[kind], color: new THREE.Color('#fceb7d') }) : surf({ map: W_[kind] });
         const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.4), wm);
         pl.position.set(px, y + 0.7, pz); pl.rotation.y = ry; scene.add(pl);
@@ -139,17 +147,19 @@ export async function create(spec, { W, H }) {
     }
   }
   // ---------------- lampioni in ghisa (low poly)
-  const glass = new THREE.MeshBasicMaterial({ color: new THREE.Color('#fceb7d') });
+  const glass = (LT && !LT.lamps) ? surf({ color: new THREE.Color('#d1c9cb') }) : new THREE.MeshBasicMaterial({ color: new THREE.Color('#fceb7d') });
   for (const [lx, lz] of [[-5.5, -5], [5, -6], [-4, -8]]) {
     put(new THREE.CylinderGeometry(0.28, 0.34, 0.5, 8), iron, lx, 0.25, lz);
     put(new THREE.CylinderGeometry(0.09, 0.12, 3.6, 6), iron, lx, 2.3, lz);
     put(new THREE.CylinderGeometry(0.22, 0.32, 0.55, 6), glass, lx, 4.35, lz);
     put(new THREE.CylinderGeometry(0.02, 0.38, 0.35, 6), iron, lx, 4.8, lz);
-    if (SERA) { const L = new THREE.PointLight(0xffc870, 30, 12, 1.6); L.position.set(lx, 4.2, lz); scene.add(L); }
+    const li = LT ? LT.lamps : (SERA ? 30 : 0);
+    if (li > 0) { const L = new THREE.PointLight(0xffc870, li, 12, 1.6); L.position.set(lx, 4.2, lz); scene.add(L); }
   }
   let pfx = null;
   if (SERA) {
-    const fl = new THREE.PointLight(0x7fe0f0, 18, 9, 1.6); fl.position.set(0, 1.9, 2.2); scene.add(fl);   // l'acqua illumina il bordo
+    const fi = LT ? LT.fountain : 18;
+    if (fi > 0) { const fl = new THREE.PointLight(0x7fe0f0, fi, 9, 1.6); fl.position.set(0, 1.9, 2.2); scene.add(fl); }   // l'acqua illumina il bordo
     const px1 = (() => { const c = document.createElement('canvas'); c.width = c.height = 2; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 2, 2); const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; return t; })();
     pfx = particles(scene, (Q, br) => {
       const V4 = (h, a = 1) => { const c = new THREE.Color(h); return new Q.Vector4(c.r, c.g, c.b, a); };

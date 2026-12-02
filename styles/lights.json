@@ -1,0 +1,107 @@
+{
+ "_descr": "Schede luce per cielo (stile v2). Il cielo comanda: sole/luna dallo stesso lato del disco disegnato nel cielo (side -1 sinistra, +1 destra, sempre dietro la scena), altezza in gradi, colori, nebbia = orizzonte, filo di luce = colore del cielo, luci della città (lampioni, finestre accese, fontana). front: +1 il sole illumina le facciate verso la camera (giorno), -1 controluce da dietro la scena.",
+ "alba": {
+  "side": 1,
+  "elev": 10,
+  "sun": "#ffc6a0",
+  "sun_i": 1.9,
+  "hemi_sky": "#c8a8e0",
+  "hemi_ground": "#8a5a60",
+  "hemi_i": 1.8,
+  "fog": [
+   0.95,
+   0.75,
+   0.63
+  ],
+  "fog_near": 18,
+  "fog_far": 140,
+  "fog_max": 0.5,
+  "rim": [
+   1.0,
+   0.86,
+   0.76
+  ],
+  "lamps": 0,
+  "windows": 0.15,
+  "fountain": 0,
+  "front": -0.3
+ },
+ "giorno": {
+  "side": -1,
+  "elev": 55,
+  "sun": "#fff0d8",
+  "sun_i": 2.3,
+  "hemi_sky": "#cfe8ff",
+  "hemi_ground": "#8a6a50",
+  "hemi_i": 1.5,
+  "fog": [
+   0.72,
+   0.87,
+   0.94
+  ],
+  "fog_near": 30,
+  "fog_far": 260,
+  "fog_max": 0.5,
+  "rim": [
+   0.86,
+   0.94,
+   0.98
+  ],
+  "lamps": 0,
+  "windows": 0.0,
+  "fountain": 0,
+  "front": 1
+ },
+ "tramonto": {
+  "side": -1,
+  "elev": 9,
+  "sun": "#ffa060",
+  "sun_i": 2.0,
+  "hemi_sky": "#8a5a9a",
+  "hemi_ground": "#3a1a20",
+  "hemi_i": 0.95,
+  "fog": [
+   0.93,
+   0.55,
+   0.35
+  ],
+  "fog_near": 18,
+  "fog_far": 140,
+  "fog_max": 0.5,
+  "rim": [
+   1.0,
+   0.76,
+   0.46
+  ],
+  "lamps": 16,
+  "windows": 0.35,
+  "fountain": 8,
+  "front": -0.6
+ },
+ "notte": {
+  "side": 1,
+  "elev": 45,
+  "sun": "#a8c4ff",
+  "sun_i": 1.6,
+  "hemi_sky": "#5a72b8",
+  "hemi_ground": "#241828",
+  "hemi_i": 1.1,
+  "fog": [
+   0.07,
+   0.1,
+   0.19
+  ],
+  "fog_near": 12,
+  "fog_far": 70,
+  "fog_max": 0.55,
+  "rim": [
+   0.72,
+   0.87,
+   0.94
+  ],
+  "lamps": 30,
+  "windows": 0.5,
+  "fountain": 18,
+  "front": -0.5
+ }
+}

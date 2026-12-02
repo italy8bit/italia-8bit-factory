@@ -63,6 +63,15 @@ def world_spec(spec: dict) -> dict:
     if cfg["name"] != "v1":                    # stile v2: risoluzione, materiali e post-filtro dello stile
         w["width"], w["height"] = cfg["width"], cfg["height"]
         w["style"], w["styleCfg"], w["stylePost"] = cfg["name"], cfg, cfg["post"]
+        skc = spec.get("sky") or w.get("sky")
+        if skc:
+            import json as _j
+            from engine.gfx import sky as SKY
+            nm = SKY.resolve(skc, spec)["name"]
+            L = _j.loads((Path(__file__).resolve().parents[1] / "styles" / "lights.json").read_text())[nm]
+            w["light"] = L
+            w["stylePost"] = dict(cfg["post"], fogColor=L["fog"], fogNear=L["fog_near"], fogFar=L["fog_far"],
+                                  fogMax=L["fog_max"], rim=L["rim"])
     if spec.get("sky") or w.get("sky"):        # cielo 2D dalla libreria: la pagina lascia il cielo in colore chiave
         from engine.gfx import sky as SKY
         w["skyKey"] = 1
@@ -83,7 +92,8 @@ def sky_backdrop(spec: dict):
     from engine.gfx import sky as SKY
     period = spec["world3d"].get("loop_period") if spec.get("loop", True) else None
     ws = world_spec(spec)
-    return SKY.Backdrop(cfg, spec, period=float(period) if period else None, w=int(ws["width"]), h=int(ws["height"]))
+    return SKY.Backdrop(cfg, spec, period=float(period) if period else None, w=int(ws["width"]), h=int(ws["height"]),
+                        soft=ws.get("style") == "v2")
 
 
 def put_sky(fr, backdrop, t):

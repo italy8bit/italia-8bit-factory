@@ -59,7 +59,7 @@ def _hash(x, y, s):
     return (h ^ (h >> 16)) / 0xFFFFFFFF
 
 
-def gradient(name: str, w=W, h=H) -> np.ndarray:
+def gradient(name: str, w=W, h=H, soft=False) -> np.ndarray:
     """Sfumatura a bande con passaggi in dithering Bayer (il colore cambia solo tra due bande vicine)."""
     keys = SKIES[name]
     y, x = np.mgrid[0:h, 0:w]
@@ -69,7 +69,9 @@ def gradient(name: str, w=W, h=H) -> np.ndarray:
     for (a, ca), (b, cb) in zip(keys, keys[1:]):
         m = (v >= a) & (v <= b)
         f = (v - a) / max(1e-6, b - a)
-        f = np.clip((f - 0.35) / 0.65, 0, 1)            # banda piena per il primo terzo, poi passaggio a dithering
+        if not soft:
+            f = np.clip((f - 0.35) / 0.65, 0, 1)        # v1: banda piena per il primo terzo, poi passaggio a dithering
+        # v2 (soft): dithering su tutta la banda = sfumatura continua a puntini, come nel riferimento
         img[m] = np.where((f[m] > th[m])[:, None], hx(cb), hx(ca))
     return img
 
@@ -84,9 +86,10 @@ def _disc(img, cx, cy, r, col, mask_fn=None):
     return d
 
 
-def sky(name: str, t: float = 0.0, period: float = 8.0, w=W, h=H) -> np.ndarray:
-    img = gradient(name, w, h)
+def sky(name: str, t: float = 0.0, period: float = 8.0, w=W, h=H, soft=False) -> np.ndarray:
+    img = gradient(name, w, h, soft)
     (cx, cy), r, (core, rim, glow) = BODIES[name]
+    cx, cy, r = int(cx * w / W), int(cy * h / H), int(round(r * w / W))
     y, x = np.mgrid[0:h, 0:w]
     th = BAYER[y % 4, x % 4]
     d = np.hypot(x - cx, y - cy)
@@ -126,7 +129,7 @@ def sky(name: str, t: float = 0.0, period: float = 8.0, w=W, h=H) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- nuvole
-def cloud_sprite(name: str, seed: int, size: float = 1.0) -> np.ndarray:
+def cloud_sprite(name: str, seed: int, size: float = 1.0, soft: bool = False) -> np.ndarray:
     """Una nuvola pixel art RGBA: sbuffi di cerchi su una base piatta, 4 toni (luce in alto verso il sole)."""
     rng = np.random.default_rng(seed)
     cw = int(70 * size + rng.integers(0, int(40 * size) + 1)); ch = int(28 * size)
@@ -160,6 +163,13 @@ def cloud_sprite(name: str, seed: int, size: float = 1.0) -> np.ndarray:
     rgba = np.zeros((hh, cw + 8, 4), np.uint8)
     rgba[inside, :3] = cols[tone[inside]]
     rgba[inside, 3] = 255
+    if soft:                                                   # v2: bordo a puntini + filo di luce dal lato del sole
+        p = np.pad(inside, 1)
+        border = inside & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])
+        sunside = (np.sign(x - cw / 2) == np.sign(lx)) | (y < ch * 0.45)
+        rgba[border & sunside, :3] = hx(CLOUD_COLORS[name][0]) if name != "notte" else hx("#7bbbdc")
+        rgba[border & ~sunside & ((x + y) % 2 == 0), 3] = 0
+        rgba[(tone == 3) & inside & ((x + y) % 2 == 0) & (y >= ch - 2), 3] = 0
     return rgba
 
 
@@ -175,19 +185,22 @@ class Clouds:
                    così il primo e l'ultimo fotogramma coincidono senza farle correre."""
     LAYERS = {"far": (0.55, 1.0, (120, 250)), "mid": (0.85, 2.0, (60, 200)), "near": (1.25, 3.0, (20, 160))}  # scala, px/s, fascia y
 
-    def __init__(self, name: str, seed: int = 1, period: float | None = None, count=(4, 3, 2), speed: float = 1.0, w=W, h=H):
-        self.name, self.period, self.w, self.h, self.speed = name, period, w, h, speed
+    def __init__(self, name: str, seed: int = 1, period: float | None = None, count=(4, 3, 2), speed: float = 1.0, w=W, h=H, soft=False):
+        self.name, self.period, self.w, self.h, self.speed, self.soft = name, period, w, h, speed, soft
         rng = np.random.default_rng(seed)
         self.items = {}
         for li, ((layer, (scale, v, (y0, y1))), n) in enumerate(zip(self.LAYERS.items(), count)):
             its = []
             for i in range(n):
                 spr = self._sprite(name, layer, i, seed * 100 + li * 17 + i, scale)
-                its.append((spr, (i + rng.uniform(0.1, 0.6)) / n, int(rng.uniform(y0, y1))))
+                its.append((spr, (i + rng.uniform(0.1, 0.6)) / n, int(rng.uniform(y0, y1) * h / H)))
             self.items[layer] = (its, v)
 
     def _sprite(self, name, layer, i, sd, scale):
         f = ASSETS / "clouds" / f"{name}_{layer}_{i}.png"
+        if self.soft:
+            spr = cloud_sprite(name, sd, scale * self.w / W, soft=True)
+            return self._fade(spr) if layer == "far" else spr
         if f.exists():
             from PIL import Image
             return np.asarray(Image.open(f).convert("RGBA")).copy()
@@ -280,16 +293,16 @@ def resolve(cfg, spec: dict | None = None) -> dict:
 class Backdrop:
     """Cielo + nuvole pronti per il montaggio: frame(t) -> (480, 270, 3)."""
 
-    def __init__(self, cfg, spec=None, period=None, w=W, h=H):
+    def __init__(self, cfg, spec=None, period=None, w=W, h=H, soft=False):
         self.cfg = resolve(cfg, spec)
-        self.period, self.w, self.h = period, w, h
-        self.clouds = Clouds(self.cfg["name"], self.cfg["seed"], period, self.cfg["count"], self.cfg["speed"], w, h) if self.cfg["clouds"] else None
+        self.period, self.w, self.h, self.soft = period, w, h, soft
+        self.clouds = Clouds(self.cfg["name"], self.cfg["seed"], period, self.cfg["count"], self.cfg["speed"], w, h, soft) if self.cfg["clouds"] else None
 
     def frame(self, t: float) -> np.ndarray:
         if (self.w, self.h) == (W, H):
             img = base(self.cfg["name"], t, self.period or 8.0)
         else:                                       # altre risoluzioni (stile v2): ridisegnato in codice
-            img = sky(self.cfg["name"], t, self.period or 8.0, self.w, self.h)
+            img = sky(self.cfg["name"], t, self.period or 8.0, self.w, self.h, self.soft)
         return self.clouds.draw(img, t) if self.clouds else img
 
 

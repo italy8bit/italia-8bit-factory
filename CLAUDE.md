@@ -363,3 +363,16 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   momento chiave (2 battute per tappa, 1 nel gancio) con la grafica dello stile, numero, tempo, tappa e battuta.
   Al posto del "funzionamento" (`world3d.isolate`) mette gli inserti Anatomy (moka esplosa con etichette, moka in
   sezione: l'acqua sale, il caffè esce) su fondo blu notte v2, ridotti alla tavolozza. Nessun video renderizzato.
+
+### Cielo e luce coerenti in stile v2 (`styles/lights.json`, `engine/gfx/sky.py` soft, `tools/sky_light_sheet.py`)
+- Il cielo comanda la luce. Una scheda per cielo: lato e altezza del sole/luna (stesso lato del disco nel cielo),
+  `front` (+1 illumina le facciate verso la camera, -1 controluce), colori e forza di sole, cielo e suolo, nebbia =
+  orizzonte, filo di luce (`rim`) del colore del cielo, lampioni (intensità, 0 = spenti e vetro grigio), quota di
+  finestre accese, luce della fontana. `world_spec` in v2 passa la scheda alla pagina (`spec.light`) e la usa per nebbia
+  e filo di luce; i luoghi segnano solo dove stanno le luci della città (esempio: `world/places/piazzetta.js`).
+- Cieli v2: `sky(..., soft=True)` sfumatura a puntini su tutta la banda (niente fasce piene), sole/luna e nuvole in
+  scala con la risoluzione; nuvole v2 `cloud_sprite(..., soft=True)` con filo di luce dal lato del sole e bordo a puntini.
+  In v1 nulla cambia (stesse texture della libreria).
+- Foglio: `python3 -m tools.sky_light_sheet` -> `output/cieli_v2_piazza.png` (sopra cielo e nuvole, sotto la piazza).
+- Da fare: portare la scheda luce negli altri luoghi (cucina del caffè, bar in montagna) e mescolare le schede quando
+  l'orario cambia durante un video.
