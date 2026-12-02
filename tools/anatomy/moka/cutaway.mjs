@@ -16,7 +16,8 @@ mkdirSync(OUT, { recursive: true });
 const W = 270, H = 480, AZ = 40;
 const ST = 22;                                   // piano della griglia del fornello
 const UP = ST + 56;                              // base del raccoglitore (gonna filettata)
-const P = k.fitProjection([[-62, -62, 0], [62, 62, 0], [-62, 62, 0], [62, -62, 0], [0, 0, UP + 80 + 30], [-75, 0, UP + 70], [75, 0, UP + 70]], W, H, { pad: 14, azimuth: AZ, elevation: 30 });
+const ANIM = process.argv.includes('--anim');            // animazione: spazio sopra per le parti sollevate e il getto d'acqua
+const P = k.fitProjection([[-62, -62, 0], [62, 62, 0], [-62, 62, 0], [62, -62, 0], [0, 0, UP + 80 + 30 + (ANIM ? 55 : 0)], [-75, 0, UP + 70], [75, 0, UP + 70]], W, H, { pad: 14, azimuth: AZ, elevation: 30 });
 const at = (p) => k.iso(p, P);
 const V = G.viewOf(P);
 const [tvx, tvy] = k.towardViewer(P);
@@ -103,7 +104,7 @@ function liquid(bodies, zA, zB, ramp, n = 8) {
 const rect = (t0, t1, z0, z1, fill, o) => path([onPlane(t0, z0), onPlane(t1, z0), onPlane(t1, z1), onPlane(t0, z1)], fill, o);
 
 // ---------------- fornello (intero: non è tagliato)
-function stove(stage) {
+function stove(st) {
   const S = (p, o) => k.solidSvg(p, o);
   const o = [];
   o.push(S(k.cylinder(0, 0, 58, 0, 5, P, 72, 1.2), { tone: "hi", className: "mk-enamel" }));
@@ -113,7 +114,8 @@ function stove(stage) {
   for (let i = 0; i < 32; i++) {
     const a = (i / 32) * Math.PI * 2;
     if (Math.cos(a - VIEW) < -0.3) continue;
-    const h = [16, 20, 21][stage] + 2.5 * Math.sin(i * 1.7);
+    if (st.flame < 0.05) break;
+    const h = 9 + (7 + 5 * st.flame) * st.flame + 2.5 * Math.sin(i * 1.7 + (st.t || 0) * 23);
     fl.push(line([[24.5 * Math.cos(a), 24.5 * Math.sin(a), 9], [30 * Math.cos(a), 30 * Math.sin(a), h]], COL.flame[2 + (i % 2)], 1.6));
   }
   o.push(fl.join(""));
@@ -126,28 +128,64 @@ function stove(stage) {
   return o.join("");
 }
 
-function figure(stage) {
-  const o = [stove(stage)];
+// i tre momenti fissi di prima, come stati
+const STAGES = [
+  { boiler: 34, flame: 0.2, bubbles: 0, tubeFill: 0, wet: 0, col: 0, pool: 0, fountain: false },
+  { boiler: 20, flame: 0.7, bubbles: 1, tubeFill: 1, wet: 1, col: 0.55, pool: 0, fountain: false },
+  { boiler: 9, flame: 1, bubbles: 1, tubeFill: 1, wet: 1, col: 1, pool: 22, fountain: true },
+];
+// animazione di 5 s: riempimento, imbuto, chiusura, fiamma, l'acqua sale, il caffè esce
+const sm = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+export function stateAt(t) {
+  return {
+    t,
+    pour: t > 0.05 && t < 1.2 ? 1 : 0,
+    boiler: 34 * sm(0.15, 1.2, t) - 18 * sm(2.6, 3.6, t) - 7 * sm(4.0, 5.0, t),
+    liftF: 35 * (1 - sm(1.3, 1.8, t)),
+    liftU: 55 * (1 - sm(1.8, 2.3, t)),
+    flame: sm(2.2, 2.6, t), bubbles: sm(2.5, 2.9, t),
+    tubeFill: sm(2.7, 3.3, t), wet: sm(3.1, 3.5, t), col: sm(3.4, 4.1, t),
+    fountain: t > 4.05, pool: 22 * sm(4.1, 5.0, t),
+  };
+}
+// punti da etichettare (coordinate della figura)
+export function anchorsAt(st) {
+  const fz = ST + 48.5 + (st.liftF || 0), UPc = UP + (st.liftU || 0);
+  return { water: at(onPlane(-14, ST + Math.max(3, st.boiler) * 0.5)), filter: at(onPlane(14, fz + 10)), steam: at(onPlane(18, ST + Math.max(3, st.boiler) + 10)),
+           chimney: at(onPlane(0, UPc + 50)), flame: at([0, -24, 16]), valve: at(onPlane(42, ST + 34)) };
+}
+
+function figure(st) {
+  if (typeof st === 'number') st = STAGES[st];
+  const o = [stove(st)];
+  const UPc = UP + (st.liftU || 0);
   // ======== CALDAIA (z mondo da ST)
   const boilerOct = body(8, [[0, 44], [3, 46], [52, 39.5], [56, 38.5]], 2.4, ST);
   const neck = body(48, [[56, 35], [68, 35]], 1.8, ST);
   o.push(boilerOct.insideBack, neck.insideBack, neck.top);
   const floor = ST + 2.4;
-  const hW = ST + [34, 20, 9][stage];             // livello dell'acqua nella caldaia
-  o.push(liquid([boilerOct], floor, hW, COL.water));
+  const hW = ST + Math.max(0.01, st.boiler);       // livello dell'acqua nella caldaia
+  if (st.boiler > 0.3) o.push(liquid([boilerOct], floor, hW, COL.water));
+  if (st.pour > 0) {                                // getto d'acqua versato dall'alto, con schizzi sul pelo dell'acqua
+    const top = ST + 76;                            // dal beccuccio di una brocca appoggiata sul bordo del collo
+    o.push(path([onPlane(-52, top + 2), onPlane(-36, top - 1), onPlane(-31, top + 1), onPlane(-36, top + 5), onPlane(-52, top + 9)], COL.cut));
+    o.push(rect(-33.5, -30.5, Math.max(floor, hW), top, COL.water[2], { sw: 0.5, stroke: COL.water[0] }));
+    for (let z = hW + 6; z < top; z += 9) o.push(line([onPlane(-32.5, z), onPlane(-32.5, z + 4)], COL.water[3], 0.8));
+    for (let i = 0; i < 6; i++) o.push(dot(onPlane(-32 + (i - 2.5) * 3, Math.max(floor, hW) + 1.5 + (i % 2) * 2), 0.8, COL.water[3]));
+  }
   // vapore che spinge: bollicine nell'acqua e puntini nello spazio sopra (stadi 1-2)
-  if (stage > 0) {
-    for (let i = 0; i < 14; i++) { const t = -30 + ((i * 37) % 60), z = floor + 2 + ((i * 13) % Math.max(3, hW - floor - 3)); o.push(dot(onPlane(t, z), 0.8, COL.water[3])); }
+  if (st.bubbles > 0) {
+    for (let i = 0; i < Math.round(14 * st.bubbles); i++) { const t = -30 + ((i * 37) % 60), z = floor + 2 + ((i * 13) % Math.max(3, hW - floor - 3)); o.push(dot(onPlane(t, z), 0.8, COL.water[3])); }
     for (let i = 0; i < 18; i++) { const t = -30 + ((i * 23) % 60), z = hW + 3 + ((i * 7) % (ST + 64 - hW - 4)); o.push(dot(onPlane(t, z), 0.7, COL.steel[3])); }
   }
   // ======== IMBUTO: tubo (da 1 mm sopra il fondo) e cestello col caffè
-  const fz = ST + 48.5;                            // fondo del cestello
-  const tubeTop = fz - 3, tubeBot = floor + 1.2;
+  const fz = ST + 48.5 + (st.liftF || 0);          // fondo del cestello
+  const tubeTop = fz - 3, tubeBot = floor + 1.2 + (st.liftF || 0);
   rectBack: {
     o.push(rect(-3.4, 3.4, tubeBot, tubeTop, COL.inside[0], { sw: 0.4 }));            // dentro il tubo (dietro)
-    const tubeW = [hW, tubeTop, tubeTop][stage];                                           // acqua nel tubo
-    o.push(rect(-3.4, 3.4, tubeBot, tubeW, COL.water[stage ? 2 : 1], { sw: 0.4, stroke: COL.water[0] }));
-    if (stage > 0) for (let z = tubeBot + 6; z < tubeTop - 3; z += 7) o.push(line([onPlane(-1.6, z - 1.6), onPlane(0, z), onPlane(1.6, z - 1.6)], COL.water[3], 0.9));
+    const base = Math.min(Math.max(hW, tubeBot), tubeTop), tubeW = base + (tubeTop - base) * (st.tubeFill || 0);   // acqua nel tubo
+    if (tubeW > tubeBot + 0.3) o.push(rect(-3.4, 3.4, tubeBot, tubeW, COL.water[st.tubeFill > 0 ? 2 : 1], { sw: 0.4, stroke: COL.water[0] }));
+    if (st.tubeFill > 0.3) for (let z = tubeBot + 6; z < tubeTop - 3; z += 7) o.push(line([onPlane(-1.6, z - 1.6), onPlane(0, z), onPlane(1.6, z - 1.6)], COL.water[3], 0.9));
     o.push(rect(-4.4, -3.4, tubeBot, tubeTop, COL.cut, { sw: 0.6 }), rect(3.4, 4.4, tubeBot, tubeTop, COL.cut, { sw: 0.6 }));
   }
   const prof = [[-4, 5], [0, 21], [3, 27.5], [7, 30], [18, 31]];                       // profilo esterno del cestello
@@ -155,10 +193,11 @@ function figure(stage) {
   const ss = []; for (let s = -4; s <= 18; s += 1) ss.push(s);
   // caffè nel cestello: superficie dietro + sezione
   const cTop = fz + 18;
-  o.push(path(clipBack(ringPts(48, 30, cTop)), stage ? COL.coffee[1] : COL.grounds[1], { sw: 0.6, stroke: COL.coffee[0] }));
-  o.push(path([...ss.map((s) => onPlane(-(lerpP(s) - 1), fz + s)), ...ss.slice().reverse().map((s) => onPlane(lerpP(s) - 1, fz + s))], stage ? COL.coffee[0] : COL.grounds[0], { sw: 0.5 }));
-  for (let i = 0; i < 40; i++) { const s = -2 + ((i * 7) % 19), t = -26 + ((i * 29) % 52); if (Math.abs(t) < lerpP(s) - 3) o.push(dot(onPlane(t, fz + s), 0.55, stage ? COL.coffee[2] : COL.coffee[3])); }
-  if (stage > 0) for (let i = 0; i < 6; i++) o.push(line([onPlane(-15 + i * 6, fz + 3), onPlane(-15 + i * 6, fz + 14)], COL.water[2], 0.5));
+  const wet = (st.wet || 0) > 0.5;
+  o.push(path(clipBack(ringPts(48, 30, cTop)), wet ? COL.coffee[1] : COL.grounds[1], { sw: 0.6, stroke: COL.coffee[0] }));
+  o.push(path([...ss.map((s) => onPlane(-(lerpP(s) - 1), fz + s)), ...ss.slice().reverse().map((s) => onPlane(lerpP(s) - 1, fz + s))], wet ? COL.coffee[0] : COL.grounds[0], { sw: 0.5 }));
+  for (let i = 0; i < 40; i++) { const s = -2 + ((i * 7) % 19), t = -26 + ((i * 29) % 52); if (Math.abs(t) < lerpP(s) - 3) o.push(dot(onPlane(t, fz + s), 0.55, wet ? COL.coffee[2] : COL.coffee[3])); }
+  if (wet) for (let i = 0; i < 6; i++) o.push(line([onPlane(-15 + i * 6, fz + 3), onPlane(-15 + i * 6, fz + 14)], COL.water[2], 0.5));
   for (const sg of [-1, 1]) o.push(path([...ss.map((s) => onPlane(sg * lerpP(s), fz + s)), ...ss.slice().reverse().map((s) => onPlane(sg * (lerpP(s) - 1), fz + s))], COL.cut, { sw: 0.6 }));
   o.push(rect(-36, -30.5, fz + 18, fz + 19.5, COL.cut, { sw: 0.6 }), rect(30.5, 36, fz + 18, fz + 19.5, COL.cut, { sw: 0.6 }));
   // pareti tagliate della caldaia e valvola di sicurezza (sul lato +E)
@@ -167,27 +206,27 @@ function figure(stage) {
   o.push(rect(va, va + 2.5, vA - 6, vA + 6, COL.brass[1]), rect(va + 2.5, va + 6, vA - 4.5, vA + 4.5, COL.brass[2]), rect(va + 6, va + 8, vA - 2, vA + 2, COL.brass[1]));
   o.push(rect(va - 2.4, va + 8, vA - 0.8, vA + 0.8, COL.brass[0], { sw: 0.4 }));
   // ======== GUARNIZIONE E PIASTRINA FILTRO (z ST+68)
-  const gz = ST + 68;
+  const gz = ST + 68 + (st.liftU || 0);
   o.push(rect(-36, -29, gz, gz + 3.4, COL.rubber[0]), rect(29, 36, gz, gz + 3.4, COL.rubber[0]));
   o.push(rect(-29, 29, gz + 2.4, gz + 3.2, COL.cut, { sw: 0.5 }));
   for (let t = -26; t <= 26; t += 3.2) o.push(line([onPlane(t, gz + 2.4), onPlane(t, gz + 3.2)], COL.steel[0], 0.6));
   // ======== RACCOGLITORE (base UP)
-  const skirt = body(48, [[0, 37], [16, 37]], 2, UP);
-  const oct = body(8, [[16, 38], [18, 40.5], [76, 45], [80, 46]], 2.4, UP);
+  const skirt = body(48, [[0, 37], [16, 37]], 2, UPc);
+  const oct = body(8, [[16, 38], [18, 40.5], [76, 45], [80, 46]], 2.4, UPc);
   o.push(oct.insideBack, oct.top);
-  const fl = UP + 18;                               // fondo del raccoglitore
-  const hC = fl + 2 + [0, 0, 22][stage];           // caffè raccolto
-  if (stage === 2) o.push(liquid([oct], fl + 2, hC, COL.coffee));
+  const fl = UPc + 18;                              // fondo del raccoglitore
+  const hC = fl + 2 + (st.pool || 0);              // caffè raccolto
+  if ((st.pool || 0) > 0.5) o.push(liquid([oct], fl + 2, hC, COL.coffee));
   // camino con il caffè che sale
-  const chTop = UP + 62;
+  const chTop = UPc + 62;
   o.push(rect(-3.6, 3.6, fl, chTop, COL.inside[0], { sw: 0.4 }));
-  const colTop = [gz + 4, UP + 42, chTop][stage];
-  if (stage > 0) {
+  const colTop = gz + 4 + (chTop - gz - 4) * (st.col || 0);
+  if ((st.col || 0) > 0) {
     o.push(rect(-3.6, 3.6, gz + 3.2, colTop, COL.coffee[2], { sw: 0.4, stroke: COL.coffee[0] }));
     o.push(rect(-29, 29, gz + 3.2, fl, COL.coffee[1], { sw: 0.4, stroke: COL.coffee[0] }));
     for (let z = gz + 8; z < colTop - 3; z += 7) o.push(line([onPlane(-1.6, z - 1.6), onPlane(0, z), onPlane(1.6, z - 1.6)], COL.coffee[3], 0.9));
   }
-  if (stage === 2) {                                // fontana: il caffè esce dal camino e ricade
+  if (st.fountain) {                                // fontana: il caffè esce dal camino e ricade
     for (const sg of [-1, 1]) for (let i = 0; i < 6; i++) {
       const u = i / 5, t = sg * (3 + 12 * u), z = chTop + 5 * Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.1)) - 18 * u * u;
       o.push(dot(onPlane(t, z), 1.1 - u * 0.3, COL.coffee[2 + (i % 2)]));
@@ -198,15 +237,15 @@ function figure(stage) {
   o.push(rect(-oct.innerAp(fl), -4.8, fl, fl + 2, COL.cut), rect(4.8, oct.innerAp(fl), fl, fl + 2, COL.cut));
   o.push(skirt.section, oct.section);
   // beccuccio (sezione, lato -E) e manico (lato +E, intero)
-  o.push(path([onPlane(-42, UP + 73), onPlane(-56, UP + 80), onPlane(-42, UP + 80)], COL.cut));
+  o.push(path([onPlane(-42, UPc + 73), onPlane(-56, UPc + 80), onPlane(-42, UPc + 80)], COL.cut));
   const ex = E[0], ey = E[1];
   const strap = [[44, -4], [54, -4], [54, 4], [44, 4]].map(([r, w]) => [r * ex - w * ey, r * ey + w * ex]);
-  o.push(k.solidSvg(k.extrude(strap, UP + 64, 8, P), { tone: "hi", className: "mk-steel" }));
-  const a = [54 * ex, 54 * ey, UP + 74], b = [66 * ex, 66 * ey, UP + 14], ax = G.unit3(G.sub3(b, a));
+  o.push(k.solidSvg(k.extrude(strap, UPc + 64, 8, P), { tone: "hi", className: "mk-steel" }));
+  const a = [54 * ex, 54 * ey, UPc + 74], b = [66 * ex, 66 * ey, UPc + 14], ax = G.unit3(G.sub3(b, a));
   const F = G.frameOf(a, ax, G.unit3(G.cross3([0, 0, 1], ax)), G.cross3(ax, G.unit3(G.cross3([0, 0, 1], ax))));
   o.push(k.solidSvg(G.prismOf(F, G.stadium(5.5, 5.5, 4.5, 20), -2, G.len3(G.sub3(b, a)), P), { tone: "hi", className: "mk-bakelite" }));
   // ======== COPERCHIO (metà dietro + sezione) e pomello intero
-  const lz = UP + 80;
+  const lz = UPc + 80;
   const lid = body(8, [[0, 46], [2, 46], [9, 39], [10, 38]], 1.6, lz);
   o.push(lid.outsideBack, lid.section);
   o.push(k.solidSvg(k.cylinder(0, 0, 8, lz + 10, 5, P, 32, 0.5), { tone: "hi", className: "mk-bakelite" }));
@@ -222,8 +261,27 @@ body{margin:0;background:${COL.bg}}
 .mk-enamel{--anatomy-paper:#4d2d34;--anatomy-shade-0:#120a0e;--anatomy-shade-1:#4d2d34;--anatomy-shade-2:#564a68;--anatomy-shade-3:#564a68;--anatomy-top:#4d2d34;--anatomy-mid:#120a0e;--anatomy-lo:#120a0e;--anatomy-faint:#564a68}
 .mk-bakelite{--anatomy-paper:#120a0e;--anatomy-shade-0:#120a0e;--anatomy-shade-1:#120a0e;--anatomy-shade-2:#3e171e;--anatomy-shade-3:#4d2d34;--anatomy-top:#564a68;--anatomy-mid:#3e171e;--anatomy-lo:#3e171e;--anatomy-faint:#3e171e}
 `;
+const page = (svg, scale = 3) => `<!doctype html><html><head><meta charset="utf-8"><style>${k.ISO_CSS}${css}</style></head><body class="iso"><div class="iso-stage" style="width:${W * scale}px">${svg}</div></body></html>`;
+if (ANIM) {
+  // fotogrammi dell'animazione (30 fps, 5 s): PNG + punti da etichettare, con il Chromium di Playwright
+  const { createRequire } = await import('node:module');
+  const { chromium } = createRequire(import.meta.url)('playwright');
+  const dir = join(OUT, 'tmp', 'moka_anim'); mkdirSync(dir, { recursive: true });
+  const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W * 3, height: H * 3 } });
+  const meta = [];
+  for (let f = 0; f < 150; f++) {
+    const st = stateAt(f / 30);
+    await pg.setContent(page(figure(st)));
+    await (await pg.$('.iso-stage svg')).screenshot({ path: join(dir, `f${String(f).padStart(3, '0')}.png`) });
+    meta.push({ t: f / 30, anchors: anchorsAt(st), state: st });
+  }
+  await b.close();
+  writeFileSync(join(dir, 'meta.json'), JSON.stringify({ W, H, frames: meta }));
+  console.log('wrote', dir);
+} else {
 for (const stage of [0, 1, 2]) {
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>${k.ISO_CSS}${css}</style></head><body class="iso"><div class="iso-stage" style="width:${W * 3}px">${figure(stage)}</div></body></html>`;
   writeFileSync(join(OUT, `moka_sezione_${stage}.html`), html);
 }
 console.log("wrote output/moka_sezione_{0,1,2}.html");
+}

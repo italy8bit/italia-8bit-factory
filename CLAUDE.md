@@ -386,3 +386,13 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   In v1 sono a intensità 0: verificato che il fotogramma v1 del bar è identico pixel per pixel.
 - Fogli: `output/cieli_v2_bar_montagna.png`, `cieli_v2_balcone_caffe.png`, `cieli_v2_cucina_caffe.png`
   (`python3 -m tools.sky_light_sheet <video.json> <t> <out.png> "<titolo>"`).
+
+### HOW IT WORKS in stile v2: la moka animata (`tools/how_it_works_v2.py`)
+- `node tools/anatomy/moka/cutaway.mjs --anim` (150 fotogrammi + punti da etichettare in `output/tmp/moka_anim/`,
+  stato continuo `stateAt(t)`: brocca che versa l'acqua fino alla valvola, imbuto col caffè che scende, parte alta che
+  si chiude, fiamma, bolle e vapore, l'acqua sale nel tubo e bagna il caffè, il caffè sale nel camino, fontana e
+  raccolta) poi `python3 -m tools.how_it_works_v2` -> `output/how_it_works_moka_v2.mp4` (5 s, 360x640 x3, AAC).
+- Sfondo `engine/gfx/blueprint.background_v2` + `title_card_v2` (griglia ogni 12 px, crocette ogni 60, sfumature a
+  puntini, titolo ARCADE "blue" e firma a sinistra a y 100) -> `output/bg_how_it_works_v2.png`.
+- Grafica: passi 1-4 nel riquadro v2 in basso (sottotitoli), etichette WATER, VALVE, FILTER, STEAM, CHIMNEY con
+  linea guida (OverlayV2), suoni water, flame, gurgle, pop. La moka è ridotta alla tavolozza (pixel), fondo trasparente.
