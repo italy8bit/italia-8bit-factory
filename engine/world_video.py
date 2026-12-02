@@ -124,6 +124,9 @@ def style_glow(fr, spec, noglow=None):
     """Stile v2: glow a pixel sulle luci vere, con la forza scelta per il cielo del video (styles/v2.json -> glow)."""
     from engine import style as STYLE
     cfg = STYLE.of(spec)
+    if cfg.get("denoise"):                       # denoise leggero prima del glow (solo la scena, mai la grafica)
+        from engine.gfx.denoise import denoise
+        fr = denoise(fr, **cfg["denoise"])
     gl = cfg.get("glow")
     if not gl:
         return fr

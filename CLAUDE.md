@@ -469,3 +469,16 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   polverosi e chiari); 4 poster duotono (ombre viola, luci pesca) + filo di luce azzurro sul lupo. In attesa di scelta.
 - Correzione importante: la maschera `noGlow` prima NON funzionava (three forza alfa 1 sui materiali opachi: `OPAQUE`);
   ora il secondo giro usa `MeshNormalMaterial({opacity: 0, transparent: true, blending: NoBlending})`.
+
+### Pulizia dello stile v2 (richiesta del titolare: meno dispersivo, meno colorato)
+- Palette "azzurro pop" SALVATA come grade speciale (`engine/gfx/grade.py`, `grade(frame, maschera_lupo, "azzurro_pop")`):
+  SOLO per le scene in cui il lupo dice qualcosa di importante e pop (se ne riparlerà; non ancora collegata ai video).
+- Vetri delle finestre (`engine/library.py window`): vetro "specchio" semplice, un solo azzurro chiaro, puntini radi in
+  basso, due strisce diagonali di riflesso; niente più metà blu scuro / metà azzurro.
+- Muri e tetti meno contrastati: `styles/v2.json` `tex_soft` 0,68; tegole del balcone calmate in v2; `ditherBias` 0,45.
+- DENOISE leggero (`engine/gfx/denoise.py`, `styles/v2.json` -> `denoise`): un pixel cambia solo se 3 vicini su 4 hanno
+  lo stesso colore e la differenza di luminosità è piccola (soglia 34): spariscono grana e puntini sparsi, restano occhi,
+  bordi e contorni. Applicato in `style_glow` prima del glow, solo alla scena (mai a scritte e grafica).
+- Il lupo del balcone (`world3d.wolf`) non fa mai alone (`noGlow`); lampada sopra il tavolo più debole (base 2,2).
+- Prova: `python3 -m tools.clean_test` -> `output/balcone_pulito.png` (prima | dopo giorno | dopo notte) e `_zoom.png`.
+

@@ -104,7 +104,7 @@ export async function create(spec, { W, H }) {
     const b = put(new THREE.IcosahedronGeometry(0.03, 0), bulbs.clone(), x, y, z, scene, false); b.userData.practical = 'window'; b.userData.dark = '#d1c9cb';
   }
   put(new THREE.CylinderGeometry(0.025, 0.025, 2.6, 6), iron, 2.3, 1.3, RZ);
-  { const L = new THREE.PointLight(0xffd090, 0, 5, 1.6); L.position.set(0, 2.3, -0.7); L.userData = { practical: 'lamp', base: 5 }; scene.add(L); }
+  { const L = new THREE.PointLight(0xffd090, 0, 5, 1.6); L.position.set(0, 2.3, -0.7); L.userData = { practical: 'lamp', base: 2.2 }; scene.add(L); }
   // vasi: gerani agli angoli, un limone in vaso, piantine sul pavimento
   const pot = (x, z, r, h, plant) => {
     put(new THREE.CylinderGeometry(r, r * 0.78, h, 10), terracotta, x, h / 2, z);
@@ -173,11 +173,10 @@ export async function create(spec, { W, H }) {
   const walls = ['intonaco_ocra', 'intonaco_rosa', 'intonaco_giallo', 'intonaco_bianco', 'intonaco_ocra', 'mattoni'];
   // tetti a COPPI: file di tegole curve lungo la falda (luce sul dorso, ombra nel canale), sovrapposte a righe
   const coppi = pixelTexture(16, (x, y) => {
-    const c = x % 4, r = y % 6;
-    let v = [0.28, 0.62, 0.78, 0.5][c];                 // canale scuro, dorso chiaro
-    if (r === 0) v -= 0.28;                             // bordo della tegola sopra (ombra della sovrapposizione)
-    if (r === 1) v += 0.1;
-    v += 0.12 * (hash(Math.floor(x / 4), Math.floor(y / 6), 21) - 0.5);   // tegole un po' diverse
+    const c = x % 4, r = y % 6, calm = ST.v2 ? 0.5 : 1;         // in v2 le tegole sono più calme (meno contrasto)
+    let v = 0.55 + calm * ([0.28, 0.62, 0.78, 0.5][c] - 0.55);
+    if (r === 0) v -= 0.22 * calm;
+    v += 0.08 * calm * (hash(Math.floor(x / 4), Math.floor(y / 6), 21) - 0.5);
     return ['muro', v];
   });
   coppi.repeat.set(10, 3);
@@ -294,7 +293,7 @@ export async function create(spec, { W, H }) {
     mw.root.updateMatrixWorld(true);
     mw.reach(1, new THREE.Vector3(0.2, TOP + 0.08, -0.32), new THREE.Vector3(0.6, -0.6, -0.5));
     mw.reach(-1, new THREE.Vector3(-0.22, TOP + 0.06, -0.36), new THREE.Vector3(-0.6, -0.6, -0.5));
-    if (spec.wolfMask) mw.root.traverse(o => { if (o.isMesh) o.userData.noGlow = true; });   // maschera del lupo (prove di palette)
+    mw.root.traverse(o => { if (o.isMesh) o.userData.noGlow = true; });   // il lupo non fa mai alone (e serve da maschera per le palette)
   }
 
   // ================= camera e animazioni leggere (piante che ondeggiano)

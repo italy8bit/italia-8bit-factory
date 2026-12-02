@@ -1,11 +1,11 @@
 {
  "name": "v2",
- "descr": "Stile v2 'illustrazione' (dalla prova della piazza di sera): mondo 3D low poly con 360x640 x3, luce morbida (Lambert, niente gradini), texture calmate, filo di luce chiaro al posto del contorno scuro, dithering più fitto, nebbia a 6 gradini; grafica v2: didascalia che si scrive, riquadro ZOOM con scala, etichette sottolineate con linea guida verso il punto 3D, sottotitoli in riquadro. Luci, movimenti e texture restano quelli del luogo. Glow a pixel sulle luci vere (engine/gfx/glow.py), forza secondo il cielo (chiave 'glow').",
+ "descr": "Stile v2 'illustrazione' (dalla prova della piazza di sera): mondo 3D low poly con 360x640 x3, luce morbida (Lambert, niente gradini), texture calmate, filo di luce chiaro al posto del contorno scuro, dithering più fitto, nebbia a 6 gradini; grafica v2: didascalia che si scrive, riquadro ZOOM con scala, etichette sottolineate con linea guida verso il punto 3D, sottotitoli in riquadro. Luci, movimenti e texture restano quelli del luogo. Glow a pixel sulle luci vere (engine/gfx/glow.py), forza secondo il cielo (chiave 'glow'). Texture di muri/tetti più calme (tex_soft 0,68) e denoise leggero (engine/gfx/denoise.py).",
  "width": 360,
  "height": 640,
  "scale": 3,
  "material": "soft",
- "tex_soft": 0.45,
+ "tex_soft": 0.68,
  "post": {
   "rimMode": 1,
   "rim": [
@@ -13,7 +13,7 @@
    0.87,
    0.94
   ],
-  "ditherBias": 0.25,
+  "ditherBias": 0.45,
   "fogSteps": 6,
   "sat": 1.0
  },
@@ -66,5 +66,9 @@
    "threshold": 0.62,
    "radius": 8
   }
+ },
+ "denoise": {
+  "soft": 34,
+  "passes": 2
  }
 }

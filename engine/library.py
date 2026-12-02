@@ -590,12 +590,10 @@ def window(kind="vetro"):
     white = [near(c) for c in ("#817788", "#aba1ac", "#d1c9cb", "#fff6ec")]
     glass = [near(c) for c in ("#120a0e", "#123953", "#1a556a", "#336ba3", "#4994c6", "#7bbbdc", "#b8deef")]
     img = np.zeros((H_, W_, 3), np.uint8)
-    # vetro: interno scuro in basso, riflesso del cielo in alto, sfumato a bande
-    v = 0.75 - 0.55 * (y / H_)
-    img[:] = tones(v, glass[1:6])
-    # interno della stanza visto attraverso (solo "vetro"): soffitto scuro e un quadro appeso
-    if kind == "vetro":
-        img[(y > H_ * 0.55)] = tones(np.full((H_, W_), 0.18), glass[0:3])[(y > H_ * 0.55)]
+    # vetro "specchio" SEMPLICE (richiesta del titolare): un solo azzurro chiaro, appena più scuro in basso a puntini radi,
+    # niente interno scuro né bande; i riflessi sono 2 strisce diagonali
+    img[:] = glass[5]
+    img[(y > H_ * 0.62) & ((x + 2 * y) % 4 == 0)] = glass[4]
     if kind == "tende_chiuse":
         cur = [near(c) for c in ("#aba1ac", "#d1c9cb", "#f4e1cd", "#fff6ec")]
         fold = 0.55 + 0.35 * np.sin(2 * np.pi * x / 4) - 0.15 * (y / H_)
@@ -603,7 +601,6 @@ def window(kind="vetro"):
         img[(y >= H_ - 6) & ((x + y) % 3 == 0)] = cur[1]          # orlo
     if kind == "tende_aperte":
         cur = [near(c) for c in ("#aba1ac", "#d1c9cb", "#f4e1cd", "#fff6ec")]
-        img[(y > H_ * 0.5)] = tones(np.full((H_, W_), 0.2), glass[0:3])[(y > H_ * 0.5)]
         for cx, sgn in ((3, 1), (W_ - 4, -1)):                     # tende raccolte ai lati, legate a metà
             wid = np.where(y < H_ * 0.55, 6 - 3.5 * (y / (H_ * 0.55)) ** 2, 2.5 + 2.5 * (y - H_ * 0.55) / (H_ * 0.45))
             m = (np.abs(x - cx) <= wid) & (y >= 3) & (y <= H_ - 3)
@@ -611,10 +608,9 @@ def window(kind="vetro"):
             img[m] = tones(fold, cur)[m]
             tie = (np.abs(y - H_ * 0.55) <= 0.6) & (np.abs(x - cx) <= 3)
             img[tie] = near("#d23424")
-    # riflessi diagonali sul vetro (sempre, anche davanti alle tende)
-    refl = (((x + y) % 23) < 2) & (y < H_ * 0.7) & ((x + y) % 46 < 23)
+    # riflessi: due strisce diagonali chiare (sempre, anche davanti alle tende)
+    refl = ((np.abs((x + y) % 26 - 8) < 1.5) | (np.abs((x + y) % 26 - 12) < 0.6)) & (y < H_ * 0.75)
     img[refl] = glass[6] if kind != "tende_chiuse" else white[3]
-    img[(((x + y) % 23) == 3) & (y < H_ * 0.6) & ((x + y) % 46 < 23) & (kind != "tende_chiuse")] = glass[5]
     # telaio: cornice esterna, montante centrale, traverse a 1/3 e 2/3
     frame = (x <= 1) | (x >= W_ - 2) | (y <= 1) | (y >= H_ - 2) | (np.abs(x - W_ / 2 + 0.5) <= 1)
     bars = ((y == H_ // 3) | (y == 2 * H_ // 3)) & ~frame
