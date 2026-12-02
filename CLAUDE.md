@@ -410,11 +410,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - SCOMPOSIZIONE A STRATI sfalsati (`stagger` 0,15 s: filtro, parte alta, coperchio; al contrario quando si richiude).
 - PAUSA: appena aperto il soggetto si BLOCCA (niente rotazione né movimento) per circa 1,5 s con le etichette dei pezzi,
   poi si ricompone e mostra il funzionamento. Controllo: durante la pausa cambiano solo i pixel delle etichette.
-- Scaletta moka (8 s): 0-0,8 solida, 0,8-1,8 dissolvenza, 1,6-2,4 apertura, 2,4-3,9 pausa, 3,9-4,5 chiusura,
-  4,5-6,6 funzionamento, 6,4-7,4 dissolvenza a solida, fino a 7,8 ritorno alla rotazione di partenza.
+- Scaletta moka (6,2 s, più veloce su richiesta; la PAUSA resta 1,5 s): 0-0,5 solida, 0,5-1,2 dissolvenza, 1,0-1,8
+  apertura a strati, 1,8-3,3 pausa ferma, 3,3-4,0 chiusura, 3,9-5,4 funzionamento, 5,2-5,9 dissolvenza a solida,
+  fino a 6,0 ritorno alla rotazione di partenza (rotazione più rapida: stessi 0,8 rad in 1,6 s all'andata).
 - 3D vero e fluido (non la sezione a metà): luogo `world/places/howitworks_moka.js` (moka low poly in cm, `shell()` =
   guscio con opacità e spigoli, liquidi come solidi che crescono, tempi in `spec.timeline`), montaggio
-  `python3 -m tools.how_it_works_3d` -> `output/how_it_works_moka_3d.mp4` (8 s, 360x640 x3, AAC).
+  `python3 -m tools.how_it_works_3d` -> `output/how_it_works_moka_3d.mp4` (6,2 s, 360x640 x3, AAC).
   Per un altro oggetto: nuovo luogo con gli stessi 4 tempi (xray, apart, funzionamento, ritorno) e lo stesso montaggio.
 - FONTI (regola del titolare): ogni "how it works" spiega come funziona DAVVERO l'oggetto (es. una chitarra), con
   nozioni prese online SOLO da fonti attendibili, niente "fuffa":

@@ -9,8 +9,8 @@ const sm = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a)));
 export async function create(spec, { W, H }) {
   // tempi (s): entrata solida, DISSOLVENZA a traslucido (1 s), apertura a strati sfalsati, PAUSA ferma (hold),
   // ricomposizione, funzionamento, DISSOLVENZA di ritorno a solido, ritorno alla posizione di partenza
-  const T = Object.assign({ xray: [0.8, 1.8, 6.4, 7.4], apart: [1.6, 2.4, 3.9, 4.5], stagger: 0.15, flame: [4.5, 4.8, 6.8, 7.2],
-    tube: [4.7, 5.2], wet: [5.1, 5.4], col: [5.3, 5.8], pool: [5.7, 6.6], drain: [4.7, 6.6], spin: [0.5, 2.4, 3.9, 7.8] }, spec.timeline || {});
+  const T = Object.assign({ xray: [0.5, 1.2, 5.2, 5.9], apart: [1.0, 1.6, 3.3, 3.8], stagger: 0.1, flame: [3.9, 4.1, 5.4, 5.7],
+    tube: [4.0, 4.4], wet: [4.3, 4.5], col: [4.4, 4.8], pool: [4.7, 5.4], drain: [4.0, 5.4], spin: [0.2, 1.8, 3.3, 6.0] }, spec.timeline || {});
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, W / H, 1, 400);
   camera.position.set(0, 17, 72); camera.lookAt(0, 9.6, 0); scene.add(camera);
