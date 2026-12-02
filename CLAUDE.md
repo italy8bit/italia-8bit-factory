@@ -274,3 +274,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   sale nel tubo e bagna il caffè, 2 il caffè esce dal camino). Taglio con un piano verticale rivolto a chi guarda:
   `body()` disegna pareti interne della metà dietro (`clipBack`), corona e sezione delle pareti; `liquid()` = superficie
   (metà dietro) + sezione. Foglio pixel: `output/moka_sezione_pixel.png`.
+
+### Sfondo BLUEPRINT per le scene "come funziona" (`engine/gfx/blueprint.py`)
+- `python3 -m engine.gfx.blueprint ["TITOLO"]` -> `output/bg_how_its_made.png` (1080x1920) e `_native.png` (270x480).
+- Blu elettrico #336ba3 con macchie #254987 in dithering Bayer, grana a pixel, griglia a puntini/crocette, cornice,
+  vignettatura; solo colori della tavolozza. Titolo font ARCADE stile `"blue"` (nuovo: azzurri chiari, contorno blu
+  notte) a y 76, firma `@8bititaly` in SANS sotto, con due righelli ai lati. `background()` e `title_card()` riusabili.

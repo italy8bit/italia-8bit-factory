@@ -15,6 +15,8 @@ from __future__ import annotations
 import numpy as np
 from PIL import Image
 
+BLUE = [(0xb8, 0xde, 0xef), (0x7b, 0xbb, 0xdc), (0x49, 0x94, 0xc6)]   # sfondo blueprint (tavolozza)
+BLUE_INK, BLUE_SHADOW = (0x20, 0x27, 0x55), (0x25, 0x49, 0x87)
 INK = (39, 29, 25)            # bordo (#271D19)
 SHADOW = (30, 14, 18)         # ombra
 CREAM = [(255, 246, 228), (250, 236, 206), (232, 210, 172)]          # crema: luce, corpo, fondo
@@ -127,7 +129,8 @@ def text_mask(text: str, spacing: int = 2) -> np.ndarray:
 
 
 def render(text: str, style: str = "cream", scale: int = 1, outline: int = 2, shadow: int = 2) -> Image.Image:
-    """Testo -> RGBA. style: 'cream' (titoli) o 'gold' (numeri e parole chiave, gradiente a bande)."""
+    """Testo -> RGBA. style: 'cream' (titoli), 'gold' (numeri e parole chiave, gradiente a bande),
+    'blue' (in tono sullo sfondo blueprint: azzurri chiari, contorno blu notte)."""
     m = text_mask(text)
     if scale > 1:
         m = np.repeat(np.repeat(m, scale, 0), scale, 1)
@@ -139,8 +142,9 @@ def render(text: str, style: str = "cream", scale: int = 1, outline: int = 2, sh
     sh[s:, :] = edge[:-s, :]                                       # ombra marcata verso il basso
     H, W = M.shape
     img = np.zeros((H, W, 4), np.uint8)
-    img[sh] = (*SHADOW, 255)
-    img[edge] = (*INK, 255)
+    ink, shd = (BLUE_INK, BLUE_SHADOW) if style == "blue" else (INK, SHADOW)
+    img[sh] = (*shd, 255)
+    img[edge] = (*ink, 255)
     rows = np.nonzero(M.any(1))[0]; top, bot = rows.min(), rows.max()
     yy = (np.arange(H)[:, None] - top) / max(1, bot - top)          # 0 in alto .. 1 in basso, per le bande
     if style == "gold":
@@ -148,7 +152,7 @@ def render(text: str, style: str = "cream", scale: int = 1, outline: int = 2, sh
         col = np.array(GOLD, np.uint8)[np.broadcast_to(band, (H, W))]
     else:
         band = np.where(yy < 0.18, 0, np.where(yy < 0.72, 1, 2))
-        col = np.array(CREAM, np.uint8)[np.broadcast_to(band, (H, W))]
+        col = np.array(BLUE if style == "blue" else CREAM, np.uint8)[np.broadcast_to(band, (H, W))]
     img[M, :3] = col[M]; img[M, 3] = 255
     return Image.fromarray(img, "RGBA")
 
