@@ -292,3 +292,18 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   giorno in `CLOUD_COLORS`) su 3 livelli `far`/`mid`/`near` con velocità diverse (1, 2, 3 giri per periodo), a pixel
   interi. `draw(frame, t)` o `draw_layer(frame, t, livello)` per metterci oggetti in mezzo. Loop 0 pixel a t = period.
 - Prova: `python3 -m engine.gfx.sky` -> `output/cieli.png` (cielo / nuvole / insieme) e `output/cieli_loop.mp4` (8 s).
+- Nuvole LENTE (richiesta del titolare): 1/2/3 px nativi al secondo (lontane/medie/vicine). Nei video in loop
+  (`period`) ondeggiano avanti e indietro con la stessa velocità massima, così il loop resta esatto.
+
+### Libreria di texture fisse (`assets/`, catalogo `assets/catalog.json`)
+- Idea del titolare: texture fisse in PNG che il montaggio va a prendere (niente ridisegni, niente sorprese).
+  Il titolare può aggiungere qui le sue texture. Primo blocco: `assets/sky/<alba|giorno|tramonto|notte>.png` e
+  `assets/sky/clouds/<nome>_<far|mid|near>_<i>.png` (rifatti con `python3 -m engine.gfx.sky --export`).
+- REGOLA: ogni video nuovo ha un cielo della libreria. Nel JSON: `"sky": "tramonto"` | `{"hour": 19}` | `"auto"`.
+  Scelta: orario se comunicato (ore 5-7.5 alba, 7.5-17.5 giorno, 17.5-20.5 tramonto, altrimenti notte), poi parole del
+  prompt (alba/sunrise, tramonto/sunset/sera, notte/night/stelle), altrimenti giorno (`sky.pick`, `sky.resolve`).
+- Video 3D: con `"sky"` la pagina disegna il cielo in colore chiave magenta (uniform `skyKey` nel post-filtro di
+  `world/lib/pixel.js`, solo pixel a profondità infinita: sparisce anche il vecchio cielo e le nuvole sprite 3D) e
+  `world_video.put_sky` lo sostituisce con `sky.Backdrop` (cielo + nuvole) prima della grafica. `skyName` arriva alla
+  pagina: i luoghi dovrebbero adattare luce e nebbia all'ora (da fare luogo per luogo; ora la luce resta quella del luogo).
+  Prova: `tests.still_world` fa lo stesso. `videos/beer_mountain.json` ha `"sky": "giorno"` (pomeriggio di sole).

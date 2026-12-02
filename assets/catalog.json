@@ -1,0 +1,64 @@
+{
+ "sky": {
+  "alba": [
+   "sky/alba.png",
+   "sky/clouds/alba_far_0.png",
+   "sky/clouds/alba_far_1.png",
+   "sky/clouds/alba_far_2.png",
+   "sky/clouds/alba_far_3.png",
+   "sky/clouds/alba_mid_0.png",
+   "sky/clouds/alba_mid_1.png",
+   "sky/clouds/alba_mid_2.png",
+   "sky/clouds/alba_mid_3.png",
+   "sky/clouds/alba_near_0.png",
+   "sky/clouds/alba_near_1.png",
+   "sky/clouds/alba_near_2.png",
+   "sky/clouds/alba_near_3.png"
+  ],
+  "giorno": [
+   "sky/giorno.png",
+   "sky/clouds/giorno_far_0.png",
+   "sky/clouds/giorno_far_1.png",
+   "sky/clouds/giorno_far_2.png",
+   "sky/clouds/giorno_far_3.png",
+   "sky/clouds/giorno_mid_0.png",
+   "sky/clouds/giorno_mid_1.png",
+   "sky/clouds/giorno_mid_2.png",
+   "sky/clouds/giorno_mid_3.png",
+   "sky/clouds/giorno_near_0.png",
+   "sky/clouds/giorno_near_1.png",
+   "sky/clouds/giorno_near_2.png",
+   "sky/clouds/giorno_near_3.png"
+  ],
+  "tramonto": [
+   "sky/tramonto.png",
+   "sky/clouds/tramonto_far_0.png",
+   "sky/clouds/tramonto_far_1.png",
+   "sky/clouds/tramonto_far_2.png",
+   "sky/clouds/tramonto_far_3.png",
+   "sky/clouds/tramonto_mid_0.png",
+   "sky/clouds/tramonto_mid_1.png",
+   "sky/clouds/tramonto_mid_2.png",
+   "sky/clouds/tramonto_mid_3.png",
+   "sky/clouds/tramonto_near_0.png",
+   "sky/clouds/tramonto_near_1.png",
+   "sky/clouds/tramonto_near_2.png",
+   "sky/clouds/tramonto_near_3.png"
+  ],
+  "notte": [
+   "sky/notte.png",
+   "sky/clouds/notte_far_0.png",
+   "sky/clouds/notte_far_1.png",
+   "sky/clouds/notte_far_2.png",
+   "sky/clouds/notte_far_3.png",
+   "sky/clouds/notte_mid_0.png",
+   "sky/clouds/notte_mid_1.png",
+   "sky/clouds/notte_mid_2.png",
+   "sky/clouds/notte_mid_3.png",
+   "sky/clouds/notte_near_0.png",
+   "sky/clouds/notte_near_1.png",
+   "sky/clouds/notte_near_2.png",
+   "sky/clouds/notte_near_3.png"
+  ]
+ }
+}

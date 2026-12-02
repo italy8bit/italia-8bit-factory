@@ -11,6 +11,7 @@ tau viene corretto con dolcezza nella parte finale così all'ultimo fotogramma v
 from __future__ import annotations
 
 import math
+import numpy as np
 from pathlib import Path
 
 from engine.camera import Camera
@@ -57,9 +58,37 @@ def world_spec(spec: dict) -> dict:
             cam[-1]["t"] = total - 1.0 / FPS
         w["camera"] = cam
     w["loopT"] = total - 1.0 / FPS            # periodo della deriva della camera = durata del loop
+    if spec.get("sky") or w.get("sky"):        # cielo 2D dalla libreria: la pagina lascia il cielo in colore chiave
+        from engine.gfx import sky as SKY
+        w["skyKey"] = 1
+        w["skyName"] = SKY.resolve(spec.get("sky") or w.get("sky"), spec)["name"]   # i luoghi possono adattare la luce
     if "brew" in w:
         w["brew"] = [anim_time(spec, float(x)) for x in w["brew"]]
     return w
+
+
+KEY = np.array([255, 0, 255], np.uint8)
+
+
+def sky_backdrop(spec: dict):
+    """Cielo + nuvole della libreria per questo video (o None). "sky" nel JSON del video o in world3d."""
+    cfg = spec.get("sky") or spec.get("world3d", {}).get("sky")
+    if not cfg:
+        return None
+    from engine.gfx import sky as SKY
+    period = spec["world3d"].get("loop_period") if spec.get("loop", True) else None
+    return SKY.Backdrop(cfg, spec, period=float(period) if period else None)
+
+
+def put_sky(fr, backdrop, t):
+    """Sostituisce il colore chiave con il cielo della libreria."""
+    if backdrop is None:
+        return fr
+    m = (fr == KEY).all(-1)
+    if m.any():
+        fr = fr.copy()
+        fr[m] = backdrop.frame(t)[m]
+    return fr
 
 
 # ---------------------------------------------------------------------------------------------
@@ -140,6 +169,9 @@ def render(spec: dict, out_dir: Path) -> Path:
     writer = VideoWriter(out, FPS, wav_voice, n / FPS, size=(int(ws["width"]), int(ws["height"])), scale=4)
     whips = ws.get("whips", [])
     stab = Deflicker()
+    backdrop = sky_backdrop(spec)
+    if backdrop is not None:
+        print(f"  cielo: {backdrop.cfg['name']} (libreria assets/sky), nuvole {'si' if backdrop.clouds else 'no'}")
     every = float(spec.get("contact_every", 1.0))
     key_frames = {int(round(k * FPS)) for k in np.arange(0, total, every)} | {n - 1}
     keys, ends, written = [], {}, 0
@@ -149,6 +181,7 @@ def render(spec: dict, out_dir: Path) -> Path:
         nonlocal written
         if fr is None:
             return
+        fr = put_sky(fr, backdrop, written / FPS)
         if written == 0:
             ends["scene_first"] = fr.copy()
         ends["scene_last"] = fr.copy()

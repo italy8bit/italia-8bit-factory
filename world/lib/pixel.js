@@ -184,7 +184,7 @@ export class PixelPipeline {
         pal: { value: pal }, res: { value: new THREE.Vector2(W, H) }, near: { value: 0.1 }, far: { value: 1000 },
         ink: { value: new THREE.Vector3(0x2a / 255, 0x10 / 255, 0x18 / 255) }, outline: { value: 1.0 }, dither: { value: 1.0 },
         fogColor: { value: new THREE.Vector3(1, 0.8, 0.5) }, fogNear: { value: 40 }, fogFar: { value: 300 },
-        fogSteps: { value: 4 }, fogMax: { value: 0.65 }, sat: { value: 1.0 }, ditherBias: { value: 0.35 },
+        fogSteps: { value: 4 }, fogMax: { value: 0.65 }, sat: { value: 1.0 }, ditherBias: { value: 0.35 }, skyKey: { value: 0.0 },
       },
       vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0);} `,
       fragmentShader: `
@@ -192,7 +192,7 @@ export class PixelPipeline {
         uniform vec3 pal[64]; uniform vec2 res; uniform float near; uniform float far; uniform vec3 ink;
         uniform float outline; uniform float dither; varying vec2 vUv;
         uniform vec3 fogColor; uniform float fogNear; uniform float fogFar; uniform float fogSteps; uniform float fogMax;
-        uniform float sat; uniform float ditherBias;
+        uniform float sat; uniform float ditherBias; uniform float skyKey;
         float lin(float d){ float z=d*2.0-1.0; return (2.0*near*far)/(far+near-z*(far-near)); }
         float bayer(vec2 p){ int x=int(mod(p.x,4.0)), y=int(mod(p.y,4.0)); int i=y*4+x;
           int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); return (float(m[i])+0.5)/16.0; }
@@ -210,6 +210,8 @@ export class PixelPipeline {
             if (dot(n0,n1) < 0.75 && abs(d1-d0) < 0.04*d0+0.05) crease = 1.0;
           }
           bool skyPx = texture2D(tDepth, vUv).r >= 0.99999;
+          // cielo 2D dalla libreria (engine/gfx/sky.py): qui solo un colore chiave, il montaggio lo sostituisce
+          if (skyKey > 0.5 && skyPx) { gl_FragColor = vec4(1.0, 0.0, 1.0, 1.0); return; }
           if (skyPx) { edge = 0.0; crease = 0.0; }
           if (outline > 0.5) {
             if (edge > 0.5) c = c*0.25 + ink*0.7;

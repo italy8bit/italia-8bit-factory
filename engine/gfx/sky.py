@@ -12,7 +12,9 @@ Uso:
     layer = sky.Clouds("tramonto", seed=3)        # nuvole del tramonto
     frame = layer.draw(base.copy(), t)            # tutte le nuvole sopra il cielo
     layer.draw_layer(frame, t, "near")            # oppure un livello alla volta (per metterci in mezzo altro)
+Libreria: python3 -m engine.gfx.sky --export -> assets/sky/*.png (texture fisse, catalogo assets/catalog.json).
 Prova: python3 -m engine.gfx.sky -> output/cieli.png (cielo / nuvole / insieme) e output/cieli_loop.mp4 (8 s, loop)
+Nei video: "sky": "tramonto" | "auto" | {"hour": 19} (vedi resolve/pick e Backdrop).
 """
 from __future__ import annotations
 
@@ -161,41 +163,58 @@ def cloud_sprite(name: str, seed: int, size: float = 1.0) -> np.ndarray:
     return rgba
 
 
-class Clouds:
-    """Tre livelli di nuvole che scorrono a velocità diverse. Periodico: in `period` secondi ogni livello fa
-    giri interi dello schermo, quindi il primo e l'ultimo fotogramma di un loop coincidono."""
-    LAYERS = {"far": (0.55, 1, (120, 250)), "mid": (0.85, 2, (60, 200)), "near": (1.25, 3, (20, 160))}   # scala, giri, fascia y
+ASSETS = Path(__file__).resolve().parents[2] / "assets" / "sky"
 
-    def __init__(self, name: str, seed: int = 1, period: float = 8.0, count=(4, 3, 2), w=W, h=H):
-        self.name, self.period, self.w, self.h = name, period, w, h
+
+class Clouds:
+    """Tre livelli di nuvole lente che scorrono a velocità diverse (pixel nativi al secondo: lontane 1, medie 2,
+    vicine 3 = 4/8/12 px al secondo sul video finale). Gli sprite vengono dalla libreria `assets/sky/clouds/`
+    (texture fisse) se ci sono, altrimenti sono disegnati in codice.
+    period = None: scorrono sempre in avanti (video lunghi, non in loop).
+    period = P:    video in loop di P secondi: ogni nuvola ondeggia avanti e indietro con la stessa velocità massima,
+                   così il primo e l'ultimo fotogramma coincidono senza farle correre."""
+    LAYERS = {"far": (0.55, 1.0, (120, 250)), "mid": (0.85, 2.0, (60, 200)), "near": (1.25, 3.0, (20, 160))}  # scala, px/s, fascia y
+
+    def __init__(self, name: str, seed: int = 1, period: float | None = None, count=(4, 3, 2), speed: float = 1.0, w=W, h=H):
+        self.name, self.period, self.w, self.h, self.speed = name, period, w, h, speed
         rng = np.random.default_rng(seed)
         self.items = {}
-        for li, ((layer, (scale, laps, (y0, y1))), n) in enumerate(zip(self.LAYERS.items(), count)):
+        for li, ((layer, (scale, v, (y0, y1))), n) in enumerate(zip(self.LAYERS.items(), count)):
             its = []
             for i in range(n):
-                spr = cloud_sprite(name, seed * 100 + li * 17 + i, scale)
-                if layer == "far":                                   # lontane: più piccole e più vicine al cielo
-                    spr = self._fade(spr)
+                spr = self._sprite(name, layer, i, seed * 100 + li * 17 + i, scale)
                 its.append((spr, (i + rng.uniform(0.1, 0.6)) / n, int(rng.uniform(y0, y1))))
-            self.items[layer] = (its, laps)
+            self.items[layer] = (its, v)
+
+    def _sprite(self, name, layer, i, sd, scale):
+        f = ASSETS / "clouds" / f"{name}_{layer}_{i}.png"
+        if f.exists():
+            from PIL import Image
+            return np.asarray(Image.open(f).convert("RGBA")).copy()
+        spr = cloud_sprite(name, sd, scale)
+        return self._fade(spr) if layer == "far" else spr
 
     def _fade(self, spr):
         cols = np.array([hx(c) for c in CLOUD_COLORS[self.name]])
         out = spr.copy()
         a = out[..., 3] > 0
-        lum = out[..., :3].astype(int) @ np.array([3, 6, 1])
-        for k in (0,):                                                # lontane: niente luce piena
-            m = a & (lum == int(cols[k].astype(int) @ np.array([3, 6, 1])))
-            out[m, :3] = cols[1]
+        m = a & (out[..., :3] == cols[0]).all(-1)                    # lontane: niente luce piena
+        out[m, :3] = cols[1]
         return out
 
+    def x_of(self, spr, off, v, t):
+        sw = spr.shape[1]
+        span = self.w + sw
+        v = v * self.speed
+        if self.period:
+            amp = v * self.period / (2 * np.pi)
+            return int(round(off * span - sw + amp * np.sin(2 * np.pi * t / self.period)))
+        return int(round((off * span + v * t) % span)) - sw          # pixel interi: scorrimento rigido
+
     def draw_layer(self, frame: np.ndarray, t: float, layer: str) -> np.ndarray:
-        its, laps = self.items[layer]
+        its, v = self.items[layer]
         for spr, off, yy in its:
-            sw = spr.shape[1]
-            span = self.w + sw
-            x = int(round(((off + laps * t / self.period) % 1.0) * span)) - sw   # pixel interi: scorrimento rigido
-            self._blit(frame, spr, x, yy)
+            self._blit(frame, spr, self.x_of(spr, off, v, t), yy)
         return frame
 
     def draw(self, frame: np.ndarray, t: float) -> np.ndarray:
@@ -215,6 +234,82 @@ class Clouds:
         frame[y0:y1, x0:x1][m] = s[..., :3][m]
 
 
+def base(name: str, t: float = 0.0, period: float = 8.0) -> np.ndarray:
+    """Cielo dalla libreria (`assets/sky/<nome>.png`, texture fissa); la notte ridisegna solo lo scintillio."""
+    f = ASSETS / f"{name}.png"
+    if name != "notte" and f.exists():
+        from PIL import Image
+        return np.asarray(Image.open(f).convert("RGB")).copy()
+    return sky(name, t, period)
+
+
+# --------------------------------------------------------------- scelta del cielo per un video
+HOURS = [(5.0, "notte"), (7.5, "alba"), (17.5, "giorno"), (20.5, "tramonto"), (24.0, "notte")]
+WORDS = {"alba": ["alba", "sunrise", "dawn", "mattina presto", "early morning"],
+         "tramonto": ["tramonto", "sunset", "dusk", "sera", "evening", "aperitivo", "golden hour"],
+         "notte": ["notte", "night", "midnight", "mezzanotte", "stelle", "stars", "moon", "luna"],
+         "giorno": ["giorno", "day", "pomeriggio", "afternoon", "mezzogiorno", "noon", "soleggiato", "sunny", "mattina", "morning"]}
+
+
+def pick(hour: float | None = None, text: str = "") -> str:
+    """Cielo per un video: 1) orario se comunicato (ore 0-24), 2) parole del prompt, 3) giorno."""
+    if hour is not None:
+        h = float(hour) % 24
+        return next(n for lim, n in HOURS if h < lim)
+    low = text.lower()
+    for n in ("alba", "tramonto", "notte", "giorno"):
+        if any(wd in low for wd in WORDS[n]):
+            return n
+    return "giorno"
+
+
+def resolve(cfg, spec: dict | None = None) -> dict:
+    """Configurazione del cielo da JSON: "tramonto" | {"name"|"hour", "clouds", "seed", "speed"} | "auto"."""
+    spec = spec or {}
+    if isinstance(cfg, str):
+        cfg = {"name": cfg}
+    cfg = dict(cfg or {})
+    name = cfg.get("name", "auto")
+    if name == "auto":
+        text = " ".join(str(spec.get(k, "")) for k in ("title", "caption", "prompt", "name"))
+        name = pick(cfg.get("hour", spec.get("hour")), text)
+    return {"name": name, "clouds": cfg.get("clouds", True), "seed": int(cfg.get("seed", 3)),
+            "speed": float(cfg.get("speed", 1.0)), "count": tuple(cfg.get("count", (4, 3, 2)))}
+
+
+class Backdrop:
+    """Cielo + nuvole pronti per il montaggio: frame(t) -> (480, 270, 3)."""
+
+    def __init__(self, cfg, spec=None, period=None):
+        self.cfg = resolve(cfg, spec)
+        self.period = period
+        self.clouds = Clouds(self.cfg["name"], self.cfg["seed"], period, self.cfg["count"], self.cfg["speed"]) if self.cfg["clouds"] else None
+
+    def frame(self, t: float) -> np.ndarray:
+        img = base(self.cfg["name"], t, self.period or 8.0)
+        return self.clouds.draw(img, t) if self.clouds else img
+
+
+def export_assets():
+    """Salva la libreria di texture fisse: assets/sky/<nome>.png e assets/sky/clouds/<nome>_<livello>_<i>.png."""
+    from PIL import Image
+    (ASSETS / "clouds").mkdir(parents=True, exist_ok=True)
+    cat = {}
+    for n in NAMES:
+        Image.fromarray(sky(n, 0.0)).save(ASSETS / f"{n}.png")
+        files = [f"sky/{n}.png"]
+        for li, (layer, (scale, _, _)) in enumerate(Clouds.LAYERS.items()):
+            for i in range(4):
+                spr = cloud_sprite(n, 3 * 100 + li * 17 + i, scale)
+                if layer == "far":
+                    cols = np.array([hx(c) for c in CLOUD_COLORS[n]]); m = (spr[..., 3] > 0) & (spr[..., :3] == cols[0]).all(-1)
+                    spr[m, :3] = cols[1]
+                Image.fromarray(spr, "RGBA").save(ASSETS / "clouds" / f"{n}_{layer}_{i}.png")
+                files.append(f"sky/clouds/{n}_{layer}_{i}.png")
+        cat[n] = files
+    return cat
+
+
 NAMES = ["alba", "giorno", "tramonto", "notte"]
 
 
@@ -223,7 +318,7 @@ def _sheet(t=0.0):
     for row in range(3):
         cols = []
         for i, n in enumerate(NAMES):
-            cl = Clouds(n, seed=3 + i)
+            cl = Clouds(n, seed=3)
             if row == 0:
                 img = sky(n, t)
             elif row == 1:
@@ -240,13 +335,21 @@ def _sheet(t=0.0):
 
 
 if __name__ == "__main__":
+    import json, sys
     from PIL import Image
+    if "--export" in sys.argv:
+        cat = export_assets()
+        cf = ASSETS.parent / "catalog.json"
+        allc = json.loads(cf.read_text()) if cf.exists() else {}
+        allc["sky"] = cat
+        cf.write_text(json.dumps(allc, indent=1, ensure_ascii=False))
+        print("libreria salvata in assets/sky (catalogo assets/catalog.json)")
     out = Path("output"); out.mkdir(exist_ok=True)
     s = _sheet()
     Image.fromarray(s).resize((s.shape[1] * 2, s.shape[0] * 2), Image.NEAREST).save(out / "cieli.png")
     # loop di 8 s: 4 cieli in griglia 2x2, 1080x1920
     fps, period = 30, 8.0
-    clouds = [Clouds(n, seed=3 + i) for i, n in enumerate(NAMES)]
+    clouds = [Clouds(n, seed=3, period=period) for n in NAMES]
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W * 2}x{H * 2}", "-r", str(fps),
                           "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest",
                           "-vf", "scale=1080:1920:flags=neighbor", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
@@ -254,13 +357,13 @@ if __name__ == "__main__":
     first = last = None
     for f in range(int(fps * period)):
         t = f / fps
-        tiles = [c.draw(sky(n, t), t) for n, c in zip(NAMES, clouds)]
+        tiles = [c.draw(base(n, t), t) for n, c in zip(NAMES, clouds)]
         fr = np.concatenate([np.concatenate(tiles[:2], 1), np.concatenate(tiles[2:], 1)], 0)
         if f == 0:
             first = fr
         p.stdin.write(fr.tobytes())
     p.stdin.close(); p.wait()
     t = period
-    loop = np.concatenate([np.concatenate([c.draw(sky(n, t), t) for n, c in list(zip(NAMES, clouds))[:2]], 1),
-                           np.concatenate([c.draw(sky(n, t), t) for n, c in list(zip(NAMES, clouds))[2:]], 1)], 0)
+    loop = np.concatenate([np.concatenate([c.draw(base(n, t), t) for n, c in list(zip(NAMES, clouds))[:2]], 1),
+                           np.concatenate([c.draw(base(n, t), t) for n, c in list(zip(NAMES, clouds))[2:]], 1)], 0)
     print("scritto output/cieli.png e output/cieli_loop.mp4; loop: pixel diversi a t=8 s:", int((loop != first).any(-1).sum()))
