@@ -130,7 +130,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - **BASE UFFICIALE = Lupo base v2** (approvato, proporzioni decise dal titolare): riferimento
   `reference/lupo_base/lupo_base_v2_riferimento.jpg`, ricostruito in codice in `characters/base/lupo_base_v2.py`
   (copia fissa di `characters/lupo3.py`, non modificare) e immagine `reference/lupo_base/lupo_base_v2_3viste.png`
-  (palette `notte`, occhi `verde`). Rispetto alla v1: testa liscia senza ciuffo, 3 basette per lato verso l'esterno,
+  (palette `notte`, occhi `verde`). Rispetto alla v1: ciuffo in testa più piccolo (crema con ombra), 3 basette per lato
+  con le punte all'insù,
   guance piene, mento liscio, piedi blu con 3 unghie (niente crema), zampette con cuscinetti (palmo davanti, dorso
   dietro), di profilo la zampa sta davanti al petto, coda con punta crema a zig-zag, ciuffi sulla nuca.
   Confronto: `output/lupo_base/00_riferimento_vs_codice.png`. La v1 (`lupo_base_v1.py`) resta solo come storico.

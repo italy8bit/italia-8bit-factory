@@ -487,19 +487,21 @@ def head(F, x, y, k, e=None, back=False):
     sk = oval(F, x, y, 25 * k, 21 * k)
     # basette: 3 ciuffi per lato, uguali e speculari, che scendono verso il basso (la prima, all'altezza degli
     # occhi, resta del colore del pelo; le altre sono crema). Testa liscia in alto: niente ciuffo.
-    ang = [-6, 14, 34]
-    ln = [7 * k, 8.5 * k, 6 * k]
-    ch = spikes(F, x, y, 25 * k, 21 * k, ang + [180 - a for a in ang], ln + ln, hw=10, curl=8)
+    ang = [-4, 16, 36]                              # basette: punte che salgono verso l'alto (come la v1)
+    ln = [7.5 * k, 9 * k, 7.5 * k]
+    ch = spikes(F, x, y, 25 * k, 21 * k, ang + [180 - a for a in ang], ln + ln, hw=10, curl=-18)
     chin = np.zeros_like(sk)                       # mento tondo e liscio
-    hm = sk | ch | oval(F, x, y + 4 * k, 27 * k, 17 * k)   # guance piene e larghe
+    top = spikes(F, x, y, 25 * k, 21 * k, [-108, -90, -72], [4.5 * k, 6.5 * k, 4.5 * k], hw=10, curl=-6)
+    tuft = top & ~oval(F, x, y + 1 * k, 24 * k, 18.5 * k)    # ciuffo in testa, crema con ombra
+    hm = sk | ch | top | oval(F, x, y + 4 * k, 27 * k, 17 * k)   # guance piene e larghe
     if back:
-        layer(F, hm, [(None, "fur")], blur=9 * k)
+        layer(F, hm, [(None, "fur"), (tuft, "cream", -0.3)], blur=9 * k)
         return
     cream = (oval(F, x, y + 9 * k, 21.5 * k, 13 * k) |
              oval(F, x - 14 * k, y + 7 * k, 11.5 * k, 9 * k) | oval(F, x + 14 * k, y + 7 * k, 11.5 * k, 9 * k) |
              (ch & (F.Y > y + 2 * k)) | chin)
     cream &= ~poly(F, [(x - 5 * k, y - 9 * k), (x + 5 * k, y - 9 * k), (x + 3.2 * k, y + 1 * k), (x - 3.2 * k, y + 1 * k)])
-    layer(F, hm, [(None, "fur"), (cream & hm, "cream")], blur=9 * k)
+    layer(F, hm, [(None, "fur"), (cream & hm, "cream"), (tuft, "cream", -0.3)], blur=9 * k)
     # naso
     nm = oval(F, x, y + 5.4 * k, 5.4 * k, 3.8 * k) | poly(F, [(x - 4.6 * k, y + 4.2 * k), (x + 4.6 * k, y + 4.2 * k), (x, y + 9.6 * k)])
     v = np.clip(0.9 - (F.Y - (y + 2.2 * k)) / (8 * k), 0, 1)
@@ -524,11 +526,13 @@ def head_side(F, x, y, k, e=None):
     ear(F, x - 5 * k, y - 14 * k, k, 1, -6)
     sk = oval(F, x, y, 22 * k, 21 * k)
     back = spikes(F, x, y, 22 * k, 21 * k, [128, 150, 172], [6 * k, 8 * k, 6.5 * k], hw=11, curl=-16, mirror=False)
-    cheek = spikes(F, x, y, 22 * k, 21 * k, [112, 132], [6 * k, 7 * k], hw=10, curl=16, mirror=False)
+    cheek = spikes(F, x, y, 22 * k, 21 * k, [118, 138], [6.5 * k, 7.5 * k], hw=10, curl=18, mirror=False)
+    top = spikes(F, x, y, 22 * k, 21 * k, [-116, -98, -80], [4.5 * k, 6.5 * k, 4.5 * k], hw=10, curl=-10, mirror=False)
+    tuft = top & ~oval(F, x, y + 1 * k, 21 * k, 18.5 * k)
     muz = oval(F, x + 20 * k, y + 6 * k, 15 * k, 8.5 * k, ang=-8)
-    hm = sk | back | cheek | muz
+    hm = sk | back | cheek | top | muz
     cream = (oval(F, x + 8 * k, y + 10 * k, 17 * k, 9 * k) | (muz & (F.Y > y + 4 * k - (F.X - x) * 0.12)) | cheek)
-    layer(F, hm, [(None, "fur"), (cream & hm, "cream")], blur=9 * k)
+    layer(F, hm, [(None, "fur"), (cream & hm, "cream"), (tuft, "cream", -0.3)], blur=9 * k)
     nm = oval(F, x + 34 * k, y + 1.5 * k, 4.4 * k, 3.8 * k)
     layer(F, nm, [(None, "dark")], v=np.clip(0.9 - (F.Y - (y - 2 * k)) / (8 * k), 0, 1), fur=False)
     dot(F, x + 32.5 * k, y - 0.6 * k, F.P["white"][2], max(1, int(round(1.4 * k))))
