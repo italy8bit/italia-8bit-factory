@@ -139,3 +139,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - `characters/LUPO_SCHEDA.md`: proporzioni, articolazioni, regole 3D/movimento, prompt modulari.
 - Destinazione assunta: modello low poly animato per three.js (Blender -> glTF), circa 40 ossa.
 - Test: `python3 -m tests.test_lupo` (0 colori fuori palette, 3 viste sullo stesso suolo).
+- **Lupo v2** (`characters/lupo2.py`, fogli `characters/lupo2_sheets.py` -> `output/lupo_v2/`): aspetto preso da
+  `reference/lupo/lupo_master_tpose.png` e `lupo_hero.png` (branch affectionate-hamilton). Corpo = UNA sagoma
+  (busto+pancia+gambe+piedi), braccia con giunzione alla spalla senza linea, linea morbida marrone dove una parte
+  passa davanti al corpo, nera solo verso lo sfondo (`layer(..., joins=...)`). Luce "gonfia" da sagoma sfocata
+  (`inflate`). Testa grande `HS = 1.3`. Espressioni in `EXPR` (9), gesti in `bust()`, palette in `PALETTES` (6).

@@ -62,3 +62,10 @@ python3 -m tests.test_lupo          # palette chiusa, 3 viste allineate, altezza
 Fogli: `output/lupo/00_indice.png` (tutti insieme), `01_model_sheet_tpose.png` (fronte, profilo, retro),
 `02` proporzioni e articolazioni, `03` corpo e coda, `04` mani e piedi, `05` testa, `06` espressioni,
 `07` pose e camminata, `08` palette. Spiegazione completa e prompt pronti: `characters/LUPO_SCHEDA.md`.
+
+### Lupo v2 (più tondo, più espressivo, corpo unico)
+```bash
+python3 -m characters.lupo2_sheets   # crea output/lupo_v2/ (3 secondi)
+```
+`00_confronto_v1_v2.png`, `01_model_sheet_v2.png` (fronte, profilo, retro), `02_posa_eroe_v2.png` (9:16),
+`03_espressioni_v2.png` (9 espressioni con gesti), `04_palette_v2.png` (6 prove di colore).
