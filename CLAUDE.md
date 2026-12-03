@@ -142,7 +142,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   stessa posa). `solve(vista, posa)` = cinematica diretta, `clamp()` = limiti, `world()` = coordinate schermo.
   Foglio: `python3 -m characters.rig_sheet` -> `output/lupo_base/01_scheletro.png`.
   Test: `python3 -m tests.test_rig` (lupo base identico all'immagine approvata, giunti = disegno, FK, simmetria).
-  Prossimo passo (fase 2): disegnare le parti DALLE ossa (posa di riposo = immagine approvata, 0 pixel diversi).
+- **Fase 2 = POSE** (`characters/lupo_pose.py`, vista davanti): `draw_front(F, x, g, k, posa)` con la posa di `rig.py`
+  (braccia -> `arm_chain`; testa inclinata = coordinate ruotate attorno al collo con `rotated()`, forme ridisegnate;
+  zampa sopra la spalla -> disegnata davanti alla testa). Posa vuota = lupo base (test in `tests.test_rig`).
+  Foglio `python3 -m characters.lupo_pose` -> `output/lupo_base/02_pose.png` (T, braccia giù, saluto, testa inclinata).
 - `characters/lupo.py`: il lupo parte per parte (funzioni separate: `head_front`, `head_side`, `ear_front`,
   `eye_front`, `brow_front`, `mouth_front`, `hand`, `foot_*`, `tail`, `body_front`, `body_side`).
   Unità k=1: testa 40 px, altezza 3,5 teste (cranio a 140 px dal suolo). k più grande = stesse forme ridisegnate

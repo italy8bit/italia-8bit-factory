@@ -55,6 +55,11 @@ def main():
     ok &= check(all(np.allclose((-P[n][0], P[n][1]), Pb[n]) for n in P), "vista da dietro = davanti specchiato con la stessa posa")
     c = rig.clamp("front", {"forearm_l": -300, "forearm_r": 300, "x": 5})
     ok &= check(c["forearm_l"] == -150 and c["forearm_r"] == 150 and c["x"] == 5, "clamp rispetta i limiti")
+    # 5) fase 2: il lupo disegnato dalla posa vuota = lupo base
+    from characters import lupo_pose
+    F1 = B.Fig(200, 250, B.palette("notte", eyes="verde")); B.body_front(F1, 100, 238, 1.2)
+    F2 = B.Fig(200, 250, B.palette("notte", eyes="verde")); lupo_pose.draw_front(F2, 100, 238, 1.2, {})
+    ok &= check((F1.rgb == F2.rgb).all(), "fase 2: posa vuota = lupo base (0 pixel diversi)")
     print("\nTUTTO OK" if ok else "\nCI SONO ERRORI")
     return ok
 
