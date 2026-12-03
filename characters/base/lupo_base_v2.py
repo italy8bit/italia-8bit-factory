@@ -665,7 +665,7 @@ def bandana_knot(F, x, y, k):
 # CORPO INTERO
 # ---------------------------------------------------------------------------
 SH = (17, -71)                  # spalla
-UA, FA = 15, 13
+UA, FA = 17, 15                 # braccia allungate (saluto sopra la testa)
 HS = 1.3                        # testa grande da mascotte (scala rispetto al corpo)
 HEAD_Y = -108                   # centro del cranio
 NECK_Y = -80                    # collo (bandana)                 # braccio, avambraccio
@@ -712,6 +712,8 @@ def draw_arm(F, x, g, k, s, spec, dim=0.0, pads=True):
     am = tube(F, [S, E, W], [8.2 * k, 6.8 * k, 5.6 * k])[0]
     hm, lines, toes = hand(F, W[0], W[1], hang, k, kind, s)
     if kind == "mitt":      # zampetta tutta del colore del pelo
+        if math.sin(math.radians(hang)) > 0.6:     # zampa abbassata: si vede il dorso, non il palmo
+            pads = False
         mats = [(None, "fur")]
         if pads:
             mats.append((paw_pads(F, W, hang, k) & hm, "cream", -0.28))

@@ -136,7 +136,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   dietro), di profilo la zampa sta davanti al petto, coda con punta crema a zig-zag, ciuffi sulla nuca.
   Confronto: `output/lupo_base/00_riferimento_vs_codice.png`. La v1 (`lupo_base_v1.py`) resta solo come storico.
 - **Animazione, fase 1 = SCHELETRO 2D** (`characters/rig.py`, sul Lupo base v2): giunti di riposo presi dai punti reali del disegno base
-  (spalla/gomito/polso da `arm_chain`, tubi delle gambe, centro testa, perni orecchie, curva della coda), ossa con gerarchia
+  (spalla/gomito/polso da `arm_chain`, braccio 17 + avambraccio 15, tubi delle gambe, centro testa, perni orecchie, curva della coda), ossa con gerarchia
   e limiti (gradi, piano dell'immagine), lati ANATOMICI (`_l` = sinistra del lupo: davanti sta a destra dello schermo;
   di profilo si vede il lato destro). Viste `front` (27 ossa, 25 mobili), `side` (20), `back` (= front specchiato,
   stessa posa). `solve(vista, posa)` = cinematica diretta, `clamp()` = limiti, `world()` = coordinate schermo.
@@ -145,7 +145,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - **Fase 2 = POSE** (`characters/lupo_pose.py`, vista davanti): `draw_front(F, x, g, k, posa)` con la posa di `rig.py`
   (braccia -> `arm_chain`; testa inclinata = coordinate ruotate attorno al collo con `rotated()`, forme ridisegnate;
   zampa sopra la spalla -> disegnata davanti alla testa). Posa vuota = lupo base (test in `tests.test_rig`).
-  Foglio `python3 -m characters.lupo_pose` -> `output/lupo_base/02_pose.png` (T, braccia giù, saluto, testa inclinata).
+  Foglio `python3 -m characters.lupo_pose` -> `output/lupo_base/02_pose.png` (T, braccia giù, saluto, testa inclinata). Zampa abbassata (punta verso il basso) = dorso, non palmo.
 - **Kit di montaggio** (`characters/lupo_kit.py`): 23 pezzi separati e completi (testa, orecchie, 6 facce, foulard, nodo,
   busto, braccio/avambraccio/zampa palmo e dorso, coscia/stinco/piede, coda con attaccatura) con perno ->
   `output/lupo_base/03_kit_montaggio.png`, pezzi trasparenti 4x in `output/lupo_base/kit/` + `perni.json`.

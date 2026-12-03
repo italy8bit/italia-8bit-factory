@@ -60,7 +60,7 @@ def draw_front(F, x, g, k, pose=None, expr="sicuro"):
 POSES = {
     "riposo (T)": {},
     "braccia giu": {"arm_l": 75, "forearm_l": -10, "arm_r": -75, "forearm_r": 10},
-    "saluto": {"arm_l": 75, "forearm_l": -10, "arm_r": -25, "forearm_r": 118, "head": -8},
+    "saluto": {"arm_l": 75, "forearm_l": -10, "arm_r": 50, "forearm_r": 12, "head": -8},
     "testa inclinata": {"arm_l": 70, "forearm_l": -95, "arm_r": -70, "forearm_r": 95, "neck": 8, "head": 6},
 }
 

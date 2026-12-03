@@ -95,37 +95,37 @@
    39.2
   ],
   "dimensione_px": [
-   144,
+   152,
    80
   ]
  },
  "avambraccio": {
   "perno_px": [
-   33.6,
+   31.2,
    31.2
   ],
   "dimensione_px": [
-   124,
+   132,
    64
   ]
  },
  "zampa_palmo": {
   "perno_px": [
-   4.0,
+   3.2,
    55.2
   ],
   "dimensione_px": [
-   104,
+   88,
    96
   ]
  },
  "zampa_dorso": {
   "perno_px": [
-   4.0,
+   3.2,
    55.2
   ],
   "dimensione_px": [
-   104,
+   88,
    96
   ]
  },
