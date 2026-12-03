@@ -2,7 +2,7 @@
 Gambe: il piede segue un percorso (appoggio: scivola indietro a terra; volo: torna avanti alzandosi) e il
 ginocchio si trova con la cinematica inversa a 2 ossa. L'anca sale e scende da sola (molleggio naturale),
 arrotondata a pixel interi per busto, testa e braccia. Braccia opposte alle gambe, coda che dondola.
-Il terreno a trattini scorre alla stessa velocità del piede a terra (niente "pattinaggio").
+Cenno della testa a ogni passo. Il terreno a trattini scorre alla stessa velocità del piede a terra (niente "pattinaggio").
 Uso: python3 -m characters.lupo_walk -> output/lupo_base/05_camminata.mp4 (4 giri) + 05_camminata_contact.png"""
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image
 
 from characters.base import lupo_base_v2 as B
+from characters.lupo_pose import rotated
 
 N = 30
 W, H = 180, 320
@@ -112,7 +113,10 @@ def frame(i):
     cream = B.oval(F, X + 15.5 * K, G - 48 * K + yo, 9.5 * K, 20 * K) & m
     B.layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * K)
     leg(F, hip, ph_n, near=True)
-    B.head_side(F, X + 1 * K, G + B.HEAD_Y * K + yo, K * B.HS, B.EXPR["sicuro"])
+    # cenno della testa: si abbassa appena dopo l'appoggio del piede (in ritardo sul molleggio), ruotata sul collo
+    nod = 4 * math.cos(4 * math.pi * (t - 0.06))
+    with rotated(F, X + 1 * K, G + (B.NECK_Y + 2) * K + yo, nod):
+        B.head_side(F, X + 1 * K, G + B.HEAD_Y * K + yo, K * B.HS, B.EXPR["sicuro"])
     yb = G + (B.NECK_Y + 2) * K + yo
     band = B.poly(F, [(X - 12 * K, yb - 5 * K), (X + 13 * K, yb - 3 * K), (X + 16 * K, yb + 1 * K),
                       (X + 15 * K, yb + 6 * K), (X + 18 * K, yb + 17 * K), (X + 10 * K, yb + 7 * K), (X - 12 * K, yb + 1 * K)])
