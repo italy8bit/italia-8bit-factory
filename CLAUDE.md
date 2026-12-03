@@ -178,6 +178,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Tempi come costanti in testa al file. -> `output/lupo_base/10_saluto_porto_<ora>.mp4` (circa 50 s di calcolo).
 - **Saluto 5 s** (`characters/lupo_saluto_5s.py [giorno|tramonto]`): lupo K=1.3 di fronte al centro del molo (porto v3),
   respira, saluta con la zampa ad arco, parla, abbassa la zampa -> `output/lupo_base/11_saluto_5s_<ora>.mp4`.
+- **Dolly zoom stile v3** (`characters/lupo_dolly_v3.py` + `tools/v3_dolly_bg.py` da lanciare nel branch affectionate-hamilton):
+  porto 3D animato in stile v3 (estate, giorno), camera che avanza 13->5,5 m con focale che si allarga (pixel per metro
+  costanti = 100), LUPO V2 2D sempre uguale sopra (K=1.1), saluta, scuote la testa, sorride -> `output/lupo_base/12_dolly_v3.mp4`.
 - **PROSSIMI PASSI (lupo)**: voce vera + bocca a tempo delle parole (prove voce nel branch affectionate-hamilton),
   sfondo che si muove (mondo 3D) al posto dell'immagine ferma, versione tramonto della scena, corsa/salto,
   camminata vista di fronte, infine modello 3D low poly.

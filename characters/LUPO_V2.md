@@ -30,6 +30,7 @@ Serve anche `engine/` (px, gfx/draw, video), già presente in tutti i branch del
 | Giro continuo profilo -> davanti | `characters/lupo_turn.py` | `09_giro.png` |
 | Scena completa al porto | `characters/lupo_scena_saluto.py` | `10_saluto_porto_giorno.mp4` |
 | Saluto 5 s (stile v3) | `characters/lupo_saluto_5s.py` | `11_saluto_5s_giorno.mp4` |
+| Dolly zoom 5 s sul porto 3D stile v3 | `characters/lupo_dolly_v3.py` | `12_dolly_v3.mp4` |
 
 ## Come si usa in un video
 ```python
