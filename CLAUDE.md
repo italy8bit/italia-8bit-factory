@@ -146,3 +146,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   (`inflate`). Testa grande `HS = 1.3`. Espressioni in `EXPR` (9), gesti in `bust()`, palette in `PALETTES` (6).
   Rev. 2: contorni lisci (niente bordo seghettato), ciuffi a foglia speculari (`spikes(..., mirror=True)`),
   sopracciglia più sottili, mani a zampetta (punta crema con 3 dita come i piedi, pollicino).
+  Rev. 3: basette 4 per lato curve in su, gambe affusolate, gorgiera crema, nodo bandana sotto il mento,
+  coda a C più gonfia (di lato anche da dietro), braccio del profilo visto di punta. Occhi: `palette(nome, eyes="verde")`.
+  Il foglio 01 usa la palette `notte` con occhi verde chiaro.

@@ -39,7 +39,7 @@ def label(rgb, x, y, s, color=TXT):
 
 
 def sheet_turnaround():
-    F = W.Fig(480, 250, W.palette())
+    F = W.Fig(480, 250, W.palette("notte", eyes="verde"))
     g = 238
     W.body_front(F, 96, g, 1.2)
     W.body_side(F, 250, g, 1.2)

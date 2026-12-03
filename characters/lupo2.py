@@ -33,6 +33,7 @@ def _r(*c):
 COMMON = dict(
     red=_r("#5a0c12", "#8e161a", "#c4261f", "#e8432c", "#ff7550"),
     amber=_r("#6a2c06", "#a85a0c", "#e08c16", "#f8b830", "#ffe07a"),
+    verde=_r("#1a4a30", "#2c7a44", "#48ac5c", "#84d67c", "#c6f2a8"),     # occhi verde chiaro
     dark=_r("#0c0808", "#1c1416", "#2e2428", "#4a3e44"),
     white=_r("#d8cfc4", "#f1ebe0", "#fffcf4"),
     mouth=_r("#2a0608", "#55101a", "#7e1e28"),
@@ -56,9 +57,11 @@ PALETTES = {
 BG = "#f6ecd2"
 
 
-def palette(name="cioccolato") -> dict:
+def palette(name="cioccolato", eyes="amber") -> dict:
+    """eyes = nome della rampa dell'iride ("amber" o "verde")."""
     p = dict(COMMON)
     p.update(PALETTES[name])
+    p["iris"] = COMMON[eyes]
     return p
 
 
@@ -365,7 +368,7 @@ def eye(F, ex, ey, k, s, mode, e):
     F.rgb[vis & (F.Y < lidline + 1.6 * k)] = P["white"][1]
     # iride ambra: più scura in alto
     t = np.clip((F.Y - (iy - iry)) / (2 * iry), 0, 1)
-    ic = P["amber"][np.clip((t * 4.2).astype(int), 0, 4)]
+    ic = P.get("iris", P["amber"])[np.clip((t * 4.2).astype(int), 0, 4)]
     F.rgb[iris] = ic[iris]
     F.rgb[pup] = P["dark"][0]
     F.alpha |= vis
@@ -472,9 +475,10 @@ def head(F, x, y, k, e=None, back=False):
     for s in (-1, 1):
         ear(F, x + s * 14.5 * k, y - 13 * k, k, s, ea, back=back)
     sk = oval(F, x, y, 25 * k, 21 * k)
-    # guance: 3 ciuffi per lato, uguali e speculari, piegati verso il basso
-    ch = spikes(F, x, y, 25 * k, 21 * k, [8, 30, 52, 172, 150, 128], [7 * k, 8 * k, 5.5 * k, 7 * k, 8 * k, 5.5 * k],
-                hw=11, curl=12)
+    # basette: 4 ciuffi per lato, uguali e speculari, con la punta che curva verso l'alto
+    ang = [2, 18, 34, 50]
+    ln = [6.5 * k, 8.5 * k, 8 * k, 5.5 * k]
+    ch = spikes(F, x, y, 25 * k, 21 * k, ang + [180 - a for a in ang], ln + ln, hw=9, curl=-16)
     top = spikes(F, x, y, 25 * k, 21 * k, [-108, -90, -72], [4.5 * k, 6.5 * k, 4.5 * k], hw=9, curl=-8)
     chin = spikes(F, x, y, 25 * k, 21 * k, [76, 104], [3.5 * k, 3.5 * k], hw=10, curl=6)
     hm = sk | ch | top | chin
@@ -512,7 +516,7 @@ def head_side(F, x, y, k, e=None):
     sk = oval(F, x, y, 22 * k, 21 * k)
     back = spikes(F, x, y, 22 * k, 21 * k, [140, 162, 184], [6 * k, 7 * k, 5.5 * k], hw=11, curl=-12, mirror=False)
     top = spikes(F, x, y, 22 * k, 21 * k, [-118, -100, -84], [4.5 * k, 6 * k, 4 * k], hw=9, curl=-10, mirror=False)
-    cheek = spikes(F, x, y, 22 * k, 21 * k, [100, 118], [6 * k, 6.5 * k], hw=10, curl=-10, mirror=False)
+    cheek = spikes(F, x, y, 22 * k, 21 * k, [104, 122, 140], [6 * k, 8 * k, 7 * k], hw=9, curl=20, mirror=False)
     muz = oval(F, x + 20 * k, y + 6 * k, 15 * k, 8.5 * k, ang=-8)
     hm = sk | back | top | cheek | muz
     cream = (oval(F, x + 8 * k, y + 10 * k, 17 * k, 9 * k) | (muz & (F.Y > y + 4 * k - (F.X - x) * 0.12)) | cheek)
@@ -535,7 +539,7 @@ def head_side(F, x, y, k, e=None):
     F.rgb[vis] = F.P["white"][2]
     ir = oval(F, ex + 1.6 * k, ey + 0.8 * k, 3.2 * k, 5.4 * k) & vis
     t = np.clip((F.Y - (ey - 5 * k)) / (11 * k), 0, 1)
-    F.rgb[ir] = F.P["amber"][np.clip((t * 4.2).astype(int), 0, 4)][ir]
+    F.rgb[ir] = F.P.get("iris", F.P["amber"])[np.clip((t * 4.2).astype(int), 0, 4)][ir]
     F.rgb[oval(F, ex + 2.4 * k, ey + 1 * k, 1.6 * k, 3.2 * k) & vis] = F.P["dark"][0]
     F.rgb[_edge(vis)] = F.P["ink"]
     te = vis & ~np.roll(vis, 1, axis=0)
@@ -600,7 +604,7 @@ def hand(F, wx, wy, ang, k, kind, s=1):
 def tail(F, pts, k, dim=0.0, fur_only=False):
     path = bez(pts, 24)
     t = np.linspace(0, 1, len(path))
-    rads = (4.5 + 10.5 * np.sin(np.pi * np.clip(t, 0, 1) ** 0.7) ** 0.9) * k
+    rads = (4.5 + 12.5 * np.sin(np.pi * np.clip(t, 0, 1) ** 0.7) ** 0.9) * k
     rads[-1] = 2.5 * k
     m, s, side = tube(F, path, rads)
     # ciuffi regolari solo sul lato esterno della curva, punta crema a zig-zag regolare
@@ -650,7 +654,7 @@ HS = 1.3                        # testa grande da mascotte (scala rispetto al co
 HEAD_Y = -108                   # centro del cranio
 NECK_Y = -80                    # collo (bandana)                 # braccio, avambraccio
 TPOSE = dict(arms=((0, 0, "mitt"), (0, 0, "mitt")), spread=0, expr="sicuro",
-             tail=[(-8, -38), (-32, -22), (-50, -34), (-40, -62)])
+             tail=[(-8, -36), (-44, -22), (-60, -58), (-34, -80)])
 APOSE = dict(TPOSE, arms=((58, 8, "mitt"), (58, 8, "mitt")))
 
 
@@ -689,8 +693,6 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
     e = EXPR[p["expr"]] if isinstance(p["expr"], str) else p["expr"]
     sp = p.get("spread", 0)
     tp = [(x + (-u if back else u) * k, g + v * k) for u, v in (p["tail"] or [])]
-    if back:
-        tp = [(x + 2 * k, g - 40 * k), (x + 18 * k, g - 34 * k), (x + 30 * k, g - 20 * k), (x + 30 * k, g - 4 * k)]
     if not back and p["tail"]:
         tail(F, tp, k)
     # corpo unico: busto a pera + pancia + gambe + piedi
@@ -699,8 +701,8 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
     feet = np.zeros_like(m)
     for s in (-1, 1):
         ax = x + s * (12 + sp) * k
-        m |= tube(F, [(x + s * 11 * k, g - 34 * k), (x + s * (13 + sp * 0.5) * k, g - 20 * k), (ax, g - 9 * k)],
-                  [13 * k, 11 * k, 9.5 * k])[0]
+        m |= tube(F, [(x + s * 11 * k, g - 36 * k), (x + s * (14.5 + sp * 0.5) * k, g - 21 * k), (ax, g - 9 * k)],
+                  [14 * k, 10.5 * k, 7.8 * k])[0]
         f = oval(F, ax + s * 1.5 * k, g - 5.6 * k, 12.5 * k, 6.6 * k) & (F.Y < g)
         feet |= f
     m |= feet
@@ -709,8 +711,9 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
         cream = feet & (F.Y > g - 3 * k)
     else:
         belly = oval(F, x, g - 50 * k, 14 * k, 20 * k)
-        for dx in (-6, 0, 6):     # 3 ciuffetti regolari sotto la bandana
-            belly |= poly(F, [(x + (dx - 4) * k, g - 64 * k), (x + dx * k, g - 73 * k), (x + (dx + 4) * k, g - 64 * k)])
+        belly |= oval(F, x, g - 72 * k, 13 * k, 7 * k)        # gorgiera: collo crema morbido
+        for dx in (-8, 0, 8):     # 3 ciuffetti regolari che scendono sul petto
+            belly |= poly(F, [(x + (dx - 4.5) * k, g - 67 * k), (x + dx * k, g - 58 * k), (x + (dx + 4.5) * k, g - 67 * k)])
         cream = (belly | (feet & (F.Y > g - 7.5 * k))) & m
     layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * k)
     if not back:
@@ -720,7 +723,7 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
                 line(F, [(ax + d * k, g - 6.5 * k), (ax + d * k, g - 1.5 * k)], max(1, 0.9 * k))
     # bandana (fascia; da dietro il triangolo)
     if back:
-        tri = poly(F, [(x - 16 * k, g - 84 * k), (x + 16 * k, g - 84 * k), (x, g - 66 * k)])
+        tri = poly(F, [(x - 18 * k, g - 82 * k), (x + 18 * k, g - 82 * k), (x, g - 57 * k)])
         layer(F, tri, [(None, "red")], blur=3 * k, fur=False)
     else:
         bandana_front(F, x, g + NECK_Y * k, k)
@@ -732,11 +735,12 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
     if skip_head:
         return
     if back:
+        if p["tail"]:
+            tail(F, tp, k)
         head(F, x, g + HEAD_Y * k, k * HS, e, back=True)
-        tail(F, tp, k)
     else:
-        bandana_front(F, x, g + NECK_Y * k, k * 1.15, under_chin=True)
         head(F, x, g + HEAD_Y * k, k * HS, e)
+        bandana_front(F, x, g + (NECK_Y + 7) * k, k * 1.15, under_chin=True)   # nodo ben visibile sotto il mento
         for s, spec in zip((-1, 1), p["arms"]):
             if s in front:
                 draw_arm(F, x, g, k, s, spec)
@@ -745,7 +749,7 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
 def body_side(F, x, g, k=1.0, expr="sicuro"):
     """Profilo in T-pose (muso a destra): il braccio vicino punta in avanti."""
     e = EXPR[expr] if isinstance(expr, str) else expr
-    tail(F, [(x - 10 * k, g - 40 * k), (x - 32 * k, g - 30 * k), (x - 46 * k, g - 46 * k), (x - 36 * k, g - 70 * k)], k)
+    tail(F, [(x - 10 * k, g - 38 * k), (x - 42 * k, g - 26 * k), (x - 56 * k, g - 58 * k), (x - 32 * k, g - 80 * k)], k)
     # gamba lontana
     far = tube(F, [(x + 3 * k, g - 34 * k), (x + 5 * k, g - 20 * k), (x + 4 * k, g - 9 * k)], [11.5 * k, 10 * k, 9 * k])[0]
     far |= oval(F, x + 11 * k, g - 5.6 * k, 13 * k, 6.4 * k) & (F.Y < g)
@@ -768,13 +772,14 @@ def body_side(F, x, g, k=1.0, expr="sicuro"):
                      (x + 16 * k, g - 82 * k)])
         layer(F, t, [(None, "red")], blur=3 * k, fur=False, bias=-0.05 * dx / 4)
     layer(F, oval(F, x + 14 * k, g - 82 * k, 4 * k, 3.6 * k), [(None, "red")], blur=2 * k, fur=False, bias=0.08)
-    # braccio vicino in avanti (di scorcio) con la mano
-    S = (x + 1 * k, g - 74 * k)
-    am = tube(F, [S, (x + 16 * k, g - 73 * k)], [8.2 * k, 7.2 * k])[0]
-    hm = oval(F, x + 23 * k, g - 73 * k, 8.6 * k, 7.6 * k)
-    layer(F, am | hm, [(None, "fur")], blur=6 * k, joins=[(S[0], S[1], 8 * k)])
-    for dy in (-3, 1.5):
-        line(F, [(x + 27 * k, g + (dy - 73) * k), (x + 31 * k, g + (dy - 73) * k)], max(1, 0.9 * k), F.P["fur"][0])
+    # braccio vicino in T-pose: punta verso chi guarda, quindi si vede di punta (spalla + zampetta)
+    cx, cy = x + 2 * k, g - 73 * k
+    am = oval(F, cx, cy, 9.5 * k, 9 * k)
+    layer(F, am, [(None, "fur")], blur=6 * k, joins=[(cx, cy, 6 * k)])
+    pw = oval(F, cx + 1 * k, cy, 8.4 * k, 7.6 * k) | oval(F, cx - 6.5 * k, cy - 4 * k, 3.2 * k, 3 * k)
+    layer(F, pw, [(None, "fur")], blur=4 * k, bias=0.12)
+    for dx in (-4.4, 0, 4.4):      # 3 dita crema viste di punta
+        layer(F, oval(F, cx + (1 + dx) * k, cy + 2.4 * k, 2.6 * k, 3.0 * k), [(None, "cream")], blur=2 * k, fur=False)
 
 
 def bust(F, x, hy, k, expr, gesture="none"):
