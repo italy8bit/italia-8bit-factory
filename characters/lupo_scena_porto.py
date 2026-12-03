@@ -10,6 +10,7 @@ import sys
 import numpy as np
 from PIL import Image
 
+from characters import lupo_luce as LU
 from characters import lupo_walk as L
 from characters.base import lupo_base_v2 as B
 from engine.video import VideoWriter
@@ -47,7 +48,7 @@ def main(ora="giorno"):
         k = i - (WALK + SLOW)
         breath = int(round(1 - math.cos(2 * math.pi * k / 60))) // 2 if k >= 0 else 0
         expr = dict(B.EXPR["sicuro"], eyes="closed") if k in (40, 41, 42) else "sicuro"
-        F = B.Fig(L.W, L.H, L.P)
+        F = B.Fig(L.W, L.H, B.palette(LU.LUCI[ora]["palette"], eyes="verde"))
         L.frame(j, amp=a, breath=breath, expr=expr, F=F, ground=False)
         ox, oy = int(round(xs[i] - L.X)), GY - L.G
         out = bg.copy()
@@ -61,6 +62,7 @@ def main(ora="giorno"):
             reg = out[GY - 6:GY + 6, xx[0, 0]:xx[0, -1] + 1]
             reg[sh] = (reg[sh] * np.array([0.55, 0.6, 0.75])).astype(np.uint8)
         # incolla il lupo (solo i suoi pixel) con spostamento intero
+        F.rgb = LU.grade(F.rgb, F.alpha, ora)         # luce di scena (palette + colore + bordo di sole)
         ys, xs_ = np.nonzero(F.alpha)
         tx, ty = xs_ + ox, ys + oy
         ok = (tx >= 0) & (tx < 360) & (ty >= 0) & (ty < 640)

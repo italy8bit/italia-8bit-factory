@@ -160,6 +160,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   (dal branch affectionate-hamilton, porto stile v3 estate senza lupo, 1080x1920 = 360x640 x3). Il lupo (K=1) entra
   camminando, frena (`frame(i, amp=...)`, amp 1->0), si ferma e respira; disegnato sulla sua tela e incollato a pixel
   interi + ombra fredda sotto i piedi. -> `output/lupo_base/06_scena_porto_<ora>.mp4` (8 s).
+- **Luce di scena** (`characters/lupo_luce.py`): palette `giorno` (aggiunta a runtime, il file base non cambia) e
+  `grade(rgb, alpha, luce)` = colore della luce (moltiplica) + bordo di sole 1-2 px sul lato del sole. Luci come dati
+  in `LUCI` (giorno, tramonto, notte). Usata da `lupo_scena_porto.py`. Confronto: `output/lupo_base/07_luce_scena.png`.
 - `characters/lupo.py`: il lupo parte per parte (funzioni separate: `head_front`, `head_side`, `ear_front`,
   `eye_front`, `brow_front`, `mouth_front`, `hand`, `foot_*`, `tail`, `body_front`, `body_side`).
   Unità k=1: testa 40 px, altezza 3,5 teste (cranio a 140 px dal suolo). k più grande = stesse forme ridisegnate
