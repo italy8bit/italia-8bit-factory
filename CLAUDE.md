@@ -543,3 +543,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   tempo (`lighting.js scheduleAt`, colori e numeri interpolati, direzione del sole ricalcolata a ogni fotogramma) e il
   cielo si dissolve a puntini Bayer (`sky.Backdrop` con timeline).
 - Prova: `python3 -m tools.light_times` -> `output/luce_orari.png` (4 orari in v2 e v3 + striscia di passaggio).
+- INTERNI: un luogo può dire `interior: true` o `interior: () => bool` (la cucina del caffè: camera x < 1,75). In casa
+  `lighting.js` fa entrare la luce dalla finestra (mai controluce pieno, front >= 0,45, sole fra 18° e 40°, colore
+  meno saturo), alza cielo e rimbalzo (luce indiretta dalle pareti); di notte la luna quasi sparisce e fa la lampada
+  (calda, base 5). Prova: `python3 -m tools.light_times_in` -> `output/luce_orari_dentro.png`.

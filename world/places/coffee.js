@@ -87,7 +87,7 @@ export async function create(spec, { THREE: _T, W, H }) {
   sun.shadow.bias = -0.0008;
   scene.add(sun);
   // lampada della cucina per lo stile v2 (spenta in v1: intensità 0; la accende la scheda luce di sera e di notte)
-  { const L = new THREE.PointLight(0xffd090, 0, 5, 1.4); L.position.set(0.6, 2.5, -0.4); L.userData = { practical: 'lamp', base: 7 }; scene.add(L); }
+  { const L = new THREE.PointLight(0xffd090, 0, 5, 1.4); L.position.set(0.6, 2.5, -0.4); L.userData = { practical: 'lamp', base: 5 }; scene.add(L); }
 
   const add = (m, parent = scene) => { parent.add(m); return m; };
   const box = (w, h, d, material, x, y, z, parent = scene) => {
@@ -1004,6 +1004,7 @@ export async function create(spec, { THREE: _T, W, H }) {
 
   return {
     scene, camera, anchors,
+    interior: () => camera.position.x < 1.75,          // cucina (x < 1,6) = interno, balcone = esterno (luce fisica v2/v3)
     paletteAdd: WOLF_COLORS,
     post: { fogColor: [0.86, 0.93, 0.98], fogNear: 14, fogFar: 160, fogSteps: 4, fogMax: 0.55, sat: 1.15, ditherBias: 0.55, dither: 1.0 },
     update,

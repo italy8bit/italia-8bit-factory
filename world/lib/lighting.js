@@ -49,6 +49,17 @@ export function lightRig(place, L0) {
   let f0 = null;
   return (t = 0) => {
     L = scheduleAt(L0, t);
+    // INTERNI: la luce entra dalla finestra (mai controluce pieno), è più morbida e meno satura; il cielo che entra
+    // dalle finestre e il rimbalzo sulle pareti chiare schiariscono le ombre (luce indiretta)
+    const inside = typeof place.interior === 'function' ? place.interior() : !!place.interior;
+    if (inside && L.sun_i < 1.5) {                  // notte in casa: luna debole, fa tutto la lampada (calda)
+      L = Object.assign({}, L, { hemi_i: L.hemi_i * 0.75, fill: 0.45, fill_col: '#ffd2a0', sun_i: L.sun_i * 0.6 });
+    } else if (inside) {
+      const warm = new THREE.Color(L.sun).lerp(new THREE.Color('#fff4e6'), 0.45);
+      L = Object.assign({}, L, { front: Math.max(L.front ?? 0, 0.45), elev: Math.min(Math.max(L.elev, 18), 40),
+        sun: '#' + warm.getHexString(), sun_i: L.sun_i * 0.85, hemi_i: L.hemi_i * 1.25 + 0.35,
+        fill: L.fill * 1.6 + 0.2, fill_col: '#' + new THREE.Color(L.fill_col).lerp(new THREE.Color('#ffffff'), 0.4).getHexString() });
+    }
     dir = null;
     if (!f0) { f0 = new THREE.Vector3(); place.camera.getWorldDirection(f0); f0.y = 0; f0.normalize(); }   // asse fissato al 1° fotogramma
     if (!dir) {
