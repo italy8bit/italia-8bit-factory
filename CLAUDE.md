@@ -127,7 +127,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
 
 ## MASCOTTE LUPO (scheda modulare per il 3D)
-- **BASE UFFICIALE = Lupo base v2** (approvato, proporzioni decise dal titolare): riferimento
+- **LUPO V2 = BASE UFFICIALE = Lupo base v2** (scheda completa e come portarlo in altri branch: `characters/LUPO_V2.md`) (approvato, proporzioni decise dal titolare): riferimento
   `reference/lupo_base/lupo_base_v2_riferimento.jpg`, ricostruito in codice in `characters/base/lupo_base_v2.py`
   (copia fissa di `characters/lupo3.py`, non modificare) e immagine `reference/lupo_base/lupo_base_v2_3viste.png`
   (palette `notte`, occhi `verde`). Rispetto alla v1: ciuffo in testa più piccolo (crema con ombra), 3 basette per lato
@@ -191,7 +191,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - `characters/LUPO_SCHEDA.md`: proporzioni, articolazioni, regole 3D/movimento, prompt modulari.
 - Destinazione assunta: modello low poly animato per three.js (Blender -> glTF), circa 40 ossa.
 - Test: `python3 -m tests.test_lupo` (0 colori fuori palette, 3 viste sullo stesso suolo).
-- **Lupo v2** (`characters/lupo2.py`, fogli `characters/lupo2_sheets.py` -> `output/lupo_v2/`): aspetto preso da
+- **Vecchio lupo2, rev. 6 (solo storico, NON è il Lupo V2)** (`characters/lupo2.py`, fogli `characters/lupo2_sheets.py` -> `output/lupo_v2/`): aspetto preso da
   `reference/lupo/lupo_master_tpose.png` e `lupo_hero.png` (branch affectionate-hamilton). Corpo = UNA sagoma
   (busto+pancia+gambe+piedi), braccia con giunzione alla spalla senza linea, linea morbida marrone dove una parte
   passa davanti al corpo, nera solo verso lo sfondo (`layer(..., joins=...)`). Luce "gonfia" da sagoma sfocata

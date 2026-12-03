@@ -1,0 +1,46 @@
+# LUPO V2 (versione ufficiale della mascotte, da usare in tutte le pagine)
+
+"Lupo V2" = il **Lupo base v2** approvato dal titolare, con tutto quello che sa fare.
+(Da non confondere col vecchio `characters/lupo2.py`, "Lupo v2 rev. 6": è solo storico.)
+
+## Dove sta
+Branch `claude/magical-heisenberg-tsoctj`. Per portarlo in un'altra pagina (altro branch):
+```bash
+git fetch origin claude/magical-heisenberg-tsoctj
+git checkout FETCH_HEAD -- characters/LUPO_V2.md characters/base characters/rig.py characters/rig_sheet.py \
+  characters/lupo3.py characters/lupo_pose.py characters/lupo_kit.py characters/lupo_idle.py characters/lupo_walk.py \
+  characters/lupo_luce.py characters/lupo_34.py characters/lupo_turn.py characters/lupo_scena_porto.py \
+  characters/lupo_scena_saluto.py tests/test_rig.py reference/lupo_base reference/sfondi/porto_v3_estate_giorno.png \
+  reference/sfondi/porto_v3_estate_tramonto.png
+python3 -m tests.test_rig      # deve dire TUTTO OK
+```
+Serve anche `engine/` (px, gfx/draw, video), già presente in tutti i branch del progetto.
+
+## Cosa contiene
+| Cosa | File | Risultato |
+|---|---|---|
+| Disegno base (3 viste, palette `notte`, occhi `verde`) | `characters/base/lupo_base_v2.py` | `reference/lupo_base/lupo_base_v2_3viste.png` |
+| Scheletro 2D | `characters/rig.py` | `output/lupo_base/01_scheletro.png` |
+| Pose (davanti) | `characters/lupo_pose.py` | `02_pose.png` |
+| Kit di montaggio (23 pezzi + perni) | `characters/lupo_kit.py` | `03_kit_montaggio.png`, `kit/` |
+| Fermo ma vivo | `characters/lupo_idle.py` | `04_idle.mp4` |
+| Camminata di profilo | `characters/lupo_walk.py` | `05_camminata.mp4` |
+| Luce di scena (giorno, tramonto, notte) | `characters/lupo_luce.py` | `07_luce_scena.png` |
+| Vista 3/4 e bocche | `characters/lupo_34.py` | `08_tre_quarti.png` |
+| Giro continuo profilo -> davanti | `characters/lupo_turn.py` | `09_giro.png` |
+| Scena completa al porto | `characters/lupo_scena_saluto.py` | `10_saluto_porto_giorno.mp4` |
+
+## Come si usa in un video
+```python
+from characters.base import lupo_base_v2 as B          # disegno e palette
+from characters.lupo_pose import draw_front, POSES      # davanti con posa
+from characters.lupo_walk import frame                  # profilo: camminata (amp=1) o fermo (amp=0)
+from characters.lupo_turn import body_turn              # qualunque angolo 0 (davanti) .. 90 (profilo)
+from characters.lupo_luce import grade, LUCI            # luce della scena sul lupo
+```
+Regole: si disegna sempre sulla griglia nativa (mai ingrandire bitmap), il lupo si incolla nella scena a pixel
+interi, il file base non si modifica (luce e palette nuove si aggiungono da fuori).
+
+## Prossimi passi
+Voce vera + bocca a tempo, sfondo che si muove (mondo 3D), versione tramonto, corsa/salto,
+camminata vista di fronte, modello 3D low poly.
