@@ -149,3 +149,4 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Rev. 3: basette 4 per lato curve in su, gambe affusolate, gorgiera crema, nodo bandana sotto il mento,
   coda a C più gonfia (di lato anche da dietro), braccio del profilo visto di punta. Occhi: `palette(nome, eyes="verde")`.
   Il foglio 01 usa la palette `notte` con occhi verde chiaro.
+  Rev. 4: un solo fiocco davanti, ciuffo in testa crema (3 viste), fianchi e gambe snelli, coda a ciuffi tondi.

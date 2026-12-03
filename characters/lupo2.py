@@ -479,14 +479,15 @@ def head(F, x, y, k, e=None, back=False):
     ang = [2, 18, 34, 50]
     ln = [6.5 * k, 8.5 * k, 8 * k, 5.5 * k]
     ch = spikes(F, x, y, 25 * k, 21 * k, ang + [180 - a for a in ang], ln + ln, hw=9, curl=-16)
-    top = spikes(F, x, y, 25 * k, 21 * k, [-108, -90, -72], [4.5 * k, 6.5 * k, 4.5 * k], hw=9, curl=-8)
+    top = spikes(F, x, y, 25 * k, 21 * k, [-110, -90, -70], [6 * k, 8.5 * k, 6 * k], hw=10, curl=-8)
     chin = spikes(F, x, y, 25 * k, 21 * k, [76, 104], [3.5 * k, 3.5 * k], hw=10, curl=6)
     hm = sk | ch | top | chin
     if back:
         hm |= spikes(F, x, y, 25 * k, 21 * k, [70, 90, 110], [5 * k, 6 * k, 5 * k], hw=10, curl=8)
-        layer(F, hm, [(None, "fur")], blur=9 * k)
+        layer(F, hm, [(None, "fur"), (top & ~oval(F, x, y + 1 * k, 24 * k, 18.5 * k), "cream")], blur=9 * k)
         return
-    cream = (oval(F, x, y + 9 * k, 21 * k, 12.5 * k) |
+    cream = ((top & ~oval(F, x, y + 1 * k, 24 * k, 18.5 * k)) |      # ciuffo in testa chiaro
+             oval(F, x, y + 9 * k, 21 * k, 12.5 * k) |
              oval(F, x - 13 * k, y + 7 * k, 11 * k, 9 * k) | oval(F, x + 13 * k, y + 7 * k, 11 * k, 9 * k) |
              (ch & (F.Y > y + 3 * k)) | chin)
     cream &= ~poly(F, [(x - 5 * k, y - 9 * k), (x + 5 * k, y - 9 * k), (x + 3.2 * k, y + 1 * k), (x - 3.2 * k, y + 1 * k)])
@@ -515,11 +516,11 @@ def head_side(F, x, y, k, e=None):
     ear(F, x - 5 * k, y - 14 * k, k, 1, -6)
     sk = oval(F, x, y, 22 * k, 21 * k)
     back = spikes(F, x, y, 22 * k, 21 * k, [140, 162, 184], [6 * k, 7 * k, 5.5 * k], hw=11, curl=-12, mirror=False)
-    top = spikes(F, x, y, 22 * k, 21 * k, [-118, -100, -84], [4.5 * k, 6 * k, 4 * k], hw=9, curl=-10, mirror=False)
+    top = spikes(F, x, y, 22 * k, 21 * k, [-118, -100, -82], [6 * k, 8 * k, 5.5 * k], hw=10, curl=-10, mirror=False)
     cheek = spikes(F, x, y, 22 * k, 21 * k, [104, 122, 140], [6 * k, 8 * k, 7 * k], hw=9, curl=20, mirror=False)
     muz = oval(F, x + 20 * k, y + 6 * k, 15 * k, 8.5 * k, ang=-8)
     hm = sk | back | top | cheek | muz
-    cream = (oval(F, x + 8 * k, y + 10 * k, 17 * k, 9 * k) | (muz & (F.Y > y + 4 * k - (F.X - x) * 0.12)) | cheek)
+    cream = ((top & ~oval(F, x, y + 1 * k, 21 * k, 18.5 * k)) | oval(F, x + 8 * k, y + 10 * k, 17 * k, 9 * k) | (muz & (F.Y > y + 4 * k - (F.X - x) * 0.12)) | cheek)
     layer(F, hm, [(None, "fur"), (cream & hm, "cream")], blur=9 * k)
     nm = oval(F, x + 34 * k, y + 1.5 * k, 4.4 * k, 3.8 * k)
     layer(F, nm, [(None, "dark")], v=np.clip(0.9 - (F.Y - (y - 2 * k)) / (8 * k), 0, 1), fur=False)
@@ -607,20 +608,22 @@ def tail(F, pts, k, dim=0.0, fur_only=False):
     rads = (4.5 + 12.5 * np.sin(np.pi * np.clip(t, 0, 1) ** 0.7) ** 0.9) * k
     rads[-1] = 2.5 * k
     m, s, side = tube(F, path, rads)
-    # ciuffi regolari solo sul lato esterno della curva, punta crema a zig-zag regolare
+    # ciuffi tondi e leggeri lungo il bordo (piccoli archi regolari) e punta crema smerlata
     tuft = np.zeros_like(m)
-    for q in (0.3, 0.45, 0.6, 0.75):
+    for q in np.arange(0.18, 0.9, 0.09):
         i = int(q * (len(path) - 1))
-        d = path[min(i + 1, len(path) - 1)] - path[i]
-        d = d / (np.linalg.norm(d) + 1e-6)
-        nrm = np.array([d[1], -d[0]])
-        base = path[i] + nrm * rads[i] * 0.85
-        tipp = base + nrm * 4.5 * k - d * 4.5 * k
-        tuft |= poly(F, [tuple(base - d * 3.5 * k), tuple(tipp), tuple(base + d * 3.5 * k)])
+        for sd in (-1, 1):
+            d = path[min(i + 1, len(path) - 1)] - path[i]
+            d = d / (np.linalg.norm(d) + 1e-6)
+            nrm = np.array([d[1], -d[0]]) * sd
+            c = path[i] + nrm * rads[i] * 0.86
+            r = max(2.0, rads[i] * 0.3)
+            tuft |= oval(F, c[0], c[1], r, r)
     m = m | tuft
     s = np.where(tuft & (s == 0), 0.5, s)
-    zz = np.abs(((side + 1) * 1.5) % 1.0 - 0.5) * 2
-    tip = m & (s > 0.66 + 0.06 * zz)
+    tipc = path[int(0.66 * (len(path) - 1))]
+    zz = np.abs(((side + 1) * 2.0) % 1.0 - 0.5) * 2
+    tip = m & (s > 0.67 + 0.03 * zz)
     layer(F, m, [(None, "fur")] + ([] if fur_only else [(tip, "cream")]), blur=6 * k, bias=dim)
 
 
@@ -696,21 +699,21 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
     if not back and p["tail"]:
         tail(F, tp, k)
     # corpo unico: busto a pera + pancia + gambe + piedi
-    m = oval(F, x, g - 62 * k, 19 * k, 20 * k) | oval(F, x, g - 44 * k, 24.5 * k, 17 * k)
+    m = oval(F, x, g - 62 * k, 19 * k, 20 * k) | oval(F, x, g - 45 * k, 20 * k, 15 * k)
     m |= oval(F, x, g - 75 * k, 20 * k, 8.5 * k)
     feet = np.zeros_like(m)
     for s in (-1, 1):
         ax = x + s * (12 + sp) * k
-        m |= tube(F, [(x + s * 11 * k, g - 36 * k), (x + s * (14.5 + sp * 0.5) * k, g - 21 * k), (ax, g - 9 * k)],
-                  [14 * k, 10.5 * k, 7.8 * k])[0]
+        m |= tube(F, [(x + s * 10 * k, g - 36 * k), (x + s * (12 + sp * 0.5) * k, g - 21 * k), (ax, g - 9 * k)],
+                  [10.5 * k, 9 * k, 7.6 * k])[0]
         f = oval(F, ax + s * 1.5 * k, g - 5.6 * k, 12.5 * k, 6.6 * k) & (F.Y < g)
         feet |= f
     m |= feet
-    m &= ~poly(F, [(x - 6 * k, g + 1), (x - 1 * k, g - 24 * k), (x + 1 * k, g - 24 * k), (x + 6 * k, g + 1)])
+    m &= ~poly(F, [(x - 5 * k, g + 1), (x - 1 * k, g - 27 * k), (x + 1 * k, g - 27 * k), (x + 5 * k, g + 1)])
     if back:
         cream = feet & (F.Y > g - 3 * k)
     else:
-        belly = oval(F, x, g - 50 * k, 14 * k, 20 * k)
+        belly = oval(F, x, g - 50 * k, 13 * k, 19 * k)
         belly |= oval(F, x, g - 72 * k, 13 * k, 7 * k)        # gorgiera: collo crema morbido
         for dx in (-8, 0, 8):     # 3 ciuffetti regolari che scendono sul petto
             belly |= poly(F, [(x + (dx - 4.5) * k, g - 67 * k), (x + dx * k, g - 58 * k), (x + (dx + 4.5) * k, g - 67 * k)])
@@ -726,7 +729,7 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
         tri = poly(F, [(x - 18 * k, g - 82 * k), (x + 18 * k, g - 82 * k), (x, g - 57 * k)])
         layer(F, tri, [(None, "red")], blur=3 * k, fur=False)
     else:
-        bandana_front(F, x, g + NECK_Y * k, k)
+        bandana_front(F, x, g + (NECK_Y + 7) * k, k * 0.9)   # fascia nascosta dietro il nodo
     # braccia (giunzione alla spalla senza linea); quelle in "arms_front" vanno sopra la testa
     front = p.get("arms_front", ())
     for s, spec in zip((-1, 1), p["arms"]):
@@ -754,7 +757,7 @@ def body_side(F, x, g, k=1.0, expr="sicuro"):
     far = tube(F, [(x + 3 * k, g - 34 * k), (x + 5 * k, g - 20 * k), (x + 4 * k, g - 9 * k)], [11.5 * k, 10 * k, 9 * k])[0]
     far |= oval(F, x + 11 * k, g - 5.6 * k, 13 * k, 6.4 * k) & (F.Y < g)
     layer(F, far, [(None, "fur"), (far & (F.X > x + 9 * k) & (F.Y > g - 8 * k), "cream")], blur=6 * k, bias=-0.14)
-    m = oval(F, x, g - 62 * k, 15 * k, 20 * k) | oval(F, x + 4 * k, g - 46 * k, 18 * k, 17 * k)
+    m = oval(F, x, g - 62 * k, 15 * k, 20 * k) | oval(F, x + 3 * k, g - 46 * k, 16 * k, 15 * k)
     m |= oval(F, x + 1 * k, g - 75 * k, 13 * k, 9 * k)
     m |= tube(F, [(x - 2 * k, g - 34 * k), (x + 1 * k, g - 20 * k), (x, g - 9 * k)], [13 * k, 11 * k, 9.5 * k])[0]
     foot = oval(F, x + 8 * k, g - 5.6 * k, 14 * k, 6.6 * k) & (F.Y < g)
