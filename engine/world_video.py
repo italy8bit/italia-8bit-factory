@@ -77,9 +77,14 @@ def world_spec(spec: dict) -> dict:
         if skc:
             import json as _j
             from engine.gfx import sky as SKY
-            nm = SKY.resolve(skc, spec)["name"]
-            L = _j.loads((Path(__file__).resolve().parents[1] / "styles" / "lights.json").read_text())[nm]
-            w["light"] = L
+            ALL = _j.loads((Path(__file__).resolve().parents[1] / "styles" / "lights.json").read_text())
+            if isinstance(skc, dict) and skc.get("timeline"):      # passaggi graduali tra orari
+                nm = skc["timeline"][0][1]
+                w["light"] = {"timeline": [[float(tt), ALL[n]] for tt, n in skc["timeline"]]}
+            else:
+                nm = SKY.resolve(skc, spec)["name"]
+                w["light"] = ALL[nm]
+            L = ALL[nm]
             w["stylePost"] = dict(cfg["post"], fogColor=L["fog"], fogNear=L["fog_near"], fogFar=L["fog_far"],
                                   fogMax=L["fog_max"], rim=L["rim"])
     if spec.get("sky") or w.get("sky"):        # cielo 2D dalla libreria: la pagina lascia il cielo in colore chiave
@@ -132,7 +137,10 @@ def style_glow(fr, spec, noglow=None):
     from engine import style as STYLE
     cfg = STYLE.of(spec)
     if cfg.get("post_mode") == "chat":           # v3: grade, glow, palette dall'immagine, uscita 360x640
-        return chat_finish(fr, noglow)
+        from engine.gfx import sky as SKY
+        skc = spec.get("sky") or spec.get("world3d", {}).get("sky") or "auto"
+        nm = skc["timeline"][0][1] if isinstance(skc, dict) and skc.get("timeline") else SKY.resolve(skc, spec)["name"]
+        return chat_finish(fr, noglow, amount=cfg.get("grade_by_sky", {}).get(nm, 1.0))
     if cfg.get("denoise"):                       # denoise leggero prima del glow (solo la scena, mai la grafica)
         from engine.gfx.denoise import denoise
         fr = denoise(fr, **cfg["denoise"])
@@ -141,20 +149,21 @@ def style_glow(fr, spec, noglow=None):
         return fr
     from engine.gfx import sky as SKY
     from engine.gfx.glow import glow
-    name = SKY.resolve(spec.get("sky") or spec.get("world3d", {}).get("sky") or "auto", spec)["name"]
+    skc = spec.get("sky") or spec.get("world3d", {}).get("sky") or "auto"
+    name = skc["timeline"][0][1] if isinstance(skc, dict) and skc.get("timeline") else SKY.resolve(skc, spec)["name"]
     return glow(fr, exclude=noglow, **gl.get(name, gl["giorno"]))
 
 
 WOLF_KEEP = ["#865236", "#B38459", "#F6D7A3", "#5a3424", "#c62a24", "#E08A1C"]
 
 
-def chat_finish(fr, noglow=None, out=(360, 640)):
+def chat_finish(fr, noglow=None, out=(360, 640), amount=1.0):
     """Finitura dello stile v3: grade (ombre blu, luci oro, vignettatura), glow caldo, palette di 56 colori ricavata
     dall'immagine + colori del lupo, riduzione a 360x640 con dithering Bayer solo tra colori vicini."""
     from PIL import Image
     from engine.gfx.glow import glow
     from engine.gfx.grade import golden, dquant
-    g = golden(fr)
+    g = (fr.astype(np.float32) * (1 - amount) + golden(fr).astype(np.float32) * amount).astype(np.uint8)
     g = glow(g, strength=0.5, threshold=0.78, radius=6, exclude=noglow)
     pal = Image.fromarray(g).quantize(colors=56, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).getpalette()[:168]
     hexes = ["#%02x%02x%02x" % tuple(pal[i:i + 3]) for i in range(0, 168, 3)] + WOLF_KEEP

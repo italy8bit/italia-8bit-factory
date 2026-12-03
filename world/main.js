@@ -28,6 +28,13 @@ window.setup = async (spec) => {
   place = await mod.create(spec, { THREE, W, H });
   anchorNames = spec.anchors || [];
   // stile v2 su un luogo nato in v1: i materiali toon diventano morbidi (Lambert) con gli stessi colori e texture
+  if (spec.styleCfg && spec.styleCfg.material === 'pbr') place.scene.traverse(o => {   // PBR opaco, stessi colori e texture
+    const conv = (mm) => mm && (mm.isMeshToonMaterial || mm.isMeshLambertMaterial) ? Object.assign(new THREE.MeshStandardMaterial({
+      color: mm.color, map: mm.map, emissive: mm.emissive, emissiveMap: mm.emissiveMap, transparent: mm.transparent,
+      opacity: mm.opacity, side: mm.side, alphaTest: mm.alphaTest, vertexColors: mm.vertexColors, roughness: 0.85, metalness: 0.0 }),
+      { userData: mm.userData, onBeforeCompile: mm.onBeforeCompile }) : mm;
+    if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material);
+  });
   if (spec.styleCfg && spec.styleCfg.material === 'soft') place.scene.traverse(o => {
     const conv = (mm) => mm && mm.isMeshToonMaterial ? Object.assign(new THREE.MeshLambertMaterial({ color: mm.color, map: mm.map,
       emissive: mm.emissive, emissiveMap: mm.emissiveMap, transparent: mm.transparent, opacity: mm.opacity, side: mm.side,
@@ -60,7 +67,7 @@ window.setup = async (spec) => {
 window.renderFrame = (tt) => {
   const [t, tau] = Array.isArray(tt) ? tt : [tt, tt];
   place.update(t, tau);
-  if (rig) rig();
+  if (rig) rig(t);
   const postAll = Object.assign({}, place.post || {}, (window.__spec && window.__spec.stylePost) || {});
   for (const [k, v] of Object.entries(postAll)) {
     const u = pipe.post.uniforms[k];

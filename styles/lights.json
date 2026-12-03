@@ -1,13 +1,13 @@
 {
- "_descr": "Schede luce per cielo (stile v2). Il cielo comanda: sole/luna dallo stesso lato del disco disegnato nel cielo (side -1 sinistra, +1 destra, sempre dietro la scena), altezza in gradi, colori, nebbia = orizzonte, filo di luce = colore del cielo, luci della città (lampioni, finestre accese, fontana). front: +1 il sole illumina le facciate verso la camera (giorno), -1 controluce da dietro la scena. fill: luce di riempimento senza ombre dal lato della camera (i personaggi restano leggibili col sole basso o di notte), colore fill_col. Aggiornate il 3/12 (ok del titolare): sole più forte e radente, luce diffusa e riempimento più deboli, ombre morbide + AO dallo stile.",
+ "_descr": "Schede luce FISICHE (3/12, dalle foto di riferimento del titolare). Il sole/luna ha lato (side), altezza (elev, gradi: bassa = ombre lunghe), front (+ = luce dal lato camera, - = controluce), colore e forza; emisfero = luce del cielo (colore del cielo) e rimbalzo dal suolo; fill = poco rimbalzo dal lato camera; shadow_soft = morbidezza delle ombre. Alba: arancio caldo basso, ombre lunghe e morbide. Giorno: bianco neutro ALTO, ombre corte e nette, scena luminosa. Tramonto: arancio/rosso profondo basso, ombre lunghe. Notte: luna fredda debole, ambiente blu, ombre leggere, lampade calde. Le schede si possono mescolare nel tempo (sky timeline).",
  "alba": {
   "side": 1,
-  "elev": 14,
-  "sun": "#ffc6a0",
-  "sun_i": 2.6,
-  "hemi_sky": "#c8a8e0",
-  "hemi_ground": "#8a5a60",
-  "hemi_i": 1.0,
+  "elev": 9,
+  "sun": "#ffa25a",
+  "sun_i": 3.8,
+  "hemi_sky": "#b49ad8",
+  "hemi_ground": "#7a4a3a",
+  "hemi_i": 1.25,
   "fog": [
    0.95,
    0.75,
@@ -22,24 +22,25 @@
    0.76
   ],
   "lamps": 0,
-  "windows": 0.15,
+  "windows": 0.1,
   "fountain": 0,
-  "front": 0.2,
-  "fill": 0.7,
-  "fill_col": "#e8b8c8"
+  "front": 0.35,
+  "fill": 0.9,
+  "fill_col": "#ffc8a0",
+  "shadow_soft": 1.0
  },
  "giorno": {
-  "side": -1,
-  "elev": 34,
-  "sun": "#ffe2b0",
-  "sun_i": 3.2,
-  "hemi_sky": "#cfe8ff",
-  "hemi_ground": "#8a6a50",
-  "hemi_i": 0.8,
+  "side": 1,
+  "elev": 62,
+  "sun": "#fff8ee",
+  "sun_i": 3.6,
+  "hemi_sky": "#bcd6ff",
+  "hemi_ground": "#b8a080",
+  "hemi_i": 1.6,
   "fog": [
-   0.72,
-   0.87,
-   0.94
+   0.78,
+   0.88,
+   0.97
   ],
   "fog_near": 30,
   "fog_far": 260,
@@ -52,18 +53,19 @@
   "lamps": 0,
   "windows": 0.0,
   "fountain": 0,
-  "front": 0.5,
-  "fill": 0.45,
-  "fill_col": "#fff0d8"
+  "front": -0.15,
+  "fill": 0.25,
+  "fill_col": "#ffffff",
+  "shadow_soft": 0.25
  },
  "tramonto": {
   "side": -1,
-  "elev": 12,
-  "sun": "#ffa060",
-  "sun_i": 2.8,
+  "elev": 8,
+  "sun": "#ff6a2a",
+  "sun_i": 3.8,
   "hemi_sky": "#8a5a9a",
-  "hemi_ground": "#3a1a20",
-  "hemi_i": 0.6,
+  "hemi_ground": "#5a2a20",
+  "hemi_i": 1.1,
   "fog": [
    0.93,
    0.55,
@@ -77,21 +79,22 @@
    0.76,
    0.46
   ],
-  "lamps": 16,
-  "windows": 0.35,
+  "lamps": 10,
+  "windows": 0.3,
   "fountain": 8,
-  "front": 0.15,
-  "fill": 0.75,
-  "fill_col": "#ffb080"
+  "front": 0.35,
+  "fill": 0.9,
+  "fill_col": "#ffa070",
+  "shadow_soft": 1.0
  },
  "notte": {
   "side": 1,
-  "elev": 45,
-  "sun": "#a8c4ff",
+  "elev": 40,
+  "sun": "#9cb6ff",
   "sun_i": 1.1,
-  "hemi_sky": "#5a72b8",
-  "hemi_ground": "#241828",
-  "hemi_i": 0.7,
+  "hemi_sky": "#3c5a9c",
+  "hemi_ground": "#141020",
+  "hemi_i": 1.05,
   "fog": [
    0.07,
    0.1,
@@ -108,8 +111,9 @@
   "lamps": 34,
   "windows": 0.5,
   "fountain": 18,
-  "front": -0.5,
-  "fill": 0.55,
-  "fill_col": "#8fa8e8"
+  "front": -0.2,
+  "fill": 0.6,
+  "fill_col": "#8aa4e8",
+  "shadow_soft": 0.8
  }
 }

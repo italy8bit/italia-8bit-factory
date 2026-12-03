@@ -9,7 +9,31 @@
 // I luoghi segnano solo DOVE stanno le luci; QUANTO si accendono lo decide il cielo.
 import * as THREE from '../vendor/three/three.module.js';
 
-export function lightRig(place, L) {
+// L = scheda, oppure {timeline: [[t, scheda], ...]}: le schede si mescolano nel tempo (passaggi graduali tra orari)
+const lerpL = (A, B, k) => {
+  const o = {};
+  for (const key of Object.keys(A)) {
+    const a = A[key], b = B[key] ?? a;
+    if (typeof a === 'number') o[key] = a + (b - a) * k;
+    else if (typeof a === 'string' && a.startsWith('#')) o[key] = '#' + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
+    else if (Array.isArray(a)) o[key] = a.map((v, i) => v + (b[i] - v) * k);
+    else o[key] = k < 0.5 ? a : b;
+  }
+  return o;
+};
+export function scheduleAt(L, t) {
+  if (!L.timeline) return L;
+  const tl = L.timeline;
+  if (t <= tl[0][0]) return tl[0][1];
+  for (let i = 0; i < tl.length - 1; i++) {
+    const [t0, a] = tl[i], [t1, b] = tl[i + 1];
+    if (t < t1) { let k = (t - t0) / (t1 - t0); k = k * k * (3 - 2 * k); return lerpL(a, b, k); }
+  }
+  return tl[tl.length - 1][1];
+}
+
+export function lightRig(place, L0) {
+  let L = scheduleAt(L0, 0);
   const sun = []; const hemi = []; const prac = [];
   place.scene.traverse(o => {
     if (o.isDirectionalLight) sun.push(o);
@@ -22,9 +46,13 @@ export function lightRig(place, L) {
   const h01 = (v) => Math.abs(Math.sin(v.x * 12.9898 + v.y * 78.233 + v.z * 37.719) * 43758.5453) % 1;
   const winCol = new THREE.Color('#2a1018');
   prac.forEach(o => { if (o.userData.practical === 'window' && o.material) o.userData._lit = o.material.color.clone(); });
-  return () => {
-    if (!dir) {                                     // direzione fissata una volta, sulla camera del primo fotogramma
-      const cam = place.camera, f = new THREE.Vector3(); cam.getWorldDirection(f); f.y = 0; f.normalize();
+  let f0 = null;
+  return (t = 0) => {
+    L = scheduleAt(L0, t);
+    dir = null;
+    if (!f0) { f0 = new THREE.Vector3(); place.camera.getWorldDirection(f0); f0.y = 0; f0.normalize(); }   // asse fissato al 1° fotogramma
+    if (!dir) {
+      const f = f0.clone();
       const right = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize();
       const e = L.elev * Math.PI / 180;
       dir = right.multiplyScalar(L.side * Math.cos(e)).add(new THREE.Vector3(0, Math.sin(e), 0))
@@ -39,6 +67,8 @@ export function lightRig(place, L) {
     if (sun[0]) {
       const s = sun[0], tgt = s.target.position, d = s.position.distanceTo(tgt) || 20;
       s.position.copy(tgt).addScaledVector(dir, d); s.color.set(L.sun); s.intensity = L.sun_i;
+      s.shadow.normalBias = 0.03; s.shadow.bias = -0.0005;                // niente "acne" d'ombra sul lupo
+      s.shadow.radius = 1 + 5 * (L.shadow_soft ?? 0.5); s.shadow.blurSamples = 12;
       for (const o of sun.slice(1)) o.intensity = 0;
     }
     for (const h of hemi) { h.color.set(L.hemi_sky); h.groundColor.set(L.hemi_ground); h.intensity = L.hemi_i; }

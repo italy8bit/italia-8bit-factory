@@ -1,10 +1,10 @@
 {
  "name": "v3",
- "descr": "Stile v3 'chat' (prova golden del 3/12, ok del titolare): base v2 + luci v2, render 540x960 senza tavolozza fissa (noPalette), poi grade oro/blu, glow caldo sulle parti più illuminate, palette di 56 colori ricavata dall'immagine + colori del lupo, riduzione a 360x640 con dithering solo tra colori vicini; uscita 360x640 x3. Grafica v2.",
+ "descr": "Stile v3 'chat' (prova golden del 3/12, ok del titolare): base v2 + luci v2, render 540x960 senza tavolozza fissa (noPalette), poi grade oro/blu, glow caldo sulle parti più illuminate, palette di 56 colori ricavata dall'immagine + colori del lupo, riduzione a 360x640 con dithering solo tra colori vicini; uscita 360x640 x3. Grafica v2. Materiali PBR (MeshStandardMaterial, opachi: roughness 0,85, metalness 0) e luci fisiche per orario (3/12).",
  "width": 360,
  "height": 640,
  "scale": 3,
- "material": "soft",
+ "material": "pbr",
  "tex_soft": 0.68,
  "post": {
   "rimMode": 1,
@@ -77,5 +77,11 @@
   540,
   960
  ],
- "post_mode": "chat"
+ "post_mode": "chat",
+ "grade_by_sky": {
+  "alba": 0.8,
+  "giorno": 0.25,
+  "tramonto": 0.8,
+  "notte": 0.0
+ }
 }

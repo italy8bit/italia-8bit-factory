@@ -529,3 +529,17 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   (fuori: balcone nuovo alba/giorno/tramonto/notte con focali 22/35/30/50 mm; dentro: cucina del caffè).
 - Ancora da fare: il video del caffè usa il suo VECCHIO balcone (coffee.js), non il set nuovo `balcone.js`; braccia
   del lupo a talk 0:17 (mani sulla moka ancora sullo scaffale).
+
+### LUCE FISICA PER ORARIO (3/12, dalle foto di riferimento del titolare) - stili v2 e v3
+- Materiali PBR in v2/v3 (`material: "pbr"`: `world/main.js` converte toon/Lambert in MeshStandardMaterial opaco,
+  roughness 0,85, metalness 0, stessi colori e texture). v1 invariato.
+- `styles/lights.json` riscritto "fisico": alba = arancio basso (elev 9), ombre lunghe e morbide; giorno = bianco
+  neutro ALTO (elev 62), forte, cielo e rimbalzo luminosi, ombre corte e nette (scena chiara); tramonto = arancio/rosso
+  basso (elev 8), ombre lunghe; notte = luna fredda debole, ambiente blu, lampade calde. `shadow_soft` per orario,
+  `normalBias` contro l'"acne" d'ombra sul lupo. Niente filtri colore sull'immagine in v2; in v3 il grade oro/blu è
+  dosato per orario (`grade_by_sky`: giorno 0,25, notte 0).
+- Cielo "giorno" più luminoso SOLO in v2/v3 (`sky.SKIES_V2`), v1 invariato.
+- PASSAGGI GRADUALI: `"sky": {"timeline": [[t, "alba"], [t2, "giorno"], ...]}` -> le schede luce si mescolano nel
+  tempo (`lighting.js scheduleAt`, colori e numeri interpolati, direzione del sole ricalcolata a ogni fotogramma) e il
+  cielo si dissolve a puntini Bayer (`sky.Backdrop` con timeline).
+- Prova: `python3 -m tools.light_times` -> `output/luce_orari.png` (4 orari in v2 e v3 + striscia di passaggio).

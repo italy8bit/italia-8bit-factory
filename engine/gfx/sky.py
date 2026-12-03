@@ -59,9 +59,12 @@ def _hash(x, y, s):
     return (h ^ (h >> 16)) / 0xFFFFFFFF
 
 
+SKIES_V2 = {"giorno": [(0.00, "#336ba3"), (0.30, "#4994c6"), (0.62, "#7bbbdc"), (0.88, "#b8deef"), (1.00, "#fff6ec")]}
+
+
 def gradient(name: str, w=W, h=H, soft=False) -> np.ndarray:
     """Sfumatura a bande con passaggi in dithering Bayer (il colore cambia solo tra due bande vicine)."""
-    keys = SKIES[name]
+    keys = SKIES_V2.get(name, SKIES[name]) if soft else SKIES[name]   # v2/v3: giorno più luminoso
     y, x = np.mgrid[0:h, 0:w]
     v = y / (h - 1)
     img = np.zeros((h, w, 3), np.uint8)
@@ -294,11 +297,27 @@ class Backdrop:
     """Cielo + nuvole pronti per il montaggio: frame(t) -> (480, 270, 3)."""
 
     def __init__(self, cfg, spec=None, period=None, w=W, h=H, soft=False):
+        self.timeline = None
+        if isinstance(cfg, dict) and cfg.get("timeline"):      # più cieli nel tempo: [[t, nome], ...]
+            self.timeline = [(float(t), n) for t, n in cfg["timeline"]]
+            self.subs = {n: Backdrop(n, spec, period, w, h, soft) for _, n in self.timeline}
+            cfg = self.timeline[0][1]
         self.cfg = resolve(cfg, spec)
         self.period, self.w, self.h, self.soft = period, w, h, soft
         self.clouds = Clouds(self.cfg["name"], self.cfg["seed"], period, self.cfg["count"], self.cfg["speed"], w, h, soft) if self.cfg["clouds"] else None
 
     def frame(self, t: float) -> np.ndarray:
+        if self.timeline:
+            tl = self.timeline
+            if t <= tl[0][0]:
+                return self.subs[tl[0][1]].frame(t)
+            for (t0, a), (t1, b) in zip(tl, tl[1:]):
+                if t < t1:
+                    k = (t - t0) / (t1 - t0); k = k * k * (3 - 2 * k)
+                    A, B = self.subs[a].frame(t), self.subs[b].frame(t)
+                    y, x = np.mgrid[0:self.h, 0:self.w]
+                    return np.where((k > BAYER[y % 4, x % 4])[..., None], B, A)   # dissolvenza a puntini
+            return self.subs[tl[-1][1]].frame(t)
         if (self.w, self.h) == (W, H):
             img = base(self.cfg["name"], t, self.period or 8.0)
         else:                                       # altre risoluzioni (stile v2): ridisegnato in codice
