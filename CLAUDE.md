@@ -549,3 +549,20 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `lighting.js` fa entrare la luce dalla finestra (mai controluce pieno, front >= 0,45, sole fra 18° e 40°, colore
   meno saturo), alza cielo e rimbalzo (luce indiretta dalle pareti); di notte la luna quasi sparisce e fa la lampada
   (calda, base 5). Prova: `python3 -m tools.light_times_in` -> `output/luce_orari_dentro.png`.
+
+### PAESAGGI per le prove di luce (3/12): campagna toscana e porticciolo ligure (stile v2)
+- Due set nuovi, stesso livello di dettaglio del balcone, cielo e nuvole della libreria, luce dalla scheda del cielo:
+  `world/places/campagna.js` (strada bianca, viale di cipressi, girasoli, casale in pietra con colombaia, pergola con
+  tavolo apparecchiato e lucine, pozzo, limoni, panni stesi, motocarro, galline, contadino che cammina, fumo dal
+  comignolo, vigna a filari, uliveto, rotoballe, campi a toppe, borgo con torre e campanile) e `world/places/porto.js`
+  (banchina con bitte, cime, reti, casse, bar con ombrelloni, scooter generico, gatto, gabbiano; gozzi che dondolano,
+  boe, molo col faro e pescatori; borgo di case alte e colorate con persiane verdi e tetti di ardesia, chiesa col
+  campanile, macchia mediterranea, fasce a vigna). Video: `videos/campagna_v2.json`, `videos/porto_v2.json`.
+  `world3d.wolf: true` = lupo in piedi (in campagna saluta). Inquadrature: 0 = largo, 1 = mezza figura.
+- Pezzi comuni in `world/lib/landscape.js`: `worldUV`, `Batch` (tante forme, un materiale = una mesh), alberi
+  (cipresso smussato, pino, ulivo, albero da frutto), `terrain` (facce piatte, materiale per faccia, sempre verso l'alto),
+  `windowAt` (finestre della libreria che si accendono), `birds`, `aim`, `standWolf`.
+- Fogli: `python3 -m tools.landscape_light [campagna|porto|tutti]` -> `output/luce_<set>.png` (righe: senza lupo,
+  con lupo, mezza figura; colonne: alba, giorno, tramonto, notte) e `output/luce_<set>_<cielo>_<senza|lupo>.png` (1080x1920).
+- Visto nei fogli: al tramonto il sole è in controluce (front negativo) e il lupo diventa quasi nero; all'alba e al
+  tramonto il mare del porto è molto scuro (l'acqua prende solo la luce del cielo). Da decidere col titolare.
