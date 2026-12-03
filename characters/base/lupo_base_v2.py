@@ -735,7 +735,7 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
     if not back and p["tail"]:
         tail(F, tp, k)
     # corpo unico: busto a pera + pancia + gambe + piedi
-    m = oval(F, x, g - 62 * k, 19 * k, 20 * k) | oval(F, x, g - 45 * k, 20 * k, 15 * k)
+    m = oval(F, x, g - 62 * k, 19 * k, 20 * k) | oval(F, x, g - 46 * k, 26 * k, 18.5 * k)   # pancia tonda
     m |= oval(F, x, g - 75 * k, 20 * k, 8.5 * k)
     feet = np.zeros_like(m)
     for s in (-1, 1):
@@ -750,7 +750,7 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
     if back:
         cream = np.zeros_like(m)
     else:
-        belly = oval(F, x, g - 50 * k, 14 * k, 20 * k) | oval(F, x, g - 70 * k, 12 * k, 7 * k)
+        belly = oval(F, x, g - 47 * k, 18.5 * k, 20.5 * k) | oval(F, x, g - 70 * k, 12 * k, 7 * k)
         cream = belly & m
     layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * k)
     if not back:
@@ -786,13 +786,13 @@ def body_side(F, x, g, k=1.0, expr="sicuro"):
     far = tube(F, [(x + 3 * k, g - 34 * k), (x + 5 * k, g - 20 * k), (x + 4 * k, g - 9 * k)], [11.5 * k, 10 * k, 9 * k])[0]
     far |= oval(F, x + 11 * k, g - 5.6 * k, 13 * k, 6.4 * k) & (F.Y < g)
     layer(F, far, [(None, "fur")], blur=6 * k, bias=-0.14)
-    m = oval(F, x, g - 62 * k, 15 * k, 20 * k) | oval(F, x + 3 * k, g - 46 * k, 16 * k, 15 * k)
+    m = oval(F, x, g - 62 * k, 15 * k, 20 * k) | oval(F, x + 5 * k, g - 46 * k, 18.5 * k, 17 * k)
     m |= oval(F, x + 1 * k, g - 75 * k, 13 * k, 9 * k)
     m |= tube(F, [(x - 2 * k, g - 34 * k), (x + 1 * k, g - 20 * k), (x, g - 9 * k)], [13 * k, 11 * k, 9.5 * k])[0]
     foot = oval(F, x + 8 * k, g - 5.6 * k, 14 * k, 6.6 * k) & (F.Y < g)
     m |= foot
     m = (_blur(_blur(m.astype(np.float32), 3 * k), 3 * k) > 0.44) & (F.Y < g)
-    belly = oval(F, x + 14 * k, g - 50 * k, 8.5 * k, 20 * k)
+    belly = oval(F, x + 15.5 * k, g - 48 * k, 9.5 * k, 20 * k)
     cream = belly & m
     layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * k)
     for d in (13, 17, 20.5):
