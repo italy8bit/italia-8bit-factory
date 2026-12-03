@@ -109,7 +109,10 @@ def sky_backdrop(spec: dict):
     from engine.gfx import sky as SKY
     period = spec["world3d"].get("loop_period") if spec.get("loop", True) else None
     ws = world_spec(spec)
-    return SKY.Backdrop(cfg, spec, period=float(period) if period else None, w=int(ws["width"]), h=int(ws["height"]),
+    from engine import style as STYLE
+    st = STYLE.of(spec)
+    w, h = (int(st["width"]), int(st["height"])) if ws.get("style") in ("v2", "v3") else (int(ws["width"]), int(ws["height"]))
+    return SKY.Backdrop(cfg, spec, period=float(period) if period else None, w=w, h=h,   # alla risoluzione d'USCITA
                         soft=ws.get("style") in ("v2", "v3"))
 
 
@@ -120,7 +123,27 @@ def put_sky(fr, backdrop, t):
     m = (fr == KEY).all(-1)
     if m.any():
         fr = fr.copy()
-        fr[m] = backdrop.frame(t)[m]
+        sk = backdrop.frame(t)
+        if sk.shape[:2] != fr.shape[:2]:              # v3: il mondo è renderizzato più grande del video
+            from PIL import Image
+            sk = np.asarray(Image.fromarray(sk).resize((fr.shape[1], fr.shape[0]), Image.BILINEAR))
+        fr[m] = sk[m]
+    return fr
+
+
+def finish_frame(raw, spec, backdrop, t):
+    """Fotogramma finito della scena: cielo, filtri dello stile (denoise, glow, finitura v3) e di nuovo il cielo
+    pulito sopra, così i filtri non lo trasformano in fasce piene (il cielo resta una sfumatura continua)."""
+    ng = noglow_mask(raw, spec)
+    key = (raw == KEY).all(-1)
+    fr = style_glow(put_sky(raw, backdrop, t), spec, ng)
+    if backdrop is None or not backdrop.soft or not key.any():
+        return fr
+    if key.shape != fr.shape[:2]:
+        from PIL import Image
+        key = np.asarray(Image.fromarray(key.astype(np.uint8) * 255).resize((fr.shape[1], fr.shape[0]), Image.NEAREST)) > 127
+    sk = backdrop.frame(t)
+    fr = fr.copy(); fr[key] = sk[key]
     return fr
 
 
@@ -270,8 +293,7 @@ def render(spec: dict, out_dir: Path) -> Path:
         if fr is None:
             return
         ng = noglow_mask(fr, spec)
-        fr = put_sky(fr, backdrop, written / FPS)
-        fr = style_glow(fr, spec, ng)
+        fr = finish_frame(fr, spec, backdrop, written / FPS)
         if written == 0:
             ends["scene_first"] = fr.copy()
         ends["scene_last"] = fr.copy()

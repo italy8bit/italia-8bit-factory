@@ -59,12 +59,11 @@ def _hash(x, y, s):
     return (h ^ (h >> 16)) / 0xFFFFFFFF
 
 
-SKIES_V2 = {"giorno": [(0.00, "#336ba3"), (0.30, "#4994c6"), (0.62, "#7bbbdc"), (0.88, "#b8deef"), (1.00, "#fff6ec")]}
 
 
 def gradient(name: str, w=W, h=H, soft=False) -> np.ndarray:
     """Sfumatura a bande con passaggi in dithering Bayer (il colore cambia solo tra due bande vicine)."""
-    keys = SKIES_V2.get(name, SKIES[name]) if soft else SKIES[name]   # v2/v3: giorno più luminoso
+    keys = SKIES[name]   # colori originali (il giorno più chiaro era stato annullato dal titolare)
     y, x = np.mgrid[0:h, 0:w]
     v = y / (h - 1)
     img = np.zeros((h, w, 3), np.uint8)
@@ -128,6 +127,51 @@ def sky(name: str, t: float = 0.0, period: float = 8.0, w=W, h=H, soft=False) ->
             for dy, dx in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
                 if 0 <= yy + dy < h and 0 <= xx + dx < w and (on or (dy, dx) == (0, 0)):
                     img[yy + dy, xx + dx] = col
+    return img
+
+
+# ---------------------------------------------------------------- cielo continuo (stili v2 e v3)
+def _lerp_keys(keys, v):
+    """Colore continuo (float 0..255) lungo la verticale v (0 in alto, 1 all'orizzonte)."""
+    pos = np.array([k for k, _ in keys]); cols = np.array([hx(c) for _, c in keys], np.float32)
+    out = np.empty(v.shape + (3,), np.float32)
+    for c in range(3):
+        out[..., c] = np.interp(v, pos, cols[:, c])
+    return out
+
+
+def smooth_sky(name: str, t: float = 0.0, period: float = 8.0, w=W, h=H) -> np.ndarray:
+    """Cielo a sfumatura CONTINUA (niente fasce): stessi colori chiave del cielo originale, interpolati in modo
+    continuo, con un velo di dithering fine solo per non far vedere i gradini degli 8 bit. Dinamico: le fasce
+    respirano piano (periodo = loop del video) e il cielo si scalda in modo morbido attorno al sole."""
+    keys = SKIES[name]
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    v = y / (h - 1)
+    ph = 2 * np.pi * t / period
+    # respiro lento: la sfumatura sale e scende di pochi punti, con una leggera onda orizzontale
+    v = np.clip(v + 0.025 * np.sin(ph) + 0.012 * np.sin(2 * np.pi * x / w + ph) * (1 - v), 0, 1)
+    img = _lerp_keys(keys, v)
+    (cx, cy), r, (core, rim, glow) = BODIES[name]
+    cx, cy, r = cx * w / W, cy * h / H, r * w / W
+    d = np.hypot(x - cx, y - cy)
+    if name != "notte":                                   # alone del sole: luce morbida che si allarga e pulsa piano
+        k = (1 + 0.06 * np.sin(ph)) * (2.2 if name == "giorno" else 4.5)
+        a = np.exp(-((d / (r * k)) ** 2))[..., None] * (0.55 if name == "giorno" else 0.75)
+        img = img * (1 - a) + hx(glow).astype(np.float32) * a
+        a2 = np.exp(-((d / (r * 1.6)) ** 2))[..., None] * 0.8
+        img = img * (1 - a2) + hx(rim).astype(np.float32) * a2
+        img[d <= r] = hx(rim); img[d <= r - 2 * w / W] = hx(core)
+    else:                                                 # luna con alone freddo
+        a = np.exp(-((d / (r * 3.0)) ** 2))[..., None] * 0.45
+        img = img * (1 - a) + hx("#4994c6").astype(np.float32) * a
+    img = img + (BAYER[y.astype(int) % 4, x.astype(int) % 4] - 0.5)[..., None] * 3.0   # anti-gradini, invisibile
+    img = np.clip(img, 0, 255).astype(np.uint8)
+    if name == "notte":                                   # luna, crateri e stelle come nel cielo originale
+        st = sky(name, t, period, w, h, soft=True)
+        m = (np.hypot(x - cx, y - cy) <= r) | np.isin(st.reshape(-1, 3).view([("", np.uint8)] * 3).ravel(),
+            np.array([tuple(hx(c)) for c in ("#fff6ec", "#b8deef", "#7bbbdc")], dtype=[("", np.uint8)] * 3)).reshape(h, w)
+        m &= (y < h * 0.95)
+        img[m] = st[m]
     return img
 
 
@@ -320,7 +364,9 @@ class Backdrop:
             return self.subs[tl[-1][1]].frame(t)
         if (self.w, self.h) == (W, H):
             img = base(self.cfg["name"], t, self.period or 8.0)
-        else:                                       # altre risoluzioni (stile v2): ridisegnato in codice
+        elif self.soft:                             # stili v2/v3: sfumatura continua e dinamica
+            img = smooth_sky(self.cfg["name"], t, self.period or 8.0, self.w, self.h)
+        else:
             img = sky(self.cfg["name"], t, self.period or 8.0, self.w, self.h, self.soft)
         return self.clouds.draw(img, t) if self.clouds else img
 

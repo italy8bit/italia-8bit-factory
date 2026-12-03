@@ -479,3 +479,13 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   compressore, stanza piccola, loudnorm -16 LUFS) -> `output/voce_lupo/*.m4a`, `check` (trascrizioni Whisper).
 - Visto: exaggeration 1,3 ("teatrale") non è stabile (inventa parole, a volte 40 s di audio): scartato. 0,6-0,9 va bene.
   Whisper in inglese sente male le parole italiane ("Capisci" -> "Kapishu"): è normale, non è un errore della voce.
+
+## Cielo continuo e dinamico (stili v2 e v3, 3/12)
+- Problema: il cielo a fasce dithering (tavolozza limitata) veniva appiattito dal denoise (v2) e dalla palette/grade
+  della finitura v3 -> "rettangoli" pieni e aspetto bruciato. Il "giorno" più chiaro (SKIES_V2) era stato annullato: tolto.
+- Ora `engine/gfx/sky.py` `smooth_sky()`: stessi colori chiave originali (`SKIES`) interpolati in continuo, dithering
+  di +-1,5 livelli solo anti-gradini, sfumatura che "respira" (periodo = loop, 0 pixel di differenza tra 0 e 8 s),
+  alone morbido del sole/luna; stelle e luna come prima. Nuvole originali a 3 livelli (1/2/3 px/s).
+- `engine/world_video.py` `finish_frame()`: cielo + filtri dello stile, poi il cielo pulito viene rimesso SOPRA dove c'era
+  il colore chiave (maschera ridotta NEAREST per v3), così i filtri non lo toccano. Usato da render, `tests/still_world.py`
+  e `tools/landscape_light.py` (ora con stile: `python3 -m tools.landscape_light porto v3`).

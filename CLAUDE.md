@@ -157,7 +157,7 @@ Dettagli completi, prove e numeri: `docs/NOTE_TECNICHE.md` (leggere SOLO la sezi
 | Set balcone | `world/places/balcone.js`, `videos/balcone_v2.json`, `tools/set_sheet.py` |
 | Glow, denoise, palette, profondità, golden hour | `engine/gfx/glow.py`, `denoise.py`, `grade.py`, `tools/*_test.py` |
 | Luce fisica per orario, interni | `styles/lights.json`, `world/lib/lighting.js`, `tools/light_times*.py` |
-| Paesaggi: campagna toscana, porticciolo ligure | `world/places/campagna.js`, `porto.js`, `world/lib/landscape.js`, `tools/landscape_light.py` |
+| Paesaggi: campagna toscana, porticciolo ligure; cielo continuo v2/v3 | `world/places/campagna.js`, `porto.js`, `world/lib/landscape.js`, `tools/landscape_light.py` |
 | Storyboard | `tools/storyboard*.py` |
 
 ### Da fare (aperto)
