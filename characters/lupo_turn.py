@@ -55,7 +55,7 @@ def head_turn(F, x, y, k, e, th):
     # basette lato vicino: dalle guance (davanti) alla nuca (profilo); lato lontano: si accorciano dietro il muso
     an = [lerp(a0, a1, t) for a0, a1 in zip((184, 164, 144), (172, 150, 128))]
     ln = [lerp(l0, l1, t) * k for l0, l1 in zip((7.5, 9, 7.5), (6.5, 8, 6))]
-    ch = B.spikes(F, x, y, rx * k, 21 * k, an, ln, hw=lerp(10, 11, t), curl=lerp(-18, -16, t), mirror=False)
+    ch = B.spikes(F, x, y, rx * k, 21 * k, an, ln, hw=lerp(10, 11, t), curl=lerp(18, -16, t), mirror=False)   # lato sinistro dello schermo: curva specchiata
     cheek = B.spikes(F, x, y, rx * k, 21 * k, [118, 138], [6.5 * k * t, 7.5 * k * t], hw=10, curl=18, mirror=False) \
         if t > 0.3 else np.zeros_like(sk)
     lf = max(0.0, 1 - t * 1.6)
