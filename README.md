@@ -69,3 +69,8 @@ python3 -m characters.lupo2_sheets   # crea output/lupo_v2/ (3 secondi)
 ```
 `00_confronto_v1_v2.png`, `01_model_sheet_v2.png` (fronte, profilo, retro), `02_posa_eroe_v2.png` (9:16),
 `03_espressioni_v2.png` (9 espressioni con gesti), `04_palette_v2.png` (6 prove di colore).
+
+## Lupo base v1 e scheletro 2D
+- Base approvata: `characters/base/lupo_base_v1.py`, immagine `reference/lupo_base/lupo_base_v1_3viste.png`.
+- Scheletro 2D: `characters/rig.py`; foglio `python3 -m characters.rig_sheet` -> `output/lupo_base/01_scheletro.png`;
+  test `python3 -m tests.test_rig`.

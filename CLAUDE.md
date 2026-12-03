@@ -130,6 +130,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - **BASE UFFICIALE = Lupo base v1** (approvato): `characters/base/lupo_base_v1.py` (copia fissa di `lupo2.py` rev. 6, non
   modificare) e immagine `reference/lupo_base/lupo_base_v1_3viste.png` (palette `notte`, occhi `verde`).
   Tutto il lavoro di movimento parte da qui. Il lupo v1 (`characters/lupo.py`) è superato: non usarlo più.
+- **Animazione, fase 1 = SCHELETRO 2D** (`characters/rig.py`): giunti di riposo presi dai punti reali del disegno base
+  (spalla/gomito/polso da `arm_chain`, tubi delle gambe, centro testa, perni orecchie, curva della coda), ossa con gerarchia
+  e limiti (gradi, piano dell'immagine), lati ANATOMICI (`_l` = sinistra del lupo: davanti sta a destra dello schermo;
+  di profilo si vede il lato destro). Viste `front` (27 ossa, 25 mobili), `side` (20), `back` (= front specchiato,
+  stessa posa). `solve(vista, posa)` = cinematica diretta, `clamp()` = limiti, `world()` = coordinate schermo.
+  Foglio: `python3 -m characters.rig_sheet` -> `output/lupo_base/01_scheletro.png`.
+  Test: `python3 -m tests.test_rig` (lupo base identico all'immagine approvata, giunti = disegno, FK, simmetria).
+  Prossimo passo (fase 2): disegnare le parti DALLE ossa (posa di riposo = immagine approvata, 0 pixel diversi).
 - `characters/lupo.py`: il lupo parte per parte (funzioni separate: `head_front`, `head_side`, `ear_front`,
   `eye_front`, `brow_front`, `mouth_front`, `hand`, `foot_*`, `tail`, `body_front`, `body_side`).
   Unità k=1: testa 40 px, altezza 3,5 teste (cranio a 140 px dal suolo). k più grande = stesse forme ridisegnate
