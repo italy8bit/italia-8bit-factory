@@ -127,10 +127,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
 
 ## MASCOTTE LUPO (scheda modulare per il 3D)
-- **BASE UFFICIALE = Lupo base v1** (approvato): `characters/base/lupo_base_v1.py` (copia fissa di `lupo2.py` rev. 6, non
-  modificare) e immagine `reference/lupo_base/lupo_base_v1_3viste.png` (palette `notte`, occhi `verde`).
-  Tutto il lavoro di movimento parte da qui. Il lupo v1 (`characters/lupo.py`) è superato: non usarlo più.
-- **Animazione, fase 1 = SCHELETRO 2D** (`characters/rig.py`): giunti di riposo presi dai punti reali del disegno base
+- **BASE UFFICIALE = Lupo base v2** (approvato, proporzioni decise dal titolare): riferimento
+  `reference/lupo_base/lupo_base_v2_riferimento.jpg`, ricostruito in codice in `characters/base/lupo_base_v2.py`
+  (copia fissa di `characters/lupo3.py`, non modificare) e immagine `reference/lupo_base/lupo_base_v2_3viste.png`
+  (palette `notte`, occhi `verde`). Rispetto alla v1: testa liscia senza ciuffo, 3 basette per lato verso l'esterno,
+  guance piene, mento liscio, piedi blu con 3 unghie (niente crema), zampette con cuscinetti (palmo davanti, dorso
+  dietro), di profilo la zampa sta davanti al petto, coda con punta crema a zig-zag, ciuffi sulla nuca.
+  Confronto: `output/lupo_base/00_riferimento_vs_codice.png`. La v1 (`lupo_base_v1.py`) resta solo come storico.
+- **Animazione, fase 1 = SCHELETRO 2D** (`characters/rig.py`, sul Lupo base v2): giunti di riposo presi dai punti reali del disegno base
   (spalla/gomito/polso da `arm_chain`, tubi delle gambe, centro testa, perni orecchie, curva della coda), ossa con gerarchia
   e limiti (gradi, piano dell'immagine), lati ANATOMICI (`_l` = sinistra del lupo: davanti sta a destra dello schermo;
   di profilo si vede il lato destro). Viste `front` (27 ossa, 25 mobili), `side` (20), `back` (= front specchiato,

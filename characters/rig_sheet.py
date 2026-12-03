@@ -1,4 +1,4 @@
-"""Foglio dello SCHELETRO 2D sul Lupo base v1 (3 viste): ossa colorate per gruppo, giunti, archi di movimento.
+"""Foglio dello SCHELETRO 2D sul Lupo base v2 (3 viste): ossa colorate per gruppo, giunti, archi di movimento.
 Uso: python3 -m characters.rig_sheet -> output/lupo_base/01_scheletro.png"""
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 
 from characters import rig
-from characters.base import lupo_base_v1 as B
+from characters.base import lupo_base_v2 as B
 from engine.gfx import draw as D
 
 OUT = "output/lupo_base"
@@ -89,7 +89,7 @@ def main():
             grp = next((b.group for b in bl if b.b == j or b.a == j), "centro")
             _disc(rgb, Jw[j], 1.6, (255, 255, 255) if j != "root" else (150, 140, 120), ring=INK)
     # legenda
-    D.text(rgb, 6, 4, "LUPO BASE v1 - SCHELETRO 2D", (40, 32, 28), font="serif", outline=None, shadow=False)
+    D.text(rgb, 6, 4, "LUPO BASE v2 - SCHELETRO 2D", (40, 32, 28), font="serif", outline=None, shadow=False)
     x = 6
     for name, c in (("CENTRO", COL["centro"]), ("TESTA", COL["testa"]), ("BRACCIA", COL["braccio"]),
                     ("GAMBE", COL["gamba"]), ("CODA", COL["coda"])):

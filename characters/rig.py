@@ -1,7 +1,7 @@
-"""SCHELETRO 2D del Lupo base v1 (fase 1 dell'animazione).
+"""SCHELETRO 2D del Lupo base v2 (fase 1 dell'animazione).
 
 Le articolazioni NON sono stimate: sono i punti che il disegno approvato usa davvero
-(characters/base/lupo_base_v1.py: spalla SH, braccio UA, avambraccio FA, tubi delle gambe, centro della testa,
+(characters/base/lupo_base_v2.py: spalla SH, braccio UA, avambraccio FA, tubi delle gambe, centro della testa,
 collo/foulard, perno delle orecchie, curva della coda). Così quando le parti verranno disegnate dalle ossa,
 la posa di riposo darà esattamente il lupo approvato.
 
@@ -27,7 +27,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from characters.base import lupo_base_v1 as B
+from characters.base import lupo_base_v2 as B
 
 
 @dataclass
@@ -95,7 +95,7 @@ def rest_joints(view="front"):
     J["head"] = (1.0, float(B.HEAD_Y))
     J["snout"] = (1 + 34 * B.HS, B.HEAD_Y + 1.5 * B.HS)
     J["shoulder_r"] = (2.0, -73.0)
-    J["paw_r"] = (2.0, -73.0)                       # di scorcio: lunghezza zero in questa vista
+    J["paw_r"] = (12.0, -62.0)                      # di scorcio: zampetta davanti al petto
     for sd, (hx, kx, ax, tx) in (("r", (-2, 1, 0, 22)), ("l", (3, 5, 4, 24))):
         J[f"hip_{sd}"] = (float(hx), -34.0)
         J[f"knee_{sd}"] = (float(kx), -20.0)

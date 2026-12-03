@@ -1,4 +1,4 @@
-"""Test dello scheletro 2D del Lupo base v1.
+"""Test dello scheletro 2D del Lupo base v2.
 1) il disegno del lupo base è ancora identico all'immagine approvata (pixel per pixel);
 2) i giunti di riposo coincidono con i punti che il disegno usa (spalla, gomito, polso, testa, coda);
 3) cinematica diretta: posa vuota = riposo, le ossa non si allungano, i figli seguono il genitore;
@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 from characters import rig
-from characters.base import lupo_base_v1 as B
+from characters.base import lupo_base_v2 as B
 
 
 def check(cond, msg):
@@ -21,7 +21,7 @@ def check(cond, msg):
 def main():
     ok = True
     # 1) immagine approvata
-    ref = np.array(Image.open("reference/lupo_base/lupo_base_v1_3viste.png").convert("RGB"))[::4, ::4]
+    ref = np.array(Image.open("reference/lupo_base/lupo_base_v2_3viste.png").convert("RGB"))[::4, ::4]
     F = B.Fig(480, 250, B.palette("notte", eyes="verde"))
     B.body_front(F, 96, 238, 1.2)
     B.body_side(F, 250, 238, 1.2)
