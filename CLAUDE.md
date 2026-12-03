@@ -13,7 +13,9 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 - Niente testo dentro le scene: HUD, banner, firma e sottotitoli sono un livello grafico separato.
 - Zone sicure: 15% in alto (y < 72 nativi) e 20% in basso (y > 384 nativi) libere da cose importanti.
 - **Mascotte lupo 8BIT ITALY in OGNI video** (gancio, chiusura/loop e come guida nel mezzo), sempre il modello
-  `world/lib/wolfsdf.js` fedele alle schede `reference/lupo/`. Regole complete: `docs/master/MASTER_PROJECT_INSTRUCTIONS_v6.md`, sezione 3G.
+  `world/lib/wolfsdf.js` fedele alle schede `reference/lupo/`. Regole complete: `docs/master/MASTER_PROJECT_INSTRUCTIONS_v7.md`, sezione 3G.
+- **Prompt master attuale: v7** (`docs/master/MASTER_PROJECT_INSTRUCTIONS_v7.md`): stili v1/v2/v3, luce fisica per orario,
+  cieli, libreria di texture, HOW IT WORKS, set fisso del balcone (sezione 13). Le v4-v6 restano per confronto.
 
 ## Stack
 - Python 3 + numpy + Pillow + ffmpeg. Nessun'altra dipendenza.
