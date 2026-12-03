@@ -176,6 +176,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   ad arco vicino al corpo passando per la posa `ARC`, poi avambraccio che oscilla),
   parlato (bocca smirk/o/laugh ogni 3 fotogrammi da `TALK_SEQ`, testa che dondola, senza audio), respiro e ciglia.
   Tempi come costanti in testa al file. -> `output/lupo_base/10_saluto_porto_<ora>.mp4` (circa 50 s di calcolo).
+- **Saluto 5 s** (`characters/lupo_saluto_5s.py [giorno|tramonto]`): lupo K=1.3 di fronte al centro del molo (porto v3),
+  respira, saluta con la zampa ad arco, parla, abbassa la zampa -> `output/lupo_base/11_saluto_5s_<ora>.mp4`.
 - **PROSSIMI PASSI (lupo)**: voce vera + bocca a tempo delle parole (prove voce nel branch affectionate-hamilton),
   sfondo che si muove (mondo 3D) al posto dell'immagine ferma, versione tramonto della scena, corsa/salto,
   camminata vista di fronte, infine modello 3D low poly.

@@ -10,7 +10,7 @@ git fetch origin claude/magical-heisenberg-tsoctj
 git checkout FETCH_HEAD -- characters/LUPO_V2.md characters/base characters/rig.py characters/rig_sheet.py \
   characters/lupo3.py characters/lupo_pose.py characters/lupo_kit.py characters/lupo_idle.py characters/lupo_walk.py \
   characters/lupo_luce.py characters/lupo_34.py characters/lupo_turn.py characters/lupo_scena_porto.py \
-  characters/lupo_scena_saluto.py tests/test_rig.py reference/lupo_base reference/sfondi/porto_v3_estate_giorno.png \
+  characters/lupo_scena_saluto.py characters/lupo_saluto_5s.py tests/test_rig.py reference/lupo_base reference/sfondi/porto_v3_estate_giorno.png \
   reference/sfondi/porto_v3_estate_tramonto.png
 python3 -m tests.test_rig      # deve dire TUTTO OK
 ```
@@ -29,6 +29,7 @@ Serve anche `engine/` (px, gfx/draw, video), già presente in tutti i branch del
 | Vista 3/4 e bocche | `characters/lupo_34.py` | `08_tre_quarti.png` |
 | Giro continuo profilo -> davanti | `characters/lupo_turn.py` | `09_giro.png` |
 | Scena completa al porto | `characters/lupo_scena_saluto.py` | `10_saluto_porto_giorno.mp4` |
+| Saluto 5 s (stile v3) | `characters/lupo_saluto_5s.py` | `11_saluto_5s_giorno.mp4` |
 
 ## Come si usa in un video
 ```python
