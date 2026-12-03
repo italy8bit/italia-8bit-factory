@@ -507,3 +507,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   median cut e si applica con dithering solo tra colori vicini), `spec.ao` (AO in spazio schermo nel post-filtro,
   12 campioni sulla profondità), `world3d.shadowWide` nel balcone (ombre del sole su tutta la città, mappa 4096).
   Lupo schiarito e scaldato, glow solo sullo sfondo (case/cupola), grade oro/blu.
+- PROVE LUCE in cucina col lupo (solo test): `python3 -m tools.kitchen_test` -> `output/cucina_luci.png`
+  (1 v2 attuale, 2 v2 + luci: sole radente forte, cielo/riempimento deboli, ombre morbide, AO; 3 pipeline "chat" +
+  luci: 540x960, palette dall'immagine + colori del lupo, grade oro/blu, glow). Luce in `LIGHT` dentro lo script.
