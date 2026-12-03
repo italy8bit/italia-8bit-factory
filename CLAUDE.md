@@ -156,6 +156,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Piede su un percorso (appoggio a terra / volo con alzata), ginocchio con cinematica inversa a 2 ossa, anca bassa
   (gamba tesa solo a passo aperto) + molleggio 0-2 px interi, braccia opposte alle gambe, gamba e braccio lontani
   più scuri (bias -0.4 / -0.16), cenno della testa (±4° sul collo, in ritardo sul molleggio), terreno a trattini alla velocità del piede -> `output/lupo_base/05_camminata.mp4`.
+- **Prova di scena** (`characters/lupo_scena_porto.py [giorno|tramonto]`): sfondo `reference/sfondi/porto_v3_estate_*.png`
+  (dal branch affectionate-hamilton, porto stile v3 estate senza lupo, 1080x1920 = 360x640 x3). Il lupo (K=1) entra
+  camminando, frena (`frame(i, amp=...)`, amp 1->0), si ferma e respira; disegnato sulla sua tela e incollato a pixel
+  interi + ombra fredda sotto i piedi. -> `output/lupo_base/06_scena_porto_<ora>.mp4` (8 s).
 - `characters/lupo.py`: il lupo parte per parte (funzioni separate: `head_front`, `head_side`, `ear_front`,
   `eye_front`, `brow_front`, `mouth_front`, `hand`, `foot_*`, `tail`, `body_front`, `body_side`).
   Unità k=1: testa 40 px, altezza 3,5 teste (cranio a 140 px dal suolo). k più grande = stesse forme ridisegnate

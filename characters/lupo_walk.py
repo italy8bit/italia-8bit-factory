@@ -47,8 +47,9 @@ def ik(hip, ank, l1, l2):
     return knee, (knee[0] + ux / n * l2, knee[1] + uy / n * l2)
 
 
-def leg(F, hip, ph, near):
+def leg(F, hip, ph, near, amp=1.0):
     fx, lift = foot_path(ph)
+    fx, lift = fx * amp, lift * amp
     ank = (hip[0] + fx * K, G - 9 * K - lift * K)
     knee, ank = ik(hip, ank, L1 * K, L2 * K)
     r = (12, 10, 9) if near else (10.5, 9, 8.5)
@@ -80,43 +81,45 @@ def arm(F, S, ang, near):
     B.layer(F, m, [(None, "fur")], blur=5 * K, bias=0.04 if near else -0.16, joins=[(S[0], S[1], 7 * K)] if near else ())
 
 
-def frame(i):
+def frame(i, amp=1.0, breath=0, expr="sicuro", F=None, ground=True):
+    """amp = ampiezza del passo (1 = camminata, 0 = fermo in piedi); breath = px di respiro (busto in su)."""
     t = (i % N) / N
-    F = B.Fig(W, H, P)
+    F = F or B.Fig(W, H, P)
     # terreno: trattini che scorrono con il piede a terra
     v = 4 * A * K                                   # spostamento per loop
     per = v / 2
-    for j in range(11):
+    for j in range(11 if ground else 0):
         x0 = (j * per - v * t) % (per * 11) - per
         F.rgb[G + 3:G + 5, int(round(x0)):max(0, int(round(x0 + per * 0.5)))] = (196, 178, 146)
-    F.rgb[G, :] = (190, 174, 144)
+    if ground:
+        F.rgb[G, :] = (190, 174, 144)
     # anca: altezza dal piede in appoggio (molleggio), arrotondata a pixel interi
     ph_n, ph_f = t, t + 0.5
-    h = math.sqrt(25.0 ** 2 - A * A)                # anca bassa: gamba tesa solo a passo aperto
-    yo = int(round(25 * K - h * K)) - int(round(1 - math.cos(4 * math.pi * t)))   # + molleggio 0..2 px
+    h = math.sqrt(25.0 ** 2 - (A * amp) ** 2)                # anca bassa: gamba tesa solo a passo aperto
+    yo = int(round(25 * K - h * K)) - int(round(amp * (1 - math.cos(4 * math.pi * t)))) - breath   # + molleggio 0..2 px
     hip = (X - 1 * K, G - 34 * K + yo)
-    swing = 28 * math.sin(2 * math.pi * t)          # braccio vicino opposto alla gamba vicina
+    swing = 28 * amp * math.sin(2 * math.pi * t)          # braccio vicino opposto alla gamba vicina
     # coda (dondola con il passo)
     tp = [(X - 10 * K, G - 38 * K + yo), (X - 42 * K, G - 26 * K + yo), (X - 56 * K, G - 58 * K + yo), (X - 32 * K, G - 80 * K + yo)]
-    ta = math.radians(5 * math.sin(4 * math.pi * t + 1.0))
+    ta = math.radians((2 + 3 * amp) * math.sin(4 * math.pi * t + 1.0))
     cx, cy = tp[0]
     tp = [(cx + (px - cx) * math.cos(ta) - (py - cy) * math.sin(ta), cy + (px - cx) * math.sin(ta) + (py - cy) * math.cos(ta))
           for px, py in tp]
     B.tail(F, tp, K)
     S = (X + 2 * K, G - 73 * K + yo)
     arm(F, (S[0] - 3 * K, S[1]), swing, near=False)
-    leg(F, (hip[0] + 4 * K, hip[1]), ph_f, near=False)
+    leg(F, (hip[0] + 4 * K, hip[1] + breath), ph_f, near=False, amp=amp)
     # busto + pancia (senza gamba vicina)
     m = B.oval(F, X, G - 62 * K + yo, 15 * K, 20 * K) | B.oval(F, X + 4 * K, G - 46 * K + yo, 17.5 * K, 16.5 * K)
     m |= B.oval(F, X + 1 * K, G - 75 * K + yo, 13 * K, 9 * K) | B.oval(F, X, G - 34 * K + yo, 13 * K, 7 * K)
     m = B._blur(B._blur(m.astype(np.float32), 3 * K), 3 * K) > 0.44
     cream = B.oval(F, X + 15.5 * K, G - 48 * K + yo, 9.5 * K, 20 * K) & m
     B.layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * K)
-    leg(F, hip, ph_n, near=True)
+    leg(F, (hip[0], hip[1] + breath), ph_n, near=True, amp=amp)
     # cenno della testa: si abbassa appena dopo l'appoggio del piede (in ritardo sul molleggio), ruotata sul collo
-    nod = 4 * math.cos(4 * math.pi * (t - 0.06))
+    nod = 4 * amp * math.cos(4 * math.pi * (t - 0.06))
     with rotated(F, X + 1 * K, G + (B.NECK_Y + 2) * K + yo, nod):
-        B.head_side(F, X + 1 * K, G + B.HEAD_Y * K + yo, K * B.HS, B.EXPR["sicuro"])
+        B.head_side(F, X + 1 * K, G + B.HEAD_Y * K + yo, K * B.HS, B.EXPR[expr] if isinstance(expr, str) else expr)
     yb = G + (B.NECK_Y + 2) * K + yo
     band = B.poly(F, [(X - 12 * K, yb - 5 * K), (X + 13 * K, yb - 3 * K), (X + 16 * K, yb + 1 * K),
                       (X + 15 * K, yb + 6 * K), (X + 18 * K, yb + 17 * K), (X + 10 * K, yb + 7 * K), (X - 12 * K, yb + 1 * K)])
