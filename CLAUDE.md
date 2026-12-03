@@ -510,3 +510,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - PROVE LUCE in cucina col lupo (solo test): `python3 -m tools.kitchen_test` -> `output/cucina_luci.png`
   (1 v2 attuale, 2 v2 + luci: sole radente forte, cielo/riempimento deboli, ombre morbide, AO; 3 pipeline "chat" +
   luci: 540x960, palette dall'immagine + colori del lupo, grade oro/blu, glow). Luce in `LIGHT` dentro lo script.
+- STORYBOARD con luci migliorate e HOW IT WORKS 3D aggiornato: `python3 -m tools.storyboard_lit v2|chat` ->
+  `output/coffee_storyboard_v2_luci.png` e `coffee_storyboard_chat_luci.png` (20 riquadri; 5 della moka 3D: solida,
+  traslucida, aperta in pausa con etichette, funzionamento, di nuovo solida). Nota: sul balcone il muso del lupo resta
+  in ombra (la luce `LIGHT` è pensata per la cucina); a talk 0:17 le braccia spariscono perché le mani afferrano la moka
+  ancora sullo scaffale dietro di lui (regia del parlato da sistemare, non toccata).
