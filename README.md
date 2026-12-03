@@ -79,3 +79,7 @@ Schede di riferimento in `reference/lupo/`, modello in codice in `world/lib/wolf
 ```bash
 python3 -m tests.wolf_sheet     # output/lupo_tpose.png (fronte, profilo, retro) e output/lupo_pose.png (posa di prova)
 ```
+
+## Documentazione
+- `CLAUDE.md`: regole, decisioni e indice (corto, letto a ogni sessione).
+- `docs/NOTE_TECNICHE.md`: tutti i dettagli tecnici e le prove, sezione per sezione.
