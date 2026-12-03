@@ -205,10 +205,27 @@ def sfx(kind: str, seed: int = 0) -> np.ndarray:
         n = noise(d, seed + 3)
         n = n - onepole(n, 1500)
         return n * np.sin(np.linspace(0, np.pi, len(n))) * 0.45
+    if kind == "blip":                                    # "voce" del lupo: sillaba chiptune
+        d = 0.075
+        f = [523.0, 587.0, 659.0, 784.0, 880.0][seed % 5]
+        s = square(np.linspace(f * 1.06, f * 0.94, int(d * SR)), d, 0.25)
+        return s * env(len(s), 0.002, 0.06, 0.2, 0.01) * 0.32
+    if kind == "step":                                    # passo morbido
+        d = 0.05
+        s = triangle(np.linspace(220, 120, int(d * SR)), d) + 0.3 * onepole(noise(d, seed), 1200)
+        return s * env(len(s), 0.001, 0.045, 0.0, 0.004) * 0.35
+    if kind == "hop":                                     # salto: glissando che sale
+        d = 0.16
+        s = square(np.linspace(330, 990, int(d * SR)), d, 0.5)
+        return s * env(len(s), 0.002, 0.14, 0.0, 0.01) * 0.25
     return np.zeros(1)
 
 
 CUE_SOUNDS = {
+    "voice": [("blip", 0.0)],
+    "step": [("step", 0.0)],
+    "hop": [("hop", 0.0), ("swish", 0.0)],
+    "bubble": [("pop", 0.0)],
     "banner": [("swish", 0.0), ("pop", 0.25)],
     "badge": [("pop", 0.0), ("ping", 0.08)],
     "callout": [("click", 0.0), ("tick", 0.25)],

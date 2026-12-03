@@ -11,7 +11,7 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 - Lo stile segue la "Code Render Spec" (sezione 3 del prompt master). Il MASTER VISUAL PROMPT non si modifica.
 - Niente testo dentro le scene: HUD, banner, firma e sottotitoli sono un livello grafico separato.
 - Zone sicure: 15% in alto (y < 72 nativi) e 20% in basso (y > 384 nativi) libere da cose importanti.
-- Niente mascotte lupo, salvo richiesta esplicita.
+- Il LUPO è la mascotte (richiesto dall'utente): sprite 2D pixel art disegnato in codice (`engine/wolf.py`).
 
 ## Stack
 - Python 3 + numpy + Pillow + ffmpeg. Nessun'altra dipendenza.
@@ -125,3 +125,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Fase 3: luoghi `colosseo` (anche `time: "notte"`), `milano`, `trecime` in `world/places/`; camera a chiavi con
   `world/lib/cam.js` (Catmull-Rom, focale in mm, lieve "a mano"); folle a blocchi e piccioni in `world/lib/people.js`.
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
+
+## LUPO (mascotte) dentro il mondo 3D
+- `engine/wolf.py`: lupo grigio con fazzoletto tricolore, disegnato in codice a ogni fotogramma (`sprite(view, pose, k)`),
+  viste `side` (profilo, guarda a destra) e `front`; pose a numeri (piedi, braccia, saluto, bocca, battito, occhiolino, coda).
+  `k` = grandezza: le forme si RIDISEGNANO più grandi (contorni sempre di 1 pixel, niente ingrandimenti). Tinte piatte
+  (niente dithering sul personaggio), colori riportati alla palette a 64 colori del 3D, controluce caldo sul lato del sole.
+- Ibrido "sprite 2D + mondo 3D": il 3D si renderizza, poi il lupo si incolla sopra in Python (`composite`, `shadow`).
+  Nella carrellata la velocità dei piedi viene dalla prospettiva (px per metro alla distanza del lupo): niente "pattinaggio".
+- Demo 5 s: `python3 -m tests.lupo_demo` -> `output/lupo_demo.mp4`, `_contact.png`, `_frame0.png`, `output/lupo_scheda.png`.
+- Suoni nuovi in `synth.sfx`: `blip` (voce chiptune, una per sillaba), `step`, `hop`; cue `voice`, `step`, `hop`, `bubble`.
+- `colosseo.js` accetta `spec.hand` e `spec.camLinear` (camera a chiavi per fotogramma, senza "a mano").

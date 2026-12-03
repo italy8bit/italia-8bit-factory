@@ -51,3 +51,8 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
   `python3 -m tests.lookdev3d B` crea `output/lookdev_ABC.png` e `output/lookdev_B.mp4`.
 - Fase 3 (tre inquadrature di prova): fatta. `python3 -m tests.phase3` crea `output/shot_colosseo_tramonto.mp4`,
   `output/shot_milano_notte.mp4`, `output/shot_trecime_alba.mp4` e i fogli di contatto.
+
+## Nuovo: il LUPO, la mascotte (demo di 5 secondi)
+Il lupo è disegnato in pixel art direttamente in codice e cammina dentro il mondo 3D.
+`python3 -m tests.lupo_demo` crea `output/lupo_demo.mp4` (il lupo passeggia davanti al Colosseo, si gira,
+saluta e dice "CIAO! Welcome to Rome!") e `output/lupo_scheda.png` (scheda del personaggio con le pose).

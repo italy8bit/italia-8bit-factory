@@ -149,7 +149,7 @@ export async function create(spec, { THREE, W, H }) {
     post: { fogColor: night ? [0.08, 0.12, 0.3] : [1.0, 0.78, 0.55], fogNear: 60, fogFar: 500, fogSteps: 4,
             fogMax: night ? 0.5 : 0.55, sat: 1.2, ditherBias: 0.55, dither: 1.0 },
     update(t) {
-      applyCamera(camera, keys, t);
+      applyCamera(camera, keys, t, { hand: spec.hand, linear: spec.camLinear });
       for (const [i, w] of people.entries()) {
         const [x0, z, dir, ph] = w.userData.path;
         w.position.set(x0 + dir * t * 1.3, 0, z); w.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
