@@ -163,6 +163,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - **Luce di scena** (`characters/lupo_luce.py`): palette `giorno` (aggiunta a runtime, il file base non cambia) e
   `grade(rgb, alpha, luce)` = colore della luce (moltiplica) + bordo di sole 1-2 px sul lato del sole. Luci come dati
   in `LUCI` (giorno, tramonto, notte). Usata da `lupo_scena_porto.py`. Confronto: `output/lupo_base/07_luce_scena.png`.
+- **Vista di 3/4 e bocca che parla** (`characters/lupo_34.py`): `head_34(F,x,y,k,e,talk)` e `body_34(...)` (muso a
+  destra, braccio vicino davanti, lontano dietro e più scuro); il lato lontano della faccia è ridisegnato stretto con
+  `squash()`. Bocca: `talk` 0/1/2 (chiusa, mezza, aperta); davanti `TALK_FRONT` = smirk/o/laugh.
+  Foglio `output/lupo_base/08_tre_quarti.png` (profilo, 3/4, davanti + bocche).
 - `characters/lupo.py`: il lupo parte per parte (funzioni separate: `head_front`, `head_side`, `ear_front`,
   `eye_front`, `brow_front`, `mouth_front`, `hand`, `foot_*`, `tail`, `body_front`, `body_side`).
   Unità k=1: testa 40 px, altezza 3,5 teste (cranio a 140 px dal suolo). k più grande = stesse forme ridisegnate
