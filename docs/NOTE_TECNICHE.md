@@ -465,3 +465,17 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   con lupo, mezza figura; colonne: alba, giorno, tramonto, notte) e `output/luce_<set>_<cielo>_<senza|lupo>.png` (1080x1920).
 - Visto nei fogli: al tramonto il sole è in controluce (front negativo) e il lupo diventa quasi nero; all'alba e al
   tramonto il mare del porto è molto scuro (l'acqua prende solo la luce del cielo). Da decidere col titolare.
+
+### Voce del lupo con carattere (`tools/wolf_voice.py`, 3/12)
+- Identità e regole di recitazione: `docs/lupo_voce.md`. Copione di prova: `audio/voice/moka_breve/script.json`
+  (6 battute dello storyboard breve `docs/scripts/moka_breve_v3.md`).
+- Ambienti fuori dal progetto (si rifanno con uv se il contenitore è nuovo): `/home/user/voci/.venv` (kokoro, misaki[en],
+  soundfile, modello spaCy en_core_web_sm dalla pagina github di spacy-models) e `/home/user/voci/.cb` (chatterbox-tts,
+  faster-whisper, stesso modello spaCy) + `apt-get install espeak-ng`. Chatterbox: la filigrana "perth" manca, si usa
+  quella vuota (`DummyWatermarker`).
+- Passi: `kokoro` (voce base + campione `ref_nicola.wav`), `chatter` (Chatterbox clona il timbro, `exaggeration` =
+  recitazione; 3 tentativi per frase, Whisper sceglie il più fedele; scarta i tentativi troppo lunghi), `fx` (catena
+  "boss" ffmpeg: rubberband -2/-3,5 semitoni con formanti, petto 150 Hz, presenza 2,6 kHz, raspa asoftclip,
+  compressore, stanza piccola, loudnorm -16 LUFS) -> `output/voce_lupo/*.m4a`, `check` (trascrizioni Whisper).
+- Visto: exaggeration 1,3 ("teatrale") non è stabile (inventa parole, a volte 40 s di audio): scartato. 0,6-0,9 va bene.
+  Whisper in inglese sente male le parole italiane ("Capisci" -> "Kapishu"): è normale, non è un errore della voce.

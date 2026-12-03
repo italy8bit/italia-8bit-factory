@@ -12,6 +12,8 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
   (unica eccezione, voluta dal titolare in v5: la frase sul lupo ora lo richiede sempre).
 - Niente testo dentro le scene: HUD, banner, firma e sottotitoli sono un livello grafico separato.
 - Zone sicure: 15% in alto (y < 72 nativi) e 20% in basso (y > 384 nativi) libere da cose importanti.
+- **Durata: SEMPRE sotto i 60 secondi** (vale per tutti i video, anche parlati; si sfora solo se lo chiede il titolare).
+- **Voce e carattere del lupo**: `docs/lupo_voce.md` (boss di quartiere, voce bassa con raspa, pause prima della battuta).
 - **Mascotte lupo 8BIT ITALY in OGNI video** (gancio, chiusura/loop e come guida nel mezzo), sempre il modello
   `world/lib/wolfsdf.js` fedele alle schede `reference/lupo/`. Regole complete: `docs/master/MASTER_PROJECT_INSTRUCTIONS_v7.md`, sezione 3G.
 - **Prompt master attuale: v7** (`docs/master/MASTER_PROJECT_INSTRUCTIONS_v7.md`): stili v1/v2/v3, luce fisica per orario,
