@@ -89,7 +89,7 @@ export async function create(spec, { W, H }) {
     if (i % 2 === 0) put(new THREE.IcosahedronGeometry(0.045, 0), i % 4 ? flowerP : flowerR, 0.6 + i * 0.125, 1.15, RZ - 0.1, scene, false);
   }
   // muro di casa a sinistra con portafinestra, persiane, lanterna, edera
-  putW(new THREE.BoxGeometry(0.3, 3.4, 3.0), M.intonaco_ocra, -2.45, 1.7, 0.1);
+  putW(new THREE.BoxGeometry(0.3, 3.4, 3.0), M.intonaco_ocra, -2.45, 1.7, 0.1).castShadow = false;   // il muro di casa non oscura il tavolo (sole da sinistra)
   const door = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.2), surf({ map: W_.finestra_tende_aperte }));
   door.rotation.y = Math.PI / 2; door.position.set(-2.29, 1.12, 0.5); scene.add(door);
   for (const s of [-1, 1]) { const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 2.2), surf({ map: W_.persiana })); sh.rotation.y = Math.PI / 2; sh.position.set(-2.28, 1.12, 0.5 + s * 0.85); scene.add(sh); }

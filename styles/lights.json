@@ -1,13 +1,13 @@
 {
- "_descr": "Schede luce per cielo (stile v2). Il cielo comanda: sole/luna dallo stesso lato del disco disegnato nel cielo (side -1 sinistra, +1 destra, sempre dietro la scena), altezza in gradi, colori, nebbia = orizzonte, filo di luce = colore del cielo, luci della città (lampioni, finestre accese, fontana). front: +1 il sole illumina le facciate verso la camera (giorno), -1 controluce da dietro la scena. fill: luce di riempimento senza ombre dal lato della camera (i personaggi restano leggibili col sole basso o di notte), colore fill_col.",
+ "_descr": "Schede luce per cielo (stile v2). Il cielo comanda: sole/luna dallo stesso lato del disco disegnato nel cielo (side -1 sinistra, +1 destra, sempre dietro la scena), altezza in gradi, colori, nebbia = orizzonte, filo di luce = colore del cielo, luci della città (lampioni, finestre accese, fontana). front: +1 il sole illumina le facciate verso la camera (giorno), -1 controluce da dietro la scena. fill: luce di riempimento senza ombre dal lato della camera (i personaggi restano leggibili col sole basso o di notte), colore fill_col. Aggiornate il 3/12 (ok del titolare): sole più forte e radente, luce diffusa e riempimento più deboli, ombre morbide + AO dallo stile.",
  "alba": {
   "side": 1,
-  "elev": 10,
+  "elev": 14,
   "sun": "#ffc6a0",
-  "sun_i": 1.9,
+  "sun_i": 2.6,
   "hemi_sky": "#c8a8e0",
   "hemi_ground": "#8a5a60",
-  "hemi_i": 1.8,
+  "hemi_i": 1.0,
   "fog": [
    0.95,
    0.75,
@@ -24,18 +24,18 @@
   "lamps": 0,
   "windows": 0.15,
   "fountain": 0,
-  "front": -0.3,
-  "fill": 1.1,
+  "front": 0.2,
+  "fill": 0.7,
   "fill_col": "#e8b8c8"
  },
  "giorno": {
   "side": -1,
-  "elev": 55,
-  "sun": "#fff0d8",
-  "sun_i": 2.3,
+  "elev": 34,
+  "sun": "#ffe2b0",
+  "sun_i": 3.2,
   "hemi_sky": "#cfe8ff",
   "hemi_ground": "#8a6a50",
-  "hemi_i": 1.5,
+  "hemi_i": 0.8,
   "fog": [
    0.72,
    0.87,
@@ -52,18 +52,18 @@
   "lamps": 0,
   "windows": 0.0,
   "fountain": 0,
-  "front": 1,
-  "fill": 0.3,
+  "front": 0.5,
+  "fill": 0.45,
   "fill_col": "#fff0d8"
  },
  "tramonto": {
   "side": -1,
-  "elev": 9,
+  "elev": 12,
   "sun": "#ffa060",
-  "sun_i": 2.0,
+  "sun_i": 2.8,
   "hemi_sky": "#8a5a9a",
   "hemi_ground": "#3a1a20",
-  "hemi_i": 0.95,
+  "hemi_i": 0.6,
   "fog": [
    0.93,
    0.55,
@@ -80,18 +80,18 @@
   "lamps": 16,
   "windows": 0.35,
   "fountain": 8,
-  "front": -0.6,
-  "fill": 1.2,
+  "front": 0.15,
+  "fill": 0.75,
   "fill_col": "#ffb080"
  },
  "notte": {
   "side": 1,
   "elev": 45,
   "sun": "#a8c4ff",
-  "sun_i": 1.6,
+  "sun_i": 1.1,
   "hemi_sky": "#5a72b8",
   "hemi_ground": "#241828",
-  "hemi_i": 1.1,
+  "hemi_i": 0.7,
   "fog": [
    0.07,
    0.1,
@@ -105,11 +105,11 @@
    0.87,
    0.94
   ],
-  "lamps": 30,
+  "lamps": 34,
   "windows": 0.5,
   "fountain": 18,
   "front": -0.5,
-  "fill": 0.9,
+  "fill": 0.55,
   "fill_col": "#8fa8e8"
  }
 }

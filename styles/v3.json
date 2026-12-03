@@ -1,0 +1,81 @@
+{
+ "name": "v3",
+ "descr": "Stile v3 'chat' (prova golden del 3/12, ok del titolare): base v2 + luci v2, render 540x960 senza tavolozza fissa (noPalette), poi grade oro/blu, glow caldo sulle parti più illuminate, palette di 56 colori ricavata dall'immagine + colori del lupo, riduzione a 360x640 con dithering solo tra colori vicini; uscita 360x640 x3. Grafica v2.",
+ "width": 360,
+ "height": 640,
+ "scale": 3,
+ "material": "soft",
+ "tex_soft": 0.68,
+ "post": {
+  "rimMode": 1,
+  "rim": [
+   0.72,
+   0.87,
+   0.94
+  ],
+  "ditherBias": 0.45,
+  "fogSteps": 6,
+  "sat": 1.0
+ },
+ "hud": "v2",
+ "colors": {
+  "navy": [
+   16,
+   26,
+   46
+  ],
+  "line": [
+   110,
+   200,
+   224
+  ],
+  "text": [
+   236,
+   244,
+   248
+  ],
+  "accent": [
+   244,
+   170,
+   60
+  ],
+  "dark": [
+   8,
+   14,
+   26
+  ]
+ },
+ "glow": {
+  "alba": {
+   "strength": 0.75,
+   "threshold": 0.72,
+   "radius": 6
+  },
+  "giorno": {
+   "strength": 0.55,
+   "threshold": 0.88,
+   "radius": 5
+  },
+  "tramonto": {
+   "strength": 0.9,
+   "threshold": 0.66,
+   "radius": 7
+  },
+  "notte": {
+   "strength": 1.0,
+   "threshold": 0.62,
+   "radius": 8
+  }
+ },
+ "denoise": {
+  "soft": 34,
+  "passes": 2
+ },
+ "soft_shadows": true,
+ "ao": 0.85,
+ "render": [
+  540,
+  960
+ ],
+ "post_mode": "chat"
+}

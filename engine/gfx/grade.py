@@ -33,3 +33,27 @@ def grade(frame, wolf, name="azzurro_pop"):
     ring = (p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]) & ~wolf
     out[ring] = hx(g["outline"]).astype(np.uint8)
     return out
+
+
+def golden(img):
+    """Grade dello stile v3: ombre verso il blu, luci verso l'oro, ombre sollevate, vignettatura leggera."""
+    f = img.astype(np.float32) / 255
+    l = f @ LUMW
+    sh = np.clip(1 - l / 0.5, 0, 1)[..., None]; hi = np.clip((l - 0.45) / 0.55, 0, 1)[..., None]
+    f = f + sh * np.array([-0.04, -0.01, 0.06]) * 1.2 + hi * np.array([0.08, 0.035, -0.06]) + 0.03 * sh
+    H, W = l.shape; y, x = np.mgrid[0:H, 0:W]
+    v = 1 - 0.28 * np.clip(np.hypot((x - W / 2) / (W / 2), (y - H / 2) / (H / 2)) - 0.55, 0, 1) ** 1.5
+    return (np.clip(f * v[..., None], 0, 1) * 255).astype(np.uint8)
+
+
+def dquant(img, pal):
+    """Due colori più vicini della palette + soglia Bayer, dithering solo tra colori vicini (pixel art pulita)."""
+    p = np.array([hx(c) for c in pal])
+    f = img.astype(np.float32)
+    d = ((f[:, :, None, :] - p[None, None]) ** 2).sum(-1)
+    o = np.argsort(d, -1); i1, i2 = o[..., 0], o[..., 1]
+    d1 = np.sqrt(np.take_along_axis(d, i1[..., None], -1)[..., 0]); d2 = np.sqrt(np.take_along_axis(d, i2[..., None], -1)[..., 0])
+    r = d1 / (d1 + d2 + 1e-6)
+    H, W = r.shape; y, x = np.mgrid[0:H, 0:W]
+    close = np.sqrt(((p[i1] - p[i2]) ** 2).sum(-1)) < 110
+    return p[np.where(close & (r * 2 > BAYER[y % 4, x % 4] + 0.35), i2, i1)].astype(np.uint8)

@@ -515,3 +515,17 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   traslucida, aperta in pausa con etichette, funzionamento, di nuovo solida). Nota: sul balcone il muso del lupo resta
   in ombra (la luce `LIGHT` è pensata per la cucina); a talk 0:17 le braccia spariscono perché le mani afferrano la moka
   ancora sullo scaffale dietro di lui (regia del parlato da sistemare, non toccata).
+
+### STILE v3 e luci v2 aggiornate (3/12, ok del titolare)
+- `styles/v3.json` = pipeline "chat" (prova golden): base v2 + luci v2, render 540x960 con `noPalette`, finitura
+  `world_video.chat_finish` (grade `engine/gfx/grade.golden`, glow caldo, palette 56 colori dall'immagine + colori del
+  lupo, riduzione a 360x640 con `grade.dquant`), uscita 360x640 x3; punti di aggancio riscalati per la grafica v2.
+- Luci v2 aggiornate: `styles/lights.json` (sole più forte e radente, emisfero e riempimento più deboli, `front` > 0
+  anche all'alba e al tramonto, lampioni di notte più forti) + `styles/v2.json` `soft_shadows` (PCF) e `ao` 0,85.
+  Vale anche per v3. Il muro di casa del balcone non proietta ombra (col sole da sinistra oscurava tavolo e lupo).
+- Cieli in uso: i 4 cieli v2 (`sky(..., soft=True)`: alba, giorno, tramonto, notte) con le nuvole v2; il "giorno"
+  è quello originale (#254987 in alto), la prova più chiara è stata annullata.
+- Foglio "il lupo nei suoi ambienti": `python3 -m tools.inout_sheet v2|v3` -> `output/lupo_ambienti_<stile>.png`
+  (fuori: balcone nuovo alba/giorno/tramonto/notte con focali 22/35/30/50 mm; dentro: cucina del caffè).
+- Ancora da fare: il video del caffè usa il suo VECCHIO balcone (coffee.js), non il set nuovo `balcone.js`; braccia
+  del lupo a talk 0:17 (mani sulla moka ancora sullo scaffale).

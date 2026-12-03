@@ -65,6 +65,13 @@ def world_spec(spec: dict) -> dict:
         w["style"], w["styleCfg"], w["stylePost"] = cfg["name"], cfg, cfg["post"]
         if cfg.get("glow"):
             w["glowMask"] = 1
+        if cfg.get("soft_shadows"):
+            w["softShadows"] = 1
+        if cfg.get("ao"):
+            w["ao"] = cfg["ao"]
+        if cfg.get("render"):                     # v3: render più grande, palette decisa dopo
+            w["width"], w["height"] = cfg["render"]
+            w["noPalette"] = 1
         skc = spec.get("sky") or w.get("sky") or "auto"       # in v2 c'è sempre un cielo della libreria
         w["skyKey"] = 1
         if skc:
@@ -90,7 +97,7 @@ KEY = np.array([255, 0, 255], np.uint8)
 def sky_backdrop(spec: dict):
     """Cielo + nuvole della libreria per questo video (o None). "sky" nel JSON del video o in world3d."""
     cfg = spec.get("sky") or spec.get("world3d", {}).get("sky")
-    if not cfg and spec.get("style") == "v2":
+    if not cfg and spec.get("style") in ("v2", "v3"):
         cfg = "auto"
     if not cfg:
         return None
@@ -98,7 +105,7 @@ def sky_backdrop(spec: dict):
     period = spec["world3d"].get("loop_period") if spec.get("loop", True) else None
     ws = world_spec(spec)
     return SKY.Backdrop(cfg, spec, period=float(period) if period else None, w=int(ws["width"]), h=int(ws["height"]),
-                        soft=ws.get("style") == "v2")
+                        soft=ws.get("style") in ("v2", "v3"))
 
 
 def put_sky(fr, backdrop, t):
@@ -124,6 +131,8 @@ def style_glow(fr, spec, noglow=None):
     """Stile v2: glow a pixel sulle luci vere, con la forza scelta per il cielo del video (styles/v2.json -> glow)."""
     from engine import style as STYLE
     cfg = STYLE.of(spec)
+    if cfg.get("post_mode") == "chat":           # v3: grade, glow, palette dall'immagine, uscita 360x640
+        return chat_finish(fr, noglow)
     if cfg.get("denoise"):                       # denoise leggero prima del glow (solo la scena, mai la grafica)
         from engine.gfx.denoise import denoise
         fr = denoise(fr, **cfg["denoise"])
@@ -134,6 +143,23 @@ def style_glow(fr, spec, noglow=None):
     from engine.gfx.glow import glow
     name = SKY.resolve(spec.get("sky") or spec.get("world3d", {}).get("sky") or "auto", spec)["name"]
     return glow(fr, exclude=noglow, **gl.get(name, gl["giorno"]))
+
+
+WOLF_KEEP = ["#865236", "#B38459", "#F6D7A3", "#5a3424", "#c62a24", "#E08A1C"]
+
+
+def chat_finish(fr, noglow=None, out=(360, 640)):
+    """Finitura dello stile v3: grade (ombre blu, luci oro, vignettatura), glow caldo, palette di 56 colori ricavata
+    dall'immagine + colori del lupo, riduzione a 360x640 con dithering Bayer solo tra colori vicini."""
+    from PIL import Image
+    from engine.gfx.glow import glow
+    from engine.gfx.grade import golden, dquant
+    g = golden(fr)
+    g = glow(g, strength=0.5, threshold=0.78, radius=6, exclude=noglow)
+    pal = Image.fromarray(g).quantize(colors=56, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).getpalette()[:168]
+    hexes = ["#%02x%02x%02x" % tuple(pal[i:i + 3]) for i in range(0, 168, 3)] + WOLF_KEEP
+    small = np.asarray(Image.fromarray(g).resize(out, Image.LANCZOS)) if g.shape[1] != out[0] else g
+    return dquant(small, hexes)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -213,7 +239,9 @@ def render(spec: dict, out_dir: Path) -> Path:
     out = out_dir / f"{name}.mp4"
     from engine import style as STYLE
     scfg = STYLE.of(spec)
-    writer = VideoWriter(out, FPS, wav_voice, n / FPS, size=(int(ws["width"]), int(ws["height"])), scale=int(scfg["scale"]))
+    outW, outH = (360, 640) if scfg.get("render") else (int(ws["width"]), int(ws["height"]))
+    writer = VideoWriter(out, FPS, wav_voice, n / FPS, size=(outW, outH), scale=int(scfg["scale"]))
+    ascale = outW / int(ws["width"])
     ov2 = None
     if scfg["hud"] == "v2":
         from engine.gfx.hud_v2 import OverlayV2
@@ -240,7 +268,7 @@ def render(spec: dict, out_dir: Path) -> Path:
         ends["scene_last"] = fr.copy()
         fr = fr.copy()
         if ov2 is not None:
-            ov2.draw(fr, written / FPS, anchors.get(written, {}))
+            ov2.draw(fr, written / FPS, {k: (v[0] * ascale, v[1] * ascale) for k, v in anchors.get(written, {}).items()})
         else:
             overlay.draw(fr, written / FPS)
         if written == 0:
