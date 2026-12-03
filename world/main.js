@@ -4,6 +4,8 @@
 import * as THREE from './vendor/three/three.module.js';
 import { loadColors, PixelPipeline } from './lib/pixel.js';
 import { lightRig } from './lib/lighting.js';
+import { createWolfSDF } from './lib/wolfsdf.js';
+import { aim, standWolf } from './lib/landscape.js';
 
 let renderer, pipe, place, W, H, anchorNames = [], rig = null;
 
@@ -27,6 +29,15 @@ window.setup = async (spec) => {
   const mod = await import(`./places/${spec.place}.js`);
   place = await mod.create(spec, { THREE, W, H });
   anchorNames = spec.anchors || [];
+  // LUPO OSPITE (prove): il lupo 3D messo in QUALSIASI luogo. spec.guestWolf = {pos: [x,y,z], ry?, skin?, outfit?, wave?}
+  // ry mancante = girato verso la camera del primo fotogramma. Riceve luce e ombre della scena (noGlow come sempre).
+  if (spec.guestWolf) {
+    const G = spec.guestWolf;
+    const mw = createWolfSDF({ outfit: G.outfit || 'base', skin: G.skin || 'base' });
+    mw.root.position.set(...G.pos); place.scene.add(mw.root);
+    mw.root.traverse(o => { if (o.isMesh) { o.userData.noGlow = true; o.castShadow = true; o.receiveShadow = true; } });
+    place._guest = { mw, G };
+  }
   if (spec.extraAnchors) {                                   // punti di aggancio dati dal video (es. piedi di un personaggio 2D)
     place.anchors = place.anchors || {};
     for (const [k, p] of Object.entries(spec.extraAnchors)) place.anchors[k] = new THREE.Vector3(...p);
@@ -71,6 +82,17 @@ window.setup = async (spec) => {
 window.renderFrame = (tt) => {
   const [t, tau] = Array.isArray(tt) ? tt : [tt, tt];
   place.update(t, tau);
+  if (place._guest) {                                  // il lupo ospite: verso la camera iniziale, posa in piedi
+    const { mw, G } = place._guest;
+    if (G.ry === undefined && place._guest.ry === undefined) {
+      const S0 = window.__spec && window.__spec.camShots, c = S0 ? { x: S0[0].eye[0], z: S0[0].eye[2] } : place.camera.position; place._guest.ry = Math.atan2(c.x - G.pos[0], c.z - G.pos[2]) + (G.turn || 0);
+    }
+    mw.root.rotation.y = G.ry !== undefined ? G.ry : place._guest.ry;
+    standWolf(mw, { wave: G.wave || 0 });
+  }
+  if (window.__spec && window.__spec.camShots) {       // angolazioni scelte dal video: una per secondo (stesso tau = stesso istante)
+    const S = window.__spec.camShots; aim(place.camera, S[Math.min(S.length - 1, Math.max(0, Math.floor(t)))]);
+  }
   if (rig) rig(t);
   const postAll = Object.assign({}, place.post || {}, (window.__spec && window.__spec.stylePost) || {});
   for (const [k, v] of Object.entries(postAll)) {

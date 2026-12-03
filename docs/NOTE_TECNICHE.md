@@ -511,3 +511,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   animati in loop (salumi che oscillano, ventilatore, palo del barbiere, candele, pendolo, gatto che respira, TV).
   Lampade 'lamp' (accese la sera). `interior: true`.
 - Uscita: `output/lupo_blu/01..10_*.png` (1080x1920) e `output/lupo_blu/scenari.png`.
+- (3/12, seconda prova) Il lupo blu DENTRO la scena 3D: `world/lib/wolfsdf.js` ha le pelli `SKINS` (`base` = ufficiale,
+  `blu` = colori del Lupo base v2) con `createWolfSDF({skin})`. `world/main.js`: `world3d.guestWolf = {pos, skin, ry?, wave?}`
+  mette il lupo 3D in QUALSIASI luogo (girato verso la prima camera, posa in piedi, noGlow) e `world3d.camShots`
+  sceglie l'angolazione per ogni secondo (stesso tau = stesso istante). Palette v3: colori fissi `WOLF_KEEP_BLU`
+  (senza, gli occhi verdi diventano grigi). Strumento `tools/lupo3d_angoli.py` -> `output/lupo_blu_3d/` (A set, B 3/4, C dal basso).
+  Ingombro: il modello è alto circa 1,5 m come il lupo di prima (il lupo 2D incollato era più piccolo).

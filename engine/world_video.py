@@ -167,7 +167,9 @@ def style_glow(fr, spec, noglow=None):
         from engine.gfx import sky as SKY
         skc = spec.get("sky") or spec.get("world3d", {}).get("sky") or "auto"
         nm = skc["timeline"][0][1] if isinstance(skc, dict) and skc.get("timeline") else SKY.resolve(skc, spec)["name"]
-        return chat_finish(fr, noglow, amount=cfg.get("grade_by_sky", {}).get(nm, 1.0), estate=estate_amount(spec, nm))
+        gw = spec.get("world3d", {}).get("guestWolf") or {}
+        keep = WOLF_KEEP_BLU if gw.get("skin") == "blu" else None
+        return chat_finish(fr, noglow, amount=cfg.get("grade_by_sky", {}).get(nm, 1.0), estate=estate_amount(spec, nm), keep=keep)
     if cfg.get("denoise"):                       # denoise leggero prima del glow (solo la scena, mai la grafica)
         from engine.gfx.denoise import denoise
         fr = denoise(fr, **cfg["denoise"])
@@ -182,6 +184,8 @@ def style_glow(fr, spec, noglow=None):
 
 
 WOLF_KEEP = ["#865236", "#B38459", "#F6D7A3", "#5a3424", "#c62a24", "#E08A1C"]
+WOLF_KEEP_BLU = ["#3e57a2", "#2a3d78", "#5a76c4", "#1a2752", "#eedabb", "#d8bf9e", "#f9ecd6", "#2c7a44", "#48ac5c", "#84d67c",
+                 "#c62a24", "#9a1e1a"]   # pelle 'blu' (prova): pelo, crema, occhi verdi, bandana
 
 
 def estate_amount(spec, sky_name=None):
@@ -199,7 +203,7 @@ def estate_amount(spec, sky_name=None):
     return float(doses.get(sky_name, 1.0))
 
 
-def chat_finish(fr, noglow=None, out=(360, 640), amount=1.0, estate=0.0):
+def chat_finish(fr, noglow=None, out=(360, 640), amount=1.0, estate=0.0, keep=None):
     """Finitura dello stile v3: grade (ombre blu, luci oro, vignettatura), glow caldo, palette di 56 colori ricavata
     dall'immagine + colori del lupo, riduzione a 360x640 con dithering Bayer solo tra colori vicini."""
     from PIL import Image
@@ -211,7 +215,7 @@ def chat_finish(fr, noglow=None, out=(360, 640), amount=1.0, estate=0.0):
     g = (fr.astype(np.float32) * (1 - amount) + golden(fr).astype(np.float32) * amount).astype(np.uint8)
     g = glow(g, strength=0.5, threshold=0.78, radius=6, exclude=noglow)
     pal = Image.fromarray(g).quantize(colors=56, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).getpalette()[:168]
-    hexes = ["#%02x%02x%02x" % tuple(pal[i:i + 3]) for i in range(0, 168, 3)] + WOLF_KEEP
+    hexes = ["#%02x%02x%02x" % tuple(pal[i:i + 3]) for i in range(0, 168, 3)] + WOLF_KEEP + (keep or [])
     small = np.asarray(Image.fromarray(g).resize(out, Image.LANCZOS)) if g.shape[1] != out[0] else g
     return dquant(small, hexes)
 

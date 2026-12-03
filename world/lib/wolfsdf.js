@@ -152,8 +152,15 @@ export function surfaceNets(sdf, bmin, bmax, h) {
 
 // ---------------------------------------------------------------- colore per faccia (pelo, crema, zampe)
 const COL = { fur: '#865236', light: '#B38459', cream: '#F6D7A3' };
+// pelli: 'base' = lupo marrone ufficiale; 'blu' = PROVA dei colori del Lupo base v2 (characters/, pelo blu, occhi verdi)
+export const SKINS = {
+  base: { fur: '#865236', light: '#B38459', cream: '#F6D7A3', iris: '#b8640c', ring: '#E08A1C', earIn: '#F6D7A3' },
+  blu:  { fur: '#3e57a2', light: '#f9ecd6', cream: '#eedabb', iris: '#2c7a44', ring: '#84d67c', earIn: '#eedabb' },
+};
+let SK = SKINS.base;
 function faceColor(tag, x, y, z, outfit = 'base') {
   const HY = 1.08;
+  const COL = SK;
   let c = COL.fur;
   if (tag === 'ctuft' || tag === 'snout' || tag === 'foot') c = COL.cream;
   if (tag === 'tail' || tag === 'tailtip') {                    // punta crema con bordo a denti di sega
@@ -273,6 +280,7 @@ function eyeShapes() {
 }
 
 export function createWolfSDF(opts = {}) {
+  SK = SKINS[opts.skin || 'base'] || SKINS.base;
   const h = opts.cell || 0.016;
   const parts = wolfParts();
   const sdf = wolfSDF(parts);
@@ -349,14 +357,14 @@ export function createWolfSDF(opts = {}) {
     const m = sd;                                              // u verso l'esterno: x = sd * u
     eg.add(shapeMesh(E.outline, '#271D19', 0.0, m));
     eg.add(shapeMesh(E.sclera, '#fff6ec', 0.002, m));
-    eg.add(shapeMesh(E.iris, '#b8640c', 0.004, m));
-    eg.add(shapeMesh(E.ring, '#E08A1C', 0.005, m));
+    eg.add(shapeMesh(E.iris, SK.iris, 0.004, m));
+    eg.add(shapeMesh(E.ring, SK.ring, 0.005, m));
     eg.add(shapeMesh(E.pupil, '#120a0e', 0.006, m));
     eg.add(shapeMesh(E.hl.map(([x, y]) => [sd * x, y]), '#ffffff', 0.008, sd));   // luce: in alto a sinistra in entrambi
     // palpebra mobile: pelo che scende dall'alto (scala in y da 0 a 1) con il bordo scuro sotto
     const top = Math.max(...E.outline.map(q => q[1]));
     const lidPivot = new THREE.Group(); lidPivot.position.y = top; eg.add(lidPivot);
-    lidPivot.add(shapeMesh(E.outline.map(([x, y]) => [x, y - top]), '#865236', 0.0095, m));
+    lidPivot.add(shapeMesh(E.outline.map(([x, y]) => [x, y - top]), SK.fur, 0.0095, m));
     const lidEdge = shapeMesh([[-0.05, -0.004], [0.05, -0.004], [0.05, 0.004], [-0.05, 0.004]], '#271D19', 0.0098, 1);
     eg.add(lidEdge);
     lidPivot.scale.y = 0.001; lidPivot.visible = false; lidEdge.visible = false;
@@ -377,7 +385,7 @@ export function createWolfSDF(opts = {}) {
   const midM = attach(tube(mid, 0.005), 'head');
   for (const sd of [-1, 1]) {
     const tri = new THREE.Shape([new THREE.Vector2(-0.055, 0), new THREE.Vector2(0.055, 0), new THREE.Vector2(sd * 0.035, 0.22)]);
-    const m = new THREE.Mesh(new THREE.ShapeGeometry(tri), toon({ color: new THREE.Color('#F6D7A3') }));
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(tri), toon({ color: new THREE.Color(SK.earIn) }));
     const s = surf(sd * 0.2, HY + 0.24, 0.3);
     m.position.set(sd * 0.185, HY + 0.17, s.p.z + 0.006); m.rotation.z = -sd * 0.3; attach(m, sd < 0 ? 'earR' : 'earL');
   }
