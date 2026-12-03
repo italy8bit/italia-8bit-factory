@@ -167,6 +167,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   destra, braccio vicino davanti, lontano dietro e più scuro); il lato lontano della faccia è ridisegnato stretto con
   `squash()`. Bocca: `talk` 0/1/2 (chiusa, mezza, aperta); davanti `TALK_FRONT` = smirk/o/laugh.
   Foglio `output/lupo_base/08_tre_quarti.png` (profilo, 3/4, davanti + bocche).
+- **Giro continuo** (`characters/lupo_turn.py`): un solo angolo `th` (0 davanti, 90 profilo) guida tutte le parti;
+  ogni parte ha `a` = x davanti e `b` = x di profilo misurate sui disegni approvati: x = a cos + b sin,
+  profondità = b cos - a sin (dietro = più scura). Estremi identici ai disegni originali (davanti braccia giù /
+  profilo fermo di `lupo_walk`). `body_turn(F,x,g,k,th)`, `head_turn(...)`. Foglio `output/lupo_base/09_giro.png`.
 - `characters/lupo.py`: il lupo parte per parte (funzioni separate: `head_front`, `head_side`, `ear_front`,
   `eye_front`, `brow_front`, `mouth_front`, `hand`, `foot_*`, `tail`, `body_front`, `body_side`).
   Unità k=1: testa 40 px, altezza 3,5 teste (cranio a 140 px dal suolo). k più grande = stesse forme ridisegnate
