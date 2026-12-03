@@ -40,6 +40,8 @@ window.setup = async (spec) => {
   if (spec.light && !place.ownsLight) rig = lightRig(place, spec.light);
   if (spec.skyKey) pipe.post.uniforms.skyKey.value = 1.0;
   window.__dbg = !!spec.dbg;
+  if (spec.noPalette) pipe.post.uniforms.noPal.value = 1.0;
+  if (spec.ao) pipe.post.uniforms.aoStrength.value = spec.ao;
   if (spec.glowMask) pipe.post.uniforms.glowMask.value = 1.0;   // stile v2: maschera degli oggetti senza glow     // il cielo lo mette il montaggio (libreria assets/sky)
   // colori fissi di un personaggio: ognuno sostituisce il colore più vicino della palette a 64 (solo per questo luogo)
   if (place.paletteAdd) {

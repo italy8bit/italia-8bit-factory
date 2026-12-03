@@ -46,6 +46,11 @@ export async function create(spec, { W, H }) {
   sun.position.set(-8, 12, 6); sun.target.position.set(0, 0, -2); scene.add(sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0008;
   Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 40 });
+  if (spec.shadowWide) {        // solo prove: ombre anche sulla città (le case si fanno ombra a vicenda)
+    sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0015; sun.shadow.normalBias = 0.04;
+    Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 1, far: 400 });
+    sun.target.position.set(-5, 0, -45);
+  }
   scene.add(sun);
 
   const tex = async (n, s = ST.soft) => surf({ map: await matTex(n, [1, 1], { soft: s }) });
@@ -296,6 +301,7 @@ export async function create(spec, { W, H }) {
     mw.root.traverse(o => { if (o.isMesh) o.userData.noGlow = true; });   // il lupo non fa mai alone (e serve da maschera per le palette)
   }
 
+  if (spec.shadowWide) scene.traverse(o => { if (o.isMesh && !o.material.isMeshBasicMaterial) { o.castShadow = true; o.receiveShadow = true; } });
   // solo per le prove di profondità: nasconde tutto ciò che sta oltre la ringhiera (lo sfondo diventa colore chiave)
   if (spec.hideBg) { scene.updateMatrixWorld(true); const c = new THREE.Vector3();
     scene.traverse(o => { if (o.isMesh) { o.geometry.computeBoundingBox(); o.geometry.boundingBox.getCenter(c); c.applyMatrix4(o.matrixWorld); if (c.z < -1.7) o.visible = false; } }); }

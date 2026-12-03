@@ -501,3 +501,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `output/prova_golden.png` (attuale | prova | riferimento) e `_solo.png`. Solo per la prova: 540x960, scheda luce
   dorata bassa da sinistra-davanti (`GOLDEN`), ombre morbide (`spec.softShadows` -> PCFSoftShadowMap, opzione nuova in
   `world/main.js`, spenta di default), filo di luce dorato, grade in Python (ombre blu, luci oro, vignettatura).
+- PROVA 2 "golden hour" (solo test, rompe i paletti ma resta pixel): `python3 -m tools.golden_test2` ->
+  `output/prova_golden2.png` (prova 1 | prova 2 | riferimento). Opzioni NUOVE, tutte spente di default:
+  `spec.noPalette` (il filtro non riduce alla tavolozza a 64; la palette, 56 colori, si ricava dall'immagine con
+  median cut e si applica con dithering solo tra colori vicini), `spec.ao` (AO in spazio schermo nel post-filtro,
+  12 campioni sulla profondità), `world3d.shadowWide` nel balcone (ombre del sole su tutta la città, mappa 4096).
+  Lupo schiarito e scaldato, glow solo sullo sfondo (case/cupola), grade oro/blu.

@@ -185,7 +185,7 @@ export class PixelPipeline {
         ink: { value: new THREE.Vector3(0x2a / 255, 0x10 / 255, 0x18 / 255) }, outline: { value: 1.0 }, dither: { value: 1.0 },
         fogColor: { value: new THREE.Vector3(1, 0.8, 0.5) }, fogNear: { value: 40 }, fogFar: { value: 300 },
         fogSteps: { value: 4 }, fogMax: { value: 0.65 }, sat: { value: 1.0 }, ditherBias: { value: 0.35 }, skyKey: { value: 0.0 },
-        glowMask: { value: 0.0 }, rimMode: { value: 0.0 }, rim: { value: new THREE.Vector3(0.72, 0.87, 0.94) },
+        glowMask: { value: 0.0 }, noPal: { value: 0.0 }, aoStrength: { value: 0.0 }, rimMode: { value: 0.0 }, rim: { value: new THREE.Vector3(0.72, 0.87, 0.94) },
       },
       vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0);} `,
       fragmentShader: `
@@ -193,7 +193,7 @@ export class PixelPipeline {
         uniform vec3 pal[64]; uniform vec2 res; uniform float near; uniform float far; uniform vec3 ink;
         uniform float outline; uniform float dither; varying vec2 vUv;
         uniform vec3 fogColor; uniform float fogNear; uniform float fogFar; uniform float fogSteps; uniform float fogMax;
-        uniform float sat; uniform float ditherBias; uniform float skyKey; uniform float rimMode; uniform float glowMask; uniform vec3 rim;
+        uniform float sat; uniform float ditherBias; uniform float skyKey; uniform float rimMode; uniform float glowMask; uniform vec3 rim; uniform float noPal; uniform float aoStrength;
         float lin(float d){ float z=d*2.0-1.0; return (2.0*near*far)/(far+near-z*(far-near)); }
         float bayer(vec2 p){ int x=int(mod(p.x,4.0)), y=int(mod(p.y,4.0)); int i=y*4+x;
           int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); return (float(m[i])+0.5)/16.0; }
@@ -214,6 +214,18 @@ export class PixelPipeline {
           // cielo 2D dalla libreria (engine/gfx/sky.py): qui solo un colore chiave, il montaggio lo sostituisce
           if (skyKey > 0.5 && skyPx) { gl_FragColor = vec4(1.0, 0.0, 1.0, 1.0); return; }
           if (skyPx) { edge = 0.0; crease = 0.0; }
+          // AO in spazio schermo (solo prove): pixel circondati da superfici più vicine si scuriscono (angoli, pieghe, contatti)
+          if (aoStrength > 0.0 && !skyPx) {
+            float occ = 0.0;
+            for (int k = 0; k < 12; k++) {
+              float a = float(k) * 2.39996, rr = (2.0 + float(k) * 1.1);
+              vec2 o = vec2(cos(a), sin(a)) * rr * px;
+              float dk = lin(texture2D(tDepth, vUv + o).r);
+              float dd = d0 - dk;
+              occ += clamp(dd / (0.25 + 0.03 * d0), 0.0, 1.0) * (1.0 - clamp(dd / (1.5 + 0.2 * d0), 0.0, 1.0));
+            }
+            c *= 1.0 - aoStrength * clamp(occ / 12.0 * 2.2, 0.0, 0.75);
+          }
           if (outline > 0.5) {
             // rimMode 1 (prova di stile "illustrazione"): niente inchiostro scuro, filo di luce chiaro sul bordo
             if (rimMode > 0.5) { if (edge > 0.5) c = mix(c, rim, 0.55); else if (crease > 0.5) c = c*0.9 + rim*0.06; }
@@ -228,6 +240,11 @@ export class PixelPipeline {
           }
           // saturazione (controllo di look)
           float l = dot(c, vec3(0.3,0.59,0.11)); c = mix(vec3(l), c, sat);
+          if (noPal > 0.5) {                                   // solo prove: palette decisa dopo, in Python
+            vec3 q = floor(clamp(c, 0.0, 1.0) * 255.0 + 0.5);
+            if (glowMask > 0.5) { q.b -= mod(q.b, 2.0); if (texture2D(tNormal, vUv).a < 0.5) q.b += 1.0; }
+            gl_FragColor = vec4(q / 255.0, 1.0); return;
+          }
           // palette: i due colori più vicini, scelta con dithering Bayer
           float b1=1e9, b2=1e9; vec3 p1=pal[0], p2=pal[0];
           for (int k=0;k<64;k++){
