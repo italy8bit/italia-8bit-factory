@@ -497,3 +497,17 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   blu-verde/viola. Il lupo (maschera noGlow) non viene mai toccato. Si applica PRIMA della palette v3 e anche al cielo.
 - Sempre attivo in v3: dosi per orario in `styles/v3.json` -> `estate_by_sky` (giorno 1, alba 0,45, tramonto 0,35,
   notte 0,3). `"palette": "base"` nel video lo spegne, `"palette": "estate"` lo forza negli altri stili. Prova: `python3 -m tools.landscape_light porto v3 estate` -> `output/luce_porto_v3_estate.png`.
+
+## Prova: lupo blu (Lupo base v2) in 10 scenari v3 + interni (3/12, NON definitiva)
+- Il lupo blu con gli occhi verdi viene dalla sessione "Wolf mascot modular character sheet" (ramo
+  `claude/magical-heisenberg-tsoctj`): qui ci sono solo COPIE identiche dei file che servono (`characters/`), per la prova.
+  Il lupo ufficiale dei video resta `world/lib/wolfsdf.js` finché il titolare non decide.
+- `tools/lupo_blu_scenari.py`: set 3D renderizzato senza lupo 3D (stile v3, cielo per orario), poi il lupo 2D disegnato
+  a 360x640 con l'altezza giusta per la prospettiva (punti `_piedi`/`_testa` passati con `world3d.extraAnchors`, nuova
+  opzione di `world/main.js`), luce di scena (`characters/lupo_luce.py` + luci `alba`, `interno`, `interno_sera`,
+  `interno_freddo` aggiunte a runtime) e ombra sotto i piedi. Niente occlusione: il lupo va messo in punti liberi.
+- `world/places/interni.js` (nuovo, `videos/interni_v3.json`): `room` = cucina | salumeria | barbiere | trattoria | salotto.
+  Stanza vera con finestre aperte (il sole entra, fuori case di fronte, panni stesi, cielo della libreria), oggetti
+  animati in loop (salumi che oscillano, ventilatore, palo del barbiere, candele, pendolo, gatto che respira, TV).
+  Lampade 'lamp' (accese la sera). `interior: true`.
+- Uscita: `output/lupo_blu/01..10_*.png` (1080x1920) e `output/lupo_blu/scenari.png`.

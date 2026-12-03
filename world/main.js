@@ -27,6 +27,10 @@ window.setup = async (spec) => {
   const mod = await import(`./places/${spec.place}.js`);
   place = await mod.create(spec, { THREE, W, H });
   anchorNames = spec.anchors || [];
+  if (spec.extraAnchors) {                                   // punti di aggancio dati dal video (es. piedi di un personaggio 2D)
+    place.anchors = place.anchors || {};
+    for (const [k, p] of Object.entries(spec.extraAnchors)) place.anchors[k] = new THREE.Vector3(...p);
+  }
   // stile v2 su un luogo nato in v1: i materiali toon diventano morbidi (Lambert) con gli stessi colori e texture
   if (spec.styleCfg && spec.styleCfg.material === 'pbr') place.scene.traverse(o => {   // PBR opaco, stessi colori e texture
     const conv = (mm) => mm && (mm.isMeshToonMaterial || mm.isMeshLambertMaterial) ? Object.assign(new THREE.MeshStandardMaterial({
