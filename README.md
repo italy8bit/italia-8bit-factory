@@ -51,3 +51,14 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
   `python3 -m tests.lookdev3d B` crea `output/lookdev_ABC.png` e `output/lookdev_B.mp4`.
 - Fase 3 (tre inquadrature di prova): fatta. `python3 -m tests.phase3` crea `output/shot_colosseo_tramonto.mp4`,
   `output/shot_milano_notte.mp4`, `output/shot_trecime_alba.mp4` e i fogli di contatto.
+
+## Nuovo: la mascotte lupo (scheda modulare per il 3D)
+Il lupo di 8BIT ITALY scomposto in parti (testa, occhi, sopracciglia, bocche, orecchie, bandana, torace,
+braccia, mani, gambe, piedi, coda), tutto disegnato in codice in pixel art 16-bit.
+```bash
+python3 -m characters.lupo_sheets   # crea i fogli in output/lupo/ (1 secondo)
+python3 -m tests.test_lupo          # palette chiusa, 3 viste allineate, altezza 3,5 teste
+```
+Fogli: `output/lupo/00_indice.png` (tutti insieme), `01_model_sheet_tpose.png` (fronte, profilo, retro),
+`02` proporzioni e articolazioni, `03` corpo e coda, `04` mani e piedi, `05` testa, `06` espressioni,
+`07` pose e camminata, `08` palette. Spiegazione completa e prompt pronti: `characters/LUPO_SCHEDA.md`.

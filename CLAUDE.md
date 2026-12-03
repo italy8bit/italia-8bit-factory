@@ -11,7 +11,7 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 - Lo stile segue la "Code Render Spec" (sezione 3 del prompt master). Il MASTER VISUAL PROMPT non si modifica.
 - Niente testo dentro le scene: HUD, banner, firma e sottotitoli sono un livello grafico separato.
 - Zone sicure: 15% in alto (y < 72 nativi) e 20% in basso (y > 384 nativi) libere da cose importanti.
-- Niente mascotte lupo, salvo richiesta esplicita.
+- Niente mascotte lupo nei video, salvo richiesta esplicita (la scheda del lupo esiste: vedi sotto).
 
 ## Stack
 - Python 3 + numpy + Pillow + ffmpeg. Nessun'altra dipendenza.
@@ -125,3 +125,17 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Fase 3: luoghi `colosseo` (anche `time: "notte"`), `milano`, `trecime` in `world/places/`; camera a chiavi con
   `world/lib/cam.js` (Catmull-Rom, focale in mm, lieve "a mano"); folle a blocchi e piccioni in `world/lib/people.js`.
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
+
+## MASCOTTE LUPO (scheda modulare per il 3D)
+- `characters/lupo.py`: il lupo parte per parte (funzioni separate: `head_front`, `head_side`, `ear_front`,
+  `eye_front`, `brow_front`, `mouth_front`, `hand`, `foot_*`, `tail`, `body_front`, `body_side`).
+  Unità k=1: testa 40 px, altezza 3,5 teste (cranio a 140 px dal suolo). k più grande = stesse forme ridisegnate
+  più grandi (mai ingrandire bitmap). Palette chiusa `R` (pelo, crema, bandana, ambra, naso, cuscinetti...).
+- Espressioni come dati: `EXPR` (occhi, palpebra e sua inclinazione, sguardo, sopracciglia, bocca, orecchie).
+- Pose come dati: `pose(...)` (fronte: angoli braccio/gomito, gamba/ginocchio, mani, coda) e
+  `side_pose(...)` (profilo, camminata, `auto_ground`). Mani: `HAND_POSES`; coda: `TAIL`.
+- `characters/lupo_sheets.py`: 8 fogli + indice in `output/lupo/` (nativo, ingrandito 4x).
+  Il foglio 01 è senza testo (model sheet pulito).
+- `characters/LUPO_SCHEDA.md`: proporzioni, articolazioni, regole 3D/movimento, prompt modulari.
+- Destinazione assunta: modello low poly animato per three.js (Blender -> glTF), circa 40 ossa.
+- Test: `python3 -m tests.test_lupo` (0 colori fuori palette, 3 viste sullo stesso suolo).
