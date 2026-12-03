@@ -152,6 +152,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - **Fase 3 = FERMO MA VIVO** (`characters/lupo_idle.py`): loop di 2 s (60 fotogrammi) con respiro a pixel interi,
   coda che oscilla attorno all'attaccatura, battito di ciglia, scatto delle orecchie. Ultimo = primo (assert).
   -> `output/lupo_base/04_idle.mp4` (180x320 x6 = 1080x1920, 3 giri) + `04_idle_contact.png`.
+- **Fase 4 = CAMMINATA di profilo** (`characters/lupo_walk.py`): loop di 1 s (30 fotogrammi, 2 passi) sul posto.
+  Piede su un percorso (appoggio a terra / volo con alzata), ginocchio con cinematica inversa a 2 ossa, anca bassa
+  (gamba tesa solo a passo aperto) + molleggio 0-2 px interi, braccia opposte alle gambe, gamba e braccio lontani
+  più scuri (bias -0.4 / -0.16), terreno a trattini alla velocità del piede -> `output/lupo_base/05_camminata.mp4`.
 - `characters/lupo.py`: il lupo parte per parte (funzioni separate: `head_front`, `head_side`, `ear_front`,
   `eye_front`, `brow_front`, `mouth_front`, `hand`, `foot_*`, `tail`, `body_front`, `body_side`).
   Unità k=1: testa 40 px, altezza 3,5 teste (cranio a 140 px dal suolo). k più grande = stesse forme ridisegnate
