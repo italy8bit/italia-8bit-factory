@@ -161,17 +161,31 @@ def bez(pts, n=20):
     return (1 - t) ** 3 * p[0] + 3 * (1 - t) ** 2 * t * p[1] + 3 * (1 - t) * t * t * p[2] + t ** 3 * p[3]
 
 
-def spikes(F, cx, cy, rx, ry, angles, lengths, hw=10.0, curl=0.0):
-    """Ciuffi a punta attorno a un'ellisse: angoli in gradi (0 = destra, 90 = giù)."""
+def spikes(F, cx, cy, rx, ry, angles, lengths, hw=10.0, curl=0.0, mirror=True):
+    """Ciuffi a foglia (lati gonfi, punta netta) attorno a un'ellisse: angoli in gradi
+    (0 = destra, 90 = giù). curl piega la punta verso il basso; con mirror=True la piega è
+    speculare a sinistra e a destra (testa simmetrica)."""
     m = np.zeros(F.X.shape, bool)
     for a, L in zip(angles, lengths):
-        pts = []
-        for da in (-hw, hw):
-            t = math.radians(a + da)
-            pts.append((cx + rx * 0.96 * math.cos(t), cy + ry * 0.96 * math.sin(t)))
-        t = math.radians(a + curl)
-        tip = (cx + (rx + L) * math.cos(t), cy + (ry + L) * math.sin(t))
-        m |= poly(F, [pts[0], tip, pts[1]])
+        c = curl
+        if mirror:
+            ca = math.cos(math.radians(a))
+            c = 0.0 if abs(ca) < 0.08 else (curl if ca > 0 else -curl)
+        b0 = math.radians(a - hw)
+        b1 = math.radians(a + hw)
+        p0 = np.array([cx + rx * 0.94 * math.cos(b0), cy + ry * 0.94 * math.sin(b0)])
+        p1 = np.array([cx + rx * 0.94 * math.cos(b1), cy + ry * 0.94 * math.sin(b1)])
+        t = math.radians(a + c)
+        tip = np.array([cx + (rx + L) * math.cos(t), cy + (ry + L) * math.sin(t)])
+        mid = (p0 + p1) / 2
+        # lati leggermente gonfi: punto di controllo spostato verso l'esterno
+        bulge = 0.22 * L
+        n0 = np.array([math.cos(b0), math.sin(b0)])
+        n1 = np.array([math.cos(b1), math.sin(b1)])
+        c0 = (p0 + tip) / 2 + n0 * bulge * 0.3 + (p0 - mid) * 0.35
+        c1 = (p1 + tip) / 2 + n1 * bulge * 0.3 + (p1 - mid) * 0.35
+        pts = np.vstack([bez([p0, c0, tip], 8), bez([tip, c1, p1], 8)])
+        m |= poly(F, pts)
     return m
 
 
@@ -237,7 +251,7 @@ def layer(F, mask, mats, blur=6.0, joins=(), bias=0.0, fur=True, v=None, ink=Tru
     if fur:
         h = ((F.xi * 7 + F.yi * 13) * 2654435761 % 1000) / 1000.0
         strokes = (((F.xi + (F.yi // 3) * 2) % 7) == 0) & (h > 0.35)
-        v = v - 0.1 * strokes
+        v = v - 0.06 * strokes
     col = tones(F, F.P[mats[0][1]], v)
     for m, rn in mats[1:]:
         c2 = tones(F, F.P[rn], v)
@@ -370,11 +384,11 @@ def eye(F, ex, ey, k, s, mode, e):
 
 
 def brow(F, ex, ey, k, s, raise_, tilt, arch):
-    yi = ey - 10.5 * k - raise_ * k + tilt * k
-    yo = ey - 12.5 * k - raise_ * k - tilt * 0.4 * k
-    ym = (yi + yo) / 2 - (2.5 + arch) * k
-    pts = bez([(ex - s * 6.2 * k, yi), (ex + s * 1.0 * k, ym), (ex + s * 8.8 * k, yo)], 14)
-    m, sv, _ = tube(F, pts, np.linspace(2.9, 1.0, len(pts)) * k)
+    yi = ey - 10.5 * k - raise_ * k + tilt * 0.8 * k
+    yo = ey - 12 * k - raise_ * k - tilt * 0.3 * k
+    ym = (yi + yo) / 2 - (2.0 + arch * 0.8) * k
+    pts = bez([(ex - s * 5.0 * k, yi), (ex + s * 1.0 * k, ym), (ex + s * 7.0 * k, yo)], 14)
+    m, sv, _ = tube(F, pts, np.linspace(2.0, 0.8, len(pts)) * k)
     flat(F, m, F.P["dark"][1])
 
 
@@ -457,18 +471,18 @@ def head(F, x, y, k, e=None, back=False):
     ea = e.get("ears", 4)
     for s in (-1, 1):
         ear(F, x + s * 14.5 * k, y - 13 * k, k, s, ea, back=back)
-    sk = oval(F, x, y, 25 * k, 21 * k, zig=0.04 * (1 if back else 0.6), nz=14)
-    ch = spikes(F, x, y, 25 * k, 21 * k, [10, 30, 50, 170, 150, 130], [7 * k, 8.5 * k, 6 * k, 7 * k, 8.5 * k, 6 * k],
-                hw=11, curl=10)
-    ch |= spikes(F, x, y, 25 * k, 21 * k, [-10, 190], [4 * k, 4 * k], hw=10, curl=-6)
-    top = spikes(F, x, y, 25 * k, 21 * k, [-106, -91, -77], [5 * k, 7.5 * k, 4.5 * k], hw=9, curl=8)
-    chin = spikes(F, x, y, 25 * k, 21 * k, [70, 90, 110], [4 * k, 5 * k, 4 * k], hw=9)
+    sk = oval(F, x, y, 25 * k, 21 * k)
+    # guance: 3 ciuffi per lato, uguali e speculari, piegati verso il basso
+    ch = spikes(F, x, y, 25 * k, 21 * k, [8, 30, 52, 172, 150, 128], [7 * k, 8 * k, 5.5 * k, 7 * k, 8 * k, 5.5 * k],
+                hw=11, curl=12)
+    top = spikes(F, x, y, 25 * k, 21 * k, [-108, -90, -72], [4.5 * k, 6.5 * k, 4.5 * k], hw=9, curl=-8)
+    chin = spikes(F, x, y, 25 * k, 21 * k, [76, 104], [3.5 * k, 3.5 * k], hw=10, curl=6)
     hm = sk | ch | top | chin
     if back:
-        hm |= spikes(F, x, y, 25 * k, 21 * k, [62, 82, 102, 122, -150, -30], [5 * k] * 6, hw=10)
+        hm |= spikes(F, x, y, 25 * k, 21 * k, [70, 90, 110], [5 * k, 6 * k, 5 * k], hw=10, curl=8)
         layer(F, hm, [(None, "fur")], blur=9 * k)
         return
-    cream = (oval(F, x, y + 9 * k, 21 * k, 12.5 * k, zig=0.08, nz=10) |
+    cream = (oval(F, x, y + 9 * k, 21 * k, 12.5 * k) |
              oval(F, x - 13 * k, y + 7 * k, 11 * k, 9 * k) | oval(F, x + 13 * k, y + 7 * k, 11 * k, 9 * k) |
              (ch & (F.Y > y + 3 * k)) | chin)
     cream &= ~poly(F, [(x - 5 * k, y - 9 * k), (x + 5 * k, y - 9 * k), (x + 3.2 * k, y + 1 * k), (x - 3.2 * k, y + 1 * k)])
@@ -496,12 +510,12 @@ def head_side(F, x, y, k, e=None):
     layer(F, far, [(None, "fur")], blur=3 * k, bias=-0.15, fur=False)
     ear(F, x - 5 * k, y - 14 * k, k, 1, -6)
     sk = oval(F, x, y, 22 * k, 21 * k)
-    back = spikes(F, x, y, 22 * k, 21 * k, [135, 155, 175, 197], [6 * k, 7.5 * k, 7 * k, 5 * k], hw=10, curl=12)
-    top = spikes(F, x, y, 22 * k, 21 * k, [-116, -100, -86], [5 * k, 7 * k, 4 * k], hw=9, curl=-10)
-    cheek = spikes(F, x, y, 22 * k, 21 * k, [96, 112], [7 * k, 8 * k], hw=9, curl=10)
+    back = spikes(F, x, y, 22 * k, 21 * k, [140, 162, 184], [6 * k, 7 * k, 5.5 * k], hw=11, curl=-12, mirror=False)
+    top = spikes(F, x, y, 22 * k, 21 * k, [-118, -100, -84], [4.5 * k, 6 * k, 4 * k], hw=9, curl=-10, mirror=False)
+    cheek = spikes(F, x, y, 22 * k, 21 * k, [100, 118], [6 * k, 6.5 * k], hw=10, curl=-10, mirror=False)
     muz = oval(F, x + 20 * k, y + 6 * k, 15 * k, 8.5 * k, ang=-8)
     hm = sk | back | top | cheek | muz
-    cream = (oval(F, x + 8 * k, y + 10 * k, 17 * k, 9 * k, zig=0.08) | (muz & (F.Y > y + 4 * k - (F.X - x) * 0.12)) | cheek)
+    cream = (oval(F, x + 8 * k, y + 10 * k, 17 * k, 9 * k) | (muz & (F.Y > y + 4 * k - (F.X - x) * 0.12)) | cheek)
     layer(F, hm, [(None, "fur"), (cream & hm, "cream")], blur=9 * k)
     nm = oval(F, x + 34 * k, y + 1.5 * k, 4.4 * k, 3.8 * k)
     layer(F, nm, [(None, "dark")], v=np.clip(0.9 - (F.Y - (y - 2 * k)) / (8 * k), 0, 1), fur=False)
@@ -529,7 +543,7 @@ def head_side(F, x, y, k, e=None):
     dot(F, ex + 0.6 * k, ey - 2.4 * k, F.P["white"][2], max(1, int(round(1.4 * k))))
     br = e.get("brow", (0, 0, 0))
     pts = bez([(ex + 5 * k, ey - 9.5 * k - br[0] * k + br[1] * k), (ex, ey - 14 * k - br[0] * k), (ex - 7 * k, ey - 12 * k - br[0] * k)])
-    m, _, _ = tube(F, pts, np.linspace(2.8, 1.0, len(pts)) * k)
+    m, _, _ = tube(F, pts, np.linspace(2.0, 0.8, len(pts)) * k)
     flat(F, m, F.P["dark"][1])
 
 
@@ -549,13 +563,24 @@ def hand(F, wx, wy, ang, k, kind, s=1):
         return tuple(np.array([wx, wy]) + (u * A + v * B) * k)
 
     lines = []
-    if kind == "mitt":
-        m = oval(F, *P(8, 0.5), 9.6 * k, 8.4 * k, ang=ang) | oval(F, *P(4.5, -7.4), 4.0 * k, 3.8 * k)
-        lines = [[P(13, -2.8), P(17.4, -2.8)], [P(13, 3.0), P(17.4, 3.0)], [P(3, -4.2), P(7.4, -4.2)]]
+    toes = np.zeros(F.X.shape, bool)
+    if kind == "mitt":      # zampetta: guantone tondo, punta color crema con 3 dita (come i piedi), pollicino
+        U = ((F.X - wx) * A[0] + (F.Y - wy) * A[1]) / k
+        m = oval(F, *P(10.0, 0.0), 11.0 * k, 8.8 * k, ang=ang)
+        for v_ in (-4.6, 0.0, 4.6):          # punta appena smerlata: 3 dita tonde
+            m |= oval(F, *P(17.0, v_), 3.6 * k, 3.4 * k, ang=ang)
+        m |= oval(F, *P(6.0, -8.4), 3.8 * k, 3.4 * k, ang=ang - 25)
+        toes = m & (U > 14.0)
+        lines = [[P(14.6, -2.3), P(20.2, -2.3)], [P(14.6, 2.3), P(20.2, 2.3)]]
     elif kind in ("fist", "point", "thumb"):
-        m = oval(F, *P(7, 0), 8.8 * k, 8.6 * k, ang=ang)
-        lines = [[P(11.5, -3.6), P(15.4, -3.6)], [P(11.5, 1.6), P(15.4, 1.6)]]
+        m = oval(F, *P(7.5, 0), 9.0 * k, 8.8 * k, ang=ang)
+        for v_ in (-4.8, 0, 4.8):
+            toes |= oval(F, *P(13.2, v_), 3.6 * k, 3.2 * k, ang=ang)
+        m |= toes
+        toes = toes & ~oval(F, *P(7.0, 0), 7.4 * k, 9.0 * k, ang=ang)
+        lines = [[P(11.4, -2.4), P(15.6, -2.4)], [P(11.4, 2.4), P(15.6, 2.4)]]
         if kind == "point":
+            toes[:] = False
             m |= tube(F, [P(9, -3), P(21, -4)], [2.9 * k, 2.6 * k])[0]
             lines = [[P(10.5, 1.4), P(13.8, 1.4)]]
         if kind == "thumb":
@@ -569,7 +594,7 @@ def hand(F, wx, wy, ang, k, kind, s=1):
         m |= tube(F, [P(4, -5), P(6, -12)], [2.6 * k, 2.4 * k])[0]
     else:
         raise ValueError(kind)
-    return m, lines
+    return m, lines, toes
 
 
 def tail(F, pts, k, dim=0.0, fur_only=False):
@@ -577,8 +602,21 @@ def tail(F, pts, k, dim=0.0, fur_only=False):
     t = np.linspace(0, 1, len(path))
     rads = (4.5 + 10.5 * np.sin(np.pi * np.clip(t, 0, 1) ** 0.7) ** 0.9) * k
     rads[-1] = 2.5 * k
-    m, s, side = tube(F, path, rads, fluff=0.2, nfl=5)
-    tip = m & (s > 0.64 + 0.07 * (np.abs(((side * 1.6) % 1.0) - 0.5) * 2))
+    m, s, side = tube(F, path, rads)
+    # ciuffi regolari solo sul lato esterno della curva, punta crema a zig-zag regolare
+    tuft = np.zeros_like(m)
+    for q in (0.3, 0.45, 0.6, 0.75):
+        i = int(q * (len(path) - 1))
+        d = path[min(i + 1, len(path) - 1)] - path[i]
+        d = d / (np.linalg.norm(d) + 1e-6)
+        nrm = np.array([d[1], -d[0]])
+        base = path[i] + nrm * rads[i] * 0.85
+        tipp = base + nrm * 4.5 * k - d * 4.5 * k
+        tuft |= poly(F, [tuple(base - d * 3.5 * k), tuple(tipp), tuple(base + d * 3.5 * k)])
+    m = m | tuft
+    s = np.where(tuft & (s == 0), 0.5, s)
+    zz = np.abs(((side + 1) * 1.5) % 1.0 - 0.5) * 2
+    tip = m & (s > 0.66 + 0.06 * zz)
     layer(F, m, [(None, "fur")] + ([] if fur_only else [(tip, "cream")]), blur=6 * k, bias=dim)
 
 
@@ -637,9 +675,9 @@ def draw_arm(F, x, g, k, s, spec, dim=0.0):
         tip = oval(F, W[0] + 1 * k, W[1] - 2.5 * k, 4.6 * k, 4.4 * k)
         layer(F, tip, [(None, "fur")], blur=3 * k, bias=0.12, fur=False)
         return
-    am = tube(F, [S, E, W], [8.2 * k, 7.0 * k, 6.4 * k])[0]
-    hm, lines = hand(F, W[0], W[1], hang, k, kind, s)
-    layer(F, am | hm, [(None, "fur")], blur=6 * k, joins=[(S[0], S[1], 9 * k)], bias=dim)
+    am = tube(F, [S, E, W], [8.2 * k, 6.8 * k, 5.6 * k])[0]
+    hm, lines, toes = hand(F, W[0], W[1], hang, k, kind, s)
+    layer(F, am | hm, [(None, "fur"), (toes, "cream")], blur=6 * k, joins=[(S[0], S[1], 9 * k)], bias=dim)
     for ln in lines:
         line(F, ln, max(1, 0.9 * k), F.P["fur"][0])
 
@@ -656,7 +694,7 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
     if not back and p["tail"]:
         tail(F, tp, k)
     # corpo unico: busto a pera + pancia + gambe + piedi
-    m = oval(F, x, g - 62 * k, 19 * k, 20 * k, zig=0.03, nz=16) | oval(F, x, g - 44 * k, 24.5 * k, 17 * k, zig=0.03, nz=14)
+    m = oval(F, x, g - 62 * k, 19 * k, 20 * k) | oval(F, x, g - 44 * k, 24.5 * k, 17 * k)
     m |= oval(F, x, g - 75 * k, 20 * k, 8.5 * k)
     feet = np.zeros_like(m)
     for s in (-1, 1):
@@ -670,7 +708,9 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
     if back:
         cream = feet & (F.Y > g - 3 * k)
     else:
-        belly = oval(F, x, g - 52 * k, 14 * k, 22 * k, zig=0.12, nz=12)
+        belly = oval(F, x, g - 50 * k, 14 * k, 20 * k)
+        for dx in (-6, 0, 6):     # 3 ciuffetti regolari sotto la bandana
+            belly |= poly(F, [(x + (dx - 4) * k, g - 64 * k), (x + dx * k, g - 73 * k), (x + (dx + 4) * k, g - 64 * k)])
         cream = (belly | (feet & (F.Y > g - 7.5 * k))) & m
     layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * k)
     if not back:
@@ -710,12 +750,12 @@ def body_side(F, x, g, k=1.0, expr="sicuro"):
     far = tube(F, [(x + 3 * k, g - 34 * k), (x + 5 * k, g - 20 * k), (x + 4 * k, g - 9 * k)], [11.5 * k, 10 * k, 9 * k])[0]
     far |= oval(F, x + 11 * k, g - 5.6 * k, 13 * k, 6.4 * k) & (F.Y < g)
     layer(F, far, [(None, "fur"), (far & (F.X > x + 9 * k) & (F.Y > g - 8 * k), "cream")], blur=6 * k, bias=-0.14)
-    m = oval(F, x, g - 62 * k, 15 * k, 20 * k, zig=0.03, nz=16) | oval(F, x + 4 * k, g - 46 * k, 18 * k, 17 * k, zig=0.03)
+    m = oval(F, x, g - 62 * k, 15 * k, 20 * k) | oval(F, x + 4 * k, g - 46 * k, 18 * k, 17 * k)
     m |= oval(F, x + 1 * k, g - 75 * k, 13 * k, 9 * k)
     m |= tube(F, [(x - 2 * k, g - 34 * k), (x + 1 * k, g - 20 * k), (x, g - 9 * k)], [13 * k, 11 * k, 9.5 * k])[0]
     foot = oval(F, x + 8 * k, g - 5.6 * k, 14 * k, 6.6 * k) & (F.Y < g)
     m |= foot
-    belly = oval(F, x + 14 * k, g - 52 * k, 8.5 * k, 21 * k, zig=0.12, nz=12)
+    belly = oval(F, x + 14 * k, g - 50 * k, 8.5 * k, 20 * k)
     cream = (belly | (foot & (F.X > x + 6 * k) & (F.Y > g - 8 * k))) & m
     layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * k)
     for d in (12, 16, 19.5):

@@ -39,11 +39,11 @@ def label(rgb, x, y, s, color=TXT):
 
 
 def sheet_turnaround():
-    F = W.Fig(480, 210, W.palette())
-    g = 198
-    W.body_front(F, 92, g, 1.0)
-    W.body_side(F, 250, g, 1.0)
-    W.body_front(F, 392, g, 1.0, back=True)
+    F = W.Fig(480, 250, W.palette())
+    g = 238
+    W.body_front(F, 96, g, 1.2)
+    W.body_side(F, 250, g, 1.2)
+    W.body_front(F, 390, g, 1.2, back=True)
     return save(F.rgb, "01_model_sheet_v2")
 
 
