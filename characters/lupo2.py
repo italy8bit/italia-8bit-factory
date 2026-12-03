@@ -185,9 +185,16 @@ def spikes(F, cx, cy, rx, ry, angles, lengths, hw=10.0, curl=0.0, mirror=True):
         bulge = 0.22 * L
         n0 = np.array([math.cos(b0), math.sin(b0)])
         n1 = np.array([math.cos(b1), math.sin(b1)])
-        c0 = (p0 + tip) / 2 + n0 * bulge * 0.3 + (p0 - mid) * 0.35
-        c1 = (p1 + tip) / 2 + n1 * bulge * 0.3 + (p1 - mid) * 0.35
-        pts = np.vstack([bez([p0, c0, tip], 8), bez([tip, c1, p1], 8)])
+        c0 = (p0 + tip) / 2 + n0 * bulge * 0.45 + (p0 - mid) * 0.5
+        c1 = (p1 + tip) / 2 + n1 * bulge * 0.45 + (p1 - mid) * 0.5
+        # punta smussata: due punti vicini alla punta uniti da un piccolo arco
+        ax_ = (tip - mid) / (np.linalg.norm(tip - mid) + 1e-6)
+        pp = np.array([-ax_[1], ax_[0]])
+        w = 0.11 * L
+        ta, tb = tip - ax_ * w + pp * w, tip - ax_ * w - pp * w
+        if np.dot(ta - tb, p0 - p1) < 0:
+            ta, tb = tb, ta
+        pts = np.vstack([bez([p0, c0, ta], 8), bez([ta, tip, tb], 5), bez([tb, c1, p1], 8)])
         m |= poly(F, pts)
     return m
 
@@ -605,47 +612,48 @@ def hand(F, wx, wy, ang, k, kind, s=1):
 def tail(F, pts, k, dim=0.0, fur_only=False):
     path = bez(pts, 24)
     t = np.linspace(0, 1, len(path))
-    rads = (4.5 + 12.5 * np.sin(np.pi * np.clip(t, 0, 1) ** 0.7) ** 0.9) * k
-    rads[-1] = 2.5 * k
+    rads = (3.5 + 13 * np.sin(np.pi * np.clip(t, 0, 1) ** 0.75) ** 0.8) * k
+    rads[-1] = 1.5 * k
     m, s, side = tube(F, path, rads)
-    # ciuffi tondi e leggeri lungo il bordo (piccoli archi regolari) e punta crema smerlata
-    tuft = np.zeros_like(m)
-    for q in np.arange(0.18, 0.9, 0.09):
-        i = int(q * (len(path) - 1))
-        for sd in (-1, 1):
-            d = path[min(i + 1, len(path) - 1)] - path[i]
-            d = d / (np.linalg.norm(d) + 1e-6)
-            nrm = np.array([d[1], -d[0]]) * sd
-            c = path[i] + nrm * rads[i] * 0.86
-            r = max(2.0, rads[i] * 0.3)
-            tuft |= oval(F, c[0], c[1], r, r)
-    m = m | tuft
-    s = np.where(tuft & (s == 0), 0.5, s)
-    tipc = path[int(0.66 * (len(path) - 1))]
-    zz = np.abs(((side + 1) * 2.0) % 1.0 - 0.5) * 2
-    tip = m & (s > 0.67 + 0.03 * zz)
+    # punta allungata e appuntita + due ciuffi grandi ai lati della punta
+    d = path[-1] - path[-4]
+    d = d / (np.linalg.norm(d) + 1e-6)
+    nrm = np.array([d[1], -d[0]])
+    j = int(0.86 * (len(path) - 1))
+    pj, rj = path[j], rads[j]
+    end = path[-1] + d * 7 * k
+    extra = poly(F, [tuple(pj + nrm * rj * 0.9), tuple(end), tuple(pj - nrm * rj * 0.9)])
+    for sd in (-1, 1):
+        b0 = pj + nrm * sd * rj * 0.95
+        tipt = b0 + nrm * sd * 4.5 * k + d * 8 * k
+        side_pts = np.vstack([bez([b0 - d * 3 * k, b0 + nrm * sd * 4 * k, tipt], 8),
+                              bez([tipt, b0 + d * 3 * k, b0 + d * 6 * k], 8)])
+        extra |= poly(F, side_pts)
+    newm = extra & ~m
+    m = m | extra
+    s = np.where(newm, 1.0, s)
+    tip = m & (s > 0.68)
     layer(F, m, [(None, "fur")] + ([] if fur_only else [(tip, "cream")]), blur=6 * k, bias=dim)
 
 
-def bandana_front(F, x, y, k, under_chin=False):
-    """y = altezza del collo (sotto il mento)."""
-    if not under_chin:
-        band = poly(F, [(x - 16 * k, y - 3 * k), (x, y - 1 * k), (x + 16 * k, y - 3 * k), (x + 14 * k, y + 4 * k),
-                        (x, y + 6 * k), (x - 14 * k, y + 4 * k)])
-        layer(F, band, [(None, "red")], blur=3 * k, fur=False)
-        return
-    m = np.zeros(F.X.shape, bool)
-    for s in (-1, 1):   # lobi del nodo e due code
-        m |= poly(F, [(x + s * 1 * k, y + 2 * k), (x + s * 13 * k, y - 3 * k), (x + s * 15 * k, y + 2 * k),
-                      (x + s * 12 * k, y + 7 * k)])
-    layer(F, m, [(None, "red")], blur=3 * k, fur=False)
-    for s, L in ((-1, 15), (1, 13)):
-        t = poly(F, [(x + s * 0.5 * k, y + 4 * k), (x + s * 9 * k, y + (4 + L) * k), (x + s * 3.5 * k, y + (2.5 + L) * k),
-                     (x - s * 0.5 * k, y + 8 * k)])
-        layer(F, t, [(None, "red")], blur=3 * k, fur=False, bias=-0.06 if s > 0 else 0)
-    layer(F, oval(F, x, y + 3.5 * k, 4.5 * k, 4 * k), [(None, "red")], blur=2 * k, fur=False, bias=0.08)
-    for s in (-1, 1):
-        line(F, [(x + s * 5 * k, y + 1.6 * k), (x + s * 10 * k, y + 0.5 * k)], max(1, 0.8 * k), F.P["red"][0])
+def bandana_front(F, x, y, k, back=False):
+    """Foulard rosso a triangolo: fascia sul collo, punta sul petto, nodo sul lato sinistro del lupo
+    (a destra per chi guarda; da dietro a sinistra). y = altezza della fascia."""
+    sn = -1 if back else 1
+    band = poly(F, [(x - 17 * k, y - 4 * k), (x, y - 1.5 * k), (x + 17 * k, y - 4 * k), (x + 16 * k, y + 2.5 * k),
+                    (x, y + 5 * k), (x - 16 * k, y + 2.5 * k)])
+    if not back:   # triangolo sul petto con i bordi appena curvi
+        band |= poly(F, np.vstack([bez([(x - 15 * k, y), (x - 8 * k, y + 10 * k), (x, y + 19 * k)], 8),
+                                   bez([(x, y + 19 * k), (x + 8 * k, y + 10 * k), (x + 15 * k, y)], 8)]))
+    layer(F, band, [(None, "red")], blur=4 * k, fur=False)
+    if not back:   # piega centrale del triangolo
+        line(F, [(x - 9 * k, y + 4.5 * k), (x, y + 13 * k)], max(1, 0.8 * k), F.P["red"][1])
+    kx, ky = x + sn * 17 * k, y - 1 * k
+    for dx, dy in ((7, -6), (8, 3)):          # due codine del nodo
+        t = poly(F, [(kx, ky - 2 * k), (kx + sn * dx * k, ky + (dy - 2.5) * k), (kx + sn * (dx + 1.5) * k, ky + (dy + 2) * k),
+                     (kx, ky + 2 * k)])
+        layer(F, t, [(None, "red")], blur=2 * k, fur=False, bias=-0.05)
+    layer(F, oval(F, kx, ky, 3.4 * k, 3.2 * k), [(None, "red")], blur=2 * k, fur=False, bias=0.08)
 
 
 # ---------------------------------------------------------------------------
@@ -724,12 +732,6 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
             ax = x + s * (12 + sp) * k + s * 1.5 * k
             for d in (-5, 0, 5):
                 line(F, [(ax + d * k, g - 6.5 * k), (ax + d * k, g - 1.5 * k)], max(1, 0.9 * k))
-    # bandana (fascia; da dietro il triangolo)
-    if back:
-        tri = poly(F, [(x - 18 * k, g - 82 * k), (x + 18 * k, g - 82 * k), (x, g - 57 * k)])
-        layer(F, tri, [(None, "red")], blur=3 * k, fur=False)
-    else:
-        bandana_front(F, x, g + (NECK_Y + 7) * k, k * 0.9)   # fascia nascosta dietro il nodo
     # braccia (giunzione alla spalla senza linea); quelle in "arms_front" vanno sopra la testa
     front = p.get("arms_front", ())
     for s, spec in zip((-1, 1), p["arms"]):
@@ -741,9 +743,10 @@ def body_front(F, x, g, k=1.0, pose=None, back=False, skip_head=False):
         if p["tail"]:
             tail(F, tp, k)
         head(F, x, g + HEAD_Y * k, k * HS, e, back=True)
+        bandana_front(F, x, g + (NECK_Y + 5) * k, k, back=True)
     else:
         head(F, x, g + HEAD_Y * k, k * HS, e)
-        bandana_front(F, x, g + (NECK_Y + 7) * k, k * 1.15, under_chin=True)   # nodo ben visibile sotto il mento
+        bandana_front(F, x, g + (NECK_Y + 5) * k, k)
         for s, spec in zip((-1, 1), p["arms"]):
             if s in front:
                 draw_arm(F, x, g, k, s, spec)
@@ -767,14 +770,11 @@ def body_side(F, x, g, k=1.0, expr="sicuro"):
     layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * k)
     for d in (12, 16, 19.5):
         line(F, [(x + d * k, g - 7 * k), (x + d * k, g - 1.5 * k)], max(1, 0.9 * k))
-    band = poly(F, [(x - 11 * k, g - 87 * k), (x + 13 * k, g - 85 * k), (x + 15 * k, g - 79 * k), (x - 11 * k, g - 81 * k)])
-    layer(F, band, [(None, "red")], blur=3 * k, fur=False)
     head_side(F, x + 1 * k, g + HEAD_Y * k, k * HS, e)
-    for L, dx in ((15, 4), (12, 9)):
-        t = poly(F, [(x + 12 * k, g - 82 * k), (x + (12 + dx) * k, g - (82 - L) * k), (x + (15 + dx) * k, g - (84 - L) * k),
-                     (x + 16 * k, g - 82 * k)])
-        layer(F, t, [(None, "red")], blur=3 * k, fur=False, bias=-0.05 * dx / 4)
-    layer(F, oval(F, x + 14 * k, g - 82 * k, 4 * k, 3.6 * k), [(None, "red")], blur=2 * k, fur=False, bias=0.08)
+    yb = g + (NECK_Y + 5) * k
+    band = poly(F, [(x - 12 * k, yb - 5 * k), (x + 13 * k, yb - 3 * k), (x + 16 * k, yb + 1 * k),
+                    (x + 15 * k, yb + 6 * k), (x + 18 * k, yb + 17 * k), (x + 10 * k, yb + 7 * k), (x - 12 * k, yb + 1 * k)])
+    layer(F, band, [(None, "red")], blur=4 * k, fur=False)
     # braccio vicino in T-pose: punta verso chi guarda, quindi si vede di punta (spalla + zampetta)
     cx, cy = x + 2 * k, g - 73 * k
     am = oval(F, cx, cy, 9.5 * k, 9 * k)
@@ -807,7 +807,7 @@ def bust(F, x, hy, k, expr, gesture="none"):
             W = (x - s * 14 * k, g - 60 * k)
             am = tube(F, [S, E, W], [8.2 * k, 7.6 * k, 7 * k])[0] | oval(F, x - s * 19 * k, g - 60 * k, 7 * k, 6.6 * k)
             layer(F, am, [(None, "fur")], blur=6 * k, joins=[(S[0], S[1], 9 * k)], bias=0.04 if s < 0 else -0.04)
-        bandana_front(F, x, g + NECK_Y * k, k * 1.15, under_chin=True)
         head(F, x, g + HEAD_Y * k, k * HS, EXPR[expr])
+        bandana_front(F, x, g + (NECK_Y + 5) * k, k)
         return
     body_front(F, x, g, k, pose)
