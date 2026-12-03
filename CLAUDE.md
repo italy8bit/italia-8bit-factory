@@ -152,3 +152,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Rev. 4: un solo fiocco davanti, ciuffo in testa crema (3 viste), fianchi e gambe snelli, coda a ciuffi tondi.
   Rev. 5: foulard rosso a triangolo con nodo di lato (`bandana_front(..., back=)`), ciuffi con punta smussata,
   coda liscia e appuntita con 2 ciuffi grandi in punta.
+  Rev. 6: foulard con nodo dietro la nuca (`bandana_knot`), ciuffo chiaro con ombra (materiale con scarto: `(maschera, rampa, dv)`),
+  corpo = sagoma unica smussata (blur + soglia). Scena: `python3 -m characters.lupo2_scena` -> `output/lupo_v2/02_lupo_balcone.png`
+  (sfondo `reference/sfondi/balcone_v3_giorno.png`, render 3D stile v3 del balcone, senza lupo).
