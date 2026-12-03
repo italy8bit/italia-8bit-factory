@@ -18,11 +18,14 @@ SETS = {"campagna": ("videos/campagna_v2.json", "La campagna toscana"),
 
 
 STYLE = "v2"
+PALETTE = None
 
 
 def render(video, sky, wolf, ts):
     spec = json.loads(Path(video).read_text())
     spec["style"] = STYLE
+    if PALETTE:
+        spec["palette"] = PALETTE
     spec["sky"] = sky
     spec["world3d"]["wolf"] = wolf
     ws = world_spec(spec); bd = sky_backdrop(spec)
@@ -50,7 +53,7 @@ def sheet(name):
             x, y = g + c * (W + g), 52 + r * (H + 40)
             out.paste(Image.fromarray(im).resize((W, H), Image.NEAREST), (x, y))
             dr.text((x, y + H + 8), f"{SKIES[c].upper()}  -  {labels[r]}", font=s, fill=(110, 200, 224))
-    sfx = "" if STYLE == "v2" else "_" + STYLE
+    sfx = ("" if STYLE == "v2" else "_" + STYLE) + (f"_{PALETTE}" if PALETTE else "")
     p = f"output/luce_{name}{sfx}.png"; out.save(p); print("scritto", p, out.size)
     # fotogrammi singoli a piena risoluzione (1080x1920) per guardarli da vicino
     for r, tag in [(0, "senza"), (1, "lupo")]:
@@ -62,5 +65,7 @@ if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "tutti"
     if len(sys.argv) > 2:
         STYLE = sys.argv[2]
+    if len(sys.argv) > 3:
+        PALETTE = sys.argv[3]
     for n in (SETS if which == "tutti" else [which]):
         sheet(n)

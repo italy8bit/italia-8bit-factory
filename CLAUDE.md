@@ -134,7 +134,7 @@ Dettagli completi, prove e numeri: `docs/NOTE_TECNICHE.md` (leggere SOLO la sezi
 ### Decisioni del titolare (non riproporre il contrario)
 - SCARTATI: "bibbia delle texture" a percentuali; cielo "giorno" più chiaro e alberi più chiari (annullati); cipressi
   a cono appuntito (solo smussati a fiamma). Mai nomi di marchi (es. scooter generico anni '60).
-- In attesa di scelta: prove di palette, profondità, palette di riferimento ligure, golden hour (vedi note tecniche).
+- In attesa di scelta: grade "estate" v3 (`"palette": "estate"`), prove di palette, profondità, palette di riferimento ligure, golden hour (vedi note tecniche).
 - Palette "azzurro pop" (`engine/gfx/grade.py`) solo per le battute importanti del lupo, non ancora collegata.
 - Abilità Anatomy (`.claude/skills/anatomy/`) solo se il titolare la chiede.
 - HOW IT WORKS: solido -> traslucido con etichette (pausa ferma 1,5 s) -> funzionamento -> di nuovo solido, dissolvenze

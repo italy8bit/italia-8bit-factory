@@ -46,6 +46,55 @@ def golden(img):
     return (np.clip(f * v[..., None], 0, 1) * 255).astype(np.uint8)
 
 
+def _hue(f):
+    """Tinta 0..360 (numpy, vettoriale)."""
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    mx = f.max(-1); mn = f.min(-1); c = mx - mn + 1e-6
+    h = np.where(mx == r, ((g - b) / c) % 6, np.where(mx == g, (b - r) / c + 2, (r - g) / c + 4)) * 60
+    return h, (mx - mn) / (mx + 1e-6)
+
+
+def estate(img, amount=1.0, keep=None):
+    """PROVA "estate mediterranea" (3/12, richiesta del titolare): circa +35% di vita senza ridisegnare nulla.
+    Esposizione un po' più alta, vibranza (satura di più i colori spenti: marroni e grigi -> terracotta, albicocca),
+    contrasto a S, luci verso l'oro, ombre verso blu-verde e viola, acqua verso il turchese, verdi verso lo smeraldo.
+    `keep` = maschera dei pixel da non toccare (il lupo: mai ricolorato)."""
+    if amount <= 0:
+        return img
+    a = float(amount)
+    f = img.astype(np.float32) / 255
+    f0 = f.copy()
+    h, s = _hue(f)
+    f = f * (1 + 0.10 * a)                                              # esposizione
+    l = f @ LUMW
+    # vibranza: i colori spenti guadagnano di più (i marroni e i grigi caldi diventano terracotta e albicocca)
+    # grigi freddi e violacei (lastricato, muri in ombra chiara) -> beige caldo, come la pietra al sole
+    cold = np.clip(1.4 - np.abs(h - 265) / 50, 0, 1) * np.clip(1.6 - s / 0.25, 0, 1) * np.clip((l - 0.2) / 0.25, 0, 1)
+    l = f @ LUMW
+    f = f + (cold * a)[..., None] * ((l[..., None] * np.array([1.12, 0.98, 0.82])) - f)   # stessa luce, tinta pietra calda
+    k = 1 + a * (0.75 * (1 - s) + 0.3) * (1 - 0.6 * cold)
+    warm = ((h < 50) | (h > 330)) & (s > 0.08)
+    k = np.where(warm, k * (1 + 0.15 * a), k)
+    f = l[..., None] + (f - l[..., None]) * k[..., None]
+    # acqua e azzurri -> turchese brillante (tinte 190-235), verdi -> smeraldo (80-160)
+    blu = np.clip(1 - np.abs(h - 212) / 30, 0, 1) * (s > 0.12)
+    f[..., 1] += a * 0.10 * blu * f[..., 2]
+    f[..., 0] -= a * 0.06 * blu * f[..., 0]
+    ver = np.clip(1 - np.abs(h - 120) / 45, 0, 1) * (s > 0.1)
+    f[..., 1] += a * 0.05 * ver; f[..., 0] -= a * 0.04 * ver
+    # contrasto a S sulla luminosità, poi luci oro e ombre blu-verde/viola
+    l = np.clip(f @ LUMW, 0, 1)
+    l2 = l + a * 0.18 * (l - 0.5) * (1 - np.abs(2 * l - 1))
+    f = f + (l2 - l)[..., None]
+    sh = np.clip(1 - l2 / 0.42, 0, 1)[..., None]; hi = np.clip((l2 - 0.55) / 0.45, 0, 1)[..., None]
+    f = f + a * (hi * np.array([0.06, 0.035, -0.05]) + sh * np.array([0.015, 0.0, 0.05]) * 0.8
+                 + sh * (1 - sh) * np.array([-0.03, 0.02, 0.03]))
+    f = np.clip(f, 0, 1)
+    if keep is not None:
+        f[keep] = f0[keep]
+    return (f * 255 + 0.5).astype(np.uint8)
+
+
 def dquant(img, pal):
     """Due colori più vicini della palette + soglia Bayer, dithering solo tra colori vicini (pixel art pulita)."""
     p = np.array([hx(c) for c in pal])

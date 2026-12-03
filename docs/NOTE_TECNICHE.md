@@ -489,3 +489,11 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - `engine/world_video.py` `finish_frame()`: cielo + filtri dello stile, poi il cielo pulito viene rimesso SOPRA dove c'era
   il colore chiave (maschera ridotta NEAREST per v3), così i filtri non lo toccano. Usato da render, `tests/still_world.py`
   e `tools/landscape_light.py` (ora con stile: `python3 -m tools.landscape_light porto v3`).
+
+## Prova "estate mediterranea" sullo stile v3 (3/12, in attesa di scelta)
+- Richiesta del titolare: circa +30-40% di vita (riferimento: porticciolo estivo saturo), senza ridisegnare nulla.
+- `engine/gfx/grade.py` `estate(img, amount, keep)`: esposizione +10%, grigi freddi/lilla -> pietra calda, vibranza
+  (più forte sui colori spenti e sui caldi), azzurri -> turchese, verdi -> smeraldo, contrasto a S, luci oro, ombre
+  blu-verde/viola. Il lupo (maschera noGlow) non viene mai toccato. Si applica PRIMA della palette v3 e anche al cielo.
+- Attivazione: `"palette": "estate"` nel JSON del video; dose per orario in `estate_amount()` (giorno 1, alba 0,45,
+  tramonto 0,35, notte 0,3). Prova: `python3 -m tools.landscape_light porto v3 estate` -> `output/luce_porto_v3_estate.png`.
