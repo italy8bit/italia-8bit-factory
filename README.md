@@ -75,3 +75,5 @@ python3 -m characters.lupo2_sheets   # crea output/lupo_v2/ (3 secondi)
   immagine `reference/lupo_base/lupo_base_v2_3viste.png`; confronto `output/lupo_base/00_riferimento_vs_codice.png`.
 - Scheletro 2D: `characters/rig.py`; foglio `python3 -m characters.rig_sheet` -> `output/lupo_base/01_scheletro.png`;
   test `python3 -m tests.test_rig`.
+
+- Lupo: kit di montaggio `python3 -m characters.lupo_kit`, loop fermo ma vivo `python3 -m characters.lupo_idle`.

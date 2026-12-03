@@ -146,6 +146,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   (braccia -> `arm_chain`; testa inclinata = coordinate ruotate attorno al collo con `rotated()`, forme ridisegnate;
   zampa sopra la spalla -> disegnata davanti alla testa). Posa vuota = lupo base (test in `tests.test_rig`).
   Foglio `python3 -m characters.lupo_pose` -> `output/lupo_base/02_pose.png` (T, braccia giù, saluto, testa inclinata).
+- **Kit di montaggio** (`characters/lupo_kit.py`): 23 pezzi separati e completi (testa, orecchie, 6 facce, foulard, nodo,
+  busto, braccio/avambraccio/zampa palmo e dorso, coscia/stinco/piede, coda con attaccatura) con perno ->
+  `output/lupo_base/03_kit_montaggio.png`, pezzi trasparenti 4x in `output/lupo_base/kit/` + `perni.json`.
+- **Fase 3 = FERMO MA VIVO** (`characters/lupo_idle.py`): loop di 2 s (60 fotogrammi) con respiro a pixel interi,
+  coda che oscilla attorno all'attaccatura, battito di ciglia, scatto delle orecchie. Ultimo = primo (assert).
+  -> `output/lupo_base/04_idle.mp4` (180x320 x6 = 1080x1920, 3 giri) + `04_idle_contact.png`.
 - `characters/lupo.py`: il lupo parte per parte (funzioni separate: `head_front`, `head_side`, `ear_front`,
   `eye_front`, `brow_front`, `mouth_front`, `hand`, `foot_*`, `tail`, `body_front`, `body_side`).
   Unità k=1: testa 40 px, altezza 3,5 teste (cranio a 140 px dal suolo). k più grande = stesse forme ridisegnate
