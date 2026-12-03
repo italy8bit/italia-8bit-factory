@@ -172,9 +172,13 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   profondità = b cos - a sin (dietro = più scura). Estremi identici ai disegni originali (davanti braccia giù /
   profilo fermo di `lupo_walk`). `body_turn(F,x,g,k,th)`, `head_turn(...)`. Foglio `output/lupo_base/09_giro.png`.
 - **Scena completa** (`characters/lupo_scena_saluto.py [giorno|tramonto]`): 12 s al porto con luce di scena: camminata,
-  frenata, attesa, giro 90->0 in 10 fotogrammi (`body_turn`), saluto (zampa alzata + avambraccio che oscilla),
+  frenata, attesa, giro 90->0 in 10 fotogrammi (`body_turn` con passetto `lift_near/lift_far`), saluto (zampa che sale
+  ad arco vicino al corpo passando per la posa `ARC`, poi avambraccio che oscilla),
   parlato (bocca smirk/o/laugh ogni 3 fotogrammi da `TALK_SEQ`, testa che dondola, senza audio), respiro e ciglia.
   Tempi come costanti in testa al file. -> `output/lupo_base/10_saluto_porto_<ora>.mp4` (circa 50 s di calcolo).
+- **PROSSIMI PASSI (lupo)**: voce vera + bocca a tempo delle parole (prove voce nel branch affectionate-hamilton),
+  sfondo che si muove (mondo 3D) al posto dell'immagine ferma, versione tramonto della scena, corsa/salto,
+  camminata vista di fronte, infine modello 3D low poly.
 - `characters/lupo.py`: il lupo parte per parte (funzioni separate: `head_front`, `head_side`, `ear_front`,
   `eye_front`, `brow_front`, `mouth_front`, `hand`, `foot_*`, `tail`, `body_front`, `body_side`).
   Unità k=1: testa 40 px, altezza 3,5 teste (cranio a 140 px dal suolo). k più grande = stesse forme ridisegnate

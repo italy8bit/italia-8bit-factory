@@ -18,7 +18,7 @@ from characters.lupo_turn import body_turn
 from engine.video import VideoWriter
 
 GY, X0, K = 505, -60, 1.0
-WALK, SLOW, HOLD, TURN, RAISE, WAVE, TALK, REST = 120, 30, 12, 10, 6, 54, 78, 50
+WALK, SLOW, HOLD, TURN, RAISE, WAVE, TALK, REST = 120, 30, 12, 10, 8, 52, 78, 50
 T_SLOW = WALK
 T_HOLD = T_SLOW + SLOW
 T_TURN = T_HOLD + HOLD
@@ -30,6 +30,8 @@ N = T_REST + REST
 # bocca che parla: 0 chiusa, 1 "o", 2 aperta; cambia ogni 3 fotogrammi
 TALK_SEQ = [1, 2, 1, 0, 2, 2, 1, 0, 0, 1, 2, 1, 2, 0, 1, 2, 2, 1, 0, 0, 2, 1, 2, 1, 0, 0]
 MOUTH = ("smirk", "o", "laugh")
+# posa a metà dell'alzata: gomito basso, avambraccio già su
+ARC = {"arm_l": 75, "forearm_l": -10, "arm_r": -35, "forearm_r": 105, "head": -4}
 
 
 def ease(s):
@@ -79,7 +81,10 @@ def wolf_frame(i, F, xw):
         return
     if i < T_RAISE:                                             # giro: 90 -> 0 gradi
         th = 90 * (1 - ease((i - T_TURN + 1) / TURN))
-        body_turn(F, x, g, K, round(th / 5) * 5)
+        u = (i - T_TURN + 1) / TURN                           # passetto: prima il piede vicino, poi il lontano
+        ln = 3.5 * math.sin(math.pi * min(1, u * 2)) if u < 0.5 else 0.0
+        lf = 3.5 * math.sin(math.pi * (u * 2 - 1)) if u >= 0.5 else 0.0
+        body_turn(F, x, g, K, round(th / 5) * 5, lift_near=ln, lift_far=lf)
         return
     down, wave = POSES["braccia giu"], dict(POSES["saluto"])
     e = dict(B.EXPR["sicuro"], mouth="smile")
@@ -87,7 +92,8 @@ def wolf_frame(i, F, xw):
         e["eyes"] = "closed"
     if i < T_TALK:                                              # alza la zampa e saluta
         if i < T_WAVE:
-            pose = mix(down, wave, ease((i - T_RAISE + 1) / RAISE))
+            u = ease((i - T_RAISE + 1) / RAISE)               # zampa ad arco, vicina al corpo (non dritta in fuori)
+            pose = mix(down, ARC, u * 2) if u < 0.5 else mix(ARC, wave, u * 2 - 1)
         else:
             pose = dict(wave, forearm_r=wave["forearm_r"] + 22 * math.sin(2 * math.pi * (i - T_WAVE) / 14))
         front(F, x, g, K, pose, e)

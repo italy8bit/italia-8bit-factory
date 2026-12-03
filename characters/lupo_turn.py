@@ -110,8 +110,9 @@ def head_turn(F, x, y, k, e, th):
         B.brow(F, exr, ey, k, -1, br[0], br[1], br[2])
 
 
-def body_turn(F, x, g, k, th, expr="sicuro"):
-    """Lupo intero fermo (braccia giù) all'angolo th. Agli estremi i disegni originali."""
+def body_turn(F, x, g, k, th, expr="sicuro", lift_near=0.0, lift_far=0.0):
+    """Lupo intero fermo (braccia giù) all'angolo th. Agli estremi i disegni originali.
+    lift_near / lift_far = di quanto si alza il piede (unità del disegno): passetto durante il giro."""
     e = B.EXPR[expr] if isinstance(expr, str) else expr
     if th <= 0:
         draw_front(F, x, g, k, POSES["braccia giu"], expr=expr)
@@ -137,22 +138,23 @@ def body_turn(F, x, g, k, th, expr="sicuro"):
         B.draw_arm(F, sh_far - 17 * k, g, k, 1, spec_far, dim=-0.16 * t)
     # gamba lontana (sinistra) dietro, più scura
     lx = X(12, 4)
-    far = B.tube(F, [(X(10, 3), g - 35 * k), (X(12, 5), g - 21 * k), (lx, g - 9 * k)], [10.5 * k, 9.5 * k, 8.4 * k])[0]
-    far |= B.oval(F, lx + lerp(1, 7, t) * k, g - 5.5 * k, lerp(11, 13, t) * k, 6 * k) & (F.Y < g)
+    lf_, ln_ = lift_far * k, lift_near * k
+    far = B.tube(F, [(X(10, 3), g - 35 * k), (X(12, 5), g - 21 * k - lf_ * 0.5), (lx, g - 9 * k - lf_)], [10.5 * k, 9.5 * k, 8.4 * k])[0]
+    far |= B.oval(F, lx + lerp(1, 7, t) * k, g - 5.5 * k - lf_, lerp(11, 13, t) * k, 6 * k) & (F.Y < g)
     B.layer(F, far, [(None, "fur")], blur=6 * k, bias=-0.14 * t)
     # corpo: busto + pancia + gamba vicina (destra)
     m = B.oval(F, X(0, 0), g - 62 * k, lerp(19, 15, t) * k, 20 * k) | B.oval(F, X(0, 4), g - 46 * k, lerp(23, 17.5, t) * k, lerp(17.5, 16.5, t) * k)
     m |= B.oval(F, X(0, 1), g - 75 * k, lerp(20, 13, t) * k, lerp(8.5, 9, t) * k)
     nx = X(-12, -1)
-    m |= B.tube(F, [(X(-10, -2), g - 35 * k), (X(-12, 0), g - 21 * k), (nx, g - 9 * k)], [lerp(10.5, 12, t) * k, lerp(9, 10.5, t) * k, lerp(7.6, 9.5, t) * k])[0]
-    m |= B.oval(F, nx + lerp(-1, 8, t) * k, g - 5.6 * k, lerp(11, 14, t) * k, lerp(5.8, 6.6, t) * k) & (F.Y < g)
+    m |= B.tube(F, [(X(-10, -2), g - 35 * k), (X(-12, 0), g - 21 * k - ln_ * 0.5), (nx, g - 9 * k - ln_)], [lerp(10.5, 12, t) * k, lerp(9, 10.5, t) * k, lerp(7.6, 9.5, t) * k])[0]
+    m |= B.oval(F, nx + lerp(-1, 8, t) * k, g - 5.6 * k - ln_, lerp(11, 14, t) * k, lerp(5.8, 6.6, t) * k) & (F.Y < g)
     m = (B._blur(B._blur(m.astype(np.float32), 3 * k), 3 * k) > 0.44) & (F.Y < g)
     cream = (B.oval(F, X(0, 15.5), g - 48 * k, lerp(16, 9.5, t) * k, 20 * k) |
              (B.oval(F, X(0, 8), g - 70 * k, lerp(12, 6, t) * k, 7 * k) if t < 0.8 else np.zeros_like(m))) & m
     B.layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * k)
     for d in (-4, 0, 4):
         dx = nx + lerp(0, 8, t) * k + (d * lerp(1, 0.9, t) + lerp(0, 9, t)) * k
-        B.line(F, [(dx, g - 4.5 * k), (dx, g - 1.2 * k)], max(1, 0.9 * k))
+        B.line(F, [(dx, g - 4.5 * k - ln_), (dx, g - 1.2 * k - ln_)], max(1, 0.9 * k))
     # nodo del foulard dietro la nuca: compare quando la nuca si vede
     yb = g + (B.NECK_Y + 2) * k
     if t > 0.55:
