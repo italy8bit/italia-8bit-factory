@@ -119,7 +119,8 @@ Dettagli completi, prove e numeri: `docs/NOTE_TECNICHE.md` (leggere SOLO la sezi
 
 ### Stili (`styles/*.json`, `"style"` nel JSON del video)
 - **v1** predefinito (270x480 x4, toon, contorno scuro). **v2** "illustrazione" (360x640 x3, PBR opaco, filo di luce,
-  glow a pixel, denoise, ombre morbide, AO). **v3** = v2 renderizzato 540x960 + grade oro/blu + palette dall'immagine.
+  glow a pixel, denoise, ombre morbide, AO). **v3** = v2 renderizzato 540x960 + grade oro/blu + palette dall'immagine;
+  grade "estate mediterranea" sempre attivo (colori vivi, lupo escluso; `"palette": "base"` lo spegne).
 - **Cielo della libreria in OGNI video** (`"sky": "alba|giorno|tramonto|notte"`, `{"hour": h}`, `"auto"`, oppure
   `{"timeline": [[t, nome], ...]}` per passaggi graduali). Il cielo comanda la luce: schede in `styles/lights.json`
   applicate a tutti i luoghi da `world/lib/lighting.js` (sole, emisfero, riempimento, luci `userData.practical` =
@@ -134,7 +135,7 @@ Dettagli completi, prove e numeri: `docs/NOTE_TECNICHE.md` (leggere SOLO la sezi
 ### Decisioni del titolare (non riproporre il contrario)
 - SCARTATI: "bibbia delle texture" a percentuali; cielo "giorno" più chiaro e alberi più chiari (annullati); cipressi
   a cono appuntito (solo smussati a fiamma). Mai nomi di marchi (es. scooter generico anni '60).
-- In attesa di scelta: grade "estate" v3 (`"palette": "estate"`), prove di palette, profondità, palette di riferimento ligure, golden hour (vedi note tecniche).
+- v3 aggiornato col grade "estate" (3/12, approvato). In attesa di scelta: prove di palette, profondità, palette di riferimento ligure, golden hour (vedi note tecniche).
 - Palette "azzurro pop" (`engine/gfx/grade.py`) solo per le battute importanti del lupo, non ancora collegata.
 - Abilità Anatomy (`.claude/skills/anatomy/`) solo se il titolare la chiede.
 - HOW IT WORKS: solido -> traslucido con etichette (pausa ferma 1,5 s) -> funzionamento -> di nuovo solido, dissolvenze

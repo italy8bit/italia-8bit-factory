@@ -185,14 +185,18 @@ WOLF_KEEP = ["#865236", "#B38459", "#F6D7A3", "#5a3424", "#c62a24", "#E08A1C"]
 
 
 def estate_amount(spec, sky_name=None):
-    """Forza del grade "estate" (prova 3/12): `"palette": "estate"` nel JSON del video, dosata per orario."""
-    if spec.get("palette") != "estate":
+    """Forza del grade "estate" (base dello stile v3 dal 3/12, dosata per orario in styles/v3.json -> estate_by_sky).
+    `"palette": "base"` nel JSON del video lo spegne; `"palette": "estate"` lo forza anche negli stili che non lo hanno."""
+    from engine import style as STYLE
+    doses = STYLE.of(spec).get("estate_by_sky") or ({"alba": 0.45, "giorno": 1.0, "tramonto": 0.35, "notte": 0.3}
+                                                    if spec.get("palette") == "estate" else None)
+    if not doses or spec.get("palette") == "base":
         return 0.0
     if sky_name is None:
         from engine.gfx import sky as SKY
         skc = spec.get("sky") or spec.get("world3d", {}).get("sky") or "auto"
         sky_name = skc["timeline"][0][1] if isinstance(skc, dict) and skc.get("timeline") else SKY.resolve(skc, spec)["name"]
-    return {"alba": 0.45, "giorno": 1.0, "tramonto": 0.35, "notte": 0.3}.get(sky_name, 1.0)
+    return float(doses.get(sky_name, 1.0))
 
 
 def chat_finish(fr, noglow=None, out=(360, 640), amount=1.0, estate=0.0):
