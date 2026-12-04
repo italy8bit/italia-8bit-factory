@@ -40,6 +40,7 @@ La palette qui sotto **non va usata**: è salvata solo per eventuale consultazio
 | `foto/strada_paese.jpg` | Bottega con due tende a cappottina, finestre con inferriate, balcone, passante |
 | `foto/interno_casa_paesaggio.jpg` | Cucina: finestra aperta su case, termosifone in ghisa, lampada a cono, crocifisso |
 | `foto/porta_2.jpg` | Portone in ferro e vetro con cornice in marmo, zoccolo in pietra bocciardata, contatori del gas |
+| `foto/tombino.jpg` | Tombino quadrato in ghisa con rilievi a diamante, mezzo verniciato |
 
 ## Spazi e composizione
 - Vicoli stretti in prospettiva centrale: due quinte (muro / case) e il cielo come "corridoio" luminoso in mezzo.
@@ -112,6 +113,8 @@ La palette qui sotto **non va usata**: è salvata solo per eventuale consultazio
 - **Muri antichi**: arco ribassato scuro (androne), pietra a vista e intonaco a pezzi, crepe rattoppate, panni stesi sul balcone.
 - **Interni**: piastrelle posate in diagonale, lama di sole che entra, tenda leggera, termosifone in ghisa, lampada a cono appesa, finestra aperta con tapparella mezza alzata (ottima inquadratura "dentro-fuori").
 - **Bottega di paese**: due tende ai lati della porta, inferriate alle finestre, zoccolo in marmo, distributore automatico (senza marchi).
+
+- **Tombini**: ghisa quadrata con rilievi a punta di diamante, telaio, macchie di vernice; aghi di pino e ghiaia intorno (scritte e marchi no).
 
 ## Palette (SOLO archivio, non usare)
 - Intonaci: ocra `#C9A23A`, crema `#E6DCC6`, rosa antico `#C99A84`, beige-grigio `#B8AA98`.
