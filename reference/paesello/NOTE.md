@@ -22,6 +22,17 @@ La palette qui sotto **non va usata**: è salvata solo per eventuale consultazio
 | `foto/paese_4.jpg` | Strada principale larga, segnaletica orizzontale, case colorate, alberi in fondo |
 | `foto/vicolo.jpg` | Vicolo con scalinata in fondo, persiane centinate, lanterna su braccio in ferro battuto |
 | `foto/distributore.jpg` | Distributore di benzina, cartelli stradali, colline con ulivi |
+| `foto/dettaglio_case.jpg` | Intonaco caduto a chiazze che scopre le pietre, colatura di ruggine, cavi |
+| `foto/dettaglio_case_2.jpg` | Altre chiazze di pietra a vista nell'intonaco, ombre di foglie sul muro |
+| `foto/dettaglio_cancello.jpg` | Cancello in ferro arrugginito con rivetti e punte a torciglione, rete verde, canne |
+| `foto/campanile.jpg` | Campanile con cella campanaria ad arco e cuspide a cipolla, chiesa, lago sullo sfondo |
+| `foto/chiesa_paese.jpg` | Chiesa gialla con lesene, campanile in pietra, cipresso, strada con zebre |
+| `foto/giardino.jpg` | Cortile in ghiaia, scala con balaustra di pietra, garage con basculante, palma |
+| `foto/dettaglio_tetti.jpg` | Tetto controluce al tramonto: antenne TV, parabola, gru, cipressi |
+| `foto/dettaglio_tetti_2.jpg` | Tetto in coppi tra i rami, antenne, tenda a righe, tapparelle |
+| `foto/dettaglio_tetti_3.jpg` | Timpano con coppi sul bordo, comignolo a cappello in cotto, colatura sul muro |
+| `foto/balcone.jpg` | Balcone con ringhiera, vasi in terracotta, cicas, tenda da sole, strada sotto |
+| `foto/dettaglio_bar.jpg` | Bancone del bar: mensole di vetro con bottiglie, nicchia ad arco, lampade a cono |
 
 ## Spazi e composizione
 - Vicoli stretti in prospettiva centrale: due quinte (muro / case) e il cielo come "corridoio" luminoso in mezzo.
@@ -74,6 +85,18 @@ La palette qui sotto **non va usata**: è salvata solo per eventuale consultazio
 - **Strada moderna**: strisce bianche e tratteggiate, zebre, lampioni a palo dritti, auto parcheggiate in fila, tende verdi dei negozi.
 - **Periferia**: condomini a torre in mattoni con balconi, rotonda con aiuole, autobus snodato, transenne, cartelli.
 - **Distributore**: pensilina con pompe, totem dei prezzi, paletti gialli, griglia di scolo (marchi da NON riprodurre: logo inventato o nessuno).
+
+## Elementi aggiunti (terza serie)
+- **Muri vissuti**: chiazze dove l'intonaco è caduto con 2-5 pietre a vista e bordo scuro; colature di ruggine e acqua sotto; cavi tesi lungo il marcapiano. Ottime come "decal" sparse sulle facciate.
+- **Ombre di foglie** proiettate sui muri (si possono animare col vento).
+- **Cancelli** in piatti di ferro con rivetti, punte a torciglione, ruggine; rete metallica verde dietro.
+- **Campanili** con cella campanaria ad arco, oculo, cuspide a cipolla o a piramide in cotto, croce in cima.
+- **Chiesa di paese**: facciata gialla con lesene chiare e timpano, finestra a lunetta, cipresso accanto.
+- **Tetti da vicino**: coppi in file, comignolo a cappello di cotto a più piani, bordo del timpano consumato, antenne a pettine, parabole, gru in lontananza.
+- **Cortili**: ghiaia, balaustra in pietra a colonnine, garage con basculante a doghe, vasi.
+- **Balconi** con ringhiera a sbarre, vasi in terracotta e sottovasi, tende da sole a righe con braccio.
+- **Interno bar**: mensole di vetro con file di bottiglie (etichette inventate), specchio, nicchia ad arco.
+- **Campagna piatta**: campo di stoppie a righe, alberi isolati, case basse, colline con cipressi all'orizzonte.
 
 ## Palette (SOLO archivio, non usare)
 - Intonaci: ocra `#C9A23A`, crema `#E6DCC6`, rosa antico `#C99A84`, beige-grigio `#B8AA98`.

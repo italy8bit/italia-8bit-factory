@@ -129,7 +129,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 ## Reference fotografiche
 - `reference/paesello/`: foto dell'utente (paese veneto) + `NOTE.md` con elementi, spazi e forme.
   Usarle per dettagli e composizione, mai per copiare la foto. La palette in `NOTE.md` NON va usata.
-- Altri luoghi: `reference/verona/`, `napoli/`, `lago_garda/`, `venezia/`, `campagna/` (stessa struttura).
+- Altri luoghi: `reference/verona/`, `napoli/`, `lago_garda/`, `venezia/`, `campagna/`, `varie/` (luogo non indicato).
+- Le foto arrivate di lato vanno raddrizzate prima di salvarle.
 - Le foto PNG arrivate dall'iPad si salvano in JPG (qualità 88) per non appesantire il progetto.
 - Marchi, loghi, scritte e personaggi visibili nelle foto non si riproducono mai.
 - Altre foto arriveranno: stessa struttura `reference/<luogo>/foto/` + `NOTE.md`.

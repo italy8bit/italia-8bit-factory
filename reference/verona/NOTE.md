@@ -4,6 +4,7 @@ Uso: elementi, spazi e forme. Niente palette, niente scritte o marchi reali.
 | File | Cosa mostra |
 |---|---|
 | `foto/verona.jpg` | Via stretta del centro tra palazzi alti |
+| `foto/balconi_e_palazzi.jpg` | Palazzi anni '60 a 6-8 piani, balconi a sbalzo, cartelli, traffico e autobus |
 
 - Palazzi a 3-4 piani, intonaco ocra e rosa, zoccolo in bugnato di pietra chiara al piano terra.
 - Finestre gotiche ad arco acuto con cornici in marmo; persiane verdi scure in fila.
@@ -11,3 +12,4 @@ Uso: elementi, spazi e forme. Niente palette, niente scritte o marchi reali.
 - Cornicione con mensoline fitte sotto la gronda.
 - Strada in cubetti di porfido con lastre di pietra ai lati; lampada appesa al centro su un cavo.
 - Scooter parcheggiati in fila, monopattini, paracarri bassi, cartelli di divieto e targhe con il nome della via (senza testo nella scena).
+- Palazzi moderni: balconi a sbalzo uno sopra l'altro con ringhiere, tapparelle, tende, piante; lampade appese ai cavi tra i palazzi; cartelli blu di parcheggio (senza scritte).
