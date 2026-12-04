@@ -33,6 +33,13 @@ La palette qui sotto **non va usata**: è salvata solo per eventuale consultazio
 | `foto/dettaglio_tetti_3.jpg` | Timpano con coppi sul bordo, comignolo a cappello in cotto, colatura sul muro |
 | `foto/balcone.jpg` | Balcone con ringhiera, vasi in terracotta, cicas, tenda da sole, strada sotto |
 | `foto/dettaglio_bar.jpg` | Bancone del bar: mensole di vetro con bottiglie, nicchia ad arco, lampade a cono |
+| `foto/tenda.jpg` | Tenda da sole a righe con bordo smerlato e bastone in alluminio |
+| `foto/recinzione.jpg` | Pilastri del cancello in blocchi di pietra con cappello, ringhiera a lance, rete, aiuola |
+| `foto/mattonelle.jpg` | Interno: piastrelle in diagonale, lama di sole, tenda arancione, porta-finestra |
+| `foto/scalinata_dettaglio_balcone.jpg` | Arco scuro in muro di pietra, balconcino con panni stesi, scala con gerani |
+| `foto/strada_paese.jpg` | Bottega con due tende a cappottina, finestre con inferriate, balcone, passante |
+| `foto/interno_casa_paesaggio.jpg` | Cucina: finestra aperta su case, termosifone in ghisa, lampada a cono, crocifisso |
+| `foto/porta_2.jpg` | Portone in ferro e vetro con cornice in marmo, zoccolo in pietra bocciardata, contatori del gas |
 
 ## Spazi e composizione
 - Vicoli stretti in prospettiva centrale: due quinte (muro / case) e il cielo come "corridoio" luminoso in mezzo.
@@ -97,6 +104,14 @@ La palette qui sotto **non va usata**: è salvata solo per eventuale consultazio
 - **Balconi** con ringhiera a sbarre, vasi in terracotta e sottovasi, tende da sole a righe con braccio.
 - **Interno bar**: mensole di vetro con file di bottiglie (etichette inventate), specchio, nicchia ad arco.
 - **Campagna piatta**: campo di stoppie a righe, alberi isolati, case basse, colline con cipressi all'orizzonte.
+
+## Elementi aggiunti (quarta serie)
+- **Tende da sole**: a righe, bordo smerlato (ondulato), bastone d'alluminio; a cappottina sopra le vetrine.
+- **Recinzioni**: pilastri a blocchi di pietra con cappello piatto, ringhiera a lance, rete metallica, muretto basso con aiuola.
+- **Ingressi**: portone in ferro a riquadri con vetro, cornice in marmo chiaro, soglia, zoccolo in pietra bocciardata, cassette dei contatori, citofono, cassetta lettere, numero civico.
+- **Muri antichi**: arco ribassato scuro (androne), pietra a vista e intonaco a pezzi, crepe rattoppate, panni stesi sul balcone.
+- **Interni**: piastrelle posate in diagonale, lama di sole che entra, tenda leggera, termosifone in ghisa, lampada a cono appesa, finestra aperta con tapparella mezza alzata (ottima inquadratura "dentro-fuori").
+- **Bottega di paese**: due tende ai lati della porta, inferriate alle finestre, zoccolo in marmo, distributore automatico (senza marchi).
 
 ## Palette (SOLO archivio, non usare)
 - Intonaci: ocra `#C9A23A`, crema `#E6DCC6`, rosa antico `#C99A84`, beige-grigio `#B8AA98`.
