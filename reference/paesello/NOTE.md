@@ -12,6 +12,16 @@ La palette qui sotto **non va usata**: è salvata solo per eventuale consultazio
 | `foto/04_zoccolo_finestra_arco.jpg` | Zoccolo in pietra e mattoni sotto l'intonaco, finestrella ad arco con inferriata |
 | `foto/05_facciata_oculo.jpg` | Facciata dal basso: mensole di gronda, finestre con cornice in pietra, oculo |
 | `foto/06_vicolo_muri_alti.jpg` | Salita tra muri alti, lampione a braccio, new jersey, due passanti |
+| `foto/paese_5.jpg` | Discesa a gradoni in ciottoli tra parapetti in pietra con corrimano, chiesa in fondo, pino in primo piano |
+| `foto/porta.jpg` | Porta d'ingresso con grata in ferro a riccioli, intonaco scrostato, tubi del gas, cassetta delle lettere |
+| `foto/paese_tramonto.jpg` | Dall'alto sui cortili: tetti in lamiera ondulata, orti, abeti, condomini anni '70 |
+| `foto/veduta_su_paese.jpg` | Paese sulla collina: campanile tra i cipressi in cima, case a gradoni, strada che sale |
+| `foto/paese_6.jpg` | Estate dall'alto: casa a 3 piani con tapparelle, comignoli, parabola, prato incolto |
+| `foto/palazzi.jpg` | Periferia: condomini in mattoni a torre, rotonda, autobus snodato, transenne |
+| `foto/casa.jpg` | Casa coperta d'edera, muro di ciottoli, cipressi, marciapiede in pietra bianca |
+| `foto/paese_4.jpg` | Strada principale larga, segnaletica orizzontale, case colorate, alberi in fondo |
+| `foto/vicolo.jpg` | Vicolo con scalinata in fondo, persiane centinate, lanterna su braccio in ferro battuto |
+| `foto/distributore.jpg` | Distributore di benzina, cartelli stradali, colline con ulivi |
 
 ## Spazi e composizione
 - Vicoli stretti in prospettiva centrale: due quinte (muro / case) e il cielo come "corridoio" luminoso in mezzo.
@@ -52,6 +62,18 @@ La palette qui sotto **non va usata**: è salvata solo per eventuale consultazio
 - Cipressi stretti e scuri, alberi spogli a rami fini (inverno), siepi squadrate di alloro.
 - Palma bassa in giardino, rami di ippocastano in primo piano (ottimi come quinta z < 10).
 - Vasi e fioriere sui davanzali, piante cadenti dai balconi.
+
+## Elementi aggiunti (seconda serie)
+- **Scalinate e gradoni**: rampe di ciottoli con gradini bassi in pietra chiara, parapetti in pietra con corrimano in ferro su staffe; scalinata dritta in fondo al vicolo.
+- **Porte**: portoncino con grata a riccioli e vetro stampato, soglia in marmo, numero civico, campanello, cassetta delle lettere; griglie tonde di aerazione.
+- **Intonaco scrostato** a chiazze con la muratura grigia sotto, macchie di umidità in basso; tubi del gas e cavi lungo il muro.
+- **Persiane**: a due ante dritte o centinate (arco in alto), aperte contro il muro; tapparelle nelle case più nuove.
+- **Tetti**: coppi rossi, comignoli a cappello, lamiera ondulata su tettoie e casette degli attrezzi, parabole e antenne.
+- **Vegetazione**: edera che copre intere facciate, cipressi in fila (anche 3 uguali davanti a una casa), pini a ombrello, abeti, orti e prati incolti, ulivi sulle colline.
+- **Paese in collina**: campanile in cima circondato da cipressi, case a gradoni sotto, strada dritta che sale (ottima inquadratura verticale).
+- **Strada moderna**: strisce bianche e tratteggiate, zebre, lampioni a palo dritti, auto parcheggiate in fila, tende verdi dei negozi.
+- **Periferia**: condomini a torre in mattoni con balconi, rotonda con aiuole, autobus snodato, transenne, cartelli.
+- **Distributore**: pensilina con pompe, totem dei prezzi, paletti gialli, griglia di scolo (marchi da NON riprodurre: logo inventato o nessuno).
 
 ## Palette (SOLO archivio, non usare)
 - Intonaci: ocra `#C9A23A`, crema `#E6DCC6`, rosa antico `#C99A84`, beige-grigio `#B8AA98`.

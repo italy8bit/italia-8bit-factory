@@ -1,0 +1,13 @@
+# Reference Verona
+Uso: elementi, spazi e forme. Niente palette, niente scritte o marchi reali.
+
+| File | Cosa mostra |
+|---|---|
+| `foto/verona.jpg` | Via stretta del centro tra palazzi alti |
+
+- Palazzi a 3-4 piani, intonaco ocra e rosa, zoccolo in bugnato di pietra chiara al piano terra.
+- Finestre gotiche ad arco acuto con cornici in marmo; persiane verdi scure in fila.
+- Portici e portoni ad arco tondo; balconi con ringhiera in ferro a riccioli su mensole in pietra.
+- Cornicione con mensoline fitte sotto la gronda.
+- Strada in cubetti di porfido con lastre di pietra ai lati; lampada appesa al centro su un cavo.
+- Scooter parcheggiati in fila, monopattini, paracarri bassi, cartelli di divieto e targhe con il nome della via (senza testo nella scena).
