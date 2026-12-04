@@ -1,0 +1,4 @@
+{"name": "paesello_facciata", "title": "Il paesello: facciata (prova reference)", "style": "v3", "lang": "en", "handle": "@8bititaly",
+ "bpm": 120, "hud": false, "audio": false, "sky": {"hour": 17.5},
+ "world3d": {"place": "paesello", "set": "facciata", "loop_period": 8},
+ "scenes": [{"name": "facciata", "duration": 4.0, "subtitle": [], "events": []}]}

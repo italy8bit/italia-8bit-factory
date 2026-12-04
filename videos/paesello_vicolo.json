@@ -1,0 +1,4 @@
+{"name": "paesello_vicolo", "title": "Il paesello: vicolo (prova reference)", "style": "v3", "lang": "en", "handle": "@8bititaly",
+ "bpm": 120, "hud": false, "audio": false, "sky": "tramonto",
+ "world3d": {"place": "paesello", "set": "vicolo", "loop_period": 8},
+ "scenes": [{"name": "vicolo", "duration": 4.0, "subtitle": [], "events": []}]}
