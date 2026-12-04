@@ -157,7 +157,11 @@ def main() -> int:
         return 1
     spec = load_video(args.video)
     print(f"Render di {spec['name']} ...")
-    out = render(spec, args.out, float(spec.get("contact_every", 1.5)))
+    if "world3d" in spec:                      # mondo 3D continuo (three.js): engine/world_video.py
+        from engine.world_video import render as render_world
+        out = render_world(spec, args.out)
+    else:
+        out = render(spec, args.out, float(spec.get("contact_every", 1.5)))
     info = probe(out)
     print(f"OK  {out}  {info['width']}x{info['height']}  {info['fps']:.0f} fps  "
           f"{info['duration']:.2f}s  audio={'si' if info['audio'] else 'no'}")

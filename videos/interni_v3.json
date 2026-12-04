@@ -1,0 +1,23 @@
+{
+ "name": "interni_v3",
+ "title": "Interni italiani (prove)",
+ "style": "v3",
+ "lang": "en",
+ "handle": "@8bititaly",
+ "bpm": 120,
+ "hud": false,
+ "sky": "giorno",
+ "world3d": {
+  "place": "interni",
+  "room": "cucina",
+  "loop_period": 8
+ },
+ "scenes": [
+  {
+   "name": "INTERNO",
+   "duration": 4.0,
+   "subtitle": [],
+   "events": []
+  }
+ ]
+}

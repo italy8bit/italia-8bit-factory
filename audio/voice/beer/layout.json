@@ -1,0 +1,5 @@
+[
+ {"id": "W1", "t0": 0.1, "text": "Mountain beer... colder than my ex!", "who": "wolf", "gain": 1.1},
+ {"id": "F1", "t0": 2.35, "text": "Ahahah! Cin cin!", "who": "friend", "gain": 1.0},
+ {"id": "W2", "t0": 3.1, "text": "Cin cin!", "who": "wolf", "gain": 1.15}
+]

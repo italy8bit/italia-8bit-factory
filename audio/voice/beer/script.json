@@ -1,0 +1,5 @@
+{"world3d": {"voice": [
+ {"id": "W1", "who": "wolf", "voice": "im_nicola", "speed": 1.0, "gain": 1.1, "text": "Mountain beer... colder than my ex!"},
+ {"id": "F1", "who": "friend", "voice": "if_sara", "speed": 1.05, "gain": 1.0, "text": "*Ahahah!* *Cin cin!*"},
+ {"id": "W2", "who": "wolf", "voice": "im_nicola", "speed": 1.0, "gain": 1.15, "text": "*Cin cin!*"}
+]}}

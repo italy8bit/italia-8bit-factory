@@ -1,0 +1,26 @@
+{
+ "name": "piazza_v2",
+ "title": "Piazza italiana di sera (stile v2)",
+ "style": "v2",
+ "lang": "en",
+ "subtitles": "en",
+ "handle": "@8bititaly",
+ "bpm": 120,
+ "hud": false,
+ "contact_every": 0.5,
+ "sky": "notte",
+ "mix": {"style": "italian", "plan": [[0.0, "A"]], "music": 0.5, "fx": 0.4},
+ "world3d": {"place": "piazzetta", "loop_period": 5,
+             "anchors": ["fountain", "marmo", "travertino", "sampietrini", "lampione", "finestra"]},
+ "scenes": [{"name": "PIAZZA", "duration": 5.0,
+   "caption": "PIAZZA ITALIANA: LA FONTANA DI SERA",
+   "zoom": [[0, 1.0], [5, 1.4], [10, 1.0]],
+   "subtitle": [],
+   "events": [
+     {"type": "label", "text": "FONTANA", "at": "fountain", "offset": [-20, -46], "beat": 1.2},
+     {"type": "label", "text": "MARMO", "at": "marmo", "offset": [26, -34], "beat": 2.4},
+     {"type": "label", "text": "TRAVERTINO", "at": "travertino", "offset": [-80, -30], "beat": 3.6},
+     {"type": "label", "text": "SAMPIETRINI", "at": "sampietrini", "offset": [10, 20], "beat": 4.8},
+     {"type": "label", "text": "LAMPIONE", "at": "lampione", "offset": [-30, -40], "beat": 6.0}
+   ]}]
+}

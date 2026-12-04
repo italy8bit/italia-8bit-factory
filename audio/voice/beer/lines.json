@@ -1,0 +1,32 @@
+[
+ {
+  "id": "W1",
+  "file": "W1_33ba76b758.wav",
+  "dur": 2.338,
+  "beeps": [],
+  "text": "Mountain beer... colder than my ex!",
+  "gain": 1.1,
+  "speed": 1.0,
+  "who": "wolf"
+ },
+ {
+  "id": "F1",
+  "file": "F1_e594c025f1.wav",
+  "dur": 1.619,
+  "beeps": [],
+  "text": "*Ahahah!* *Cin cin!*",
+  "gain": 1.0,
+  "speed": 1.05,
+  "who": "friend"
+ },
+ {
+  "id": "W2",
+  "file": "W2_882e972d84.wav",
+  "dur": 0.873,
+  "beeps": [],
+  "text": "*Cin cin!*",
+  "gain": 1.15,
+  "speed": 1.0,
+  "who": "wolf"
+ }
+]

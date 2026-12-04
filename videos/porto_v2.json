@@ -1,0 +1,12 @@
+{
+ "name": "porto_v2",
+ "title": "Il porticciolo ligure (set fisso)",
+ "style": "v2",
+ "lang": "en",
+ "handle": "@8bititaly",
+ "bpm": 120,
+ "hud": false,
+ "sky": "giorno",
+ "world3d": {"place": "porto", "loop_period": 8, "anchors": ["wolf", "lighthouse", "church"]},
+ "scenes": [{"name": "PORTO", "duration": 4.0, "subtitle": [], "events": []}]
+}

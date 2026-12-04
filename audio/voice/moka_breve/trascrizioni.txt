@@ -1,0 +1,24 @@
+A_voce_attuale         L1  You wanna drink coffee like a real car? It's alien. Follow me. I show you.
+A_voce_attuale         L2  This is the Mocha. Not a machine, not a capsule. Capsules are for astronauts.
+A_voce_attuale         L3  Water down coffee in the middle fire under, and pressure does the magic.
+A_voce_attuale         L4  Listen, this noise, this is Italian ASMR.
+A_voce_attuale         L5  milk. After 11th, makifari is a crime.
+A_voce_attuale         L6  Now you know. Unka bishi.
+C_sornione             L1  You wanna drink coffee like a real c***** Italian? Follow me, I show you.
+C_sornione             L2  This is the mukha, not a machine, not a capsule. Capsules are for astronauts.
+C_sornione             L3  Water down, coffee in the middle, fire under, and pressure does the magic.
+C_sornione             L4  Listen. This noise, this is Italian ASMR.
+C_sornione             L5  milk after 11, Makifai is a crime.
+C_sornione             L6  Now you know. Kapishu.
+D_cattivo              L1  You wanna drink coffee like a real car? Italian, follow me, I show you.
+D_cattivo              L2  This is the mocha, not a machine, not a capsule. Capsules are for astronauts.
+D_cattivo              L3  Water down, coffee in the middle, fire under, and pressure does the magic.
+D_cattivo              L4  Listen, this is Italian ASMR.
+D_cattivo              L5  Milk after a legend, Makifai is a crime.
+D_cattivo              L6  Now you know. Capisci.
+E_teatrale_scartato    L1  You want to drink coffee like a real car? Godly! Follow me, Edgar. I should have wiggled.
+E_teatrale_scartato    L2  is Igamoka, not a machine, not a capsule. Capsules are for astral gods.
+E_teatrale_scartato    L3  Water down, coffee in the middle, fire under, riot go club! And pressure does them magic.
+E_teatrale_scartato    L4  link or the this is Italian a s m r
+E_teatrale_scartato    L5  Milk! Oh! After too long and now I've been Muckify. It is a crime.
+E_teatrale_scartato    L6  You know, you know. Capisci.

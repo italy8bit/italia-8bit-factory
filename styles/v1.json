@@ -1,0 +1,8 @@
+{
+ "name": "v1",
+ "descr": "Stile originale 8BIT ITALY (tutto il lavoro fino alla prova v2): 270x480 x4, luce toon a 4 gradini, contorno scuro, texture piene, grafica v1 (HUD, banner, titoli ARCADE, sottotitoli).",
+ "width": 270, "height": 480, "scale": 4,
+ "material": "toon", "tex_soft": 0.0,
+ "post": {},
+ "hud": "v1"
+}

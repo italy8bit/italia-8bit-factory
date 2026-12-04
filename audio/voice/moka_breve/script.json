@@ -1,0 +1,72 @@
+{
+ "_descr": "Provini voce del lupo per il video breve della moka (docs/scripts/moka_breve_v3.md, carattere in docs/lupo_voce.md).",
+ "lines": [
+  {
+   "id": "L1",
+   "text": "You wanna drink coffee like a real kah{beep} Italian? (pausa) Follow me. (pausa corta) I show you.",
+   "speed": 0.88
+  },
+  {
+   "id": "L2",
+   "text": "This is the moka. (pausa corta) Not a machine. Not a capsule. (pausa) Capsules are for astronauts.",
+   "speed": 0.9
+  },
+  {
+   "id": "L3",
+   "text": "Water down, coffee in the middle, fire under... (pausa corta) and pressure does the magic.",
+   "speed": 0.92
+  },
+  {
+   "id": "L4",
+   "text": "Listen... this noise? (pausa) This is Italian A. S. M. R.",
+   "speed": 0.88
+  },
+  {
+   "id": "L5",
+   "text": "Milk? (pausa) After eleven? (pausa corta) *Ma che fai?!* (pausa corta) Is a crime.",
+   "speed": 0.9
+  },
+  {
+   "id": "L6",
+   "text": "Now you know. (pausa) *Capisci?*",
+   "speed": 0.85
+  }
+ ],
+ "takes": {
+  "kokoro_raw": {
+   "engine": "kokoro",
+   "raw": true,
+   "label": "A_voce_attuale"
+  },
+  "kokoro_boss": {
+   "engine": "kokoro",
+   "semi": -3,
+   "rasp": 0.5,
+   "label": "B_attuale_piu_boss"
+  },
+  "cb_sornione": {
+   "engine": "chatterbox",
+   "exaggeration": 0.6,
+   "cfg": 0.35,
+   "semi": -2,
+   "rasp": 0.4,
+   "label": "C_sornione"
+  },
+  "cb_cattivo": {
+   "engine": "chatterbox",
+   "exaggeration": 0.9,
+   "cfg": 0.25,
+   "semi": -3.5,
+   "rasp": 0.7,
+   "label": "D_cattivo"
+  },
+  "cb_teatrale": {
+   "engine": "chatterbox_off",
+   "exaggeration": 1.3,
+   "cfg": 0.2,
+   "semi": -3,
+   "rasp": 0.6,
+   "label": "E_teatrale_scartato"
+  }
+ }
+}

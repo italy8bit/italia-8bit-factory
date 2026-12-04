@@ -326,3 +326,38 @@ def subtitle(frame, s: str, p: float = 1.0, key_color=None, y: int = 398, scale:
         lw = D.line_width(ln, "sans", scale)
         D.rich_line(frame, W // 2 - lw // 2, y + 4 + i * lh, vis, D.CREAM, key_color, "sans", scale,
                     shadow=False)
+
+
+# ---------------------------------------------------------------------------
+# Titolo grande pop-up (prima scena)
+# ---------------------------------------------------------------------------
+
+def title_card(frame, text: str, y: int, p: float, out: float = 0.0, key_color=None) -> None:
+    """Titolo grande con il font ARCADE (engine/gfx/arcade_font.py): righe con '|', *parola chiave* in oro a bande.
+    Ogni riga entra con un pop (ease-out-back) a cascata ed esce verso l'alto."""
+    from . import arcade_font as AF
+    if p <= 0 or out >= 1:
+        return
+    yy = y
+    for i, row in enumerate(text.split("|")):
+        key = "*" in row
+        plain = row.replace("*", "")
+        base = AF.render(plain, "gold" if key else "cream")
+        scale = 2 if base.width * 2 <= W - 12 else 1
+        im = np.asarray(AF.render(plain, "gold" if key else "cream", scale))
+        h, w = im.shape[:2]
+        q = (p - i * 0.35) / 0.9
+        if q > 0:
+            k = D.ease_out_back(min(1.0, q)) * (1 - D.ease_out(min(1.0, out)))
+            if k > 0.05:
+                hh, ww = max(1, int(round(h * k))), max(1, int(round(w * k)))
+                sub = im[(np.arange(hh) * h / hh).astype(int)][:, (np.arange(ww) * w / ww).astype(int)]
+                x0 = W // 2 - ww // 2
+                y0 = yy + h // 2 - hh // 2 - int(30 * D.ease_out(min(1.0, out)))
+                Hh, Ww = frame.shape[:2]
+                xa, ya, xb, yb = max(0, x0), max(0, y0), min(Ww, x0 + ww), min(Hh, y0 + hh)
+                if xb > xa and yb > ya:
+                    s2 = sub[ya - y0:yb - y0, xa - x0:xb - x0]
+                    a = s2[..., 3] > 0
+                    frame[ya:yb, xa:xb][a] = s2[..., :3][a]
+        yy += h - 2

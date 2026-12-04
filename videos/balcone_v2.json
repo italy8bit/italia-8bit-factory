@@ -1,0 +1,12 @@
+{
+ "name": "balcone_v2",
+ "title": "Il balcone (set fisso)",
+ "style": "v2",
+ "lang": "en",
+ "handle": "@8bititaly",
+ "bpm": 120,
+ "hud": false,
+ "sky": "giorno",
+ "world3d": {"place": "balcone", "loop_period": 4, "anchors": ["table", "ashtray", "plant", "dome", "railing"]},
+ "scenes": [{"name": "BALCONE", "duration": 4.0, "subtitle": [], "events": []}]
+}

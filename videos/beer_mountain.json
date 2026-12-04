@@ -1,0 +1,87 @@
+{
+ "name": "lupo_birra_montagna",
+ "title": "Cin cin in the mountains",
+ "lang": "en",
+ "subtitles": "en",
+ "handle": "@8bititaly",
+ "bpm": 120,
+ "contact_every": 0.5,
+ "caption": "Mountain beer hits different 🍺🏔️ Cin cin! #italy #dolomiti #beer #8bititaly",
+ "mix": {
+  "style": "italian",
+  "plan": [
+   [
+    0.0,
+    "A"
+   ]
+  ],
+  "music": 0.35,
+  "fx": 0.4,
+  "voice": 2.0,
+  "duck": 0.5,
+  "duck_fade": 0.4,
+  "duck_merge": 2.0,
+  "kick": 0.25
+ },
+ "world3d": {
+  "place": "mountain_bar",
+  "width": 270,
+  "height": 480,
+  "loop_period": 5,
+  "voice_layout": "audio/voice/beer/layout.json",
+  "beats": {
+   "w1": [
+    0.1,
+    2.44
+   ],
+   "f1": [
+    2.35,
+    3.97
+   ],
+   "clink": 3.7
+  },
+  "anchors": [
+   "wolfHead",
+   "friendHead",
+   "mugs"
+  ]
+ },
+ "scenes": [
+  {
+   "name": "CIN CIN",
+   "duration": 5.0,
+   "subtitle": [
+    {
+     "text": "Mountain beer... colder than my *ex*!",
+     "beat": 0.2,
+     "dur": 4.5
+    },
+    {
+     "text": "Ahahah! *Cin cin!*",
+     "beat": 4.7,
+     "dur": 3.0
+    }
+   ],
+   "events": [
+    {
+     "type": "sfx",
+     "sound": "clink",
+     "beat": 7.4
+    },
+    {
+     "type": "rings",
+     "dur": 1.5,
+     "at": "mugs",
+     "beat": 7.4
+    },
+    {
+     "type": "sfx",
+     "sound": "sip",
+     "beat": 8.0
+    }
+   ]
+  }
+ ],
+ "hud": false,
+ "sky": "giorno"
+}
