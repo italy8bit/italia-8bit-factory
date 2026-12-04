@@ -125,3 +125,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Fase 3: luoghi `colosseo` (anche `time: "notte"`), `milano`, `trecime` in `world/places/`; camera a chiavi con
   `world/lib/cam.js` (Catmull-Rom, focale in mm, lieve "a mano"); folle a blocchi e piccioni in `world/lib/people.js`.
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
+
+## Reference fotografiche
+- `reference/paesello/`: foto dell'utente (paese veneto) + `NOTE.md` con elementi, spazi e forme.
+  Usarle per dettagli e composizione, mai per copiare la foto. La palette in `NOTE.md` NON va usata.
+- Altre foto arriveranno: stessa struttura `reference/<luogo>/foto/` + `NOTE.md`.
