@@ -9,7 +9,8 @@
 //             finestre con cornice in pietra e ferma-persiane, oculo in conci, tenda smerlata a righe, portone in ferro con
 //             cornice di marmo, zoccolo bocciardato, contatori, tombino, timpano in coppi, comignolo a cappello, antenne.
 //  "vigneto"  dentro i filari: corridoi d'erba, pali di testa, erba secca, cipressi, casale, lago e montagne a strati.
-// Camera: spec.cam = {a: {eye, target, mm}, b: {...}} interpolata con ease su tutta la durata. Ambiente periodico in P.
+// Camera: spec.cam = {a: {eye, target, mm}, b: {...}} interpolata con ease su tutta la durata, oppure spec.camFrames =
+// [{eye, target, mm}, ...] una per fotogramma (decisa dal video, es. tools/lupo_paesello.py). Ambiente periodico in P.
 import * as THREE from '../vendor/three/three.module.js';
 import { pixelTexture, hash } from '../lib/pixel.js';
 import { matTex, waterTex } from '../lib/library.js';
@@ -337,8 +338,12 @@ export async function create(spec, { W, H }) {
   const cam = spec.cam || DEF[SET], dur = spec.loopT || 4;
   const lerp = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
   function update(t, tau) {
-    const u = ease(Math.min(1, Math.max(0, t / dur)));
-    aim(camera, { eye: lerp(cam.a.eye, cam.b.eye, u), target: lerp(cam.a.target, cam.b.target, u), mm: cam.a.mm + (cam.b.mm - cam.a.mm) * u });
+    if (spec.camFrames) {                  // camera decisa dal video, una per fotogramma (es. per incollarci il lupo 2D)
+      const S = spec.camFrames; aim(camera, S[Math.min(S.length - 1, Math.max(0, Math.round(t * 30)))]);
+    } else {
+      const u = ease(Math.min(1, Math.max(0, t / dur)));
+      aim(camera, { eye: lerp(cam.a.eye, cam.b.eye, u), target: lerp(cam.a.target, cam.b.target, u), mm: cam.a.mm + (cam.b.mm - cam.a.mm) * u });
+    }
     if (lake) lake.set(tau);
     flock(tau); for (const f of anim) f(tau);
   }

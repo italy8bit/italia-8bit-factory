@@ -161,6 +161,7 @@ Dettagli completi, prove e numeri: `docs/NOTE_TECNICHE.md` (leggere SOLO la sezi
 | Paesaggi: campagna toscana, porticciolo ligure; cielo continuo v2/v3 | `world/places/campagna.js`, `porto.js`, `world/lib/landscape.js`, `tools/landscape_light.py` |
 | Storyboard | `tools/storyboard*.py` |
 | Prova lupo blu in 10 scenari, interni (cucina, salumeria, barbiere, trattoria, salotto) | `tools/lupo_blu_scenari.py`, `world/places/interni.js`, `characters/` (copie) |
+| LUPO V2 (2D) al paesello 3D: cammina, si gira, saluta, parla, espressioni, dolly zoom, salto | `tools/lupo_paesello.py`, `characters/LUPO_V2.md`, `world/places/paesello.js` (`camFrames`) |
 
 ### Da fare (aperto)
 - Prossimo giro sul video parlato: tempi più lenti, recitazione più ampia (vedi note tecniche, "Da fare").
@@ -169,6 +170,7 @@ Dettagli completi, prove e numeri: `docs/NOTE_TECNICHE.md` (leggere SOLO la sezi
 - Ogni nuova sezione dettagliata va in `docs/NOTE_TECNICHE.md`; qui solo regole, decisioni e una riga d'indice.
 
 ## Reference fotografiche
+- Prova col lupo: `python3 -m tools.lupo_paesello` (LUPO V2 2D incollato nel paesello 3D, 5 scene, 34 s).
 - `reference/paesello/`: foto dell'utente (paese veneto) + `NOTE.md` con elementi, spazi e forme.
   Usarle per dettagli e composizione, mai per copiare la foto. La palette in `NOTE.md` NON va usata.
 - Altri luoghi: `reference/verona/`, `napoli/`, `lago_garda/`, `venezia/`, `campagna/`, `mare/`, `varie/` (luogo non indicato).

@@ -80,6 +80,16 @@ Schede di riferimento in `reference/lupo/`, modello in codice in `world/lib/wolf
 python3 -m tests.wolf_sheet     # output/lupo_tpose.png (fronte, profilo, retro) e output/lupo_pose.png (posa di prova)
 ```
 
+## Prova: il LUPO V2 al paesello (tutto quello che sa fare finora)
+```bash
+python3 -m tools.lupo_paesello            # circa 10 minuti la prima volta (sfondi 3D), poi 3-4 minuti
+python3 -m tools.lupo_paesello --stills   # solo un foglio di prova veloce (output/lupo_paesello_stills.png)
+```
+34 s in stile v3: il Lupo V2 (2D, ramo magical-heisenberg) dentro il paesello 3D fatto dalle foto. Vicolo al tramonto
+(cammina, frena, si gira, saluta), facciata all'alba (parla, 5 espressioni), vigneto (dolly zoom), collina col
+campanile (NUOVO: salto), vicolo di notte (vista di 3/4 che parla, occhiolino, saluto). Voce segnaposto 8-bit.
+Risultati: `output/lupo_paesello.mp4`, `_contact.png`, `_frame0.png`.
+
 ## Documentazione
 - `CLAUDE.md`: regole, decisioni e indice (corto, letto a ogni sessione).
 - `docs/NOTE_TECNICHE.md`: tutti i dettagli tecnici e le prove, sezione per sezione.

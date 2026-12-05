@@ -517,3 +517,20 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   sceglie l'angolazione per ogni secondo (stesso tau = stesso istante). Palette v3: colori fissi `WOLF_KEEP_BLU`
   (senza, gli occhi verdi diventano grigi). Strumento `tools/lupo3d_angoli.py` -> `output/lupo_blu_3d/` (A set, B 3/4, C dal basso).
   Ingombro: il modello è alto circa 1,5 m come il lupo di prima (il lupo 2D incollato era più piccolo).
+
+
+## Prova: LUPO V2 (2D) dentro il paesello 3D (5/12, `tools/lupo_paesello.py`)
+- File del Lupo V2 portati dal ramo `claude/magical-heisenberg-tsoctj` (vedi `characters/LUPO_V2.md`), `tests.test_rig` TUTTO OK.
+- Il paesello accetta `spec.camFrames` (una camera {eye, target, mm} per fotogramma, indice = round(t*30)): la camera
+  la decide lo script, che con la stessa formula di `aim()` proietta i piedi del lupo (metri) sullo schermo 360x640.
+- Grandezza del lupo: K = pixel per metro x 1,2 m / 160 px (altezza misurata a K = 1), arrotondata a 0,02.
+  Camminata nel mondo: STEP = 4*A/N * 1,2/160 m per fotogramma (il piede a terra non scivola, con qualsiasi K).
+- Dolly zoom: pixel per metro costanti sul piano del lupo (mm = PPM*12*d/320); camera alzata di 0,3 m e dritta,
+  così il lupo sta sotto il centro senza muoversi sullo schermo.
+- Salto (nuovo): carica (braccia indietro, schiacciato 9%), volo a parabola (allungato allo stacco), atterraggio
+  schiacciato 11% che torna su. Schiacciamento = righe intere tolte/duplicate con i piedi fermi (`squash_rows`).
+- Ombra fredda sotto i piedi: più piccola e chiara quando è in aria. Luce `alba` del lupo aggiunta da fuori a `LUCI`.
+- Sfondi in cache: `output/tmp/lupo_paesello/<scena>.npy` (`--bg` per rifarli). Voce: `chip_voice` (segnaposto),
+  bocca dalla lettera che si sta dicendo (vocali A/E aperta, O/U "o", M chiusa).
+- Limiti visti: il lupo è sempre davanti a tutto (niente oggetti 3D che lo coprono); facciata vicina = si vede solo
+  il piano terra (con la camera alta il lupo esce dal fotogramma).
