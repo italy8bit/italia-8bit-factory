@@ -64,7 +64,8 @@ python3 -m tests.test_testa34      # test della testa di 3/4 (deve dire TUTTO OK
 - Parte 1, zampe (mani) davanti e di 3/4: è una zampa, niente pollice. 8 zampe (riposo, dorso, palmo, aperta, pugno,
   indica, presa, sul fianco) che possono girare su se stesse (0 dorso, 90 di lato, 180 palmo), braccio col gomito.
   Risultati in `output/lupo_mani/`: `01_mani.png` (zampe in grande e a grandezza vera), `02_pose_mani.png` (pose davanti,
-  prima/dopo), `03_zampa_gira.png` (la zampa che gira), `04_pose_34.png` (pose di 3/4, prima/dopo).
+  prima/dopo), `03_zampa_gira.png` (la zampa che gira), `04_pose_34.png` (pose di 3/4, prima/dopo),
+  `05_pose_profilo.png` (pose di profilo, prima/dopo), `06_tre_viste.png` (stesse pose davanti, 3/4 e profilo).
 - Testa di 3/4 (45 gradi) sistemata: occhi verso il muso (il lontano più stretto), orecchie verso la nuca
   (la lontana dietro la testa). Foglio prima/dopo: `output/lupo_testa/01_testa_34.png`.
 - Il giro (`output/lupo_base/09_giro.png`) a 45 gradi usa la stessa testa di 3/4.

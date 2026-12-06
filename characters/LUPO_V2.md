@@ -58,7 +58,13 @@ from characters import lupo_mani as M
 M.draw_front(F, x, g, k, M.POSES["mano sul fianco"])        # davanti: (sinistra schermo, destra schermo)
 M.draw_34(F, x, g, k, M.POSES_34["tiene"])                  # 3/4, muso a destra: (braccio vicino, braccio lontano)
 ```
-Fogli: `output/lupo_mani/01_mani.png`, `02_pose_mani.png`, `03_zampa_gira.png`, `04_pose_34.png`.
+Di profilo (90 gradi): `M.draw_side(F, x, g, k, M.POSES_SIDE["saluto"])` con (braccio vicino, braccio lontano).
+Il corpo è il profilo approvato (`lupo_walk`, fermo); il braccio gira nel piano dello schermo: a1 = 90 giù,
+meno di 90 in avanti, più di 90 indietro; a2 negativo = avambraccio piegato in avanti. La zampa è la stessa delle
+altre viste girata di 90 gradi: la vicina mostra il dorso, la lontana (dietro, più scura) il palmo.
+Le stesse pose nelle tre viste: `M.VIEW_POSES` (riposo, saluto, sul fianco, indica, ta-dà, tiene, pugni).
+Fogli: `output/lupo_mani/01_mani.png`, `02_pose_mani.png`, `03_zampa_gira.png`, `04_pose_34.png`,
+`05_pose_profilo.png`, `06_tre_viste.png`.
 Test: `python3 -m tests.test_mani`.
 
 ## Testa di 3/4 (45 gradi) sistemata: `characters/lupo_34.py`
@@ -76,7 +82,7 @@ Giro continuo (`lupo_turn.head_turn`): occhi, orecchie, muso, naso e bocca passa
 (davanti 0°, 3/4 45°, profilo 90°) con `key3(th, v0, v45, v90)`: a 45° il giro coincide con la testa di 3/4,
 agli altri angoli si muove morbido tra i disegni. Cambiando le costanti di `lupo_34` cambia anche il giro.
 
-Da fare: zampe nella vista di profilo, poi gambe e piedi (camminata vista davanti), testa e coda.
+Da fare: gambe e piedi (camminata vista davanti), testa e coda.
 
 ## Prossimi passi
 Voce vera + bocca a tempo, sfondo che si muove (mondo 3D), versione tramonto, corsa/salto,

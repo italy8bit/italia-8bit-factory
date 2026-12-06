@@ -1,4 +1,4 @@
-"""ZAMPE (mani) E BRACCIA del Lupo V2: vista davanti e vista di 3/4 (fase "parte per parte": mani).
+"""ZAMPE (mani) E BRACCIA del Lupo V2: vista davanti, di 3/4 e di profilo (fase "parte per parte": mani).
 
 Problema del disegno base: una sola mano ("mitt", vista di piatto) che viene solo GIRATA. Con le braccia giù la mano
 della posa a T ruota di 75 gradi e punta in fuori: niente polso, niente gomito.
@@ -19,7 +19,8 @@ Lato s: +1 = destra dello schermo (zampa sinistra del lupo), -1 = sinistra; v si
 
 Uso: python3 -m characters.lupo_mani
   -> output/lupo_mani/01_mani.png (zampe davanti), 02_pose_mani.png (pose davanti, prima/dopo),
-     03_zampa_gira.png (ogni zampa che gira su se stessa), 04_pose_34.png (pose di 3/4, prima/dopo)
+     03_zampa_gira.png (ogni zampa che gira su se stessa), 04_pose_34.png (pose di 3/4, prima/dopo),
+     05_pose_profilo.png (pose di profilo, prima/dopo), 06_tre_viste.png (stesse pose davanti, 3/4, profilo)
 """
 from __future__ import annotations
 
@@ -269,6 +270,11 @@ def draw_arm(F, x, g, k, s, arm: Arm, dim=0.0):
     paint_hand(F, W, ang, k, s, arm.hand, extra_body=am, joins=[(S[0], S[1], 9 * k)], dim=dim, prop=arm.prop,
                roll=roll)
     # gomito: piega morbida all'interno quando il braccio è piegato
+    _elbow(F, E, k, s, arm)
+
+
+def _elbow(F, E, k, s, arm):
+    """Piega del gomito all'interno quando il braccio è piegato più di 35 gradi (s = verso di x del braccio)."""
     bend = abs(arm.a2)
     if bend > 35:
         t1 = math.radians(arm.a1)
@@ -330,6 +336,53 @@ def draw_34(F, x, g, k, arms, expr="sicuro", talk=0, turn=45.0):
 
 
 # ---------------------------------------------------------------------------
+# vista di profilo (90 gradi, muso a destra): stesso lupo del profilo approvato (lupo_walk, fermo), braccia nuove
+# ---------------------------------------------------------------------------
+SIDE_F1, SIDE_F2 = 0.88, 0.82      # braccio e avambraccio di profilo (come il profilo approvato: un po' più corti)
+
+
+def chain_side(S, k, arm: Arm):
+    """Braccio di profilo: gira nel piano dello schermo attorno alla spalla S.
+    a1 = 90 giù, meno di 90 in avanti (verso il muso), più di 90 indietro; a2 negativo = avambraccio piegato in avanti."""
+    t1, t2 = math.radians(arm.a1), math.radians(arm.a1 + arm.a2)
+    E = (S[0] + math.cos(t1) * B.UA * SIDE_F1 * arm.f1 * k, S[1] + math.sin(t1) * B.UA * SIDE_F1 * arm.f1 * k)
+    W = (E[0] + math.cos(t2) * B.FA * SIDE_F2 * arm.f2 * k, E[1] + math.sin(t2) * B.FA * SIDE_F2 * arm.f2 * k)
+    return E, W, math.degrees(math.atan2(math.sin(t2), math.cos(t2)))
+
+
+def draw_arm_side(F, S, k, near, arm: Arm, dim=0.0):
+    """Braccio nuovo di profilo. near = braccio vicino (davanti al corpo) o lontano (dietro, più scuro).
+    La zampa è la stessa delle altre viste, girata di 90 gradi: la vicina mostra il dorso, la lontana il palmo."""
+    s = -1 if near else 1             # lato della zampa come davanti e di 3/4 (vicino = sinistra schermo)
+    E, W, fa = chain_side(S, k, arm)
+    am = B.tube(F, [S, E, W], [8.2 * k, 7.0 * k, 5.2 * k])[0]
+    roll = arm.roll + (90.0 if s > 0 else -90.0)
+    paint_hand(F, W, fa + s * arm.wrist, k, s, arm.hand, extra_body=am,
+               joins=[(S[0], S[1], 9 * k)] if near else (), dim=dim, prop=arm.prop, roll=roll)
+    _elbow(F, E, k, 1, arm)
+
+
+def draw_side(F, x, g, k, arms, expr="sicuro"):
+    """Lupo fermo di profilo (muso a destra) con braccia nuove. arms = (braccio vicino, braccio lontano).
+    Il corpo è quello del profilo approvato (lupo_walk.frame fermo); una vecchia tupla lascia il braccio di prima."""
+    from characters import lupo_walk as Lw
+    a_near, a_far = arms
+    old_arm = Lw.arm
+
+    def arm_new(F_, S, ang, near):
+        a = a_near if near else a_far
+        if not isinstance(a, Arm):
+            return old_arm(F_, S, ang, near)
+        draw_arm_side(F_, S, k, near, a, dim=0.05 if near else -0.16)
+    keep = (Lw.X, Lw.G, Lw.K)
+    Lw.X, Lw.G, Lw.K, Lw.arm = x, g, k, arm_new
+    try:
+        Lw.frame(0, amp=0.0, expr=expr, F=F, ground=False)
+    finally:
+        (Lw.X, Lw.G, Lw.K), Lw.arm = keep, old_arm
+
+
+# ---------------------------------------------------------------------------
 # pose di prova
 # ---------------------------------------------------------------------------
 RIPOSO = Arm(64, 14, "riposo", wrist=6)
@@ -355,6 +408,30 @@ POSES_34 = {
     "ta-da": (Arm(30, -22, "aperta", wrist=-40, roll=45), Arm(-8, -10, "aperta", wrist=-30, roll=-45)),
     "tiene": (Arm(78, 95, "presa", f2=0.8, prop=prop_handle), FAR_RIPOSO),
     "pugni": (Arm(70, 10, "pugno", wrist=4), Arm(74, 8, "pugno", wrist=4)),
+}
+# vista di profilo: (braccio vicino, davanti al corpo; braccio lontano, dietro)
+# (a1 = 90 giù, meno di 90 in avanti; il braccio vicino passa davanti al corpo: la zampa resta davanti alla pancia,
+# il saluto sta sotto il muso per non coprire la faccia)
+SIDE_RIPOSO = Arm(80, -22, "riposo")
+FAR_SIDE_RIPOSO = Arm(86, -18, "riposo")
+POSES_SIDE = {
+    "riposo": (SIDE_RIPOSO, FAR_SIDE_RIPOSO),
+    "saluto": (Arm(5, -60, "palmo", roll=90, wrist=-45), FAR_SIDE_RIPOSO),
+    "zampa sul fianco": (Arm(118, -78, "fianco", wrist=-10), FAR_SIDE_RIPOSO),
+    "indica avanti": (Arm(-4, -2, "indica", roll=45), FAR_SIDE_RIPOSO),
+    "ta-da": (Arm(20, -40, "aperta", wrist=-30, roll=90), Arm(150, 20, "aperta", roll=-90)),
+    "tiene": (Arm(96, -92, "presa", f2=0.9, prop=prop_handle), FAR_SIDE_RIPOSO),
+    "pugni": (Arm(80, -22, "pugno"), Arm(86, -18, "pugno")),
+}
+# le stesse pose nelle tre viste (nome nel foglio -> davanti, 3/4, profilo)
+VIEW_POSES = {
+    "riposo": ("riposo", "riposo", "riposo"),
+    "saluto": ("saluto", "saluto", "saluto"),
+    "sul fianco": ("mano sul fianco", "zampa sul fianco", "zampa sul fianco"),
+    "indica": ("indica", "indica avanti", "indica avanti"),
+    "ta-da": ("ta-da", "ta-da", "ta-da"),
+    "tiene": ("tiene", "tiene", "tiene"),
+    "pugni": ("pugni", "pugni", "pugni"),
 }
 # angolo con cui ogni zampa compare nel foglio grande (lato destro dello schermo; 90 = giù, 0 = in fuori, -90 = su)
 SHOW = dict(riposo=90, dorso=90, palmo=-90, aperta=-30, pugno=90, indica=0, presa=-100, fianco=105)
@@ -488,8 +565,43 @@ def sheet_poses_34(path="output/lupo_mani/04_pose_34.png"):
     _pose_grid([("prima", None)] + list(POSES_34.items()), draw, path, "LUPO V2 - POSE DI 3/4", cols=4)
 
 
+def sheet_side(path="output/lupo_mani/05_pose_profilo.png"):
+    from characters import lupo_walk as Lw
+
+    def draw(F, x, g, arms):
+        if arms is None:
+            draw_side(F, x, g, 0.95, ((0, 0, "mitt"), (0, 0, "mitt")))      # tuple vecchie = braccia di prima
+        else:
+            draw_side(F, x, g, 0.95, arms)
+    _pose_grid([("prima", None)] + list(POSES_SIDE.items()), draw, path, "LUPO V2 - POSE DI PROFILO", cols=4)
+
+
+def sheet_views(path="output/lupo_mani/06_tre_viste.png"):
+    """Le stesse pose nelle tre viste base: davanti (0), 3/4 (45), profilo (90). Stesso lupo, stesse zampe."""
+    from engine.gfx import draw as D
+    P = B.palette("notte", eyes="verde")
+    names = list(VIEW_POSES)
+    CW, RH, LW, TOP = 142, 200, 58, 30
+    F = B.Fig(LW + CW * len(names), TOP + RH * 3, P)
+    D.text(F.rgb, 8, 4, "LUPO V2 - LE TRE VISTE CON LE ZAMPE NUOVE", INK, outline=None, shadow=False)
+    for j, n in enumerate(names):
+        D.text(F.rgb, LW + CW * j + CW // 2, 18, n.upper(), INK, outline=None, shadow=False, align="center")
+    views = (("DAVANTI", "0", lambda x, g, n: draw_front(F, x, g, 0.95, POSES[n])),
+             ("3/4", "45", lambda x, g, n: draw_34(F, x, g, 0.95, POSES_34[n])),
+             ("PROFILO", "90", lambda x, g, n: draw_side(F, x, g, 0.95, POSES_SIDE[n])))
+    for i, (lab, deg, draw) in enumerate(views):
+        g = TOP + RH * i + RH - 8
+        D.text(F.rgb, 6, g - 100, lab, INK, outline=None, shadow=False)
+        D.text(F.rgb, 6, g - 90, deg + " GRADI", SOFT, outline=None, shadow=False)
+        for j, n in enumerate(names):
+            draw(LW + CW * j + CW // 2 - (6 if i == 2 else 0), g, VIEW_POSES[n][i])
+    _save(F.rgb, path, scale=3)
+
+
 if __name__ == "__main__":
     sheet_hands()
     sheet_poses()
     sheet_turn()
     sheet_poses_34()
+    sheet_side()
+    sheet_views()

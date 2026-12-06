@@ -138,6 +138,11 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `draw_34`), test `python3 -m tests.test_mani`. Rollio della zampa: 0 dorso, 90 di lato, 180 palmo; di 3/4
   (`new_arms(turn=45)`) la zampa vicina mostra più dorso, quella lontana più palmo.
   Le specifiche vecchie `(a1, a2, "mitt")` passano al disegno base: pose vecchie identiche al pixel.
+- Zampe di profilo (90°): `draw_side(F, x, g, k, (vicino, lontano))`, pose `POSES_SIDE`. Corpo = profilo approvato
+  (`lupo_walk.frame` fermo, si sostituisce solo `Lw.arm`); il braccio gira nel piano dello schermo (a1 = 90 giù,
+  meno di 90 in avanti), braccio x0,88 e avambraccio x0,82; la zampa è la stessa girata di 90° (vicina dorso,
+  lontana palmo). Il saluto sta sotto il muso per non coprire la faccia.
+- Le stesse pose nelle tre viste: `VIEW_POSES`, foglio `output/lupo_mani/06_tre_viste.png` (`sheet_views`).
 - Viste base: davanti 0°, 3/4 45°, profilo 90°.
 - Testa di 3/4 corretta (`characters/lupo_34.py`, costanti `EYE_NEAR`, `EYE_FAR`, `EAR_NEAR`, `EAR_FAR`): gli occhi
   stanno davanti e scivolano verso il muso (lontano più stretto, sopracciglio tagliato sulla testa), le orecchie

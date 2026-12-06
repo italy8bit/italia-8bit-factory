@@ -87,6 +87,31 @@ for roll, want in ((0, False), (60, False), (150, True), (180, True)):
     parts = M.paw_parts(fr, "open", roll, 0.0)
     check(f"cuscinetti a {roll} gradi: {'sì' if want else 'no'}", parts["cream"].any() == want)
 
+# 4d) profilo: con le braccia di prima è identico al profilo approvato, e lupo_walk torna com'era
+from characters import lupo_walk as Lw
+keep = (Lw.X, Lw.G, Lw.K, Lw.arm)
+F1 = B.Fig(200, 250, P)
+M.draw_side(F1, 100, 240, 0.95, ((0, 0, "mitt"), (0, 0, "mitt")))
+F2 = B.Fig(200, 250, P)
+Lw.X, Lw.G, Lw.K = 100, 240, 0.95
+Lw.frame(0, amp=0.0, F=F2, ground=False)
+Lw.X, Lw.G, Lw.K = keep[:3]
+n = int((F1.rgb != F2.rgb).any(axis=2).sum())
+check("profilo con le braccia di prima identico", n == 0, f"{n} pixel diversi")
+check("lupo_walk rimesso a posto", (Lw.X, Lw.G, Lw.K, Lw.arm) == keep)
+
+# 4e) le pose nuove di profilo: dentro il foglio, e la zampa vicina gira come nel 3/4 (90 gradi in più)
+for pose_name, arms in M.POSES_SIDE.items():
+    F = B.Fig(200, 250, P)
+    M.draw_side(F, 100, 240, 0.95, arms)
+    ys, xs = np.nonzero(F.alpha)
+    inside = xs.min() > 0 and xs.max() < 199 and ys.min() > 0
+    check(f"posa nuova di profilo '{pose_name}'", inside, f"{int(F.alpha.sum())} pixel")
+near_sal = M.POSES_SIDE["saluto"][0]
+check("saluto di profilo: si vede il palmo", abs(M.HANDS[near_sal.hand][1] + near_sal.roll - 90 - 180) < 1e-9)
+check("ogni posa ha il suo nome nelle tre viste", all(
+    a in M.POSES and b in M.POSES_34 and c in M.POSES_SIDE for a, b, c in M.VIEW_POSES.values()))
+
 # 5) le pose nuove cambiano solo braccia e mani: la testa resta quella del lupo base
 F0 = B.Fig(200, 250, P)
 B.body_front(F0, 100, 240, 0.95, dict(B.TPOSE, arms=((76, 4, "mitt"), (76, 4, "mitt"))))
