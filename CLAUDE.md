@@ -146,6 +146,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Di profilo i cuscinetti NON si vedono (deciso dal titolare): zampe aperte e lontane mostrano il dorso.
 - DA RICORDARE (titolare): quando faremo il movimento, aggiornare le braccia del giro (`lupo_turn.body_turn`)
   con le zampe nuove (ora usa ancora le braccia vecchie).
+- Gambe e piedi: `characters/lupo_gambe.py`, test `python3 -m tests.test_gambe`. Catena anca -> ginocchio -> caviglia
+  -> piede come le braccia: `Leg(knee=(avanti/fuori, su), ankle=(avanti/fuori, su), foot, fa, over)` = spostamenti
+  dalla posa in piedi (anca dal corpo, ginocchio e caviglia dal suolo); `knee=None` = cinematica inversa.
+  `drop` abbassa/alza il corpo (+ giù). Piedi `piatto`, `punta`, `pianta` (cuscinetti solo con la pianta verso chi
+  guarda, es. seduto); di profilo il piede ruota (`fa`, + punta giù) e sulle punte le dita restano piatte a terra.
+  `body_front`, `body_34`, `body_side` (profilo: sostituisce `Lw.leg` e, da seduto, `B.tail`); `Leg()` = in piedi =
+  disegni approvati identici al pixel. Pose `LEG_POSES` (in piedi, gambe larghe, passo, punte, piegato, ginocchio su,
+  salto, seduto) per le tre viste; fogli `output/lupo_gambe/01_piedi.png`, `02_gambe_tre_viste.png`.
 - Viste base: davanti 0°, 3/4 45°, profilo 90°.
 - Testa di 3/4 corretta (`characters/lupo_34.py`, costanti `EYE_NEAR`, `EYE_FAR`, `EAR_NEAR`, `EAR_FAR`): gli occhi
   stanno davanti e scivolano verso il muso (lontano più stretto, sopracciglio tagliato sulla testa), le orecchie

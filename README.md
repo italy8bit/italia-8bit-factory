@@ -69,3 +69,7 @@ python3 -m tests.test_testa34      # test della testa di 3/4 (deve dire TUTTO OK
 - Testa di 3/4 (45 gradi) sistemata: occhi verso il muso (il lontano più stretto), orecchie verso la nuca
   (la lontana dietro la testa). Foglio prima/dopo: `output/lupo_testa/01_testa_34.png`.
 - Il giro (`output/lupo_base/09_giro.png`) a 45 gradi usa la stessa testa di 3/4.
+- Parte 2, gambe e piedi (`python3 -m characters.lupo_gambe`, test `python3 -m tests.test_gambe`): anca, ginocchio,
+  caviglia e piede nelle tre viste; piedi piatti, sulle punte, pianta con i cuscinetti (seduto). 8 pose: in piedi,
+  gambe larghe, passo, punte, piegato, ginocchio su, salto, seduto. Fogli in `output/lupo_gambe/`:
+  `01_piedi.png` (piedi in grande) e `02_gambe_tre_viste.png` (le pose davanti, di 3/4 e di profilo).

@@ -362,9 +362,10 @@ def draw_arm_side(F, S, k, near, arm: Arm, dim=0.0):
     _elbow(F, E, k, 1, arm)
 
 
-def draw_side(F, x, g, k, arms, expr="sicuro"):
+def draw_side(F, x, g, k, arms, expr="sicuro", breath=0):
     """Lupo fermo di profilo (muso a destra) con braccia nuove. arms = (braccio vicino, braccio lontano).
-    Il corpo è quello del profilo approvato (lupo_walk.frame fermo); una vecchia tupla lascia il braccio di prima."""
+    Il corpo è quello del profilo approvato (lupo_walk.frame fermo); una vecchia tupla lascia il braccio di prima.
+    breath = pixel interi di cui sale il busto (negativo = scende: lo usano le gambe piegate)."""
     from characters import lupo_walk as Lw
     a_near, a_far = arms
     old_arm = Lw.arm
@@ -377,7 +378,7 @@ def draw_side(F, x, g, k, arms, expr="sicuro"):
     keep = (Lw.X, Lw.G, Lw.K)
     Lw.X, Lw.G, Lw.K, Lw.arm = x, g, k, arm_new
     try:
-        Lw.frame(0, amp=0.0, expr=expr, F=F, ground=False)
+        Lw.frame(0, amp=0.0, breath=breath, expr=expr, F=F, ground=False)
     finally:
         (Lw.X, Lw.G, Lw.K), Lw.arm = keep, old_arm
 

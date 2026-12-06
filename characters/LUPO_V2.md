@@ -69,6 +69,25 @@ Fogli: `output/lupo_mani/01_mani.png`, `02_pose_mani.png`, `03_zampa_gira.png`, 
 `05_pose_profilo.png`, `06_tre_viste.png`.
 Test: `python3 -m tests.test_mani`.
 
+## Gambe e piedi, nelle tre viste: `characters/lupo_gambe.py`
+Il disegno base aveva le gambe incollate al corpo, sempre dritte. Ora ogni gamba è una catena come il braccio:
+anca (perno sul corpo) -> ginocchio -> caviglia -> piede, nelle tre viste (davanti, 3/4, profilo).
+- Posa = spostamenti dalla posa in piedi: `Leg(knee=(avanti o in fuori, su), ankle=(avanti o in fuori, su))`;
+  davanti "in fuori" si specchia da solo, di 3/4 e di profilo vale verso il muso. `knee=None`: ginocchio calcolato.
+- `drop` = quanto scende il corpo (+ giù, - su): piegato, salto, seduto. L'anca segue il corpo, ginocchio e caviglia
+  restano riferiti al suolo; da seduto la coda resta sopra il suolo.
+- Piedi (perno = caviglia): `piatto`, `punta` (tallone su), `pianta` (cuscinetti crema, solo quando la pianta guarda
+  chi guarda, per esempio seduto con le gambe in avanti). Di profilo il piede ruota sulla caviglia (`fa`, + = punta
+  giù); sulle punte le dita restano piatte a terra.
+- Gambe dritte unite al corpo come nel disegno base; `over=True` (ginocchio su, seduto) = pezzo davanti alla pancia.
+- `Leg()` (in piedi) = disegni approvati identici al pixel in tutte e tre le viste (test).
+```python
+from characters import lupo_gambe as G
+G.draw_pose(F, x, g, k, "seduto", 0)                        # 0 davanti, 1 di 3/4, 2 di profilo
+G.body_front(F, x, g, k, arms, (G.Leg(), G.Leg((1, 13), (1, 9), over=True)))   # ginocchio su (destra schermo)
+```
+Fogli: `output/lupo_gambe/01_piedi.png`, `02_gambe_tre_viste.png`. Test: `python3 -m tests.test_gambe`.
+
 ## Testa di 3/4 (45 gradi) sistemata: `characters/lupo_34.py`
 Viste base: davanti 0°, 3/4 45°, profilo 90°. A 45° un punto della testa (a = di lato, b = in avanti) va sullo
 schermo a circa (a + b) x 0,7: gli occhi stanno davanti, quindi scivolano verso il muso; le orecchie stanno dietro
@@ -84,7 +103,7 @@ Giro continuo (`lupo_turn.head_turn`): occhi, orecchie, muso, naso e bocca passa
 (davanti 0°, 3/4 45°, profilo 90°) con `key3(th, v0, v45, v90)`: a 45° il giro coincide con la testa di 3/4,
 agli altri angoli si muove morbido tra i disegni. Cambiando le costanti di `lupo_34` cambia anche il giro.
 
-Da fare: gambe e piedi (camminata vista davanti), testa e coda.
+Da fare: coda, testa (bocche ed espressioni), poi il movimento (camminata vista davanti, giro con braccia nuove).
 
 ## Prossimi passi
 Voce vera + bocca a tempo, sfondo che si muove (mondo 3D), versione tramonto, corsa/salto,
