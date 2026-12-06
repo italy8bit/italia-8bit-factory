@@ -45,6 +45,19 @@ from characters.lupo_luce import grade, LUCI            # luce della scena sul l
 Regole: si disegna sempre sulla griglia nativa (mai ingrandire bitmap), il lupo si incolla nella scena a pixel
 interi, il file base non si modifica (luce e palette nuove si aggiungono da fuori).
 
+## Mani e braccia nuove (vista davanti), `characters/lupo_mani.py`
+Il disegno base aveva una sola mano che veniva solo girata: con le braccia giù puntava in fuori, senza gomito.
+Ora 9 mani disegnate apposta, tutte con il perno al polso: `riposo` (lungo il fianco, pollice avanti), `dorso`,
+`palmo`, `aperta`, `pugno`, `indica`, `pollice`, `presa` (tiene un oggetto: `prop`), `fianco`.
+Braccio: `Arm(a1, a2, hand, wrist, f1, f2, front, prop)`; a1 = braccio (0 in fuori, 90 giù), a2 = avambraccio,
+wrist = piega del polso (+ verso il corpo), f1/f2 = scorcio, front = sopra la testa. Gomito con piega se a2 > 35°.
+```python
+from characters import lupo_mani as M
+M.draw_front(F, x, g, k, M.POSES["mano sul fianco"])          # o (Arm(...), Arm(...))
+```
+Fogli: `output/lupo_mani/01_mani.png`, `02_pose_mani.png`. Test: `python3 -m tests.test_mani`.
+Da fare: mani nella vista di 3/4 e di profilo, poi gambe e piedi (camminata vista davanti), testa e coda.
+
 ## Prossimi passi
 Voce vera + bocca a tempo, sfondo che si muove (mondo 3D), versione tramonto, corsa/salto,
 camminata vista di fronte, modello 3D low poly.

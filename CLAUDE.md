@@ -125,3 +125,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Fase 3: luoghi `colosseo` (anche `time: "notte"`), `milano`, `trecime` in `world/places/`; camera a chiavi con
   `world/lib/cam.js` (Catmull-Rom, focale in mm, lieve "a mano"); folle a blocchi e piccioni in `world/lib/people.js`.
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
+
+## LUPO V2 (mascotte 2D, richiesta dal titolare il 6/12)
+- Il lupo resta in 2D (niente 3D): disegnato in codice, si lavora "parte per parte" (mani, braccia, gambe, testa, coda).
+- Scheda: `characters/LUPO_V2.md`. Disegno base `characters/base/lupo_base_v2.py`: NON si modifica, le parti nuove
+  si aggiungono da fuori. Gli scenari (porto, paesello) servono solo come riferimento o sfondo.
+- Regola delle parti: ogni parte ha più disegni (viste) con lo stesso perno; la rotazione ritocca solo l'angolo,
+  quando la parte gira davvero si cambia disegno (scambio di disegni).
+- Mani (vista davanti): `characters/lupo_mani.py` (`Arm`, `HANDS`, `POSES`, `draw_front`), test `python3 -m tests.test_mani`.
+  Le specifiche vecchie `(a1, a2, "mitt")` passano al disegno base: pose vecchie identiche al pixel.

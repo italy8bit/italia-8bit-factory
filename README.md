@@ -51,3 +51,14 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
   `python3 -m tests.lookdev3d B` crea `output/lookdev_ABC.png` e `output/lookdev_B.mp4`.
 - Fase 3 (tre inquadrature di prova): fatta. `python3 -m tests.phase3` crea `output/shot_colosseo_tramonto.mp4`,
   `output/shot_milano_notte.mp4`, `output/shot_trecime_alba.mp4` e i fogli di contatto.
+
+## La mascotte: LUPO V2 (2D, parte per parte)
+Il lupo blu col foulard rosso, disegnato in codice in 2D. Scheda completa: `characters/LUPO_V2.md`.
+```bash
+python3 -m tests.test_rig          # scheletro del lupo (deve dire TUTTO OK)
+python3 -m characters.lupo_mani    # foglio delle mani e delle pose
+python3 -m tests.test_mani         # test delle mani (deve dire TUTTO OK)
+```
+- Parte 1, mani (vista davanti): 9 mani disegnate apposta (riposo, dorso, palmo, aperta, pugno, indica,
+  pollice su, presa, sul fianco), braccio col gomito, 9 pose di prova.
+  Risultati: `output/lupo_mani/01_mani.png` (le mani in grande e a grandezza vera), `02_pose_mani.png` (prima/dopo).
