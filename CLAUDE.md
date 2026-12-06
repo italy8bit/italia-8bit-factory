@@ -132,5 +132,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   si aggiungono da fuori. Gli scenari (porto, paesello) servono solo come riferimento o sfondo.
 - Regola delle parti: ogni parte ha più disegni (viste) con lo stesso perno; la rotazione ritocca solo l'angolo,
   quando la parte gira davvero si cambia disegno (scambio di disegni).
-- Mani (vista davanti): `characters/lupo_mani.py` (`Arm`, `HANDS`, `POSES`, `draw_front`), test `python3 -m tests.test_mani`.
+- È una ZAMPA, non una mano: niente pollice (deciso dal titolare). Proporzioni da peluche: zampa tonda e cicciotta
+  da ogni lato, polso più stretto; pieghe delle dita sempre dentro la sagoma.
+- Zampe davanti e di 3/4: `characters/lupo_mani.py` (`Arm`, `HANDS`, `paw_parts`, `POSES`, `POSES_34`, `draw_front`,
+  `draw_34`), test `python3 -m tests.test_mani`. Rollio della zampa: 0 dorso, 90 di lato, 180 palmo; di 3/4
+  (`new_arms(turn=45)`) la zampa vicina mostra più dorso, quella lontana più palmo.
   Le specifiche vecchie `(a1, a2, "mitt")` passano al disegno base: pose vecchie identiche al pixel.
+- Da sistemare nella fase testa: rettangolino chiaro sull'orecchio nella vista di 3/4 (c'è già nel disegno base).

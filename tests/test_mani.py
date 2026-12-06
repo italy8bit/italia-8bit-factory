@@ -1,4 +1,4 @@
-"""Test delle mani nuove del Lupo V2 (characters/lupo_mani.py).
+"""Test delle zampe nuove del Lupo V2 (characters/lupo_mani.py), vista davanti e di 3/4.
 Uso: python3 -m tests.test_mani   (deve dire TUTTO OK)"""
 from __future__ import annotations
 
@@ -37,13 +37,28 @@ for pose_name, pose in LP.POSES.items():
     check(f"posa vecchia '{pose_name}' identica", n == 0, f"{n} pixel diversi")
 check("draw_arm del disegno base rimesso a posto", B.draw_arm.__module__ == B.__name__)
 
-# 3) ogni mano è speculare tra destra e sinistra dello schermo (sagoma)
+# 2b) anche la vista di 3/4 vecchia passa identica
+from characters import lupo_34 as L34
+F1 = B.Fig(160, 250, P)
+L34.body_34(F1, 80, 240, 0.95)
+F2 = B.Fig(160, 250, P)
+with M.new_arms(turn=45):
+    L34.body_34(F2, 80, 240, 0.95)
+n = int((F1.rgb != F2.rgb).any(axis=2).sum())
+check("3/4 vecchia identica", n == 0, f"{n} pixel diversi")
+check("rotazione del lupo rimessa a zero", M._TURN[0] == 0.0)
+
+# 2c) niente pollice: nessuna zampa ha più la forma "pollice"
+check("niente pollice (è una zampa)", "pollice" not in M.HANDS and all(
+    "pollice" not in [a.hand for a in arms if isinstance(a, M.Arm)] for arms in M.POSES.values()))
+
+# 3) ogni zampa è speculare tra destra e sinistra dello schermo (sagoma), anche mentre gira su se stessa
 for name in M.HANDS:
-    for ang in (90, 0, -60, 120):
+    for ang, roll in ((90, 0), (0, 0), (-60, 0), (120, 0), (90, 45), (90, -45), (0, 30)):
         k, n = 2.0, 140
         Fa, Fb = B.Fig(n, n, P), B.Fig(n, n, P)
-        M.paint_hand(Fa, (n / 2, n / 2), ang, k, 1, name)
-        M.paint_hand(Fb, (n / 2, n / 2), 180 - ang, k, -1, name)
+        M.paint_hand(Fa, (n / 2, n / 2), ang, k, 1, name, roll=roll)
+        M.paint_hand(Fb, (n / 2, n / 2), 180 - ang, k, -1, name, roll=roll)
         d = int((Fa.alpha != Fb.alpha[:, ::-1]).sum())
         if d:
             break
@@ -56,6 +71,21 @@ for pose_name, arms in M.POSES.items():
     ys, xs = np.nonzero(F.alpha)
     inside = xs.min() > 0 and xs.max() < 199 and ys.min() > 0
     check(f"posa nuova '{pose_name}'", inside, f"{int(F.alpha.sum())} pixel")
+
+# 4b) le pose nuove di 3/4
+for pose_name, arms in M.POSES_34.items():
+    F = B.Fig(200, 250, P)
+    M.draw_34(F, 100, 240, 0.95, arms)
+    ys, xs = np.nonzero(F.alpha)
+    inside = xs.min() > 0 and xs.max() < 199 and ys.min() > 0
+    check(f"posa nuova di 3/4 '{pose_name}'", inside, f"{int(F.alpha.sum())} pixel")
+
+# 4c) la zampa che gira: il palmo (cuscinetti) si vede solo quando guarda chi guarda
+for roll, want in ((0, False), (60, False), (150, True), (180, True)):
+    F = B.Fig(140, 140, P)
+    fr = M.Frame(F, (70, 70), 90, 2.0, 1)
+    parts = M.paw_parts(fr, "open", roll, 0.0)
+    check(f"cuscinetti a {roll} gradi: {'sì' if want else 'no'}", parts["cream"].any() == want)
 
 # 5) le pose nuove cambiano solo braccia e mani: la testa resta quella del lupo base
 F0 = B.Fig(200, 250, P)

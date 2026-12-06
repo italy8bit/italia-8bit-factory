@@ -1,17 +1,25 @@
-"""MANI E BRACCIA del Lupo V2, vista davanti (fase "parte per parte": mani).
+"""ZAMPE (mani) E BRACCIA del Lupo V2: vista davanti e vista di 3/4 (fase "parte per parte": mani).
 
 Problema del disegno base: una sola mano ("mitt", vista di piatto) che viene solo GIRATA. Con le braccia giù la mano
 della posa a T ruota di 75 gradi e punta in fuori: niente polso, niente gomito.
-Soluzione (scambio di disegni, come nei cartoni 2D a pezzi): ogni mano ha più VISTE disegnate apposta, tutte con
-lo stesso perno (il polso). La rotazione ritocca solo l'angolo; quando la mano gira davvero si cambia disegno.
 
-Il file base (characters/base/lupo_base_v2.py) NON si modifica: qui si aggiungono mani e braccia da fuori.
+Regole delle zampe (decise col titolare):
+- è una ZAMPA, non una mano: niente pollice. Palmo tondo, 3 dita a fagiolo, cuscinetti crema sul palmo;
+- ogni zampa ha un perno fisso al polso; la rotazione sullo schermo ritocca solo l'angolo;
+- la zampa può GIRARE SU SE STESSA (rollio phi): 0 = si vede il dorso, 90 = di lato (lato dell'indice verso chi
+  guarda, palmo verso il corpo), 180 = si vede il palmo. Le forme vengono ricalcolate (scambio di disegni continuo),
+  così la stessa zampa serve davanti e di 3/4: girando il lupo, la zampa vicina mostra più dorso, quella lontana
+  più palmo.
+
+Il file base (characters/base/lupo_base_v2.py) NON si modifica: qui si aggiungono zampe e braccia da fuori.
 Le specifiche vecchie (a1, a2, "mitt") passano al disegno base: posa vecchia = pixel identici.
 
-Sistema locale della mano: u = dal polso verso la punta delle dita, v = verso il corpo (quando il braccio pende).
+Sistema locale della zampa: u = dal polso verso la punta delle dita, v = verso il corpo (quando il braccio pende).
 Lato s: +1 = destra dello schermo (zampa sinistra del lupo), -1 = sinistra; v si specchia da solo.
 
-Uso: python3 -m characters.lupo_mani   -> output/lupo_mani/01_mani.png, 02_pose_mani.png
+Uso: python3 -m characters.lupo_mani
+  -> output/lupo_mani/01_mani.png (zampe davanti), 02_pose_mani.png (pose davanti, prima/dopo),
+     03_zampa_gira.png (ogni zampa che gira su se stessa), 04_pose_34.png (pose di 3/4, prima/dopo)
 """
 from __future__ import annotations
 
@@ -23,33 +31,36 @@ import numpy as np
 
 from characters.base import lupo_base_v2 as B
 
-# viste della mano (nome -> descrizione per il foglio)
+# zampe: nome -> (forma, rollio phi nella vista davanti, piega delle dita 0..1, descrizione)
 HANDS = {
-    "riposo": "lungo il fianco",
-    "dorso": "dita giù",
-    "palmo": "saluto, stop",
-    "aperta": "ta-dà, guarda qua",
-    "pugno": "visto dal dorso",
-    "indica": "indice teso",
-    "pollice": "pollice su",
-    "presa": "tiene un oggetto",
-    "fianco": "mano sul fianco",
+    "riposo": ("open", 62, 0.35, "lungo il fianco"),
+    "dorso": ("open", 0, 0.0, "dita giù"),
+    "palmo": ("open", 180, 0.0, "saluto, stop"),
+    "aperta": ("spread", 180, 0.0, "ta-dà, guarda qua"),
+    "pugno": ("fist", 0, 1.0, "visto dal dorso"),
+    "indica": ("point", 90, 1.0, "un dito teso"),
+    "presa": ("grip", 90, 1.0, "tiene un oggetto"),
+    "fianco": ("fist", 12, 0.8, "zampa sul fianco"),
 }
+
+# rotazione del lupo verso destra (0 = davanti, 45 = 3/4): la usa draw_arm dentro new_arms(turn=...)
+_TURN = [0.0]
 
 
 @dataclass
 class Arm:
     """Braccio nuovo. a1 = braccio (0 = in fuori orizzontale, 90 = giù), a2 = avambraccio rispetto al braccio,
-    hand = vista della mano, wrist = piega del polso (gradi, + = verso il corpo), f1/f2 = scorcio (1 = lungo intero),
-    front = disegnato sopra la testa (mano alzata davanti al muso)."""
+    hand = zampa, wrist = piega del polso (gradi, + = verso il corpo), roll = rollio extra della zampa (gradi),
+    f1/f2 = scorcio (1 = lungo intero), front = disegnato sopra la testa, prop = oggetto in mano (zampa "presa")."""
     a1: float
     a2: float
     hand: str = "riposo"
     wrist: float = 0.0
+    roll: float = 0.0
     f1: float = 1.0
     f2: float = 1.0
     front: bool = False
-    prop: object = None           # oggetto in mano (funzione prop(F, x, y, k)), solo con la mano "presa"
+    prop: object = None
 
 
 # ---------------------------------------------------------------------------
@@ -67,8 +78,8 @@ class Frame:
         return tuple(self.W + (u * self.A + v * self.N) * self.k)
 
     def O(self, u, v, ru, rv, d=0.0):
-        """Ovale nel sistema della mano: ru lungo le dita, rv di traverso, d = gradi verso il corpo."""
-        return B.oval(self.F, *self.P(u, v), ru * self.k, rv * self.k, ang=self.ang + self.s * d)
+        """Ovale nel sistema della zampa: ru lungo le dita, rv di traverso, d = gradi verso il corpo."""
+        return B.oval(self.F, *self.P(u, v), ru * self.k, max(rv, 0.6) * self.k, ang=self.ang + self.s * d)
 
     def T(self, pts, rads):
         return B.tube(self.F, [self.P(*p) for p in pts], [r * self.k for r in rads])[0]
@@ -82,16 +93,122 @@ def _curve(fr, pts, n=8):
 
 
 # ---------------------------------------------------------------------------
-# le viste della mano: ognuna restituisce un dizionario di pezzi
-#   body  = maschera unita al braccio (stessa pasta, niente linea al polso)
-#   over  = pezzi davanti (pollice, dita piegate): pittati dopo, con il loro contorno morbido
-#   cream = cuscinetti color crema (solo palmo)
-#   lines = pieghe delle dita (marrone scuro del pelo)
-#   hole  = buco per l'oggetto tenuto in mano
+# la zampa: forme ricalcolate dal rollio phi
+#   body  = sagoma unita al braccio (stessa pasta, niente linea al polso)
+#   cream = cuscinetti color crema (si vedono quando il palmo guarda chi guarda)
+#   lines = pieghe tra le dita (marrone scuro del pelo)
+#   grip  = punto dove passa l'oggetto tenuto in mano
+# Sezione della zampa: larghezza Aw (di traverso alle dita) e spessore Ap (dorso-palmo). Un punto a w (verso
+# l'indice) e p (verso il palmo) cade sullo schermo a v = w*cos(phi) + p*sin(phi).
 # ---------------------------------------------------------------------------
-def _upright_fist(fr: Frame, out: dict, view: str):
-    """Pugno dritto (pollice su, tiene un oggetto): qualunque sia l'avambraccio, il pugno sta in piedi.
-    Le dita piegate si vedono impilate davanti (dal lato dove punta l'avambraccio), il pollice sta sopra."""
+def _proj(phi):
+    c, sn = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    return c, sn, (lambda w, p: w * c + p * sn)
+
+
+def _back_lines(fr, out, c, sn, Aw, Ap, u0, u1, hw, ws=(-2.4, 2.4)):
+    """Pieghe tra le dita sul dorso: si vedono solo quando il dorso guarda chi guarda, e non troppo sul bordo."""
+    if c <= 0.3:
+        return
+    for w in ws:
+        p = -Ap * math.sqrt(max(0.0, 1 - (w / Aw) ** 2))
+        v = w * c + p * sn
+        if abs(v) < hw - 1.6:
+            out["lines"].append(fr.L([(u0, v), (u1, v)]))
+
+
+def _palm_pads(fr, out, body, c, sn, Ap, toes):
+    """Cuscinetti del palmo: uno grande al centro e uno su ogni dito (toes = [(u, w)])."""
+    if c >= -0.3:
+        return
+    ac = abs(c)
+    pads = fr.O(10.8, Ap * 0.6 * sn, 4.2, 4.6 * ac)
+    for u, w in toes:
+        pads |= fr.O(u, w * c + Ap * 0.6 * sn, 2.0, 1.9 * ac + 0.2)
+    out["cream"] = pads & body
+
+
+def paw_parts(fr: Frame, kind: str, phi: float, curl: float) -> dict:
+    O, T = fr.O, fr.T
+    z = np.zeros(fr.F.X.shape, bool)
+    out = dict(body=z.copy(), cream=z.copy(), lines=[], grip=None)
+    c, sn, pv = _proj(phi)
+
+    if kind == "open":
+        # zampa aperta: palmo tondo e 3 dita a fagiolo; piegando (curl) le dita vanno verso il palmo
+        Aw, Ap = 8.8, 7.2
+        hw = math.hypot(Aw * c, Ap * sn)
+        body = O(10.6, 0, 9.6, hw)
+        toes = []
+        for w in (-4.9, 0.0, 4.9):
+            u = 18.4 - curl * 2.6
+            p = curl * 3.6
+            body |= O(u, pv(w, p), 4.4, math.hypot(3.8 * c, 4.6 * sn))
+            toes.append((u - 1.0, w))
+        out["body"] = body
+        _back_lines(fr, out, c, sn, Aw, Ap, 16.0 - curl * 2.2, 22.4 - curl * 2.6, hw)
+        _palm_pads(fr, out, body, c, sn, Ap, toes)
+        if c <= 0.6 and sn > 0.5 and curl > 0.2:
+            # di lato: la piega delle dita verso il palmo
+            out["lines"].append(_curve(fr, [(15.0, pv(0, Ap * 0.9)), (17.2, pv(0, Ap * 0.5)), (18.0, pv(0, 0.4))], 6))
+
+    elif kind == "spread":
+        # zampa aperta "ta-dà": 3 dita a fagiolo allargate a ventaglio, cuscinetti in vista
+        Aw, Ap = 8.8, 7.0
+        hw = math.hypot(Aw * c, Ap * sn)
+        body = O(9.6, 0, 8.8, hw)
+        toes = []
+        for al in (-32.0, 0.0, 32.0):
+            a = math.radians(al)
+            u, w = 9.6 + 9.6 * math.cos(a), 9.6 * math.sin(a)
+            dv = math.degrees(math.atan2(math.sin(a) * c, math.cos(a)))
+            body |= O(u, pv(w, 0.0), 4.8, math.hypot(3.8 * c, 4.2 * sn), d=dv)
+            toes.append((u + 0.6, w * 1.05))
+        out["body"] = body
+        if c < -0.3:
+            ac = abs(c)
+            pads = O(10.0, Ap * 0.6 * sn, 4.0, 4.4 * ac)
+            for u, w in toes:
+                pads |= O(u, w * c, 2.0, 1.9 * ac + 0.2)
+            out["cream"] = pads & body
+
+    elif kind in ("fist", "point"):
+        # pugno: dita chiuse sul palmo; di dorso si vedono le nocche in fila, di lato le dita piegate a scalini
+        Aw, Ap = 9.0, 8.4
+        hw = math.hypot(Aw * c, Ap * sn)
+        body = O(9.8, 0, 8.8, hw)
+        for w in (-4.9, 0.0, 4.9):
+            body |= O(15.0, pv(w, 1.6), 3.9, math.hypot(3.4 * c, 3.6 * sn))
+        if abs(sn) > 0.5:
+            sv = 1 if sn > 0 else -1
+            for u in (7.4, 11.2, 14.8):
+                body |= O(u, sv * Ap * 0.86, 3.0, 3.1)
+            for u in (9.3, 13.0):
+                out["lines"].append(_curve(fr, [(u, sv * (Ap - 4.2)), (u + 0.7, sv * (Ap - 1.4)),
+                                                (u + 0.2, sv * (Ap + 1.6))], 6))
+        out["body"] = body
+        _back_lines(fr, out, c, sn, Aw, Ap, 13.0, 17.4, hw)
+        if c < -0.3:
+            # dal lato del palmo: le dita chiuse si vedono come tre fagioli piegati, con la piega in alto
+            out["lines"].append(fr.L([(10.2, -hw * 0.8), (10.2, hw * 0.8)]))
+            for w in (-2.45, 2.45):
+                out["lines"].append(fr.L([(10.2, w * c), (16.4, w * c)]))
+        if kind == "point":
+            # un dito teso (quello dal lato dell'indice), grosso e tondo come le altre dita
+            v0 = pv(3.0, -1.6)
+            out["body"] |= T([(10.0, v0), (23.5, v0 - 0.4)], [3.9, 3.6])
+
+    elif kind == "grip":
+        _grip(fr, out)
+
+    else:
+        raise ValueError(kind)
+    return out
+
+
+def _grip(fr: Frame, out: dict):
+    """Zampa che tiene un oggetto (manico dritto): il pugno sta in piedi qualunque sia l'avambraccio; le dita chiuse
+    si vedono impilate dal lato dove punta l'avambraccio, il manico esce sopra e sotto."""
     F, k = fr.F, fr.k
     h = 1.0 if fr.A[0] > 0.2 else (-1.0 if fr.A[0] < -0.2 else -fr.s)
     C = fr.W + fr.A * 6.5 * k
@@ -103,97 +220,7 @@ def _upright_fist(fr: Frame, out: dict, view: str):
         body |= B.oval(F, *Q(5.6, dy + 0.5), 3.8 * k, 3.0 * k)
     out["body"] = body
     out["lines"] = [[Q(3.2, dy + 0.5), Q(8.6, dy + 0.5)] for dy in (-2.3, 2.3)]
-    if view == "pollice":
-        out["over"].append((B.tube(F, [Q(1.5, -5.5), Q(2.6, -17.5)], [3.9 * k, 3.4 * k])[0], 0.10))
-    else:
-        out["over"].append((B.oval(F, *Q(3.0, -6.6), 6.0 * k, 3.0 * k, ang=0), 0.10))
-        out["grip"] = Q(1.2, 0.5)
-
-
-def hand_parts(fr: Frame, view: str) -> dict:
-    O, T = fr.O, fr.T
-    z = np.zeros(fr.F.X.shape, bool)
-    out = dict(body=z.copy(), over=[], cream=z.copy(), lines=[], hole=z.copy(), grip=None)
-
-    if view == "riposo":
-        # rilassata lungo il fianco, vista di 3/4 dal lato del pollice: dita unite e un poco piegate
-        # verso la gamba (due pieghe in fondo), pollice davanti verso il corpo con il suo contorno
-        body = O(8.0, -0.4, 9.6, 7.8)
-        body |= O(15.2, 0.4, 7.4, 7.2, d=8)
-        for v in (-4.2, 0.2, 4.2):
-            body |= O(19.6, v + 1.4, 3.8, 3.4, d=8)
-        out["body"] = body
-        out["over"].append((T([(6.0, 4.0), (14.6, 6.6)], [3.9, 3.0]), 0.10))
-        out["lines"] = [fr.L([(16.6, -1.8), (22.0, -1.4)]), fr.L([(17.0, 2.2), (21.8, 2.6)])]
-
-    elif view in ("dorso", "palmo"):
-        # di piatto, dita giù (o su): 3 dita tonde e il pollice di lato
-        tv = 1 if view == "dorso" else -1            # dorso: pollice verso il corpo; palmo: in fuori
-        body = O(9.5, 0, 10.0, 8.4)
-        for v in (-4.8, 0.0, 4.8):
-            body |= O(17.6, v * 1.04, 4.0, 3.5)
-        body |= O(5.5, tv * 8.6, 4.4, 3.4, d=-tv * 35)
-        out["body"] = body
-        if view == "dorso":
-            out["lines"] = [fr.L([(15.6, -2.4), (21.0, -2.5)]), fr.L([(15.6, 2.4), (21.0, 2.5)])]
-        else:
-            pads = O(9.8, 0.4, 4.0, 4.6)
-            for u, v in ((16.6, -4.9), (18.0, 0.0), (16.6, 4.9)):
-                pads |= O(u, v, 2.0, 1.8)
-            out["cream"] = pads & body
-
-    elif view == "aperta":
-        # ta-dà: palmo verso chi guarda, 3 dita aperte a ventaglio, pollice in fuori
-        body = O(8.0, 0, 8.6, 8.0)
-        tips = []
-        for sp in (-30, 0, 30):
-            t = math.radians(sp)
-            a0 = (10.0 + 2.0 * math.cos(t), 4.6 * math.sin(t))
-            a1 = (a0[0] + 9.0 * math.cos(t), a0[1] + 9.0 * math.sin(t))
-            body |= T([a0, a1], [3.3, 3.0])
-            tips.append(a1)
-        body |= T([(3.5, -5.5), (6.5, -13.5)], [3.4, 3.0])
-        out["body"] = body
-        pads = O(8.8, 0.0, 3.8, 4.4)
-        for (u, v) in tips:
-            pads |= O(u - 0.8, v, 1.9, 1.8)
-        pads |= O(6.2, -12.6, 1.9, 1.7)
-        out["cream"] = pads & body
-
-    elif view == "pugno":
-        # pugno visto dal dorso: nocche in fila sulla punta, pollice di lato verso il corpo
-        body = O(8.5, 0, 9.2, 8.6)
-        for v in (-4.8, 0.0, 4.8):
-            body |= O(14.0, v, 3.6, 3.2)
-        out["body"] = body
-        out["over"].append((O(6.0, 7.4, 5.0, 3.2, d=-30), 0.08))
-        out["lines"] = [fr.L([(12.0, -2.4), (16.2, -2.4)]), fr.L([(12.0, 2.4), (16.2, 2.4)])]
-
-    elif view == "indica":
-        # pugno di taglio con l'indice teso lungo l'avambraccio; dita piegate dal lato +v, pollice sopra (-v)
-        body = O(7.5, 0.5, 8.6, 8.2)
-        for u in (5.5, 9.6, 13.4):
-            body |= O(u, 6.0, 2.8, 3.4)
-        body |= T([(8.0, -1.6), (23.5, -2.4)], [3.1, 2.8])
-        out["body"] = body
-        out["over"].append((O(9.0, -5.4, 6.8, 2.8, d=4), 0.10))
-        out["lines"] = [_curve(fr, [(7.6, 3.4), (8.4, 6.2), (7.8, 8.8)], 6),
-                        _curve(fr, [(11.6, 3.4), (12.2, 6.4), (11.6, 8.8)], 6)]
-
-    elif view in ("pollice", "presa"):
-        _upright_fist(fr, out, view)
-
-    elif view == "fianco":
-        # mano sul fianco: dorso, dita piegate in avanti verso la pancia, pollice nascosto dietro
-        body = O(8.0, 0, 8.8, 8.0)
-        for v in (-4.4, 0.0, 4.4):
-            body |= O(14.2, v, 3.6, 3.2)
-        out["body"] = body
-        out["lines"] = [fr.L([(12.4, -2.2), (16.4, -2.2)]), fr.L([(12.4, 2.2), (16.4, 2.2)])]
-
-    else:
-        raise ValueError(view)
-    return out
+    out["grip"] = Q(1.2, 0.5)
 
 
 def prop_handle(F, x, y, k):
@@ -203,24 +230,22 @@ def prop_handle(F, x, y, k):
     B.layer(F, m, [(None, "wood")], blur=2 * k, fur=False)
 
 
-def paint_hand(F, W, ang, k, s, view, extra_body=None, joins=(), dim=0.0, prop=None):
-    """Disegna la mano (e, se dato, il braccio unito in un solo pezzo). prop(F, x, y, k) = oggetto in mano."""
+def paint_hand(F, W, ang, k, s, name, extra_body=None, joins=(), dim=0.0, prop=None, roll=0.0):
+    """Disegna la zampa `name` (e, se dato, il braccio unito in un solo pezzo). roll = rollio extra in gradi."""
+    kind, phi, curl, _ = HANDS[name]
     fr = Frame(F, W, ang, k, s)
-    h = hand_parts(fr, view)
+    h = paw_parts(fr, kind, phi + roll, curl)
     if prop is not None and h["grip"] is not None:
         prop(F, *h["grip"], k)
     body = h["body"] if extra_body is None else (h["body"] | extra_body)
-    body &= ~h["hole"]
     mats = [(None, "fur")]
     if h["cream"].any():
         mats.append((h["cream"], "cream", -0.28))
     B.layer(F, body, mats, blur=6 * k, joins=joins, bias=dim)
-    for m, bias in h["over"]:
-        m = m & ~h["hole"]
-        F.alpha &= ~m          # il pezzo davanti ha il suo contorno morbido verso la mano
-        B.layer(F, m, [(None, "fur")], blur=3 * k, bias=bias + dim, fur=False)
-    for ln in h["lines"]:
-        B.line(F, ln, max(1, 0.9 * k), F.P["fur"][0])
+    inside = body & ~B._edge(body)
+    for ln in h["lines"]:            # pieghe solo dentro la sagoma (mai fuori dal contorno)
+        m = B.seg(F, ln, max(1, 0.9 * k)) & inside
+        F.rgb[m] = F.P["fur"][0]
 
 
 # ---------------------------------------------------------------------------
@@ -237,9 +262,12 @@ def chain(x, g, k, s, arm: Arm):
 
 def draw_arm(F, x, g, k, s, arm: Arm, dim=0.0):
     S, E, W, fa = chain(x, g, k, s, arm)
-    am = B.tube(F, [S, E, W], [8.2 * k, 7.0 * k, 5.6 * k])[0]
-    ang = fa + s * arm.wrist          # piega del polso: + verso il corpo (lato +v della mano)
-    paint_hand(F, W, ang, k, s, arm.hand, extra_body=am, joins=[(S[0], S[1], 9 * k)], dim=dim, prop=arm.prop)
+    am = B.tube(F, [S, E, W], [8.2 * k, 7.0 * k, 5.2 * k])[0]
+    ang = fa + s * arm.wrist          # piega del polso: + verso il corpo (lato +v della zampa)
+    # lupo girato verso destra: la zampa sinistra dello schermo (vicina) mostra più dorso, la destra (lontana) più palmo
+    roll = arm.roll + (_TURN[0] if s > 0 else -_TURN[0])
+    paint_hand(F, W, ang, k, s, arm.hand, extra_body=am, joins=[(S[0], S[1], 9 * k)], dim=dim, prop=arm.prop,
+               roll=roll)
     # gomito: piega morbida all'interno quando il braccio è piegato
     bend = abs(arm.a2)
     if bend > 35:
@@ -257,19 +285,23 @@ def draw_arm(F, x, g, k, s, arm: Arm, dim=0.0):
 
 
 @contextmanager
-def new_arms():
-    """Dentro il blocco B.draw_arm accetta anche Arm (le specifiche vecchie restano al disegno base)."""
+def new_arms(turn=0.0):
+    """Dentro il blocco B.draw_arm accetta anche Arm (le specifiche vecchie restano al disegno base).
+    turn = quanto è girato il lupo verso destra (0 davanti, 45 di 3/4): fa ruotare le zampe su se stesse."""
     old = B.draw_arm
+    old_turn = _TURN[0]
 
     def disp(F, x, g, k, s, spec, dim=0.0, pads=True):
         if isinstance(spec, Arm):
             return draw_arm(F, x, g, k, s, spec, dim=dim)
         return old(F, x, g, k, s, spec, dim=dim, pads=pads)
     B.draw_arm = disp
+    _TURN[0] = turn
     try:
         yield
     finally:
         B.draw_arm = old
+        _TURN[0] = old_turn
 
 
 def draw_front(F, x, g, k, arms, expr="sicuro", tilt=0.0):
@@ -290,28 +322,49 @@ def draw_front(F, x, g, k, arms, expr="sicuro", tilt=0.0):
                 B.draw_arm(F, x, g, k, s, a)
 
 
+def draw_34(F, x, g, k, arms, expr="sicuro", talk=0, turn=45.0):
+    """Lupo di 3/4 (muso a destra) con braccia nuove. arms = (braccio vicino, a sinistra; braccio lontano, dietro)."""
+    from characters import lupo_34 as L34
+    with new_arms(turn=turn):
+        L34.body_34(F, x, g, k, arms=tuple(arms), expr=expr, talk=talk)
+
+
 # ---------------------------------------------------------------------------
-# pose di prova (braccio sinistra schermo, braccio destra schermo)
+# pose di prova
 # ---------------------------------------------------------------------------
 RIPOSO = Arm(64, 14, "riposo", wrist=6)
 FIANCO = Arm(32, 84, "fianco", wrist=-14)
-POSES = {
+POSES = {     # vista davanti: (braccio sinistra schermo, braccio destra schermo)
     "riposo": (RIPOSO, RIPOSO),
     "saluto": (Arm(-25, -50, "palmo", front=True), RIPOSO),
     "mano sul fianco": (FIANCO, RIPOSO),
     "mani sui fianchi": (FIANCO, FIANCO),
     "indica": (RIPOSO, Arm(-4, -4, "indica")),
-    "pollice su": (RIPOSO, Arm(40, -125, "pollice", f2=0.8, front=True)),
     "ta-da": (Arm(28, -20, "aperta", wrist=-40), Arm(28, -20, "aperta", wrist=-40)),
     "tiene": (RIPOSO, Arm(78, 95, "presa", f2=0.8, prop=prop_handle)),
     "pugni": (Arm(64, 14, "pugno", wrist=4), Arm(64, 14, "pugno", wrist=4)),
 }
-# angolo con cui ogni mano compare nel foglio grande (lato destro dello schermo; 90 = giù, 0 = in fuori, -90 = su)
-SHOW = dict(riposo=90, dorso=90, palmo=-90, aperta=-30, pugno=90, indica=0, pollice=-100, presa=-100, fianco=105)
+# vista di 3/4: (braccio vicino = sinistra schermo, braccio lontano = dietro il corpo, a destra)
+NEAR_RIPOSO = Arm(70, 10, "riposo", wrist=4)
+FAR_RIPOSO = Arm(74, 8, "riposo", wrist=4)
+POSES_34 = {
+    "riposo": (NEAR_RIPOSO, FAR_RIPOSO),
+    "saluto": (Arm(-30, -48, "palmo", roll=45), FAR_RIPOSO),
+    "zampa sul fianco": (Arm(36, 80, "fianco", wrist=-14), FAR_RIPOSO),
+    "indica avanti": (Arm(150, 12, "indica", roll=45), FAR_RIPOSO),
+    "ta-da": (Arm(30, -22, "aperta", wrist=-40, roll=45), Arm(-8, -10, "aperta", wrist=-30, roll=-45)),
+    "tiene": (Arm(78, 95, "presa", f2=0.8, prop=prop_handle), FAR_RIPOSO),
+    "pugni": (Arm(70, 10, "pugno", wrist=4), Arm(74, 8, "pugno", wrist=4)),
+}
+# angolo con cui ogni zampa compare nel foglio grande (lato destro dello schermo; 90 = giù, 0 = in fuori, -90 = su)
+SHOW = dict(riposo=90, dorso=90, palmo=-90, aperta=-30, pugno=90, indica=0, presa=-100, fianco=105)
 
 
-def hand_sprite(name, k, P, ang=None, s=1, stub=12.0):
-    """Una mano da sola (con un pezzo di avambraccio) su una tela trasparente: (rgb, alpha, polso)."""
+# ---------------------------------------------------------------------------
+# fogli
+# ---------------------------------------------------------------------------
+def hand_sprite(name, k, P, ang=None, s=1, stub=12.0, roll=0.0):
+    """Una zampa da sola (con un pezzo di avambraccio) su una tela trasparente: (rgb, alpha, polso)."""
     ang = SHOW[name] if ang is None else ang
     n = int(70 * k)
     F = B.Fig(n, n, P)
@@ -319,8 +372,8 @@ def hand_sprite(name, k, P, ang=None, s=1, stub=12.0):
     A = np.array([math.cos(a), math.sin(a)])
     W = (n / 2, n / 2)
     st = (W[0] - A[0] * stub * k, W[1] - A[1] * stub * k)
-    am = B.tube(F, [st, W], [6.4 * k, 5.6 * k])[0]
-    paint_hand(F, W, ang, k, s, name, extra_body=am, prop=prop_handle if name == "presa" else None)
+    am = B.tube(F, [st, W], [6.2 * k, 5.2 * k])[0]
+    paint_hand(F, W, ang, k, s, name, extra_body=am, prop=prop_handle if name == "presa" else None, roll=roll)
     return F.rgb, F.alpha, W
 
 
@@ -335,20 +388,35 @@ def _paste(dst, rgb, alpha, cx, cy):
     return ox - x0, oy - y0
 
 
-def sheet_hands(path="output/lupo_mani/01_mani.png"):
-    """Le 9 viste della mano in grande (croce rossa = polso) e accanto a grandezza vera."""
+def _canvas(w, h):
+    rgb = np.zeros((h, w, 3), np.uint8)
+    rgb[:] = B.hx(B.BG)
+    return rgb
+
+
+def _save(rgb, path, scale=4):
     import os
     from PIL import Image
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    Image.fromarray(rgb).resize((rgb.shape[1] * scale, rgb.shape[0] * scale), Image.NEAREST).save(path)
+    print(" ", path)
+
+
+INK = (60, 50, 44)
+SOFT = (130, 110, 96)
+RED = (150, 40, 30)
+
+
+def sheet_hands(path="output/lupo_mani/01_mani.png"):
+    """Le zampe della vista davanti in grande (croce rossa = polso) e accanto a grandezza vera."""
     from engine.gfx import draw as D
     P = B.palette("notte", eyes="verde")
-    W_, H_ = 560, 300
-    rgb = np.zeros((H_, W_, 3), np.uint8)
-    rgb[:] = B.hx(B.BG)
-    D.text(rgb, 8, 6, "LUPO V2 - MANI (VISTA DAVANTI)", (60, 50, 44), outline=None, shadow=False)
-    D.text(rgb, W_ - 8, 6, "CROCE ROSSA: POLSO", (150, 40, 30), outline=None, shadow=False, align="right")
+    rgb = _canvas(460, 300)
+    D.text(rgb, 8, 6, "LUPO V2 - ZAMPE (VISTA DAVANTI)", INK, outline=None, shadow=False)
+    D.text(rgb, 452, 6, "CROCE ROSSA: POLSO", RED, outline=None, shadow=False, align="right")
     for i, name in enumerate(HANDS):
-        cx = 56 + (i % 5) * 112
-        cy = 80 + (i // 5) * 134
+        cx = 56 + (i % 4) * 114
+        cy = 80 + (i // 4) * 134
         big, a_big, Wb = hand_sprite(name, 1.9, P, stub=8.0)
         dx, dy = _paste(rgb, big, a_big, cx - 8, cy)
         x0, y0 = int(Wb[0] + dx), int(Wb[1] + dy)
@@ -356,36 +424,72 @@ def sheet_hands(path="output/lupo_mani/01_mani.png"):
         rgb[y0 - 2:y0 + 3, x0] = (220, 40, 30)
         small, a_small, _ = hand_sprite(name, 0.95, P, stub=8.0)
         _paste(rgb, small, a_small, cx + 42, cy + 30)
-        D.text(rgb, cx, cy + 50, name.upper(), (60, 50, 44), outline=None, shadow=False, align="center")
-        D.text(rgb, cx, cy + 59, HANDS[name], (130, 110, 96), outline=None, shadow=False, align="center")
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    Image.fromarray(rgb).resize((W_ * 4, H_ * 4), Image.NEAREST).save(path)
-    print(" ", path)
+        D.text(rgb, cx, cy + 50, name.upper(), INK, outline=None, shadow=False, align="center")
+        D.text(rgb, cx, cy + 59, HANDS[name][3], SOFT, outline=None, shadow=False, align="center")
+    _save(rgb, path)
+
+
+def sheet_turn(path="output/lupo_mani/03_zampa_gira.png"):
+    """Ogni zampa che gira su se stessa: da dorso (0) a palmo (180), a passi di 45 gradi."""
+    from engine.gfx import draw as D
+    P = B.palette("notte", eyes="verde")
+    names = ["dorso", "aperta", "pugno", "indica", "fianco"]
+    rolls = (0, 45, 90, 135, 180)
+    rgb = _canvas(470, 60 + 68 * len(names))
+    D.text(rgb, 8, 6, "LA ZAMPA CHE GIRA SU SE STESSA", INK, outline=None, shadow=False)
+    D.text(rgb, 462, 6, "0 DORSO  -  90 DI LATO  -  180 PALMO", SOFT, outline=None, shadow=False, align="right")
+    for j, r in enumerate(rolls):
+        D.text(rgb, 130 + j * 76, 24, f"{r}", INK, outline=None, shadow=False, align="center")
+    for i, name in enumerate(names):
+        cy = 64 + i * 68
+        D.text(rgb, 8, cy - 4, name.upper(), INK, outline=None, shadow=False)
+        base = HANDS[name][1]
+        for j, r in enumerate(rolls):
+            spr, al, _ = hand_sprite(name, 1.5, P, ang=90 if name != "indica" else 0, stub=6.0, roll=r - base)
+            _paste(rgb, spr, al, 130 + j * 76, cy)
+    _save(rgb, path)
+
+
+def _pose_grid(items, draw, path, title, cols=5):
+    from engine.gfx import draw as D
+    P = B.palette("notte", eyes="verde")
+    rows = (len(items) + cols - 1) // cols
+    W_, H_ = 140 * cols, 18 + 196 * rows
+    F = B.Fig(W_, H_, P)
+    D.text(F.rgb, 8, 4, title, INK, outline=None, shadow=False)
+    for i, (name, arms) in enumerate(items):
+        x = 66 + (i % cols) * 140
+        g = 214 + (i // cols) * 196
+        draw(F, x, g - 12, arms)
+        D.text(F.rgb, x, g - 192, name.upper(), RED if arms is None else INK, outline=None, shadow=False,
+               align="center")
+    _save(F.rgb, path)
 
 
 def sheet_poses(path="output/lupo_mani/02_pose_mani.png"):
-    import os
-    from PIL import Image
-    from engine.gfx import draw as D
-    P = B.palette("notte", eyes="verde")
-    W_, H_ = 560, 400
-    F = B.Fig(W_, H_, P)
-    items = [("PRIMA", None)] + list(POSES.items())
-    for i, (name, arms) in enumerate(items):
-        x = 58 + (i % 5) * 111
-        g = 200 + (i // 5) * 196
+    from characters import lupo_pose as LP
+
+    def draw(F, x, g, arms):
         if arms is None:
-            from characters import lupo_pose as LP
-            LP.draw_front(F, x, g - 12, 0.95, LP.POSES["braccia giu"])
-            D.text(F.rgb, x, g - 192, "PRIMA", (150, 40, 30), outline=None, shadow=False, align="center")
-            continue
-        draw_front(F, x, g - 12, 0.95, arms)
-        D.text(F.rgb, x, g - 192, name.upper(), (60, 50, 44), outline=None, shadow=False, align="center")
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    Image.fromarray(F.rgb).resize((W_ * 4, H_ * 4), Image.NEAREST).save(path)
-    print(" ", path)
+            LP.draw_front(F, x, g, 0.95, LP.POSES["braccia giu"])
+        else:
+            draw_front(F, x, g, 0.95, arms)
+    _pose_grid([("prima", None)] + list(POSES.items()), draw, path, "LUPO V2 - POSE DAVANTI")
+
+
+def sheet_poses_34(path="output/lupo_mani/04_pose_34.png"):
+    from characters import lupo_34 as L34
+
+    def draw(F, x, g, arms):
+        if arms is None:
+            L34.body_34(F, x, g, 0.95)
+        else:
+            draw_34(F, x, g, 0.95, arms)
+    _pose_grid([("prima", None)] + list(POSES_34.items()), draw, path, "LUPO V2 - POSE DI 3/4", cols=4)
 
 
 if __name__ == "__main__":
     sheet_hands()
     sheet_poses()
+    sheet_turn()
+    sheet_poses_34()

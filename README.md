@@ -59,6 +59,7 @@ python3 -m tests.test_rig          # scheletro del lupo (deve dire TUTTO OK)
 python3 -m characters.lupo_mani    # foglio delle mani e delle pose
 python3 -m tests.test_mani         # test delle mani (deve dire TUTTO OK)
 ```
-- Parte 1, mani (vista davanti): 9 mani disegnate apposta (riposo, dorso, palmo, aperta, pugno, indica,
-  pollice su, presa, sul fianco), braccio col gomito, 9 pose di prova.
-  Risultati: `output/lupo_mani/01_mani.png` (le mani in grande e a grandezza vera), `02_pose_mani.png` (prima/dopo).
+- Parte 1, zampe (mani) davanti e di 3/4: è una zampa, niente pollice. 8 zampe (riposo, dorso, palmo, aperta, pugno,
+  indica, presa, sul fianco) che possono girare su se stesse (0 dorso, 90 di lato, 180 palmo), braccio col gomito.
+  Risultati in `output/lupo_mani/`: `01_mani.png` (zampe in grande e a grandezza vera), `02_pose_mani.png` (pose davanti,
+  prima/dopo), `03_zampa_gira.png` (la zampa che gira), `04_pose_34.png` (pose di 3/4, prima/dopo).
