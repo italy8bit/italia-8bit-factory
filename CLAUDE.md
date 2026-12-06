@@ -242,3 +242,17 @@ Dettagli completi, prove e numeri: `docs/NOTE_TECNICHE.md` (leggere SOLO la sezi
 - Le foto PNG arrivate dall'iPad si salvano in JPG (qualità 88) per non appesantire il progetto.
 - Marchi, loghi, scritte, targhe e personaggi visibili nelle foto non si riproducono mai.
 - Altre foto arriveranno: stessa struttura `reference/<luogo>/foto/` + `NOTE.md`.
+
+## VIDEO SANTA LUCIA (stile v3, 6/12): per ora solo i fotogrammi delle 8 scene
+- Prompt: `prompt_video_santa_lucia.md` (titolare). Fonti verificate: `docs/fonti/santa_lucia.md`.
+- Lupo: il LUPO V2 2D della sessione "Progettazione lupo 2D/2.5D" (ramo epic-brahmagupta, zampe e gambe nuove),
+  NON il lupo 3D `wolfsdf.js`: richiesta esplicita del titolare per questo video. Pose in `tools/santa_lucia_lupo.py`
+  (zitto, ta-dà, indica, stupito, carota, cucchiaio di cuccìa, occhiolino), oggetti in mano aggiunti da fuori.
+- Mondo unico `world/places/santa_lucia.js`: Italia in miniatura (lon/lat -> metri, 1 m = 4 km, Brescia = origine)
+  con tre luoghi a grandezza vera: paese innevato del Nord (piazza, davanzale con apertura vera, vicolo di Santa
+  Lucia con l'asinello), Siracusa antica (tempio dorico, lucerna), porto di Palermo (nave del 1646, cuccìa).
+- `python3 -m tools.santa_lucia [--only 1,3] [--raw]` (circa 20 s) -> `output/santa_lucia/santa_lucia_scene.png`
+  (foglio 4x2) e `scena_<n>.png` 1080x1920. Lupo posato coi piedi sullo schermo (`feet`, punto del suolo calcolato)
+  o nel mondo (`pos`); nelle scene 1 e 8 è fuori dalla finestra, ritagliato sull'apertura vista da dentro.
+  Controllo automatico: avvisa se sottotitolo o testo toccano il viso del lupo.
+- Font: aggiunto il segno "=" (SANS e SERIF) per "LUX = LIGHT".

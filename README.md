@@ -122,3 +122,6 @@ fotogrammi 1080x1920 nelle cartelle `1_alba/` ... `4_sera/`.
 ## Documentazione
 - `CLAUDE.md`: regole, decisioni e indice (corto, letto a ogni sessione).
 - `docs/NOTE_TECNICHE.md`: tutti i dettagli tecnici e le prove, sezione per sezione.
+
+## Santa Lucia (stile v3): fotogrammi delle 8 scene
+`python3 -m tools.santa_lucia` -> `output/santa_lucia/santa_lucia_scene.png` (foglio unico delle 8 scene, lupo V2 2D, mondo 3D unico). Fonti in `docs/fonti/santa_lucia.md`.

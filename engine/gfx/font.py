@@ -151,9 +151,11 @@ def _serifize(g: np.ndarray) -> np.ndarray:
     return res
 
 
+SANS["="] = np.array([[0] * 5, [0] * 5, [1] * 5, [0] * 5, [1] * 5] + [[0] * 5] * 4, bool)   # segno uguale (LUX = LIGHT)
+
 SERIF: dict[str, np.ndarray] = {}
 for _k, _g in SANS.items():
-    if _k.isupper() or _k.isdigit() or _k in "!?.,:-+'°%&/@# È":
+    if _k.isupper() or _k.isdigit() or _k in "!?.,:-+='°%&/@# È":
         SERIF[_k] = _serifize(_g)
 SERIF[" "] = np.zeros((14, 5), bool)
 SERIF_H = 14
