@@ -3,6 +3,7 @@ Uso: python3 -m tests.test_mani   (deve dire TUTTO OK)"""
 from __future__ import annotations
 
 import hashlib
+import math
 import subprocess
 import sys
 
@@ -107,8 +108,12 @@ for pose_name, arms in M.POSES_SIDE.items():
     ys, xs = np.nonzero(F.alpha)
     inside = xs.min() > 0 and xs.max() < 199 and ys.min() > 0
     check(f"posa nuova di profilo '{pose_name}'", inside, f"{int(F.alpha.sum())} pixel")
-near_sal = M.POSES_SIDE["saluto"][0]
-check("saluto di profilo: si vede il palmo", abs(M.HANDS[near_sal.hand][1] + near_sal.roll - 90 - 180) < 1e-9)
+# di profilo i cuscinetti non si vedono mai (deciso dal titolare): nessuna zampa mostra il palmo
+for pose_name, arms in M.POSES_SIDE.items():
+    for a, s_ in zip(arms, (-1, 1)):
+        phi = M.HANDS[a.hand][1] + a.roll + 90 * s_
+        check(f"profilo '{pose_name}' ({'vicina' if s_ < 0 else 'lontana'}): niente cuscinetti",
+              math.cos(math.radians(phi)) >= -0.3, f"rollio {phi % 360:.0f}")
 check("ogni posa ha il suo nome nelle tre viste", all(
     a in M.POSES and b in M.POSES_34 and c in M.POSES_SIDE for a, b, c in M.VIEW_POSES.values()))
 

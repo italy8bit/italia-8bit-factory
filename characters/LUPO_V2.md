@@ -62,6 +62,8 @@ Di profilo (90 gradi): `M.draw_side(F, x, g, k, M.POSES_SIDE["saluto"])` con (br
 Il corpo è il profilo approvato (`lupo_walk`, fermo); il braccio gira nel piano dello schermo: a1 = 90 giù,
 meno di 90 in avanti, più di 90 indietro; a2 negativo = avambraccio piegato in avanti. La zampa è la stessa delle
 altre viste girata di 90 gradi: la vicina mostra il dorso, la lontana (dietro, più scura) il palmo.
+Di profilo i cuscinetti non si vedono mai (titolare): le zampe aperte (saluto, ta-dà) e quella lontana mostrano il dorso.
+Da ricordare: nel movimento, il giro (`lupo_turn.body_turn`) deve passare alle braccia nuove.
 Le stesse pose nelle tre viste: `M.VIEW_POSES` (riposo, saluto, sul fianco, indica, ta-dà, tiene, pugni).
 Fogli: `output/lupo_mani/01_mani.png`, `02_pose_mani.png`, `03_zampa_gira.png`, `04_pose_34.png`,
 `05_pose_profilo.png`, `06_tre_viste.png`.

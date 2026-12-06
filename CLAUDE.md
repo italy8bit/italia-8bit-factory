@@ -143,6 +143,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   meno di 90 in avanti), braccio x0,88 e avambraccio x0,82; la zampa è la stessa girata di 90° (vicina dorso,
   lontana palmo). Il saluto sta sotto il muso per non coprire la faccia.
 - Le stesse pose nelle tre viste: `VIEW_POSES`, foglio `output/lupo_mani/06_tre_viste.png` (`sheet_views`).
+- Di profilo i cuscinetti NON si vedono (deciso dal titolare): zampe aperte e lontane mostrano il dorso.
+- DA RICORDARE (titolare): quando faremo il movimento, aggiornare le braccia del giro (`lupo_turn.body_turn`)
+  con le zampe nuove (ora usa ancora le braccia vecchie).
 - Viste base: davanti 0°, 3/4 45°, profilo 90°.
 - Testa di 3/4 corretta (`characters/lupo_34.py`, costanti `EYE_NEAR`, `EYE_FAR`, `EAR_NEAR`, `EAR_FAR`): gli occhi
   stanno davanti e scivolano verso il muso (lontano più stretto, sopracciglio tagliato sulla testa), le orecchie

@@ -411,15 +411,16 @@ POSES_34 = {
 }
 # vista di profilo: (braccio vicino, davanti al corpo; braccio lontano, dietro)
 # (a1 = 90 giù, meno di 90 in avanti; il braccio vicino passa davanti al corpo: la zampa resta davanti alla pancia,
-# il saluto sta sotto il muso per non coprire la faccia)
+# il saluto sta sotto il muso per non coprire la faccia). Di profilo i cuscinetti NON si vedono (titolare, 6/12):
+# le zampe aperte (saluto, ta-dà) mostrano il dorso, anche quella lontana.
 SIDE_RIPOSO = Arm(80, -22, "riposo")
-FAR_SIDE_RIPOSO = Arm(86, -18, "riposo")
+FAR_SIDE_RIPOSO = Arm(86, -18, "riposo", roll=-124)      # dorso anche dietro (rollio 28, come la vicina)
 POSES_SIDE = {
     "riposo": (SIDE_RIPOSO, FAR_SIDE_RIPOSO),
-    "saluto": (Arm(5, -60, "palmo", roll=90, wrist=-45), FAR_SIDE_RIPOSO),
+    "saluto": (Arm(5, -60, "palmo", roll=-90, wrist=-45), FAR_SIDE_RIPOSO),
     "zampa sul fianco": (Arm(118, -78, "fianco", wrist=-10), FAR_SIDE_RIPOSO),
     "indica avanti": (Arm(-4, -2, "indica", roll=45), FAR_SIDE_RIPOSO),
-    "ta-da": (Arm(20, -40, "aperta", wrist=-30, roll=90), Arm(150, 20, "aperta", roll=-90)),
+    "ta-da": (Arm(20, -40, "aperta", wrist=-30, roll=-90), Arm(150, 20, "aperta", roll=90)),
     "tiene": (Arm(96, -92, "presa", f2=0.9, prop=prop_handle), FAR_SIDE_RIPOSO),
     "pugni": (Arm(80, -22, "pugno"), Arm(86, -18, "pugno")),
 }
