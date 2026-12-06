@@ -90,6 +90,14 @@ python3 -m tools.lupo_paesello --stills   # solo un foglio di prova veloce (outp
 campanile (NUOVO: salto), vicolo di notte (vista di 3/4 che parla, occhiolino, saluto). Voce segnaposto 8-bit.
 Risultati: `output/lupo_paesello.mp4`, `_contact.png`, `_frame0.png`.
 
+## Fogli degli orari: solo sfondi in stile v3 (per la Bibbia dello stile)
+```bash
+python3 -m tools.fogli_orari     # circa 30 secondi, niente video
+```
+4 fogli senza lupo, ognuno con 4 scenari diversi e le luci dell'orario: 1 alba, 2 giorno, 3 tramonto, 4 sera.
+Risultati in `output/fogli_orari/`: `foglio_1_alba.png` ... `foglio_4_sera.png`, `panoramica_16.png` e i singoli
+fotogrammi 1080x1920 nelle cartelle `1_alba/` ... `4_sera/`.
+
 ## Documentazione
 - `CLAUDE.md`: regole, decisioni e indice (corto, letto a ogni sessione).
 - `docs/NOTE_TECNICHE.md`: tutti i dettagli tecnici e le prove, sezione per sezione.

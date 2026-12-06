@@ -162,6 +162,7 @@ Dettagli completi, prove e numeri: `docs/NOTE_TECNICHE.md` (leggere SOLO la sezi
 | Storyboard | `tools/storyboard*.py` |
 | Prova lupo blu in 10 scenari, interni (cucina, salumeria, barbiere, trattoria, salotto) | `tools/lupo_blu_scenari.py`, `world/places/interni.js`, `characters/` (copie) |
 | LUPO V2 (2D) al paesello 3D: cammina, si gira, saluta, parla, espressioni, dolly zoom, salto | `tools/lupo_paesello.py`, `characters/LUPO_V2.md`, `world/places/paesello.js` (`camFrames`) |
+| Fogli degli orari (solo sfondi v3, 4 orari x 4 scenari, per la Bibbia dello stile) | `tools/fogli_orari.py` -> `output/fogli_orari/` |
 
 ### Da fare (aperto)
 - Prossimo giro sul video parlato: tempi più lenti, recitazione più ampia (vedi note tecniche, "Da fare").

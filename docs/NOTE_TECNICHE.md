@@ -534,3 +534,22 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   bocca dalla lettera che si sta dicendo (vocali A/E aperta, O/U "o", M chiusa).
 - Limiti visti: il lupo è sempre davanti a tutto (niente oggetti 3D che lo coprono); facciata vicina = si vede solo
   il piano terra (con la camera alta il lupo esce dal fotogramma).
+
+## Fogli degli orari per la "Bibbia" dello stile (6/12, `tools/fogli_orari.py`)
+- Richiesta del titolare: 4 fogli SOLO SFONDI (niente lupo, niente testo nelle scene), stile v3, luci dinamiche,
+  scenari vivi: 1 alba, 2 giorno, 3 tramonto, 4 sera, ognuno con 4 scenari diversi presi dai set già fatti.
+- `python3 -m tools.fogli_orari [alba giorno tramonto sera]` (circa 30 s) -> `output/fogli_orari/foglio_<n>_<orario>.png`
+  (3000x1484: 4 fotogrammi 2x in fila, titolo, nota luce dell'orario, nome e luci di ogni scena), i singoli
+  `output/fogli_orari/<n>_<orario>/<A-D>_<scena>.png` (1080x1920) e `panoramica_16.png` (i 16 a 1x, una riga per orario).
+  `--prova [cartella]` = tutti i candidati nei 4 orari, per scegliere.
+- Luce: SOLO quella della libreria (`styles/lights.json`, cielo `engine/gfx/sky.py`), nessuna scheda nuova.
+  "Sera" = cielo e scheda "notte" (luna, stelle, lampioni 34, metà finestre accese). `t = 0,5 s` (animazioni in moto).
+- Scelta: alba = campagna larga, vigneto, balcone fiorito, cucina; giorno = porto largo, paese sulla collina, tetti e
+  cupola, salumeria; tramonto = banchina del porto, balcone, campagna larga, trattoria; sera = piazzetta con fontana,
+  casale con la pergola (inquadratura NUOVA: eye [2.6, 2.0, -9.5], target [9, 2.2, -23], 24 mm), tetti e cupola, salotto.
+  Campagna larga (alba/tramonto) e tetti (giorno/sera) tornano apposta per confrontare la luce sullo stesso posto.
+- Scartati dopo la prova: paesello "vicolo" (luminarie a stella che sembrano galleggiare nel cielo, fili orizzontali),
+  paesello "facciata" (piatta, pavimento magenta di giorno), bar del porto (gli ombrelloni coprono tutto).
+- Visto: gli interni all'alba sono scuri e poco saturi; il fumo del comignolo del casale sono sfere low poly grigie
+  (si notano di notte); il cielo v3 resta a sfumatura continua (fino a circa 3000 colori per fotogramma, il resto è palette).
+- Controllo: luminosità media giorno 112 > alba 79 > tramonto 74 > sera 60; la sera ha più pixel di luce calda (4,2%).
