@@ -14,6 +14,7 @@ from PIL import Image
 
 from characters import lupo_walk as Lw
 from characters.base import lupo_base_v2 as B
+from characters import lupo_34 as L34
 from characters.lupo_34 import squash
 from characters.lupo_pose import arms_from, draw_front, POSES
 
@@ -37,19 +38,39 @@ def lerp(p, q, t):
     return p + (q - p) * t
 
 
+def key3(th, v0, v45, v90):
+    """Valore all'angolo th da TRE disegni approvati: davanti (0), 3/4 (45, characters/lupo_34.py), profilo (90).
+    Curva morbida senza rimbalzi (Hermite monotona): a 0, 45 e 90 dà esattamente i valori dei disegni."""
+    m1, m2 = (v45 - v0) / 45.0, (v90 - v45) / 45.0      # pendenze medie dei due tratti
+    dm = 0.0 if m1 * m2 <= 0 else 2 * m1 * m2 / (m1 + m2)  # a 45 gradi: media armonica (niente rimbalzi)
+    if th <= 45:
+        p0, p1, d0, d1, u = v0, v45, m1, dm, th / 45.0
+    else:
+        p0, p1, d0, d1, u = v45, v90, dm, m2, (th - 45) / 45.0
+    u2, u3 = u * u, u * u * u
+    return ((2 * u3 - 3 * u2 + 1) * p0 + (u3 - 2 * u2 + u) * 45 * d0 +
+            (-2 * u3 + 3 * u2) * p1 + (u3 - u2) * 45 * d1)
+
+
 def head_turn(F, x, y, k, e, th):
-    """Testa a qualunque angolo 0 < th < 90. k già moltiplicato per HS."""
+    """Testa a qualunque angolo 0 < th < 90. k già moltiplicato per HS.
+    Occhi, orecchie, muso e naso passano per la testa di 3/4 approvata (lupo_34) a 45 gradi: key3."""
     c, s, t = _cs(th)
     ea = e.get("ears", 4)
-    # orecchie: destra del lupo (vicina) a = -14.5, b = -5; sinistra (lontana) a = 14.5, b = 3
-    fx_ = x + px(14.5, 3, th) * k
-    with squash(F, fx_, lerp(1.0, 0.7, t)):
-        B.ear(F, fx_, y + lerp(-13, -14, t) * k, k, 1, lerp(ea, 10, t), dim=-0.15 * t)
-    nx_ = x + px(-14.5, -5, th) * k
+    # orecchie: davanti a = -14.5 / +14.5, profilo b = -5 / 3, a 45 gradi come la testa di 3/4 (verso la nuca)
+    fx_ = x + key3(th, 14.5, L34.EAR_FAR["dx"], 3) * k
+    with squash(F, fx_, key3(th, 1.0, L34.EAR_FAR["sq"], 0.7)):
+        B.ear(F, fx_, y + key3(th, -13, L34.EAR_FAR["dy"], -14) * k, k, 1, key3(th, ea, ea + L34.EAR_FAR["tilt"], 10),
+              back=th >= 34, dim=key3(th, 0.0, -0.16, -0.15))
+    nx_ = x + key3(th, -14.5, L34.EAR_NEAR["dx"], -5) * k
+    ny_ = y + key3(th, -13, L34.EAR_NEAR["dy"], -14) * k
     if t < 0.62:
-        B.ear(F, nx_, y + lerp(-13, -14, t) * k, k, -1, lerp(ea, ea + 6, t / 0.62))
-    else:
-        B.ear(F, nx_, y - 14 * k, k, 1, lerp(-20, -6, (t - 0.62) / 0.38))
+        u = min(1.0, th / 45.0)
+        with squash(F, nx_, lerp(1.0, L34.EAR_NEAR["sq"], u)):
+            B.ear(F, nx_, ny_, k, -1, ea + L34.EAR_NEAR["tilt"] * u)
+    else:                                  # l'orecchio vicino gira davvero: scambio di disegno (come il profilo)
+        with squash(F, nx_, lerp(L34.EAR_NEAR["sq"], 1.0, (t - 0.62) / 0.38)):
+            B.ear(F, nx_, ny_, k, 1, lerp(-20, -6, (t - 0.62) / 0.38))
     rx = lerp(25, 22, t)
     sk = B.oval(F, x, y, rx * k, 21 * k)
     # basette lato vicino: dalle guance (davanti) alla nuca (profilo); lato lontano: si accorciano dietro il muso
@@ -64,8 +85,8 @@ def head_turn(F, x, y, k, e, th):
     top = B.spikes(F, x, y, rx * k, 21 * k, [lerp(-108, -116, t), lerp(-90, -98, t), lerp(-72, -80, t)],
                    [4.5 * k, 6.5 * k, 4.5 * k], hw=10, curl=lerp(-6, -10, t), mirror=False)
     tuft = top & ~B.oval(F, x, y + 1 * k, (rx - 1) * k, 18.5 * k)
-    mz = x + px(0, 20, th) * k
-    muz = B.oval(F, mz, y + 6 * k, lerp(14, 15, t) * k, 8.5 * k, ang=-8 * t)
+    mz = x + key3(th, 0, 19, 20) * k                     # muso: a 45 gradi lungo come nella testa di 3/4
+    muz = B.oval(F, mz, y + key3(th, 6, 5.5, 6) * k, key3(th, 14, 14, 15) * k, 8.5 * k, ang=key3(th, 0, -6, -8))
     full = B.oval(F, x + px(0, -3, th) * k, y + 4 * k, lerp(27, 21, t) * k, 17 * k)
     hm = sk | ch | cheek | chf | top | muz | full
     cream = (B.oval(F, x + px(0, 8, th) * k, y + lerp(9, 10, t) * k, lerp(21.5, 17, t) * k, lerp(13, 9, t) * k) |
@@ -74,38 +95,44 @@ def head_turn(F, x, y, k, e, th):
              (ch & (F.Y > y + 2 * k) & (t < 0.5)) | (chf & (F.Y > y + 2 * k)) | cheek |
              (muz & (F.Y > y + 4 * k - (F.X - x) * 0.12 * t)))
     # dorso del naso (pelo) dalla fronte alla punta del muso
-    xn = x + px(0, 34, th) * k
+    xn = x + key3(th, 0, 31, 34) * k
     bw = lerp(5, 2, t)
     cream &= ~B.poly(F, [(x + px(-bw, 9, th) * k, y - 9 * k), (x + px(bw, 9, th) * k, y - 9 * k),
                          (xn + 3.2 * c * k, y + lerp(1, 0, t) * k), (xn - 3.2 * c * k - 4 * s * k, y + lerp(1, 3, t) * k)])
     B.layer(F, hm, [(None, "fur"), (cream & hm, "cream"), (tuft, "cream", -0.3)], blur=9 * k)
     # naso
-    ny = y + lerp(5.4, 1.5, t) * k
-    nm = B.oval(F, xn, ny, lerp(5.4, 4.4, t) * k, 3.8 * k)
+    ny = y + key3(th, 5.4, 2.5, 1.5) * k
+    nm = B.oval(F, xn, ny, key3(th, 5.4, 5.0, 4.4) * k, 3.8 * k)
     if t < 0.7:
         nm |= B.poly(F, [(xn - 4.6 * k * c, ny - 1.2 * k), (xn + 4.6 * k * c, ny - 1.2 * k), (xn - 1.5 * s * k, ny + 4.2 * k * c)])
     B.layer(F, nm, [(None, "dark")], v=np.clip(0.9 - (F.Y - (ny - 3.2 * k)) / (8 * k), 0, 1), fur=False)
     B.dot(F, xn - lerp(2.6, 1.5, t) * k, ny - 2.2 * k, F.P["white"][2], max(1, int(round(1.5 * k))))
-    # bocca (sorrisetto): parte da sotto il naso, il lato vicino si allunga, quello lontano si accorcia
+    # bocca (sorrisetto): parte da sotto il naso, il lato vicino si allunga (a 45 gradi come la testa di 3/4),
+    # quello lontano si accorcia e sparisce dietro il muso
     w = max(1.2, 1.5 * k)
     my = ny + lerp(4, 5, t) * k
-    if c > 0.4:
+    if th < 40:
         B.line(F, [(xn - 0.5 * s * k, ny + 3.5 * k), (xn - 1 * s * k, my)], w)
-    B.line(F, B.bez([(xn - 1 * s * k, my), (xn - lerp(5, 10, t) * k, my + 3.2 * k), (xn - lerp(8, 20, t) * k, my - 2 * k)]), w)
-    if c > 0.35:
-        B.line(F, B.bez([(xn - 1 * s * k, my), (xn + 5.5 * c * k, my + 3 * k), (xn + 10.5 * c * k, my - 4 * k)]), w)
-    # occhi: destro (vicino) a = -10.5, b = 13; sinistro (lontano) a = 10.5, b = 13, si stringe e sparisce dietro il muso
+    B.line(F, B.bez([(xn - 1 * s * k, my), (xn - key3(th, 5, 11, 10) * k, my + 3.2 * k), (xn - key3(th, 8, 23, 20) * k, my - 2 * k)]), w)
+    lf2 = max(0.0, 1 - th / 30.0)
+    if lf2 > 0.15:
+        B.line(F, B.bez([(xn - 1 * s * k, my), (xn + 5.5 * lf2 * k, my + 3 * k), (xn + 10.5 * lf2 * k, my - 4 * k)]), w)
+    # occhi: destro (vicino) a = -10.5, b = 13; sinistro (lontano) a = 10.5, b = 13, si stringe e sparisce dietro il muso;
+    # a 45 gradi posizione e scorcio della testa di 3/4 (tutti e due verso il muso, il lontano più stretto)
     br = e.get("brow", (0, 0, 0))
-    e2 = dict(e, look=(lerp(e.get("look", (0, 0))[0], 0.6, t), e.get("look", (0, 0))[1]))
-    ey = y + lerp(-2.5, -4, t) * k
-    exl = x + px(10.5, 13, th) * k
-    sl = max(0.0, math.cos(math.radians(th + 25)) / math.cos(math.radians(25)))
-    if sl > 0.25:
+    e2 = dict(e, look=(key3(th, e.get("look", (0, 0))[0], 0.55, 0.6), e.get("look", (0, 0))[1]))
+    ey = y + key3(th, -2.5, -3.0, -4) * k
+    exl = x + key3(th, 10.5, L34.EYE_FAR["dx"], 13) * k
+    sl = key3(th, 1.0, L34.EYE_FAR["sq"], -0.6)
+    if sl > 0.33:                          # più stretto di così è solo una fessura: sparisce dietro il muso
+        keep_rgb, keep_a = F.rgb.copy(), F.alpha.copy()
         with squash(F, exl, sl):
             B.eye(F, exl, ey, k, 1, e.get("eyes", "open") if isinstance(e.get("eyes", "open"), str) else e["eyes"][1], e2)
             B.brow(F, exl, ey, k, 1, br[0] + e.get("brow_r", 0), br[1], br[2])
-    exr = x + px(-10.5, 13, th) * k
-    with squash(F, exr, lerp(1.0, 0.7, t)):
+        out = ~hm                          # il sopracciglio lontano gira dietro la fronte: niente fuori dalla testa
+        F.rgb[out], F.alpha[out] = keep_rgb[out], keep_a[out]
+    exr = x + key3(th, -10.5, L34.EYE_NEAR["dx"], 13) * k
+    with squash(F, exr, key3(th, 1.0, L34.EYE_NEAR["sq"], 0.7)):
         B.eye(F, exr, ey, k, -1, e.get("eyes", "open") if isinstance(e.get("eyes", "open"), str) else e["eyes"][0], e2)
         B.brow(F, exr, ey, k, -1, br[0], br[1], br[2])
 

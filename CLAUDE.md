@@ -144,4 +144,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   stanno dietro gli occhi e scivolano verso la nuca (lontana dietro, scura, se ne vede il dorso). Sparito il
   rettangolino chiaro sull'orecchio. `prima=True` ridisegna la versione vecchia (solo per il confronto).
   Foglio `output/lupo_testa/01_testa_34.png`, test `python3 -m tests.test_testa34`.
-- Da allineare: il giro continuo (`lupo_turn.head_turn`) a 45° usa ancora occhi e orecchie vecchi.
+- Giro continuo (`lupo_turn.head_turn`): occhi, orecchie, muso, naso e bocca passano per TRE disegni approvati,
+  davanti (0°), 3/4 (45°, costanti di `lupo_34`) e profilo (90°), con `key3(th, v0, v45, v90)` (curva morbida
+  senza rimbalzi). A 45° il giro ha occhi e orecchie della testa di 3/4 (test in `tests.test_testa34`).

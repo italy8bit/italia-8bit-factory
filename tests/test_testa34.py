@@ -89,5 +89,22 @@ for ex in B.EXPR:
     inside = xs.min() > 0 and ys.min() > 0 and xs.max() < F.alpha.shape[1] - 1 and ys.max() < F.alpha.shape[0] - 1
     check(f"espressione '{ex}' dentro il foglio", inside)
 
+# 6) il giro (lupo_turn) a 45 gradi usa la testa di 3/4 come riferimento: occhi e orecchie negli stessi punti
+from characters import lupo_turn as LT
+check("key3 dà i valori dei disegni a 0, 45, 90",
+      all(abs(LT.key3(th, 1.0, 5.0, -3.0) - v) < 1e-9 for th, v in ((0, 1.0), (45, 5.0), (90, -3.0))))
+G = B.Fig(260, 240, P)
+LT.head_turn(G, 120, 150, 2.0 * B.HS, B.EXPR["sicuro"], 45)
+(gx1, gw1), (gx2, gw2) = eyes(G)
+check("giro 45: occhio vicino come il 3/4", abs(gx1 - ed1) <= 1.5, f"{gx1:.0f} / {ed1:.0f}")
+check("giro 45: occhio lontano come il 3/4", abs(gx2 - ed2) <= 1.5, f"{gx2:.0f} / {ed2:.0f}")
+check("giro 45: occhio lontano più stretto", gw2 < gw1, f"vicino {gw1}px, lontano {gw2}px")
+check("giro 45: orecchie come il 3/4", abs(top_rows(G) - top_rows(D)) <= 2.0, f"{top_rows(G):.0f} / {top_rows(D):.0f}")
+for th in (15, 30, 60, 75):
+    H = B.Fig(260, 240, P)
+    LT.head_turn(H, 120, 150, 2.0 * B.HS, B.EXPR["sicuro"], th)
+    ys, xs = np.nonzero(H.alpha > 0)
+    check(f"giro {th}: testa dentro il foglio", xs.min() > 0 and ys.min() > 0 and xs.max() < 259 and ys.max() < 239)
+
 print("TUTTO OK" if ok_all else "CI SONO ERRORI")
 sys.exit(0 if ok_all else 1)

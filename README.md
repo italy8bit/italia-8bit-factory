@@ -67,3 +67,4 @@ python3 -m tests.test_testa34      # test della testa di 3/4 (deve dire TUTTO OK
   prima/dopo), `03_zampa_gira.png` (la zampa che gira), `04_pose_34.png` (pose di 3/4, prima/dopo).
 - Testa di 3/4 (45 gradi) sistemata: occhi verso il muso (il lontano più stretto), orecchie verso la nuca
   (la lontana dietro la testa). Foglio prima/dopo: `output/lupo_testa/01_testa_34.png`.
+- Il giro (`output/lupo_base/09_giro.png`) a 45 gradi usa la stessa testa di 3/4.

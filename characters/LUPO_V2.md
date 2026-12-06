@@ -72,7 +72,9 @@ gli occhi, quindi scivolano verso la nuca.
 - Le posizioni sono costanti in cima al file (`EYE_NEAR`, `EYE_FAR`, `EAR_NEAR`, `EAR_FAR`).
 - `head_34(..., prima=True)` e `body_34(..., prima=True)` ridisegnano la versione vecchia (solo per il confronto).
 Foglio: `output/lupo_testa/01_testa_34.png` (prima/dopo, le tre viste, 6 espressioni). Test: `python3 -m tests.test_testa34`.
-Da allineare: il giro continuo (`lupo_turn.head_turn`) a 45° usa ancora occhi e orecchie vecchi.
+Giro continuo (`lupo_turn.head_turn`): occhi, orecchie, muso, naso e bocca passano per tre disegni approvati
+(davanti 0°, 3/4 45°, profilo 90°) con `key3(th, v0, v45, v90)`: a 45° il giro coincide con la testa di 3/4,
+agli altri angoli si muove morbido tra i disegni. Cambiando le costanti di `lupo_34` cambia anche il giro.
 
 Da fare: zampe nella vista di profilo, poi gambe e piedi (camminata vista davanti), testa e coda.
 
