@@ -1,0 +1,119 @@
+{
+ "_descr": "Schede luce FISICHE (3/12, dalle foto di riferimento del titolare). Il sole/luna ha lato (side), altezza (elev, gradi: bassa = ombre lunghe), front (+ = luce dal lato camera, - = controluce), colore e forza; emisfero = luce del cielo (colore del cielo) e rimbalzo dal suolo; fill = poco rimbalzo dal lato camera; shadow_soft = morbidezza delle ombre. Alba: arancio caldo basso, ombre lunghe e morbide. Giorno: bianco neutro ALTO, ombre corte e nette, scena luminosa. Tramonto: arancio/rosso profondo basso, ombre lunghe. Notte: luna fredda debole, ambiente blu, ombre leggere, lampade calde. Le schede si possono mescolare nel tempo (sky timeline).",
+ "alba": {
+  "side": 1,
+  "elev": 9,
+  "sun": "#ffa25a",
+  "sun_i": 3.8,
+  "hemi_sky": "#b49ad8",
+  "hemi_ground": "#7a4a3a",
+  "hemi_i": 1.25,
+  "fog": [
+   0.95,
+   0.75,
+   0.63
+  ],
+  "fog_near": 18,
+  "fog_far": 140,
+  "fog_max": 0.5,
+  "rim": [
+   1.0,
+   0.86,
+   0.76
+  ],
+  "lamps": 0,
+  "windows": 0.1,
+  "fountain": 0,
+  "front": 0.35,
+  "fill": 0.9,
+  "fill_col": "#ffc8a0",
+  "shadow_soft": 1.0
+ },
+ "giorno": {
+  "side": 1,
+  "elev": 62,
+  "sun": "#fff8ee",
+  "sun_i": 3.6,
+  "hemi_sky": "#bcd6ff",
+  "hemi_ground": "#b8a080",
+  "hemi_i": 1.6,
+  "fog": [
+   0.78,
+   0.88,
+   0.97
+  ],
+  "fog_near": 30,
+  "fog_far": 260,
+  "fog_max": 0.5,
+  "rim": [
+   0.86,
+   0.94,
+   0.98
+  ],
+  "lamps": 0,
+  "windows": 0.0,
+  "fountain": 0,
+  "front": -0.15,
+  "fill": 0.25,
+  "fill_col": "#ffffff",
+  "shadow_soft": 0.25
+ },
+ "tramonto": {
+  "side": -1,
+  "elev": 8,
+  "sun": "#ff6a2a",
+  "sun_i": 3.8,
+  "hemi_sky": "#8a5a9a",
+  "hemi_ground": "#5a2a20",
+  "hemi_i": 1.1,
+  "fog": [
+   0.93,
+   0.55,
+   0.35
+  ],
+  "fog_near": 18,
+  "fog_far": 140,
+  "fog_max": 0.5,
+  "rim": [
+   1.0,
+   0.76,
+   0.46
+  ],
+  "lamps": 10,
+  "windows": 0.3,
+  "fountain": 8,
+  "front": 0.35,
+  "fill": 0.9,
+  "fill_col": "#ffa070",
+  "shadow_soft": 1.0
+ },
+ "notte": {
+  "side": 1,
+  "elev": 40,
+  "sun": "#9cb6ff",
+  "sun_i": 1.1,
+  "hemi_sky": "#3c5a9c",
+  "hemi_ground": "#141020",
+  "hemi_i": 1.05,
+  "fog": [
+   0.07,
+   0.1,
+   0.19
+  ],
+  "fog_near": 12,
+  "fog_far": 70,
+  "fog_max": 0.55,
+  "rim": [
+   0.72,
+   0.87,
+   0.94
+  ],
+  "lamps": 34,
+  "windows": 0.5,
+  "fountain": 18,
+  "front": -0.2,
+  "fill": 0.6,
+  "fill_col": "#8aa4e8",
+  "shadow_soft": 0.8
+ }
+}

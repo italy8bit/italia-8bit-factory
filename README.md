@@ -73,3 +73,52 @@ python3 -m tests.test_testa34      # test della testa di 3/4 (deve dire TUTTO OK
   caviglia e piede nelle tre viste; piedi piatti, sulle punte, pianta con i cuscinetti (seduto). 8 pose: in piedi,
   gambe larghe, passo, punte, piegato, ginocchio su, salto, seduto. Fogli in `output/lupo_gambe/`:
   `01_piedi.png` (piedi in grande) e `02_gambe_tre_viste.png` (le pose davanti, di 3/4 e di profilo).
+## Video: How Italians make coffee (mondo 3D con il lupo)
+```bash
+python3 render.py videos/coffee.json      # circa 2 minuti e mezzo (31 s, tutto in inglese)
+```
+Un solo mondo 3D continuo (cucina anni '80-'90 + balcone sui tetti, mattino), camera che non taglia mai,
+lupo mascotte 3D con bandana rossa, moka a raggi X, rallentatore 64x, loop perfetto. Risultati in `output/`:
+- `how_italians_make_coffee.mp4`: video finale 31 s (titolo pop-up HOW ITALIANS DRINK COFFEE, sottotitoli in inglese) con musica, effetti e voce **segnaposto 8-bit** (sillabe a tempo).
+- `how_italians_make_coffee_novoice.mp4`: stesso video, musica già abbassata dove parla il lupo: qui va la voce vera.
+- `how_italians_make_coffee_voice.srt`: copione inglese con i tempi esatti, per registrare o generare la voce a tempo.
+- `_contact.png` (un fotogramma al secondo), `_loop.png`, `_frame0.png`, `_caption.txt`.
+Per usare una voce vera: metti il file in `audio/` e aggiungi `"voice_file": "audio/voce_lupo.wav"` al JSON.
+
+## Video: A Day in Ancient Rome at 64x Speed (soggettiva 3D)
+```bash
+python3 render.py videos/rome.json        # circa 2 minuti e mezzo (30 s, tutto in inglese)
+```
+Giornata in soggettiva in un unico mondo 3D di Roma antica: terrazza all'alba (gancio con titolo), mercato della
+Subura (8:00, si prende il pane), Foro (12:00), Colosseo dagli spalti (15:00), terme al tramonto (18:30), terrazza
+di notte (21:00) e time-lapse fino all'alba: l'ultimo fotogramma è uguale al primo. HUD con orologio LCD che avanza.
+Risultati: `output/a_day_in_ancient_rome.mp4`, `_contact.png`, `_loop.png`, `_frame0.png`, `_caption.txt`.
+
+## Mascotte: il lupo 8BIT ITALY (in ogni video)
+Dal prompt master v5 (`docs/master/MASTER_PROJECT_INSTRUCTIONS_v5.md`, sezione 3G) il lupo compare in tutti i video.
+Schede di riferimento in `reference/lupo/`, modello in codice in `world/lib/wolfsdf.js` (un solo pezzo, scheletro snodabile).
+```bash
+python3 -m tests.wolf_sheet     # output/lupo_tpose.png (fronte, profilo, retro) e output/lupo_pose.png (posa di prova)
+```
+
+## Prova: il LUPO V2 al paesello (tutto quello che sa fare finora)
+```bash
+python3 -m tools.lupo_paesello            # circa 10 minuti la prima volta (sfondi 3D), poi 3-4 minuti
+python3 -m tools.lupo_paesello --stills   # solo un foglio di prova veloce (output/lupo_paesello_stills.png)
+```
+34 s in stile v3: il Lupo V2 (2D, ramo magical-heisenberg) dentro il paesello 3D fatto dalle foto. Vicolo al tramonto
+(cammina, frena, si gira, saluta), facciata all'alba (parla, 5 espressioni), vigneto (dolly zoom), collina col
+campanile (NUOVO: salto), vicolo di notte (vista di 3/4 che parla, occhiolino, saluto). Voce segnaposto 8-bit.
+Risultati: `output/lupo_paesello.mp4`, `_contact.png`, `_frame0.png`.
+
+## Fogli degli orari: solo sfondi in stile v3 (per la Bibbia dello stile)
+```bash
+python3 -m tools.fogli_orari     # circa 30 secondi, niente video
+```
+4 fogli senza lupo, ognuno con 4 scenari diversi e le luci dell'orario: 1 alba, 2 giorno, 3 tramonto, 4 sera.
+Risultati in `output/fogli_orari/`: `foglio_1_alba.png` ... `foglio_4_sera.png`, `panoramica_16.png` e i singoli
+fotogrammi 1080x1920 nelle cartelle `1_alba/` ... `4_sera/`.
+
+## Documentazione
+- `CLAUDE.md`: regole, decisioni e indice (corto, letto a ogni sessione).
+- `docs/NOTE_TECNICHE.md`: tutti i dettagli tecnici e le prove, sezione per sezione.

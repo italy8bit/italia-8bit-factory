@@ -94,9 +94,11 @@ export function toon(opts = {}) {
 // Cielo a bande con dithering (sfondo): rampa dal colore dell'orizzonte allo zenit
 export function skyDome(rampName, opts = {}) {
   const ramp = RAMPS[rampName].map(h => new THREE.Color(h));
+  const nRamp = ramp.length;
+  while (ramp.length < 8) ramp.push(ramp[ramp.length - 1]);      // l'uniform ha sempre 8 posti
   const uniforms = {
     ramp: { value: ramp.map(c => new THREE.Vector3(c.r, c.g, c.b)) },
-    n: { value: ramp.length },
+    n: { value: nRamp },
     hor: { value: opts.hor ?? 0.98 }, top: { value: opts.top ?? 0.1 },
     sunDir: { value: (opts.sunDir ?? new THREE.Vector3(0, 0.1, -1)).clone().normalize() },
   };
@@ -182,7 +184,8 @@ export class PixelPipeline {
         pal: { value: pal }, res: { value: new THREE.Vector2(W, H) }, near: { value: 0.1 }, far: { value: 1000 },
         ink: { value: new THREE.Vector3(0x2a / 255, 0x10 / 255, 0x18 / 255) }, outline: { value: 1.0 }, dither: { value: 1.0 },
         fogColor: { value: new THREE.Vector3(1, 0.8, 0.5) }, fogNear: { value: 40 }, fogFar: { value: 300 },
-        fogSteps: { value: 4 }, fogMax: { value: 0.65 }, sat: { value: 1.0 }, ditherBias: { value: 0.35 },
+        fogSteps: { value: 4 }, fogMax: { value: 0.65 }, sat: { value: 1.0 }, ditherBias: { value: 0.35 }, skyKey: { value: 0.0 },
+        glowMask: { value: 0.0 }, noPal: { value: 0.0 }, aoStrength: { value: 0.0 }, rimMode: { value: 0.0 }, rim: { value: new THREE.Vector3(0.72, 0.87, 0.94) },
       },
       vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0);} `,
       fragmentShader: `
@@ -190,7 +193,7 @@ export class PixelPipeline {
         uniform vec3 pal[64]; uniform vec2 res; uniform float near; uniform float far; uniform vec3 ink;
         uniform float outline; uniform float dither; varying vec2 vUv;
         uniform vec3 fogColor; uniform float fogNear; uniform float fogFar; uniform float fogSteps; uniform float fogMax;
-        uniform float sat; uniform float ditherBias;
+        uniform float sat; uniform float ditherBias; uniform float skyKey; uniform float rimMode; uniform float glowMask; uniform vec3 rim; uniform float noPal; uniform float aoStrength;
         float lin(float d){ float z=d*2.0-1.0; return (2.0*near*far)/(far+near-z*(far-near)); }
         float bayer(vec2 p){ int x=int(mod(p.x,4.0)), y=int(mod(p.y,4.0)); int i=y*4+x;
           int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); return (float(m[i])+0.5)/16.0; }
@@ -208,9 +211,25 @@ export class PixelPipeline {
             if (dot(n0,n1) < 0.75 && abs(d1-d0) < 0.04*d0+0.05) crease = 1.0;
           }
           bool skyPx = texture2D(tDepth, vUv).r >= 0.99999;
+          // cielo 2D dalla libreria (engine/gfx/sky.py): qui solo un colore chiave, il montaggio lo sostituisce
+          if (skyKey > 0.5 && skyPx) { gl_FragColor = vec4(1.0, 0.0, 1.0, 1.0); return; }
           if (skyPx) { edge = 0.0; crease = 0.0; }
+          // AO in spazio schermo (solo prove): pixel circondati da superfici più vicine si scuriscono (angoli, pieghe, contatti)
+          if (aoStrength > 0.0 && !skyPx) {
+            float occ = 0.0;
+            for (int k = 0; k < 12; k++) {
+              float a = float(k) * 2.39996, rr = (2.0 + float(k) * 1.1);
+              vec2 o = vec2(cos(a), sin(a)) * rr * px;
+              float dk = lin(texture2D(tDepth, vUv + o).r);
+              float dd = d0 - dk;
+              occ += clamp(dd / (0.25 + 0.03 * d0), 0.0, 1.0) * (1.0 - clamp(dd / (1.5 + 0.2 * d0), 0.0, 1.0));
+            }
+            c *= 1.0 - aoStrength * clamp(occ / 12.0 * 2.2, 0.0, 0.75);
+          }
           if (outline > 0.5) {
-            if (edge > 0.5) c = c*0.25 + ink*0.7;
+            // rimMode 1 (prova di stile "illustrazione"): niente inchiostro scuro, filo di luce chiaro sul bordo
+            if (rimMode > 0.5) { if (edge > 0.5) c = mix(c, rim, 0.55); else if (crease > 0.5) c = c*0.9 + rim*0.06; }
+            else if (edge > 0.5) c = c*0.25 + ink*0.7;
             else if (crease > 0.5) c = c*0.72;
           }
           // nebbia a gradini (con dithering tra un gradino e l'altro)
@@ -221,6 +240,11 @@ export class PixelPipeline {
           }
           // saturazione (controllo di look)
           float l = dot(c, vec3(0.3,0.59,0.11)); c = mix(vec3(l), c, sat);
+          if (noPal > 0.5) {                                   // solo prove: palette decisa dopo, in Python
+            vec3 q = floor(clamp(c, 0.0, 1.0) * 255.0 + 0.5);
+            if (glowMask > 0.5) { q.b -= mod(q.b, 2.0); if (texture2D(tNormal, vUv).a < 0.5) q.b += 1.0; }
+            gl_FragColor = vec4(q / 255.0, 1.0); return;
+          }
           // palette: i due colori più vicini, scelta con dithering Bayer
           float b1=1e9, b2=1e9; vec3 p1=pal[0], p2=pal[0];
           for (int k=0;k<64;k++){
@@ -230,6 +254,13 @@ export class PixelPipeline {
           }
           float r = sqrt(b1)/(sqrt(b1)+sqrt(b2)+1e-6);
           vec3 outc = (dither > 0.5 && r*2.0 > bayer(gl_FragCoord.xy) + ditherBias) ? p2 : p1;
+          // maschera "niente glow" (stile v2): bit più basso del blu = 1 sugli oggetti con userData.noGlow
+          // (la normale ha alfa 0), 0 altrove; differenza di 1/255, invisibile
+          if (glowMask > 0.5) {
+            float bb = floor(outc.b * 255.0 + 0.5); bb -= mod(bb, 2.0);
+            if (texture2D(tNormal, vUv).a < 0.5) bb += 1.0;
+            outc.b = bb / 255.0;
+          }
           gl_FragColor = vec4(outc, 1.0);
         }`,
       depthTest: false, depthWrite: false,
@@ -247,6 +278,16 @@ export class PixelPipeline {
     scene.traverse(o => { if (o.userData.noNormals && o.visible) { o.visible = false; hidden.push(o); } });
     scene.overrideMaterial = this.normalMat;
     r.setRenderTarget(this.rtNormal); r.setClearColor(0x8080ff, 1); r.clear(); r.render(scene, camera);
+    if (this.post.uniforms.glowMask.value > 0.5) {         // secondo giro: solo gli oggetti senza glow, normale con alfa 0
+      const ng = [], off = [];
+      scene.traverse(o => { if (o.isMesh && o.visible) { if (o.userData.noGlow) ng.push(o); else { o.visible = false; off.push(o); } } });
+      if (ng.length) {
+        if (!this.normalMatNG) this.normalMatNG = new THREE.MeshNormalMaterial({ opacity: 0, transparent: true, blending: THREE.NoBlending, side: THREE.DoubleSide });   // transparent: altrimenti three forza alfa 1 (OPAQUE)
+        scene.overrideMaterial = this.normalMatNG; r.autoClear = false; r.render(scene, camera); r.autoClear = true;
+      }
+      off.forEach(o => o.visible = true);
+      if (window.__dbg) { const b = new Uint8Array(this.W * this.H * 4); r.readRenderTargetPixels(this.rtNormal, 0, 0, this.W, this.H, b); let z = 0; for (let i = 3; i < b.length; i += 4) if (b[i] < 128) z++; console.log('DBG ng', ng.length, 'alpha0', z); }
+    }
     scene.overrideMaterial = null; scene.background = bg; hidden.forEach(o => o.visible = true);
     r.setRenderTarget(null); r.render(this.quadScene, this.quadCam);
   }

@@ -1,0 +1,4 @@
+{"name": "paesello_vigneto", "title": "Il paesello: vigneto (prova reference)", "style": "v3", "lang": "en", "handle": "@8bititaly",
+ "bpm": 120, "hud": false, "audio": false, "sky": "giorno",
+ "world3d": {"place": "paesello", "set": "vigneto", "loop_period": 8},
+ "scenes": [{"name": "vigneto", "duration": 4.0, "subtitle": [], "events": []}]}

@@ -8,13 +8,16 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..', 'world');
+const ASSETS = path.resolve(__dirname, '..', 'assets');      // libreria di texture fisse, servita come /assets/
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
 
 function serve() {
   return new Promise(res => {
     const srv = http.createServer((req, rsp) => {
-      const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
-      if (!p.startsWith(ROOT) || !fs.existsSync(p)) { rsp.writeHead(404); rsp.end(); return; }
+      const url = decodeURIComponent(req.url.split('?')[0]);
+      const base = url.startsWith('/assets/') ? ASSETS : ROOT;
+      const p = path.join(base, url.startsWith('/assets/') ? url.slice(8) : url);
+      if (!p.startsWith(base) || !fs.existsSync(p)) { rsp.writeHead(404); rsp.end(); return; }
       rsp.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
       fs.createReadStream(p).pipe(rsp);
     });

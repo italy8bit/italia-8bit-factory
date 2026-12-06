@@ -1,0 +1,4 @@
+{"name": "paesello_collina", "title": "Il paesello: collina (prova reference)", "style": "v3", "lang": "en", "handle": "@8bititaly",
+ "bpm": 120, "hud": false, "audio": false, "sky": "giorno",
+ "world3d": {"place": "paesello", "set": "collina", "loop_period": 8},
+ "scenes": [{"name": "collina", "duration": 4.0, "subtitle": [], "events": []}]}

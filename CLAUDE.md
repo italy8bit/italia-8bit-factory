@@ -8,10 +8,16 @@ e ogni fase deve consegnare un file da guardare (MP4/PNG) in `output/`.
 - Tutto disegnato e animato **in codice**: niente AI per immagini o video, niente API a pagamento.
 - Prima di ogni fase: piano in 3-5 righe. Dopo: test reali (`ffprobe`, foglio di contatto, test dei pixel).
 - Un commit per fase. Tenere aggiornati `README.md` e questo file.
-- Lo stile segue la "Code Render Spec" (sezione 3 del prompt master). Il MASTER VISUAL PROMPT non si modifica.
+- Lo stile segue la "Code Render Spec" (sezione 3 del prompt master). Il MASTER VISUAL PROMPT non si modifica
+  (unica eccezione, voluta dal titolare in v5: la frase sul lupo ora lo richiede sempre).
 - Niente testo dentro le scene: HUD, banner, firma e sottotitoli sono un livello grafico separato.
 - Zone sicure: 15% in alto (y < 72 nativi) e 20% in basso (y > 384 nativi) libere da cose importanti.
-- Niente mascotte lupo, salvo richiesta esplicita.
+- **Durata: SEMPRE sotto i 60 secondi** (vale per tutti i video, anche parlati; si sfora solo se lo chiede il titolare).
+- **Voce e carattere del lupo**: `docs/lupo_voce.md` (boss di quartiere, voce bassa con raspa, pause prima della battuta).
+- **Mascotte lupo 8BIT ITALY in OGNI video** (gancio, chiusura/loop e come guida nel mezzo), sempre il modello
+  `world/lib/wolfsdf.js` fedele alle schede `reference/lupo/`. Regole complete: `docs/master/MASTER_PROJECT_INSTRUCTIONS_v7.md`, sezione 3G.
+- **Prompt master attuale: v7** (`docs/master/MASTER_PROJECT_INSTRUCTIONS_v7.md`): stili v1/v2/v3, luce fisica per orario,
+  cieli, libreria di texture, HOW IT WORKS, set fisso del balcone (sezione 13). Le v4-v6 restano per confronto.
 
 ## Stack
 - Python 3 + numpy + Pillow + ffmpeg. Nessun'altra dipendenza.
@@ -163,3 +169,76 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Giro continuo (`lupo_turn.head_turn`): occhi, orecchie, muso, naso e bocca passano per TRE disegni approvati,
   davanti (0°), 3/4 (45°, costanti di `lupo_34`) e profilo (90°), con `key3(th, v0, v45, v90)` (curva morbida
   senza rimbalzi). A 45° il giro ha occhi e orecchie della testa di 3/4 (test in `tests.test_testa34`).
+## MONDO 3D LOW POLY (tutti i video recenti) - essenziale
+Dettagli completi, prove e numeri: `docs/NOTE_TECNICHE.md` (leggere SOLO la sezione che serve, cercando il titolo).
+- **three.js** locale (`world/vendor/three`) in **Chromium senza schermo** (SwiftShader). `world/main.js`: `setup(spec)`,
+  `renderFrame([t, tau])`; `engine3d/runner.cjs` -> `engine/web3d.py` `frames(spec, times)`. Render deterministico.
+- Luoghi: `world/places/<nome>.js` con `create(spec, ctx)` -> `{scene, camera, anchors, update(t, tau), post}`.
+  Video come dati in `videos/*.json` col blocco `"world3d"` (`render.py` usa `engine/world_video.py`).
+- `THREE.ColorManagement.enabled = false`; colori dalla tavolozza `world/palette.json` (64), rampe `world/ramps.json`.
+- Animazioni d'ambiente periodiche in `loop_period` (8 s): loop 0 pixel tra primo e ultimo fotogramma.
+- Prova veloce senza video: `python3 -m tests.still_world videos/<v>.json 0.5,1.5 output/x.png`.
+- Controllo qualità: `python3 -m engine.qa output/<nome>.mp4` (CONSEGNABILE / NON CONSEGNABILE).
+
+### Stili (`styles/*.json`, `"style"` nel JSON del video)
+- **v1** predefinito (270x480 x4, toon, contorno scuro). **v2** "illustrazione" (360x640 x3, PBR opaco, filo di luce,
+  glow a pixel, denoise, ombre morbide, AO). **v3** = v2 renderizzato 540x960 + grade oro/blu + palette dall'immagine;
+  grade "estate mediterranea" sempre attivo (colori vivi, lupo escluso; `"palette": "base"` lo spegne).
+- **Cielo della libreria in OGNI video** (`"sky": "alba|giorno|tramonto|notte"`, `{"hour": h}`, `"auto"`, oppure
+  `{"timeline": [[t, nome], ...]}` per passaggi graduali). Il cielo comanda la luce: schede in `styles/lights.json`
+  applicate a tutti i luoghi da `world/lib/lighting.js` (sole, emisfero, riempimento, luci `userData.practical` =
+  'lamp' | 'window' | 'fountain'). Interni: `interior: true` nel luogo.
+- Oggetti senza alone: `userData.noGlow = true` (il lupo sempre).
+
+### Lupo (obbligatorio, regole in `docs/master/MASTER_PROJECT_INSTRUCTIONS_v7.md` sez. 3G)
+- Modello unico `world/lib/wolfsdf.js` (`createWolfSDF({outfit})`, `pose`, `face`, `reach`, bocche `MOUTH_SHAPES`),
+  colori `WOLF_COLORS` aggiunti con `paletteAdd`. Il vecchio `wolf.js`/`mascot.js` non si usano per i video nuovi.
+- Zampe sempre APERTE (mai un dito solo teso). Bandana a fiocco con contorno scuro.
+
+### Decisioni del titolare (non riproporre il contrario)
+- SCARTATI: "bibbia delle texture" a percentuali; cielo "giorno" più chiaro e alberi più chiari (annullati); cipressi
+  a cono appuntito (solo smussati a fiamma). Mai nomi di marchi (es. scooter generico anni '60).
+- v3 aggiornato col grade "estate" (3/12, approvato). In attesa di scelta: prove di palette, profondità, palette di riferimento ligure, golden hour (vedi note tecniche).
+- Palette "azzurro pop" (`engine/gfx/grade.py`) solo per le battute importanti del lupo, non ancora collegata.
+- Abilità Anatomy (`.claude/skills/anatomy/`) solo se il titolare la chiede.
+- HOW IT WORKS: solido -> traslucido con etichette (pausa ferma 1,5 s) -> funzionamento -> di nuovo solido, dissolvenze
+  a puntini Bayer fissi, sfondo blueprint v2. Fatti SOLO da fonti attendibili, 2 conferme per fatto, salvate in
+  `docs/fonti/<oggetto>.md` prima di fare la scena.
+- Nuvole lente (1/2/3 px nativi al secondo). Testi dei blueprint allineati a sinistra, titolo "HOW IT WORKS".
+
+### Indice delle note tecniche (`docs/NOTE_TECNICHE.md`)
+| Argomento | File principali |
+|---|---|
+| Video caffè (parlato, voce Kokoro/Google TTS, regia a battute) | `videos/coffee*.json`, `world/places/coffee.js`, `tools/build_coffee_talk.py`, `engine/tts.py` |
+| Roma antica 64x | `videos/rome.json`, `world/places/rome.js`, `world/lib/romans.js` |
+| Bar in montagna, Napoli gangster | `world/places/mountain_bar.js`, `napoli_alley.js` |
+| Lupo: costruzione, ossa, occhi, bocche | `world/lib/wolfsdf.js`, `tests/wolf_sheet.py`, `tests/wolf_mouths.py` |
+| Font ARCADE, blueprint, HUD v2 | `engine/gfx/arcade_font.py`, `blueprint.py`, `hud_v2.py` |
+| Cieli 2D e nuvole | `engine/gfx/sky.py` |
+| Libreria texture, acqua, finestre, oggetti | `assets/`, `engine/library.py`, `world/lib/library.js` |
+| Particelle three.quarks | `world/lib/particles.js` |
+| HOW IT WORKS moka (2D e 3D) | `tools/how_it_works_*.py`, `world/places/howitworks_moka.js` |
+| Set balcone | `world/places/balcone.js`, `videos/balcone_v2.json`, `tools/set_sheet.py` |
+| Glow, denoise, palette, profondità, golden hour | `engine/gfx/glow.py`, `denoise.py`, `grade.py`, `tools/*_test.py` |
+| Luce fisica per orario, interni | `styles/lights.json`, `world/lib/lighting.js`, `tools/light_times*.py` |
+| Paesaggi: campagna toscana, porticciolo ligure; cielo continuo v2/v3 | `world/places/campagna.js`, `porto.js`, `world/lib/landscape.js`, `tools/landscape_light.py` |
+| Storyboard | `tools/storyboard*.py` |
+| Prova lupo blu in 10 scenari, interni (cucina, salumeria, barbiere, trattoria, salotto) | `tools/lupo_blu_scenari.py`, `world/places/interni.js`, `characters/` (copie) |
+| LUPO V2 (2D) al paesello 3D: cammina, si gira, saluta, parla, espressioni, dolly zoom, salto | `tools/lupo_paesello.py`, `characters/LUPO_V2.md`, `world/places/paesello.js` (`camFrames`) |
+| Fogli degli orari (solo sfondi v3, 4 orari x 4 scenari, per la Bibbia dello stile) | `tools/fogli_orari.py` -> `output/fogli_orari/` |
+
+### Da fare (aperto)
+- Prossimo giro sul video parlato: tempi più lenti, recitazione più ampia (vedi note tecniche, "Da fare").
+- Il video del caffè usa ancora il vecchio balcone di `coffee.js`; braccia del lupo a talk 0:17.
+- Paesaggi: al tramonto il lupo in controluce è quasi nero e il mare del porto è scuro all'alba/tramonto: da decidere.
+- Ogni nuova sezione dettagliata va in `docs/NOTE_TECNICHE.md`; qui solo regole, decisioni e una riga d'indice.
+
+## Reference fotografiche
+- Prova col lupo: `python3 -m tools.lupo_paesello` (LUPO V2 2D incollato nel paesello 3D, 5 scene, 34 s).
+- `reference/paesello/`: foto dell'utente (paese veneto) + `NOTE.md` con elementi, spazi e forme.
+  Usarle per dettagli e composizione, mai per copiare la foto. La palette in `NOTE.md` NON va usata.
+- Altri luoghi: `reference/verona/`, `napoli/`, `lago_garda/`, `venezia/`, `campagna/`, `mare/`, `varie/` (luogo non indicato).
+- Le foto arrivate di lato vanno raddrizzate prima di salvarle.
+- Le foto PNG arrivate dall'iPad si salvano in JPG (qualità 88) per non appesantire il progetto.
+- Marchi, loghi, scritte, targhe e personaggi visibili nelle foto non si riproducono mai.
+- Altre foto arriveranno: stessa struttura `reference/<luogo>/foto/` + `NOTE.md`.

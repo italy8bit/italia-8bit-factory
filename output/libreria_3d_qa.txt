@@ -1,0 +1,12 @@
+CONTROLLO QUALITÀ 4D: libreria_3d.mp4
+
+  NO    movimento medio 11.76 (obiettivo 5.5-10.0, riferimento 7,9)
+  OK    fotogrammi fermi 0.0% (obiettivo < 1.0%)
+  OK    tagli netti 0 in 5.0 s (massimo 1)
+  NO    rapporto on/off del battito 0.97 (obiettivo 1.03-1.8)
+  OK    audio RMS -15.2 dB (obiettivo -17..-13), picco -3.0999999046325684 dB
+  OK    tempo 119 BPM (obiettivo 120 ±3)
+  OK    loop: differenza primo/ultimo fotogramma 0.26 (obiettivo <= 3.0)
+
+ESITO: NON CONSEGNABILE
+Motivo: movimento medio 11.76 (obiettivo 5.5-10.0, riferimento 7,9); rapporto on/off del battito 0.97 (obiettivo 1.03-1.8)
