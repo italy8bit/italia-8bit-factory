@@ -138,4 +138,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `draw_34`), test `python3 -m tests.test_mani`. Rollio della zampa: 0 dorso, 90 di lato, 180 palmo; di 3/4
   (`new_arms(turn=45)`) la zampa vicina mostra più dorso, quella lontana più palmo.
   Le specifiche vecchie `(a1, a2, "mitt")` passano al disegno base: pose vecchie identiche al pixel.
-- Da sistemare nella fase testa: rettangolino chiaro sull'orecchio nella vista di 3/4 (c'è già nel disegno base).
+- Viste base: davanti 0°, 3/4 45°, profilo 90°.
+- Testa di 3/4 corretta (`characters/lupo_34.py`, costanti `EYE_NEAR`, `EYE_FAR`, `EAR_NEAR`, `EAR_FAR`): gli occhi
+  stanno davanti e scivolano verso il muso (lontano più stretto, sopracciglio tagliato sulla testa), le orecchie
+  stanno dietro gli occhi e scivolano verso la nuca (lontana dietro, scura, se ne vede il dorso). Sparito il
+  rettangolino chiaro sull'orecchio. `prima=True` ridisegna la versione vecchia (solo per il confronto).
+  Foglio `output/lupo_testa/01_testa_34.png`, test `python3 -m tests.test_testa34`.
+- Da allineare: il giro continuo (`lupo_turn.head_turn`) a 45° usa ancora occhi e orecchie vecchi.

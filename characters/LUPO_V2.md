@@ -60,6 +60,20 @@ M.draw_34(F, x, g, k, M.POSES_34["tiene"])                  # 3/4, muso a destra
 ```
 Fogli: `output/lupo_mani/01_mani.png`, `02_pose_mani.png`, `03_zampa_gira.png`, `04_pose_34.png`.
 Test: `python3 -m tests.test_mani`.
+
+## Testa di 3/4 (45 gradi) sistemata: `characters/lupo_34.py`
+Viste base: davanti 0°, 3/4 45°, profilo 90°. A 45° un punto della testa (a = di lato, b = in avanti) va sullo
+schermo a circa (a + b) x 0,7: gli occhi stanno davanti, quindi scivolano verso il muso; le orecchie stanno dietro
+gli occhi, quindi scivolano verso la nuca.
+- Occhio vicino a x + 2 (stretto 0,86), occhio lontano a x + 15,5 (stretto 0,58), sguardo verso il muso;
+  il sopracciglio lontano è tagliato sulla sagoma della testa.
+- Orecchio vicino a x - 16 (stretto 0,80, inclinato verso la nuca, si vede il crema); orecchio lontano a x + 5,
+  dietro la testa, stretto 0,62, più scuro, se ne vede il dorso. Sparito il rettangolino chiaro sull'orecchio.
+- Le posizioni sono costanti in cima al file (`EYE_NEAR`, `EYE_FAR`, `EAR_NEAR`, `EAR_FAR`).
+- `head_34(..., prima=True)` e `body_34(..., prima=True)` ridisegnano la versione vecchia (solo per il confronto).
+Foglio: `output/lupo_testa/01_testa_34.png` (prima/dopo, le tre viste, 6 espressioni). Test: `python3 -m tests.test_testa34`.
+Da allineare: il giro continuo (`lupo_turn.head_turn`) a 45° usa ancora occhi e orecchie vecchi.
+
 Da fare: zampe nella vista di profilo, poi gambe e piedi (camminata vista davanti), testa e coda.
 
 ## Prossimi passi

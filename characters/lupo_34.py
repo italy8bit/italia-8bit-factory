@@ -45,13 +45,37 @@ def mouth_34(F, x, y, k, open_=0):
     F.alpha |= m
 
 
-def head_34(F, x, y, k, e=None, talk=0):
-    """Testa di 3/4 (muso a destra). (x, y) = centro del cranio, k già moltiplicato per HS."""
+# Testa di 3/4 corretta (6/12, foto di riferimento del titolare): gli occhi stanno davanti sulla faccia, quindi
+# girando di 45 gradi scivolano verso il muso; le orecchie stanno DIETRO gli occhi, quindi scivolano verso la nuca.
+# Posizioni come punti sulla testa (a = di lato, b = in avanti) proiettati a 45 gradi: x = (a + b) * 0,707.
+EYE_NEAR = dict(dx=2.0, sq=0.86)        # occhio vicino: a = -10,5, b = 13 -> quasi al centro, poco stretto
+EYE_FAR = dict(dx=15.5, sq=0.58)        # occhio lontano: a = +10,5, b = 13 -> alla radice del muso, stretto
+EAR_NEAR = dict(dx=-16.0, dy=-13.5, sq=0.80, tilt=10)   # orecchio vicino: a = -14,5, b = -8 -> verso la nuca
+EAR_FAR = dict(dx=5.0, dy=-15.5, sq=0.62, tilt=-6)      # orecchio lontano: a = +14,5, b = -8 -> sopra, in mezzo
+
+
+def _ears_34(F, x, y, k, ea, prima=False):
+    if prima:                                            # versione di prima (solo per il confronto)
+        with squash(F, x + 15 * k, 0.75):
+            B.ear(F, x + 15 * k, y - 14 * k, k, 1, ea, dim=-0.12)
+        B.ear(F, x - 10 * k, y - 14 * k, k, -1, ea + 4)
+        return
+    # orecchio lontano: dietro la testa (si disegna prima), di scorcio, più scuro, se ne vede il dorso
+    fx = x + EAR_FAR["dx"] * k
+    with squash(F, fx, EAR_FAR["sq"]):
+        B.ear(F, fx, y + EAR_FAR["dy"] * k, k, 1, ea + EAR_FAR["tilt"], back=True, dim=-0.16)
+    # orecchio vicino: verso la nuca, inclinato indietro, interno crema visto di sbieco
+    nx = x + EAR_NEAR["dx"] * k
+    with squash(F, nx, EAR_NEAR["sq"]):
+        B.ear(F, nx, y + EAR_NEAR["dy"] * k, k, -1, ea + EAR_NEAR["tilt"])
+
+
+def head_34(F, x, y, k, e=None, talk=0, prima=False):
+    """Testa di 3/4 (muso a destra). (x, y) = centro del cranio, k già moltiplicato per HS.
+    prima=True: occhi e orecchie della versione precedente (solo per il foglio prima/dopo)."""
     e = e or B.EXPR["sicuro"]
     ea = e.get("ears", 4)
-    with squash(F, x + 15 * k, 0.75):                   # orecchio lontano, di scorcio e più scuro
-        B.ear(F, x + 15 * k, y - 14 * k, k, 1, ea, dim=-0.12)
-    B.ear(F, x - 10 * k, y - 14 * k, k, -1, ea + 4)
+    _ears_34(F, x, y, k, ea, prima)
     sk = B.oval(F, x, y, 23.5 * k, 21 * k)
     near = [176, 196, 216]                              # basette del lato vicino (come la v2, punte all'insù)
     ch = B.spikes(F, x, y, 23.5 * k, 21 * k, near, [7.5 * k, 9 * k, 7.5 * k], hw=10, curl=-18, mirror=False)
@@ -73,17 +97,34 @@ def head_34(F, x, y, k, e=None, talk=0):
     modes = e.get("eyes", "open")
     modes = (modes, modes) if isinstance(modes, str) else modes
     br = e.get("brow", (0, 0, 0))
-    e2 = dict(e, look=(0.35, e.get("look", (0, 0))[1]))      # sguardo verso dove guarda il muso
-    ex, ey = x - 5 * k, y - 2.5 * k                            # occhio vicino
-    B.eye(F, ex, ey, k, -1, modes[0], e2)
-    B.brow(F, ex, ey, k, -1, br[0], br[1], br[2])
-    fx = x + 12.5 * k                                          # occhio lontano, stretto di scorcio
-    with squash(F, fx, 0.62):
+    if prima:
+        e2 = dict(e, look=(0.35, e.get("look", (0, 0))[1]))
+        ex, ey = x - 5 * k, y - 2.5 * k
+        B.eye(F, ex, ey, k, -1, modes[0], e2)
+        B.brow(F, ex, ey, k, -1, br[0], br[1], br[2])
+        fx = x + 12.5 * k
+        with squash(F, fx, 0.62):
+            B.eye(F, fx, ey, k, 1, modes[1], e2)
+            B.brow(F, fx, ey, k, 1, br[0] + e.get("brow_r", 0), br[1], br[2])
+        return
+    # occhi corretti: tutti e due verso il muso, il vicino poco stretto, il lontano stretto (profondità);
+    # le pupille guardano verso il muso
+    e2 = dict(e, look=(0.55, e.get("look", (0, 0))[1]))
+    ey = y - 3.0 * k
+    ex = x + EYE_NEAR["dx"] * k
+    with squash(F, ex, EYE_NEAR["sq"]):
+        B.eye(F, ex, ey, k, -1, modes[0], e2)
+        B.brow(F, ex, ey, k, -1, br[0], br[1], br[2])
+    fx = x + EYE_FAR["dx"] * k
+    keep_rgb, keep_a = F.rgb.copy(), F.alpha.copy()
+    with squash(F, fx, EYE_FAR["sq"]):
         B.eye(F, fx, ey, k, 1, modes[1], e2)
         B.brow(F, fx, ey, k, 1, br[0] + e.get("brow_r", 0), br[1], br[2])
+    out = ~hm                        # il sopracciglio lontano gira dietro la fronte: niente fuori dalla testa
+    F.rgb[out], F.alpha[out] = keep_rgb[out], keep_a[out]
 
 
-def body_34(F, x, g, k=1.0, arms=((75, -10, "mitt"), (75, -10, "mitt")), expr="sicuro", talk=0, yo=0):
+def body_34(F, x, g, k=1.0, arms=((75, -10, "mitt"), (75, -10, "mitt")), expr="sicuro", talk=0, yo=0, prima=False):
     """Lupo intero di 3/4. arms = (braccio vicino, braccio lontano) come spec di draw_arm (a1, a2, tipo).
     yo = spostamento in pixel della parte alta (respiro)."""
     e = B.EXPR[expr] if isinstance(expr, str) else expr
@@ -102,7 +143,7 @@ def body_34(F, x, g, k=1.0, arms=((75, -10, "mitt"), (75, -10, "mitt")), expr="s
     for lx in (-8, 11):
         for d in (-3, 1, 5):
             B.line(F, [(x + (lx + 6 + d) * k, g - 4.5 * k), (x + (lx + 6 + d) * k, g - 1.2 * k)], max(1, 0.9 * k))
-    head_34(F, x + 1 * k, g + B.HEAD_Y * k - yo, k * B.HS, e, talk)
+    head_34(F, x + 1 * k, g + B.HEAD_Y * k - yo, k * B.HS, e, talk, prima=prima)
     y = g + (B.NECK_Y + 2) * k - yo
     band = B.poly(F, [(x - 14 * k, y - 4 * k), (x + 4 * k, y - 1.5 * k), (x + 17 * k, y - 4 * k), (x + 16 * k, y + 2.5 * k),
                       (x + 4 * k, y + 5 * k), (x - 13 * k, y + 2.5 * k)])
@@ -133,5 +174,43 @@ def main():
     print(" ", path)
 
 
+def sheet_testa(path="output/lupo_testa/01_testa_34.png"):
+    """Foglio della testa di 3/4 corretta: teste grandi prima/dopo, lupo intero prima/dopo,
+    le tre viste base (profilo 90, 3/4 45, davanti 0) e le espressioni di 3/4."""
+    import os
+    from engine.gfx import draw as D
+    P = B.palette("notte", eyes="verde")
+    ink, red, soft = (60, 50, 44), (150, 40, 30), (130, 110, 96)
+    # 1) teste grandi
+    T = B.Fig(480, 176, P)
+    D.text(T.rgb, 8, 4, "LUPO V2 - TESTA DI 3/4 (45 GRADI)", ink, outline=None, shadow=False)
+    head_34(T, 120, 104, 1.45 * B.HS, prima=True)
+    head_34(T, 360, 104, 1.45 * B.HS)
+    D.text(T.rgb, 120, 160, "PRIMA", red, outline=None, shadow=False, align="center")
+    D.text(T.rgb, 360, 160, "DOPO", ink, outline=None, shadow=False, align="center")
+    D.text(T.rgb, 360, 168, "occhi verso il muso, orecchie verso la nuca", soft, outline=None, shadow=False,
+           align="center")
+    # 2) le tre viste base + il 3/4 di prima
+    V = B.Fig(480, 206, P)
+    G, K = 200, 1.0
+    B.body_side(V, 66, G, K)
+    body_34(V, 186, G, K, prima=True)
+    body_34(V, 300, G, K)
+    draw_front(V, 416, G, K, {"arm_l": 75, "forearm_l": -10, "arm_r": -75, "forearm_r": 10})
+    for x, t, c in ((66, "PROFILO 90", ink), (186, "3/4 PRIMA", red), (300, "3/4 DOPO", ink), (416, "DAVANTI 0", ink)):
+        D.text(V.rgb, x, 8, t, c, outline=None, shadow=False, align="center")
+    # 3) espressioni di 3/4 (dopo)
+    names = ["sicuro", "risata", "occhiolino", "sorpreso", "arrabbiato", "preoccupato"]
+    E = B.Fig(480, 102, P)
+    for i, n in enumerate(names):
+        head_34(E, 36 + i * 78, 62, 0.74 * B.HS, e=B.EXPR[n])
+        D.text(E.rgb, 40 + i * 78, 91, n.upper(), soft, outline=None, shadow=False, align="center")
+    sheet = np.concatenate([T.rgb, V.rgb, E.rgb], axis=0)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    Image.fromarray(sheet).resize((sheet.shape[1] * 4, sheet.shape[0] * 4), Image.NEAREST).save(path)
+    print(" ", path)
+
+
 if __name__ == "__main__":
     main()
+    sheet_testa()
