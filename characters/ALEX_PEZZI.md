@@ -129,3 +129,11 @@ Stessa regola del profilo. `EYE34` in `characters/alex.py`: occhio vicino (3; -4
   punti 8 e 16; ogni segmento gira attorno al suo giunto e la coda si ridisegna sempre come UNA sagoma (niente tagli).
   Esempio: `posa={"coda": (0, 0, 14), "coda2": (0, 0, 12), "coda3": (0, 0, 10)}` = coda alzata.
 - Foglio `output/alex/06_davanti_e_coda.png` (6 viste a strati + coda ferma, su, giù, a S).
+
+## Animazione fase 1: fermo ma vivo (7/12, approvato dal titolare)
+`characters/alex_anim.py`: pose chiave sulle battute (120 BPM, 1 battuta = 15 fotogrammi), in mezzo curve morbide;
+i movimenti (clip) si ripetono senza scatti e si sommano.
+- `respiro` (busto su di 1 px, i figli seguono), `coda` (frusta: coda, coda2, coda3 in ritardo), `orecchie`
+  (scatto dopo il battito), ciglia (`CIGLIA`: socchiuso, chiuso, chiuso, socchiuso; di profilo occhio chiuso nuovo).
+- Pixel art: spostamenti a pixel interi, ogni posa tenuta 2 fotogrammi. Loop di 8 battute (4 s) chiuso al pixel.
+- Video `output/alex/07_fermo_vivo.mp4` (davanti, 3/4, profilo). Test `python3 -m tests.test_alex_anim`.

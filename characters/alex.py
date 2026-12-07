@@ -434,6 +434,13 @@ def _occhio_profilo(c, F, e, o):
     ex, ey = _eye_xy(o, x, y, k)
     with c.under("muso"):
         muz = _muz_side(F, x, y, k)
+    if e.get("eyes") == "closed" and not o.get("occhio_v1"):
+        # occhio chiuso (battito di ciglia): una linea curva, sempre dietro il muso
+        keep = F.rgb.copy()
+        with c.under("occhio"):
+            B.line(F, B.bez([(ex - 4.2 * k, ey), (ex + 0.4 * k, ey + 3.2 * k), (ex + 4.4 * k, ey + 0.4 * k)]), 2.0 * k)
+        F.rgb[muz] = keep[muz]
+        return
     with c.under("occhio"):
         sc = B.oval(F, ex, ey, 4.6 * k, 7.6 * k)
         lid = e.get("lid", 0.0)

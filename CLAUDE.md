@@ -186,3 +186,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Vista davanti a strati + coda a segmenti (fase 4, 7/12, approvato): `draw(..., "davanti")` identica al pixel al
   lupo approvato; coda `coda -> coda2 -> coda3` in tutte le viste, sempre una sola sagoma. Foglio
   `output/alex/06_davanti_e_coda.png`. Ora Alex ha 6 viste a strati (davanti, 3/4, profilo, dietro, 3/4 dietro, altro lato).
+- Animazione fase 1 "fermo ma vivo" (7/12, approvato): `characters/alex_anim.py` (pose chiave sulle battute, clip
+  `respiro`, `coda`, `orecchie` + ciglia, si sommano; pixel interi, pose a due). Video `output/alex/07_fermo_vivo.mp4`,
+  test `python3 -m tests.test_alex_anim`. Salvataggio "Alex Donghi v3".
