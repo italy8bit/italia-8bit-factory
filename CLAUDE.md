@@ -192,3 +192,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Primo video di prova (7/12, salvato): `tools/alex_prova_porto.py <sfondo.npy>` -> `output/alex/08_prova_porto.mp4`
   (porticciolo di giorno dal ramo dello stile v3, Alex cammina, si gira, saluta e parla con la voce del titolare
   `audio/voice/alex/prova_voce.wav`, bocca a tempo col volume). Camminata nella gerarchia: `opzioni["passo"]`.
+- Carattere ed espressioni (7/12, approvato, salvataggio "Alex Donghi v4"): scheda `characters/ALEX_CARATTERE.md`;
+  `EXPR_ALEX` (`capisci`, `ma che fai`, `odio amo`, `sorriso vero`), bocca che parla in tutte le viste, denti da lupo
+  smussati, punto luce fisso negli occhi (test in `tests.test_alex`). Foglio `output/alex/09_espressioni_denti.png`.

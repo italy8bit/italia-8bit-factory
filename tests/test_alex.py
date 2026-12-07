@@ -121,4 +121,40 @@ for view in A.VISTE:
     check(f"{view}: coda piegata, radice ferma e sagoma intera",
           diff.any() and not (diff & near_root).any() and rows_ok)
 
+# 10) punto luce fisso: in ogni espressione con gli occhi aperti, a ogni altezza della palpebra e con lo sguardo
+#     spostato, ogni occhio ha il suo riflesso bianco sull'iride (prima con la palpebra bassa spariva)
+OCCHI = {"davanti": ("occhio sinistro", "occhio destro"), "34": ("occhio vicino", "occhio lontano"), "profilo": ("occhio",)}
+iride = [tuple(c_) for c_ in P["iris"]] + [tuple(P["dark"][0])]
+bad = []
+for view, occhi in OCCHI.items():
+    for nome in list(A.EXPR_ALEX) + list(B.EXPR):
+        e0 = A.EXPR_ALEX.get(nome) or B.EXPR[nome]
+        for lid in (None, 0.3, 0.45, 0.55, 0.62):
+            for look in (None, (-0.6, 0.2), (0.6, 0)):
+                e = dict(e0)
+                if lid is not None:
+                    e["lid"] = lid
+                if look is not None:
+                    e["look"] = look
+                for occ in occhi:
+                    modes = e.get("eyes", "open")
+                    i = 0 if occ in ("occhio sinistro", "occhio vicino", "occhio") else 1
+                    mode = modes if isinstance(modes, str) else modes[i]
+                    if mode in ("happy", "closed"):
+                        continue
+                    F = B.Fig(200, 260, P)
+                    A.draw(F, 90, 250, 1.25, view, expr=e, solo={"pelle della testa", occ})
+                    w = (F.rgb == P["white"][2]).all(axis=2)
+                    ir = np.zeros_like(w)
+                    for c_ in iride:
+                        ir |= (F.rgb == c_).all(axis=2)
+                    vicino = np.zeros_like(w)
+                    for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        vicino |= np.roll(np.roll(ir, dy, 0), dx, 1)
+                    if ir.sum() >= 2 and not (w & vicino).any():      # (iride invisibile = occhio chiuso)
+                        bad.append((view, nome, lid, look, occ))
+check("punto luce sempre presente (tutte le espressioni, palpebre e sguardi)", not bad)
+if bad:
+    print("    mancante:", bad[:6])
+
 print("TUTTO OK" if ok_all else "CI SONO ERRORI")

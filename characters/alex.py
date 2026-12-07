@@ -409,12 +409,153 @@ def _naso_profilo(c, F, e, o):
 def _bocca_profilo(c, F, e, o):
     x, y, k = _head_xy(c)
     w = max(1.2, 1.5 * k)
-    with c.under("bocca"):
-        if e.get("mouth", "smirk") in ("laugh", "shout", "oh"):
-            B.flat(F, B.poly(F, [(x + 31 * k, y + 6 * k), (x + 13 * k, y + 8 * k), (x + 22 * k, y + 16 * k)]), F.P["mouth"][1])
+    talk = _apertura(e, o)
+    with c.under("bocca"), _con_denti(F, k, talk, e):
+        if talk:
+            # bocca aperta di profilo: labbro di sopra lungo il muso, mandibola che scende arrotondata, lingua in fondo;
+            # sempre dentro la sagoma della testa (il muso)
+            d = 3.6 if talk == 1 else 5.8
+            up = B.bez([(x + 31 * k, y + 6.6 * k), (x + 22 * k, y + 9.6 * k), (x + 12 * k, y + 6.4 * k)])
+            lo = B.bez([(x + 12 * k, y + 6.4 * k), (x + 15 * k, y + (8 + d) * k), (x + 25 * k, y + (8.6 + d) * k),
+                        (x + 31 * k, y + 7.4 * k)])
+            m = B.poly(F, np.vstack([up, lo]))
+            if c.hm is not None:
+                m &= c.hm
+            F.rgb[m] = F.P["mouth"][1]
+            F.rgb[m & (F.Y < y + 10 * k)] = F.P["mouth"][0]
+            tg = B.oval(F, x + 20 * k, y + (8.4 + d) * k, 6.5 * k, 2.6 * k) & m
+            F.rgb[tg] = F.P["tongue"][2]
+            F.rgb[B._edge(m)] = F.P["ink"]
+            F.alpha |= m
+            B.line(F, [(x + 12 * k, y + 6.4 * k), (x + 10.5 * k, y + 4 * k)], w * 0.8)     # angolo della bocca
         else:
             B.line(F, B.bez([(x + 32 * k, y + 6.5 * k), (x + 22 * k, y + 11 * k), (x + 12 * k, y + 6 * k)]), w)
             B.line(F, [(x + 12 * k, y + 6 * k), (x + 10.5 * k, y + 3.6 * k)], w * 0.8)
+
+
+# ---------------------------------------------------------------------------
+# DENTI (7/12, titolare): quando la bocca è aperta compare una fila di denti da lupo a zig-zag, SMUSSATI (punta
+# piatta, non aguzza), color avorio, appesi al bordo alto della bocca; con "Ma che fai?!" anche una fila piccola sotto.
+# Si disegnano DOPO la bocca, solo dentro l'interno scuro appena dipinto: valgono per tutte le viste e le forme.
+# ---------------------------------------------------------------------------
+APERTE = {"laugh": 2, "shout": 2, "oh": 2, "o": 1}
+
+
+def _apertura(e, o):
+    """0 chiusa, 1 mezza, 2 aperta: dal parlato (opzioni["talk"]) o dalla bocca dell'espressione."""
+    return int(o.get("talk") or APERTE.get(e.get("mouth", "smirk"), 0))
+
+
+def _denti(F, before, k, sotto=False):
+    P = F.P
+    cambiati = (F.rgb != before).any(axis=2)
+    scuro = np.zeros_like(cambiati)
+    for col in list(P["mouth"]) + list(P["tongue"]):
+        scuro |= (F.rgb == col).all(axis=2)
+    zanne = cambiati & (F.rgb == P["white"][2]).all(axis=2)     # le zanne lunghe del disegno base: troppo aggressive
+    m = cambiati & (scuro | zanne)                               # interno della bocca appena dipinta
+    cols = np.where(m.any(axis=0))[0]
+    if len(cols) < 3:
+        return
+    x0, x1 = cols.min(), cols.max()
+    n = max(2, int(round((x1 - x0 + 1) / max(3.5, 4.0 * k))))
+    per = (x1 - x0 + 1) / n
+    hmax = max(1.5, 2.0 * k)
+    top = m.argmax(axis=0)
+    bot = m.shape[0] - 1 - m[::-1].argmax(axis=0)
+    dente = np.zeros_like(m)
+    for xx in cols:
+        u = ((xx - x0 + 0.5) / per) % 1.0
+        h = hmax * min(1.0, 1.25 * (1 - abs(2 * u - 1)) + 0.15)   # zig-zag con la punta smussata (piatta)
+        alto = m[:, xx].sum()
+        hh = int(round(min(h, alto * 0.42)))
+        dente[top[xx]:top[xx] + hh, xx] = True
+        if sotto:
+            hs = int(round(min(h * 0.6, alto * 0.25)))
+            if hs:
+                dente[bot[xx] - hs + 1:bot[xx] + 1, xx] = True
+    dente &= m
+    F.rgb[zanne & ~dente] = P["mouth"][1]                        # al posto delle zanne: i denti smussati
+    F.rgb[dente] = P["white"][1]
+    punte = dente & ~np.roll(dente, -1, axis=0) & ~np.roll(dente, 1, axis=0)
+    F.rgb[dente & ~np.roll(dente, -1, axis=0)] = P["white"][0]   # punta appena più scura
+    F.rgb[punte] = P["white"][1]
+
+
+@contextmanager
+def _con_denti(F, k, talk, e):
+    before = F.rgb.copy()
+    yield
+    if talk:
+        _denti(F, before, k, sotto=e.get("mouth") == "shout" and talk == 2)
+
+
+
+# ---------------------------------------------------------------------------
+# PUNTO LUCE FISSO (7/12, titolare): il riflesso bianco dell'occhio non deve mai sparire. Il disegno base lo mette
+# solo se la parte alta dell'iride è scoperta: con la palpebra bassa ("capisci", "odio amo", metà del battito di
+# ciglia) saltava. Qui, quando il base non l'ha messo, il riflesso SCIVOLA giù sotto la palpebra restando sull'iride
+# (stessa x, segue lo sguardo). Si disegna nelle coordinate del pezzo: segue testa, scorcio e specchio.
+# ---------------------------------------------------------------------------
+def _luce_occhio(F, ex, ey, k, s, mode, e, escludi=None, forza=False):
+    if mode in ("happy", "closed"):
+        return
+    lid, slant = e.get("lid", 0.0), e.get("slant", 0.0)
+    lx, ly = e.get("look", (0, 0))
+    rx, ry, irx, iry = 6.8 * k, 8.2 * k, 4.8 * k, 6.0 * k
+    if mode == "wide":
+        rx, ry, irx, iry = 7.0 * k, 8.6 * k, 3.2 * k, 4.0 * k
+    sc = B.oval(F, ex, ey, rx, ry, ang=-s * 6)
+    lidline = ey - ry + lid * 2 * ry + slant * (-s) * (F.X - ex) * 0.42 * (1 if lid > 0 else 0)
+    vis = sc & (F.Y >= lidline)
+    ix, iy = ex + lx * 1.9 * k - s * 0.6 * k, ey + ly * 2.0 * k + 0.8 * k
+    iris = B.oval(F, ix, iy, irx, iry) & vis
+    if not forza and (iris & B.oval(F, ix - 1.8 * k, iy - 2.4 * k, 1.2 * k, 1.2 * k)).any():
+        return                                                    # il disegno base l'ha già messo (identico)
+    libero = iris & ~(F.rgb == F.P["ink"]).all(axis=2)            # niente sopra la linea della palpebra
+    if escludi is not None:
+        libero &= ~escludi                                        # niente dove poi passa davanti il muso
+    r = max(0.7, 0.9 * k)
+    for step in range(16):
+        spot = B.oval(F, ix - 1.8 * k, iy - 2.4 * k + step * 0.5 * k, r, r) & libero
+        if spot.sum() >= max(1, int(round(1.8 * k)) ** 2 * 0.6):
+            F.rgb[spot] = F.P["white"][2]
+            return
+    if libero.sum() >= 2:
+        # occhio quasi chiuso (resta una fessura): un solo pixel di luce, il più vicino al suo posto
+        d = np.where(libero, (F.X - (ix - 1.8 * k)) ** 2 + (F.Y - (iy - 2.4 * k)) ** 2, np.inf)
+        F.rgb[np.unravel_index(np.argmin(d), d.shape)] = F.P["white"][2]
+
+
+
+def _occhio(F, ex, ey, k, s, mode, e, escludi=None):
+    """B.eye con il punto luce FISSO: i riflessi del disegno base si tengono solo dentro l'iride visibile (con la
+    palpebra bassa finivano sopra la palpebra, fuori dall'occhio); se il riflesso grande non ci sta, scivola giù."""
+    d0, rec = B.dot, []
+    B.dot = lambda F_, x_, y_, col, n=1: rec.append((x_, y_, col, n))
+    try:
+        B.eye(F, ex, ey, k, s, mode, e)
+    finally:
+        B.dot = d0
+    if mode in ("happy", "closed"):
+        return
+    lid, slant = e.get("lid", 0.0), e.get("slant", 0.0)
+    rx, ry = (7.0 * k, 8.6 * k) if mode == "wide" else (6.8 * k, 8.2 * k)
+    sc = B.oval(F, ex, ey, rx, ry, ang=-s * 6)
+    vis = sc & (F.Y >= ey - ry + lid * 2 * ry + slant * (-s) * (F.X - ex) * 0.42 * (1 if lid > 0 else 0))
+    libero = vis & ~(F.rgb == F.P["ink"]).all(axis=2)
+    if escludi is not None:
+        libero &= ~escludi
+    messo = False
+    for i, (x_, y_, col, n) in enumerate(rec):
+        keep = F.rgb.copy()
+        d0(F, x_, y_, col, n)
+        fuori = ~vis if escludi is None else (~vis | escludi)       # solo fuori dall'occhio (come il base dentro)
+        F.rgb[fuori] = keep[fuori]
+        if i == 0:
+            messo = bool(((F.rgb != keep).any(axis=2) & libero).any())
+    if not messo:
+        _luce_occhio(F, ex, ey, k, s, mode, e, escludi, forza=True)
 
 
 # Occhio di profilo (7/12, foto di riferimento del titolare): l'occhio sta alla RADICE del muso, non a metà testa;
@@ -438,6 +579,13 @@ def _occhio_profilo(c, F, e, o):
     ex, ey = _eye_xy(o, x, y, k)
     with c.under("muso"):
         muz = _muz_side(F, x, y, k)
+    if e.get("eyes") == "happy" and not o.get("occhio_v1"):
+        # occhio felice (sorriso vero): arco all'insù, sempre dietro il muso
+        keep = F.rgb.copy()
+        with c.under("occhio"):
+            B.line(F, B.bez([(ex - 4.2 * k, ey + 1.8 * k), (ex + 0.2 * k, ey - 3.2 * k), (ex + 4.4 * k, ey + 1.4 * k)]), 2.0 * k)
+        F.rgb[muz] = keep[muz]
+        return
     if e.get("eyes") == "closed" and not o.get("occhio_v1"):
         # occhio chiuso (battito di ciglia): una linea curva, sempre dietro il muso
         keep = F.rgb.copy()
@@ -460,7 +608,16 @@ def _occhio_profilo(c, F, e, o):
         te = vis & ~np.roll(vis, 1, axis=0)
         F.rgb[te | (np.roll(te, 1, axis=0) & vis)] = F.P["ink"]
         F.alpha |= vis
-        B.dot(F, ex + 0.6 * k, ey - 2.4 * k, F.P["white"][2], max(1, int(round(1.4 * k))))
+        if o.get("occhio_v1"):
+            B.dot(F, ex + 0.6 * k, ey - 2.4 * k, F.P["white"][2], max(1, int(round(1.4 * k))))
+        else:
+            # punto luce fisso: segue lo sguardo, scivola sotto la palpebra, resta sempre dentro l'occhio
+            hx = ex + 0.6 * k + e.get("look", (0, 0))[0] * 1.0 * k
+            hy = max(ey - 2.4 * k, ey - 7.6 * k + lid * 15 * k + 2.2 * k)
+            keep = F.rgb.copy()
+            B.dot(F, hx, hy, F.P["white"][2], max(1, int(round(1.4 * k))))
+            fuori = ~(vis & ~(keep == F.P["ink"]).all(axis=2))
+            F.rgb[fuori] = keep[fuori]
     if not o.get("occhio_v1"):
         # dorso del naso: la linea del muso passa sopra l'occhio e prosegue un poco oltre (piega morbida)
         top = muz & ~np.roll(muz, 1, axis=0)                       # bordo alto del muso
@@ -615,8 +772,9 @@ def _naso_34(c, F, e, o):
 
 def _bocca_34(c, F, e, o):
     x, y, k = _head_xy(c)
-    with c.under("bocca"):
-        L34.mouth_34(F, x, y, k, o.get("talk", 0))
+    talk = _apertura(e, o)
+    with c.under("bocca"), _con_denti(F, k, talk, e):
+        L34.mouth_34(F, x, y, k, talk)
 
 
 # Occhi di 3/4 (7/12, stessa regola del profilo): gli occhi stanno alla RADICE del muso; il muso è il piano più
@@ -648,9 +806,13 @@ def _occhio_34(near, part):
             bdx, bdy = BROW34[lato]
             cx, ey = cx + bdx * k, ey + bdy * k
         keep = (F.rgb.copy(), F.alpha.copy())
+        esc = None
+        if part == "occhio" and not near and not v1:
+            with c.under("muso"):
+                esc = _muz_34(F, x, y, k) | ~c.hm
         with c.under(f"{part} {lato}"), L34.squash(F, cx, sq):
             if part == "occhio":
-                B.eye(F, cx, ey, k, -1 if near else 1, modes[0 if near else 1], e2)
+                _occhio(F, cx, ey, k, -1 if near else 1, modes[0 if near else 1], e2, esc)
             else:
                 B.brow(F, cx, ey, k, -1 if near else 1, br[0] + (0 if near else e.get("brow_r", 0)), br[1], br[2])
         out = ~c.hm if (not near or not v1) else np.zeros_like(c.hm)      # niente fuori dalla testa
@@ -659,6 +821,16 @@ def _occhio_34(near, part):
                 muz = _muz_34(F, x, y, k)
             out = out | muz                                               # il muso sta davanti all'occhio lontano
         F.rgb[out], F.alpha[out] = keep[0][out], keep[1][out]
+        if part == "occhio" and modes[0 if near else 1] not in ("happy", "closed"):
+            # il riflesso del base può finire sotto il muso (scorcio): se non ne è rimasto nessuno, lo si rimette
+            ch = (F.rgb != keep[0]).any(axis=2)
+            ir = np.zeros_like(ch)
+            for col in list(F.P["iris"]) + [F.P["dark"][0]]:
+                ir |= (F.rgb == col).all(axis=2)
+            vic = ir | np.roll(ir, 1, 0) | np.roll(ir, -1, 0) | np.roll(ir, 1, 1) | np.roll(ir, -1, 1)
+            if not (ch & vic & (F.rgb == F.P["white"][2]).all(axis=2)).any():
+                with c.under(f"{part} {lato}"), L34.squash(F, cx, sq):
+                    _luce_occhio(F, cx, ey, k, -1 if near else 1, modes[0 if near else 1], e2, out, forza=True)
         if not near and not v1 and part == "occhio":
             # dorso del naso sopra l'occhio lontano: linea netta sopra l'occhio, piega morbida accanto
             changed = (F.rgb != keep[0]).any(axis=2)
@@ -960,8 +1132,12 @@ def _naso_davanti(c, F, e, o):
 
 def _bocca_davanti(c, F, e, o):
     x, y, k = _head_xy(c)
-    with c.under("bocca"):
-        B.mouth(F, x, y + 9.4 * k, k, e.get("mouth", "smirk"))
+    talk = _apertura(e, o)
+    kind = e.get("mouth", "smirk")
+    if o.get("talk"):                                     # parla: mezza = "o", aperta = bocca grande
+        kind = ("o", "laugh")[o["talk"] - 1] if kind not in ("shout", "laugh", "oh") or o["talk"] == 1 else kind
+    with c.under("bocca"), _con_denti(F, k, talk, e):
+        B.mouth(F, x, y + 9.4 * k, k, kind)
 
 
 def _occhio_davanti(s_, part):
@@ -974,7 +1150,7 @@ def _occhio_davanti(s_, part):
         lato = "sinistro" if s_ < 0 else "destro"
         with c.under(f"{part} {lato}"):
             if part == "occhio":
-                B.eye(F, ex, ey, k, s_, modes[0 if s_ < 0 else 1], e)
+                _occhio(F, ex, ey, k, s_, modes[0 if s_ < 0 else 1], e)
             else:
                 B.brow(F, ex, ey, k, s_, br[0] + (e.get("brow_r", 0) if s_ > 0 else 0), br[1], br[2])
     return f
@@ -1070,6 +1246,25 @@ STRATI = {
 }
 
 
+# ---------------------------------------------------------------------------
+# ESPRESSIONI DI ALEX (7/12, dal carattere: characters/ALEX_CARATTERE.md). Si aggiungono a quelle del disegno base
+# (B.EXPR): draw(..., expr="capisci"). brow = (alzata, inclinazione, arco), brow_r = alzata in più del sopracciglio
+# destro (davanti) / lontano (3/4): serve alle facce "a due sentimenti".
+# ---------------------------------------------------------------------------
+EXPR_ALEX = {
+    # la sua faccia tipica: sguardo dall'alto, palpebre a metà, un sopracciglio su, mezzo sorriso storto
+    "capisci":       dict(eyes="open", lid=0.46, slant=0.9, look=(0.2, 0.1), brow=(-0.5, 2.0, 1), brow_r=5,
+                          mouth="smirk", ears=6),
+    # indignazione teatrale: occhi sgranati, sopracciglia giù al centro, bocca aperta con i denti sopra e sotto
+    "ma che fai":    dict(eyes="wide", look=(0, 0.1), brow=(1, 3.6, 0), brow_r=0, mouth="shout", ears=30),
+    # lo odio / lo amo: un sopracciglio arrabbiato e uno alzato, occhi stretti, ma il sorrisetto resta
+    "odio amo":      dict(eyes="open", lid=0.34, slant=1.3, look=(-0.3, 0), brow=(-2, 3.2, 0), brow_r=7,
+                          mouth="smirk", ears=18),
+    # il sorriso vero che gli scappa: occhi felici, sopracciglia morbide, orecchie rilassate
+    "sorriso vero":  dict(eyes="happy", brow=(2, -0.8, 2), brow_r=0, mouth="smile", ears=-4),
+}
+
+
 def draw(F, x, g, k, view="profilo", posa=None, expr="sicuro", opzioni=None, solo=None, specchio=False):
     """Disegna Alex nella vista `view` ("profilo", "34", "dietro", "34dietro").
     specchio=True: il lupo girato dall'altra parte (coordinate ribaltate attorno a x: luce sempre da sinistra).
@@ -1077,7 +1272,7 @@ def draw(F, x, g, k, view="profilo", posa=None, expr="sicuro", opzioni=None, sol
     opzioni = {"braccio vicino": M.Arm, "gamba lontana": G.Leg, "talk": 0..2} (pose interne di braccia e gambe).
     solo = insieme di nomi di strati da dipingere (gli altri si saltano): serve al foglio "esploso".
     Restituisce il Ctx (perni con la posa: ctx.perno(nome))."""
-    e = B.EXPR[expr] if isinstance(expr, str) else expr
+    e = (EXPR_ALEX.get(expr) or B.EXPR[expr]) if isinstance(expr, str) else expr
     c = Ctx(F, x, g, k, view, posa, specchio)
     o = opzioni or {}
     try:
@@ -1255,6 +1450,44 @@ def sheet_davanti_coda(path="output/alex/06_davanti_e_coda.png"):
     print(" ", path)
 
 
+FACCE = (("sicuro", "SICURO (PRIMA)"), ("capisci", "CAPISCI?"), ("ma che fai", "MA CHE FAI?!"),
+         ("odio amo", "LO ODIO / LO AMO"), ("sorriso vero", "SORRISO VERO"))
+
+
+def sheet_espressioni(path="output/alex/09_espressioni_denti.png"):
+    """Le espressioni del carattere nelle tre viste (davanti, 3/4, profilo) + la bocca che parla con i denti."""
+    import os
+    from PIL import Image
+    from engine.gfx import draw as D
+    P = B.palette("notte", eyes="verde")
+    INK, SOFT = (60, 50, 44), (130, 110, 96)
+    k, CW, CH = 1.7, 150, 128
+    xs = {"davanti": 75, "34": 58, "profilo": 56}
+    def busto(view, expr, talk=0):
+        F = B.Fig(CW, 260, P)
+        draw(F, xs[view], 250, k, view, expr=expr, opzioni={"talk": talk} if talk else None)
+        return F.rgb[:CH]
+    def lab(img, t):
+        strip = np.full((12, img.shape[1], 3), B.px.hx(B.BG), np.uint8)
+        if t:
+            D.text(strip, CW // 2, 3, t, SOFT, outline=None, shadow=False, align="center")
+        return np.concatenate([strip, img], axis=0)
+    rows = []
+    for ex, t in FACCE:
+        rows.append(np.concatenate([lab(busto(v, ex), t if v == "davanti" else "") for v in xs], axis=1))
+    grid = np.concatenate(rows, axis=0)
+    p2 = np.concatenate([np.concatenate([lab(busto(v, "sicuro", tk), ("MEZZA APERTA", "TUTTA APERTA")[tk - 1]
+                                             if v == "davanti" else "") for v in xs], axis=1) for tk in (1, 2)], axis=0)
+    head = np.full((14, grid.shape[1], 3), B.px.hx(B.BG), np.uint8)
+    D.text(head, 4, 4, "ALEX - ESPRESSIONI DEL CARATTERE (DAVANTI, 3/4, PROFILO)", INK, outline=None, shadow=False)
+    head2 = head.copy(); head2[:] = B.px.hx(B.BG)
+    D.text(head2, 4, 4, "MENTRE PARLA: DENTI DA LUPO SMUSSATI (MEZZA E TUTTA APERTA)", INK, outline=None, shadow=False)
+    sh = np.concatenate([head, grid, head2, p2], axis=0)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    Image.fromarray(sh).resize((sh.shape[1] * 3, sh.shape[0] * 3), Image.NEAREST).save(path)
+    print(" ", path)
+
+
 if __name__ == "__main__":
     for v in VISTE:
         print(f"\n{v}")
@@ -1262,3 +1495,4 @@ if __name__ == "__main__":
     sheet()
     sheet_dietro()
     sheet_davanti_coda()
+    sheet_espressioni()

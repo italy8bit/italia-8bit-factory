@@ -148,3 +148,15 @@ i movimenti (clip) si ripetono senza scatti e si sommano.
   (`audio/voice/alex/prova_voce.wav`): zampa sul fianco, indica chi guarda, chiude con l'occhiolino.
 - Bocca a tempo: volume della voce per fotogramma -> chiusa / mezza / aperta (`talk` 0-2), testa su di 1 px sugli accenti.
 - Audio: voce + musica chiptune bassa + passi, fruscio del giro, pop del saluto.
+
+## Carattere, espressioni, denti e punto luce (7/12, approvato dal titolare) -> "Alex Donghi v4"
+- Carattere: `characters/ALEX_CARATTERE.md` (boss buono, arroganza giusta, umile di nascosto, amore e odio).
+- Espressioni `EXPR_ALEX` in `characters/alex.py`: `capisci`, `ma che fai`, `odio amo`, `sorriso vero` (tre viste).
+  Di profilo nuovi occhio felice e occhio chiuso. Foglio `output/alex/09_espressioni_denti.png`.
+- Bocca che parla in tutte le viste (`opzioni["talk"]` 0-2); di profilo bocca aperta vera (labbro lungo il muso,
+  mandibola arrotondata, lingua), niente triangolo.
+- Denti (`_denti`): fila a zig-zag smussata avorio appesa al bordo alto della bocca aperta, fila piccola sotto con
+  "ma che fai"; le zanne lunghe del disegno base sono sostituite (troppo aggressive).
+- Punto luce fisso (`_occhio`, `_luce_occhio`): il riflesso sta sempre dentro l'iride visibile, segue lo sguardo e la
+  testa; con la palpebra bassa scivola giù (prima spariva o finiva sopra la palpebra); con l'occhio quasi chiuso
+  resta 1 pixel. Test in `tests.test_alex` (tutte le espressioni, palpebre e sguardi). Bocca chiusa = identico al pixel.
