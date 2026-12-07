@@ -120,3 +120,12 @@ Stessa regola del profilo. `EYE34` in `characters/alex.py`: occhio vicino (3; -4
   sopra (linea nera sopra l'occhio, piega morbida accanto). L'occhio vicino sta sopra il muso, accanto al dorso.
 - Sopracciglia sull'arcata (`BROW34`: più giù, il lontano verso il centro), tagliate sulla sagoma della testa.
 - `opzioni={"occhio34_v1": True}` = 3/4 di prima (confronto e test). Foglio `output/alex/05_34_occhi.png`.
+
+## Vista davanti a strati e coda a segmenti (fase 4, 7/12, approvato dal titolare)
+- Vista `"davanti"` nella stessa gerarchia: corpo -> bacino -> coda, gambe; busto -> braccio sinistro/destro, foulard,
+  testa -> orecchie, guance, muso (-> naso, bocca), occhi, sopracciglia. Pelle unica: busto + due gambe; testa =
+  cranio + guance + muso. Posa vuota identica al pixel a `G.draw_pose(..., "in piedi", 0)` (test, tre scale).
+- **Coda a segmenti** in tutte le viste: `coda -> coda2 -> coda3`. Il percorso della coda (24 punti) è diviso ai
+  punti 8 e 16; ogni segmento gira attorno al suo giunto e la coda si ridisegna sempre come UNA sagoma (niente tagli).
+  Esempio: `posa={"coda": (0, 0, 14), "coda2": (0, 0, 12), "coda3": (0, 0, 10)}` = coda alzata.
+- Foglio `output/alex/06_davanti_e_coda.png` (6 viste a strati + coda ferma, su, giù, a S).

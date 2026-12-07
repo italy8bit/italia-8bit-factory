@@ -89,4 +89,36 @@ ex, ey = x + A.EYE_SIDE[0] * kh, y + A.EYE_SIDE[1] * kh
 white &= (np.abs(Fm.X - ex) < 6 * kh) & (np.abs(Fm.Y - ey) < 9 * kh)      # solo la zona dell'occhio
 check("profilo: il muso copre l'angolo dell'occhio", not (white & muz).any())
 
+# 8) davanti = lupo approvato in piedi (lupo_gambe.body_front), identico al pixel
+for (x, g, k) in ((100, 250, 1.0), (93, 240, 1.2), (80, 200, 0.8)):
+    F1 = B.Fig(200, 260, P)
+    G.draw_pose(F1, x, g, k, "in piedi", 0)
+    F2 = B.Fig(200, 260, P)
+    A.draw(F2, x, g, k, "davanti")
+    n = int((F1.rgb != F2.rgb).any(axis=2).sum())
+    check(f"davanti k={k}: identico al lupo approvato", n == 0, f"{n} pixel diversi")
+F1 = B.Fig(200, 260, P)
+A.draw(F1, 100, 250, 1.0, "davanti")
+F2 = B.Fig(200, 260, P)
+A.draw(F2, 100, 250, 1.0, "davanti", specchio=True)
+check("davanti: specchiato = sagoma ribaltata", int((F1.alpha != F2.alpha[:, ::-1]).sum()) == 0)
+
+# 9) coda a segmenti: piegando coda3 la radice della coda non si muove, la punta sì; la coda resta un pezzo unico
+for view in A.VISTE:
+    Fa = B.Fig(200, 260, P)
+    A.draw(Fa, 100, 250, 1.0, view, solo={"coda"})
+    Fb = B.Fig(200, 260, P)
+    A.draw(Fb, 100, 250, 1.0, view, posa={"coda3": (0, 0, 30)}, solo={"coda"})
+    r = A.Ctx(B.Fig(200, 260, P), 100, 250, 1.0, view, {}).perno("coda2")
+    box = (np.abs(Fa.X - r[0]) < 40) & (np.abs(Fa.Y - r[1]) < 40)
+    diff = (Fa.rgb != Fb.rgb).any(axis=2)
+    root = A.Ctx(B.Fig(200, 260, P), 100, 250, 1.0, view, {}).perno("coda")
+    near_root = (np.abs(Fa.X - root[0]) < 4) & (np.abs(Fa.Y - root[1]) < 4)
+    # pezzo unico: nessuna riga vuota dentro la coda piegata (si percorre la sagoma per colonne e righe)
+    m = Fb.alpha
+    ys, xs = np.nonzero(m)
+    rows_ok = all(m[y_, xs.min():xs.max() + 1].any() for y_ in range(ys.min(), ys.max() + 1))
+    check(f"{view}: coda piegata, radice ferma e sagoma intera",
+          diff.any() and not (diff & near_root).any() and rows_ok)
+
 print("TUTTO OK" if ok_all else "CI SONO ERRORI")
