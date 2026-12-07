@@ -104,3 +104,12 @@ corpo (suolo)
 - **Profilo dall'altro lato (270)**: `draw(..., "profilo", specchio=True)`.
 - **Specchio**: `specchio=True` ribalta le COORDINATE attorno a x (non l'immagine): le forme si ridisegnano, quindi
   luce (sempre da in alto a sinistra) e dithering restano giusti. Test: sagoma specchiata = sagoma ribaltata, al pixel.
+
+## Profilo, occhio alla radice del muso (7/12, approvato dal titolare)
+Dalla foto di riferimento, i piani della testa dal più vicino al più lontano: naso, muso, occhio, sopracciglio.
+- Occhio a `EYE_SIDE = (14,5; -6,5)` unità testa (prima 13; -4): dove la fronte incontra il muso.
+- Il muso sta DAVANTI all'occhio: l'occhio è tagliato dalla sagoma del muso e il dorso del naso gli passa sopra
+  (linea nera sopra l'occhio, piega morbida marrone oltre).
+- Sopracciglio sull'arcata (`BROW_SIDE`, rispetto all'occhio), tagliato sulla sagoma della testa.
+- `opzioni={"occhio_v1": True}` ridisegna il profilo di prima (solo per il confronto e il test).
+Foglio `output/alex/04_profilo_occhio.png`.

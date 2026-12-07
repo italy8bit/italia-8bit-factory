@@ -64,8 +64,8 @@ GERARCHIA = {
         "muso": ("testa", _hp(10, 4)),
         "naso": ("muso", _hp(34, 1.5)),
         "bocca": ("muso", _hp(12, 6)),
-        "occhio": ("testa", _hp(13, -4)),
-        "sopracciglio": ("testa", _hp(13, -14)),
+        "occhio": ("testa", _hp(14.5, -6.5)),
+        "sopracciglio": ("testa", _hp(12.5, -18)),
     },
     "34": {
         "corpo": (None, (0, 0)),
@@ -321,13 +321,33 @@ def _bocca_profilo(c, F, e, o):
             B.line(F, [(x + 12 * k, y + 6 * k), (x + 10.5 * k, y + 3.6 * k)], w * 0.8)
 
 
+# Occhio di profilo (7/12, foto di riferimento del titolare): l'occhio sta alla RADICE del muso, non a metà testa;
+# il muso è il piano più vicino e il suo dorso passa SOPRA l'angolo dell'occhio (lo copre un po', con la sua linea).
+EYE_SIDE = (14.5, -6.5)          # centro dell'occhio in unità testa (prima: 13, -4)
+EYE_SIDE_V1 = (13.0, -4.0)
+BROW_SIDE = (-2.0, -11.5)        # sopracciglio rispetto all'occhio (prima: 0, -14)
+
+
+def _muz_side(F, x, y, k):
+    return B.oval(F, x + 20 * k, y + 6 * k, 15 * k, 8.5 * k, ang=-8)
+
+
+def _eye_xy(o, x, y, k):
+    ex, ey = EYE_SIDE_V1 if o.get("occhio_v1") else EYE_SIDE
+    return x + ex * k, y + ey * k
+
+
 def _occhio_profilo(c, F, e, o):
     x, y, k = _head_xy(c)
-    ex, ey = x + 13 * k, y - 4 * k
+    ex, ey = _eye_xy(o, x, y, k)
+    with c.under("muso"):
+        muz = _muz_side(F, x, y, k)
     with c.under("occhio"):
         sc = B.oval(F, ex, ey, 4.6 * k, 7.6 * k)
         lid = e.get("lid", 0.0)
         vis = sc & (F.Y >= ey - 7.6 * k + lid * 15 * k)
+        if not o.get("occhio_v1"):
+            vis &= ~muz                      # il muso sta davanti: copre l'angolo dell'occhio
         F.rgb[vis] = F.P["white"][2]
         ir = B.oval(F, ex + 1.6 * k, ey + 0.8 * k, 3.2 * k, 5.4 * k) & vis
         t = np.clip((F.Y - (ey - 5 * k)) / (11 * k), 0, 1)
@@ -336,17 +356,33 @@ def _occhio_profilo(c, F, e, o):
         F.rgb[B._edge(vis)] = F.P["ink"]
         te = vis & ~np.roll(vis, 1, axis=0)
         F.rgb[te | (np.roll(te, 1, axis=0) & vis)] = F.P["ink"]
+        F.alpha |= vis
         B.dot(F, ex + 0.6 * k, ey - 2.4 * k, F.P["white"][2], max(1, int(round(1.4 * k))))
+    if not o.get("occhio_v1"):
+        # dorso del naso: la linea del muso passa sopra l'occhio e prosegue un poco oltre (piega morbida)
+        top = muz & ~np.roll(muz, 1, axis=0)                       # bordo alto del muso
+        near = B._blur(sc.astype(np.float32), 2.5 * k) > 0.02         # attorno all'occhio
+        crease = top & near
+        over = crease & (vis | np.roll(vis, 1, axis=0) | np.roll(vis, -1, axis=0))
+        F.rgb[crease & ~over] = F.P["fur"][0]                         # piega morbida sulla pelliccia
+        F.rgb[over] = F.P["ink"]                                      # sopra l'occhio: linea netta
 
 
 def _sopracciglio_profilo(c, F, e, o):
     x, y, k = _head_xy(c)
-    ex, ey = x + 13 * k, y - 4 * k
+    ex, ey = _eye_xy(o, x, y, k)
     br = e.get("brow", (0, 0, 0))
     with c.under("sopracciglio"):
-        pts = B.bez([(ex + 5 * k, ey - 9.5 * k - br[0] * k + br[1] * k), (ex, ey - 14 * k - br[0] * k),
-                     (ex - 7 * k, ey - 12 * k - br[0] * k)])
+        if o.get("occhio_v1"):
+            pts = B.bez([(ex + 5 * k, ey - 9.5 * k - br[0] * k + br[1] * k), (ex, ey - 14 * k - br[0] * k),
+                         (ex - 7 * k, ey - 12 * k - br[0] * k)])
+        else:   # sull'arcata: un po' più indietro e più vicino all'occhio, la punta arriva al bordo della fronte
+            bx, by = BROW_SIDE
+            pts = B.bez([(ex + (bx + 5) * k, ey + (by + 4.5) * k - br[0] * k + br[1] * k),
+                         (ex + bx * k, ey + by * k - br[0] * k), (ex + (bx - 7) * k, ey + (by + 2) * k - br[0] * k)])
         m, _, _ = B.tube(F, pts, np.linspace(2.0, 0.8, len(pts)) * k)
+        if not o.get("occhio_v1") and c.hm is not None:
+            m &= c.hm                        # resta sull'arcata: non esce dalla sagoma della fronte
         B.flat(F, m, F.P["dark"][1])
 
 

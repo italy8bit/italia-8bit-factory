@@ -32,7 +32,8 @@ for view, vi in (("profilo", 2), ("34", 1)):
         F1 = B.Fig(200, 260, P)
         G.draw_pose(F1, x, g, k, "in piedi", vi)
         F2 = B.Fig(200, 260, P)
-        A.draw(F2, x, g, k, view)
+        # profilo: dal 7/12 l'occhio sta alla radice del muso; "occhio_v1" ridisegna quello di prima
+        A.draw(F2, x, g, k, view, opzioni={"occhio_v1": True} if view == "profilo" else None)
         n = int((F1.rgb != F2.rgb).any(axis=2).sum())
         check(f"{view} k={k}: posa vuota identica al lupo approvato", n == 0, f"{n} pixel diversi")
     # 2) i figli seguono il genitore
@@ -76,5 +77,16 @@ for view in ("profilo", "34", "34dietro", "dietro"):
     a2 = F2.alpha[:, ::-1]
     n = int((a1 != a2).sum())
     check(f"{view}: specchiato = sagoma ribaltata", n <= 0, f"{n} pixel diversi")
+
+# 7) profilo nuovo: il muso sta davanti all'occhio (nessun pixel bianco dell'occhio dentro il muso)
+F = B.Fig(200, 260, P)
+A.draw(F, 100, 250, 1.0, "profilo")
+Fm = B.Fig(200, 260, P)
+x, y, kh = 100 + A.HEAD[0], 250 + A.HEAD[1], A.HS
+muz = A._muz_side(Fm, x, y, kh)
+white = (F.rgb == np.array(P["white"][2])).all(axis=2)
+ex, ey = x + A.EYE_SIDE[0] * kh, y + A.EYE_SIDE[1] * kh
+white &= (np.abs(Fm.X - ex) < 6 * kh) & (np.abs(Fm.Y - ey) < 9 * kh)      # solo la zona dell'occhio
+check("profilo: il muso copre l'angolo dell'occhio", not (white & muz).any())
 
 print("TUTTO OK" if ok_all else "CI SONO ERRORI")

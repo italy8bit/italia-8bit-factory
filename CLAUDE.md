@@ -179,3 +179,5 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `"34dietro"` (sagoma del 3/4 con la profondità rovesciata: muso dietro il cranio, coda davanti) e
   `specchio=True` (coordinate ribaltate, non l'immagine: luce da sinistra). Coda davanti al corpo (titolare).
   Foglio `output/alex/03_viste_dietro.png` (dietro 180, 3/4 da dietro 225, profilo altro lato 270).
+- Profilo (7/12, approvato): occhio alla radice del muso (`EYE_SIDE` in `characters/alex.py`), il muso sta davanti
+  e il dorso del naso passa sopra l'angolo dell'occhio; sopracciglio sull'arcata. `occhio_v1` = versione di prima.
