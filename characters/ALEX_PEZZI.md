@@ -1,0 +1,68 @@
+# ALEX DONGHI: tabella dei pezzi (inventario, 7/12)
+
+Cosa esiste oggi del lupo approvato (Alex v1, in piedi, braccia a riposo), letto direttamente dal codice mentre
+disegna: `python3 -m characters.alex_inventario` -> `output/alex/01_inventario_strati.png`.
+**Strato** = ordine di pittura: 1 = il più lontano (dietro a tutto), l'ultimo sta davanti a tutto.
+Coordinate in unità del disegno: `(x, g)` = centro dei piedi sul suolo, y verso il basso; i punti della testa
+sono in unità testa (x1,3) dal centro del cranio `(x+1, g-108)`.
+
+## Profilo 90° (muso a destra): 15 strati
+| Strato | Pezzo | Genitore (proposto) | Perno | Lato | Codice | Disegni che esistono già |
+|---|---|---|---|---|---|---|
+| 1 | coda | bacino | radice (x-10, g-38) | dietro | `B.tail` | 1 forma a "C", dondola (camminata) |
+| 2 | braccio lontano + zampa | busto (spalla) | spalla (x-1, g-73) | lontano, più scuro | `lupo_mani.draw_arm_side` | 7 pose (`POSES_SIDE`), 8 zampe |
+| 3 | gamba lontana + piede | bacino (anca) | anca (x+3, g-34) | lontano, più scuro | `lupo_walk.leg` / `lupo_gambe._side_leg` | 8 pose (`LEG_POSES`), camminata |
+| 4 | busto e pancia | bacino | bacino (x, g-34) | centro | `lupo_walk.frame` | 1 |
+| 5 | gamba vicina + piede + unghie | bacino (anca) | anca (x-1, g-34) | vicino | `lupo_walk.leg` / `lupo_gambe._side_leg` | 8 pose, piede piatto/punta |
+| 6 | orecchio lontano | testa | base (x+3, y-15) | lontano | `B.head_side` | 1 |
+| 7 | orecchio vicino | testa | base (x-5, y-14) | vicino | `B.ear` | 1 (si inclina) |
+| 8 | testa: cranio, guance **e muso insieme** | collo | collo (x+1, g-78) | centro | `B.head_side` | 1 |
+| 9 | naso | (testa) | (x+34, y+1,5) | centro | `B.head_side` | 1 |
+| 10 | bocca | (testa) | angolo (x+32, y+6,5) | centro | `B.head_side` | 2: chiusa / aperta |
+| 11 | occhio | (testa) | centro (x+13, y-4) | vicino | `B.head_side` | palpebra (lid) |
+| 12 | sopracciglio | (testa) | sopra l'occhio | vicino | `B.head_side` | alzata, inclinazione |
+| 13 | foulard | collo | collo (x, g-78) | centro | `lupo_walk.frame` | 1 |
+| 14 | nodo del foulard | foulard | nodo (x-13, g-79) | dietro la nuca | `B.bandana_knot` | 1 |
+| 15 | braccio vicino + zampa | busto (spalla) | spalla (x+2, g-73) | vicino | `lupo_mani.draw_arm_side` | 7 pose, 8 zampe con rollio |
+
+## 3/4 45° (muso a destra): 15 strati
+| Strato | Pezzo | Note |
+|---|---|---|
+| 1 | coda | come il profilo |
+| 2 | braccio lontano | dietro al corpo, più scuro (`lupo_mani`, `POSES_34`) |
+| 3 | gamba lontana | pezzo a parte, più scura, x 9,5 (`lupo_gambe.body_34`) |
+| 4 | **busto, pancia e gamba vicina insieme** | una sola sagoma |
+| 5 | orecchio lontano | schiacciato 0,62, se ne vede il dorso (`EAR_FAR`) |
+| 6 | orecchio vicino | schiacciato 0,80, inclinato verso la nuca (`EAR_NEAR`) |
+| 7 | **testa: cranio, guance e muso insieme** | `lupo_34.head_34`: il muso è dentro la stessa sagoma |
+| 8 | naso | punta del muso (x+31, y+2,5) |
+| 9 | bocca | 3 aperture (parla: 0, 1, 2) |
+| 10-11 | occhio e sopracciglio vicino | x+2, schiacciato 0,86 (`EYE_NEAR`) |
+| 12-13 | occhio e sopracciglio lontano | x+15,5, schiacciato 0,58, sopracciglio tagliato sulla testa (`EYE_FAR`) |
+| 14 | foulard | triangolo spostato verso il muso |
+| 15 | braccio vicino | davanti a tutto |
+
+## Davanti 0°: 14 strati
+| Strato | Pezzo | Note |
+|---|---|---|
+| 1 | coda | dietro al corpo |
+| 2 | **busto, pancia, gambe e piedi insieme** | una sola sagoma (le gambe con `over=True` diventano un pezzo a parte) |
+| 3-4 | braccio sinistro, braccio destro | `lupo_mani`, 8 pose (`POSES`), zampe con rollio |
+| 5-6 | orecchio sinistro, destro | si aprono con l'espressione (`ears`) |
+| 7 | testa: cranio e guance | 9 espressioni (`B.EXPR`) |
+| 8 | naso | |
+| 9 | bocca | 10 forme (smirk, smile, laugh, shout, o, oh, frown, grumpy, wavy, grin) |
+| 10-13 | occhi e sopracciglia | 4 tipi di occhio (aperto, sgranato, felice, chiuso), sguardo, palpebra |
+| 14 | foulard | triangolo sul petto |
+
+## Cosa salta fuori (da sistemare con la gerarchia)
+1. **Pezzi fusi**: il muso è dentro la sagoma della testa (tutte le viste); di 3/4 e davanti busto e gambe sono
+   una sola sagoma. Finché sono fusi non si possono spostare da soli: è il motivo per cui il viso di 3/4 è
+   difficile da sistemare.
+2. **Ordine fisso nel codice**: lo strato di ogni pezzo è scritto dentro funzioni diverse (`lupo_walk.frame`,
+   `lupo_34.body_34`, `lupo_gambe.body_*`), con sostituzioni "al volo" tra moduli. Non esiste ancora un elenco
+   unico pezzo -> genitore -> perno -> strato.
+3. **Il contorno dipende dallo strato**: un pezzo ha il bordo nero verso lo sfondo e marrone morbido dove sta
+   davanti al corpo; nei giunti (dischi `joins` sul perno) non ha linea. Quindi gli strati vanno dipinti in
+   ordine sulla stessa tela (non come immagini separate incollate), e i giunti morbidi restano sui perni.
+4. Il nome dei lati: di profilo e di 3/4 "vicino/lontano"; davanti "sinistra/destra dello schermo".

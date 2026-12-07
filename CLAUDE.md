@@ -166,3 +166,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Giro continuo (`lupo_turn.head_turn`): occhi, orecchie, muso, naso e bocca passano per TRE disegni approvati,
   davanti (0°), 3/4 (45°, costanti di `lupo_34`) e profilo (90°), con `key3(th, v0, v45, v90)` (curva morbida
   senza rimbalzi). A 45° il giro ha occhi e orecchie della testa di 3/4 (test in `tests.test_testa34`).
+- Gerarchia a strati (dal 7/12): tabella dei pezzi `characters/ALEX_PEZZI.md`, inventario automatico
+  `python3 -m characters.alex_inventario` (registra il lupo mentre si disegna: strato = ordine di pittura) ->
+  `output/alex/01_inventario_strati.png`. Gli strati si dipingono in ordine sulla STESSA tela (il contorno dipende
+  da cosa c'è sotto) e i giunti restano morbidi sui perni (`joins`).
