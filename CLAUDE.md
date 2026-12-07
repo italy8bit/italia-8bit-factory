@@ -127,7 +127,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
 
 ## LUPO V2 (mascotte 2D, richiesta dal titolare il 6/12)
-- Nome della mascotte: **Alex Donghi** (nome e cognome, deciso dal titolare il 7/12). Salvataggio: commit sul ramo `claude/epic-brahmagupta-7ho04f` (messaggio "Alex Donghi v1")
+- Nome della mascotte: **Alex Donghi** (nome e cognome, deciso dal titolare il 7/12). Salvataggi: "Alex Donghi v1" (ramo `claude/epic-brahmagupta-7ho04f`) e "Alex Donghi v2" (ramo `claude/cool-brahmagupta-bnzylj`:
+  gerarchia a strati + viste da dietro, 7/12)
   (lupo nudo: davanti, 3/4, profilo; zampe e testa di 3/4 sistemate; gambe e piedi messi da parte).
 - Il lupo resta in 2D (niente 3D): disegnato in codice, si lavora "parte per parte" (mani, braccia, gambe, testa, coda).
 - Scheda: `characters/LUPO_V2.md`. Disegno base `characters/base/lupo_base_v2.py`: NON si modifica, le parti nuove
