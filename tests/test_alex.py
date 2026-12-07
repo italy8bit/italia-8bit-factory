@@ -33,7 +33,7 @@ for view, vi in (("profilo", 2), ("34", 1)):
         G.draw_pose(F1, x, g, k, "in piedi", vi)
         F2 = B.Fig(200, 260, P)
         # profilo: dal 7/12 l'occhio sta alla radice del muso; "occhio_v1" ridisegna quello di prima
-        A.draw(F2, x, g, k, view, opzioni={"occhio_v1": True} if view == "profilo" else None)
+        A.draw(F2, x, g, k, view, opzioni={"occhio_v1": True} if view == "profilo" else {"occhio34_v1": True})
         n = int((F1.rgb != F2.rgb).any(axis=2).sum())
         check(f"{view} k={k}: posa vuota identica al lupo approvato", n == 0, f"{n} pixel diversi")
     # 2) i figli seguono il genitore

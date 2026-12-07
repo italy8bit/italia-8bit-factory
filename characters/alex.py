@@ -84,10 +84,10 @@ GERARCHIA = {
         "muso": ("testa", _hp(12, 4)),
         "naso": ("muso", _hp(31, 2.5)),
         "bocca": ("muso", _hp(8, 8)),
-        "occhio vicino": ("testa", _hp(2, -3)),
-        "sopracciglio vicino": ("testa", _hp(2, -14)),
-        "occhio lontano": ("testa", _hp(15.5, -3)),
-        "sopracciglio lontano": ("testa", _hp(15.5, -14)),
+        "occhio vicino": ("testa", _hp(3, -4.5)),
+        "sopracciglio vicino": ("testa", _hp(3, -15.5)),
+        "occhio lontano": ("testa", _hp(16.5, -5.5)),
+        "sopracciglio lontano": ("testa", _hp(16.5, -16.5)),
     },
     # da dietro (180): sinistra/destra = dello schermo (da dietro coincidono con i lati del lupo)
     "dietro": {
@@ -519,27 +519,55 @@ def _bocca_34(c, F, e, o):
         L34.mouth_34(F, x, y, k, o.get("talk", 0))
 
 
+# Occhi di 3/4 (7/12, stessa regola del profilo): gli occhi stanno alla RADICE del muso; il muso è il piano più
+# vicino e copre l'angolo dell'occhio lontano (la linea del dorso del naso gli passa sopra); l'occhio vicino sta
+# sopra il muso. (dx, dy) in unità testa dal centro del cranio, sq = quanto è stretto (scorcio).
+EYE34 = {"vicino": (3.0, -4.5, 0.86), "lontano": (16.5, -5.5, 0.58)}
+BROW34 = {"vicino": (0.0, 1.5), "lontano": (-3.0, 3.0)}      # sopracciglio rispetto all'occhio
+EYE34_V1 = {"vicino": (L34.EYE_NEAR["dx"], -3.0, L34.EYE_NEAR["sq"]), "lontano": (L34.EYE_FAR["dx"], -3.0, L34.EYE_FAR["sq"])}
+
+
+def _muz_34(F, x, y, k):
+    return B.oval(F, x + 19 * k, y + 5.5 * k, 14 * k, 8 * k, ang=-6)
+
+
 def _occhio_34(near, part):
-    """part = 'occhio' o 'sopracciglio'. Il lato lontano resta dentro la sagoma della testa (gira dietro la fronte)."""
+    """part = 'occhio' o 'sopracciglio'. Il lato lontano resta dentro la sagoma della testa (gira dietro la fronte)
+    e, con gli occhi nuovi, sta dietro il muso."""
     def f(c, F, e, o):
         x, y, k = _head_xy(c)
         modes = e.get("eyes", "open")
         modes = (modes, modes) if isinstance(modes, str) else modes
         br = e.get("brow", (0, 0, 0))
         e2 = dict(e, look=(0.55, e.get("look", (0, 0))[1]))
-        ey = y - 3.0 * k
         lato = "vicino" if near else "lontano"
-        cx = x + (L34.EYE_NEAR if near else L34.EYE_FAR)["dx"] * k
-        sq = (L34.EYE_NEAR if near else L34.EYE_FAR)["sq"]
-        keep = None if near else (F.rgb.copy(), F.alpha.copy())
+        v1 = o.get("occhio34_v1")
+        dx, dy, sq = (EYE34_V1 if v1 else EYE34)[lato]
+        cx, ey = x + dx * k, y + dy * k
+        if part == "sopracciglio" and not v1:          # sull'arcata: un po' più giù e (il lontano) verso il centro
+            bdx, bdy = BROW34[lato]
+            cx, ey = cx + bdx * k, ey + bdy * k
+        keep = (F.rgb.copy(), F.alpha.copy())
         with c.under(f"{part} {lato}"), L34.squash(F, cx, sq):
             if part == "occhio":
                 B.eye(F, cx, ey, k, -1 if near else 1, modes[0 if near else 1], e2)
             else:
                 B.brow(F, cx, ey, k, -1 if near else 1, br[0] + (0 if near else e.get("brow_r", 0)), br[1], br[2])
-        if keep is not None:
-            out = ~c.hm
-            F.rgb[out], F.alpha[out] = keep[0][out], keep[1][out]
+        out = ~c.hm if (not near or not v1) else np.zeros_like(c.hm)      # niente fuori dalla testa
+        if not near and not v1:
+            with c.under("muso"):
+                muz = _muz_34(F, x, y, k)
+            out = out | muz                                               # il muso sta davanti all'occhio lontano
+        F.rgb[out], F.alpha[out] = keep[0][out], keep[1][out]
+        if not near and not v1 and part == "occhio":
+            # dorso del naso sopra l'occhio lontano: linea netta sopra l'occhio, piega morbida accanto
+            changed = (F.rgb != keep[0]).any(axis=2)
+            top = muz & ~np.roll(muz, 1, axis=0)
+            near_eye = B._blur(changed.astype(np.float32), 2.5 * k) > 0.02
+            crease = top & near_eye
+            over = crease & (changed | np.roll(changed, 1, axis=0) | np.roll(changed, -1, axis=0))
+            F.rgb[crease & ~over] = F.P["fur"][0]
+            F.rgb[over] = F.P["ink"]
     return f
 
 

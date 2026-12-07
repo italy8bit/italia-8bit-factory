@@ -181,3 +181,5 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Foglio `output/alex/03_viste_dietro.png` (dietro 180, 3/4 da dietro 225, profilo altro lato 270).
 - Profilo (7/12, approvato): occhio alla radice del muso (`EYE_SIDE` in `characters/alex.py`), il muso sta davanti
   e il dorso del naso passa sopra l'angolo dell'occhio; sopracciglio sull'arcata. `occhio_v1` = versione di prima.
+- 3/4 (7/12, approvato): stessa regola, occhi alla radice del muso (`EYE34`), il muso copre l'angolo dell'occhio
+  lontano, sopracciglia sull'arcata (`BROW34`). `occhio34_v1` = versione di prima.

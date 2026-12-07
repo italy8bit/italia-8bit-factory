@@ -113,3 +113,10 @@ Dalla foto di riferimento, i piani della testa dal più vicino al più lontano: 
 - Sopracciglio sull'arcata (`BROW_SIDE`, rispetto all'occhio), tagliato sulla sagoma della testa.
 - `opzioni={"occhio_v1": True}` ridisegna il profilo di prima (solo per il confronto e il test).
 Foglio `output/alex/04_profilo_occhio.png`.
+
+## 3/4, occhi alla radice del muso (7/12, approvato dal titolare)
+Stessa regola del profilo. `EYE34` in `characters/alex.py`: occhio vicino (3; -4,5), lontano (16,5; -5,5) unità testa.
+- Il muso sta DAVANTI all'occhio lontano: l'occhio è tagliato dalla sagoma del muso e il dorso del naso gli passa
+  sopra (linea nera sopra l'occhio, piega morbida accanto). L'occhio vicino sta sopra il muso, accanto al dorso.
+- Sopracciglia sull'arcata (`BROW34`: più giù, il lontano verso il centro), tagliate sulla sagoma della testa.
+- `opzioni={"occhio34_v1": True}` = 3/4 di prima (confronto e test). Foglio `output/alex/05_34_occhi.png`.
