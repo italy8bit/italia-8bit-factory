@@ -1,0 +1,640 @@
+"""ALEX DONGHI A STRATI: gerarchia dei pezzi (fase 2). Viste: profilo 90 e 3/4 45 (muso a destra).
+
+Ogni PEZZO ha un nome, un genitore e un perno. La posa sposta e ruota un pezzo attorno al suo perno; i figli lo
+seguono (testa -> muso -> naso). Gli STRATI sono l'ordine di pittura (dietro -> davanti) sulla STESSA tela,
+perché il contorno dipende da cosa c'è sotto (nero verso lo sfondo, marrone morbido sopra il corpo).
+
+Pelle unica con giunti morbidi: dove il disegno approvato ha una sola sagoma (cranio + guance + muso, busto + gamba
+vicina di 3/4) ogni pezzo porta la SUA forma, ma lo strato le unisce e le dipinge insieme. Spostando il muso, la
+testa si ridisegna unita: niente cuciture, il bordo e la luce seguono la nuova sagoma.
+
+Come si muove senza bitmap: dentro un pezzo le coordinate della griglia (F.X, F.Y) vengono trasformate (come
+lupo_pose.rotated), quindi le forme si ridisegnano già spostate/ruotate sulla griglia nativa. Spostamenti senza
+rotazione arrotondati a pixel interi (regola dei pixel stabili). Il dithering resta fisso sullo schermo.
+
+Posa vuota = lupo approvato identico al pixel (test: python3 -m tests.test_alex).
+
+Uso:
+    from characters import alex as A
+    A.draw(F, x, g, k, "profilo", posa={"muso": (2, 0, 0), "testa": (0, 0, -8)})   # (dx, dy, gradi)
+    python3 -m characters.alex -> output/alex/02_gerarchia.png
+"""
+from __future__ import annotations
+
+import math
+from contextlib import contextmanager
+
+import numpy as np
+
+from characters import lupo_34 as L34
+from characters import lupo_gambe as G
+from characters import lupo_mani as M
+from characters import lupo_walk as Lw
+from characters.base import lupo_base_v2 as B
+
+HS = B.HS
+HEAD = (1.0, float(B.HEAD_Y))          # centro del cranio (unità dal punto (x, g)), uguale nelle due viste
+NECK = (1.0, float(B.NECK_Y + 2))      # collo (perno della testa e del foulard)
+
+
+def _hp(a, b):
+    """Punto della testa (a, b in unità testa dal centro del cranio) -> unità del corpo."""
+    return (HEAD[0] + a * HS, HEAD[1] + b * HS)
+
+
+# ---------------------------------------------------------------------------
+# GERARCHIA: nome -> (genitore, perno). Perni in unità del disegno dal punto (x, g) = centro dei piedi sul suolo.
+# ---------------------------------------------------------------------------
+GERARCHIA = {
+    "profilo": {
+        "corpo": (None, (0, 0)),
+        "bacino": ("corpo", (0, -34)),
+        "coda": ("bacino", (-10, -38)),
+        "gamba lontana": ("bacino", (3, -34)),
+        "gamba vicina": ("bacino", (-1, -34)),
+        "busto": ("bacino", (0, -40)),
+        "braccio lontano": ("busto", (-1, -73)),
+        "braccio vicino": ("busto", (2, -73)),
+        "foulard": ("busto", NECK),
+        "nodo": ("foulard", (-13, -79)),
+        "testa": ("busto", NECK),
+        "orecchio lontano": ("testa", _hp(3, -15)),
+        "orecchio vicino": ("testa", _hp(-5, -14)),
+        "guance": ("testa", _hp(-10, 6)),
+        "muso": ("testa", _hp(10, 4)),
+        "naso": ("muso", _hp(34, 1.5)),
+        "bocca": ("muso", _hp(12, 6)),
+        "occhio": ("testa", _hp(13, -4)),
+        "sopracciglio": ("testa", _hp(13, -14)),
+    },
+    "34": {
+        "corpo": (None, (0, 0)),
+        "bacino": ("corpo", (0, -36)),
+        "coda": ("bacino", (-6, -37)),
+        "gamba lontana": ("bacino", (10.5, -36)),
+        "gamba vicina": ("bacino", (-7, -36)),
+        "busto": ("bacino", (1, -40)),
+        "braccio lontano": ("busto", (15, -71)),
+        "braccio vicino": ("busto", (-13, -71)),
+        "foulard": ("busto", NECK),
+        "testa": ("busto", NECK),
+        "orecchio lontano": ("testa", _hp(5, -15.5)),
+        "orecchio vicino": ("testa", _hp(-16, -13.5)),
+        "guance": ("testa", _hp(-12, 7)),
+        "muso": ("testa", _hp(12, 4)),
+        "naso": ("muso", _hp(31, 2.5)),
+        "bocca": ("muso", _hp(8, 8)),
+        "occhio vicino": ("testa", _hp(2, -3)),
+        "sopracciglio vicino": ("testa", _hp(2, -14)),
+        "occhio lontano": ("testa", _hp(15.5, -3)),
+        "sopracciglio lontano": ("testa", _hp(15.5, -14)),
+    },
+}
+VISTE = tuple(GERARCHIA)
+
+
+# ---------------------------------------------------------------------------
+# trasformazioni (matrici 3x3, coordinate dello schermo, y in giù, gradi + = senso orario)
+# ---------------------------------------------------------------------------
+def _T(dx, dy):
+    return np.array([[1.0, 0, dx], [0, 1.0, dy], [0, 0, 1.0]])
+
+
+def _R(deg, cx, cy):
+    a = math.radians(deg)
+    c, s = math.cos(a), math.sin(a)
+    return _T(cx, cy) @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]]) @ _T(-cx, -cy)
+
+
+class Ctx:
+    """Stato del disegno: tela, posizione, matrici del mondo di ogni pezzo."""
+
+    def __init__(self, F, x, g, k, view, posa):
+        self.F, self.x, self.g, self.k, self.view = F, x, g, k, view
+        self.X0, self.Y0 = F.X, F.Y
+        self.W = {}
+        H = GERARCHIA[view]
+        for nome in H:
+            self._world(nome, H, posa or {})
+        self.hm = None                 # sagoma della testa (per tagliare il sopracciglio lontano di 3/4)
+
+    def P(self, u, v):
+        return (self.x + u * self.k, self.g + v * self.k)
+
+    def _world(self, nome, H, posa):
+        if nome in self.W:
+            return self.W[nome]
+        par, (u, v) = H[nome]
+        Mp = np.eye(3) if par is None else self._world(par, H, posa)
+        dx, dy, deg = (tuple(posa.get(nome, (0, 0, 0))) + (0, 0, 0))[:3]
+        px_, py_ = self.P(u, v)
+        Mw = Mp @ _T(dx * self.k, dy * self.k) @ _R(deg, px_, py_)
+        if np.abs(Mw[:2, :2] - np.eye(2)).max() < 1e-9:      # solo spostamento: a pixel interi
+            Mw = Mw.copy()
+            Mw[:2, :2] = np.eye(2)
+            Mw[:2, 2] = np.round(Mw[:2, 2])
+        self.W[nome] = Mw
+        return Mw
+
+    def perno(self, nome):
+        """Posizione del perno sullo schermo (con la posa)."""
+        u, v = GERARCHIA[self.view][nome][1]
+        p = self.W[nome] @ np.array([*self.P(u, v), 1.0])
+        return float(p[0]), float(p[1])
+
+    @contextmanager
+    def under(self, nome):
+        """Dentro il blocco si disegna nel sistema del pezzo `nome` (già spostato/ruotato dalla posa)."""
+        F = self.F
+        Mw = self.W[nome]
+        keep = (F.X, F.Y, B.dot)
+        if np.allclose(Mw, np.eye(3)):
+            F.X, F.Y = self.X0, self.Y0
+        else:
+            Mi = np.linalg.inv(Mw)
+            F.X = (Mi[0, 0] * self.X0 + Mi[0, 1] * self.Y0 + Mi[0, 2]).astype(np.float32)
+            F.Y = (Mi[1, 0] * self.X0 + Mi[1, 1] * self.Y0 + Mi[1, 2]).astype(np.float32)
+            dot0 = keep[2]
+
+            def dot(F_, x, y, color, n=1):
+                q = Mw @ np.array([x, y, 1.0])
+                return dot0(F_, q[0], q[1], color, n)
+            B.dot = dot
+        try:
+            yield
+        finally:
+            F.X, F.Y, B.dot = keep
+
+
+# ---------------------------------------------------------------------------
+# STRATI DEL PROFILO (dal profilo approvato: lupo_walk.frame fermo + braccia nuove di lupo_mani)
+# ---------------------------------------------------------------------------
+@contextmanager
+def _walk_globals(c):
+    keep = (Lw.X, Lw.G, Lw.K)
+    Lw.X, Lw.G, Lw.K = c.x, c.g, c.k
+    try:
+        yield
+    finally:
+        Lw.X, Lw.G, Lw.K = keep
+
+
+def _coda_profilo(c, F, e, o):
+    x, g, k = c.x, c.g, c.k
+    tp = [(x - 10 * k, g - 38 * k), (x - 42 * k, g - 26 * k), (x - 56 * k, g - 58 * k), (x - 32 * k, g - 80 * k)]
+    ta = math.radians(2 * math.sin(1.0))         # dondolo della coda del profilo approvato (fermo, t = 0)
+    cx, cy = tp[0]
+    tp = [(cx + (px_ - cx) * math.cos(ta) - (py_ - cy) * math.sin(ta),
+           cy + (px_ - cx) * math.sin(ta) + (py_ - cy) * math.cos(ta)) for px_, py_ in tp]
+    with c.under("coda"):
+        B.tail(F, tp, k)
+
+
+def _braccio_profilo(near):
+    def f(c, F, e, o):
+        S = c.P(2, -73) if near else c.P(-1, -73)
+        arm = o.get("braccio vicino" if near else "braccio lontano") or (M.SIDE_RIPOSO if near else M.FAR_SIDE_RIPOSO)
+        with c.under("braccio vicino" if near else "braccio lontano"):
+            M.draw_arm_side(F, S, c.k, near, arm, dim=0.05 if near else -0.16)
+    return f
+
+
+def _gamba_profilo(near):
+    def f(c, F, e, o):
+        nome = "gamba vicina" if near else "gamba lontana"
+        hip = c.P(-1, -34) if near else c.P(3, -34)
+        leg = o.get(nome)
+        with c.under(nome), _walk_globals(c):
+            if leg is None:
+                Lw.leg(F, hip, 0.0 if near else 0.5, near=near, amp=0.0)
+            else:
+                G._side_leg(F, hip, c.k, c.g, near, leg)
+    return f
+
+
+def _busto_profilo(c, F, e, o):
+    x, g, k = c.x, c.g, c.k
+    with c.under("busto"):
+        m = B.oval(F, x, g - 62 * k, 15 * k, 20 * k) | B.oval(F, x + 4 * k, g - 46 * k, 17.5 * k, 16.5 * k)
+        m |= B.oval(F, x + 1 * k, g - 75 * k, 13 * k, 9 * k) | B.oval(F, x, g - 34 * k, 13 * k, 7 * k)
+        m = B._blur(B._blur(m.astype(np.float32), 3 * k), 3 * k) > 0.44
+        cream = B.oval(F, x + 15.5 * k, g - 48 * k, 9.5 * k, 20 * k) & m
+        B.layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * k)
+
+
+def _head_xy(c):
+    return c.x + HEAD[0] * c.k, c.g + HEAD[1] * c.k, c.k * HS
+
+
+def _orecchio_lontano_profilo(c, F, e, o):
+    x, y, k = _head_xy(c)
+    with c.under("orecchio lontano"):
+        far = B.poly(F, B.rotp([(-8, 4), (-1, -14), (4, -27), (7, -24), (9, -10), (9, 6)], 10, x + 3 * k, y - 15 * k, k))
+        B.layer(F, far, [(None, "fur")], blur=3 * k, bias=-0.15, fur=False)
+
+
+def _orecchio_vicino_profilo(c, F, e, o):
+    x, y, k = _head_xy(c)
+    with c.under("orecchio vicino"):
+        B.ear(F, x - 5 * k, y - 14 * k, k, 1, -6)
+
+
+def _testa_profilo(c, F, e, o):
+    """Pelle della testa = cranio (testa) + guance + muso: tre forme, un solo strato."""
+    x, y, k = _head_xy(c)
+    with c.under("testa"):
+        sk = B.oval(F, x, y, 22 * k, 21 * k)
+        back = B.spikes(F, x, y, 22 * k, 21 * k, [128, 150, 172], [6 * k, 8 * k, 6.5 * k], hw=11, curl=-16, mirror=False)
+        top = B.spikes(F, x, y, 22 * k, 21 * k, [-116, -98, -80], [4.5 * k, 6.5 * k, 4.5 * k], hw=10, curl=-10, mirror=False)
+        tuft = top & ~B.oval(F, x, y + 1 * k, 21 * k, 18.5 * k)
+        jaw = B.oval(F, x + 8 * k, y + 10 * k, 17 * k, 9 * k)          # mascella crema sotto il muso
+    with c.under("guance"):
+        cheek = B.spikes(F, x, y, 22 * k, 21 * k, [118, 138], [6.5 * k, 7.5 * k], hw=10, curl=18, mirror=False)
+    with c.under("muso"):
+        muz = B.oval(F, x + 20 * k, y + 6 * k, 15 * k, 8.5 * k, ang=-8)
+        muz_cream = muz & (F.Y > y + 4 * k - (F.X - x) * 0.12)
+    hm = sk | back | cheek | top | muz
+    cream = jaw | muz_cream | cheek
+    with c.under("testa"):
+        B.layer(F, hm, [(None, "fur"), (cream & hm, "cream"), (tuft, "cream", -0.3)], blur=9 * k)
+    c.hm = hm
+
+
+def _naso_profilo(c, F, e, o):
+    x, y, k = _head_xy(c)
+    with c.under("naso"):
+        nm = B.oval(F, x + 34 * k, y + 1.5 * k, 4.4 * k, 3.8 * k)
+        B.layer(F, nm, [(None, "dark")], v=np.clip(0.9 - (F.Y - (y - 2 * k)) / (8 * k), 0, 1), fur=False)
+        B.dot(F, x + 32.5 * k, y - 0.6 * k, F.P["white"][2], max(1, int(round(1.4 * k))))
+
+
+def _bocca_profilo(c, F, e, o):
+    x, y, k = _head_xy(c)
+    w = max(1.2, 1.5 * k)
+    with c.under("bocca"):
+        if e.get("mouth", "smirk") in ("laugh", "shout", "oh"):
+            B.flat(F, B.poly(F, [(x + 31 * k, y + 6 * k), (x + 13 * k, y + 8 * k), (x + 22 * k, y + 16 * k)]), F.P["mouth"][1])
+        else:
+            B.line(F, B.bez([(x + 32 * k, y + 6.5 * k), (x + 22 * k, y + 11 * k), (x + 12 * k, y + 6 * k)]), w)
+            B.line(F, [(x + 12 * k, y + 6 * k), (x + 10.5 * k, y + 3.6 * k)], w * 0.8)
+
+
+def _occhio_profilo(c, F, e, o):
+    x, y, k = _head_xy(c)
+    ex, ey = x + 13 * k, y - 4 * k
+    with c.under("occhio"):
+        sc = B.oval(F, ex, ey, 4.6 * k, 7.6 * k)
+        lid = e.get("lid", 0.0)
+        vis = sc & (F.Y >= ey - 7.6 * k + lid * 15 * k)
+        F.rgb[vis] = F.P["white"][2]
+        ir = B.oval(F, ex + 1.6 * k, ey + 0.8 * k, 3.2 * k, 5.4 * k) & vis
+        t = np.clip((F.Y - (ey - 5 * k)) / (11 * k), 0, 1)
+        F.rgb[ir] = F.P.get("iris", F.P["amber"])[np.clip((t * 4.2).astype(int), 0, 4)][ir]
+        F.rgb[B.oval(F, ex + 2.4 * k, ey + 1 * k, 1.6 * k, 3.2 * k) & vis] = F.P["dark"][0]
+        F.rgb[B._edge(vis)] = F.P["ink"]
+        te = vis & ~np.roll(vis, 1, axis=0)
+        F.rgb[te | (np.roll(te, 1, axis=0) & vis)] = F.P["ink"]
+        B.dot(F, ex + 0.6 * k, ey - 2.4 * k, F.P["white"][2], max(1, int(round(1.4 * k))))
+
+
+def _sopracciglio_profilo(c, F, e, o):
+    x, y, k = _head_xy(c)
+    ex, ey = x + 13 * k, y - 4 * k
+    br = e.get("brow", (0, 0, 0))
+    with c.under("sopracciglio"):
+        pts = B.bez([(ex + 5 * k, ey - 9.5 * k - br[0] * k + br[1] * k), (ex, ey - 14 * k - br[0] * k),
+                     (ex - 7 * k, ey - 12 * k - br[0] * k)])
+        m, _, _ = B.tube(F, pts, np.linspace(2.0, 0.8, len(pts)) * k)
+        B.flat(F, m, F.P["dark"][1])
+
+
+def _foulard_profilo(c, F, e, o):
+    x, k = c.x, c.k
+    yb = c.g + NECK[1] * k
+    with c.under("foulard"):
+        band = B.poly(F, [(x - 12 * k, yb - 5 * k), (x + 13 * k, yb - 3 * k), (x + 16 * k, yb + 1 * k),
+                          (x + 15 * k, yb + 6 * k), (x + 18 * k, yb + 17 * k), (x + 10 * k, yb + 7 * k), (x - 12 * k, yb + 1 * k)])
+        B.layer(F, band, [(None, "red")], blur=4 * k, fur=False)
+
+
+def _nodo_profilo(c, F, e, o):
+    k = c.k
+    with c.under("nodo"):
+        B.bandana_knot(F, c.x - 13 * k, c.g + NECK[1] * k - 1 * k, k * 0.85)
+
+
+# ---------------------------------------------------------------------------
+# STRATI DI 3/4 (da lupo_gambe.body_34 in piedi + lupo_34.head_34)
+# ---------------------------------------------------------------------------
+def _coda_34(c, F, e, o):
+    x, g, k = c.x, c.g, c.k
+    with c.under("coda"):
+        B.tail(F, [(x - 6 * k, g - 37 * k), (x - 38 * k, g - 24 * k), (x - 54 * k, g - 58 * k), (x - 30 * k, g - 80 * k)], k)
+
+
+def _braccio_34(near):
+    def f(c, F, e, o):
+        nome = "braccio vicino" if near else "braccio lontano"
+        arm = o.get(nome) or (M.NEAR_RIPOSO if near else M.FAR_RIPOSO)
+        with c.under(nome), M.new_arms(turn=45.0):
+            if near:
+                B.draw_arm(F, c.x + 4 * c.k, c.g, c.k, -1, arm)
+            else:
+                B.draw_arm(F, c.x - 2 * c.k, c.g, c.k, 1, arm, dim=-0.16)
+    return f
+
+
+def _leg_34(c, F, nome, i, leg):
+    (lx, fw), s = G.T_LEGS[i], (-1, 1)[i]
+    with c.under(nome):
+        H, Kn, A = G._t_leg(c.x, c.g, c.g, c.k, lx, fw, leg)
+        tb = B.tube(F, [H, Kn, A], [10.5 * c.k * fw, 9 * c.k * fw, 7.6 * c.k * fw])[0]
+        fm, fp, cl = G.foot_shape(F, A, c.k, s, leg.foot, "34", fw)
+    return tb, fm, fp, cl
+
+
+def _gamba_lontana_34(c, F, e, o):
+    k, g = c.k, c.g
+    tb, fm, fp, cl = _leg_34(c, F, "gamba lontana", 1, o.get("gamba lontana") or G.STAND)
+    if True:
+        fm = fm & (c.Y0 < g)
+        far = tb | fm
+        fmask = (B._blur(B._blur(far.astype(np.float32), 3 * k), 3 * k) > 0.44) & (c.Y0 < g)
+        fmats = [(None, "fur")] + ([(fp & fmask, "cream", -0.28)] if fp.any() else [])
+        B.layer(F, fmask, fmats, blur=6 * k, bias=-0.14)
+        with c.under("gamba lontana"):
+            G._claws(F, cl, k)
+
+
+def _busto_34(c, F, e, o):
+    """Pelle del busto = busto + gamba vicina (giunto morbido all'anca: le forme si fondono con la sfocatura)."""
+    x, g, k = c.x, c.g, c.k
+    with c.under("busto"):
+        m = B.oval(F, x + 1 * k, g - 62 * k, 17.5 * k, 20 * k) | B.oval(F, x + 2 * k, g - 46 * k, 21 * k, 17 * k)
+        m |= B.oval(F, x, g - 75 * k, 17 * k, 8.5 * k)
+        cream_b = (B.oval(F, x + 7 * k, g - 48 * k, 13 * k, 20 * k) | B.oval(F, x + 6 * k, g - 70 * k, 10 * k, 7 * k))
+    tb, fm, fp, cl = _leg_34(c, F, "gamba vicina", 0, o.get("gamba vicina") or G.STAND)
+    fm = fm & (c.Y0 < g)
+    m |= tb | fm
+    m = (B._blur(B._blur(m.astype(np.float32), 3 * k), 3 * k) > 0.44) & (c.Y0 < g)
+    mats = [(None, "fur"), (cream_b & m, "cream")]
+    if fp.any():
+        mats.append((fp & m, "cream", -0.28))
+    with c.under("busto"):
+        B.layer(F, m, mats, blur=8 * k)
+    with c.under("gamba vicina"):
+        G._claws(F, cl, k)
+
+
+def _orecchio_34(near):
+    def f(c, F, e, o):
+        x, y, k = _head_xy(c)
+        ea = e.get("ears", 4)
+        with c.under("orecchio vicino" if near else "orecchio lontano"):
+            if near:
+                nx = x + L34.EAR_NEAR["dx"] * k
+                with L34.squash(F, nx, L34.EAR_NEAR["sq"]):
+                    B.ear(F, nx, y + L34.EAR_NEAR["dy"] * k, k, -1, ea + L34.EAR_NEAR["tilt"])
+            else:
+                fx = x + L34.EAR_FAR["dx"] * k
+                with L34.squash(F, fx, L34.EAR_FAR["sq"]):
+                    B.ear(F, fx, y + L34.EAR_FAR["dy"] * k, k, 1, ea + L34.EAR_FAR["tilt"], back=True, dim=-0.16)
+    return f
+
+
+def _testa_34(c, F, e, o):
+    """Pelle della testa di 3/4 = cranio (testa) + guance + muso. La striscia blu sul dorso del naso va col muso."""
+    x, y, k = _head_xy(c)
+    with c.under("testa"):
+        sk = B.oval(F, x, y, 23.5 * k, 21 * k)
+        top = B.spikes(F, x, y, 23.5 * k, 21 * k, [-114, -96, -78], [4.5 * k, 6.5 * k, 4.5 * k], hw=10, curl=-8, mirror=False)
+        tuft = top & ~B.oval(F, x, y + 1 * k, 22.5 * k, 18.5 * k)
+        cream_t = B.oval(F, x + 3 * k, y + 9 * k, 20 * k, 12.5 * k)          # mento e mascella
+    with c.under("guance"):
+        ch = B.spikes(F, x, y, 23.5 * k, 21 * k, [176, 196, 216], [7.5 * k, 9 * k, 7.5 * k], hw=10, curl=-18, mirror=False)
+        cheeks = B.oval(F, x - 2 * k, y + 4 * k, 25 * k, 17 * k)
+        cream_g = B.oval(F, x - 12 * k, y + 7 * k, 11 * k, 9 * k) | (ch & (F.Y > y + 2 * k))
+    with c.under("muso"):
+        muz = B.oval(F, x + 19 * k, y + 5.5 * k, 14 * k, 8 * k, ang=-6)
+        cream_m = B.oval(F, x + 15 * k, y + 7 * k, 8 * k, 8 * k) | (muz & (F.Y > y + 4 * k))
+        stripe = B.poly(F, [(x + 1 * k, y - 9 * k), (x + 9 * k, y - 9 * k), (x + 30 * k, y + 1 * k), (x + 30 * k, y + 4 * k),
+                            (x + 6 * k, y + 2 * k)])
+    hm = sk | ch | top | muz | cheeks
+    cream = (cream_t | cream_g | cream_m) & ~stripe
+    with c.under("testa"):
+        B.layer(F, hm, [(None, "fur"), (cream & hm, "cream"), (tuft, "cream", -0.3)], blur=9 * k)
+    c.hm = hm
+
+
+def _naso_34(c, F, e, o):
+    x, y, k = _head_xy(c)
+    nx, ny = x + 31 * k, y + 2.5 * k
+    with c.under("naso"):
+        nm = B.oval(F, nx, ny, 5 * k, 3.8 * k) | B.poly(F, [(nx - 4.4 * k, ny - 1 * k), (nx + 4 * k, ny - 1 * k), (nx - 0.5 * k, ny + 4.2 * k)])
+        B.layer(F, nm, [(None, "dark")], v=np.clip(0.9 - (F.Y - (ny - 3.2 * k)) / (8 * k), 0, 1), fur=False)
+        B.dot(F, nx - 2.4 * k, ny - 2.2 * k, F.P["white"][2], max(1, int(round(1.5 * k))))
+
+
+def _bocca_34(c, F, e, o):
+    x, y, k = _head_xy(c)
+    with c.under("bocca"):
+        L34.mouth_34(F, x, y, k, o.get("talk", 0))
+
+
+def _occhio_34(near, part):
+    """part = 'occhio' o 'sopracciglio'. Il lato lontano resta dentro la sagoma della testa (gira dietro la fronte)."""
+    def f(c, F, e, o):
+        x, y, k = _head_xy(c)
+        modes = e.get("eyes", "open")
+        modes = (modes, modes) if isinstance(modes, str) else modes
+        br = e.get("brow", (0, 0, 0))
+        e2 = dict(e, look=(0.55, e.get("look", (0, 0))[1]))
+        ey = y - 3.0 * k
+        lato = "vicino" if near else "lontano"
+        cx = x + (L34.EYE_NEAR if near else L34.EYE_FAR)["dx"] * k
+        sq = (L34.EYE_NEAR if near else L34.EYE_FAR)["sq"]
+        keep = None if near else (F.rgb.copy(), F.alpha.copy())
+        with c.under(f"{part} {lato}"), L34.squash(F, cx, sq):
+            if part == "occhio":
+                B.eye(F, cx, ey, k, -1 if near else 1, modes[0 if near else 1], e2)
+            else:
+                B.brow(F, cx, ey, k, -1 if near else 1, br[0] + (0 if near else e.get("brow_r", 0)), br[1], br[2])
+        if keep is not None:
+            out = ~c.hm
+            F.rgb[out], F.alpha[out] = keep[0][out], keep[1][out]
+    return f
+
+
+def _foulard_34(c, F, e, o):
+    x, k = c.x, c.k
+    y = c.g + NECK[1] * k
+    with c.under("foulard"):
+        band = B.poly(F, [(x - 14 * k, y - 4 * k), (x + 4 * k, y - 1.5 * k), (x + 17 * k, y - 4 * k), (x + 16 * k, y + 2.5 * k),
+                          (x + 4 * k, y + 5 * k), (x - 13 * k, y + 2.5 * k)])
+        band |= B.poly(F, np.vstack([B.bez([(x - 11 * k, y), (x - 2 * k, y + 10 * k), (x + 6 * k, y + 19 * k)], 8),
+                                     B.bez([(x + 6 * k, y + 19 * k), (x + 12 * k, y + 10 * k), (x + 16 * k, y)], 8)]))
+        B.layer(F, band, [(None, "red")], blur=4 * k, fur=False)
+        B.line(F, [(x - 4 * k, y + 4.5 * k), (x + 6 * k, y + 13 * k)], max(1, 0.8 * k), F.P["red"][1])
+
+
+# ---------------------------------------------------------------------------
+# STRATI: (nome dello strato, pezzi che porta, funzione). Ordine = dietro -> davanti.
+# ---------------------------------------------------------------------------
+STRATI = {
+    "profilo": [
+        ("coda", ("coda",), _coda_profilo),
+        ("braccio lontano", ("braccio lontano",), _braccio_profilo(False)),
+        ("gamba lontana", ("gamba lontana",), _gamba_profilo(False)),
+        ("busto", ("busto",), _busto_profilo),
+        ("gamba vicina", ("gamba vicina",), _gamba_profilo(True)),
+        ("orecchio lontano", ("orecchio lontano",), _orecchio_lontano_profilo),
+        ("orecchio vicino", ("orecchio vicino",), _orecchio_vicino_profilo),
+        ("pelle della testa", ("testa", "guance", "muso"), _testa_profilo),
+        ("naso", ("naso",), _naso_profilo),
+        ("bocca", ("bocca",), _bocca_profilo),
+        ("occhio", ("occhio",), _occhio_profilo),
+        ("sopracciglio", ("sopracciglio",), _sopracciglio_profilo),
+        ("foulard", ("foulard",), _foulard_profilo),
+        ("nodo", ("nodo",), _nodo_profilo),
+        ("braccio vicino", ("braccio vicino",), _braccio_profilo(True)),
+    ],
+    "34": [
+        ("coda", ("coda",), _coda_34),
+        ("braccio lontano", ("braccio lontano",), _braccio_34(False)),
+        ("gamba lontana", ("gamba lontana",), _gamba_lontana_34),
+        ("pelle del busto", ("busto", "gamba vicina"), _busto_34),
+        ("orecchio lontano", ("orecchio lontano",), _orecchio_34(False)),
+        ("orecchio vicino", ("orecchio vicino",), _orecchio_34(True)),
+        ("pelle della testa", ("testa", "guance", "muso"), _testa_34),
+        ("naso", ("naso",), _naso_34),
+        ("bocca", ("bocca",), _bocca_34),
+        ("occhio vicino", ("occhio vicino",), _occhio_34(True, "occhio")),
+        ("sopracciglio vicino", ("sopracciglio vicino",), _occhio_34(True, "sopracciglio")),
+        ("occhio lontano", ("occhio lontano",), _occhio_34(False, "occhio")),
+        ("sopracciglio lontano", ("sopracciglio lontano",), _occhio_34(False, "sopracciglio")),
+        ("foulard", ("foulard",), _foulard_34),
+        ("braccio vicino", ("braccio vicino",), _braccio_34(True)),
+    ],
+}
+
+
+def draw(F, x, g, k, view="profilo", posa=None, expr="sicuro", opzioni=None, solo=None):
+    """Disegna Alex nella vista `view` ("profilo" o "34").
+    posa = {pezzo: (dx, dy, gradi)} (unità del disegno, gradi + = senso orario attorno al perno; i figli seguono).
+    opzioni = {"braccio vicino": M.Arm, "gamba lontana": G.Leg, "talk": 0..2} (pose interne di braccia e gambe).
+    solo = insieme di nomi di strati da dipingere (gli altri si saltano): serve al foglio "esploso".
+    Restituisce il Ctx (perni con la posa: ctx.perno(nome))."""
+    e = B.EXPR[expr] if isinstance(expr, str) else expr
+    c = Ctx(F, x, g, k, view, posa)
+    o = opzioni or {}
+    try:
+        for nome, _, fn in STRATI[view]:
+            if solo is None or nome in solo:
+                fn(c, F, e, o)
+    finally:
+        F.X, F.Y = c.X0, c.Y0
+    return c
+
+
+def figli(view):
+    out = {}
+    for n, (p, _) in GERARCHIA[view].items():
+        out.setdefault(p, []).append(n)
+    return out
+
+
+def albero(view, nome="corpo", pre=""):
+    """Gerarchia come testo (per la scheda)."""
+    righe = [pre + nome]
+    for f in figli(view).get(nome, []):
+        righe += albero(view, f, pre + "  ")
+    return righe
+
+
+# ---------------------------------------------------------------------------
+# foglio
+# ---------------------------------------------------------------------------
+POSE_PROVA = {
+    "testa giu": {"testa": (0, 0, 12)},
+    "muso piu corto": {"muso": (-3, 0, 0)},
+    "orecchie": {"orecchio vicino": (0, 0, -25), "orecchio lontano": (0, 0, -20)},
+    "busto avanti": {"busto": (0, 0, 10), "coda": (0, 0, -15)},
+}
+ESPLOSO = {
+    "profilo": {"coda": (-14, 6, 0), "braccio lontano": (-4, 4, 0), "gamba lontana": (12, 0, 0),
+                "gamba vicina": (-8, 0, 0), "busto": (0, -10, 0), "braccio vicino": (14, 6, 0), "foulard": (0, 6, 0), "nodo": (-8, 2, 0),
+                "testa": (0, -12, 0), "orecchio lontano": (6, -10, 0), "orecchio vicino": (-6, -10, 0),
+                "guance": (-14, 10, 0), "muso": (26, 6, 0), "naso": (6, -4, 0), "bocca": (2, 8, 0),
+                "occhio": (0, -2, 0), "sopracciglio": (-2, -8, 0)},
+    "34": {"coda": (-14, 6, 0), "braccio lontano": (8, 4, 0), "gamba lontana": (12, 0, 0),
+           "gamba vicina": (-10, 0, 0), "busto": (0, -10, 0), "braccio vicino": (-14, 6, 0), "foulard": (0, 6, 0),
+           "testa": (0, -12, 0), "orecchio lontano": (6, -10, 0), "orecchio vicino": (-6, -10, 0),
+           "guance": (-16, 10, 0), "muso": (26, 6, 0), "naso": (6, -4, 0), "bocca": (0, 8, 0),
+           "occhio vicino": (-2, -2, 0), "sopracciglio vicino": (-2, -8, 0), "occhio lontano": (4, -2, 0),
+           "sopracciglio lontano": (4, -8, 0)},
+}
+
+
+def _mark(rgb, p, color, r=1):
+    h, w = rgb.shape[:2]
+    x, y = int(round(p[0])), int(round(p[1]))
+    for dx in range(-r, r + 1):
+        for dy in range(-r, r + 1):
+            if abs(dx) + abs(dy) <= r and 0 <= x + dx < w and 0 <= y + dy < h:
+                rgb[y + dy, x + dx] = color
+
+
+def _segment(rgb, a, b, color):
+    n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]))) + 1
+    for i in range(n + 1):
+        t = i / max(n, 1)
+        _mark(rgb, (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t), color, 0)
+
+
+def sheet(path="output/alex/02_gerarchia.png"):
+    import os
+    from PIL import Image
+    from engine.gfx import draw as D
+    P = B.palette("notte", eyes="verde")
+    INK, SOFT, RED, BLU = (60, 50, 44), (130, 110, 96), (200, 30, 30), (40, 120, 200)
+    rows = []
+    for view, title in (("profilo", "PROFILO 90"), ("34", "3/4 45")):
+        W, Hh, g = 150, 240, 228
+        cells = []
+        # 1) a riposo con perni e gerarchia
+        F = B.Fig(W, Hh, P)
+        c = draw(F, 75, g, 1.0, view)
+        for n, (par, _) in GERARCHIA[view].items():
+            if par is not None:
+                _segment(F.rgb, c.perno(n), c.perno(par), BLU)
+        for n in GERARCHIA[view]:
+            _mark(F.rgb, c.perno(n), RED, 1)
+        cells.append((F.rgb, "PERNI E GERARCHIA"))
+        # 2) esploso: ogni pezzo allontanato dal genitore, strati in ordine
+        F = B.Fig(W, Hh, P)
+        draw(F, 70, g, 1.0, view, posa=ESPLOSO[view])
+        cells.append((F.rgb, "ESPLOSO"))
+        # 3) pose di prova
+        for name, posa in POSE_PROVA.items():
+            F = B.Fig(W, Hh, P)
+            draw(F, 75, g, 1.0, view, posa=posa)
+            cells.append((F.rgb, name.upper()))
+        strip = np.concatenate([np.concatenate([np.full((14, W, 3), B.px.hx(B.BG), np.uint8), r], axis=0)
+                                for r, _ in cells], axis=1)
+        for i, (_, lab) in enumerate(cells):
+            D.text(strip, i * W + W // 2, 4, lab, SOFT, outline=None, shadow=False, align="center")
+        head = np.full((14, strip.shape[1], 3), B.px.hx(B.BG), np.uint8)
+        D.text(head, 4, 4, f"ALEX DONGHI - {title}: {len(STRATI[view])} STRATI, {len(GERARCHIA[view])} PEZZI",
+               INK, outline=None, shadow=False)
+        rows += [head, strip]
+    sh = np.concatenate(rows, axis=0)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    Image.fromarray(sh).resize((sh.shape[1] * 3, sh.shape[0] * 3), Image.NEAREST).save(path)
+    print(" ", path)
+
+
+if __name__ == "__main__":
+    for v in VISTE:
+        print(f"\n{v}")
+        print("\n".join(albero(v)))
+    sheet()

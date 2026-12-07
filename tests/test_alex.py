@@ -1,0 +1,58 @@
+"""Test di Alex a strati (characters/alex.py).
+1) posa vuota = lupo approvato identico al pixel (profilo e 3/4, varie scale e posizioni);
+2) spostare un pezzo sposta anche i figli (perni);
+3) spostamento senza rotazione = pixel interi (il pezzo scorre rigido, niente formicolio);
+4) il file base non è cambiato.
+Uso: python3 -m tests.test_alex   (deve dire TUTTO OK)"""
+from __future__ import annotations
+
+import subprocess
+
+import numpy as np
+
+from characters import alex as A
+from characters import lupo_gambe as G
+from characters.base import lupo_base_v2 as B
+
+P = B.palette("notte", eyes="verde")
+ok_all = True
+
+
+def check(name, cond, info=""):
+    global ok_all
+    ok_all &= bool(cond)
+    print(("OK   " if cond else "NO   ") + name + (f"  ({info})" if info else ""))
+
+
+diff = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "characters/base/lupo_base_v2.py"]).returncode
+check("disegno base non modificato", diff == 0)
+
+for view, vi in (("profilo", 2), ("34", 1)):
+    for (x, g, k) in ((100, 250, 1.0), (93, 240, 1.2), (80, 200, 0.8)):
+        F1 = B.Fig(200, 260, P)
+        G.draw_pose(F1, x, g, k, "in piedi", vi)
+        F2 = B.Fig(200, 260, P)
+        A.draw(F2, x, g, k, view)
+        n = int((F1.rgb != F2.rgb).any(axis=2).sum())
+        check(f"{view} k={k}: posa vuota identica al lupo approvato", n == 0, f"{n} pixel diversi")
+    # 2) i figli seguono il genitore
+    F = B.Fig(200, 260, P)
+    c0 = A.draw(F, 100, 250, 1.0, view)
+    c1 = A.draw(B.Fig(200, 260, P), 100, 250, 1.0, view, posa={"testa": (3, -2, 0)})
+    d = np.subtract(c1.perno("naso"), c0.perno("naso"))
+    check(f"{view}: muovendo la testa si muove anche il naso", np.allclose(d, (3, -2)), f"{d}")
+    c2 = A.draw(B.Fig(200, 260, P), 100, 250, 1.0, view, posa={"testa": (0, 0, 20)})
+    check(f"{view}: ruotando la testa il perno della testa resta fermo",
+          np.allclose(c2.perno("testa"), c0.perno("testa")))
+    # 3) spostamento intero: il naso traslato di 2 px è identico al naso fermo spostato di 2 px
+    Fa = B.Fig(200, 260, P)
+    A.draw(Fa, 100, 250, 1.0, view, solo={"naso"})
+    Fb = B.Fig(200, 260, P)
+    A.draw(Fb, 100, 250, 1.0, view, posa={"naso": (2, 1, 0)}, solo={"naso"})
+    bg = np.array(B.px.hx(B.BG))
+    ma = (Fa.rgb != bg).any(2)
+    mb = (Fb.rgb != bg).any(2)
+    same = np.array_equal(np.roll(np.roll(ma, 1, 0), 2, 1), mb)
+    check(f"{view}: spostamento senza rotazione = sagoma rigida a pixel interi", same)
+
+print("TUTTO OK" if ok_all else "CI SONO ERRORI")

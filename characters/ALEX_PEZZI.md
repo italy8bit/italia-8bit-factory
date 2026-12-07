@@ -66,3 +66,29 @@ sono in unità testa (x1,3) dal centro del cranio `(x+1, g-108)`.
    davanti al corpo; nei giunti (dischi `joins` sul perno) non ha linea. Quindi gli strati vanno dipinti in
    ordine sulla stessa tela (non come immagini separate incollate), e i giunti morbidi restano sui perni.
 4. Il nome dei lati: di profilo e di 3/4 "vicino/lontano"; davanti "sinistra/destra dello schermo".
+
+## Gerarchia a strati (fase 2): `characters/alex.py`, viste profilo e 3/4
+Foglio: `output/alex/02_gerarchia.png` (perni e gerarchia, esploso, 4 pose di prova). Test: `python3 -m tests.test_alex`.
+```
+corpo (suolo)
+  bacino
+    coda
+    gamba lontana, gamba vicina          (pose interne: G.Leg)
+    busto
+      braccio lontano, braccio vicino    (pose interne: M.Arm)
+      foulard -> nodo (solo profilo)
+      testa (perno = collo)
+        orecchio lontano, orecchio vicino
+        guance
+        muso -> naso, bocca
+        occhio(i), sopracciglio(i)       (3/4: vicino e lontano)
+```
+- Posa = `{pezzo: (dx, dy, gradi)}`: sposta/ruota il pezzo attorno al suo perno, i figli seguono.
+  Esempio: `A.draw(F, x, g, k, "34", posa={"muso": (-2, 0, 0), "occhio lontano": (1, 0, 0)})`.
+- **Pelle unica (giunti morbidi)**: cranio + guance + muso sono tre pezzi ma un solo strato ("pelle della testa");
+  di 3/4 anche busto + gamba vicina ("pelle del busto", fusi dalla sfocatura all'anca). Spostando un pezzo la pelle
+  si ridisegna unita: contorno e luce seguono la nuova sagoma, niente cuciture.
+- Le forme si ridisegnano sulla griglia nativa (coordinate trasformate, niente bitmap); spostamenti senza rotazione
+  a pixel interi; dithering fisso sullo schermo.
+- Posa vuota = lupo approvato identico al pixel (profilo e 3/4, tre scale: test).
+- Ancora da fare: vista davanti nella stessa gerarchia; coda a segmenti.

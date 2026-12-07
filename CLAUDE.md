@@ -170,3 +170,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `python3 -m characters.alex_inventario` (registra il lupo mentre si disegna: strato = ordine di pittura) ->
   `output/alex/01_inventario_strati.png`. Gli strati si dipingono in ordine sulla STESSA tela (il contorno dipende
   da cosa c'è sotto) e i giunti restano morbidi sui perni (`joins`).
+- Gerarchia fase 2: `characters/alex.py` (`GERARCHIA` pezzo -> genitore + perno, `STRATI` ordine di pittura,
+  `draw(F, x, g, k, "profilo"|"34", posa={pezzo: (dx, dy, gradi)})`). Pezzi fusi = "pelle unica": più pezzi con la
+  loro forma, dipinti in un solo strato (testa = cranio + guance + muso). Posa vuota identica al pixel:
+  `python3 -m tests.test_alex`. Foglio `output/alex/02_gerarchia.png`.
