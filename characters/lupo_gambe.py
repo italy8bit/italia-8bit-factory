@@ -178,7 +178,7 @@ def body_front(F, x, g, k, arms, legs=(STAND, STAND), expr="sicuro", drop=0.0):
 # ---------------------------------------------------------------------------
 # vista di 3/4: stesso disegno di lupo_34.body_34, con le gambe nuove (muso a destra)
 # ---------------------------------------------------------------------------
-T_LEGS = ((-8, 1.0), (11, 0.9))           # (x della gamba, larghezza): vicina a sinistra, lontana a destra
+T_LEGS = ((-8, 1.0), (9.5, 0.9))           # (x della gamba, larghezza): vicina a sinistra, lontana a destra
 T_L1, T_L2 = math.hypot(1, 15), 12.0
 
 
@@ -203,7 +203,7 @@ def body_34(F, x, g, k, arms, legs=(STAND, STAND), expr="sicuro", talk=0, drop=0
         m = B.oval(F, x + 1 * k, gb - 62 * k, 17.5 * k, 20 * k) | B.oval(F, x + 2 * k, gb - 46 * k, 21 * k, 17 * k)
         m |= B.oval(F, x, gb - 75 * k, 17 * k, 8.5 * k)
         pads = np.zeros_like(m)
-        claws, over = [], []
+        claws, over, far = [], [], None
         for (lx, fw), leg, s in zip(T_LEGS, legs, (-1, 1)):
             H, Kn, A = _t_leg(x, g, gb, k, lx, fw, leg)
             tb = B.tube(F, [H, Kn, A], [10.5 * k * fw, 9 * k * fw, 7.6 * k * fw])[0]
@@ -213,12 +213,18 @@ def body_34(F, x, g, k, arms, legs=(STAND, STAND), expr="sicuro", talk=0, drop=0
             if leg.over:
                 over.append((H, tb, fm, fp, cl, fw))
                 continue
+            if s > 0:                       # gamba lontana: pezzo a parte dietro la vicina, più scura
+                far = (tb | fm, fp, cl)
+                continue
             m |= tb | fm
             pads |= fp
             claws += cl
+        if far is not None:
+            fmask = (B._blur(B._blur(far[0].astype(np.float32), 3 * k), 3 * k) > 0.44) & (F.Y < g)
+            fmats = [(None, "fur")] + ([(far[1] & fmask, "cream", -0.28)] if far[1].any() else [])
+            B.layer(F, fmask, fmats, blur=6 * k, bias=-0.14)
+            _claws(F, far[2], k)
         m = (B._blur(B._blur(m.astype(np.float32), 3 * k), 3 * k) > 0.44) & (F.Y < g)
-        if not over:
-            m &= ~B.poly(F, [(x - 1 * k, g + 1), (x + 1.5 * k, gb - 24 * k), (x + 3.5 * k, gb - 24 * k), (x + 6 * k, g + 1)])
         cream = (B.oval(F, x + 7 * k, gb - 48 * k, 13 * k, 20 * k) | B.oval(F, x + 6 * k, gb - 70 * k, 10 * k, 7 * k)) & m
         mats = [(None, "fur"), (cream, "cream")]
         if pads.any():

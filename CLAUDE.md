@@ -146,6 +146,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Di profilo i cuscinetti NON si vedono (deciso dal titolare): zampe aperte e lontane mostrano il dorso.
 - DA RICORDARE (titolare): quando faremo il movimento, aggiornare le braccia del giro (`lupo_turn.body_turn`)
   con le zampe nuove (ora usa ancora le braccia vecchie).
+- 3/4: le gambe sono due pezzi uniti (la lontana dietro, più scura, a x 9,5), senza il taglio tra le due.
 - Gambe e piedi: `characters/lupo_gambe.py`, test `python3 -m tests.test_gambe`. Catena anca -> ginocchio -> caviglia
   -> piede come le braccia: `Leg(knee=(avanti/fuori, su), ankle=(avanti/fuori, su), foot, fa, over)` = spostamenti
   dalla posa in piedi (anca dal corpo, ginocchio e caviglia dal suolo); `knee=None` = cinematica inversa.
