@@ -127,14 +127,22 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
 
 ## NPC DEL MONDO (6 abitanti, 2.5D come Alex Donghi)
-- `characters/npc.py`: bimbo, bimba, uomo, donna, nonno, nonna. NIENTE ARTI: testa + busto "a goccia" che
-  fluttua sopra la sua ombra. Stessa pittura di Alex (forme gonfie, Bayer 4x4, contorno scuro, luce alto-sinistra).
+- `characters/npc_base.py` = BASE PIATTA (manichino) da cui partono tutti gli NPC (anche futuri, di altre epoche):
+  primitive e pittura di Alex, proporzioni `ETA` (testa ovale, collo, busto a uovo `uovo()`, niente arti; bambini
+  circa 0,7 degli adulti), volto vivo, animazione. Foglio `python3 -m characters.npc_base` -> `output/npc/02_npc_base.png`.
+- `characters/npc.py`: bimbo, bimba, uomo, donna, nonno, nonna = dati (`NPC`) + vestiti + capelli sopra la base.
+  I vestiti sono disegnati sulle misure `VESTI_REF` e scalati con `c.ux`/`c.uy`.
 - `draw(F, nome, x, g, k, vista="davanti"|"dietro", lid, talk, hover)`.
-- Volto vivo: `palpebra(f, nome)` (sequenza di Alex socchiuso-chiuso-chiuso-socchiuso, ogni NPC sfasato;
-  i nonni a volte due battiti), bocca `talk` 0 chiusa / 1 / 2 / 3 (con denti), `bocca_da_volume(v)`.
-- Fluttuazione (solo dati, video non ancora fatto): `fluttua(f, nome)` = chiavi sulle battute (sale 3 px in
-  2 battute, scende in 2), ease in/out smoothstep come `alex_anim`, pixel interi, pose a due, ombra che si stringe.
+- Volto vivo: `palpebra(f, nome)` (sequenza di Alex socchiuso-chiuso-chiuso-socchiuso, ognuno sfasato;
+  gli anziani a volte due battiti), bocca `talk` 0 chiusa / 1 / 2 / 3 (con denti), `bocca_da_volume(v)`.
+- Fluttuazione: `fluttua(f, nome)` = chiavi sulle battute (sale 3 unità in 2 battute, scende in 2), ease in/out
+  smoothstep come `alex_anim`, pixel interi, pose a due, ombra che si stringe.
 - Foglio: `python3 -m characters.npc` -> `output/npc/01_npc_sheet.png`. Test: `python3 -m tests.test_npc`.
+- Prova di misure (7/12): `tools/npc_prova_vicolo.py <sfondo.npy>` -> `output/npc/03_prova_vicolo.mp4` (5 s, giorno,
+  vicolo v3 `tools/v3/vicolo.js`, camera che scorre a 0,6 m/s; Alex cammina su z=0, NPC davanti alle case).
+  Scala nel mondo: NPC adulto 1,45 m alla testa (`NPC_M`), bimbi circa 1,05 m; Alex `ALEX_K` (1,45 = circa 2 m con
+  le orecchie). `--scala` -> `output/npc/04_scala_alex.png` (Alex a k 1,25 / 1,45 / 1,65 accanto agli NPC).
+
 ## LUPO V2 (mascotte 2D, richiesta dal titolare il 6/12)
 - Nome della mascotte: **Alex Donghi** (nome e cognome, deciso dal titolare il 7/12). Salvataggi: "Alex Donghi v1" (ramo `claude/epic-brahmagupta-7ho04f`) e "Alex Donghi v2" (ramo `claude/cool-brahmagupta-bnzylj`:
   gerarchia a strati + viste da dietro, 7/12)
