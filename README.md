@@ -55,3 +55,24 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 ## Nuovo: NPC del mondo
 Sei abitanti senza braccia e gambe (bimbo, bimba, uomo, donna, nonno, nonna) che fluttuano, sbattono le palpebre
 e muovono la bocca (3 aperture). Foglio fronte/retro: `python3 -m characters.npc` -> `output/npc/01_npc_sheet.png`.
+## La mascotte: LUPO V2 (2D, parte per parte)
+Il lupo blu col foulard rosso, disegnato in codice in 2D. Scheda completa: `characters/LUPO_V2.md`.
+```bash
+python3 -m tests.test_rig          # scheletro del lupo (deve dire TUTTO OK)
+python3 -m characters.lupo_mani    # foglio delle mani e delle pose
+python3 -m tests.test_mani         # test delle mani (deve dire TUTTO OK)
+python3 -m characters.lupo_34      # vista di 3/4 e foglio della testa di 3/4
+python3 -m tests.test_testa34      # test della testa di 3/4 (deve dire TUTTO OK)
+```
+- Parte 1, zampe (mani) davanti e di 3/4: è una zampa, niente pollice. 8 zampe (riposo, dorso, palmo, aperta, pugno,
+  indica, presa, sul fianco) che possono girare su se stesse (0 dorso, 90 di lato, 180 palmo), braccio col gomito.
+  Risultati in `output/lupo_mani/`: `01_mani.png` (zampe in grande e a grandezza vera), `02_pose_mani.png` (pose davanti,
+  prima/dopo), `03_zampa_gira.png` (la zampa che gira), `04_pose_34.png` (pose di 3/4, prima/dopo),
+  `05_pose_profilo.png` (pose di profilo, prima/dopo), `06_tre_viste.png` (stesse pose davanti, 3/4 e profilo).
+- Testa di 3/4 (45 gradi) sistemata: occhi verso il muso (il lontano più stretto), orecchie verso la nuca
+  (la lontana dietro la testa). Foglio prima/dopo: `output/lupo_testa/01_testa_34.png`.
+- Il giro (`output/lupo_base/09_giro.png`) a 45 gradi usa la stessa testa di 3/4.
+- Parte 2, gambe e piedi (`python3 -m characters.lupo_gambe`, test `python3 -m tests.test_gambe`): anca, ginocchio,
+  caviglia e piede nelle tre viste; piedi piatti, sulle punte, pianta con i cuscinetti (seduto). 8 pose: in piedi,
+  gambe larghe, passo, punte, piegato, ginocchio su, salto, seduto. Fogli in `output/lupo_gambe/`:
+  `01_piedi.png` (piedi in grande) e `02_gambe_tre_viste.png` (le pose davanti, di 3/4 e di profilo).

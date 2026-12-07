@@ -135,3 +135,72 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Fluttuazione (solo dati, video non ancora fatto): `fluttua(f, nome)` = chiavi sulle battute (sale 3 px in
   2 battute, scende in 2), ease in/out smoothstep come `alex_anim`, pixel interi, pose a due, ombra che si stringe.
 - Foglio: `python3 -m characters.npc` -> `output/npc/01_npc_sheet.png`. Test: `python3 -m tests.test_npc`.
+## LUPO V2 (mascotte 2D, richiesta dal titolare il 6/12)
+- Nome della mascotte: **Alex Donghi** (nome e cognome, deciso dal titolare il 7/12). Salvataggi: "Alex Donghi v1" (ramo `claude/epic-brahmagupta-7ho04f`) e "Alex Donghi v2" (ramo `claude/cool-brahmagupta-bnzylj`:
+  gerarchia a strati + viste da dietro, 7/12)
+  (lupo nudo: davanti, 3/4, profilo; zampe e testa di 3/4 sistemate; gambe e piedi messi da parte).
+- Il lupo resta in 2D (niente 3D): disegnato in codice, si lavora "parte per parte" (mani, braccia, gambe, testa, coda).
+- Scheda: `characters/LUPO_V2.md`. Disegno base `characters/base/lupo_base_v2.py`: NON si modifica, le parti nuove
+  si aggiungono da fuori. Gli scenari (porto, paesello) servono solo come riferimento o sfondo.
+- Regola delle parti: ogni parte ha più disegni (viste) con lo stesso perno; la rotazione ritocca solo l'angolo,
+  quando la parte gira davvero si cambia disegno (scambio di disegni).
+- È una ZAMPA, non una mano: niente pollice (deciso dal titolare). Proporzioni da peluche: zampa tonda e cicciotta
+  da ogni lato, polso più stretto; pieghe delle dita sempre dentro la sagoma.
+- Zampe davanti e di 3/4: `characters/lupo_mani.py` (`Arm`, `HANDS`, `paw_parts`, `POSES`, `POSES_34`, `draw_front`,
+  `draw_34`), test `python3 -m tests.test_mani`. Rollio della zampa: 0 dorso, 90 di lato, 180 palmo; di 3/4
+  (`new_arms(turn=45)`) la zampa vicina mostra più dorso, quella lontana più palmo.
+  Le specifiche vecchie `(a1, a2, "mitt")` passano al disegno base: pose vecchie identiche al pixel.
+- Zampe di profilo (90°): `draw_side(F, x, g, k, (vicino, lontano))`, pose `POSES_SIDE`. Corpo = profilo approvato
+  (`lupo_walk.frame` fermo, si sostituisce solo `Lw.arm`); il braccio gira nel piano dello schermo (a1 = 90 giù,
+  meno di 90 in avanti), braccio x0,88 e avambraccio x0,82; la zampa è la stessa girata di 90° (vicina dorso,
+  lontana palmo). Il saluto sta sotto il muso per non coprire la faccia.
+- Le stesse pose nelle tre viste: `VIEW_POSES`, foglio `output/lupo_mani/06_tre_viste.png` (`sheet_views`).
+- Di profilo i cuscinetti NON si vedono (deciso dal titolare): zampe aperte e lontane mostrano il dorso.
+- DA RICORDARE (titolare): quando faremo il movimento, aggiornare le braccia del giro (`lupo_turn.body_turn`)
+  con le zampe nuove (ora usa ancora le braccia vecchie).
+- 3/4: le gambe sono due pezzi uniti (la lontana dietro, più scura, a x 9,5), senza il taglio tra le due.
+- Gambe e piedi: `characters/lupo_gambe.py`, test `python3 -m tests.test_gambe`. Catena anca -> ginocchio -> caviglia
+  -> piede come le braccia: `Leg(knee=(avanti/fuori, su), ankle=(avanti/fuori, su), foot, fa, over)` = spostamenti
+  dalla posa in piedi (anca dal corpo, ginocchio e caviglia dal suolo); `knee=None` = cinematica inversa.
+  `drop` abbassa/alza il corpo (+ giù). Piedi `piatto`, `punta`, `pianta` (cuscinetti solo con la pianta verso chi
+  guarda, es. seduto); di profilo il piede ruota (`fa`, + punta giù) e sulle punte le dita restano piatte a terra.
+  `body_front`, `body_34`, `body_side` (profilo: sostituisce `Lw.leg` e, da seduto, `B.tail`); `Leg()` = in piedi =
+  disegni approvati identici al pixel. Pose `LEG_POSES` (in piedi, gambe larghe, passo, punte, piegato, ginocchio su,
+  salto, seduto) per le tre viste; fogli `output/lupo_gambe/01_piedi.png`, `02_gambe_tre_viste.png`.
+- Viste base: davanti 0°, 3/4 45°, profilo 90°.
+- Testa di 3/4 corretta (`characters/lupo_34.py`, costanti `EYE_NEAR`, `EYE_FAR`, `EAR_NEAR`, `EAR_FAR`): gli occhi
+  stanno davanti e scivolano verso il muso (lontano più stretto, sopracciglio tagliato sulla testa), le orecchie
+  stanno dietro gli occhi e scivolano verso la nuca (lontana dietro, scura, se ne vede il dorso). Sparito il
+  rettangolino chiaro sull'orecchio. `prima=True` ridisegna la versione vecchia (solo per il confronto).
+  Foglio `output/lupo_testa/01_testa_34.png`, test `python3 -m tests.test_testa34`.
+- Giro continuo (`lupo_turn.head_turn`): occhi, orecchie, muso, naso e bocca passano per TRE disegni approvati,
+  davanti (0°), 3/4 (45°, costanti di `lupo_34`) e profilo (90°), con `key3(th, v0, v45, v90)` (curva morbida
+  senza rimbalzi). A 45° il giro ha occhi e orecchie della testa di 3/4 (test in `tests.test_testa34`).
+- Gerarchia a strati (dal 7/12): tabella dei pezzi `characters/ALEX_PEZZI.md`, inventario automatico
+  `python3 -m characters.alex_inventario` (registra il lupo mentre si disegna: strato = ordine di pittura) ->
+  `output/alex/01_inventario_strati.png`. Gli strati si dipingono in ordine sulla STESSA tela (il contorno dipende
+  da cosa c'è sotto) e i giunti restano morbidi sui perni (`joins`).
+- Gerarchia fase 2: `characters/alex.py` (`GERARCHIA` pezzo -> genitore + perno, `STRATI` ordine di pittura,
+  `draw(F, x, g, k, "profilo"|"34", posa={pezzo: (dx, dy, gradi)})`). Pezzi fusi = "pelle unica": più pezzi con la
+  loro forma, dipinti in un solo strato (testa = cranio + guance + muso). Posa vuota identica al pixel:
+  `python3 -m tests.test_alex`. Foglio `output/alex/02_gerarchia.png`.
+- Viste da dietro (fase 3): `draw(..., "dietro")` (= `B.body_front(back=True)` con braccia nuove, identico al pixel),
+  `"34dietro"` (sagoma del 3/4 con la profondità rovesciata: muso dietro il cranio, coda davanti) e
+  `specchio=True` (coordinate ribaltate, non l'immagine: luce da sinistra). Coda davanti al corpo (titolare).
+  Foglio `output/alex/03_viste_dietro.png` (dietro 180, 3/4 da dietro 225, profilo altro lato 270).
+- Profilo (7/12, approvato): occhio alla radice del muso (`EYE_SIDE` in `characters/alex.py`), il muso sta davanti
+  e il dorso del naso passa sopra l'angolo dell'occhio; sopracciglio sull'arcata. `occhio_v1` = versione di prima.
+- 3/4 (7/12, approvato): stessa regola, occhi alla radice del muso (`EYE34`), il muso copre l'angolo dell'occhio
+  lontano, sopracciglia sull'arcata (`BROW34`). `occhio34_v1` = versione di prima.
+- Vista davanti a strati + coda a segmenti (fase 4, 7/12, approvato): `draw(..., "davanti")` identica al pixel al
+  lupo approvato; coda `coda -> coda2 -> coda3` in tutte le viste, sempre una sola sagoma. Foglio
+  `output/alex/06_davanti_e_coda.png`. Ora Alex ha 6 viste a strati (davanti, 3/4, profilo, dietro, 3/4 dietro, altro lato).
+- Animazione fase 1 "fermo ma vivo" (7/12, approvato): `characters/alex_anim.py` (pose chiave sulle battute, clip
+  `respiro`, `coda`, `orecchie` + ciglia, si sommano; pixel interi, pose a due). Video `output/alex/07_fermo_vivo.mp4`,
+  test `python3 -m tests.test_alex_anim`. Salvataggio "Alex Donghi v3".
+- Primo video di prova (7/12, salvato): `tools/alex_prova_porto.py <sfondo.npy>` -> `output/alex/08_prova_porto.mp4`
+  (porticciolo di giorno dal ramo dello stile v3, Alex cammina, si gira, saluta e parla con la voce del titolare
+  `audio/voice/alex/prova_voce.wav`, bocca a tempo col volume). Camminata nella gerarchia: `opzioni["passo"]`.
+- Carattere ed espressioni (7/12, approvato, salvataggio "Alex Donghi v4"): scheda `characters/ALEX_CARATTERE.md`;
+  `EXPR_ALEX` (`capisci`, `ma che fai`, `odio amo`, `sorriso vero`), bocca che parla in tutte le viste, denti da lupo
+  smussati, punto luce fisso negli occhi (test in `tests.test_alex`). Foglio `output/alex/09_espressioni_denti.png`.
