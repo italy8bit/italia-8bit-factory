@@ -92,3 +92,15 @@ corpo (suolo)
   a pixel interi; dithering fisso sullo schermo.
 - Posa vuota = lupo approvato identico al pixel (profilo e 3/4, tre scale: test).
 - Ancora da fare: vista davanti nella stessa gerarchia; coda a segmenti.
+
+## Viste da dietro (fase 3): `characters/alex.py`, foglio `output/alex/03_viste_dietro.png`
+- **Dietro (180)**: vista `"dietro"` = disegno base `B.body_front(back=True)` con le braccia nuove (identico al pixel,
+  test). Niente faccia né crema sulla pancia, niente unghie (si vedono i talloni), nodo del foulard sulla nuca,
+  **coda davanti** al corpo (scelta del titolare, 7/12). Pelle unica: busto + due gambe.
+- **3/4 da dietro (135, muso a destra; specchiato 225, muso a sinistra)**: vista `"34dietro"`. La sagoma del lupo è
+  simmetrica, quindi a 135 coincide con quella a 45 ma con la profondità rovesciata: vicino e lontano si scambiano
+  (vicino = destra), il muso sta DIETRO il cranio (ne spunta la punta col naso), si vede il dorso delle due orecchie,
+  la coda passa davanti, zampe dal dorso (niente cuscinetti), nodo sulla nuca.
+- **Profilo dall'altro lato (270)**: `draw(..., "profilo", specchio=True)`.
+- **Specchio**: `specchio=True` ribalta le COORDINATE attorno a x (non l'immagine): le forme si ridisegnano, quindi
+  luce (sempre da in alto a sinistra) e dithering restano giusti. Test: sagoma specchiata = sagoma ribaltata, al pixel.

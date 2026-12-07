@@ -55,4 +55,26 @@ for view, vi in (("profilo", 2), ("34", 1)):
     same = np.array_equal(np.roll(np.roll(ma, 1, 0), 2, 1), mb)
     check(f"{view}: spostamento senza rotazione = sagoma rigida a pixel interi", same)
 
+# 5) da dietro (180) = disegno base B.body_front(back=True) con le braccia nuove, identico al pixel
+from characters import lupo_mani as M
+for (x, g, k) in ((100, 250, 1.0), (93, 240, 1.2), (80, 200, 0.8)):
+    F1 = B.Fig(200, 260, P)
+    with M.new_arms():
+        B.body_front(F1, x, g, k, dict(B.TPOSE, arms=(M.RIPOSO, M.RIPOSO)), back=True)
+    F2 = B.Fig(200, 260, P)
+    A.draw(F2, x, g, k, "dietro")
+    n = int((F1.rgb != F2.rgb).any(axis=2).sum())
+    check(f"dietro k={k}: identico al disegno base da dietro", n == 0, f"{n} pixel diversi")
+
+# 6) specchio: la sagoma è esattamente quella ribaltata (si ridisegna, quindi la luce resta da sinistra)
+for view in ("profilo", "34", "34dietro", "dietro"):
+    F1 = B.Fig(200, 260, P)
+    A.draw(F1, 100, 250, 1.0, view)
+    F2 = B.Fig(200, 260, P)
+    A.draw(F2, 100, 250, 1.0, view, specchio=True)
+    a1 = F1.alpha[:, :200]
+    a2 = F2.alpha[:, ::-1]
+    n = int((a1 != a2).sum())
+    check(f"{view}: specchiato = sagoma ribaltata", n <= 0, f"{n} pixel diversi")
+
 print("TUTTO OK" if ok_all else "CI SONO ERRORI")

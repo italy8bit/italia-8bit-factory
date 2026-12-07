@@ -174,3 +174,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `draw(F, x, g, k, "profilo"|"34", posa={pezzo: (dx, dy, gradi)})`). Pezzi fusi = "pelle unica": più pezzi con la
   loro forma, dipinti in un solo strato (testa = cranio + guance + muso). Posa vuota identica al pixel:
   `python3 -m tests.test_alex`. Foglio `output/alex/02_gerarchia.png`.
+- Viste da dietro (fase 3): `draw(..., "dietro")` (= `B.body_front(back=True)` con braccia nuove, identico al pixel),
+  `"34dietro"` (sagoma del 3/4 con la profondità rovesciata: muso dietro il cranio, coda davanti) e
+  `specchio=True` (coordinate ribaltate, non l'immagine: luce da sinistra). Coda davanti al corpo (titolare).
+  Foglio `output/alex/03_viste_dietro.png` (dietro 180, 3/4 da dietro 225, profilo altro lato 270).
