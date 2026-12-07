@@ -135,13 +135,18 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - `draw(F, nome, x, g, k, vista="davanti"|"dietro", lid, talk, hover)`.
 - Volto vivo: `palpebra(f, nome)` (sequenza di Alex socchiuso-chiuso-chiuso-socchiuso, ognuno sfasato;
   gli anziani a volte due battiti), bocca `talk` 0 chiusa / 1 / 2 / 3 (con denti), `bocca_da_volume(v)`.
-- Fluttuazione: `fluttua(f, nome)` = chiavi sulle battute (sale 3 unità in 2 battute, scende in 2), ease in/out
+- Fluttuazione: `fluttua(f, nome)` = chiavi sulle battute (sale 3 unità in 1 battuta, scende in 1: velocità x2
+  approvata il 7/12), ease in/out
   smoothstep come `alex_anim`, pixel interi, pose a due, ombra che si stringe.
 - Foglio: `python3 -m characters.npc` -> `output/npc/01_npc_sheet.png`. Test: `python3 -m tests.test_npc`.
 - Prova di misure (7/12): `tools/npc_prova_vicolo.py <sfondo.npy>` -> `output/npc/03_prova_vicolo.mp4` (5 s, giorno,
   vicolo v3 `tools/v3/vicolo.js`, camera che scorre a 0,6 m/s; Alex cammina su z=0, NPC davanti alle case).
   Scala nel mondo: NPC adulto 1,45 m alla testa (`NPC_M`), bimbi circa 1,05 m; Alex `ALEX_K` (1,45 = circa 2 m con
   le orecchie). `--scala` -> `output/npc/04_scala_alex.png` (Alex a k 1,25 / 1,45 / 1,65 accanto agli NPC).
+- MISURE APPROVATE (titolare, 7/12, salvataggio "NPC v1"): Alex `ALEX_K = 1,45` (circa 2 m con le orecchie, un terzo
+  dello schermo); NPC adulto 1,45 m alla testa, bimbi circa 1,05 m, anziani circa 1,35 m (`NPC_M`). I 6 NPC sono approvati.
+- DA RICORDARE: quando il titolare consegna la "Bibbia" dello stile, ricordargli di aggiungere al prompt master
+  gli NPC (base `npc_base`, i 6 abitanti, misure e animazione).
 
 ## LUPO V2 (mascotte 2D, richiesta dal titolare il 6/12)
 - Nome della mascotte: **Alex Donghi** (nome e cognome, deciso dal titolare il 7/12). Salvataggi: "Alex Donghi v1" (ramo `claude/epic-brahmagupta-7ho04f`) e "Alex Donghi v2" (ramo `claude/cool-brahmagupta-bnzylj`:

@@ -417,9 +417,9 @@ def collo_e_testa(F, c, vesti=None):
 # ---------------------------------------------------------------------------
 FPS, BPM = 30, 120
 FPB = FPS * 60 // BPM            # 15 fotogrammi per battuta
-LOOP_FLUTTUA = 4                 # battute (2 s)
+LOOP_FLUTTUA = 2                 # battute (1 s): velocità x2 approvata dal titolare (7/12)
 # pose chiave (battuta, pixel verso l'alto): sale di 3 px in 2 battute, scende in 2. Ease in/out tra le chiavi.
-FLUTTUA = ((0, 0.0), (2, 3.0))
+FLUTTUA = ((0, 0.0), (1, 3.0))
 LOOP_CIGLIA = 8                  # battute (4 s): un battito per giro, sfasato per NPC con _fase(nome)
 CIGLIA_LID = (0.55, 1.0, 1.0, 0.55)   # come Alex: socchiuso, chiuso, chiuso, socchiuso (2 fotogrammi l'uno)
 
