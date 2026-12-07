@@ -1,3 +1,5 @@
+> Mascotte: **Alex Donghi**. Versione salvata: tag git `alex-donghi-v1`.
+
 # LUPO V2 (versione ufficiale della mascotte, da usare in tutte le pagine)
 
 "Lupo V2" = il **Lupo base v2** approvato dal titolare, con tutto quello che sa fare.
