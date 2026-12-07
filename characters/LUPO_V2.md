@@ -1,4 +1,4 @@
-> Mascotte: **Alex Donghi**. Versione salvata: tag git `alex-donghi-v1`.
+> Mascotte: **Alex Donghi**. Versione salvata: ramo `claude/epic-brahmagupta-7ho04f`, commit "Alex Donghi v1".
 
 # LUPO V2 (versione ufficiale della mascotte, da usare in tutte le pagine)
 
