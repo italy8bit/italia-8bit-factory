@@ -189,3 +189,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Animazione fase 1 "fermo ma vivo" (7/12, approvato): `characters/alex_anim.py` (pose chiave sulle battute, clip
   `respiro`, `coda`, `orecchie` + ciglia, si sommano; pixel interi, pose a due). Video `output/alex/07_fermo_vivo.mp4`,
   test `python3 -m tests.test_alex_anim`. Salvataggio "Alex Donghi v3".
+- Primo video di prova (7/12, salvato): `tools/alex_prova_porto.py <sfondo.npy>` -> `output/alex/08_prova_porto.mp4`
+  (porticciolo di giorno dal ramo dello stile v3, Alex cammina, si gira, saluta e parla con la voce del titolare
+  `audio/voice/alex/prova_voce.wav`, bocca a tempo col volume). Camminata nella gerarchia: `opzioni["passo"]`.

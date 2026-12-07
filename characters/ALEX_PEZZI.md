@@ -137,3 +137,14 @@ i movimenti (clip) si ripetono senza scatti e si sommano.
   (scatto dopo il battito), ciglia (`CIGLIA`: socchiuso, chiuso, chiuso, socchiuso; di profilo occhio chiuso nuovo).
 - Pixel art: spostamenti a pixel interi, ogni posa tenuta 2 fotogrammi. Loop di 8 battute (4 s) chiuso al pixel.
 - Video `output/alex/07_fermo_vivo.mp4` (davanti, 3/4, profilo). Test `python3 -m tests.test_alex_anim`.
+
+## Primo video di prova: Alex al porticciolo di giorno (7/12, prova)
+`tools/alex_prova_porto.py` -> `output/alex/08_prova_porto.mp4` (16 s, 360x640 ingrandito 3x).
+- Sfondo: porticciolo ligure di GIORNO dal foglio degli orari (motore 3D dello stile v3, ramo
+  `claude/4-sheets-lighting-scenarios-cbnsrd`, `tools/fogli_orari.spec_for("porto_largo", "giorno")`), fotogrammi in .npy.
+- Regia (carattere: boss di quartiere sornione): entra camminando di profilo da destra (`opzioni["passo"]` =
+  fase, ampiezza, anca: gambe della camminata approvata dentro la gerarchia; braccia opposte, cenno della testa),
+  rallenta e si ferma, si gira di 3/4 con un pixel di anticipo, saluta, parla con la voce del titolare
+  (`audio/voice/alex/prova_voce.wav`): zampa sul fianco, indica chi guarda, chiude con l'occhiolino.
+- Bocca a tempo: volume della voce per fotogramma -> chiusa / mezza / aperta (`talk` 0-2), testa su di 1 px sugli accenti.
+- Audio: voce + musica chiptune bassa + passi, fruscio del giro, pop del saluto.

@@ -336,8 +336,12 @@ def _gamba_profilo(near):
         nome = "gamba vicina" if near else "gamba lontana"
         hip = c.P(-1, -34) if near else c.P(3, -34)
         leg = o.get(nome)
+        passo = o.get("passo")                    # camminata: (fase 0..1, ampiezza, anca giù in px)
         with c.under(nome), _walk_globals(c):
-            if leg is None:
+            if passo is not None:
+                ph, amp, yo = passo
+                Lw.leg(F, (hip[0], hip[1] + yo), ph if near else ph + 0.5, near=near, amp=amp)
+            elif leg is None:
                 Lw.leg(F, hip, 0.0 if near else 0.5, near=near, amp=0.0)
             else:
                 G._side_leg(F, hip, c.k, c.g, near, leg)
