@@ -125,3 +125,13 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Fase 3: luoghi `colosseo` (anche `time: "notte"`), `milano`, `trecime` in `world/places/`; camera a chiavi con
   `world/lib/cam.js` (Catmull-Rom, focale in mm, lieve "a mano"); folle a blocchi e piccioni in `world/lib/people.js`.
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
+
+## NPC DEL MONDO (6 abitanti, 2.5D come Alex Donghi)
+- `characters/npc.py`: bimbo, bimba, uomo, donna, nonno, nonna. NIENTE ARTI: testa + busto "a goccia" che
+  fluttua sopra la sua ombra. Stessa pittura di Alex (forme gonfie, Bayer 4x4, contorno scuro, luce alto-sinistra).
+- `draw(F, nome, x, g, k, vista="davanti"|"dietro", lid, talk, hover)`.
+- Volto vivo: `palpebra(f, nome)` (sequenza di Alex socchiuso-chiuso-chiuso-socchiuso, ogni NPC sfasato;
+  i nonni a volte due battiti), bocca `talk` 0 chiusa / 1 / 2 / 3 (con denti), `bocca_da_volume(v)`.
+- Fluttuazione (solo dati, video non ancora fatto): `fluttua(f, nome)` = chiavi sulle battute (sale 3 px in
+  2 battute, scende in 2), ease in/out smoothstep come `alex_anim`, pixel interi, pose a due, ombra che si stringe.
+- Foglio: `python3 -m characters.npc` -> `output/npc/01_npc_sheet.png`. Test: `python3 -m tests.test_npc`.

@@ -51,3 +51,7 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
   `python3 -m tests.lookdev3d B` crea `output/lookdev_ABC.png` e `output/lookdev_B.mp4`.
 - Fase 3 (tre inquadrature di prova): fatta. `python3 -m tests.phase3` crea `output/shot_colosseo_tramonto.mp4`,
   `output/shot_milano_notte.mp4`, `output/shot_trecime_alba.mp4` e i fogli di contatto.
+
+## Nuovo: NPC del mondo
+Sei abitanti senza braccia e gambe (bimbo, bimba, uomo, donna, nonno, nonna) che fluttuano, sbattono le palpebre
+e muovono la bocca (3 aperture). Foglio fronte/retro: `python3 -m characters.npc` -> `output/npc/01_npc_sheet.png`.
