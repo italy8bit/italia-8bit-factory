@@ -97,24 +97,19 @@ class Overlay3D:
             lay = fr.copy()
             u = (t - S["t0"]) / 0.2
             y = S.get("y", 70) + int(round((1 - D.ease_out_back(min(u, 1.0))) * -24)) if u < 1 else S.get("y", 70)
-            if S.get("kind") == "intro":          # "IN 3 STEPS": il 3 grande e giallo
-                parts = [("IN ", D.CREAM, 2), (S["num"], D.GOLD_L, 4), (" STEPS", D.CREAM, 2)]
-                ws = [F.measure(a, "serif", sc) for a, _, sc in parts]
-                x = (W - sum(ws)) // 2
-                for (a, col, sc), w in zip(parts, ws):
-                    yy = y + (0 if sc == 4 else 10)
-                    D.text(lay, x + 2, yy + 2, a, RED_SH, "serif", sc, outline=None, shadow=False)
-                    D.text(lay, x, yy, a, col, "serif", sc, outline=D.INK, shadow=False)
-                    x += w
-            else:                                  # "1 INGREDIENTS"
-                txt = S["text"]
-                wn = F.measure(S["num"], "serif", 4)
-                wt = F.measure(txt, "sans", 2)
-                x = (W - (wn + 8 + wt)) // 2
-                D.text(lay, x + 2, y + 2, S["num"], RED_SH, "serif", 4, outline=None, shadow=False)
-                D.text(lay, x, y, S["num"], D.GOLD_L, "serif", 4, outline=D.INK, shadow=False)
-                D.text(lay, x + wn + 8 + 2, y + 12, txt, RED_SH, "sans", 2, outline=None, shadow=False)
-                D.text(lay, x + wn + 8, y + 10, txt, D.CREAM, "sans", 2, outline=D.INK, shadow=False)
+            if S.get("kind") == "intro":          # In / 3 / steps: tre righe centrate, il 3 grande e giallo
+                rows = [("IN", D.CREAM, 2, 0), (S["num"], D.GOLD_L, 4, 28), ("STEPS", D.CREAM, 2, 76)]
+                for a, col, sc, dy in rows:
+                    x = (W - F.measure(a, "serif", sc)) // 2
+                    D.text(lay, x + 2, y + dy + 2, a, RED_SH, "serif", sc, outline=None, shadow=False)
+                    D.text(lay, x, y + dy, a, col, "serif", sc, outline=D.INK, shadow=False)
+            else:                                  # "1 INGREDIENTS": una riga sola, stessa dimensione e linea di base
+                num, txt = S["num"], S["text"]
+                wn = F.measure(num, "sans", 2)
+                x = (W - (wn + 8 + F.measure(txt, "sans", 2))) // 2
+                for a, col, xx in ((num, D.GOLD_L, x), (txt, D.CREAM, x + wn + 8)):
+                    D.text(lay, xx + 1, y + 1, a, RED_SH, "sans", 2, outline=None, shadow=False)
+                    D.text(lay, xx, y, a, col, "sans", 2, outline=D.INK, shadow=False)
             out = min(1.0, (S["t1"] - t) / 0.25)
             _composite(fr, lay, out)
 

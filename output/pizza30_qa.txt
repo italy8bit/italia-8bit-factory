@@ -12,7 +12,7 @@ VISIVO
   [PASS] Formato 1080x1920 9:16, 30 fps, H.264 yuv420p  — 1080x1920 30 fps h264 yuv420p
   [PASS] +faststart (moov all'inizio)
   [PASS] Nessun fotogramma nero / niente cartello finale  — luminosità minima 56
-  [PASS] Nessuno stacco brusco (transizioni continue)  — variazione media massima tra fotogrammi 34.7 (soglia 40)
+  [PASS] Nessuno stacco brusco (transizioni continue)  — variazione media massima tra fotogrammi 35.8 (soglia 40)
   [PASS] Pizza al centro per tutta la scena 3 (11-25 s)  — scostamento massimo 0 px nativi dal centro (180, 320)
   [PASS] Switch 2D/3D secondo reference/switch_2d_3d.md  — 4 switch: innesco -> switch 0,5 s -> tenuta -> ritorno
   [PASS] Zone sicure: sottotitoli nel 20% basso, nessun testo nel 15% alto salvo il titolo  — sottotitoli y 525-555, firma y 620, titolo y 112-250
@@ -26,7 +26,7 @@ AUDIO
 
 LOOP
   [PASS] Primo e ultimo fotogramma coincidono (t=0 contro t=30,0)  — 0 pixel (scena), 0 (con grafica)
-  [PASS] Movimento continuo all'aggancio  — ultimo passo 8.76, mediana 7.74
+  [PASS] Movimento continuo all'aggancio  — ultimo passo 8.95, mediana 7.67
   [PASS] Nessun titolo o grafica nuova sul fotogramma finale
 
 LOOP PASS
