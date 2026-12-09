@@ -17,7 +17,7 @@ Costantinopoli → Venezia → Borgo del Nord**. Il cielo va da giorno a notte. 
 ## Cartelli
 | # | Tempo | Testo a schermo | Cosa si vede | HUD / banner |
 |---|---|---|---|---|
-| 1 | 0-2,5 | In mezzo Nord Italia i regali **non** li porta Babbo Natale... | Borgo innevato di notte, Babbo Natale chibi resta fermo, perplesso | BORGO DEL NORD · OGGI |
+| 1 | 0-2,5 | In tante città del Nord i regali **non** li porta Babbo Natale... | Borgo innevato di notte, Babbo Natale chibi resta fermo, perplesso | BORGO DEL NORD · OGGI |
 | 2 | 2,5-5 | ...li porta **lei**. E se la spii, ti butta la **cenere negli occhi**. | Lucia entra camminando, il bambino spia dalla finestra: soffio di cenere, crolla addormentato | |
 | 3 | 5-7,5 | Lei è **Santa Lucia**: una ragazza siciliana di **1700 anni fa**. | ◄◄ REWIND, scorre a Siracusa di giorno, lei si ferma: aureola | SIRACUSA · 304 |
 | 4 | 7,5-10 | Il suo nome viene da **LUX**, luce. È la santa degli **occhi**... | Lucia alza il piattino | |
