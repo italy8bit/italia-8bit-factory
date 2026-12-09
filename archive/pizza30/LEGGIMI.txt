@@ -1,0 +1,4 @@
+ARCHIVIO: pizza30 "HOW TO MAKE REAL ITALIAN PIZZA" (video ufficiale n.1, 30 s, 9:16, loop perfetto)
+- pizza30_final.mp4: video finale (copia leggera, H.264 CRF 26, stesso audio)
+- pizza30.json: dati del video (rigenera l'originale con: python3 render.py videos/pizza30.json)
+- pizza30_caption.txt, pizza30_qa.txt (CONSEGNABILE), contatto e storyboard
