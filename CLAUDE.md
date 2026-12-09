@@ -93,9 +93,6 @@ Il sottotitolo della scena 1 parte dalla battuta 1 e quello della 7 finisce prim
 python3 -m engine.envcheck            # controllo ambiente
 python3 render.py videos/test_card.json
 python3 render.py videos/test_layers.json   # prova camera e parallasse
-python3 render.py videos/pizza_scena1.json  # scena 1 pizza (riferimento)
-python3 render.py videos/pizza_margherita.json   # video completo (40 s, 7 scene)
-python3 -m tests.checklist videos/pizza_margherita.json   # checklist di qualità (sezione 7)
 python3 render.py videos/test_gfx.json      # prova di tutti i componenti grafici
 python3 -m tests.test_jitter pizza_hook test_layers   # test pixel stabili
 ```
