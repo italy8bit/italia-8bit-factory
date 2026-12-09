@@ -195,3 +195,5 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Carattere ed espressioni (7/12, approvato, salvataggio "Alex Donghi v4"): scheda `characters/ALEX_CARATTERE.md`;
   `EXPR_ALEX` (`capisci`, `ma che fai`, `odio amo`, `sorriso vero`), bocca che parla in tutte le viste, denti da lupo
   smussati, punto luce fisso negli occhi (test in `tests.test_alex`). Foglio `output/alex/09_espressioni_denti.png`.
+- **Scheda per la Bibbia ufficiale**: `docs/ALEX_BIBBIA.md` (chi è, aspetto, viste, gerarchia, faccia, animazioni,
+  misure, reference, asset, DA FARE: voce, vestiti, luce di scena) con il testo da incollare nel prompt master.
