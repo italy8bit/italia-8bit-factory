@@ -78,6 +78,7 @@ def render(video_path: str | Path, proof: bool = False, out_dir: Path = Path("ou
 
     anc = get_anchors(spec, times + [dur])
     print(f"  ancoraggi: {time.time() - started:.1f}s")
+    (out_dir / f"{name}_anchors.json").write_text(json.dumps(anc[:n]))
     wav = out_dir / "tmp" / f"{name}.wav"
     song = SONGS[video.get("music", {}).get("song", "pizza30")]
     _, rms, peak, aac = song.render(video, wav)

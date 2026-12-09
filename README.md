@@ -58,4 +58,5 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 - Prova (15 fps, circa 1 minuto): `python3 render.py videos/pizza30.json --proof`
   -> `output/pizza30_proof.mp4`, `output/pizza30_proof_contact.png` (un fotogramma ogni 0,5 s),
   `output/pizza30_storyboard.png`.
-- Completo (30 fps), solo dopo l'approvazione: `python3 render.py videos/pizza30.json`.
+- Completo (30 fps, circa 2 minuti), solo dopo l'approvazione: `python3 render.py videos/pizza30.json`
+  -> `output/pizza30.mp4`. Controllo qualità: `python3 -m engine.qa videos/pizza30.json` -> `output/pizza30_qa.txt`.

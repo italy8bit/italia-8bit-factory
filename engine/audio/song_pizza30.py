@@ -177,9 +177,10 @@ def chime(f=1760.0, d=0.5):
     return s * env(len(s), 0.001, d * 0.9, 0.0, 0.02)
 
 
-def kitchen_fx(L: Loop, anim: dict, switches: list, title_t: float) -> None:
-    L.add(plop(0.3, 160, 50), title_t, 0.5)                                   # impatto del titolo
-    L.add(chime(1318.5, 0.6), title_t + 0.05, 0.10, 0.4)
+def kitchen_fx(L: Loop, anim: dict, switches: list, title_t: float, title_slam: float) -> None:
+    L.add(swish(0.25, 2), title_t, 0.25)                                       # le prime righe cadono
+    L.add(plop(0.3, 160, 50), title_slam, 0.5)                                 # PIZZA si schianta (sulla battuta)
+    L.add(chime(1318.5, 0.6), title_slam + 0.05, 0.10, 0.4)
     for k, tl in (anim.get("drop") or {}).items():
         L.add(plop(), tl, 0.32, -0.3 if k in ("sauce", "basil") else 0.3)
     c0, c1 = anim.get("clear", [10.25, 10.95])
@@ -219,8 +220,10 @@ def render(video: dict, path) -> tuple[np.ndarray, float, float, float]:
     L = music(video.get("music", {}).get("seed", SEED))
     mus = L.buf.copy()
     F = Loop(DUR)
-    title_t = (video.get("graphics", {}).get("title") or {}).get("t0", 1.0)
-    kitchen_fx(F, video.get("anim", {}), video.get("switches", []), title_t)
+    T = video.get("graphics", {}).get("title") or {}
+    title_t = T.get("t0", 1.0)
+    title_slam = title_t + T.get("delays", [0, 0, 0.35])[2]
+    kitchen_fx(F, video.get("anim", {}), video.get("switches", []), title_t, title_slam)
     out = mus * 0.9 + F.buf
     out = band_limit(out, 11000)
     rms_target = 10 ** (-15 / 20)

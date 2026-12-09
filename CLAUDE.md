@@ -140,4 +140,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - `engine/audio/song_pizza30.py`: brano originale (seme 3001) in buffer circolare: il loop audio non ha stacchi.
 - Contorni del post: per questo luogo `edgeLap 1` (seconda differenza della profondità, niente contorni sui piani).
 - Sprite con dissolvenza a dither: `depthWrite: false`, altrimenti il post li riempie di contorno scuro.
+- Titolo d'aggancio (hook): parte a 0,3 s, righe che scivolano dai lati, PIZZA esplode a 1,0 s sulla battuta
+  (`graphics.title.delays`); camera: push-in rapido 0-1,0 s, rotazione dall'alto 3,4-4,4 s.
+- Nella scena 3 il punto di mira della camera è la superficie della pizza (y 0,03): pizza ferma al centro anche in 3D.
+- `engine/qa.py`: `python3 -m engine.qa videos/pizza30.json` -> `output/pizza30_qa.txt` (PASS/FAIL, LOOP PASS,
+  CONSEGNABILE). Usa `output/<nome>_report.json` e `_anchors.json` scritti dal render.
 - Flusso: storyboard + prova -> approvazione del proprietario -> render completo -> QA -> CONSEGNABILE.

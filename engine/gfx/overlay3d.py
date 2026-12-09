@@ -53,27 +53,32 @@ class Overlay3D:
         H, W = fr.shape[:2]
         lay = fr.copy()
         y = T.get("y", 110)
-        specs = [(T["lines"][0], 2, D.CREAM, 0.0), (T["lines"][1], 2, D.CREAM, 0.15), (T["lines"][2], 5, D.GOLD_L, 0.35)]
+        dl = T.get("delays", [0.0, 0.15, 0.35])
+        specs = [(T["lines"][0], 2, D.CREAM, dl[0]), (T["lines"][1], 2, D.CREAM, dl[1]), (T["lines"][2], 5, D.GOLD_L, dl[2])]
         shake = 0
-        tp = t - T["t0"] - 0.35
-        if 0 <= tp < 0.2:
-            shake = int(round(3 * math.sin(tp * 70) * (1 - tp / 0.2)))
+        tp = t - T["t0"] - T.get("delays", [0, 0, 0.35])[2]      # scossa quando PIZZA esplode
+        if 0 <= tp < 0.25:
+            shake = int(round(4 * math.sin(tp * 70) * (1 - tp / 0.25)))
         for text, sc, col, dt in specs:
             u = (t - T["t0"] - dt) / 0.22
             if u <= 0:
                 y += 14 * sc + 6
                 continue
-            drop = int(round((1 - D.ease_out_back(u)) * -40)) if u < 1 else 0
-            yy = y + drop + (shake if sc == 5 else 0)
+            # righe piccole: scivolano dai lati (alternate); PIZZA: esplode sul posto con lampo bianco e scossa
+            side = -1 if text == T["lines"][0] else 1
+            dx = int(round((1 - D.ease_out_back(u)) * side * W)) if (u < 1 and sc != 5) else 0
+            yy = y + (shake if sc == 5 else 0)
+            cx = W // 2 + dx
             if sc == 5:
-                D.text(lay, W // 2 + 3, yy + 4, text, RED_SH, "serif", sc, outline=D.INK, shadow=False, align="center")
-                D.text(lay, W // 2, yy, text, col, "serif", sc, outline=D.INK, shadow=False, align="center")
-                # riflesso: riga chiara in alto sulle lettere grandi
-                m = np.any(lay[yy + 4:yy + 9] == np.array(col), axis=-1)
-                lay[yy + 4:yy + 9][m] = np.array(D.WHITE)
+                flash = u < 0.3
+                D.text(lay, cx + 3, yy + 4, text, RED_SH, "serif", sc, outline=D.INK, shadow=False, align="center")
+                D.text(lay, cx, yy, text, D.WHITE if flash else col, "serif", sc, outline=D.INK, shadow=False, align="center")
+                if not flash:                              # riflesso: riga chiara in alto sulle lettere grandi
+                    m = np.any(lay[yy + 4:yy + 9] == np.array(col), axis=-1)
+                    lay[yy + 4:yy + 9][m] = np.array(D.WHITE)
             else:
-                D.text(lay, W // 2 + 2, yy + 2, text, RED_SH, "serif", sc, outline=None, shadow=False, align="center")
-                D.text(lay, W // 2, yy, text, col, "serif", sc, outline=D.INK, shadow=False, align="center")
+                D.text(lay, cx + 2, yy + 2, text, RED_SH, "serif", sc, outline=None, shadow=False, align="center")
+                D.text(lay, cx, yy, text, col, "serif", sc, outline=D.INK, shadow=False, align="center")
             y += 14 * sc + 6
         out = 1 - (t - (T["t1"] - 0.35)) / 0.35 if t > T["t1"] - 0.35 else 1.0
         if out < 1:                                    # si sfalda: dither che sale

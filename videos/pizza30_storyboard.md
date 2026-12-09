@@ -8,8 +8,8 @@ Niente lupo, niente persone o mani, niente voce. Testi solo in inglese.
 ## 1. Storyboard e tempi (fotogrammi a 30 fps)
 | # | Tempo | Fotogrammi | Cosa si vede | Camera |
 |---|---|---|---|---|
-| S1 | 0,00-5,00 | 0-149 | Cucina: muro di intonaco cotto, finestra con sole e scuri verdi, credenza azzurra con maiolica e rame, tavolo di legno con tovaglia a quadretti, tagliere con un cerchio di farina. Fasci di luce e pulviscolo. | push-in 0-3,4, poi rotazione fino alla vista zenitale (5,0) |
-| | 1,00-3,90 | 30-116 | TITOLO d'impatto: HOW TO MAKE / REAL ITALIAN / **PIZZA** (le righe cadono a tempo, PIZZA scuote), poi si sfalda a dither | |
+| S1 | 0,00-5,00 | 0-149 | Cucina: muro di intonaco cotto, finestra con sole e scuri verdi, credenza azzurra con maiolica e rame, tavolo di legno con tovaglia a quadretti, tagliere con un cerchio di farina. Fasci di luce e pulviscolo. | HOOK: push-in rapido 0-1,0, deriva lenta 1,0-3,4, rotazione secca in vista zenitale 3,4-4,4 |
+| | 0,30-3,50 | 9-104 | TITOLO d'impatto: HOW TO MAKE (da sinistra, 0,30) / REAL ITALIAN (da destra, 0,45) / **PIZZA** esplode con lampo bianco e scossa a 1,00 (sulla battuta, colpo di grancassa), poi si sfalda a dither 3,15-3,50 | |
 | S2 | 5,00-11,00 | 150-329 | Vista dall'alto: gli ingredienti cadono dall'alto con ombra e si posano, ognuno con la sua etichetta | 2D piatto |
 | | 5,00 / 6,00 / 7,00 / 8,00 / 8,50 | 150 / 180 / 210 / 240 / 255 | atterrano: impasto, salsa, mozzarella, basilico, grana | |
 | | 8,50-10,25 | 255-307 | **SWITCH 1**: inclinazione in 3D, tenuta eroe con scintille, ritorno al 2D | orbita |
@@ -31,8 +31,8 @@ Ogni scena e ogni switch cade su una battuta (120 BPM: 1 battuta = 0,5 s = 15 fo
 atterraggi che cadono sui mezzi tempi.
 
 ## 3. Movimenti di camera (camera a orbita, chiavi in `pizza30.json`)
-1. 0,0-3,4 push-in d'ambiente (dist 2,45 -> 1,95 m, 28 -> 30 mm).
-2. 3,4-5,0 rotazione in vista zenitale vera (pitch 26 -> 90°, focale 120 mm).
+1. 0,0-1,0 push-in rapido d'aggancio (dist 2,45 -> 1,72 m, 28 -> 30 mm), poi deriva lenta fino a 3,4.
+2. 3,4-4,4 rotazione secca in vista zenitale vera (pitch 30 -> 90°, focale 120 mm).
 3. 8,5-10,25 switch 1 (orbita 3D sugli ingredienti e ritorno).
 4. 10,25-11,2 lieve avvicinamento al centro (altezza visibile 1,6 -> 1,0 m).
 5. 13,6-15,0 switch 2 (salsa).
@@ -65,7 +65,7 @@ Entrata a macchina da scrivere con lampo bianco, uscita a dither prima che inizi
 ## 6. Sottotitoli (inglese)
 | Testo | Da | A |
 |---|---|---|
-| HOW TO MAKE REAL ITALIAN PIZZA (titolo) | 1,00 | 3,90 |
+| HOW TO MAKE REAL ITALIAN PIZZA (titolo) | 0,30 | 3,50 |
 | SPREAD THE TOMATO SAUCE | 12,00 | 14,90 |
 | ADD FRESH MOZZARELLA | 15,00 | 16,95 |
 | BAKE UNTIL GOLDEN | 17,50 | 21,85 |
@@ -95,7 +95,7 @@ Loop audio: buffer circolare (le code finiscono all'inizio), niente dissolvenze.
 ## 9. Piano del loop (primo = ultimo)
 - La camera all'istante 30,0 è identica a quella dell'istante 0,0 (stessa chiave) con velocità zero a entrambi i capi.
 - Tagliere con cerchio di farina, tovaglia, bicchieri, luce: identici. Pulviscolo con periodo 30 s.
-- Nessun titolo né sottotitolo all'inizio e alla fine (il titolo parte a 1,0, l'ultimo sottotitolo finisce a 27,7).
+- Nessun titolo né sottotitolo all'inizio e alla fine (il titolo parte a 0,3, l'ultimo sottotitolo finisce a 27,7).
 - Controllo automatico: fotogramma a t = 30,0 contro t = 0,0 -> deve essere **0 pixel diversi**.
 
 ## 10. Prova
