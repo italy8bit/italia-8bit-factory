@@ -136,11 +136,15 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Stile ispirato a sprite chibi 8-bit generici: mai copiare personaggi esistenti.
 - Vista di profilo (muso a destra): `compose_side(char, step 0-3, arm, face)`, camminata a 4 pose (`WALK`),
   braccio vicino `avanti`/`giu`/`indietro`/`indica`; il personaggio aggiunge i pezzi in `char["profilo"]`.
-- Video Santa Lucia in 3D (scelto il 9/12): mondo V3 360x640, Lucia sprite chibi **3x** disegnato sopra nel punto
+- Video Santa Lucia in 3D (scelto il 9/12): mondo V3 360x640, Lucia sprite chibi **2x** (circa 17% della larghezza; 3x e' troppo grande, deciso il 9/12) disegnato sopra nel punto
   `anchors()["piedi"]` del luogo. Luogo `world/places/venezia.js` (stazione, fondamenta, canale, ponte, gondola;
   `spec.lucia = [{t, x}]`). Vista "2D" = camera di lato sul canale (pitch 3, mm 90, dist 75); switch 3D = pitch 14,
   yaw -30, mm 36. Prova: `python3 -m tools.santa_lucia_3d` -> `output/santa_lucia/prova3d_*.png`.
   Testo dei cartelli in italiano, cartello a 2x in basso (y 522).
+- Prova animata Venezia (6 s): `python3 -m tools.santa_lucia_venezia_anim` -> `output/santa_lucia/prova_venezia.mp4`
+  (+ `_contact.png`, `_frame.png`). Cammina di profilo -> si ferma e si gira (3,15 s) -> switch 3D 3,35-3,70 s ->
+  tenuta eroe con scintille, cambio cartello a dither, anno 1204->1861. Gondola con gondoliere (parte a x -14, 3 m/s:
+  davanti a Lucia, non le passa sotto), pensilina alla stazione, riflessi che tremolano. Stabilizzatore spento nello switch.
 ## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
 - Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).
 - `world/lib/orbitcam.js`: camera a orbita a chiavi `{t, target, dist, pitch, yaw, mm}` (Hermite monotona,

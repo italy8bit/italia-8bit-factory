@@ -55,6 +55,8 @@ export async function create(spec, { THREE, W, H }) {
   for (const y of [7.2, 9.6, 12.0]) box(66, 0.45, 3.2, plaster, 0, base + y, z0 + 1.2);    // pensiline a sbalzo
   for (let i = 0; i < 20; i++) box(2.0, 1.4, 0.3, dark, -28.5 + i * 3.0, base + 10.8, z0 + 0.05);  // finestre alte
   box(66, 0.8, 19, color('#b8a890'), 0, base + 13.2, z0 - 9);              // tetto piatto
+  box(30, 0.5, 5.5, plaster, 0, base + 6.9, z0 + 2.6);                    // pensilina dell'ingresso
+  for (const x of [-14, -7, 0, 7, 14]) box(0.4, 6.6, 0.4, color('#8a7c70'), x, base + 3.4, z0 + 5.0);
   for (const sx of [-1, 1]) {                                              // ali più basse
     box(16, 8, 14, plaster, sx * 40, base + 4, z0 - 7);
     for (let i = 0; i < 3; i++) box(2.6, 4, 0.3, lit, sx * (34 + i * 5), base + 3, z0 + 0.05);
@@ -104,12 +106,16 @@ export async function create(spec, { THREE, W, H }) {
   bridge.rotation.y = -Math.PI / 2; bridge.position.set(48, 0, 3); scene.add(bridge);
 
   // ---- riflessi delle vetrate nell'acqua (strisce piatte, a pixel)
-  const refl = new THREE.MeshBasicMaterial({ color: new THREE.Color('#e8a050') });
-  for (let i = 0; i < 14; i++) for (let k = 0; k < 6; k++) {
-    if (hash(i, k, 9) < 0.35) continue;
-    const r = new THREE.Mesh(new THREE.PlaneGeometry(2.6 - k * 0.3, 0.35), refl);
-    r.rotation.x = -Math.PI / 2; r.position.set(-29.25 + i * 4.5 + (k % 2) * 0.6, 0.02, 4.5 + k * 1.6);
-    r.userData.noNormals = true; scene.add(r);
+  const refl = [new THREE.MeshBasicMaterial({ color: new THREE.Color('#e8a050') }),
+                new THREE.MeshBasicMaterial({ color: new THREE.Color('#fde680') })];
+  const ripples = [];
+  for (let i = 0; i < 16; i++) for (let k = 0; k < 7; k++) {
+    if (hash(i, k, 9) < 0.3) continue;
+    const len = (0.6 + 1.6 * hash(i, k, 4)) * (1 - k * 0.08);
+    const r = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.3), refl[hash(i, k, 5) > 0.75 ? 1 : 0]);
+    const x = -33.75 + i * 4.5 + (hash(i, k, 6) - 0.5) * 2.4;
+    r.rotation.x = -Math.PI / 2; r.position.set(x, 0.02, 4.2 + k * 1.3 + hash(i, k, 7) * 0.5);
+    r.userData.noNormals = true; r.userData.x0 = x; r.userData.id = [i, k]; scene.add(r); ripples.push(r);
   }
 
   // ---- lampioni lungo la fondamenta
@@ -121,7 +127,7 @@ export async function create(spec, { THREE, W, H }) {
   }
 
   // ---- gondola e paline
-  const gon = new THREE.Group(); gon.position.set(9, 0.15, 13); scene.add(gon);
+  const gon = new THREE.Group(); gon.position.set(-14, 0.15, 4.8); scene.add(gon);
   const hull = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 10, 8, 1), color('#1a1420'));
   hull.rotation.z = Math.PI / 2; hull.scale.set(1, 1, 0.6); gon.add(hull);
   for (const s of [-1, 1]) {
@@ -130,6 +136,14 @@ export async function create(spec, { THREE, W, H }) {
   }
   const ferro = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.4, 0.5), color('#e8e0d0')); ferro.position.set(6.9, 1.7, 0); gon.add(ferro);
   const seat = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.4, 0.9), color('#a02030')); seat.position.set(0, 0.6, 0); gon.add(seat);
+  const gb = (w, h, d, c, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), color(c)); o.position.set(x, y, z); gon.add(o); return o; };
+  gb(0.5, 1.0, 0.4, '#1a1420', -3.8, 1.2, 0);                                // gondoliere: gambe
+  for (let k = 0; k < 4; k++) gb(0.62, 0.2, 0.5, k % 2 ? '#c42a2a' : '#f4f0e8', -3.8, 1.8 + k * 0.2, 0);  // maglia a righe
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), color('#e8a878')); head.position.set(-3.8, 2.85, 0); gon.add(head);
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.06, 12), color('#e8d090')); brim.position.set(-3.8, 3.05, 0); gon.add(brim);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.22, 12), color('#e8d090')); crown.position.set(-3.8, 3.18, 0); gon.add(crown);
+  gb(0.62, 0.05, 0.32, '#c42a2a', -3.8, 3.12, 0);                             // nastro del cappello
+  const oar = gb(0.1, 4.2, 0.1, '#c89a5a', -3.2, 1.6, 0.6); oar.rotation.z = -0.5; oar.rotation.x = 0.3;
   for (const [x, z] of [[-14, 6], [-12.5, 6.4], [22, 5.5]]) {
     box(0.35, 4, 0.35, color('#e8e0d0'), x, 1.6, z);
     box(0.4, 0.6, 0.4, color('#2a4a9a'), x, 3.0, z);
@@ -168,6 +182,14 @@ export async function create(spec, { THREE, W, H }) {
       shadow.position.set(lx, QUAY + 0.02, 0);
       applyOrbit(camera, track(t));
       sea.material.map.offset.x = t * 0.02;
+      gon.position.set(-14 + 3.0 * t, 0.15 + 0.06 * Math.sin(t * 2.4), 4.8);
+      gon.rotation.z = 0.015 * Math.sin(t * 2.4 + 1);
+      const step = Math.floor(t * 5);                                       // riflessi: tremolano 5 volte al secondo
+      for (const r of ripples) {
+        const [i, k] = r.userData.id;
+        r.visible = hash(i * 7 + step, k, 3) > 0.25;
+        r.position.x = r.userData.x0 + Math.round((hash(i, k + step, 8) - 0.5) * 2) * 0.3;
+      }
     },
     anchors() {
       const out = {};

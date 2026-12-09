@@ -47,6 +47,7 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 
 ## Personaggi speciali (chibi 8-bit)
 - `python3 -m characters.chibi` -> `output/personaggi/santa_lucia_foglio.png` (manichino + pose di Santa Lucia)
+- Prova animata Venezia 2D->3D: `python3 -m tools.santa_lucia_venezia_anim` -> `output/santa_lucia/prova_venezia.mp4`
 - Video Santa Lucia: `docs/santa_lucia/info.md` (info verificate), `docs/santa_lucia/sceneggiatura.md`
 ## Video ufficiale: How to make real Italian pizza (30 s, 3D + switch 2D/3D)
 - Storyboard completo: `videos/pizza30_storyboard.md`; montaggio come dati: `videos/pizza30.json`.
