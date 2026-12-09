@@ -51,3 +51,7 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
   `python3 -m tests.lookdev3d B` crea `output/lookdev_ABC.png` e `output/lookdev_B.mp4`.
 - Fase 3 (tre inquadrature di prova): fatta. `python3 -m tests.phase3` crea `output/shot_colosseo_tramonto.mp4`,
   `output/shot_milano_notte.mp4`, `output/shot_trecime_alba.mp4` e i fogli di contatto.
+
+## Personaggi speciali (chibi 8-bit)
+- `python3 -m characters.chibi` -> `output/personaggi/santa_lucia_foglio.png` (manichino + pose di Santa Lucia)
+- `python3 -m tools.lucia_prova` -> `output/personaggi/santa_lucia_prova.mp4` (8 s di prova)

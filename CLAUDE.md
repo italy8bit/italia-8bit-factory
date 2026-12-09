@@ -125,3 +125,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Fase 3: luoghi `colosseo` (anche `time: "notte"`), `milano`, `trecime` in `world/places/`; camera a chiavi con
   `world/lib/cam.js` (Catmull-Rom, focale in mm, lieve "a mano"); folle a blocchi e piccioni in `world/lib/people.js`.
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
+
+## PERSONAGGI SPECIALI CHIBI 8-BIT (Santa Lucia e futuri: Babbo Natale, Befana, Dante...)
+- `characters/chibi.py`: stampo chibi (testa grande, braccia e gambe, gambe larghe, contorno nero 1 px per pezzo,
+  ombra automatica di 1 px a destra e in basso). Sprite 48x40 pixel, mappe di lettere = colori della palette.
+- Manichino uguale per tutti (testa, busto, gambe, braccia in pose `fianco`, `su`, `lancio`, `incrociate`;
+  il braccio sinistro e' lo specchio del destro) + facce (`calma`, `occhi_chiusi`, `furba`).
+- Personaggio = palette + pezzi negli slot `dietro`, `sopra_gambe`, `sopra_busto`, `capelli`, `copricapo`, `oggetto`.
+- Santa Lucia: veste bianca, mantello rosso, capelli lunghi scuri, aureola; piattino con gli occhi in mano;
+  pose `arrivo`, `potere`, `furba`, variante `candele` (corona svedese).
+- Foglio: `python3 -m characters.chibi`; prova animata: `python3 -m tools.lucia_prova` (sprite 3x nella griglia nativa).
+- Stile ispirato a sprite chibi 8-bit generici: mai copiare personaggi esistenti.
