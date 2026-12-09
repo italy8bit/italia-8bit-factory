@@ -434,6 +434,219 @@ MANICHINO = {"nome": "Manichino", "pal": {}}
 
 
 # ---------------------------------------------------------------------------
+# VISTA DI PROFILO (muso a destra) e CAMMINATA a 4 pose
+# Stesse regole della vista davanti: pezzi a lettere, contorno per pezzo, ombra automatica.
+# Lettere maiuscole scritte a mano (P, B, C) = pezzi lontani, piu' scuri.
+# ---------------------------------------------------------------------------
+HEAD_SIDE = g("""
+....ssssss.....
+..ssssssssss...
+.ssssssssssss..
+ssssssssssssss.
+ssssssssssssss.
+sssssssssssssss
+ssssssssssssss.
+ssssssssssssss.
+.sssssssssssss.
+.ssssssssssss..
+..ssssssssss...
+....ssssss.....
+""")
+HEAD_SIDE_XY = (17, 8)
+FACE_SIDE = {
+    "calma": g("""
+...............
+...............
+...............
+...............
+..........kkk..
+..........wk...
+..........kk...
+..........kk...
+.........rr....
+.............k.
+............k..
+"""),
+    "occhi_chiusi": g("""
+...............
+...............
+...............
+...............
+..........kkk..
+...............
+...............
+..........kkk..
+.........rr....
+.............k.
+............k..
+"""),
+}
+TORSO_SIDE = g("""
+.ccccccc.
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+""")
+TORSO_SIDE_XY = (19, 21)
+# gambe: (righe da y 31, x 13). p/b = gamba vicina, P/B = gamba lontana
+LEGS_SIDE = {
+    0: g("""
+.......pppppp.....
+.......pppppp.....
+.....PP.....pp....
+....PP.......pp...
+...PP.........pp..
+.BBBB.........bbbb
+.BBBB.........bbbb
+"""),
+    1: g("""
+.......pppppp.....
+.......pppppp.....
+.......PPppp......
+.......PPpp.......
+.....BBBpp........
+....BBB.bbbbb.....
+........bbbbb.....
+"""),
+    2: g("""
+.......pppppp.....
+.......pppppp.....
+.....pp.....PP....
+....pp.......PP...
+...pp.........PP..
+.bbbb.........BBBB
+.bbbb.........BBBB
+"""),
+    3: g("""
+.......pppppp.....
+.......pppppp.....
+.......ppPPP......
+.......ppPP.......
+.....bbbPP........
+....bbb.BBBBB.....
+........BBBBB.....
+"""),
+}
+LEGS_SIDE_XY = (13, 30)
+# braccio vicino: avanti, giu', indietro (spalla in x 22, y 21)
+ARM_SIDE = {
+    "avanti": (g("""
+ccc...
+cccc..
+.cccc.
+..ccc.
+...sss
+...ss.
+"""), 21, 21),
+    "giu": (g("""
+ccc.
+cccc
+cccc
+cccc
+.ss.
+.ss.
+"""), 21, 21),
+    "indietro": (g("""
+.ccc
+cccc
+ccc.
+cc..
+ss..
+ss..
+"""), 19, 21),
+    "indica": (g("""
+.......ss.
+ccc...sss.
+ccccccsss.
+ccccccss..
+cccc......
+"""), 21, 20),
+}
+WALK = [(0, "indietro"), (1, "giu"), (2, "avanti"), (3, "giu")]   # gambe, braccio vicino
+
+LUCIA_HAIR_SIDE = g("""
+....hhhhhhh.....
+..hhhhhhhhhhh...
+.hhhhhiihhhhhh..
+hhhhhihhhhhhhhh.
+hhhhhhhhhhhhh...
+hhhhhhhhh.......
+hhhhhhhh........
+hhhhhhhh........
+hhhhhhh.........
+hhhhhhh.........
+hhhhhhh.........
+hhhhhhh.........
+hhhhhhh.........
+hhhhhh..........
+hhhhh...........
+hhhhh...........
+hhhhh...........
+hhhhh...........
+hhhhh...........
+hhhhh...........
+.hhh............
+""")
+LUCIA_CAPE_SIDE = g("""
+....eeeee
+..eeeeeee
+.eeeeeeee
+eeeeeeeee
+eeeeeeee.
+eeeeeeee.
+eeeeeeee.
+eeeeeee..
+eeeeeee..
+eeeeeee..
+eeeeee...
+.eeee....
+""")
+LUCIA_SKIRT_SIDE = g("""
+..ccccccccc..
+..cccccccccc.
+.ccccccccccc.
+.cccccccccccc
+cccccccccccc.
+""")
+HALO_SIDE = g("""
+..yyyyyyyyyy..
+yy..........YY
+..YYYYYYYYYY..
+""")
+SANTA_LUCIA["profilo"] = {
+    "dietro": [P(HALO_SIDE, 16, 2, shade=False), P(LUCIA_CAPE_SIDE, 13, 21)],
+    "sopra_gambe": [P(LUCIA_SKIRT_SIDE, 16, 28)],
+    "sopra_busto": [P(g("yyyyyyyyy"), 19, 27, shade=False)],
+    "capelli": [P(LUCIA_HAIR_SIDE, 15, 7)],
+}
+
+
+def compose_side(char: dict, step: int = 0, arm: str | None = None, face: str = "calma", bob: bool = True):
+    """Vista di profilo, muso a destra. step 0-3 = posa della camminata; arm forza il braccio (es. 'indica')."""
+    pal = dict(BASE_PAL, **char.get("pal", {}))
+    prof = char.get("profilo", {})
+    legs, arm_walk = WALK[step % 4]
+    arm = arm or arm_walk
+    dy = -1 if (bob and step % 2 == 1) else 0           # nelle pose di passaggio il corpo sale di 1 pixel
+    img = np.zeros((H, W, 3), np.uint8)
+    alpha = np.zeros((H, W), bool)
+    up = lambda parts: [P(p.rows, p.x, p.y + dy, p.outline, p.shade) for p in parts]
+    L = up(prof.get("dietro", []))
+    L += [P(LEGS_SIDE[legs], *LEGS_SIDE_XY)] + up(prof.get("sopra_gambe", []))
+    L += up([P(TORSO_SIDE, *TORSO_SIDE_XY)]) + up(prof.get("sopra_busto", []))
+    L += up([P(HEAD_SIDE, *HEAD_SIDE_XY), P(FACE_SIDE[face], *HEAD_SIDE_XY, outline=False, shade=False)])
+    L += up(prof.get("capelli", []))
+    rows, ax, ay = ARM_SIDE[arm]
+    L += up([P(rows, ax, ay)])
+    for part in L:
+        paint(img, alpha, part, pal)
+    return img, alpha
+
+
+# ---------------------------------------------------------------------------
 # Foglio di prova
 # ---------------------------------------------------------------------------
 def sheet(path="output/personaggi/santa_lucia_foglio.png", k=8):
