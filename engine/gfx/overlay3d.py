@@ -97,12 +97,31 @@ class Overlay3D:
             lay = fr.copy()
             u = (t - S["t0"]) / 0.2
             y = S.get("y", 70) + int(round((1 - D.ease_out_back(min(u, 1.0))) * -24)) if u < 1 else S.get("y", 70)
-            if S.get("kind") == "intro":          # In / 3 / steps: tre righe centrate, il 3 grande e giallo
-                rows = [("IN", D.CREAM, 2, 0), (S["num"], D.GOLD_L, 4, 28), ("STEPS", D.CREAM, 2, 76)]
-                for a, col, sc, dy in rows:
-                    x = (W - F.measure(a, "serif", sc)) // 2
-                    D.text(lay, x + 2, y + dy + 2, a, RED_SH, "serif", sc, outline=None, shadow=False)
-                    D.text(lay, x, y + dy, a, col, "serif", sc, outline=D.INK, shadow=False)
+            if S.get("kind") == "intro":          # In / 3 / steps: stesso stile e animazione del titolo (righe dai lati, 3 esplode)
+                shake = 0
+                tp = t - S["t0"] - 0.3
+                if 0 <= tp < 0.25:
+                    shake = int(round(3 * math.sin(tp * 70) * (1 - tp / 0.25)))
+                yy0 = S.get("y", 370)
+                for text, sc, col, dt, side in (("IN", 2, D.CREAM, 0.0, -1), (S["num"], 4, D.GOLD_L, 0.3, 0), ("STEPS", 2, D.CREAM, 0.15, 1)):
+                    uu = (t - S["t0"] - dt) / 0.22
+                    if uu > 0:
+                        dx = int(round((1 - D.ease_out_back(uu)) * side * W)) if (uu < 1 and sc != 4) else 0
+                        cy = yy0 + (shake if sc == 4 else 0)
+                        cx = W // 2 + dx
+                        if sc == 4:
+                            D.text(lay, cx + 3, cy + 3, text, RED_SH, "serif", sc, outline=D.INK, shadow=False, align="center")
+                            D.text(lay, cx, cy, text, D.WHITE if uu < 0.3 else col, "serif", sc, outline=D.INK, shadow=False, align="center")
+                        else:
+                            D.text(lay, cx + 2, cy + 2, text, RED_SH, "serif", sc, outline=None, shadow=False, align="center")
+                            D.text(lay, cx, cy, text, col, "serif", sc, outline=D.INK, shadow=False, align="center")
+                    yy0 += 14 * sc + 6
+                fold = (t - (S["t1"] - 0.35)) / 0.35
+                if fold > 0:                       # esce sfaldandosi, come il titolo
+                    sh = int(fold * 10)
+                    lay2 = fr.copy()
+                    lay2[:H - sh] = np.where(np.any(lay[sh:] != fr[sh:], axis=-1)[..., None], lay[sh:], fr[:H - sh])
+                    lay = lay2
             else:                                  # "1 INGREDIENTS": una riga sola, stessa dimensione e linea di base
                 num, txt = S["num"], S["text"]
                 wn = F.measure(num, "sans", 2)
