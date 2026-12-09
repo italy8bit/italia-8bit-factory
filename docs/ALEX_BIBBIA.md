@@ -41,7 +41,7 @@ davvero. Mai battute contro persone reali, città o gruppi: prende in giro le ab
   folta con la punta crema, ciuffo crema sulla testa.
 - **Zampe, non mani**: niente pollice. Zampa tonda e cicciotta da ogni lato, polso più stretto, pieghe delle dita
   sempre dentro la sagoma. Di profilo i cuscinetti non si vedono.
-- **Faccia (piani dalla foto di riferimento)**, dal più vicino al più lontano: naso, muso, occhio, sopracciglio.
+- **Faccia (piani)**, dal più vicino al più lontano: naso, muso, occhio, sopracciglio.
   Gli occhi stanno alla **radice del muso**; il muso passa davanti all'occhio (di profilo e all'occhio lontano di 3/4)
   e il dorso del naso gli passa sopra con una linea. Sopracciglia sull'arcata.
 - **Pittura** (uguale per NPC e mondo 2D): forme morbide, luce da alto-sinistra, toni a gradini con retino
@@ -125,7 +125,6 @@ I movimenti si **sommano** (ognuno tocca i suoi pezzi).
 | Tabella dei pezzi, gerarchia, storia delle decisioni | `characters/ALEX_PEZZI.md` |
 | Scheda tecnica del lupo (zampe, gambe, teste, regole) | `characters/LUPO_V2.md` |
 | Voce e carattere della prima versione del lupo | `docs/lupo_voce.md` (ramo dello stile v3 `claude/4-sheets-lighting-scenarios-cbnsrd`) |
-| Foto di riferimento dei piani del muso | inviata dal titolare il 7/12 in chat: **da aggiungere** in `reference/alex/` |
 | Fogli finali da guardare | `output/alex/01`...`09` (vedi sotto) |
 
 ## 9. Asset e file del progetto
