@@ -1,31 +1,48 @@
-# Santa Lucia: sceneggiatura v1 (30 s, 120 BPM = 60 battute)
+# Santa Lucia: sceneggiatura v2 (30 s, 120 BPM = 60 battute)
 
-**Idea:** Lucia cammina da sinistra a destra per tutto il video, come in un videogioco a scorrimento. Il paesaggio
-cambia mentre avanza e lei si ferma quando c'è un'informazione. Il percorso è il **viaggio vero del suo corpo e
-della sua festa**: Siracusa → Costantinopoli → Venezia → Nord Italia. Le ore del giorno avanzano con lei (giorno,
-tramonto, sera, notte), così all'arrivo è proprio la notte dei regali. L'ultima scena è uguale alla prima: **loop**.
+**Formato:** niente voce. Solo **testo a schermo** + musica chiptune natalizia originale (campanelle, basso, melodia quadra).
+Durate dei video del progetto: 30, 60 o 90 s. Questo è da **30 s**.
 
-**Grafica (livello separato):** il contatore LCD dell'HUD segna l'**anno** (304 → 1039 → 1204 → 1981 → oggi) e il
-banner il **luogo**. Sottotitoli con le parole chiave in evidenza.
+**Idea:** Lucia cammina da sinistra a destra per tutto il video (scorrimento da videogioco) e si ferma a ogni
+informazione. Il percorso è il viaggio vero del suo corpo e della sua festa: **Borgo del Nord → Siracusa →
+Costantinopoli → Venezia → Borgo del Nord**. Il cielo va da giorno a notte. Fine uguale all'inizio: **loop**.
 
-| # | Tempo | Paesaggio | Cosa fa Lucia | Voce / testo | Grafica |
-|---|---|---|---|---|---|
-| 1 HOOK | 0-3 s | Borgo del Nord innevato, notte. Un bambino spia dalla finestra | Arriva camminando, si ferma, si gira: posa FURBA, soffia la cenere. Il bambino crolla addormentato | "Porta i regali prima di **Babbo Natale**. Se la spii? **Cenere negli occhi**." | "PUFF!", poi tasto ◄◄ REWIND: il contatore va all'indietro fino a 304 |
-| 2 CHI È | 3-8 s | Siracusa (Ortigia), giorno: mare, colonne greche, ulivi | Cammina, si ferma: posa ARRIVO, l'aureola si accende | "Lei è **Lucia**. Siracusa, anno **304**. Nome da *lux*: **luce**." | Banner SIRACUSA · 304. Badge "LUX = LUCE" |
-| 3 STORIA | 8-13 s | Siracusa, piazza | Lancia monete d'oro ai poveri; il fidanzato la indica arrabbiato; lei alza il piattino e gli occhi fanno l'occhiolino | "Dà la **dote ai poveri**, il fidanzato la denuncia, diventa **santa**. Protegge la **vista**: ecco gli occhi sul piatto." | Callout sul piattino "PROTEGGE LA VISTA" |
-| 4 VIAGGIO | 13-19 s | Scorrono: mare con nave → Costantinopoli al tramonto (cupole) → Venezia di sera (canale, gondola, stazione con treno) | Cammina senza fermarsi (sopra la nave, poi lungo il canale); si ferma davanti alla stazione | "Poi il suo corpo viaggia: **Costantinopoli**, e i **Veneziani** lo rubano. Ecco perché la stazione si chiama **Santa Lucia**." | Contatore 1039 → 1204. Banner COSTANTINOPOLI, poi VENEZIA SANTA LUCIA |
-| 5 PLOT TWIST | 19-23 s | Venezia di notte | Due ladri la sollevano e scappano; lei a braccia incrociate, scocciata. Torna indietro da sola | "Nel **1981** la rubano **di nuovo**. Ritrovata il... **13 dicembre**." | Contatore 1981. Pagina di calendario "13 DIC" con timbro |
-| 6 OGGI | 23-28 s | Borgo del Nord innevato, notte (lo stesso dell'inizio). Davanti alla porta: carote, fieno, acqua | Arriva con l'asinello, lascia i regali; a una porta lascia il carbone | "Oggi porta i regali con l'**asinello**: lasciagli **carote e fieno**." | Contatore OGGI. Icone regalo e carbone |
-| 7 LOOP | 28-30 s | Come la scena 1 | Riparte verso la finestra del bambino | "Del resto, è la **notte più lunga** che ci sia..." → si riattacca a "Porta i regali..." | Firma @8bititaly |
+## Regole del testo (perché le info arrivino)
+- **Un'idea per cartello**, frase intera e semplice (niente stile telegrafico).
+- Massimo **2 righe** (circa 8 parole), **2-2,5 s** a cartello, le **parole chiave** in giallo.
+- Ogni cartello è una **domanda/attesa + risposta** (i puntini "..." legano un cartello al successivo).
+- Il disegno mostra **la stessa cosa** che dice il testo: chi non legge capisce lo stesso.
+- Anni e luoghi stanno nell'HUD (contatore = anno, banner = luogo), non nel testo.
 
-**Testo:** circa 90 parole in 30 secondi, un ritmo veloce ma giusto per TikTok.
+## Cartelli
+| # | Tempo | Testo a schermo | Cosa si vede | HUD / banner |
+|---|---|---|---|---|
+| 1 | 0-2,5 | In mezzo Nord Italia i regali **non** li porta Babbo Natale... | Borgo innevato di notte, Babbo Natale chibi resta fermo, perplesso | BORGO DEL NORD · OGGI |
+| 2 | 2,5-5 | ...li porta **lei**. E se la spii, ti butta la **cenere negli occhi**. | Lucia entra camminando, il bambino spia dalla finestra: soffio di cenere, crolla addormentato | |
+| 3 | 5-7,5 | Lei è **Santa Lucia**: una ragazza siciliana di **1700 anni fa**. | ◄◄ REWIND, scorre a Siracusa di giorno, lei si ferma: aureola | SIRACUSA · 304 |
+| 4 | 7,5-10 | Il suo nome viene da **LUX**, luce. È la santa degli **occhi**... | Lucia alza il piattino | |
+| 5 | 10-12,5 | ...per questo la disegnano con gli occhi **su un piatto**. | Gli occhi sul piatto sbattono le palpebre | |
+| 6 | 12,5-15 | Regalò tutto ai **poveri**. Il fidanzato, offeso, la **denunciò**. | Monete ai poveri, il fidanzato la indica arrabbiato | |
+| 7 | 15-17,5 | Morì per la sua fede il **13 dicembre**: ecco perché si festeggia quel giorno. | Il cielo si spegne, resta l'aureola accesa | |
+| 8 | 17,5-20 | Ma la storia più assurda viene **dopo**: il suo corpo... | Riprende a camminare, sopra il mare | |
+| 9 | 20-22,5 | ...finisce a Costantinopoli, e nel 1204 i **Veneziani** lo **rubano**. | Costantinopoli al tramonto, poi Venezia | COSTANTINOPOLI 1039 → VENEZIA 1204 |
+| 10 | 22,5-25 | Per questo la stazione di Venezia si chiama **Santa Lucia**. | Si ferma davanti alla stazione, passa il treno | VENEZIA |
+| 11 | 25-27,5 | Nel 1981 lo rubano **di nuovo**. Ritrovato quando? Il **13 dicembre**. | Due ladri la portano via, lei braccia incrociate; timbro sul calendario "13 DIC" | 1981 |
+| 12 | 27,5-30 | Stanotte lascia **carote e fieno** per l'asinello... e **non spiarla**! | Borgo del Nord: lei con l'asinello davanti alla porta, poi si gira verso il bambino → loop al cartello 1 | OGGI |
 
-## Rimaste fuori (per un video 35 s o per la descrizione del post)
-Svezia con le candele in testa (abbiamo già la corona), Palermo senza pasta ma con le arancine, Dante, PS3,
-isola di Saint Lucia, "giorno più corto" spiegato bene.
+Testo: circa 140 parole, ma divise in 12 cartelli brevi: si leggono. Il loop aiuta (chi non ha letto tutto
+lo rivede).
+
+## Scelte
+- **Tenute** (le più forti e meno conosciute): regali con la cenere ai curiosi, occhi sul piatto (e perché),
+  il 13 dicembre spiegato, il corpo rubato dai Veneziani, la stazione, il secondo furto con ritrovamento il 13.
+- **Tolte:** "giorno più corto" (confonde), carro armato e fuoco (non sono il tema), Svezia, Palermo, Dante,
+  PS3, isola (buone per un video da 60 s o per la descrizione del post).
+- ⚠️ Prima di pubblicare: ricontrollare le date del furto del 1981.
 
 ## Cosa serve costruire (dopo l'approvazione)
-- Lucia: **camminata** (nuova posa delle gambe) e vista di profilo o di 3/4.
-- Comparse chibi fatte con lo stesso stampo: bambino, fidanzato, 2 poveri, 2 ladri, **asinello** (nuovo).
-- 5 paesaggi 2D a strati (parallasse), uno dopo l'altro: borgo del Nord, Siracusa, mare/Costantinopoli, Venezia.
-- Oggetti: monete, piattino, nave, gondola, treno, calendario, carote, fieno, regali, carbone.
+- Lucia: camminata (gambe) e vista di profilo o di 3/4.
+- Comparse con lo stesso stampo chibi: Babbo Natale (cameo), bambino, fidanzato, 2 poveri, 2 ladri, asinello (nuovo).
+- Paesaggi 2D a strati (parallasse): borgo del Nord, Siracusa, mare/Costantinopoli, Venezia.
+- Oggetti: monete, nave, gondola, treno, calendario, carote, fieno, regali.
+- Musica: chiptune natalizia originale a 120 BPM (campanelle + basso + melodia), effetti sui cartelli.
