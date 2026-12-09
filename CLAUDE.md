@@ -145,6 +145,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   le orecchie). `--scala` -> `output/npc/04_scala_alex.png` (Alex a k 1,25 / 1,45 / 1,65 accanto agli NPC).
 - MISURE APPROVATE (titolare, 7/12, salvataggio "NPC v1"): Alex `ALEX_K = 1,45` (circa 2 m con le orecchie, un terzo
   dello schermo); NPC adulto 1,45 m alla testa, bimbi circa 1,05 m, anziani circa 1,35 m (`NPC_M`). I 6 NPC sono approvati.
+- Scheda per la Bibbia: `docs/NPC_BIBBIA.md` (spiegazione + testo da incollare nel prompt master).
 - DA RICORDARE: quando il titolare consegna la "Bibbia" dello stile, ricordargli di aggiungere al prompt master
   gli NPC (base `npc_base`, i 6 abitanti, misure e animazione).
 
