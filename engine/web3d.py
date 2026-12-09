@@ -78,3 +78,26 @@ def render_clip(spec: dict, duration: float, path, fps: int = 30, scale: int = 3
     if contact:
         contact_sheet(keys, str(path).replace(".mp4", "_contact.png"), cols=min(6, len(keys)), title=str(spec.get("place")))
     return dt
+
+
+def anchors(spec: dict, times):
+    """Posizioni sullo schermo dei punti di ancoraggio del luogo (per etichette e scintille),
+    senza disegnare: una lista di dizionari {nome: [x, y, visibile]} per ogni tempo."""
+    spec = dict(spec, times=[float(t) for t in times], mode="anchors")
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump(spec, f)
+        sp = f.name
+    try:
+        out = subprocess.run(["node", str(ROOT / "engine3d" / "runner.cjs"), sp], capture_output=True, text=True,
+                             env=_node_env(), cwd=ROOT)
+        if out.returncode != 0:
+            raise RuntimeError(out.stderr[-2000:])
+        return [json.loads(l) for l in out.stdout.splitlines() if l.strip()]
+    finally:
+        os.unlink(sp)
+
+
+def video_spec(video: dict) -> dict:
+    """Spec del mondo 3D ricavata dal JSON di un video in formato 3d."""
+    keys = ("place", "width", "height", "camera", "anim", "post")
+    return {k: video[k] for k in keys if k in video}

@@ -7,7 +7,6 @@ Tutto è disegnato in codice: niente intelligenza artificiale per le immagini, n
 Un video è descritto da un file di testo in `videos/` (formato JSON). Per crearlo:
 
 ```bash
-python3 render.py videos/pizza_margherita.json
 ```
 
 Il risultato finisce in `output/`:
@@ -23,7 +22,6 @@ Python 3, numpy, Pillow, ffmpeg. Per controllare: `python3 -m engine.envcheck`
 - Fase 2 (motore: forme pixel art, livelli, camera 3D, pixel stabili): fatta.
   Prova: `python3 render.py videos/test_layers.json`. Test: `python3 -m tests.test_jitter`
 - Fase 3 (scena 1 della pizza, versione di riferimento): fatta.
-  `python3 render.py videos/pizza_scena1.json` crea `output/pizza_scena1.mp4`
 - Fase 4 (grafica: HUD, banner, badge, etichette, effetti, sottotitoli, firma): fatta.
   Prova di tutti gli elementi: `python3 render.py videos/test_gfx.json`
 - Fase 5 (audio: musica chiptune originale ed effetti sonori generati in codice): fatta.
@@ -31,13 +29,8 @@ Python 3, numpy, Pillow, ffmpeg. Per controllare: `python3 -m engine.envcheck`
 - Fase 6 (scene 2-7: ingredienti, impasto e frigo, salsa e mozzarella, forno a raggi X, finale, loop): fatta.
 - Fase 7 (video completo e controllo qualità): fatta.
 
-## Il primo video: Pizza Margherita
-```bash
-python3 render.py videos/pizza_margherita.json          # circa 1 minuto e mezzo
-python3 -m tests.checklist videos/pizza_margherita.json  # checklist di qualità
-```
-Risultati in `output/`: `pizza_margherita.mp4` (40 s), `_contact.png` (un fotogramma ogni 1,5 s),
-`_loop.png` (primo e ultimo fotogramma affiancati), `_caption.txt` (testo per il post).
+## Archivio
+Il primo video (Pizza Margherita 2D, 40 s) è stato rimosso. Il video ufficiale è `videos/pizza30.json` (archiviato, tag `pizza30-final`).
 
 ## Come si scrivono testi ed effetti
 Nel file JSON, ogni scena ha `"subtitle"` (la parola chiave va tra asterischi, es. `"*250°C*"`)
@@ -55,3 +48,11 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 ## Personaggi speciali (chibi 8-bit)
 - `python3 -m characters.chibi` -> `output/personaggi/santa_lucia_foglio.png` (manichino + pose di Santa Lucia)
 - Video Santa Lucia: `docs/santa_lucia/info.md` (info verificate), `docs/santa_lucia/sceneggiatura.md`
+## Video ufficiale: How to make real Italian pizza (30 s, 3D + switch 2D/3D)
+- Storyboard completo: `videos/pizza30_storyboard.md`; montaggio come dati: `videos/pizza30.json`.
+- Tecnica: `reference/switch_2d_3d.md` (un solo mondo 3D; il "2D" è la camera dall'alto a focale lunga).
+- Prova (15 fps, circa 1 minuto): `python3 render.py videos/pizza30.json --proof`
+  -> `output/pizza30_proof.mp4`, `output/pizza30_proof_contact.png` (un fotogramma ogni 0,5 s),
+  `output/pizza30_storyboard.png`.
+- Completo (30 fps, circa 2 minuti), solo dopo l'approvazione: `python3 render.py videos/pizza30.json`
+  -> `output/pizza30.mp4`. Controllo qualità: `python3 -m engine.qa videos/pizza30.json` -> `output/pizza30_qa.txt`.

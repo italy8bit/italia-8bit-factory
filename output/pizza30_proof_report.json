@@ -1,0 +1,25 @@
+{
+ "file": "output/pizza30_proof.mp4",
+ "frames": 450,
+ "fps": 15,
+ "seconds": 65.41428899765015,
+ "probe": {
+  "duration": 30.0,
+  "audio": true,
+  "width": 1080,
+  "height": 1920,
+  "fps": 15.0,
+  "vcodec": "h264",
+  "pix_fmt": "yuv420p",
+  "frames": 450,
+  "acodec": "aac"
+ },
+ "loop_scene_px": 0,
+ "loop_graphics_px": 0,
+ "last_to_first_step_px": 47278,
+ "audio": {
+  "rms": -15.174855871172719,
+  "peak": -3.0090656026183833,
+  "aac_peak": -2.0029076215262585
+ }
+}

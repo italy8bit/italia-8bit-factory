@@ -183,6 +183,7 @@ export class PixelPipeline {
         ink: { value: new THREE.Vector3(0x2a / 255, 0x10 / 255, 0x18 / 255) }, outline: { value: 1.0 }, dither: { value: 1.0 },
         fogColor: { value: new THREE.Vector3(1, 0.8, 0.5) }, fogNear: { value: 40 }, fogFar: { value: 300 },
         fogSteps: { value: 4 }, fogMax: { value: 0.65 }, sat: { value: 1.0 }, ditherBias: { value: 0.35 },
+        edgeLap: { value: 0.0 }, edgeK: { value: 0.04 }, edgeC: { value: 0.05 },
       },
       vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0);} `,
       fragmentShader: `
@@ -190,7 +191,7 @@ export class PixelPipeline {
         uniform vec3 pal[64]; uniform vec2 res; uniform float near; uniform float far; uniform vec3 ink;
         uniform float outline; uniform float dither; varying vec2 vUv;
         uniform vec3 fogColor; uniform float fogNear; uniform float fogFar; uniform float fogSteps; uniform float fogMax;
-        uniform float sat; uniform float ditherBias;
+        uniform float sat; uniform float ditherBias; uniform float edgeLap; uniform float edgeK; uniform float edgeC;
         float lin(float d){ float z=d*2.0-1.0; return (2.0*near*far)/(far+near-z*(far-near)); }
         float bayer(vec2 p){ int x=int(mod(p.x,4.0)), y=int(mod(p.y,4.0)); int i=y*4+x;
           int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); return (float(m[i])+0.5)/16.0; }
@@ -203,7 +204,10 @@ export class PixelPipeline {
           vec2 offs[4]; offs[0]=vec2(px.x,0.0); offs[1]=vec2(-px.x,0.0); offs[2]=vec2(0.0,px.y); offs[3]=vec2(0.0,-px.y);
           for (int k=0;k<4;k++){
             float d1 = lin(texture2D(tDepth, vUv+offs[k]).r);
-            if (d1 - d0 > 0.04*d0 + 0.05) edge = 1.0;                 // io sono davanti: contorno mio
+            if (edgeLap > 0.5) {                                       // seconda differenza: i piani inclinati non fanno contorno
+              float d2 = lin(texture2D(tDepth, vUv-offs[k]).r);
+              if (d1 - d0 > edgeK*d0 + edgeC && d1 + d2 - 2.0*d0 > edgeK*d0 + edgeC) edge = 1.0;
+            } else if (d1 - d0 > edgeK*d0 + edgeC) edge = 1.0;           // io sono davanti: contorno mio
             vec3 n1 = texture2D(tNormal, vUv+offs[k]).rgb*2.0-1.0;
             if (dot(n0,n1) < 0.75 && abs(d1-d0) < 0.04*d0+0.05) crease = 1.0;
           }

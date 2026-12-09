@@ -27,6 +27,9 @@ window.setup = async (spec) => {
   return { ok: true, W, H };
 };
 
+// ancoraggi per la grafica (posizioni sullo schermo), senza disegnare
+window.anchorsAt = (t) => { place.update(t); return place.anchors ? place.anchors() : {}; };
+
 window.renderFrame = (t) => {
   place.update(t);
   if (place.post) for (const [k, v] of Object.entries(place.post)) {

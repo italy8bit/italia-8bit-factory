@@ -93,9 +93,6 @@ Il sottotitolo della scena 1 parte dalla battuta 1 e quello della 7 finisce prim
 python3 -m engine.envcheck            # controllo ambiente
 python3 render.py videos/test_card.json
 python3 render.py videos/test_layers.json   # prova camera e parallasse
-python3 render.py videos/pizza_scena1.json  # scena 1 pizza (riferimento)
-python3 render.py videos/pizza_margherita.json   # video completo (40 s, 7 scene)
-python3 -m tests.checklist videos/pizza_margherita.json   # checklist di qualità (sezione 7)
 python3 render.py videos/test_gfx.json      # prova di tutti i componenti grafici
 python3 -m tests.test_jitter pizza_hook test_layers   # test pixel stabili
 ```
@@ -137,3 +134,25 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Foglio: `python3 -m characters.chibi`. Santa Lucia e' il primo personaggio salvato: base per i video futuri.
 - Video Santa Lucia: info verificate in `docs/santa_lucia/info.md`, sceneggiatura in `docs/santa_lucia/sceneggiatura.md`.
 - Stile ispirato a sprite chibi 8-bit generici: mai copiare personaggi esistenti.
+## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
+- Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).
+- `world/lib/orbitcam.js`: camera a orbita a chiavi `{t, target, dist, pitch, yaw, mm}` (Hermite monotona,
+  mm e dist logaritmici). 2D = pitch 90, mm 120; 3D = pitch 50±5, yaw ±20, mm 40-45, dist proporzionale a mm.
+- `world/places/pizza_kitchen.js`: cucina, ingredienti, pizza (profilo che passa da palla a disco), forno.
+  Dissolvenza ambiente a dither (`patch(..., {vis})`), cottura a dither (`{cook, map2}`), salsa a spirale (`{spiral}`).
+  Tutto è funzione pura di t; ogni movimento periodico deve avere periodo che divide 30 s (loop a 0 pixel).
+- `engine/film3d.py`: render dei video `"format": "3d"` (render.py lo usa da solo; `--proof` = 15 fps).
+  Post in Python: bagliore del forno e tremolio del calore. Controllo loop: t=0 contro t=durata.
+- `engine/gfx/overlay3d.py`: titolo d'impatto, etichette ancorate agli oggetti (proiezioni 3D da
+  `window.anchorsAt(t)`, `engine/web3d.anchors`), sottotitoli, scintille, firma. Zona sottotitoli y 525-555.
+- `engine/audio/song_pizza30.py`: brano originale (seme 3001) in buffer circolare: il loop audio non ha stacchi.
+- Contorni del post: per questo luogo `edgeLap 1` (seconda differenza della profondità, niente contorni sui piani).
+- Sprite con dissolvenza a dither: `depthWrite: false`, altrimenti il post li riempie di contorno scuro.
+- Ritmo: tutte le animazioni seguono il ritmo dell'aggancio: cadute 0,22 s + rimbalzo 0,12 s, switch 0,35 s con orbita eroe.
+- I fasci di luce e il pulviscolo non fanno ombra (`userData.noShadow`): altrimenti macchia scura sul tavolo.
+- Titolo d'aggancio (hook): parte a 0,3 s, righe che scivolano dai lati, PIZZA esplode a 1,0 s sulla battuta
+  (`graphics.title.delays`); camera: push-in rapido 0-1,0 s, rotazione dall'alto 3,4-4,4 s.
+- Nella scena 3 il punto di mira della camera è la superficie della pizza (y 0,03): pizza ferma al centro anche in 3D.
+- `engine/qa.py`: `python3 -m engine.qa videos/pizza30.json` -> `output/pizza30_qa.txt` (PASS/FAIL, LOOP PASS,
+  CONSEGNABILE). Usa `output/<nome>_report.json` e `_anchors.json` scritti dal render.
+- Flusso: storyboard + prova -> approvazione del proprietario -> render completo -> QA -> CONSEGNABILE.

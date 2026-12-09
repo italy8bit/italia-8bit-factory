@@ -1,6 +1,6 @@
 """Checklist di qualità (sezione 7 del prompt) su un video già renderizzato.
 
-Uso: python3 -m tests.checklist videos/pizza_margherita.json
+Uso: python3 -m tests.checklist videos/pizza30.json
 """
 from __future__ import annotations
 
@@ -104,4 +104,4 @@ def run(spec_path: Path) -> bool:
 
 
 if __name__ == "__main__":
-    sys.exit(0 if run(Path(sys.argv[1] if len(sys.argv) > 1 else "videos/pizza_margherita.json")) else 1)
+    sys.exit(0 if run(Path(sys.argv[1] if len(sys.argv) > 1 else "videos/pizza30.json")) else 1)
