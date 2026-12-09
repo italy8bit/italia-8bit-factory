@@ -88,6 +88,36 @@ class Overlay3D:
             lay = lay2
         _composite(fr, lay, out)
 
+    # ------------------------------------------------------------------ passi (1 INGREDIENTS...)
+    def steps(self, fr, t):
+        H, W = fr.shape[:2]
+        for S in self.g.get("steps", []):
+            if not (S["t0"] <= t < S["t1"]):
+                continue
+            lay = fr.copy()
+            u = (t - S["t0"]) / 0.2
+            y = S.get("y", 70) + int(round((1 - D.ease_out_back(min(u, 1.0))) * -24)) if u < 1 else S.get("y", 70)
+            if S.get("kind") == "intro":          # "IN 3 STEPS": il 3 grande e giallo
+                parts = [("IN ", D.CREAM, 2), (S["num"], D.GOLD_L, 4), (" STEPS", D.CREAM, 2)]
+                ws = [F.measure(a, "serif", sc) for a, _, sc in parts]
+                x = (W - sum(ws)) // 2
+                for (a, col, sc), w in zip(parts, ws):
+                    yy = y + (0 if sc == 4 else 10)
+                    D.text(lay, x + 2, yy + 2, a, RED_SH, "serif", sc, outline=None, shadow=False)
+                    D.text(lay, x, yy, a, col, "serif", sc, outline=D.INK, shadow=False)
+                    x += w
+            else:                                  # "1 INGREDIENTS"
+                txt = S["text"]
+                wn = F.measure(S["num"], "serif", 4)
+                wt = F.measure(txt, "sans", 2)
+                x = (W - (wn + 8 + wt)) // 2
+                D.text(lay, x + 2, y + 2, S["num"], RED_SH, "serif", 4, outline=None, shadow=False)
+                D.text(lay, x, y, S["num"], D.GOLD_L, "serif", 4, outline=D.INK, shadow=False)
+                D.text(lay, x + wn + 8 + 2, y + 12, txt, RED_SH, "sans", 2, outline=None, shadow=False)
+                D.text(lay, x + wn + 8, y + 10, txt, D.CREAM, "sans", 2, outline=D.INK, shadow=False)
+            out = min(1.0, (S["t1"] - t) / 0.25)
+            _composite(fr, lay, out)
+
     # ------------------------------------------------------------------ etichette
     def labels(self, fr, t, i):
         H, W = fr.shape[:2]
@@ -207,5 +237,6 @@ class Overlay3D:
         self.labels(fr, t, i)
         self.sparkles(fr, t, i)
         self.title(fr, t)
+        self.steps(fr, t)
         self.subtitles(fr, t)
         self.signature(fr)

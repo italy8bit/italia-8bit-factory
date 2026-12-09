@@ -512,6 +512,37 @@
     "spread": 70
    }
   ],
-  "signature": "@8bititaly"
+  "signature": "@8bititaly",
+  "steps": [
+   {
+    "kind": "intro",
+    "text": "IN 3 STEPS",
+    "num": "3",
+    "t0": 1.9,
+    "t1": 4.2,
+    "y": 400
+   },
+   {
+    "num": "1",
+    "text": "INGREDIENTS",
+    "t0": 4.7,
+    "t1": 9.7,
+    "y": 70
+   },
+   {
+    "num": "2",
+    "text": "PREPARATIONS",
+    "t0": 10.2,
+    "t1": 15.8,
+    "y": 70
+   },
+   {
+    "num": "3",
+    "text": "BAKE & FINISH",
+    "t0": 16.3,
+    "t1": 24.9,
+    "y": 70
+   }
+  ]
  }
 }
