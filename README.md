@@ -51,3 +51,11 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
   `python3 -m tests.lookdev3d B` crea `output/lookdev_ABC.png` e `output/lookdev_B.mp4`.
 - Fase 3 (tre inquadrature di prova): fatta. `python3 -m tests.phase3` crea `output/shot_colosseo_tramonto.mp4`,
   `output/shot_milano_notte.mp4`, `output/shot_trecime_alba.mp4` e i fogli di contatto.
+
+## Video ufficiale: How to make real Italian pizza (30 s, 3D + switch 2D/3D)
+- Storyboard completo: `videos/pizza30_storyboard.md`; montaggio come dati: `videos/pizza30.json`.
+- Tecnica: `reference/switch_2d_3d.md` (un solo mondo 3D; il "2D" è la camera dall'alto a focale lunga).
+- Prova (15 fps, circa 1 minuto): `python3 render.py videos/pizza30.json --proof`
+  -> `output/pizza30_proof.mp4`, `output/pizza30_proof_contact.png` (un fotogramma ogni 0,5 s),
+  `output/pizza30_storyboard.png`.
+- Completo (30 fps), solo dopo l'approvazione: `python3 render.py videos/pizza30.json`.

@@ -151,7 +151,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Renderizza un video descritto in JSON")
     ap.add_argument("video", type=Path, help="videos/<nome>.json")
     ap.add_argument("--out", type=Path, default=Path("output"))
+    ap.add_argument("--proof", action="store_true", help="video 3D: prova a 15 fps (prima dell'approvazione)")
     args = ap.parse_args()
+    raw = json.loads(args.video.read_text(encoding="utf-8"))
+    if raw.get("format") == "3d":                 # mondo three.js (engine/film3d.py)
+        from engine.film3d import render as render3d
+        render3d(args.video, proof=args.proof, out_dir=args.out)
+        return 0
     if not check(verbose=False):
         check()
         return 1

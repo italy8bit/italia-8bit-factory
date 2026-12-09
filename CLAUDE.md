@@ -125,3 +125,19 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Fase 3: luoghi `colosseo` (anche `time: "notte"`), `milano`, `trecime` in `world/places/`; camera a chiavi con
   `world/lib/cam.js` (Catmull-Rom, focale in mm, lieve "a mano"); folle a blocchi e piccioni in `world/lib/people.js`.
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
+
+## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
+- Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).
+- `world/lib/orbitcam.js`: camera a orbita a chiavi `{t, target, dist, pitch, yaw, mm}` (Hermite monotona,
+  mm e dist logaritmici). 2D = pitch 90, mm 120; 3D = pitch 50±5, yaw ±20, mm 40-45, dist proporzionale a mm.
+- `world/places/pizza_kitchen.js`: cucina, ingredienti, pizza (profilo che passa da palla a disco), forno.
+  Dissolvenza ambiente a dither (`patch(..., {vis})`), cottura a dither (`{cook, map2}`), salsa a spirale (`{spiral}`).
+  Tutto è funzione pura di t; ogni movimento periodico deve avere periodo che divide 30 s (loop a 0 pixel).
+- `engine/film3d.py`: render dei video `"format": "3d"` (render.py lo usa da solo; `--proof` = 15 fps).
+  Post in Python: bagliore del forno e tremolio del calore. Controllo loop: t=0 contro t=durata.
+- `engine/gfx/overlay3d.py`: titolo d'impatto, etichette ancorate agli oggetti (proiezioni 3D da
+  `window.anchorsAt(t)`, `engine/web3d.anchors`), sottotitoli, scintille, firma. Zona sottotitoli y 525-555.
+- `engine/audio/song_pizza30.py`: brano originale (seme 3001) in buffer circolare: il loop audio non ha stacchi.
+- Contorni del post: per questo luogo `edgeLap 1` (seconda differenza della profondità, niente contorni sui piani).
+- Sprite con dissolvenza a dither: `depthWrite: false`, altrimenti il post li riempie di contorno scuro.
+- Flusso: storyboard + prova -> approvazione del proprietario -> render completo -> QA -> CONSEGNABILE.
