@@ -134,5 +134,6 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Personaggio = palette + pezzi negli slot `dietro`, `sopra_gambe`, `sopra_busto`, `capelli`, `copricapo`, `oggetto`.
 - Santa Lucia: veste bianca, mantello rosso, capelli lunghi scuri, aureola; piattino con gli occhi in mano;
   pose `arrivo`, `potere`, `furba`, variante `candele` (corona svedese).
-- Foglio: `python3 -m characters.chibi`; prova animata: `python3 -m tools.lucia_prova` (sprite 3x nella griglia nativa).
+- Foglio: `python3 -m characters.chibi`. Santa Lucia e' il primo personaggio salvato: base per i video futuri.
+- Video Santa Lucia: info verificate in `docs/santa_lucia/info.md`, sceneggiatura in `docs/santa_lucia/sceneggiatura.md`.
 - Stile ispirato a sprite chibi 8-bit generici: mai copiare personaggi esistenti.

@@ -54,4 +54,4 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 
 ## Personaggi speciali (chibi 8-bit)
 - `python3 -m characters.chibi` -> `output/personaggi/santa_lucia_foglio.png` (manichino + pose di Santa Lucia)
-- `python3 -m tools.lucia_prova` -> `output/personaggi/santa_lucia_prova.mp4` (8 s di prova)
+- Video Santa Lucia: `docs/santa_lucia/info.md` (info verificate), `docs/santa_lucia/sceneggiatura.md`
