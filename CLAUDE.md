@@ -140,6 +140,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - `engine/audio/song_pizza30.py`: brano originale (seme 3001) in buffer circolare: il loop audio non ha stacchi.
 - Contorni del post: per questo luogo `edgeLap 1` (seconda differenza della profondità, niente contorni sui piani).
 - Sprite con dissolvenza a dither: `depthWrite: false`, altrimenti il post li riempie di contorno scuro.
+- Ritmo: tutte le animazioni seguono il ritmo dell'aggancio: cadute 0,22 s + rimbalzo 0,12 s, switch 0,35 s con orbita eroe.
+- I fasci di luce e il pulviscolo non fanno ombra (`userData.noShadow`): altrimenti macchia scura sul tavolo.
 - Titolo d'aggancio (hook): parte a 0,3 s, righe che scivolano dai lati, PIZZA esplode a 1,0 s sulla battuta
   (`graphics.title.delays`); camera: push-in rapido 0-1,0 s, rotazione dall'alto 3,4-4,4 s.
 - Nella scena 3 il punto di mira della camera è la superficie della pizza (y 0,03): pizza ferma al centro anche in 3D.

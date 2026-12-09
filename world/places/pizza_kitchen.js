@@ -315,10 +315,10 @@ export async function create(spec, { W, H }) {
   const shafts = [];
   for (let k = 0; k < 3; k++) {
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.22 + k * 0.08, 2.4), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff0b8'), transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
-    sh.position.set(-0.55 + k * 0.12, 0.65, WZ + 0.9); sh.rotation.set(-0.72, 0.15, 0.5); sh.userData.noNormals = true; kitchen.add(sh); shafts.push(sh);
+    sh.position.set(-0.55 + k * 0.12, 0.65, WZ + 0.9); sh.rotation.set(-0.72, 0.15, 0.5); sh.userData.noNormals = true; sh.userData.noShadow = true; kitchen.add(sh); shafts.push(sh);
   }
   const motes = [];
-  for (let k = 0; k < 14; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.008), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff8c8') })); m.userData.noNormals = true; kitchen.add(m); motes.push(m); }
+  for (let k = 0; k < 14; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.008), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff8c8') })); m.userData.noNormals = true; m.userData.noShadow = true; kitchen.add(m); motes.push(m); }
 
   // tavolo da lavoro in legno, tovaglia a quadretti (copre parte del tavolo), tagliere, bicchieri, tovagliolo, sedia
   const top = boxTex(1.3, 0.06, 2.0, T.planks()); top.position.set(0, -0.03, 0); kitchen.add(top);
@@ -503,12 +503,12 @@ export async function create(spec, { W, H }) {
   const anchorState = {};
 
   // ------------------------------------------------------------------------------- animazione
-  function drop(t, tl, h0 = 0.75, dur = 0.42) {      // caduta dall'alto con schiacciamento all'atterraggio
+  function drop(t, tl, h0 = 0.75, dur = 0.22) {      // caduta dall'alto con schiacciamento all'atterraggio
     if (t < tl - dur) return null;
     if (t < tl) { const u = (t - (tl - dur)) / dur; return { y: h0 * (1 - u * u), sy: 1.06, sxz: 0.97 }; }
     const s = t - tl;
-    const q = s < 0.2 ? Math.sin(Math.PI * s / 0.2) * (1 - s / 0.2) : 0;
-    return { y: 0, sy: 1 - 0.22 * q, sxz: 1 + 0.12 * q };
+    const q = s < 0.12 ? Math.sin(Math.PI * s / 0.12) * (1 - s / 0.12) : 0;
+    return { y: 0, sy: 1 - 0.25 * q, sxz: 1 + 0.14 * q };
   }
 
   let lastT = 0;
@@ -564,7 +564,7 @@ export async function create(spec, { W, H }) {
     }
 
     // ---- pizza
-    const pizzaOn = t >= (dropAt.dough ?? 5) - 0.42 && t < 28.0;
+    const pizzaOn = t >= (dropAt.dough ?? 5) - 0.22 && t < (A.flour_puff || [27.55])[0] + 0.45;
     pizza.visible = pizzaOn;
     const [fl0, fl1] = A.flatten || [11, 11.9];
     const cook = sstep(seg(t, ...(A.cook || [18.2, 21.6])));
@@ -590,8 +590,8 @@ export async function create(spec, { W, H }) {
     spiralU.uBlob.value = t >= si1 - 0.05 ? 0.012 + 0.012 * sstep(seg(t, si1 - 0.05, sp0 + 0.15)) : 0;
     sauce.visible = t >= si1 - 0.05;
     sauce.position.y = topY + 0.0012;
-    const dl = seg(t, si1 - 0.18, si1);
-    dollop.visible = t >= si1 - 0.18 && t < si1;
+    const dl = seg(t, si1 - 0.12, si1);
+    dollop.visible = t >= si1 - 0.12 && t < si1;
     dollop.position.set(0, topY + 0.06 * (1 - dl * dl), 0);
     spoon.visible = t >= si0 && t < so1;
     if (spoon.visible) {
@@ -607,8 +607,8 @@ export async function create(spec, { W, H }) {
     // mozzarella: pezzi strappati che cadono uno alla volta; in forno si sciolgono
     const [md0, md1] = A.mozz_drop || [15, 15.85];
     for (const [k, m] of mozzPieces.entries()) {
-      const tl = md0 + 0.3 + (md1 - md0 - 0.3) * k / (mozzPieces.length - 1);
-      const d = drop(t, tl, 0.45, 0.3);
+      const tl = md0 + 0.16 + (md1 - md0 - 0.16) * k / (mozzPieces.length - 1);
+      const d = drop(t, tl, 0.45, 0.16);
       if (!d) { m.visible = false; continue; }
       m.visible = true;
       const melt = cook;
@@ -628,12 +628,12 @@ export async function create(spec, { W, H }) {
     }
     const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
     for (let i = 0; i < NG; i++) {
-      const ue = hash(i, 1, 11), te = g0 + (g1 - g0 - 0.35) * ue;
+      const ue = hash(i, 1, 11), te = g0 + (g1 - g0 - 0.2) * ue;
       const ang = hash(i, 2, 11) * TAU, rr = 0.143 * Math.sqrt(hash(i, 3, 11));
       const lx = rr * Math.cos(ang), lz = rr * Math.sin(ang), ly = topY + 0.006 + 0.004 * hash(i, 4, 11);
       if (t < te) { sc.set(0, 0, 0); ps.set(0, -1, 0); }
       else {
-        const u = clamp01((t - te) / 0.35);
+        const u = clamp01((t - te) / 0.2);
         const sx = gx(ue) + (hash(i, 5, 11) - 0.5) * 0.06, sz = -0.11 + (hash(i, 6, 11) - 0.5) * 0.04;
         ps.set(lerp(sx, lx, u), lerp(0.29, ly, u * u), lerp(sz, lz, u)); sc.set(1, 1, 1);
       }
@@ -645,10 +645,10 @@ export async function create(spec, { W, H }) {
     // basilico: le foglie scendono ondeggiando e si posano
     const [b0, b1] = A.basil_fall || [23.85, 24.6];
     for (const [k, lf] of leaves.entries()) {
-      const tl = b0 + 0.45 + (b1 - b0 - 0.45) * k / (leaves.length - 1);
-      if (t < tl - 0.45) { lf.visible = false; continue; }
+      const tl = b0 + 0.25 + (b1 - b0 - 0.25) * k / (leaves.length - 1);
+      if (t < tl - 0.25) { lf.visible = false; continue; }
       lf.visible = true;
-      const u = clamp01((t - (tl - 0.45)) / 0.45), w = 1 - u;
+      const u = clamp01((t - (tl - 0.25)) / 0.25), w = 1 - u;
       lf.position.set(lf.userData.x + 0.05 * Math.sin(u * 7 + k) * w, topY + 0.012 + 0.002 * k + 0.55 * w * w, lf.userData.z - 0.22 * w);
       lf.rotation.set(0.9 * Math.sin(u * 9 + k) * w, lf.userData.ry + 1.5 * w, 0.6 * Math.cos(u * 8) * w);
     }
@@ -676,7 +676,7 @@ export async function create(spec, { W, H }) {
     }
 
     // ---- ancoraggi (posizione sullo schermo in pixel nativi)
-    anchorState.center = t >= 8.4 && t < 10.3; anchorState.pizza = pizzaOn; anchorState.pizzaEdge = pizzaOn;
+    anchorState.center = t >= (dropAt.grana ?? 7) - 0.1 && t < c0; anchorState.pizza = pizzaOn; anchorState.pizzaEdge = pizzaOn;
   }
 
   return {

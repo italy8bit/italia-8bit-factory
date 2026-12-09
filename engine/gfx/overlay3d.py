@@ -101,7 +101,7 @@ class Overlay3D:
             words = L["text"].split()
             lines = [L["text"]] if F.measure(L["text"], "sans", 2) <= 124 else [" ".join(words[:1]), " ".join(words[1:])]
             n_chars = sum(len(s) for s in lines)
-            shown = int((t - L["t0"]) * 40) + 1
+            shown = int((t - L["t0"]) * 60) + 1
             bw = max(F.measure(s, "sans", 2) for s in lines) + 10
             bh = len(lines) * 20 + 4
             bx = int(min(max(x - bw // 2, 4), W - 4 - bw))
@@ -136,7 +136,7 @@ class Overlay3D:
             words = D.tokens(S["text"])
             lines = D.wrap_tokens(words, W - 40, "sans", 2)
             total = sum(len("".join(x for x, _ in w)) for ln in lines for w in ln)
-            shown = int((t - S["t0"]) * 45) + 1
+            shown = int((t - S["t0"]) * 70) + 1
             lh = 20
             bw = max(D.line_width(l, "sans", 2) for l in lines) + 16
             bh = len(lines) * lh + 6

@@ -17,8 +17,8 @@ Fonte: analisi fotogramma per fotogramma del video di riferimento fornito dal pr
 |---|---|---|---|
 | A | **2D piatto** | camera zenitale (pitch 90°, yaw 0°), focale lunga (circa 120 mm), azioni chiare e grafiche | libera |
 | B | **innesco** | l'ultimo gesto dell'azione (nel riferimento: la marmellata). Lo switch parte qui, mai prima | 0,2-0,3 s |
-| C | **switch** | pitch 90° -> 45-55°, yaw 0° -> circa ±20°, focale 120 -> 40-45 mm, distanza ridotta in proporzione (dimensione del soggetto quasi costante), ease-in-out | **0,5 s (15 fotogrammi)** |
-| D | **tenuta eroe** | camera quasi ferma con leggera deriva, scintille a croce (+) bianche e gialle che lampeggiano intorno al soggetto | 0,3-0,6 s |
+| C | **switch** | pitch 90° -> 45-55°, yaw 0° -> circa ±20°, focale 120 -> 40-45 mm, distanza ridotta in proporzione (dimensione del soggetto quasi costante), ease-in-out | **0,35-0,5 s (10-15 fotogrammi)**; nel video pizza 0,35 s (ritmo dell'aggancio) |
+| D | **tenuta eroe** | camera quasi ferma con leggera deriva (nel video pizza: orbita di circa 20° per tenere il ritmo), scintille a croce (+) bianche e gialle che lampeggiano intorno al soggetto | 0,3-0,6 s |
 | E | **ritorno** | movimento inverso fino al 2D piatto, oppure uscita (l'oggetto nuovo **cade dall'alto**, grande, con ombra larga che si stringe all'atterraggio) | 0,4-0,5 s |
 
 ## 3. Regole
