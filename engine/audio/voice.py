@@ -46,28 +46,58 @@ def _read(path: Path) -> np.ndarray:
     return np.interp(np.arange(n) * sr / SR, np.arange(len(x)), x)
 
 
-def say(text: str, speed: float = 0.85) -> np.ndarray:
-    """speed = length-scale di Piper (minore = piu' veloce). Restituisce mono float a SR, bordi muti tagliati."""
+STYLES = {
+    # nome: (velocita' = length-scale, espressivita' noise_scale, ritmo noise_w, pausa tra frasi, voce calda si/no)
+    "svelta": dict(speed=0.82, noise=0.5, w=0.33, pause=0.1, warm=False),
+    "calda": dict(speed=0.95, noise=0.6, w=0.6, pause=0.25, warm=True),
+    "racconto": dict(speed=1.02, noise=0.667, w=0.8, pause=0.35, warm=True),
+}
+
+
+def warm(x: np.ndarray) -> np.ndarray:
+    """Voce piu' calda: bassi +3 dB (sotto 250 Hz), acuti piu' morbidi (sopra 5 kHz), un filo di eco di stanza."""
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    g = 1 + 0.41 / (1 + (f / 250) ** 4)                 # +3 dB sui bassi
+    g *= 1 / np.sqrt(1 + (f / 5000) ** 4)               # acuti morbidi
+    y = np.fft.irfft(X * g, n=len(x))
+    rng = np.random.default_rng(11)                     # eco corta (stanza piccola, 0,25 s)
+    n = int(0.25 * SR)
+    ir = rng.normal(0, 1, n) * np.exp(-np.arange(n) / (0.06 * SR))
+    ir[: int(0.012 * SR)] = 0
+    wet = np.convolve(y, ir)[: len(y)]
+    wet *= 0.10 * (np.abs(y).max() / (np.abs(wet).max() + 1e-9))
+    y = y + wet
+    return y / (np.abs(y).max() + 1e-9) * (np.abs(x).max())
+
+
+def say(text: str, speed: float | None = None, style: str = "svelta") -> np.ndarray:
+    """Frase -> numpy float mono a SR, bordi muti tagliati. style = una voce di STYLES; speed la sostituisce."""
+    st = dict(STYLES[style])
+    if speed is not None:
+        st["speed"] = speed
     CACHE.mkdir(parents=True, exist_ok=True)
-    key = hashlib.sha1(f"{MODEL}|{speed}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"{MODEL}|{sorted(st.items())}|{text}".encode()).hexdigest()[:16]
     wav = CACHE / f"{key}.wav"
     if not wav.exists():
         onnx = ensure_model()
-        subprocess.run([sys.executable, "-m", "piper", "-m", str(onnx), "--length-scale", str(speed), "-f", str(wav)],
+        subprocess.run([sys.executable, "-m", "piper", "-m", str(onnx), "--length-scale", str(st["speed"]),
+                        "--noise-scale", str(st["noise"]), "--noise-w", str(st["w"]),
+                        "--sentence-silence", str(st["pause"]), "-f", str(wav)],
                        input=text.encode(), check=True, capture_output=True)
     x = _read(wav)
     nz = np.nonzero(np.abs(x) > 0.015)[0]
     if len(nz):
         x = x[max(0, nz[0] - int(0.02 * SR)):nz[-1] + int(0.06 * SR)]
-    return x
+    return warm(x) if st["warm"] else x
 
 
 def track(duration: float, lines: list) -> np.ndarray:
-    """lines = [(tempo, testo) o (tempo, testo, speed)] -> traccia mono lunga `duration` secondi."""
+    """lines = [(tempo, testo), (tempo, testo, speed) o (tempo, testo, speed, style)] -> traccia mono."""
     out = np.zeros(int(duration * SR))
     for item in lines:
         t, text = item[0], item[1]
-        clip = say(text, *(item[2:3]))
+        clip = say(text, *(item[2:4]))
         i0 = int(t * SR)
         n = min(len(clip), len(out) - i0)
         if n > 0:

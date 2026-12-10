@@ -155,6 +155,11 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   femminile italiana "paola"; il modello va in `audio/voices/` (ignorato da git, si scarica da solo).
   `render(..., voice=[(t, testo, velocita')])`; `synth.mix(..., voice=)` abbassa la musica sotto la voce.
   Una frase di cartello letta dura circa 3 s (velocita' 0,82): 12 cartelli + voce non stanno in 30 s.
+- DECISO (10/12): video da **60 s con voce** (sceneggiatura v3 `docs/santa_lucia/sceneggiatura_60.md`). Testo della
+  voce e parole chiave dei cartelli in `tools/santa_lucia_testo.py` (fonte unica). Stili voce in `voice.STYLES`:
+  `svelta`, `calda` (proposto: 49 s di parlato su 60), `racconto`; `warm()` = bassi +3 dB, acuti morbidi, eco corta.
+  Prova: `python3 -m tools.santa_lucia_voce_prova` -> `output/santa_lucia/voce_{A,B,C}_*.m4a`.
+  Lucia entra ogni volta in modo diverso; l'asinello e' nascosto in ogni scena (tormentone).
   2D = mm 120, dist 75; switch verso destra (yaw 25). Comparse in `characters/chibi.py`: `BABBO_NATALE`, `BAMBINO`,
   facce `perplessa`, `sorpresa` (foglio: `output/personaggi/comparse_foglio.png`).
 - Prova animata Venezia (6 s): `python3 -m tools.santa_lucia_venezia_anim` -> `output/santa_lucia/prova_venezia.mp4`.

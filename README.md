@@ -47,6 +47,7 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 
 ## Personaggi speciali (chibi 8-bit)
 - `python3 -m characters.chibi` -> `output/personaggi/santa_lucia_foglio.png` (manichino + pose di Santa Lucia)
+- Santa Lucia 60 s: sceneggiatura `docs/santa_lucia/sceneggiatura_60.md`, prova voce `python3 -m tools.santa_lucia_voce_prova`
 - Pezzo 1 borgo del Nord: `python3 -m tools.santa_lucia_borgo` -> `output/santa_lucia/pezzo1_borgo.mp4`
 - Prova animata Venezia 2D->3D: `python3 -m tools.santa_lucia_venezia_anim` -> `output/santa_lucia/prova_venezia.mp4`
 - Video Santa Lucia: `docs/santa_lucia/info.md` (info verificate), `docs/santa_lucia/sceneggiatura.md`
