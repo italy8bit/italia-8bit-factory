@@ -177,6 +177,8 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Luogo `world/places/siracusa.js` (giorno, anno 304, lastre crema, case con terrazze, tempio dorico, palme, muretto
   per l'asinello; ancore `tetto_dietro`, `tetto`, `muretto`). REWIND 2026->304, Lucia sbuca da dietro la casa bassa
   e si siede sul tetto, switch 3D, raggi su "luce", monete ai poveri, fidanzato arrabbiato. Voce provvisoria (stile C).
+- Testo v4 (11/12, 158 parole) in `tools/santa_lucia_testo.py`, voce `allegra` (`T.STILE`): ascolto completo
+  `python3 -m tools.santa_lucia_testo_prova` -> `output/santa_lucia/testo_v4_allegra.m4a` (circa 57 s con le pause).
 - `skyDome` accetta rampe con meno di 8 colori (ripete l'ultimo). Font SANS: aggiunto `=`.
 ## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
 - Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).

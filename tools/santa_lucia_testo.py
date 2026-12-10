@@ -2,10 +2,14 @@
 
 Ogni battuta: (scena, voce letta, cartello breve con le *parole chiave*). La sceneggiatura completa e' in
 docs/santa_lucia/sceneggiatura_60.md.
+
+STILE = voce consigliata (engine/audio/voice.STYLES).
 """
 from __future__ import annotations
 
-BATTUTE = [
+STILE = "allegra"
+
+BATTUTE_V3 = [
     ("borgo", "Al Nord, in tante città, i regali non li porta Babbo Natale: li porta lei. "
               "E se la spii... cenere negli occhi!",
      "Regali? *Non* Babbo Natale... | Se la spii: *cenere negli occhi*!"),
@@ -37,6 +41,36 @@ BATTUTE = [
      "*Carote* e *fieno* per l'asinello | e *non spiarla*!"),
 ]
 
+
+# v4 (11/12): testo piu' vivo, con curiosita' (nave del grano, chiesa sotto la stazione, canzone napoletana)
+BATTUTE = [
+    ("borgo", "Babbo Natale? Qui non serve: al Nord i regali li porta lei. "
+              "E guai a spiarla: cenere negli occhi!",
+     "Babbo Natale? *Non serve* | Se la spii: *cenere negli occhi*!"),
+    ("siracusa", "Riavvolgiamo: Siracusa, anno trecentoquattro. Si chiama Lucia, da lux: luce!",
+     "Siracusa, anno *304* | LUX = *luce*"),
+    ("poveri", "Regala la sua dote ai poveri. Il fidanzato? Furioso: la denuncia!",
+     "La dote ai *poveri* | Il fidanzato *la denuncia*"),
+    ("leggende", "Mille buoi non riescono a spostarla. E il fuoco? Neanche la sfiora!",
+     "*Mille buoi*: non si sposta | Il *fuoco* non la sfiora"),
+    ("occhi", "E gli occhi sul piattino? Leggenda: è lei che protegge la vista!",
+     "Gli *occhi* sul piatto | Protegge la *vista*"),
+    ("sole", "Tredici dicembre: il giorno più corto che ci sia! Col calendario antico, quasi vero.",
+     "*13 dicembre* | Il giorno *più corto*"),
+    ("cuccia", "In Sicilia niente pane: una nave di grano salvò Palermo dalla fame. Cuccìa e arancine!",
+     "Nave del *grano* | *Cuccìa* e *arancine*!"),
+    ("viaggio", "Colpo di scena: il suo corpo finisce a Costantinopoli... "
+                "e nel milleduecentoquattro lo rubano i Veneziani!",
+     "1039: *Costantinopoli* | 1204: *i Veneziani*!"),
+    ("venezia", "Per questo la stazione di Venezia si chiama Santa Lucia: lì c'era la sua chiesa!",
+     "*Venezia Santa Lucia* | qui c'era la sua *chiesa*"),
+    ("dante", "Nella Divina Commedia? È lei che solleva Dante mentre dorme!",
+     "*Dante* | la *Divina Commedia*"),
+    ("svezia", "In Svezia: ragazze in bianco, corona di candele... e una canzone napoletana!",
+     "*Svezia*: corona di *candele* | canzone *napoletana*!"),
+    ("finale", "Stanotte carote per l'asinello, e tutti a letto: passa solo se dormi!",
+     "*Carote* per l'asinello | e tutti *a letto*!"),
+]
 
 def voce():
     return [b[1] for b in BATTUTE]

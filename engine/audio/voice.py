@@ -51,6 +51,8 @@ STYLES = {
     "svelta": dict(speed=0.82, noise=0.5, w=0.33, pause=0.1, warm=False),
     "calda": dict(speed=0.95, noise=0.6, w=0.6, pause=0.25, warm=True),
     "racconto": dict(speed=1.02, noise=0.667, w=0.8, pause=0.35, warm=True),
+    # C piu' allegra: un po' piu' svelta, piu' espressiva, voce alzata del 5% e piu' "presente" (2-4 kHz)
+    "allegra": dict(speed=0.96, noise=0.8, w=0.9, pause=0.22, warm=True, pitch=1.05, bright=True),
 }
 
 
@@ -89,6 +91,13 @@ def say(text: str, speed: float | None = None, style: str = "svelta") -> np.ndar
     nz = np.nonzero(np.abs(x) > 0.015)[0]
     if len(nz):
         x = x[max(0, nz[0] - int(0.02 * SR)):nz[-1] + int(0.06 * SR)]
+    if st.get("bright"):
+        X = np.fft.rfft(x)
+        f = np.fft.rfftfreq(len(x), 1 / SR)
+        x = np.fft.irfft(X * (1 + 0.26 * np.exp(-((f - 3000) / 1200) ** 2)), n=len(x))   # +2 dB a 3 kHz
+    p = st.get("pitch", 1.0)
+    if p != 1.0:                                    # voce piu' alta (e appena piu' svelta)
+        x = np.interp(np.arange(int(len(x) / p)) * p, np.arange(len(x)), x)
     return warm(x) if st["warm"] else x
 
 
