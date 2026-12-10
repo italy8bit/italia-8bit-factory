@@ -173,8 +173,8 @@ SHOTS = [
                    gesti=[(0, "indica avanti", "capisci", True), (1.4, "riposo", "sorriso vero", True), (2.4, "mano sul fianco", "sorriso vero", True)])),
     dict(id="s18", t0=52.0, t1=58.0, place="cucina", cam=lambda u: lerp_cam(C15, toward(C15, 0.12), u / 6.0), table="dolci",
          alex=dict(piedi=SB.ALEX_TAVOLA, vista="davanti",
-                   gesti=[(0, "mani sui fianchi", "sorriso vero", False), (2.6, "riposo", "occhiolino", False),
-                          (3.6, "saluto", "sorriso vero", False), (5.2, "riposo", "sorriso vero", False)])),
+                   gesti=[(0, "mani sui fianchi", "sorriso vero", False), (2.0, "riposo", "sorriso vero", False),
+                          (3.8, "riposo", "occhiolino", False), (4.8, "saluto", "sorriso vero", False), (5.9, "riposo", "sorriso vero", False)])),
     dict(id="s19", t0=58.0, t1=60.0, place="cucina", cam=lambda u: lerp_cam(toward(C15, 0.12), C1, u / 2.0), table="dolci",
          alex=dict(piedi=SB.ALEX_TAVOLA, vista="davanti", gesti=[(0, "riposo", "sicuro", False)]),
          cta=(58.0, 59.5, "Pandoro o panettone? Scrivilo nei *commenti*.")),
@@ -472,7 +472,7 @@ SFX = ([(i * 0.5, "tick") for i in range(10)] + [(6.9, "whoosh"), (8.9, "whoosh"
        + [(20.5 + i * 0.5, "click") for i in range(5)] + [(23.0, "whoosh"), (24.0, "whoosh"), (25.5, "sparkle"),
        (29.6, "label"), (30.1, "label"), (30.6, "label"), (31.6, "swish"), (32.8, "sparkle"), (33.3, "label")]
        + [(34.5 + i * 0.125, "tick") for i in range(14)] + [(39.6, "title"), (45.0, "whoosh"), (48.9, "badum"),
-       (55.0, "ping"), (55.8, "sparkle")])
+       (56.0, "ping"), (56.9, "sparkle")])
 
 
 def audio(bs, path):
