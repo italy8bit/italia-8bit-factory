@@ -132,7 +132,31 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `world/lib/cam.js` (Catmull-Rom, focale in mm, lieve "a mano"); folle a blocchi e piccioni in `world/lib/people.js`.
   Inquadrature in `shots/*.json`. Tempi misurati: 5-9 s di calcolo per secondo di video.
 
+## NPC DEL MONDO (6 abitanti, 2.5D come Alex Donghi)
+- `characters/npc_base.py` = BASE PIATTA (manichino) da cui partono tutti gli NPC (anche futuri, di altre epoche):
+  primitive e pittura di Alex, proporzioni `ETA` (testa ovale, collo, busto a uovo `uovo()`, niente arti; bambini
+  circa 0,7 degli adulti), volto vivo, animazione. Foglio `python3 -m characters.npc_base` -> `output/npc/02_npc_base.png`.
+- `characters/npc.py`: bimbo, bimba, uomo, donna, nonno, nonna = dati (`NPC`) + vestiti + capelli sopra la base.
+  I vestiti sono disegnati sulle misure `VESTI_REF` e scalati con `c.ux`/`c.uy`.
+- `draw(F, nome, x, g, k, vista="davanti"|"dietro", lid, talk, hover)`.
+- Volto vivo: `palpebra(f, nome)` (sequenza di Alex socchiuso-chiuso-chiuso-socchiuso, ognuno sfasato;
+  gli anziani a volte due battiti), bocca `talk` 0 chiusa / 1 / 2 / 3 (con denti), `bocca_da_volume(v)`.
+- Fluttuazione: `fluttua(f, nome)` = chiavi sulle battute (sale 3 unità in 1 battuta, scende in 1: velocità x2
+  approvata il 7/12), ease in/out
+  smoothstep come `alex_anim`, pixel interi, pose a due, ombra che si stringe.
+- Foglio: `python3 -m characters.npc` -> `output/npc/01_npc_sheet.png`. Test: `python3 -m tests.test_npc`.
+- Prova di misure (7/12): `tools/npc_prova_vicolo.py <sfondo.npy>` -> `output/npc/03_prova_vicolo.mp4` (5 s, giorno,
+  vicolo v3 `tools/v3/vicolo.js`, camera che scorre a 0,6 m/s; Alex cammina su z=0, NPC davanti alle case).
+  Scala nel mondo: NPC adulto 1,45 m alla testa (`NPC_M`), bimbi circa 1,05 m; Alex `ALEX_K` (1,45 = circa 2 m con
+  le orecchie). `--scala` -> `output/npc/04_scala_alex.png` (Alex a k 1,25 / 1,45 / 1,65 accanto agli NPC).
+- MISURE APPROVATE (titolare, 7/12, salvataggio "NPC v1"): Alex `ALEX_K = 1,45` (circa 2 m con le orecchie, un terzo
+  dello schermo); NPC adulto 1,45 m alla testa, bimbi circa 1,05 m, anziani circa 1,35 m (`NPC_M`). I 6 NPC sono approvati.
+- REGOLE NPC DA SEGUIRE SEMPRE quando si scrivono video con gli NPC: leggere `docs/NPC_BIBBIA.md` (scheda ufficiale).
+
 ## LUPO V2 (mascotte 2D, richiesta dal titolare il 6/12)
+- Nome della mascotte: **Alex Donghi** (nome e cognome, deciso dal titolare il 7/12). Salvataggi: "Alex Donghi v1" (ramo `claude/epic-brahmagupta-7ho04f`) e "Alex Donghi v2" (ramo `claude/cool-brahmagupta-bnzylj`:
+  gerarchia a strati + viste da dietro, 7/12)
+  (lupo nudo: davanti, 3/4, profilo; zampe e testa di 3/4 sistemate; gambe e piedi messi da parte).
 - Il lupo resta in 2D (niente 3D): disegnato in codice, si lavora "parte per parte" (mani, braccia, gambe, testa, coda).
 - Scheda: `characters/LUPO_V2.md`. Disegno base `characters/base/lupo_base_v2.py`: NON si modifica, le parti nuove
   si aggiungono da fuori. Gli scenari (porto, paesello) servono solo come riferimento o sfondo.
@@ -152,6 +176,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Di profilo i cuscinetti NON si vedono (deciso dal titolare): zampe aperte e lontane mostrano il dorso.
 - DA RICORDARE (titolare): quando faremo il movimento, aggiornare le braccia del giro (`lupo_turn.body_turn`)
   con le zampe nuove (ora usa ancora le braccia vecchie).
+- 3/4: le gambe sono due pezzi uniti (la lontana dietro, più scura, a x 9,5), senza il taglio tra le due.
 - Gambe e piedi: `characters/lupo_gambe.py`, test `python3 -m tests.test_gambe`. Catena anca -> ginocchio -> caviglia
   -> piede come le braccia: `Leg(knee=(avanti/fuori, su), ankle=(avanti/fuori, su), foot, fa, over)` = spostamenti
   dalla posa in piedi (anca dal corpo, ginocchio e caviglia dal suolo); `knee=None` = cinematica inversa.
@@ -256,3 +281,31 @@ Dettagli completi, prove e numeri: `docs/NOTE_TECNICHE.md` (leggere SOLO la sezi
   o nel mondo (`pos`); nelle scene 1 e 8 è fuori dalla finestra, ritagliato sull'apertura vista da dentro.
   Controllo automatico: avvisa se sottotitolo o testo toccano il viso del lupo.
 - Font: aggiunto il segno "=" (SANS e SERIF) per "LUX = LIGHT".
+- Gerarchia a strati (dal 7/12): tabella dei pezzi `characters/ALEX_PEZZI.md`, inventario automatico
+  `python3 -m characters.alex_inventario` (registra il lupo mentre si disegna: strato = ordine di pittura) ->
+  `output/alex/01_inventario_strati.png`. Gli strati si dipingono in ordine sulla STESSA tela (il contorno dipende
+  da cosa c'è sotto) e i giunti restano morbidi sui perni (`joins`).
+- Gerarchia fase 2: `characters/alex.py` (`GERARCHIA` pezzo -> genitore + perno, `STRATI` ordine di pittura,
+  `draw(F, x, g, k, "profilo"|"34", posa={pezzo: (dx, dy, gradi)})`). Pezzi fusi = "pelle unica": più pezzi con la
+  loro forma, dipinti in un solo strato (testa = cranio + guance + muso). Posa vuota identica al pixel:
+  `python3 -m tests.test_alex`. Foglio `output/alex/02_gerarchia.png`.
+- Viste da dietro (fase 3): `draw(..., "dietro")` (= `B.body_front(back=True)` con braccia nuove, identico al pixel),
+  `"34dietro"` (sagoma del 3/4 con la profondità rovesciata: muso dietro il cranio, coda davanti) e
+  `specchio=True` (coordinate ribaltate, non l'immagine: luce da sinistra). Coda davanti al corpo (titolare).
+  Foglio `output/alex/03_viste_dietro.png` (dietro 180, 3/4 da dietro 225, profilo altro lato 270).
+- Profilo (7/12, approvato): occhio alla radice del muso (`EYE_SIDE` in `characters/alex.py`), il muso sta davanti
+  e il dorso del naso passa sopra l'angolo dell'occhio; sopracciglio sull'arcata. `occhio_v1` = versione di prima.
+- 3/4 (7/12, approvato): stessa regola, occhi alla radice del muso (`EYE34`), il muso copre l'angolo dell'occhio
+  lontano, sopracciglia sull'arcata (`BROW34`). `occhio34_v1` = versione di prima.
+- Vista davanti a strati + coda a segmenti (fase 4, 7/12, approvato): `draw(..., "davanti")` identica al pixel al
+  lupo approvato; coda `coda -> coda2 -> coda3` in tutte le viste, sempre una sola sagoma. Foglio
+  `output/alex/06_davanti_e_coda.png`. Ora Alex ha 6 viste a strati (davanti, 3/4, profilo, dietro, 3/4 dietro, altro lato).
+- Animazione fase 1 "fermo ma vivo" (7/12, approvato): `characters/alex_anim.py` (pose chiave sulle battute, clip
+  `respiro`, `coda`, `orecchie` + ciglia, si sommano; pixel interi, pose a due). Video `output/alex/07_fermo_vivo.mp4`,
+  test `python3 -m tests.test_alex_anim`. Salvataggio "Alex Donghi v3".
+- Primo video di prova (7/12, salvato): `tools/alex_prova_porto.py <sfondo.npy>` -> `output/alex/08_prova_porto.mp4`
+  (porticciolo di giorno dal ramo dello stile v3, Alex cammina, si gira, saluta e parla con la voce del titolare
+  `audio/voice/alex/prova_voce.wav`, bocca a tempo col volume). Camminata nella gerarchia: `opzioni["passo"]`.
+- Carattere ed espressioni (7/12, approvato, salvataggio "Alex Donghi v4"): scheda `characters/ALEX_CARATTERE.md`;
+  `EXPR_ALEX` (`capisci`, `ma che fai`, `odio amo`, `sorriso vero`), bocca che parla in tutte le viste, denti da lupo
+  smussati, punto luce fisso negli occhi (test in `tests.test_alex`). Foglio `output/alex/09_espressioni_denti.png`.

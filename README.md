@@ -52,6 +52,11 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 - Fase 3 (tre inquadrature di prova): fatta. `python3 -m tests.phase3` crea `output/shot_colosseo_tramonto.mp4`,
   `output/shot_milano_notte.mp4`, `output/shot_trecime_alba.mp4` e i fogli di contatto.
 
+## Nuovo: NPC del mondo
+Sei abitanti senza braccia e gambe (bimbo, bimba, uomo, donna, nonno, nonna) che fluttuano, sbattono le palpebre
+e muovono la bocca (3 aperture). Foglio fronte/retro: `python3 -m characters.npc` -> `output/npc/01_npc_sheet.png`.
+Base piatta per NPC futuri: `python3 -m characters.npc_base` -> `output/npc/02_npc_base.png`.
+Prova di misure con Alex nel vicolo (5 s): `output/npc/03_prova_vicolo.mp4`, confronto taglie `output/npc/04_scala_alex.png`.
 ## La mascotte: LUPO V2 (2D, parte per parte)
 Il lupo blu col foulard rosso, disegnato in codice in 2D. Scheda completa: `characters/LUPO_V2.md`.
 ```bash

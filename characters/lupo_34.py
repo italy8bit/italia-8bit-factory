@@ -132,17 +132,23 @@ def body_34(F, x, g, k=1.0, arms=((75, -10, "mitt"), (75, -10, "mitt")), expr="s
     B.draw_arm(F, x - 2 * k, g - yo, k, 1, arms[1], dim=-0.16)      # braccio lontano, dietro al corpo
     m = B.oval(F, x + 1 * k, g - 62 * k, 17.5 * k, 20 * k) | B.oval(F, x + 2 * k, g - 46 * k, 21 * k, 17 * k)
     m |= B.oval(F, x, g - 75 * k, 17 * k, 8.5 * k)
-    for lx, fw in ((-8, 1.0), (11, 0.9)):                                # gamba vicina e lontana, piedi verso destra
-        m |= B.tube(F, [(x + (lx + 1) * k, g - 36 * k), (x + lx * k, g - 21 * k), (x + lx * k, g - 9 * k)],
-                    [10.5 * k * fw, 9 * k * fw, 7.6 * k * fw])[0]
-        m |= B.oval(F, x + (lx + 4) * k, g - 5 * k, 12 * k * fw, 5.8 * k) & (F.Y < g)
+    # gamba lontana: pezzo a parte DIETRO la vicina (più scura, un po' più stretta), niente taglio tra le due
+    fl, ffw = 9.5, 0.9
+    far = B.tube(F, [(x + (fl + 1) * k, g - 36 * k), (x + fl * k, g - 21 * k), (x + fl * k, g - 9 * k)],
+                 [10.5 * k * ffw, 9 * k * ffw, 7.6 * k * ffw])[0]
+    far |= B.oval(F, x + (fl + 4) * k, g - 5 * k, 12 * k * ffw, 5.8 * k) & (F.Y < g)
+    far = (B._blur(B._blur(far.astype(np.float32), 3 * k), 3 * k) > 0.44) & (F.Y < g)
+    B.layer(F, far, [(None, "fur")], blur=6 * k, bias=-0.14)
+    for d in (-3, 1, 5):
+        B.line(F, [(x + (fl + 6 + d) * k, g - 4.5 * k), (x + (fl + 6 + d) * k, g - 1.2 * k)], max(1, 0.9 * k))
+    m |= B.tube(F, [(x - 7 * k, g - 36 * k), (x - 8 * k, g - 21 * k), (x - 8 * k, g - 9 * k)],
+                [10.5 * k, 9 * k, 7.6 * k])[0]
+    m |= B.oval(F, x - 4 * k, g - 5 * k, 12 * k, 5.8 * k) & (F.Y < g)
     m = (B._blur(B._blur(m.astype(np.float32), 3 * k), 3 * k) > 0.44) & (F.Y < g)
-    m &= ~B.poly(F, [(x - 1 * k, g + 1), (x + 1.5 * k, g - 24 * k), (x + 3.5 * k, g - 24 * k), (x + 6 * k, g + 1)])
     cream = (B.oval(F, x + 7 * k, g - 48 * k, 13 * k, 20 * k) | B.oval(F, x + 6 * k, g - 70 * k, 10 * k, 7 * k)) & m
     B.layer(F, m, [(None, "fur"), (cream, "cream")], blur=8 * k)
-    for lx in (-8, 11):
-        for d in (-3, 1, 5):
-            B.line(F, [(x + (lx + 6 + d) * k, g - 4.5 * k), (x + (lx + 6 + d) * k, g - 1.2 * k)], max(1, 0.9 * k))
+    for d in (-3, 1, 5):
+        B.line(F, [(x + (-2 + d) * k, g - 4.5 * k), (x + (-2 + d) * k, g - 1.2 * k)], max(1, 0.9 * k))
     head_34(F, x + 1 * k, g + B.HEAD_Y * k - yo, k * B.HS, e, talk, prima=prima)
     y = g + (B.NECK_Y + 2) * k - yo
     band = B.poly(F, [(x - 14 * k, y - 4 * k), (x + 4 * k, y - 1.5 * k), (x + 17 * k, y - 4 * k), (x + 16 * k, y + 2.5 * k),

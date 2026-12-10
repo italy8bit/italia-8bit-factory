@@ -1,3 +1,7 @@
+> Mascotte: **Alex Donghi**. Versioni salvate: "Alex Donghi v1" (ramo `claude/epic-brahmagupta-7ho04f`: davanti, 3/4, profilo);
+> "Alex Donghi v2" (ramo `claude/cool-brahmagupta-bnzylj`: gerarchia a strati `characters/alex.py` + viste da dietro:
+> dietro 180, 3/4 da dietro 225, profilo dall'altro lato 270, foglio `output/alex/03_viste_dietro.png`).
+
 # LUPO V2 (versione ufficiale della mascotte, da usare in tutte le pagine)
 
 "Lupo V2" = il **Lupo base v2** approvato dal titolare, con tutto quello che sa fare.
