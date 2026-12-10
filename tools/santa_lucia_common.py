@@ -184,8 +184,11 @@ def render(out, spec, dur, overlay, cues, nostab=(), frame_at=None, title="", co
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     n = int(round(dur * FPS))
     times = [i / FPS for i in range(n)]
-    anch = web3d.anchors(spec, times)
+    anch = web3d.anchors(spec, times) if spec else [{} for _ in times]     # spec None = pezzo solo 2D (mappa)
     wav = Path(out).with_suffix(".wav")
+    import json                                  # per il montaggio: durata, effetti e voce del pezzo
+    Path(out.replace(".mp4", "_audio.json")).write_text(json.dumps(
+        {"dur": dur, "cues": [list(c) for c in cues], "voice": [list(v) for v in (voice or [])]}, ensure_ascii=False))
     vt = None
     if voice:                                   # voce narrante (Piper, locale): [(tempo, testo), ...]
         from engine.audio import voice as V
