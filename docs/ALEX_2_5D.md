@@ -2,6 +2,9 @@
 
 Versione bozza 0.1, 10/12/2026. Quando Giulio la approva diventa la sezione 2.12 della Bibbia.
 
+**Da guardare:** `output/alex/10_bozza_2_5d.png` (porto: mondo 3D, Alex nel mondo, prospettiva e viste, luce di
+tramonto e sera). Si rifà con `python3 -m tools.alex25d_bozza`.
+
 ## In una frase
 Alex è un **disegno 2D fatto in codice** (non un modello 3D) che **vive dentro il mondo 3D**: sta in un punto preciso
 della scena in metri, diventa più grande o più piccolo con la prospettiva, prende la luce dell'orario e fa ombra a
@@ -47,5 +50,8 @@ terra. "2" perché è disegnato piatto, "0,5" perché sa dove si trova nello spa
 1. Un modulo unico `engine/alex25d.py` che faccia i passi 2-9 per qualsiasi video (oggi sono sparsi in 3 prove).
 2. Nel JSON del video un blocco `"alex"` con posizione, direzione, pose e battute; scelta automatica della vista.
 3. Un test che verifichi altezza in pixel, piedi a terra (niente "scivolate") e colori di Alex invariati.
-4. Le cose già in "Da fare" della Bibbia: camminata di 3/4 e frontale, giro fluido, tic del foulard, luce di notte
+4. **Oggetti più vicini di Alex** (problema visto nella bozza: il vaso in primo piano viene coperto da Alex anche se
+   è più vicino alla camera). Due strade: la regia evita di mettere oggetti tra camera e Alex, oppure si usa la
+   profondità del mondo 3D per far passare davanti ad Alex ciò che è più vicino (mai sul muso).
+5. Le cose già in "Da fare" della Bibbia: camminata di 3/4 e frontale, giro fluido, tic del foulard, luce di notte
    e di tramonto (oggi al tramonto in controluce Alex diventa quasi nero).
