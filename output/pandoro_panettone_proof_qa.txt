@@ -1,0 +1,20 @@
+CONTROLLO QUALITÀ: pandoro_panettone_proof.mp4
+
+Controlli bloccanti:
+  OK    risoluzione 1080x1920 (1080x1920 verticale o 1920x1080 orizzontale)
+  OK    fotogrammi al secondo 30/1 (obiettivo 30/1)
+  OK    video h264 yuv420p (H.264 yuv420p)
+  OK    audio aac (AAC)
+  OK    loudness -14.2 LUFS (obiettivo -14 ±1; RMS -16.0 dB, solo informativo)
+  OK    picco reale -2.6 dBTP (massimo -1.5)
+  OK    tempo 117 BPM (obiettivo 120 ±3)
+  OK    loop: differenza primo/ultimo fotogramma 1.08 (obiettivo <= 3.0)
+
+Consigli (non bloccanti):
+  nota  movimento medio 2.05 (consigliato 5.5-10.0)
+  nota  fotogrammi fermi 13.5% (consigliato < 1.0%)
+  nota  tagli netti 17 in 60.0 s (consigliato al massimo 12)
+  nota  movimento sul battito 1.01 (consigliato 1.03-1.8)
+
+ESITO: CONSEGNABILE
+

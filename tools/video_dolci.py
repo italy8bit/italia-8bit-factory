@@ -478,10 +478,10 @@ SFX = ([(i * 0.5, "tick") for i in range(10)] + [(6.9, "whoosh"), (8.9, "whoosh"
 def audio(bs, path):
     from tools.musica_natale import musica
     S.music = lambda d, seed=8: musica(d)                  # la musica di questo video (Natale) al posto di quella base
-    S.MIX.update({"music": 0.8, "fx": 0.6, "voice": 1.25, "duck": 0.4, "style": "classic", "duck_merge": 0.6, "duck_fade": 0.12})
+    S.MIX.update({"music": 0.8, "fx": 0.6, "voice": 1.25, "duck": 0.4, "style": "classic", "duck_merge": 0.6, "duck_fade": 0.12, "kick": 0.7})   # cassa fuori dal ducking: il 120 BPM resta sotto la voce
     voice = voce_traccia(bs)
     duck = [(b["t0"], b["t1"]) for b in bs]
-    data, p = S.mix_safe(DUR, SFX, path, rms_db=-14.0, voice=voice, duck=duck)
+    data, p = S.mix_safe(DUR, SFX, path, rms_db=-16.0, voice=voice, duck=duck)
     return p
 
 
@@ -536,10 +536,21 @@ def main():
     print(f"scritto {OUT} in {time.time() - t_all:.0f} s")
 
 
+def solo_audio():
+    """Rifà solo l'audio e lo rimette nell'MP4 (il video resta com'è)."""
+    import subprocess
+    wav = TMP / "audio.wav"
+    print(f"  audio: picco dopo AAC {audio(battute(), wav):.1f} dBFS")
+    tmp = OUT.with_name(OUT.stem + "_tmp.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(OUT), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(tmp)], check=True)
+    tmp.replace(OUT)
+
+
 def _init_icons():
     for what in ("pandoro", "panettone"):
         SB.ICONE[what] = SB.icona(what)
 
 
 if __name__ == "__main__":
-    main()
+    solo_audio() if "--audio" in sys.argv else main()

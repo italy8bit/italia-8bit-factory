@@ -77,9 +77,8 @@ def musica(duration: float = 60.0) -> np.ndarray:
             f = S.note(root) * (1.5 if k % 2 else 1.0)
             bs = 0.8 * S.triangle(f, BEAT * 0.8) + 0.2 * S.square(f, BEAT * 0.8, 0.5)
             S.add(buf, bs * S.env(len(bs), 0.003, 0.1, 0.5, 0.05), tb, 0.42)
-            if k % 2 == 0:
-                kk = S.sine(np.linspace(120, 45, int(0.14 * SR)), 0.14)
-                S.add(buf, kk * S.env(len(kk), 0.001, 0.12, 0.0, 0.01), tb, 0.45)
+            kk = S.sine(np.linspace(120, 45, int(0.14 * SR)), 0.14)          # cassa morbida su ogni battito (120 BPM)
+            S.add(buf, kk * S.env(len(kk), 0.001, 0.12, 0.0, 0.01), tb, 0.6)
             for i, nt in enumerate(tones):
                 a = S.triangle(S.note(nt), BEAT * 0.4)
                 S.add(buf, a * S.env(len(a), 0.004, 0.08, 0.35, 0.05), tb + BEAT / 2, 0.06, -0.3 + 0.3 * i)

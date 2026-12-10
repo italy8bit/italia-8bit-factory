@@ -56,7 +56,8 @@ La data è quella dei fogli orari.
 | Cosa | File | Stato | Data |
 |---|---|---|---|
 | pizza30 "How to make real Italian pizza" (video ufficiale n.1) | `archive/pizza30/` | APPROVATO E CONSEGNATO | 09/12/2026 |
-| "La guerra di Natale: pandoro vs panettone": storyboard | `tools/storyboard_dolci.py`, `output/pandoro_panettone_storyboard_v3.png`, fonti `docs/fonti/pandoro_panettone.md` | IN REVISIONE | 10/12/2026 |
+| "La guerra di Natale: pandoro vs panettone": storyboard | `tools/storyboard_dolci.py`, `output/pandoro_panettone_storyboard_v3.png`, fonti `docs/fonti/pandoro_panettone.md` | APPROVATO (v2 + pandoro 20 cm, luci dell'albero pulsanti) | 10/12/2026 |
+| "La guerra di Natale": proof render (voce clonata dal campione, musica chiptune di Natale) | `tools/video_dolci.py`, `tools/musica_natale.py`, `tools/voce_dolci.py`, `audio/voice/pandoro_panettone/`, `output/pandoro_panettone_proof_contact.png` | PROVA (aspetta l'ok di Giulio) | 10/12/2026 |
 
 ## Documenti
 | Cosa | File | Stato | Data |
