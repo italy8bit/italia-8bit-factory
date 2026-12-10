@@ -95,7 +95,7 @@ export function toon(opts = {}) {
 export function skyDome(rampName, opts = {}) {
   const ramp = RAMPS[rampName].map(h => new THREE.Color(h));
   const uniforms = {
-    ramp: { value: ramp.map(c => new THREE.Vector3(c.r, c.g, c.b)) },
+    ramp: { value: Array.from({ length: 8 }, (_, i) => { const c = ramp[Math.min(i, ramp.length - 1)]; return new THREE.Vector3(c.r, c.g, c.b); }) },   // sempre 8 (rampe piu' corte: ripete l'ultimo)
     n: { value: ramp.length },
     hor: { value: opts.hor ?? 0.98 }, top: { value: opts.top ?? 0.1 },
     sunDir: { value: (opts.sunDir ?? new THREE.Vector3(0, 0.1, -1)).clone().normalize() },

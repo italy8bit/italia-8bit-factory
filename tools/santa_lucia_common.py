@@ -190,3 +190,43 @@ def render(out, spec, dur, overlay, cues, nostab=(), frame_at=None, title="", co
     wav.unlink(missing_ok=True)
     contact_sheet(keys, out.replace(".mp4", "_contact.png"), cols=5, title=title)
     print(probe(out))
+
+
+def rewind(fr, u, seed=4):
+    """Effetto REWIND da videocassetta (u 0..1): righe strappate, linee scure, icona << che lampeggia."""
+    if not 0 <= u < 1:
+        return
+    amp = int(14 * (1 - u) ** 1.5) + 1
+    r = np.random.default_rng(seed + int(u * 30))
+    band = r.integers(0, H, 6)
+    src = fr.copy()
+    for y in range(0, H, 2):
+        s = int(r.integers(-amp, amp + 1)) if any(abs(y - b) < 18 for b in band) else 0
+        fr[y] = np.roll(src[y], s, axis=0)
+    fr[1::3] = (fr[1::3] * 0.7).astype(np.uint8)
+    if int(u * 8) % 2 == 0:                                 # icona << (due triangoli), niente testo
+        cx, cy = W // 2, 150
+        for k, ox in enumerate((-16, 4)):
+            for i in range(14):
+                D.rect(fr, cx + ox + i, cy - i // 2 - 1, cx + ox + i + 1, cy + i // 2 + 2, D.INK)
+                D.rect(fr, cx + ox + i + 1, cy - i // 2, cx + ox + i + 2, cy + i // 2 + 1, D.WHITE)
+
+
+def coin(fr, x, y):
+    D.rect(fr, int(x) - 2, int(y) - 2, int(x) + 3, int(y) + 3, D.INK)
+    D.rect(fr, int(x) - 1, int(y) - 1, int(x) + 2, int(y) + 2, D.GOLD)
+    D.rect(fr, int(x) - 1, int(y) - 1, int(x), int(y), D.GOLD_L)
+
+
+def rays(fr, cx, cy, u, n=12, r0=20, r1=70):
+    """Raggi di luce dorati che si allargano (u 0..1) + lampo a dither su tutto lo schermo."""
+    if not 0 <= u < 1:
+        return
+    flash = (1 - u) * 0.45
+    m = BAY < flash
+    fr[m] = (fr[m] * 0.4 + np.array([255, 246, 210]) * 0.6).astype(np.uint8)
+    rr = r0 + (r1 - r0) * ease_out(u)
+    for k in range(n):
+        a = k * 2 * math.pi / n + 0.1
+        D.line(fr, cx + math.cos(a) * rr * 0.55, cy + math.sin(a) * rr * 0.55,
+               cx + math.cos(a) * rr, cy + math.sin(a) * rr, D.GOLD_L if k % 2 else D.WHITE)

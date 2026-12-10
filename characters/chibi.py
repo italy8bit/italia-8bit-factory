@@ -95,6 +95,24 @@ bbbbbbb....
 bbbbbbb....
 """)
 LEGS_XY = (13, 28)
+# seduta sul bordo (vista davanti): gambe che penzolano, due pose per farle dondolare
+LEGS_SIT = sym("""
+....ppppppp
+....ppppppp
+.....pppp..
+.....pppp..
+.....pppp..
+....bbbbb..
+""")
+LEGS_SIT2 = g("""
+....pppppppppppppp....
+....pppppppppppppp....
+.....pppp....pppp.....
+.....pppp....pppp.....
+....bbbbb....pppp.....
+.............bbbbb....
+""")
+LEG_POSES = {"in_piedi": LEGS, "seduta": LEGS_SIT, "seduta2": LEGS_SIT2}
 
 # braccio DESTRO dello schermo (spalla in x 31, y 21). Il sinistro e' lo specchio.
 ARMS = {
@@ -282,7 +300,7 @@ def compose(char: dict, pose: dict, blink=False):
     alpha = np.zeros((H, W), bool)
     L = []
     L += pose.get("dietro", char.get("dietro", []))
-    L += [P(LEGS, *LEGS_XY)] + char.get("sopra_gambe", [])
+    L += [P(LEG_POSES[pose.get("gambe", "in_piedi")], *LEGS_XY)] + char.get("sopra_gambe", [])
     arms = pose.get("braccia", ("fianco", "fianco"))
     if arms != "incrociate":
         L += [arm(arms[1], "d"), arm(arms[0], "s")]
@@ -808,6 +826,300 @@ def sheet(path="output/personaggi/santa_lucia_foglio.png", k=8):
     return path
 
 
+# ---------------------------------------------------------------------------
+# COMPARSE del video Santa Lucia 60 s (stesso manichino, si disegnano a scala 1,5: piu' piccole di Lucia)
+# ---------------------------------------------------------------------------
+FACES["arrabbiata"] = g("""
+................
+................
+................
+................
+..kk........kk..
+....kk....kk....
+...wkk....wkk...
+...kkk....kkk...
+...kkk....kkk...
+..rr........rr..
+......kkkk......
+.....k....k.....
+""")
+FACES["felice"] = g("""
+................
+................
+................
+................
+................
+...kk......kk...
+..k..k....k..k..
+................
+................
+..rr........rr..
+.....k....k.....
+......kkkk......
+""")
+SHORT_HAIR = sym("""
+.....hhh
+...hhhhh
+..hhhhhh
+.hhhhhhh
+.hhhhh..
+hhhh....
+hhh.....
+hh......
+""")
+CURLY_HAIR = sym("""
+....h.hh
+..hhhhhh
+.hhhhhhh
+hhhhhhhh
+hhhh.h..
+hhh.....
+hh......
+""")
+HOOD = sym("""
+....eeee
+..eeeeee
+.eeeeeee
+eeeeeeee
+eeee....
+eee.....
+eee.....
+eee.....
+eee.....
+eee.....
+eee.....
+eee.....
+eee.....
+""")
+HEADSCARF = sym("""
+....eeee
+..eeeeee
+.eeeeeee
+eeeeeeee
+eeeee...
+eeee....
+eee.....
+""")
+GRAY_BEARD = sym("""
+e........
+ee.......
+eee......
+eeeeeeeee
+.eeeeeeee
+..eeeeeee
+....eeeee
+""")
+TOGA_BAND = g("""
+ee.........
+.eee.......
+...eee.....
+.....eee...
+.......eee.
+.........ee
+""")
+HELMET = sym("""
+.......ff
+.......ff
+....aaaaa
+..aaaaaaa
+.aaaaaaaa
+aaaaaaaaa
+aaa......
+aaa......
+""")
+ARMOR = sym("""
+.aaaaaa
+aaaaaaa
+aaaaaaa
+yyyyyyy
+""")
+DANTE_CAP = sym("""
+.....ccc
+...ccccc
+..cccccc
+.ccccccc
+cccccc..
+ccccc...
+cccc....
+ccc.....
+eee.....
+eee.....
+""")
+LAUREL = sym("""
+d.d.d.d.d
+ddddddddd
+""")
+CANDLE_HAND = g("""
+.f.
+.F.
+.e.
+.e.
+.e.
+yyy
+""")
+SWEDE_HAIR = sym("""
+.....hhh
+...hhhhh
+..hhhhhh
+.hhhhhhh
+hhhhhh..
+hhhh....
+hhh.....
+hhh.....
+hhh.....
+hhh.....
+hh......
+""")
+SASH = sym("""
+eeeeeee
+""")
+TUNIC_SKIRT = sym("""
+...cccccc
+..ccccccc
+.cccccccc
+""")
+
+POVERO = {"nome": "Povero", "pal": dict(c="#a17363", C="#76504c", e="#ca8c43", E="#7d580e", p="#ecac7e", P="#c88458",
+                                         b="#4b2c0f", B="#2a1c20", h="#aba1ac", H="#817788"),
+          "dietro": [P(HOOD, 15, 6)], "sopra_gambe": [P(TUNIC_SKIRT, 15, 28)], "capelli": [P(GRAY_BEARD, 15, 17)]}
+POVERA = {"nome": "Povera", "pal": dict(c="#76504c", C="#4d2d34", e="#d0af90", E="#a17363", p="#f6c08e", P="#c88458",
+                                         b="#4b2c0f", B="#2a1c20", h="#4b2c0f", H="#2a1c20"),
+          "sopra_gambe": [P(LUCIA_SKIRT, 15, 28)], "capelli": [P(HEADSCARF, 15, 6)]}
+FIDANZATO = {"nome": "Fidanzato", "pal": dict(c="#fff6ec", C="#d1c9cb", e="#ac1f1f", E="#6e201c", p="#f6c08e", P="#c88458",
+                                               b="#7d580e", B="#4b2c0f", h="#2a1712", H="#170c08"),
+             "sopra_gambe": [P(TUNIC_SKIRT, 15, 28)], "sopra_busto": [P(TOGA_BAND, 17, 21, outline=False)],
+             "capelli": [P(CURLY_HAIR, 16, 7)]}
+SOLDATO = {"nome": "Soldato", "pal": dict(c="#ac1f1f", C="#6e201c", a="#aba1ac", A="#6a7fb4", f="#d23424", F="#86141a",
+                                           p="#f6c08e", P="#c88458", b="#4b2c0f", B="#2a1c20", y="#dca024", Y="#7d580e"),
+           "sopra_gambe": [P(TUNIC_SKIRT, 15, 28)], "sopra_busto": [P(ARMOR, 17, 21)], "copricapo": [P(HELMET, 15, 3)]}
+DANTE = {"nome": "Dante", "pal": dict(c="#ac1f1f", C="#6e201c", e="#fff6ec", E="#d1c9cb", p="#ac1f1f", P="#6e201c",
+                                       b="#4b2c0f", B="#2a1c20", d="#4c923e", D="#25552b"),
+         "sopra_gambe": [P(SANTA_COAT, 15, 28)], "copricapo": [P(DANTE_CAP, 16, 4), P(LAUREL, 15, 7)]}
+RAGAZZA_SVEDESE = {"nome": "Ragazza svedese",
+                   "pal": dict(c="#fff6ec", C="#d1c9cb", e="#d23424", E="#86141a", p="#fff6ec", P="#d1c9cb",
+                               b="#d1c9cb", B="#817788", h="#f4d13c", H="#b89418", i="#fceb7d"),
+                   "dietro": [P(LUCIA_HAIR_BACK, 14, 8)], "sopra_gambe": [P(LUCIA_SKIRT, 15, 28)],
+                   "sopra_busto": [P(SASH, 17, 27, shade=False)], "capelli": [P(SWEDE_HAIR, 15, 7)]}
+CANDLE_ITEM = ([P(CANDLE_HAND, 0, 0, shade=False)], (1, 5))
+
+# ---------------------------------------------------------------------------
+# QUADRUPEDI di profilo (muso a destra): ASINELLO e BUE. Due pose di camminata (zampe alternate).
+# ---------------------------------------------------------------------------
+Q_BODY = g("""
+....aaaaaaaaaaaaaaaa....
+..aaaaaaaaaaaaaaaaaaaa..
+.aaaaaaaaaaaaaaaaaaaaaa.
+aaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaa
+.aaaaaaaaaaaaaaaaaaaaaa.
+..eeeeeeeeeeeeeeeeeeee..
+....eeeeeeeeeeeeeeee....
+""")
+Q_NECK = g("""
+....aaaa
+...aaaaa
+...aaaaa
+..aaaaa.
+..aaaaa.
+.aaaaa..
+.aaaaa..
+aaaaaa..
+aaaaa...
+""")
+Q_HEAD = g("""
+..aaaaaa.....
+.aaaaaaaaa...
+aaaaaaaaaaaa.
+aaaaaaaaaaeee
+aaaaaaaaaeeee
+.aaaaaaaeeeee
+..aaaaaaeeeee
+....aaaaeeee.
+.......eeee..
+""")
+Q_EAR = g("""
+.a.
+aaa
+aea
+aea
+aea
+aea
+aaa
+""")
+Q_HORN = g("""
+y..
+yy.
+.yy
+""")
+Q_MANE = g("""
+...hh
+..hh.
+..hh.
+.hh..
+.hh..
+hh...
+""")
+Q_TAIL = g("""
+...a
+..a.
+.a..
+.a..
+hh..
+hhh.
+.h..
+""")
+Q_LEG = g("""
+aaa
+aaa
+aaa
+aaa
+aaa
+aaa
+aaa
+aaa
+bbb
+""")
+Q_FAR_LEG = [r.replace("a", "A") for r in Q_LEG]
+Q_BLANKET = g("""
+cccccccccccc
+cccccccccccc
+cccccccccccc
+.cccccccccc.
+.yyyyyyyyyy.
+""")
+ASINELLO = {"nome": "Asinello", "orecchie": "lunghe",
+            "pal": dict(a="#817788", A="#564a68", e="#d1c9cb", E="#aba1ac", h="#2a1c20", H="#120a0e",
+                        b="#2a1c20", B="#120a0e", c="#d23424", C="#86141a", y="#f4d13c", Y="#b89418")}
+BUE = {"nome": "Bue", "orecchie": "corna",
+       "pal": dict(a="#ae5835", A="#6e201c", e="#f4e1cd", E="#d0af90", h="#4b2c0f", H="#2a1c20",
+                   b="#2a1c20", B="#120a0e", y="#f4e1cd", Y="#aba1ac")}
+
+
+def compose_quad(char: dict, step: int = 0, blanket: bool = True):
+    """Quadrupede di profilo (zampe alternate con step 0/1). Restituisce (rgb, alpha) 48x40, zoccoli a riga 37."""
+    pal = dict(BASE_PAL, **char.get("pal", {}))
+    img = np.zeros((H, W, 3), np.uint8)
+    alpha = np.zeros((H, W), bool)
+    o = 1 if step % 2 else -1
+    L = [P(Q_FAR_LEG, 11 - o, 28), P(Q_FAR_LEG, 26 + o, 28)]
+    if char.get("orecchie") == "lunghe":
+        L += [P([r.replace("a", "A").replace("e", "E") for r in Q_EAR], 35, 0)]
+    L += [P(Q_TAIL, 6, 20), P(Q_BODY, 10, 19), P(Q_NECK, 29, 11), P(Q_HEAD, 32, 8)]
+    L += [P(Q_LEG, 13 + o, 28), P(Q_LEG, 28 - o, 28)]
+    if char.get("orecchie") == "lunghe":
+        L += [P(Q_EAR, 32, 1), P(Q_MANE, 30, 9, outline=False)]
+    else:
+        L += [P(Q_HORN, 33, 5, shade=False), P([r[::-1] for r in Q_HORN], 38, 5, shade=False)]
+    if blanket and "c" in char["pal"]:
+        L += [P(Q_BLANKET, 15, 16)]
+    L += [P(g("kk\nkw"), 37, 11, outline=False, shade=False), P(g("k"), 43, 13, outline=False, shade=False)]
+    for part in L:
+        paint(img, alpha, part, pal)
+    return img, alpha
+
+
 def sheet_cast(path="output/personaggi/comparse_foglio.png", k=8):
     """Foglio delle comparse: Babbo Natale e il bambino."""
     from pathlib import Path
@@ -821,13 +1133,22 @@ def sheet_cast(path="output/personaggi/comparse_foglio.png", k=8):
         ("BABBO !", BABBO_NATALE, dict(braccia=("fianco", "fianco"), faccia="sorpresa")),
         ("BIMBO", BAMBINO, dict(braccia=("fianco", "fianco"), faccia="calma")),
         ("DORME", BAMBINO, dict(braccia=("fianco", "fianco"), faccia="occhi_chiusi")),
+        ("POVERO", POVERO, dict(braccia=("su", "su"), faccia="calma")),
+        ("POVERA", POVERA, dict(braccia=("fianco", "fianco"), faccia="felice")),
+        ("FIDANZATO", FIDANZATO, dict(braccia=("fianco", "lancio"), faccia="arrabbiata")),
+        ("SOLDATO", SOLDATO, dict(braccia=("fianco", "fianco"), faccia="calma")),
+        ("DANTE", DANTE, dict(braccia="incrociate", faccia="occhi_chiusi")),
+        ("SVEDESE", RAGAZZA_SVEDESE, dict(braccia=("fianco", "su"), faccia="felice", oggetto=CANDLE_ITEM)),
+        ("ASINELLO", "quad", ASINELLO),
+        ("BUE", "quad", BUE),
+        ("LUCIA SEDUTA", SANTA_LUCIA, dict(braccia=("fianco", "fianco"), faccia="felice", gambe="seduta")),
     ]
     pad = 4
     cw, ch = W + pad * 2, H + 12
     out = np.zeros((ch + 14, cw * len(cells), 3), np.uint8)
     out[:] = hx("#24324e")
     for i, (lab, c, pose) in enumerate(cells):
-        img, a = compose(c, pose)
+        img, a = compose_quad(pose) if c == "quad" else compose(c, pose)
         ox, oy = i * cw + pad, 14
         reg = out[oy:oy + H, ox:ox + W]
         reg[a] = img[a]

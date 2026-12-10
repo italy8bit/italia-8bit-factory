@@ -170,6 +170,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Prova porticato (solo fotogramma, richiesta di Giulio): `spec.portico = true` in venezia.js sostituisce le vetrate gialle
   con una loggia gotica (archi acuti a coppie, colonne, quadrilobi, balaustra, muro interno in ombra con porte accese).
   `python3 -m tools.santa_lucia_portico_test` -> `output/santa_lucia/test_portico.png` e `_confronto.png`. Di base e' spento.
+- Comparse nuove (60 s) in `characters/chibi.py`: `POVERO`, `POVERA`, `FIDANZATO`, `SOLDATO`, `DANTE`, `RAGAZZA_SVEDESE`
+  (+ `CANDLE_ITEM`), facce `arrabbiata`, `felice`; gambe `LEG_POSES` (`seduta`, `seduta2`: Lucia seduta sul bordo);
+  quadrupedi di profilo `ASINELLO`, `BUE` con `compose_quad(char, step, blanket)`.
+- Pezzo 2 Siracusa (11,5 s, globale 7,0-18,5): `python3 -m tools.santa_lucia_siracusa` -> `output/santa_lucia/pezzo2_siracusa.mp4`.
+  Luogo `world/places/siracusa.js` (giorno, anno 304, lastre crema, case con terrazze, tempio dorico, palme, muretto
+  per l'asinello; ancore `tetto_dietro`, `tetto`, `muretto`). REWIND 2026->304, Lucia sbuca da dietro la casa bassa
+  e si siede sul tetto, switch 3D, raggi su "luce", monete ai poveri, fidanzato arrabbiato. Voce provvisoria (stile C).
+- `skyDome` accetta rampe con meno di 8 colori (ripete l'ultimo). Font SANS: aggiunto `=`.
 ## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
 - Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).
 - `world/lib/orbitcam.js`: camera a orbita a chiavi `{t, target, dist, pitch, yaw, mm}` (Hermite monotona,
