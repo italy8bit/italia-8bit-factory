@@ -34,7 +34,7 @@ export async function create(spec, { W, H }) {
     const s = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.012), new THREE.MeshBasicMaterial({ color: new THREE.Color(i % 3 ? '#2c3a6a' : '#3e5288') }));
     s.position.set((hash(i, 1, 5) - 0.5) * 4, 0.3 + hash(i, 2, 5) * 2.2, -2.2); s.scale.setScalar(1); dots.add(s);
   }
-  const groups = [];
+  const groups = [], handles = [];
   const items = spec.items || [{ what: 'pandoro' }];
   for (const it of items) {
     const g = new THREE.Group(); g.position.set((it.x || 0) * K, 0, (it.z || 0) * K); g.scale.setScalar(K); scene.add(g);
@@ -50,25 +50,29 @@ export async function create(spec, { W, H }) {
     }
     const s = new THREE.Group(); s.position.y = y0; s.rotation.y = (it.rot || 0) * Math.PI / 180; s.scale.setScalar(it.scale || 1); g.add(s);
     const open = it.open || 0;
+    const h = { g, s, clear: [], sugar: [], open: () => {} };           // maniglie per l'animazione (spec.itemFrames)
+    handles.push(h);
     if (it.what === 'pandoro') {
       const hs = 0.42, dt = 0.12;                                       // fetta orizzontale a metà altezza
-      if (open > 0) {
+      if (open > 0 || it.anim) {
         const lo = D.pandoro(T, { h0: 0, h1: hs }), mid = D.pandoro(T, { h0: hs, h1: hs + dt, clear: false }), hi = D.pandoro(T, { h0: hs + dt, h1: D.PD_TOP });
-        for (const p of [lo, hi]) { p.userData.setClear(it.clear || 0); s.add(p); }
-        mid.position.x = 0.15 * open; mid.position.y = 0.02 * Math.sin(Math.PI * open); s.add(mid);
-        hi.position.y = -0.0;
+        for (const p of [lo, hi]) { p.userData.setClear(it.clear || 0); s.add(p); h.clear.push(p); }
+        h.open = (o) => { mid.position.x = 0.15 * o; mid.position.y = 0.02 * Math.sin(Math.PI * o); };
+        h.open(open); s.add(mid);
+        if (lo.userData.setSugar) h.sugar.push(lo, hi), lo.userData.setSugar(it.sugar || 0), hi.userData.setSugar(it.sugar || 0);
       } else {
-        const p = D.pandoro(T); p.userData.setClear(it.clear || 0); p.userData.setSugar(it.sugar || 0); s.add(p);
+        const p = D.pandoro(T); p.userData.setClear(it.clear || 0); p.userData.setSugar(it.sugar || 0); s.add(p); h.clear.push(p); h.sugar.push(p);
       }
     }
     if (it.what === 'panettone') {
       const len = Math.PI / 4, mid0 = 0;                                 // spicchio di 45 gradi a destra: un taglio guarda la camera
-      if (open > 0) {
+      if (open > 0 || it.anim) {
         const body = D.panettone(T, { phi0: mid0 + len, len: Math.PI * 2 - len }), w = D.panettone(T, { phi0: mid0, len, clear: false, inclusions: false });
-        body.userData.setClear(it.clear || 0); s.add(body);
-        w.position.set(0.06 * open, 0.015 * Math.sin(Math.PI * open), 0.11 * open); s.add(w);
+        body.userData.setClear(it.clear || 0); s.add(body); h.clear.push(body);
+        h.open = (o) => w.position.set(0.06 * o, 0.015 * Math.sin(Math.PI * o), 0.11 * o);
+        h.open(open); s.add(w);
       } else {
-        const p = D.panettone(T); p.userData.setClear(it.clear || 0); s.add(p);
+        const p = D.panettone(T); p.userData.setClear(it.clear || 0); s.add(p); h.clear.push(p);
       }
     }
     if (it.what === 'spicchio') {                                        // spicchio da solo, un taglio verso la camera
@@ -96,7 +100,20 @@ export async function create(spec, { W, H }) {
   function update(t, tau) {
     aim(camera, cam);
     fall.userData.update(tau, spec.sugarFall || 0);
-    if (spec.spin) groups.forEach(g => { g.rotation.y += 0; });
+    // ANIMAZIONE dal video: spec.itemFrames[fotogramma][i] = {rot, clear, open, sugar, show, x}, fotogramma = floor(t)
+    if (spec.itemFrames && spec.itemFrames.length) {
+      const F = spec.itemFrames[Math.min(spec.itemFrames.length - 1, Math.max(0, Math.floor(t)))] || [];
+      handles.forEach((h, i) => {
+        const p = F[i]; if (!p) return;
+        if (p.rot !== undefined) h.s.rotation.y = p.rot * Math.PI / 180;
+        if (p.clear !== undefined) h.clear.forEach(o => o.userData.setClear(p.clear));
+        if (p.sugar !== undefined) h.sugar.forEach(o => o.userData.setSugar && o.userData.setSugar(p.sugar));
+        if (p.open !== undefined) h.open(p.open);
+        if (p.show !== undefined) h.g.visible = !!p.show;
+        if (p.x !== undefined) h.g.position.x = p.x * K;
+      });
+      if (spec.sugarFallFrames) fall.userData.update(tau, spec.sugarFallFrames[Math.min(spec.sugarFallFrames.length - 1, Math.max(0, Math.floor(t)))]);
+    }
   }
   return { scene, camera, anchors, update, ownsLight: true, post: { fogMax: 0.0 } };
 }

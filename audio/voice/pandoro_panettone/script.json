@@ -1,0 +1,124 @@
+[
+ {
+  "id": "01",
+  "t": 2.6,
+  "testo": "Pandoro o panettone? Rispondi bene... che a Natale ci si gioca la famiglia.",
+  "sub": "Pandoro o panettone?|Rispondi bene... che a Natale|ci si gioca la *famiglia*."
+ },
+ {
+  "id": "02",
+  "t": 5.6,
+  "testo": "Nel quartiere risolvo tutto io. Questa guerra, no.",
+  "sub": "Nel quartiere risolvo tutto io.|Questa guerra *no*."
+ },
+ {
+  "id": "03",
+  "t": 7.6,
+  "testo": "Allora... guardiamoli dentro.",
+  "sub": "Allora... guardiamoli *dentro*."
+ },
+ {
+  "id": "04",
+  "t": 11.6,
+  "testo": "Il pandoro. Verona, stella a otto punte.",
+  "sub": "Il *pandoro*. Verona,|stella a otto punte."
+ },
+ {
+  "id": "05",
+  "t": 15.0,
+  "testo": "Per legge: almeno il venti per cento di burro.",
+  "sub": "Per legge: almeno|il *venti per cento* di burro."
+ },
+ {
+  "id": "06",
+  "t": 17.6,
+  "testo": "Dentro? Niente sorprese. Solo oro.",
+  "sub": "Dentro? Niente sorprese.|Solo *oro*."
+ },
+ {
+  "id": "07",
+  "t": 20.6,
+  "testo": "Lo zucchero a velo? Lo shakeri nella busta. Sport nazionale.",
+  "sub": "Lo zucchero a velo?|Lo shakeri nella busta.|*Sport nazionale*."
+ },
+ {
+  "id": "08",
+  "t": 23.4,
+  "testo": "E adesso... l'altro.",
+  "sub": "E adesso... l'altro."
+ },
+ {
+  "id": "09",
+  "t": 25.6,
+  "testo": "Il panettone. Milano, cupola alta.",
+  "sub": "Il *panettone*. Milano,|cupola alta."
+ },
+ {
+  "id": "10",
+  "t": 28.6,
+  "testo": "Per legge, almeno il venti per cento tra uvetta e canditi.",
+  "sub": "Per legge, almeno il *venti per cento*|tra uvetta e canditi."
+ },
+ {
+  "id": "11",
+  "t": 31.6,
+  "testo": "E se mancano... va scritto sul nome. Come una confessione.",
+  "sub": "E se mancano...|va scritto sul nome.|Come una *confessione*."
+ },
+ {
+  "id": "12",
+  "t": 35.2,
+  "testo": "E ora... il confronto.",
+  "sub": "E ora... il *confronto*."
+ },
+ {
+  "id": "13",
+  "t": 38.2,
+  "testo": "Quindi il pandoro, quello semplice... ha più burro. Venti contro sedici.",
+  "sub": "Quindi il pandoro, quello *semplice*...|ha più burro.|Venti contro sedici."
+ },
+ {
+  "id": "14",
+  "t": 42.6,
+  "testo": "Il panettone? Ha più carattere.",
+  "sub": "Il panettone? Ha più *carattere*."
+ },
+ {
+  "id": "15",
+  "t": 45.2,
+  "testo": "E tu che sposti i canditi sul bordo del piatto...",
+  "sub": "E tu che sposti i canditi|sul bordo del piatto..."
+ },
+ {
+  "id": "16",
+  "t": 48.6,
+  "testo": "...ti vedo.",
+  "sub": "...*ti vedo*."
+ },
+ {
+  "id": "17",
+  "t": 50.0,
+  "testo": "Io? Tutti e due. Una fetta per tradizione, e una per la pace in famiglia.",
+  "sub": "Io? *Tutti e due*.|Una fetta per tradizione,|e una per la pace in famiglia."
+ },
+ {
+  "id": "18",
+  "t": 52.8,
+  "testo": "La colomba? Ne parliamo a Pasqua.",
+  "sub": "La colomba?|Ne parliamo a *Pasqua*."
+ },
+ {
+  "id": "19",
+  "t": 54.6,
+  "testo": "Capisci?",
+  "exag": 0.5,
+  "sub": "Capisci?"
+ },
+ {
+  "id": "20",
+  "t": 55.6,
+  "testo": "Buon Natale!",
+  "exag": 0.7,
+  "sub": "Buon *Natale*!"
+ }
+]
