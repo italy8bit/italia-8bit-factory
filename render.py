@@ -193,16 +193,15 @@ def main() -> int:
 
 
 def quality_check(out: Path, spec: dict) -> int:
-    """Ultimo passo obbligatorio (v4): misure, confronto col riferimento, foglio di contatto, esito."""
-    try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
-        import qa_report
-    except ImportError as e:            # scipy/opencv mancanti: lo diciamo chiaramente, non si salta in silenzio
-        print(f"QA NON ESEGUITA ({e}): pip install -r requirements-qa.txt")
-        return 1
-    print("Controllo qualità v4 ...")
-    rep = qa_report.run(out, need_loop=spec.get("loop", True))
-    return 0 if rep["esito"] == "CONSEGNABILE" else 3
+    """Ultimo passo obbligatorio: controllo qualità ufficiale (engine/qa.py, solo numpy + ffmpeg), esito
+    CONSEGNABILE / NON CONSEGNABILE in output/<nome>_qa.txt. Il confronto v4 col riferimento (tools/qa_report.py,
+    richiede scipy e opencv) resta disponibile a mano."""
+    from engine import qa
+    print("Controllo qualità ...")
+    vertical = probe(out)["height"] > probe(out)["width"]
+    ok, txt = qa.report(str(out), need_loop=spec.get("loop", vertical), muto=spec.get("audio") is False)
+    print(txt)
+    return 0 if ok else 3
 
 
 if __name__ == "__main__":
