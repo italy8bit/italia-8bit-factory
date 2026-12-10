@@ -157,7 +157,7 @@ SHOTS = [
          items=lambda t, u: [pt(open=ease(seg(u, 0.1, 1.1)), x=-0.03)],
          alex=dict(piedi=(-1.05, 0, 1.3), vista="34", specchio=False, gesti=[(0, "riposo", "ma che fai", False), (1.5, "indica avanti", "ma che fai", False)]),
          labels=[(1.3, "UVETTA", (0.5, 0.55, 0.68), (30, -80)), (1.8, "CANDITI", (0.3, 0.35, 0.68), (40, 60))]),
-    dict(id="s13", t0=34.5, t1=38.0, place="mod", cam=lambda u: lerp_cam(toward(M12, 0.35), M12, u / 3.5),
+    dict(id="s13", t0=34.5, t1=38.0, place="mod", cam=lambda u: lerp_cam(toward(M12, -0.15), toward(M12, -0.45), u / 3.5),
          items=lambda t, u: [pd(rot=rot_at(t)), pt(rot=-rot_at(t))], item_x=(-0.32, 0.32), behind=True,
          alex=dict(piedi=(0.0, 0, -1.6), vista="davanti", gesti=[(0, "riposo", "determinato", False), (1.5, "mani sui fianchi", "sicuro", False)])),
     # payoff: il grafico del burro
@@ -288,13 +288,23 @@ def palette():
 
 
 # ------------------------------------------------------------------ voce, bocca, sottotitoli
+TEMPO = 1.15                                  # la voce clonata parla lenta: +15% di velocità (stessa altezza)
+
+
+def carica_voce(path):
+    import subprocess
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-af", f"atempo={TEMPO}", "-f", "f32le", "-ac", "2",
+                          "-ar", str(S.SR), "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+
+
 def battute():
     B_ = json.loads((VOCE / "script.json").read_text())
     out, prev_end = [], 0.0
     for b in B_:
         if not (VOCE / f"{b['id']}.wav").exists():
             continue
-        a = S.load_wav(VOCE / f"{b['id']}.wav", 30.0)
+        a = carica_voce(VOCE / f"{b['id']}.wav")
         nz = np.nonzero(np.abs(a).max(1) > 0.01)[0]
         a = a[nz[0]:nz[-1] + 1] if len(nz) else a[:1]
         t0 = max(float(b["t"]), prev_end + 0.12)

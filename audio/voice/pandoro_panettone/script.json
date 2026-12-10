@@ -1,13 +1,13 @@
 [
  {
   "id": "01",
-  "t": 2.6,
+  "t": 0.6,
   "testo": "Pandoro o panettone? Rispondi bene... che a Natale ci si gioca la famiglia.",
   "sub": "Pandoro o panettone?|Rispondi bene... che a Natale|ci si gioca la *famiglia*."
  },
  {
   "id": "02",
-  "t": 5.6,
+  "t": 5.1,
   "testo": "Nel quartiere risolvo tutto io. Questa guerra, no.",
   "sub": "Nel quartiere risolvo tutto io.|Questa guerra *no*."
  },
@@ -31,7 +31,7 @@
  },
  {
   "id": "06",
-  "t": 17.6,
+  "t": 17.7,
   "testo": "Dentro? Niente sorprese. Solo oro.",
   "sub": "Dentro? Niente sorprese.|Solo *oro*."
  },
@@ -43,7 +43,7 @@
  },
  {
   "id": "08",
-  "t": 23.4,
+  "t": 23.6,
   "testo": "E adesso... l'altro.",
   "sub": "E adesso... l'altro."
  },
@@ -55,7 +55,7 @@
  },
  {
   "id": "10",
-  "t": 28.6,
+  "t": 29.0,
   "testo": "Per legge, almeno il venti per cento tra uvetta e canditi.",
   "sub": "Per legge, almeno il *venti per cento*|tra uvetta e canditi."
  },
