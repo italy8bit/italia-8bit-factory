@@ -1,0 +1,548 @@
+{
+ "name": "pizza30",
+ "title": "HOW TO MAKE REAL ITALIAN PIZZA",
+ "format": "3d",
+ "place": "pizza_kitchen",
+ "width": 360,
+ "height": 640,
+ "scale": 3,
+ "fps": 30,
+ "duration": 30.0,
+ "bpm": 120,
+ "music": {
+  "song": "pizza30",
+  "seed": 3001
+ },
+ "post": {
+  "sat": 1.2,
+  "ditherBias": 0.55,
+  "fogMax": 0.0
+ },
+ "camera": [
+  {
+   "t": 0.0,
+   "target": [
+    0,
+    0.02,
+    -0.22
+   ],
+   "dist": 2.45,
+   "pitch": 21,
+   "yaw": 0,
+   "mm": 28,
+   "note": "establishing (= ultimo fotogramma)"
+  },
+  {
+   "t": 1.0,
+   "target": [
+    0,
+    0.01,
+    -0.09
+   ],
+   "dist": 1.72,
+   "pitch": 27,
+   "yaw": 0,
+   "mm": 30,
+   "note": "HOOK: push-in rapido, arriva con PIZZA"
+  },
+  {
+   "t": 3.4,
+   "target": [
+    0,
+    0.0,
+    -0.05
+   ],
+   "dist": 1.58,
+   "pitch": 30,
+   "yaw": 0,
+   "mm": 30,
+   "note": "deriva mentre si legge il titolo"
+  },
+  {
+   "t": 4.4,
+   "target": [
+    0,
+    0.0,
+    0.0
+   ],
+   "dist": 5.33,
+   "pitch": 90,
+   "yaw": 0,
+   "mm": 120,
+   "note": "rotazione secca in vista zenitale: 2D piatto"
+  },
+  {
+   "t": 7.5,
+   "target": [
+    0,
+    0.0,
+    0.0
+   ],
+   "dist": 5.33,
+   "pitch": 90,
+   "yaw": 0,
+   "mm": 120
+  },
+  {
+   "t": 7.85,
+   "target": [
+    0,
+    0.02,
+    0.0
+   ],
+   "dist": 1.95,
+   "pitch": 50,
+   "yaw": -20,
+   "mm": 44,
+   "note": "SWITCH 1 -> 3D (ingredienti)"
+  },
+  {
+   "t": 9.2,
+   "target": [
+    0,
+    0.02,
+    0.0
+   ],
+   "dist": 1.8,
+   "pitch": 46,
+   "yaw": -42,
+   "mm": 44,
+   "note": "orbita eroe sugli ingredienti"
+  },
+  {
+   "t": 9.55,
+   "target": [
+    0,
+    0.0,
+    0.0
+   ],
+   "dist": 5.33,
+   "pitch": 90,
+   "yaw": 0,
+   "mm": 120,
+   "note": "ritorno 2D"
+  },
+  {
+   "t": 10.0,
+   "target": [
+    0,
+    0.0,
+    0.0
+   ],
+   "dist": 5.33,
+   "pitch": 90,
+   "yaw": 0,
+   "mm": 120
+  },
+  {
+   "t": 10.5,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 3.4,
+   "pitch": 90,
+   "yaw": 0,
+   "mm": 120,
+   "note": "avvicinamento al centro"
+  },
+  {
+   "t": 12.75,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 3.4,
+   "pitch": 90,
+   "yaw": 0,
+   "mm": 120
+  },
+  {
+   "t": 13.1,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 1.2,
+   "pitch": 52,
+   "yaw": -20,
+   "mm": 42,
+   "note": "SWITCH 2 -> 3D (salsa)"
+  },
+  {
+   "t": 14.2,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 1.15,
+   "pitch": 48,
+   "yaw": -38,
+   "mm": 42,
+   "note": "orbita eroe"
+  },
+  {
+   "t": 14.55,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 3.4,
+   "pitch": 90,
+   "yaw": 0,
+   "mm": 120,
+   "note": "ritorno 2D"
+  },
+  {
+   "t": 15.6,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 3.4,
+   "pitch": 90,
+   "yaw": 0,
+   "mm": 120
+  },
+  {
+   "t": 15.95,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 1.28,
+   "pitch": 55,
+   "yaw": 18,
+   "mm": 45,
+   "note": "SWITCH 3 -> 3D (mozzarella), resta in 3D nel forno"
+  },
+  {
+   "t": 21.9,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 1.2,
+   "pitch": 58,
+   "yaw": 48,
+   "mm": 45,
+   "note": "orbita nel forno"
+  },
+  {
+   "t": 22.4,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 3.4,
+   "pitch": 90,
+   "yaw": 0,
+   "mm": 120,
+   "note": "SWITCH 4 3D -> 2D (ritorno al tavolo)"
+  },
+  {
+   "t": 25.0,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 3.4,
+   "pitch": 90,
+   "yaw": 0,
+   "mm": 120
+  },
+  {
+   "t": 28.3,
+   "target": [
+    0,
+    0.03,
+    0.0
+   ],
+   "dist": 3.0,
+   "pitch": 90,
+   "yaw": 12,
+   "mm": 120,
+   "note": "eroe: push-in con rotazione"
+  },
+  {
+   "t": 30.0,
+   "target": [
+    0,
+    0.02,
+    -0.22
+   ],
+   "dist": 2.45,
+   "pitch": 21,
+   "yaw": 0,
+   "mm": 28,
+   "note": "pull-back = fotogramma 0"
+  }
+ ],
+ "anim": {
+  "drop": {
+   "dough": 5.0,
+   "sauce": 5.5,
+   "mozz": 6.0,
+   "basil": 6.5,
+   "grana": 7.0
+  },
+  "clear": [
+   9.75,
+   10.15
+  ],
+  "flatten": [
+   11.0,
+   11.45
+  ],
+  "spoon_in": [
+   11.5,
+   11.75
+  ],
+  "spread": [
+   11.75,
+   12.45
+  ],
+  "spoon_out": [
+   12.45,
+   12.65
+  ],
+  "mozz_drop": [
+   15.0,
+   15.5
+  ],
+  "to_oven": [
+   17.0,
+   17.5
+  ],
+  "cook": [
+   17.6,
+   20.6
+  ],
+  "bloom": [
+   21.8,
+   22.2,
+   22.6
+  ],
+  "to_table": [
+   22.0,
+   22.35
+  ],
+  "grana_fall": [
+   22.6,
+   23.2
+  ],
+  "basil_fall": [
+   23.2,
+   23.7
+  ],
+  "steam": [
+   22.8,
+   28.2
+  ],
+  "flour_puff": [
+   28.2,
+   29.3
+  ]
+ },
+ "switches": [
+  {
+   "id": 1,
+   "innesco": "atterra l'ultimo ingrediente (grana, 7.0)",
+   "in": [
+    7.5,
+    7.85
+   ],
+   "hold": [
+    7.85,
+    9.2
+   ],
+   "out": [
+    9.2,
+    9.55
+   ]
+  },
+  {
+   "id": 2,
+   "innesco": "la spirale della salsa si chiude (12.45)",
+   "in": [
+    12.75,
+    13.1
+   ],
+   "hold": [
+    13.1,
+    14.2
+   ],
+   "out": [
+    14.2,
+    14.55
+   ]
+  },
+  {
+   "id": 3,
+   "innesco": "atterra l'ultimo pezzo di mozzarella (15.5)",
+   "in": [
+    15.6,
+    15.95
+   ],
+   "hold": [
+    15.95,
+    17.0
+   ],
+   "out": "resta in 3D: dissolvenza a dither tavolo -> forno"
+  },
+  {
+   "id": 4,
+   "innesco": "pizza cotta, bagliore del forno (21.8)",
+   "in": [
+    21.9,
+    22.4
+   ],
+   "hold": null,
+   "out": "2D piatto: grana e basilico cadono dall'alto"
+  }
+ ],
+ "graphics": {
+  "title": {
+   "lines": [
+    "HOW TO MAKE",
+    "REAL ITALIAN",
+    "PIZZA"
+   ],
+   "t0": 0.3,
+   "t1": 3.5,
+   "delays": [
+    0.0,
+    0.15,
+    0.7
+   ],
+   "y": 112
+  },
+  "labels": [
+   {
+    "text": "PIZZA DOUGH",
+    "anchor": "dough",
+    "t0": 5.05,
+    "t1": 9.5
+   },
+   {
+    "text": "TOMATO SAUCE",
+    "anchor": "sauce",
+    "t0": 5.55,
+    "t1": 9.5
+   },
+   {
+    "text": "MOZZARELLA",
+    "anchor": "mozz",
+    "t0": 6.05,
+    "t1": 9.5
+   },
+   {
+    "text": "FRESH BASIL",
+    "anchor": "basil",
+    "t0": 6.55,
+    "t1": 9.5
+   },
+   {
+    "text": "GRATED GRANA",
+    "anchor": "grana",
+    "t0": 7.05,
+    "t1": 9.5
+   }
+  ],
+  "subtitles": [
+   {
+    "text": "SPREAD THE *TOMATO SAUCE*",
+    "t0": 11.5,
+    "t1": 14.6
+   },
+   {
+    "text": "ADD FRESH *MOZZARELLA*",
+    "t0": 15.0,
+    "t1": 16.9
+   },
+   {
+    "text": "BAKE UNTIL *GOLDEN*",
+    "t0": 17.2,
+    "t1": 21.6
+   },
+   {
+    "text": "FINISH WITH *GRANA & BASIL*",
+    "t0": 22.6,
+    "t1": 24.9
+   },
+   {
+    "text": "THAT'S IT. *BUON APPETITO!*",
+    "t0": 25.2,
+    "t1": 27.9
+   }
+  ],
+  "sparkles": [
+   {
+    "anchor": "center",
+    "t0": 7.85,
+    "t1": 8.6,
+    "spread": 120
+   },
+   {
+    "anchor": "pizza",
+    "t0": 13.1,
+    "t1": 13.7,
+    "spread": 80
+   },
+   {
+    "anchor": "pizza",
+    "t0": 15.95,
+    "t1": 16.5,
+    "spread": 80
+   },
+   {
+    "anchor": "pizza",
+    "t0": 23.7,
+    "t1": 24.4,
+    "spread": 70
+   }
+  ],
+  "signature": "@8bititaly",
+  "steps": [
+   {
+    "kind": "intro",
+    "text": "IN 3 STEPS",
+    "num": "3",
+    "t0": 1.9,
+    "t1": 3.8,
+    "y": 380
+   },
+   {
+    "num": "1",
+    "text": "INGREDIENTS",
+    "t0": 4.7,
+    "t1": 9.7,
+    "y": 70
+   },
+   {
+    "num": "2",
+    "text": "PREPARATIONS",
+    "t0": 10.2,
+    "t1": 16.8,
+    "y": 70
+   },
+   {
+    "num": "3",
+    "text": "BAKE & FINISH",
+    "t0": 17.0,
+    "t1": 24.9,
+    "y": 70
+   }
+  ]
+ }
+}

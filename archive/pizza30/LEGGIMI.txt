@@ -1,0 +1,9 @@
+ARCHIVIO: pizza30 "HOW TO MAKE REAL ITALIAN PIZZA" (video ufficiale n.1, 30 s, 9:16, loop perfetto)
+- pizza30_final.mp4: video finale (copia leggera, H.264 CRF 26, stesso audio)
+- pizza30.json: dati del video (rigenera l'originale con: python3 render.py videos/pizza30.json)
+- pizza30_caption.txt, pizza30_qa.txt (CONSEGNABILE), contatto e storyboard
+
+NOTA (unificazione dei rami, 10/12/2026): il codice che ha prodotto pizza30 (motore 3D della cucina, QA a JSON,
+film3d) è rimasto nella sua versione originale, che non è compatibile con il motore attuale.
+Per rigenerare il video esattamente com'era: git checkout cb07db1  (poi python3 render.py videos/pizza30.json).
+Il commit cb07db1 fa parte della storia di questo ramo, quindi non si perde.
