@@ -203,6 +203,15 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   allineate ai pezzi; loop). `synth.mix(..., song=)` usa un brano proprio. Ascolto: `output/santa_lucia/musica_santalucia.m4a`.
 - Voce: il testo v4 va bene; la voce NO (11/12: troppo veloce, scandisce male). Da rifare prima del montaggio.
   Da riscrivere anche la frase degli occhi ("protegge la vista" non si capisce).
+- MONTAGGIO (12/12): 8 pezzi in `S.PIECES` (totale 60,3 s): `pezzo1_borgo` (8 s: MAPPA DEL NORD 0-3,4 s con Lucia che
+  saltella tra le citta', poi il vecchio borgo spostato di 2,4 s), `pezzo2_siracusa` (13,3), `pezzo3_leggende` (11),
+  `pezzo4_sole` (5,5), `pezzo5_palermo` (8), `pezzo6_viaggio` (5, mappa 2D `tools/santa_lucia_mappa.py`: nave
+  Siracusa -> Venezia, asinello a nuoto), `pezzo7_venezia` (4,5, `tools/santa_lucia_venezia.py`), `pezzo8_finale`
+  (5, `tools/santa_lucia_finale.py`: Lucia in groppa all'asinello, carote e fieno, bambino che dorme, buio finale).
+  Ogni `S.render` scrive `<pezzo>_audio.json` (durata, effetti, voce). `python3 -m tools.santa_lucia_video` unisce i
+  video senza ricodifica e rifa' l'audio intero (musica `song_santalucia` + effetti + voce + whoosh a ogni taglio)
+  -> `output/santa_lucia/santa_lucia_60.mp4`. Mappa: `M.base_map(view, t)`, `view = (lon, lat, pixel per grado)`.
+  Pezzi da rifare con calma col testo nuovo (decisione del proprietario: "dopo"): borgo e Venezia sono adattati.
 - `skyDome` accetta rampe con meno di 8 colori (ripete l'ultimo). Font SANS: aggiunto `=`.
 ## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
 - Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).

@@ -114,7 +114,7 @@ def city(fr, view, name, t, on=True, big=False):
 
 def label(fr, view, name, dx=6, dy=-4, color=None):
     x, y = proj(view, *CITTA[name])
-    D.text(fr, int(x + dx), int(y + dy), name.upper(), color or D.WHITE, font="sans", scale=1)
+    D.text(fr, int(x + dx), int(y + dy), name.upper(), D.WHITE if color is None else color, font="sans", scale=1)
 
 
 def route_point(u):

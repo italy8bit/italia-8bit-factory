@@ -51,10 +51,15 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 - Pezzo 1 borgo del Nord: `python3 -m tools.santa_lucia_borgo` -> `output/santa_lucia/pezzo1_borgo.mp4`
 - Prova animata Venezia 2D->3D: `python3 -m tools.santa_lucia_venezia_anim` -> `output/santa_lucia/prova_venezia.mp4`
 - Testo v5 letto con la voce chiara: `python3 -m tools.santa_lucia_testo_prova` -> `output/santa_lucia/testo_v5_chiara.m4a`
-- Pezzo 2 Siracusa (11,5 s): `python3 -m tools.santa_lucia_siracusa` -> `output/santa_lucia/pezzo2_siracusa.mp4`
+- Pezzo 2 Siracusa (13,3 s): `python3 -m tools.santa_lucia_siracusa` -> `output/santa_lucia/pezzo2_siracusa.mp4`
 - Pezzo 3 leggenda e occhi (11 s): `python3 -m tools.santa_lucia_leggende` -> `output/santa_lucia/pezzo3_leggende.mp4`
 - Pezzo 4 il giorno piu' corto (5,5 s): `python3 -m tools.santa_lucia_sole` -> `output/santa_lucia/pezzo4_sole.mp4`
-- Pezzo 5 Palermo (10 s): `python3 -m tools.santa_lucia_palermo` -> `output/santa_lucia/pezzo5_palermo.mp4`
+- Pezzo 5 Palermo (8 s): `python3 -m tools.santa_lucia_palermo` -> `output/santa_lucia/pezzo5_palermo.mp4`
+- Pezzo 1 mappa del Nord + borgo (8 s): `python3 -m tools.santa_lucia_borgo` -> `output/santa_lucia/pezzo1_borgo.mp4`
+- Pezzo 6 il viaggio sulla mappa (5 s): `python3 -m tools.santa_lucia_mappa` -> `output/santa_lucia/pezzo6_viaggio.mp4`
+- Pezzo 7 Venezia (4,5 s): `python3 -m tools.santa_lucia_venezia` -> `output/santa_lucia/pezzo7_venezia.mp4`
+- Pezzo 8 finale (5 s): `python3 -m tools.santa_lucia_finale` -> `output/santa_lucia/pezzo8_finale.mp4`
+- VIDEO COMPLETO (60 s, musica + voce): `python3 -m tools.santa_lucia_video` -> `output/santa_lucia/santa_lucia_60.mp4`
 - Comparse (asinello, bue, poveri, fidanzato, soldato, Dante, ragazza svedese, Lucia seduta): `output/personaggi/comparse_foglio.png`
 - Video Santa Lucia: `docs/santa_lucia/info.md` (info verificate), `docs/santa_lucia/sceneggiatura.md`
 ## Video ufficiale: How to make real Italian pizza (30 s, 3D + switch 2D/3D)

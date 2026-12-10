@@ -1,0 +1,76 @@
+"""Santa Lucia: MONTAGGIO del video completo (circa 60 s) dai pezzi gia' renderizzati.
+
+python3 -m tools.santa_lucia_video  ->  output/santa_lucia/santa_lucia_60.mp4 (+ _contact.png)
+
+1. Video: i pezzi in ordine S.PIECES (output/santa_lucia/pezzoN_<nome>.mp4) uniti senza ricodifica (concat).
+2. Audio: rifatto da zero per tutto il video, cosi' non ci sono stacchi: la musica originale
+   (engine/audio/song_santalucia.py) sotto, gli effetti e la voce di ogni pezzo (letti da <pezzo>_audio.json)
+   spostati all'inizio del pezzo, piu' un "whoosh" a ogni taglio (passaggio tra i pezzi).
+3. Controlli: ffprobe, picco e volume (astats), foglio di contatto ogni 2 s.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from engine import contact
+from engine.audio import song_santalucia as SONG
+from engine.audio import synth
+from engine.audio import voice as V
+from engine.video import probe
+from tools import santa_lucia_common as S
+
+DIR = Path("output/santa_lucia")
+FILES = {"borgo": "pezzo1_borgo", "siracusa": "pezzo2_siracusa", "leggende": "pezzo3_leggende", "sole": "pezzo4_sole",
+         "palermo": "pezzo5_palermo", "viaggio": "pezzo6_viaggio", "venezia": "pezzo7_venezia", "finale": "pezzo8_finale"}
+
+
+def main(out=DIR / "santa_lucia_60.mp4"):
+    cues, voice, t0 = [], [], 0.0
+    for name, dur in S.PIECES:
+        side = json.loads((DIR / f"{FILES[name]}_audio.json").read_text())
+        assert abs(side["dur"] - dur) < 1e-6, (name, side["dur"], dur)
+        cues += [(t0 + c[0], c[1]) for c in side["cues"] if c[0] < dur - 0.05]
+        voice += [(t0 + v[0], *v[1:]) for v in side["voice"]]
+        if t0 > 0:
+            cues.append((t0 - 0.12, "whoosh"))            # passaggio tra i pezzi
+        t0 += dur
+    total = t0
+    print(f"durata {total:.2f} s, {len(cues)} effetti, {len(voice)} frasi")
+    # video: concat senza ricodifica
+    lst = DIR / "_concat.txt"
+    lst.write_text("".join(f"file '{(DIR / (FILES[n] + '.mp4')).resolve()}'\n" for n, _ in S.PIECES))
+    silent = DIR / "_video.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-an", "-c:v", "copy", str(silent)], check=True)
+    # audio di tutto il video
+    wav = DIR / "_audio.wav"
+    _, peak = synth.mix_safe(total, cues, wav, voice=V.track(total, voice), song=SONG.track(total))
+    print(f"picco AAC: {peak:.2f} dBFS")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],
+                   check=True)
+    for p in (lst, silent, wav):
+        p.unlink(missing_ok=True)
+    print(probe(str(out)))
+    # foglio di contatto: un fotogramma ogni 2 s
+    keys = []
+    for k in range(int(total // 2) + 1):
+        t = min(k * 2.0 + 0.5, total - 0.1)
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(out), "-frames:v", "1",
+                              "-vf", "scale=360:640:flags=neighbor", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                             capture_output=True, check=True).stdout
+        keys.append((t, np.frombuffer(raw, np.uint8).reshape(640, 360, 3)))
+    contact.contact_sheet(keys, str(out).replace(".mp4", "_contact.png"), cols=8, title="Santa Lucia - video completo")
+    st = subprocess.run(["ffmpeg", "-i", str(out), "-af", "astats", "-f", "null", "-"], capture_output=True, text=True).stderr
+    for line in st.splitlines():
+        if "Overall" in line or ("RMS level dB" in line or "Peak level dB" in line):
+            print(line.split("]")[-1].strip())
+
+
+if __name__ == "__main__":
+    main()

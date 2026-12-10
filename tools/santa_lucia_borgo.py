@@ -1,4 +1,12 @@
-"""Santa Lucia, PEZZO 1: borgo del Nord di notte (0-6 s del video, cartelli 1 e 2), con VOCE narrante.
+"""Santa Lucia, PEZZO 1: MAPPA DEL NORD + borgo del Nord di notte (8 s, testo v6 "borgo"), con VOCE narrante.
+
+Testo v6: "Al Nord, i regali non li porta Babbo Natale: li porta Santa Lucia. E guai a spiarla: ti butta la cenere
+negli occhi!"
+  0,00-3,40  MAPPA DEL NORD vista dall'alto (idea del proprietario): si avvicina dall'Italia intera al Nord, Lucia
+             saltella di citta' in citta' (Lodi, Bergamo, ... Venezia, Udine) e ogni citta' si accende con una
+             stellina dorata; Babbo Natale in basso, perplesso ("?").
+  3,40-3,80  la mappa si scioglie a dither nel borgo: da qui la vecchia regia del borgo, spostata di OFF = 2,4 s.
+Vecchia regia (tempi del borgo, + OFF nel pezzo):
 
 python3 -m tools.santa_lucia_borgo  ->  output/santa_lucia/pezzo1_borgo.mp4 (+ _contact.png, _frame.png)
 
@@ -20,6 +28,8 @@ from engine.gfx import components as G
 from engine.gfx import draw as D
 from engine.px import hx
 from tools import santa_lucia_common as S
+from tools import santa_lucia_mappa as M
+from tools import santa_lucia_testo as T
 
 DUR = 6.0
 T_OPEN0, T_OPEN1, T_SEEN, T_STEP, T_OUT = 1.6, 1.95, 1.75, 2.25, 2.95
@@ -31,8 +41,12 @@ NPC_K = 1.5                        # comparse piu' piccole di Lucia (lei 2x)
 CAM_2D = dict(dist=75, pitch=3, yaw=0)
 CARD1 = "In tante città del Nord i regali *non* li porta Babbo Natale..."
 CARD2 = "...li porta *lei*. E se la spii, ti butta la *cenere negli occhi*."
-VOICE = [(0.15, "In tante città del Nord, i regali non li porta Babbo Natale...", 0.82),
-         (3.05, "...li porta lei. E se la spii, ti butta la cenere negli occhi!", 0.82)]
+VOICE = [(0.3, T.battuta("borgo")[1], None, T.STILE)]
+CARDS = [c.strip() for c in T.battuta("borgo")[2].split("|")]
+DUR8, OFF = 8.0, 2.4                 # pezzo nuovo: 8 s, borgo spostato di 2,4 s (prima la mappa)
+T_MAP0, T_MAP1 = 3.4, 3.8           # la mappa si scioglie nel borgo
+HOPS = ["Lodi", "Bergamo", "Cremona", "Brescia", "Mantova", "Verona", "Trento", "Venezia", "Udine"]
+HOP0, HOP_DT = 0.55, 0.3
 
 
 def lucia_pos(t):
@@ -53,6 +67,56 @@ SPEC = {
     "lucia": [{"t": i / 60, "x": lucia_pos(i / 60)[0], "a": 0.0, "z": lucia_pos(i / 60)[1]}
               for i in range(int(DUR * 60) + 1)],
 }
+
+
+def shifted(spec, off):
+    """Lo stesso SPEC con tutti i tempi spostati di off secondi (camera, Lucia, porta)."""
+    out = dict(spec)
+    out["camera"] = [dict(k, t=k["t"] + off) for k in spec["camera"]]
+    out["lucia"] = [dict(k, t=k["t"] + off) for k in spec["lucia"]]
+    out["porta"] = [a + off for a in spec["porta"]]
+    return out
+
+
+def map_view(t):
+    """Dall'Italia intera (scala 44) al Nord (scala 82), con zoom morbido."""
+    u = S.ease_out(S.ramp(t, 0.0, 0.9))
+    a, b = (12.4, 42.6, 44.0), (11.0, 45.35, 82.0)
+    return tuple(a[k] + (b[k] - a[k]) * u for k in range(3))
+
+
+def nord_map(t, i):
+    """Mappa del Nord: Lucia saltella da una citta' all'altra, le citta' visitate si accendono (stella d'oro)."""
+    view = map_view(t)
+    fr = M.base_map(view, t)
+    k = int((t - HOP0) // HOP_DT) if t >= HOP0 else -1
+    for j, n in enumerate(HOPS):
+        on = j <= k
+        x, y = M.city(fr, view, n, t, on=on)
+        if on:
+            S._star(fr, int(x), int(y) - 7, 3 if (i // 4 + j) % 2 else 2, D.GOLD)
+        if t >= 0.7:
+            M.label(fr, view, n, dx=6, dy=2, color=D.GOLD if on else None)
+    # Lucia salta ad arco da una citta' alla successiva
+    if t >= 0.35:
+        kk = max(0, min(len(HOPS) - 1, k))
+        u = 0.0 if t < HOP0 else min(1.0, ((t - HOP0) % HOP_DT) / HOP_DT * 1.4)
+        a = M.proj(view, *M.CITTA[HOPS[kk]])
+        b = M.proj(view, *M.CITTA[HOPS[min(kk + 1, len(HOPS) - 1)]]) if t >= HOP0 and k < len(HOPS) - 1 else a
+        if k < 0:
+            a = b = M.proj(view, *M.CITTA[HOPS[0]])
+        x = a[0] + (b[0] - a[0]) * u
+        y = a[1] + (b[1] - a[1]) * u - 22 * math.sin(math.pi * u)
+        pose = dict(braccia=("su", "su") if u < 1 and t >= HOP0 else ("fianco", "lancio"), faccia="felice")
+        S.put_sprite(fr, C.compose(C.SANTA_LUCIA, pose), x, y - 3, k=1, still=True)
+        S.sparkles(fr, t, x, y - 14, rate=6, spread=20)
+    # Babbo Natale in basso (al Centro-Sud), braccia incrociate e "?"
+    if t >= 1.2:
+        bx, by = M.proj(view, 12.2, 43.3)
+        S.put_sprite(fr, C.compose(C.BABBO_NATALE, dict(braccia="incrociate", faccia="perplessa")), bx, by, k=1.5)
+        p = S.ramp(t, 1.2, 1.35)
+        S.glyph(fr, "?", int(bx) + 10, int(by - 72 + 2 * math.sin(t * 6) - (1 - p) * 8), D.GOLD, scale=2)
+    return fr
 
 
 def lucia(t, i):
@@ -129,11 +193,19 @@ def overlay(fr, t, i, an):
             u = ((t - tz) % 0.9) / 0.9
             S.glyph(fr, "z", int(max(xs) + 4 + 8 * u + k * 3), int(min(ys) - 4 - 26 * u), D.WHITE, scale=1 + (k == 1))
     S.snow(fr, t)
-    # grafica
-    G.hud(fr, "SANTA LUCIA", D.GOLD, t / 30.0, "2026")
+
+
+def overlay8(fr, t, i, an):
+    """Pezzo nuovo da 8 s: borgo (tempo spostato) + mappa del Nord sopra, che si scioglie a dither."""
+    if t >= T_MAP0:
+        overlay(fr, t - OFF, i, an)
+    if t < T_MAP1:
+        m = S.BAY >= S.ramp(t, T_MAP0, T_MAP1)
+        fr[m] = nord_map(t, i)[m]
+    G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("borgo", t), "2026")
     G.banner(fr, "NORD ITALIA|*NOTTE DEL 12 DICEMBRE*", 40, S.ramp(t, 0.0, 0.35))
-    S.card(fr, CARD1, S.ramp(t, 0.1, 0.3) * (1 - S.ramp(t, T_LAND - 0.15, T_LAND)))
-    S.card(fr, CARD2, S.ramp(t, T_LAND + 0.02, T_LAND + 0.2))
+    S.card(fr, CARDS[0], S.ramp(t, 0.4, 0.6) * (1 - S.ramp(t, 5.2, 5.35)))
+    S.card(fr, CARDS[1], S.ramp(t, 5.37, 5.55))
     G.signature(fr)
 
 
@@ -141,11 +213,12 @@ H_ALL = S.H
 
 
 def main(out="output/santa_lucia/pezzo1_borgo.mp4"):
-    cues = [(0.5, "pop"), (T_OPEN0, "swish"), (T_SEEN, "ping"),
-            (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst"), (T_THROW, "swish"), (T_HIT, "pop"),
-            (T_HIT + 0.35, "tick"), (T_HIT + 0.65, "tick")]
-    S.render(out, SPEC, DUR, overlay, cues, nostab=[(T_SW0 - 0.05, T_SW1 + 0.1)], frame_at=2.1, voice=VOICE,
-             title="Santa Lucia - pezzo 1: borgo del Nord")
+    hops = [(HOP0 + j * HOP_DT + HOP_DT / 1.4, "pop") for j in range(len(HOPS))]
+    cues = [(0.0, "whoosh"), (1.2, "tick")] + hops + [(T_MAP0, "swish")] + [
+        (c + OFF, n) for c, n in [(T_OPEN0, "swish"), (T_SEEN, "ping"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst"),
+                                  (T_THROW, "swish"), (T_HIT, "pop"), (T_HIT + 0.35, "tick"), (T_HIT + 0.65, "tick")]]
+    S.render(out, shifted(SPEC, OFF), DUR8, overlay8, cues, nostab=[(0, T_MAP1 + 0.1), (T_SW0 + OFF - 0.05, T_SW1 + OFF + 0.1)],
+             frame_at=1.8, voice=VOICE, title="Santa Lucia - pezzo 1: mappa del Nord e borgo", contact_every=12)
 
 
 if __name__ == "__main__":
