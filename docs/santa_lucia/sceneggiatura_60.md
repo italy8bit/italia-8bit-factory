@@ -52,3 +52,8 @@ nuova (es. "Santa Lucia, parte 2: il corpo rubato!"). Si decide dopo aver visto 
 - ⚠️ "Gli occhi sul piatto" è una leggenda medievale: la voce dice "ecco gli occhi sul piatto", senza raccontarla come storia vera.
 - ⚠️ Tolto il furto del 1981 (date da ricontrollare): rientra solo se verificato.
 - Niente oggetti o personaggi presi da giochi o film (Dante disegnato in modo generico).
+
+## DA FARE (nota del 10/12, sera)
+- Testo della voce da riscrivere: ora e' troppo banale e sbrigativo (fonte unica: `tools/santa_lucia_testo.py`).
+- Voce C ("racconto") da rendere piu' allegra.
+- Prossimo pezzo: 3 leggende (soldati, buoi, fuoco).
