@@ -49,10 +49,12 @@ class VideoWriter:
             "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
             "-tune", "animation", "-pix_fmt", "yuv420p", "-r", str(fps),
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-            "-shortest", "-movflags", "+faststart",
+            "-movflags", "+faststart",
         ]
+        if not duration:
+            cmd += ["-shortest"]            # con la durata data, -shortest a volte tagliava l'ultimo fotogramma
         if duration:
-            cmd += ["-t", f"{duration:.3f}"]
+            cmd += ["-t", f"{duration + 0.5 / fps:.3f}"]       # mezzo fotogramma in piu': altrimenti 10,7 s -> 320 fotogrammi invece di 321
         cmd += [str(self.path)]
         self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         self.count = 0

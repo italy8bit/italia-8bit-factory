@@ -28,6 +28,8 @@ T_REW = 0.3
 T_PEEK0, T_PEEK1, T_SIT = 1.0, 1.75, 2.25
 T_SW0, T_SW1, T_BACK0, T_BACK1 = 2.6, 2.95, 7.95, 8.30
 T_LUCE = 7.35
+T_SWING0, T_SWING1 = 5.0, 5.35                 # cambi d'inquadratura ogni 3-4 s (attenzione)
+T_PUSH0, T_PUSH1 = 10.45, 10.7
 T_DOWN0, T_DOWN1 = 8.35, 8.85
 T_COIN0, T_COIN1 = 8.95, 10.1
 T_ANGRY, T_POINT = 10.6, 11.9
@@ -64,9 +66,13 @@ SPEC = {
         dict(t=0.0, target=[0.3, 4.6, 0], dist=75, pitch=3, yaw=0, mm=120),
         dict(t=T_SW0, target=[0.3, 4.6, 0], dist=75, pitch=3, yaw=0, mm=124),
         dict(t=T_SW1, target=[LOW_X, 3.2, -3.0], dist=30, pitch=12, yaw=-25, mm=36),
-        dict(t=T_BACK0, target=[LOW_X, 3.2, -3.0], dist=29, pitch=10, yaw=-17, mm=36),
+        dict(t=T_SWING0, target=[LOW_X, 3.2, -3.0], dist=29, pitch=11, yaw=-21, mm=36),
+        dict(t=T_SWING1, target=[LOW_X, 3.4, -3.0], dist=25, pitch=17, yaw=24, mm=36),     # 12/12: giro dall'altra parte
+        dict(t=T_BACK0, target=[LOW_X, 3.4, -3.0], dist=24, pitch=15, yaw=19, mm=36),
         dict(t=T_BACK1, target=[0.0, 4.6, 0], dist=75, pitch=3, yaw=0, mm=120),
-        dict(t=DUR, target=[-0.4, 4.6, 0], dist=75, pitch=3, yaw=0, mm=124),
+        dict(t=T_PUSH0, target=[-0.4, 4.6, 0], dist=75, pitch=3, yaw=0, mm=122),
+        dict(t=T_PUSH1, target=[-2.6, 3.6, 0.5], dist=75, pitch=3, yaw=0, mm=170),     # 12/12: stacco sul fidanzato
+        dict(t=DUR, target=[-2.7, 3.6, 0.5], dist=75, pitch=3, yaw=0, mm=176),
     ],
     "lucia": [dict(zip(("x", "a", "z"), lucia_pos(i / 60)), t=i / 60) for i in range(int(DUR * 60) + 1)],
 }
@@ -151,8 +157,8 @@ def overlay(fr, t, i, an):
 def main(out="output/santa_lucia/pezzo2_siracusa.mp4"):
     cues = [(0.0, "ping"), (0.05, "swish"), (T_PEEK0, "pop"), (T_SIT, "pop"), (T_SW0 - 0.02, "whoosh"),
             (T_SW1, "burst"), (T_LUCE, "ping"), (T_LUCE + 0.1, "burst"), (T_BACK0, "whoosh"), (T_DOWN1, "pop"),
-            (T_COIN0, "ping"), (T_COIN0 + 0.3, "ping"), (T_COIN0 + 0.6, "ping"), (T_POINT, "boom")]
-    S.render(out, SPEC, DUR, overlay, cues, nostab=[(0, T_REW), (T_SW0 - 0.05, T_SW1 + 0.1), (T_BACK0 - 0.05, T_BACK1 + 0.1)],
+            (T_COIN0, "ping"), (T_COIN0 + 0.3, "ping"), (T_COIN0 + 0.6, "ping"), (T_POINT, "boom"), (T_SWING0, "swish"), (T_PUSH0, "swish")]
+    S.render(out, SPEC, DUR, overlay, cues, nostab=[(0, T_REW), (T_SW0 - 0.05, T_SW1 + 0.1), (T_BACK0 - 0.05, T_BACK1 + 0.1), (T_SWING0 - 0.05, T_SWING1 + 0.1), (T_PUSH0 - 0.05, T_PUSH1 + 0.1)],
              frame_at=3.6, title="Santa Lucia - pezzo 2: Siracusa", voice=VOICE)
 
 

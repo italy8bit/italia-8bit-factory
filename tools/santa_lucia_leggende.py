@@ -24,17 +24,19 @@ from engine.gfx import draw as D
 from tools import santa_lucia_common as S
 from tools import santa_lucia_testo as T
 
-DUR = 11.0
-T_IN, T_POP, T_PULL, T_SNAP = 0.35, 0.40, 0.60, 2.55
-T_SW0, T_SW1, T_BACK0, T_BACK1 = 2.85, 3.20, 5.45, 5.80
-T_FIRE0, T_SMILE, T_FIRE1 = 3.30, 4.20, 5.20
-T_PLATE, T_BUB0, T_WINK, T_BUB1 = 6.00, 6.30, 9.40, 10.70
+DUR = 10.7                           # 12/12: 10,7 s, cosi' il video dura 60,0 s esatti (loop della musica)
+T_IN, T_POP, T_PULL, T_SNAP = 0.35, 0.40, 0.60, 3.90    # 12/12: tempi allineati alla frase nuova
+T_SW0, T_SW1, T_BACK0, T_BACK1 = 4.10, 4.45, 6.60, 6.95
+T_FIRE0, T_SMILE, T_FIRE1 = 4.70, 5.50, 6.30
+T_PLATE, T_BUB0, T_WINK, T_BUB1 = 7.00, 7.30, 9.50, 10.40
 NPC_K = 1.5
+T_CLOSE0, T_CLOSE1 = 8.6, 8.85                                     # cambio d'inquadratura (attenzione)
 LX, LZ = 3.2, 1.5
 PUNTI = {"sold1": [1.4, 0, 1.6], "sold2": [-0.1, 0, 1.7], "bue1": [-2.2, 0, 1.4], "bue2": [-4.5, 0, 1.6],
-         "asino": [6.0, 0, -0.7]}
+         "asino": [6.0, 0, -0.7], "cit1": [5.0, 0.9, -7.6], "cit2": [6.3, 0.9, -7.8], "cit3": [-6.2, 0.9, -7.6],
+         "cit4": [-4.9, 0.9, -7.8]}                                   # cittadini sui gradini del tempio
 WALL = {"x": 6.0, "z": 0.0, "w": 2.4}
-VOICE = [(0.45, T.battuta("leggende")[1], None, T.STILE), (6.7, T.battuta("occhi")[1], None, T.STILE)]
+VOICE = [(0.45, T.battuta("leggende")[1], None, T.STILE), (6.75, T.battuta("occhi")[1], None, T.STILE)]
 CARDS = [c.strip() for c in T.battuta("leggende")[2].split("|")] + [c.strip() for c in T.battuta("occhi")[2].split("|")]
 ROPE, ROPE_D = D.hx("#ca8c43"), D.hx("#7d580e")
 SKY_BLUE = D.hx("#8ad0f0")
@@ -48,7 +50,9 @@ SPEC = {
         dict(t=T_SW1, target=[LX - 0.5, 1.6, LZ], dist=23, pitch=12, yaw=25, mm=36),
         dict(t=T_BACK0, target=[LX - 0.5, 1.6, LZ], dist=22, pitch=10, yaw=17, mm=36),
         dict(t=T_BACK1, target=[0.8, 4.6, 0], dist=75, pitch=3, yaw=0, mm=120),
-        dict(t=DUR, target=[1.4, 4.4, 0], dist=75, pitch=3, yaw=0, mm=132),
+        dict(t=T_CLOSE0, target=[1.2, 4.5, 0], dist=75, pitch=3, yaw=0, mm=126),
+        dict(t=T_CLOSE1, target=[LX + 0.4, 3.0, LZ], dist=75, pitch=3, yaw=0, mm=185),   # 12/12: stacco sul piattino
+        dict(t=DUR, target=[LX + 0.5, 3.0, LZ], dist=75, pitch=3, yaw=0, mm=195),
     ],
     "lucia": [dict(t=0, x=LX, a=0, z=LZ)],
 }
@@ -156,7 +160,21 @@ def rope(fr, pts, t):
                 D.line(fr, a[0], a[1] + dy, b[0], b[1] + dy, col)
 
 
+def citizens(fr, t, an):
+    """Cittadini romani in toga sullo sfondo (12/12): guardano, si stupiscono, poi applaudono."""
+    for k, (name, ch) in enumerate((("cit1", C.CITTADINO), ("cit2", C.CITTADINA), ("cit3", C.CITTADINO), ("cit4", C.CITTADINA))):
+        if T_SNAP <= t < T_FIRE1:
+            pose = dict(braccia=("su", "su"), faccia="sorpresa")
+        elif t >= T_FIRE1:
+            pose = dict(braccia=("su", "su") if (int(t * 4) + k) % 2 else ("fianco", "fianco"), faccia="felice")
+        else:
+            pose = dict(braccia="incrociate", faccia="calma")
+        spr = C.compose(ch, pose)
+        S.put_sprite(fr, mirror(spr) if name in ("cit3", "cit4") else spr, *an[name][:2], k=NPC_K)
+
+
 def overlay(fr, t, i, an):
+    citizens(fr, t, an)
     lx, ly = an["piedi"][:2]
     pulling = T_PULL <= t < T_SNAP
     down = t >= T_SNAP
@@ -222,20 +240,20 @@ def overlay(fr, t, i, an):
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("leggende", t), " 304")
     G.banner(fr, "SIRACUSA|*LA LEGGENDA*", 40, S.ramp(t, 0.3, 0.6))
     S.card(fr, CARDS[0], S.ramp(t, 0.5, 0.7) * (1 - S.ramp(t, 2.3, 2.45)))        # 12/12: 3 cartelli per la leggenda
-    S.card(fr, CARDS[1], S.ramp(t, 2.45, 2.6) * (1 - S.ramp(t, 4.2, 4.35)))
-    S.card(fr, CARDS[2], S.ramp(t, 4.35, 4.5) * (1 - S.ramp(t, 6.55, 6.7)))
+    S.card(fr, CARDS[1], S.ramp(t, 2.45, 2.6) * (1 - S.ramp(t, 4.7, 4.85)))
+    S.card(fr, CARDS[2], S.ramp(t, 4.85, 5.0) * (1 - S.ramp(t, 6.55, 6.7)))
     S.card(fr, CARDS[3], S.ramp(t, 6.7, 6.85) * (1 - S.ramp(t, 8.6, 8.75)))
     S.card(fr, CARDS[4], S.ramp(t, 8.75, 8.9))
     G.signature(fr)
 
 
 def main(out="output/santa_lucia/pezzo3_leggende.mp4"):
-    cues = [(0.0, "whoosh"), (T_POP, "pop"), (T_PULL, "tick"), (1.2, "tick"), (1.8, "tick"), (2.3, "tick"),
+    cues = [(0.0, "whoosh"), (T_POP, "pop"), (T_PULL, "tick"), (1.2, "tick"), (1.8, "tick"), (2.4, "tick"), (3.0, "tick"), (3.5, "tick"),
             (T_SNAP, "boom"), (T_SNAP + 0.3, "pop"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst"),
             (T_FIRE0, "riser"), (T_FIRE1, "ping"), (T_FIRE1 + 0.05, "burst"), (T_BACK0, "whoosh"),
-            (T_PLATE, "pop"), (T_BUB0, "swish"), (T_WINK, "ping")]
+            (T_PLATE, "pop"), (T_BUB0, "swish"), (T_WINK, "ping"), (T_CLOSE0, "swish")]
     S.render(out, SPEC, DUR, overlay, cues,
-             nostab=[(0, T_IN + 0.1), (T_SW0 - 0.05, T_SW1 + 0.1), (T_BACK0 - 0.05, T_BACK1 + 0.1)],
+             nostab=[(0, T_IN + 0.1), (T_SW0 - 0.05, T_SW1 + 0.1), (T_BACK0 - 0.05, T_BACK1 + 0.1), (T_CLOSE0 - 0.05, T_CLOSE1 + 0.1)],
              frame_at=4.4, title="Santa Lucia - pezzo 3: la leggenda e gli occhi", voice=VOICE)
 
 

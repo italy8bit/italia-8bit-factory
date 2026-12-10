@@ -47,6 +47,7 @@ DUR8, OFF = 8.0, 2.4                 # pezzo nuovo: 8 s, borgo spostato di 2,4 s
 T_MAP0, T_MAP1 = 3.4, 3.8           # la mappa si scioglie nel borgo
 HOPS = ["Lodi", "Bergamo", "Cremona", "Brescia", "Mantova", "Verona", "Trento", "Venezia", "Udine"]
 HOP0, HOP_DT = 0.55, 0.3
+T_HOOK = 1.9                        # la domanda d'aggancio resta fino a qui
 
 
 def lucia_pos(t):
@@ -98,7 +99,7 @@ def nord_map(t, i):
         if t >= 0.7:
             M.label(fr, view, n, dx=6, dy=2, color=D.GOLD if on else None)
     # Lucia salta ad arco da una citta' alla successiva
-    if t >= 0.35:
+    if t >= 0.0:                                          # 12/12: Lucia c'e' gia' dal primo fotogramma
         kk = max(0, min(len(HOPS) - 1, k))
         u = 0.0 if t < HOP0 else min(1.0, ((t - HOP0) % HOP_DT) / HOP_DT * 1.4)
         a = M.proj(view, *M.CITTA[HOPS[kk]])
@@ -195,6 +196,19 @@ def overlay(fr, t, i, an):
     S.snow(fr, t)
 
 
+def hook(fr, t):
+    """GANCIO (12/12): domanda grande nei primi 2 s, gia' visibile al fotogramma 0 (anche l'ultimo del video)."""
+    if t >= T_HOOK:
+        return
+    u = S.ramp(t, T_HOOK - 0.25, T_HOOK)
+    tmp = fr.copy()
+    for k, (line, col) in enumerate((("CHI PORTA", D.WHITE), ("I REGALI", D.WHITE), ("AL NORD?", D.GOLD))):
+        wob = int(round(1.5 * math.sin(t * 9 + k * 1.3)))
+        D.text(tmp, S.W // 2, 104 + k * 30 + wob, line, col, font="sans", scale=4, align="center")
+    m = S.BAY >= u                                        # se ne va a dither
+    fr[m] = tmp[m]
+
+
 def overlay8(fr, t, i, an):
     """Pezzo nuovo da 8 s: borgo (tempo spostato) + mappa del Nord sopra, che si scioglie a dither."""
     if t >= T_MAP0:
@@ -204,9 +218,10 @@ def overlay8(fr, t, i, an):
         fr[m] = nord_map(t, i)[m]
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("borgo", t), "2026")
     G.banner(fr, "NORD ITALIA|*NOTTE DEL 12 DICEMBRE*", 40, S.ramp(t, 0.0, 0.35))
-    S.card(fr, CARDS[0], S.ramp(t, 0.4, 0.6) * (1 - S.ramp(t, 5.2, 5.35)))
+    S.card(fr, CARDS[0], S.ramp(t, T_HOOK, T_HOOK + 0.2) * (1 - S.ramp(t, 5.2, 5.35)))
     S.card(fr, CARDS[1], S.ramp(t, 5.37, 5.55))
     G.signature(fr)
+    hook(fr, t)
 
 
 H_ALL = S.H

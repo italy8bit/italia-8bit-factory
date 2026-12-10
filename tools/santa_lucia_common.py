@@ -48,7 +48,7 @@ def scale_sprite(img, k):
 
 
 # MONTAGGIO del video da 60 s (testo v6): pezzo -> durata. L'inizio di ogni pezzo nel video intero viene da qui.
-PIECES = [("borgo", 8.0), ("siracusa", 13.3), ("leggende", 11.0), ("sole", 5.5), ("palermo", 8.0),
+PIECES = [("borgo", 8.0), ("siracusa", 13.3), ("leggende", 10.7), ("sole", 5.5), ("palermo", 8.0),
           ("viaggio", 5.0), ("venezia", 4.5), ("finale", 5.0)]
 TOTAL = sum(d for _, d in PIECES)
 
@@ -258,7 +258,7 @@ def coin(fr, x, y):
 
 def rays(fr, cx, cy, u, n=12, r0=20, r1=70):
     """Raggi di luce dorati che si allargano (u 0..1) + lampo a dither su tutto lo schermo."""
-    if not 0 <= u < 1:
+    if not 0 < u < 1:                       # 12/12: con 0 <= u il velo del lampo restava acceso PRIMA dei raggi
         return
     flash = (1 - u) * 0.45
     m = BAY < flash

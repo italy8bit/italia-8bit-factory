@@ -66,6 +66,16 @@ def main(out=DIR / "santa_lucia_60.mp4"):
                              capture_output=True, check=True).stdout
         keys.append((t, np.frombuffer(raw, np.uint8).reshape(640, 360, 3)))
     contact.contact_sheet(keys, str(out).replace(".mp4", "_contact.png"), cols=8, title="Santa Lucia - video completo")
+    # loop: primo e ultimo fotogramma devono coincidere (il finale si scioglie nella mappa d'inizio)
+    def grab(sel):
+        return np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(out), "-vf", sel + ",scale=360:640:flags=neighbor",
+                                             "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                            capture_output=True, check=True).stdout, np.uint8).astype(int)
+    a = grab("select=eq(n\\,0)")
+    tail = subprocess.run(["ffmpeg", "-loglevel", "error", "-sseof", "-0.3", "-i", str(out), "-vf", "scale=360:640:flags=neighbor",
+                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    b = np.frombuffer(tail[-a.size:], np.uint8).astype(int)            # l'ultimo fotogramma
+    print(f"loop: differenza media primo/ultimo fotogramma = {np.abs(a - b).mean():.2f} (0 = identici, <2 = solo compressione)")
     st = subprocess.run(["ffmpeg", "-i", str(out), "-af", "astats", "-f", "null", "-"], capture_output=True, text=True).stderr
     for line in st.splitlines():
         if "Overall" in line or ("RMS level dB" in line or "Peak level dB" in line):

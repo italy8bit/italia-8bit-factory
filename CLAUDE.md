@@ -220,6 +220,13 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   statua, rocchi, anfore), Palermo (cima, lampione), asinello in gondola a Venezia (ancore `gondola`, `gondola_bordo`).
   Voce: nuovi stili `umana`/`umana2` (piu' intonazione, un filo di stanza, tono diverso per frase): prova
   `output/santa_lucia/voce_prova_{chiara,umana,umana2}.m4a`. Da scegliere col proprietario, poi si rifa' il video.
+- 12/12 (2): voce `chiara` confermata. Tempio di Siracusa DIPINTO (colonne scanalate, greca, fregio blu/rosso, timpano
+  azzurro con statua e acroteri d'oro, vasi blu dipinti); comparse `CITTADINO`/`CITTADINA` (toga, alloro) sui gradini.
+  GANCIO: domanda "CHI PORTA I REGALI AL NORD?" nei primi 1,9 s (`hook()` in borgo). Cambi d'inquadratura ogni 3-4 s
+  (Siracusa: giro a 5,0 s e stacco sul fidanzato a 10,45; leggende: stacco sul piattino a 8,6, tempi sulla frase nuova).
+  Sorpresa a Palermo: l'asinello acchiappa l'arancina. FINALE IN LOOP: banner "E DA TE CHI LI PORTA?", poi si scioglie
+  nel primo fotogramma del pezzo 1 (`loop_frame()`): ultimo = primo. Leggende 10,7 s: totale 60,0 s (musica in loop).
+  Corretto `S.rays`: il velo del lampo restava acceso prima dei raggi (Siracusa sembrava slavata nei primi 7 s).
 - `skyDome` accetta rampe con meno di 8 colori (ripete l'ultimo). Font SANS: aggiunto `=`.
 ## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
 - Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).

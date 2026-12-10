@@ -119,19 +119,30 @@ export async function create(spec, { THREE, W, H }) {
 
   // ---- rovine del tempio dorico (dietro la casetta, si vedono sopra il tetto)
   const tz = foro ? -13 : -24, trav = color('#f1d3b5');
+  // 12/12: tempio DIPINTO (come i templi antichi): colonne scanalate, greca sull'architrave, fregio blu e rosso,
+  // frontone azzurro con statua d'oro e acroteri, vasi dipinti a figure
+  const flute = pixelTexture(16, (x, y) => ['crema', (x % 4 === 0) ? 0.5 : (x % 4 === 1 ? 0.68 : 0.86)]);
+  flute.repeat.set(4, 1);
+  const colM = toon({ map: flute });
+  const KEY = ['XXXXXXX.', '......X.', '.XXXX.X.', '.X..X.X.', '.X.XX.X.', '.X....X.', '.XXXXXX.', '........'];
+  const meander = pixelTexture(16, (x, y) => KEY[y % 8][x % 8] === 'X' ? ['oro', 0.7] : ['maiolica', 0.35]);
+  meander.repeat.set(12, 1);
   box(26, 1.2, 9, trav, 1, 0.6, tz);
   box(24, 0.6, 7.6, trav, 1, 1.5, tz);
   const hs = foro ? [7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5] : [7.5, 7.5, 5.2, 7.5, 3.0, 7.5, 6.0];
   for (let i = 0; i < 7; i++) {
     const x = -9.5 + i * 3.5, h = hs[i];
-    const c = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.25, h, 12), trav); c.position.set(x, 1.8 + h / 2, tz + 2.5); scene.add(c);
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.25, h, 12), colM); c.position.set(x, 1.8 + h / 2, tz + 2.5); scene.add(c);
     if (h > 7) box(2.3, 0.5, 2.3, trav, x, 1.8 + h + 0.25, tz + 2.5);
   }
   if (foro) {                                                                                 // tempio intero: architrave, fregio, frontone
     const top = 1.8 + 7.5 + 0.5;
     box(23.5, 1.1, 2.6, trav, 1, top + 0.55, tz + 2.5);
     box(23.5, 0.9, 2.4, color('#ecac7e'), 1, top + 1.55, tz + 2.5);
-    for (let i = 0; i < 12; i++) box(0.9, 0.7, 0.1, color('#d0af90'), -9.6 + i * 1.92, top + 1.55, tz + 3.72);   // triglifi
+    for (let i = 0; i < 12; i++) box(0.9, 0.7, 0.1, color('#1e4888'), -9.6 + i * 1.92, top + 1.55, tz + 3.72);   // triglifi blu
+    for (let i = 0; i < 11; i++) box(0.9, 0.62, 0.08, color(i % 2 ? '#b01e1e' : '#d83424'), -8.64 + i * 1.92, top + 1.55, tz + 3.7);  // metope rosse
+    const band = new THREE.Mesh(new THREE.BoxGeometry(23.5, 0.42, 0.06), toon({ map: meander }));
+    band.position.set(1, top + 0.55, tz + 3.82); scene.add(band);                                // greca sull'architrave
     box(24.5, 0.35, 3.0, color('#d0af90'), 1, top + 2.15, tz + 2.5);
     const pg = new THREE.BufferGeometry();
     const yb = top + 2.33, yt = yb + 3.2, zf = tz + 3.9, zb = tz - 3.5;
@@ -141,6 +152,26 @@ export async function create(spec, { THREE, W, H }) {
       13.25, yb, zf, 13.25, yb, zb, 1, yt, zb,   13.25, yb, zf, 1, yt, zb, 1, yt, zf], 3));
     pg.computeVertexNormals();
     scene.add(new THREE.Mesh(pg, trav));
+    const tg = new THREE.BufferGeometry();                                                     // timpano azzurro
+    tg.setAttribute('position', new THREE.Float32BufferAttribute([-9.9, yb + 0.3, zf + 0.04, 11.9, yb + 0.3, zf + 0.04, 1, yt - 0.55, zf + 0.04], 3));
+    tg.computeVertexNormals(); scene.add(new THREE.Mesh(tg, color('#4a88c4')));
+    const gold = color('#f4c63c');
+    const stat = new THREE.Group(); stat.position.set(1, yb + 0.3, zf + 0.2); scene.add(stat);  // statua d'oro nel frontone
+    const sb = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.55, 1.5, 6), gold); sb.position.y = 0.75; stat.add(sb);
+    const sh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.3, 0), gold); sh.position.y = 1.75; stat.add(sh);
+    for (const s of [-1, 1]) { const fig = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.5, 0.2), gold); fig.position.set(s * 3.5, 0.3, 0); fig.rotation.z = s * 0.25; stat.add(fig); }
+    for (const [x, y] of [[-11.1, yb + 0.35], [13.1, yb + 0.35], [1, yt + 0.3]]) {               // acroteri (palmette d'oro)
+      const a = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.0, 5), gold); a.position.set(x, y + 0.3, zf - 0.2); scene.add(a);
+    }
+    for (const [x, z] of [[-12.6, tz + 6.4], [14.6, tz + 6.4]]) {                               // grandi vasi dipinti ai lati
+      const v = new THREE.Group(); v.position.set(x, 0, z); scene.add(v);
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.85, 9, 7), color('#1e4888')); body.scale.y = 1.25; body.position.y = 1.35; v.add(body);
+      const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.87, 0.87, 0.35, 9), color('#f05a34')); stripe.position.y = 1.45; v.add(stripe);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.38, 0.6, 9), color('#1e4888')); neck.position.y = 2.6; v.add(neck);
+      const lip = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.15, 9), color('#f4c63c')); lip.position.y = 2.95; v.add(lip);
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.55, 0.4, 9), color('#1e4888')); foot.position.y = 0.2; v.add(foot);
+      for (const s of [-1, 1]) { const hd = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.08, 4, 8, Math.PI), color('#1e4888')); hd.position.set(s * 0.75, 2.45, 0); hd.rotation.z = s * Math.PI / 2; v.add(hd); }
+    }
     box(9, 6, 8, color('#7d580e'), 1, 5.6, tz - 1.5);                                         // cella in ombra dietro le colonne
     for (let i = 0; i < 3; i++) { const h = 0.9 - i * 0.3; box(26 + (i + 1) * 1.5, h, 1.0, trav, 1, h / 2, tz + 5.0 + i * 1.0); }   // gradini
   } else box(10.5, 1.1, 2.4, trav, -6, 1.8 + 7.5 + 1.05, tz + 2.5);                           // pezzo di architrave

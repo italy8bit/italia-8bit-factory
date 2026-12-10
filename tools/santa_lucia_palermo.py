@@ -26,6 +26,7 @@ DUR = 8.0
 T_FADE, T_POP, T_SHIP0, T_DOCK = 0.5, 0.6, 2.2, 4.5
 T_SW0, T_SW1 = 5.0, 5.35
 T_JUG, T_JUG_END = 1.0, 3.4
+T_GULP = 3.85                       # l'asinello acchiappa l'arancina
 NPC_K = 1.5
 SACK_X, SACK_Z, SACK_H = -1.2, 0.2, 1.05
 PUNTI = {"povero": [1.6, 0, 1.2], "povera": [2.8, 0, 1.0], "asino": [-6.6, 0, 0.6]}
@@ -120,7 +121,9 @@ def bowl(fr, x, y, full):
 def overlay(fr, t, i, an):
     # asinello che mangia la cuccia' (testa su e giu')
     ax, ay = an["asino"][:2]
-    S.put_sprite(fr, C.compose_quad(C.ASINELLO, 0), ax, ay, dy=2 if (i // 9) % 2 else 0, k=NPC_K)
+    happy = T_GULP <= t < T_GULP + 0.6
+    S.put_sprite(fr, C.compose_quad(C.ASINELLO, (i // 3) % 2 if happy else 0), ax, ay,
+                 dy=(-4 if (i // 3) % 2 else 0) if happy else (2 if (i // 9) % 2 else 0), k=NPC_K)
     # i due poveri con la ciotola: vuota (brontola) -> piena dopo la nave
     for k, (name, char) in enumerate((("povero", C.POVERO), ("povera", C.POVERA))):
         px, py = an[name][:2]
@@ -139,6 +142,15 @@ def overlay(fr, t, i, an):
         S.puff(fr, t, T_POP, lx, sy - 6, n=22, seed=6, spread=36, dur=0.6, cols=("#f4dc3c", "#e0a048"), up=1.2)
     if T_JUG <= t < T_JUG_END:
         juggle(fr, t, lx, ly - 50)
+    # SORPRESA (12/12): l'ultima arancina scappa e l'asinello la acchiappa al volo
+    u = S.ramp(t, T_JUG_END, T_GULP)
+    if 0 < u < 1:
+        tx, ty = ax + 22, ay - 38
+        arancina(fr, lx + (tx - lx) * u, (ly - 50) + ((ty) - (ly - 50)) * u - 70 * math.sin(math.pi * u))
+    if t >= T_GULP:
+        S.puff(fr, t, T_GULP, ax + 22, ay - 36, n=10, seed=3, spread=14, dur=0.3, cols=("#e0a048", "#f8dc98"), up=0.6)
+        if t < T_GULP + 0.9:
+            G.effect_word(fr, "!", max(int(ax) + 18, 26), int(ay) - 66, S.ramp(t, T_GULP, T_GULP + 0.9))
     gulls(fr, t)
     # grafica
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("palermo", t), "1646")
@@ -155,7 +167,7 @@ def overlay(fr, t, i, an):
 def main(out="output/santa_lucia/pezzo5_palermo.mp4"):
     cues = [(0.0, "riser"), (T_POP, "pop"), (T_POP + 0.05, "burst"), (T_SHIP0, "whoosh"), (T_DOCK, "boom"),
             (T_DOCK + 0.1, "ping"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst")] + \
-           [(T_JUG + k * 0.3, "tick") for k in range(8)]
+           [(T_JUG + k * 0.3, "tick") for k in range(8)] + [(T_JUG_END, "swish"), (T_GULP, "pop"), (T_GULP + 0.1, "ping")]
     S.render(out, SPEC, DUR, overlay, cues, nostab=[(0, T_FADE), (T_SW0 - 0.05, T_SW1 + 0.1)],
              frame_at=2.5, title="Santa Lucia - pezzo 5: Palermo", voice=VOICE)
 

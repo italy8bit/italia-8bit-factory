@@ -27,7 +27,7 @@ T_EAT0, T_EAT1 = 2.0, 3.3
 T_SEE, T_SLEEP = 2.2, 3.05
 T_SW0, T_SW1 = 3.4, 3.75
 T_WINK = 4.2
-T_OUT = 4.6
+T_OUT = 4.45
 X0, X1, FOOD_X, FOOD_Z = -9.0, 0.7, 1.75, 0.4
 NPC_K = 1.5
 CAM_2D = dict(dist=75, pitch=3, yaw=0)
@@ -160,23 +160,44 @@ def overlay(fr, t, i, an):
     S.snow(fr, t)
     # grafica
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("finale", t), "2026")
-    G.banner(fr, "NOTTE DEL 12 DICEMBRE|*TUTTI A LETTO!*", 40, S.ramp(t, 0.15, 0.5))
+    if t < T_SW1:
+        G.banner(fr, "NOTTE DEL 12 DICEMBRE|*TUTTI A LETTO!*", 40, S.ramp(t, 0.15, 0.5))
+    else:                                                # 12/12: domanda per i commenti
+        G.banner(fr, "E DA TE|*CHI LI PORTA?*", 40, S.ramp(t, T_SW1, T_SW1 + 0.25))
     S.card(fr, CARDS[0], S.ramp(t, 0.35, 0.55) * (1 - S.ramp(t, 2.6, 2.75)))
     S.card(fr, CARDS[1], S.ramp(t, 2.75, 2.9))
     G.signature(fr)
-    # entrata dal nero e uscita nel buio (dither Bayer)
-    for a, b, rev in ((0.0, T_FADE, True), (T_OUT, DUR - 0.05, False)):
-        if a <= t < b or (not rev and t >= b):
-            u = S.ramp(t, a, b)
-            dark = 1 - u if rev else u
-            m = S.BAY < dark
-            fr[m] = 0
+    # entrata dal nero (dither Bayer)
+    if t < T_FADE:
+        fr[S.BAY < 1 - S.ramp(t, 0.0, T_FADE)] = 0
+    # LOOP (12/12): il finale si scioglie nel PRIMO fotogramma del video (mappa + domanda): l'ultimo
+    # fotogramma e' identico al primo, cosi' il video riparte senza stacco
+    if t >= T_OUT:
+        first = loop_frame()
+        m = S.BAY < S.ramp(t, T_OUT, DUR - 1 / 30)
+        fr[m] = first[m]
+
+
+_FIRST = []
+
+
+def loop_frame():
+    """Il primo fotogramma del pezzo 1 (mappa del Nord a t=0, con la domanda d'aggancio)."""
+    if not _FIRST:
+        from tools import santa_lucia_borgo as B
+        f = np.zeros((S.H, S.W, 3), np.uint8)
+        now = S.NOW[0]
+        S.NOW[0] = 0.0
+        B.overlay8(f, 0.0, 0, {})
+        S.NOW[0] = now
+        _FIRST.append(f)
+    return _FIRST[0]
 
 
 def main(out="output/santa_lucia/pezzo8_finale.mp4"):
     cues = [(0.25, "pop"), (0.6, "tick"), (1.0, "tick"), (1.4, "tick"), (T_STOP, "pop"),
             (T_EAT0 + 0.1, "click"), (T_EAT0 + 0.5, "click"), (T_EAT0 + 0.9, "click"), (T_SEE, "ping"),
-            (T_SLEEP + 0.25, "tick"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst"), (T_WINK, "ping")]
+            (T_SLEEP + 0.25, "tick"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst"), (T_WINK, "ping"), (T_OUT, "swish")]
     S.render(out, SPEC, DUR, overlay, cues, nostab=[(T_SW0 - 0.05, T_SW1 + 0.1)], frame_at=4.0, voice=VOICE,
              title="Santa Lucia - pezzo 8: finale nel borgo")
 

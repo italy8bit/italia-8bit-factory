@@ -1001,6 +1001,17 @@ RAGAZZA_SVEDESE = {"nome": "Ragazza svedese",
                    "dietro": [P(LUCIA_HAIR_BACK, 14, 8)], "sopra_gambe": [P(LUCIA_SKIRT, 15, 28)],
                    "sopra_busto": [P(SASH, 17, 27, shade=False)], "capelli": [P(SWEDE_HAIR, 15, 7)]}
 CANDLE_ITEM = ([P(CANDLE_HAND, 0, 0, shade=False)], (1, 5))
+# Cittadini romani di Siracusa (12/12, comparse sullo sfondo del tempio): tunica bianca, toga colorata, corona d'alloro d'oro
+CITTADINO = {"nome": "Cittadino", "pal": dict(c="#fff6ec", C="#d1c9cb", e="#2a66aa", E="#142e60", p="#f6c08e", P="#c88458",
+                                               b="#ae5835", B="#6e201c", h="#142e60", H="#0c1838", d="#7cba44", D="#2e7c30"),
+             "sopra_gambe": [P(TUNIC_SKIRT, 15, 28)], "sopra_busto": [P(TOGA_BAND, 17, 21, outline=False)],
+             "capelli": [P(SHORT_HAIR, 16, 7)], "copricapo": [P(LAUREL, 15, 7, shade=False)]}
+CITTADINA = {"nome": "Cittadina", "pal": dict(c="#fff6ec", C="#bce8f4", e="#f05a34", E="#b01e1e", p="#fff6ec", P="#bce8f4",
+                                               b="#e0a048", B="#a8561e", h="#a8561e", H="#7a3418", i="#e0a048",
+                                               y="#f4c63c", Y="#b07414", d="#f4d13c", D="#b89418"),
+             "dietro": [P(LUCIA_HAIR_BACK, 14, 8)], "sopra_gambe": [P(LUCIA_SKIRT, 15, 28)],
+             "sopra_busto": [P(SASH, 17, 27, shade=False)], "capelli": [P(LUCIA_HAIR, 15, 7)],
+             "copricapo": [P(LAUREL, 15, 7, shade=False)]}
 
 # ---------------------------------------------------------------------------
 # QUADRUPEDI di profilo (muso a destra): ASINELLO e BUE. Due pose di camminata (zampe alternate).
