@@ -4,8 +4,7 @@ Qui c'è tutto ciò che Giulio ha approvato. **Claude Code non modifica queste c
 Come funziona: quando Giulio dice "ok, approvato" su qualcosa, Claude Code aggiunge una riga qui (cosa, file, data) nello
 stesso commit. Per cambiare un asset approvato serve un nuovo ok, e la riga si aggiorna con la nuova versione.
 
-Prima compilazione: 10/12/2026, ricostruita dalla storia dei commit e dalle schede. **Giulio, controlla l'elenco:** se
-qualcosa non è davvero approvato, o manca, dimmelo e lo correggo.
+Prima compilazione: 10/12/2026, ricostruita dalla storia dei commit e dalle schede, **confermata da Giulio il 10/12/2026**.
 
 ## Stati
 - **APPROVATO**: non si tocca senza ok.
@@ -21,12 +20,12 @@ qualcosa non è davvero approvato, o manca, dimmelo e lo correggo.
 | Disegno base del lupo (da cui nasce Alex) | `reference/lupo_base/lupo_base_v2_3viste.png` | APPROVATO | 03/12/2026 |
 | NPC v1: i 6 abitanti, misure (Alex k 1,45 m, adulto 1,45 m), `npc_base` | `characters/npc.py`, `characters/npc_base.py`, `docs/NPC_BIBBIA.md` | APPROVATO | 07/12/2026 |
 | NPC: prova nel vicolo con Alex | `tools/npc_prova_vicolo.py`, `output/npc/03_prova_vicolo.mp4` | PROVA | 07/12/2026 |
-| Alex 2.5D: come si integra nel 3D | `docs/ALEX_2_5D.md` | IN REVISIONE | 10/12/2026 |
+| Alex 2.5D: come si integra nel 3D (con la regola della profondità) | `docs/ALEX_2_5D.md`, `output/alex/10_bozza_2_5d.png` | APPROVATO | 10/12/2026 |
 
 ## Stile
 | Cosa | File | Stato | Data |
 |---|---|---|---|
-| Stile V3 (render 540x960, grade, glow, palette 56, uscita 360x640 x3) | `styles/v3.json`, `engine/world_video.py` | APPROVATO | 03/12/2026 |
+| Stile V3 (render 540x960, grade, glow, palette 56 fissa per video, uscita 360x640 x3) | `styles/v3.json`, `engine/world_video.py` | APPROVATO | 03/12/2026 |
 | Grade "estate mediterranea" sempre attivo (Alex escluso) | `engine/gfx/grade.py` | APPROVATO | 03/12/2026 |
 | Libreria cieli, nuvole lente su 3 livelli | `assets/sky`, `engine/gfx/sky.py` | APPROVATO | 02/12/2026 |
 | Luce fisica per orario (alba, giorno, tramonto, notte; interni) | `styles/lights.json`, `world/lib/lighting.js` | APPROVATO | 03/12/2026 |
@@ -53,3 +52,8 @@ La data è quella dei fogli orari.
 | Cosa | File | Stato | Data |
 |---|---|---|---|
 | pizza30 "How to make real Italian pizza" (video ufficiale n.1) | `archive/pizza30/` | APPROVATO E CONSEGNATO | 09/12/2026 |
+
+## Documenti
+| Cosa | File | Stato | Data |
+|---|---|---|---|
+| Bibbia v1.2 (chiusa) | `docs/BIBBIA.md` | APPROVATO | 10/12/2026 |

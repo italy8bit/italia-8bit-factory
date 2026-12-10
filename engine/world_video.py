@@ -169,7 +169,8 @@ def style_glow(fr, spec, noglow=None):
         nm = skc["timeline"][0][1] if isinstance(skc, dict) and skc.get("timeline") else SKY.resolve(skc, spec)["name"]
         gw = spec.get("world3d", {}).get("guestWolf") or {}
         keep = WOLF_KEEP_BLU if gw.get("skin") == "blu" else None
-        return chat_finish(fr, noglow, amount=cfg.get("grade_by_sky", {}).get(nm, 1.0), estate=estate_amount(spec, nm), keep=keep)
+        return chat_finish(fr, noglow, amount=cfg.get("grade_by_sky", {}).get(nm, 1.0), estate=estate_amount(spec, nm), keep=keep,
+                           palette=spec.get("_palette_v3"), probe=spec.get("_palette_probe", False))
     if cfg.get("denoise"):                       # denoise leggero prima del glow (solo la scena, mai la grafica)
         from engine.gfx.denoise import denoise
         fr = denoise(fr, **cfg["denoise"])
@@ -203,9 +204,11 @@ def estate_amount(spec, sky_name=None):
     return float(doses.get(sky_name, 1.0))
 
 
-def chat_finish(fr, noglow=None, out=(360, 640), amount=1.0, estate=0.0, keep=None):
-    """Finitura dello stile v3: grade (ombre blu, luci oro, vignettatura), glow caldo, palette di 56 colori ricavata
-    dall'immagine + colori del lupo, riduzione a 360x640 con dithering Bayer solo tra colori vicini."""
+def chat_finish(fr, noglow=None, out=(360, 640), amount=1.0, estate=0.0, keep=None, palette=None, probe=False):
+    """Finitura dello stile v3: grade (ombre blu, luci oro, vignettatura), glow caldo, palette di 56 colori,
+    riduzione a 360x640 con dithering Bayer solo tra colori vicini.
+    palette = 56 colori fissi del video (video_palette, dal 10/12/2026); None = ricavata da questo fotogramma.
+    probe = True: restituisce l'immagine prima della palette (serve a video_palette)."""
     from PIL import Image
     from engine.gfx.glow import glow
     from engine.gfx.grade import golden, dquant
@@ -214,10 +217,34 @@ def chat_finish(fr, noglow=None, out=(360, 640), amount=1.0, estate=0.0, keep=No
         fr = summer(fr, estate, keep=noglow)
     g = (fr.astype(np.float32) * (1 - amount) + golden(fr).astype(np.float32) * amount).astype(np.uint8)
     g = glow(g, strength=0.5, threshold=0.78, radius=6, exclude=noglow)
-    pal = Image.fromarray(g).quantize(colors=56, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).getpalette()[:168]
-    hexes = ["#%02x%02x%02x" % tuple(pal[i:i + 3]) for i in range(0, 168, 3)] + WOLF_KEEP + (keep or [])
     small = np.asarray(Image.fromarray(g).resize(out, Image.LANCZOS)) if g.shape[1] != out[0] else g
+    if probe:
+        return small
+    hexes = (list(palette) if palette else median56(g)) + WOLF_KEEP + (keep or [])
     return dquant(small, hexes)
+
+
+def median56(img):
+    """56 colori con median cut (stile v3)."""
+    from PIL import Image
+    pal = Image.fromarray(img).quantize(colors=56, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).getpalette()[:168]
+    return ["#%02x%02x%02x" % tuple(pal[i:i + 3]) for i in range(0, 168, 3)]
+
+
+def video_palette(spec, ws, backdrop, n, every=30):
+    """Palette v3 FISSA per tutto il video (decisione del 10/12/2026): 56 colori ricavati da un fotogramma ogni
+    secondo (più l'ultimo), prima del render. Niente colori che "ballano" tra un fotogramma e l'altro, e il loop
+    resta identico perché inizio e fine usano la stessa palette. "palette": "frame" nel JSON = vecchio modo."""
+    from engine import style as STYLE
+    from engine.web3d import frames
+    if STYLE.of(spec).get("post_mode") != "chat" or spec.get("palette") == "frame":
+        return None
+    idx = sorted(set(range(0, n, every)) | {n - 1})
+    probe = dict(spec, _palette_probe=True)
+    imgs = []
+    for i, raw in zip(idx, frames(ws, [(i / FPS, anim_time(spec, i / FPS)) for i in idx])):
+        imgs.append(style_glow(put_sky(raw, backdrop, i / FPS), probe, noglow_mask(raw, spec)))
+    return median56(np.concatenate(imgs, axis=0))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -341,6 +368,10 @@ def render(spec: dict, out_dir: Path) -> Path:
             keys.append((written / FPS, fr))
         written += 1
 
+    pal = video_palette(spec, ws, backdrop, n)
+    if pal:
+        spec = dict(spec, _palette_v3=pal)
+        print(f"  palette v3 fissa per il video: {len(pal)} colori")
     times = [(i / FPS, anim_time(spec, i / FPS)) for i in range(n)]
     for i, (img, anc) in enumerate(frames(ws, times, with_anchors=True)):
         anchors[i] = anc

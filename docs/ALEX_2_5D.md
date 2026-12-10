@@ -1,6 +1,6 @@
-# ALEX DONGHI 2.5D: cosa vuol dire (BOZZA, da approvare)
+# ALEX DONGHI 2.5D: cosa vuol dire (APPROVATA)
 
-Versione bozza 0.1, 10/12/2026. Quando Giulio la approva diventa la sezione 2.12 della Bibbia.
+Versione 1.0, approvata da Giulio il 10/12/2026. Le regole sono nella Bibbia, sezione 2.12; qui i dettagli.
 
 **Da guardare:** `output/alex/10_bozza_2_5d.png` (porto: mondo 3D, Alex nel mondo, prospettiva e viste, luce di
 tramonto e sera). Si rifà con `python3 -m tools.alex25d_bozza`.
@@ -24,8 +24,9 @@ terra. "2" perché è disegnato piatto, "0,5" perché sa dove si trova nello spa
 6. **La luce**: i colori di Alex restano i suoi (blu, crema, foulard rosso), ma si scalda all'alba e al tramonto e
    diventa più fredda e scura di notte (`characters/lupo_luce.py`). La luce arriva sempre dall'alto a sinistra.
 7. **L'ombra**: un'ombra morbida a pixel sotto i piedi, del colore delle ombre della scena.
-8. **Davanti a tutto**: Alex è sempre il livello più vicino. Gli NPC stanno dietro di lui, davanti alle case.
-   L'unica cosa che può passargli davanti è un primo piano voluto (es. un vaso sfocato a bordo schermo), mai sul muso.
+8. **Profondità** (decisa il 10/12/2026): Alex usa la profondità del mondo 3D. Gli oggetti più vicini alla camera di
+   Alex passano davanti a lui, quelli più lontani restano dietro. Il muso non viene mai coperto: se succederebbe, si
+   sposta la camera, Alex o l'oggetto. Gli NPC stanno sempre dietro Alex, davanti alle case.
 9. **La finitura**: lo sfondo passa per la finitura V3 (grade, glow, palette); **Alex no** (escluso dal grade),
    così i suoi colori non cambiano da una scena all'altra.
 10. **La grafica** (sottotitoli, firma, titoli) va sopra a tutto, come sempre.
@@ -46,12 +47,12 @@ terra. "2" perché è disegnato piatto, "0,5" perché sa dove si trova nello spa
 | Ombra sotto i piedi | `tools/npc_prova_vicolo.py`, `tools/lupo_blu_scenari.py` | prova |
 | Bocca a tempo con la voce | `tools/alex_prova_porto.py` | prova (porto di giorno) |
 
-## Cosa manca (proposta di lavoro, dopo l'ok)
+## Cosa manca (lavoro da fare)
 1. Un modulo unico `engine/alex25d.py` che faccia i passi 2-9 per qualsiasi video (oggi sono sparsi in 3 prove).
 2. Nel JSON del video un blocco `"alex"` con posizione, direzione, pose e battute; scelta automatica della vista.
 3. Un test che verifichi altezza in pixel, piedi a terra (niente "scivolate") e colori di Alex invariati.
-4. **Oggetti più vicini di Alex** (problema visto nella bozza: il vaso in primo piano viene coperto da Alex anche se
-   è più vicino alla camera). Due strade: la regia evita di mettere oggetti tra camera e Alex, oppure si usa la
-   profondità del mondo 3D per far passare davanti ad Alex ciò che è più vicino (mai sul muso).
+4. **Profondità** (scelta la strada 2): leggere la profondità del mondo 3D per ogni pixel e far passare davanti ad
+   Alex ciò che è più vicino alla camera (nella bozza il vaso in primo piano finisce dietro Alex: va corretto nel
+   modulo, non nella singola scena).
 5. Le cose già in "Da fare" della Bibbia: camminata di 3/4 e frontale, giro fluido, tic del foulard, luce di notte
    e di tramonto (oggi al tramonto in controluce Alex diventa quasi nero).

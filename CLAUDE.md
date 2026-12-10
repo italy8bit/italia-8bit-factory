@@ -1,10 +1,14 @@
 # CLAUDE.md: regole operative di 8BIT ITALY
 
-**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.1, 10/12/2026).** Questo file ne è il riassunto operativo.
+**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.2, chiusa il 10/12/2026).** Questo file ne è il riassunto operativo.
 Se qualcosa qui contraddice la Bibbia, vince la Bibbia: correggi questo file.
 
 ## Eccezione
 Il video di **Santa Lucia** (Andrea) si finisce con le regole con cui è nato. I video successivi seguono la Bibbia.
+
+## Il flusso
+Giulio chiede il video alla chat Claude -> la chat scrive il **prompt video** (modello: Bibbia, sezione 18) ->
+Claude Code lo controlla contro la Bibbia, segnala cosa manca, poi storyboard, proof, ok di Giulio, render, QA.
 
 ## Con chi lavori
 - Il proprietario è **Giulio**: lavora da iPad e non è uno sviluppatore. Italiano semplice, risposte brevi; termini o
@@ -34,8 +38,9 @@ Il video di **Santa Lucia** (Andrea) si finisce con le regole con cui è nato. I
 
 ## Alex Donghi (scheda: `docs/ALEX_BIBBIA.md`)
 - Lupo blu, crema, occhi verdi, foulard rosso. Disegno v4 approvato: **non si modifica**.
-- **2.5D**: disegno 2D in codice dentro il mondo 3D (bozza: `docs/ALEX_2_5D.md`). Niente modello 3D del lupo
-  (esperimento chiuso il 10/12/2026).
+- **2.5D** (approvato): disegno 2D in codice dentro il mondo 3D, piedi in metri, prospettiva, ombra, luce dell'orario
+  (`docs/ALEX_2_5D.md`). **Profondità:** gli oggetti 3D più vicini alla camera passano davanti ad Alex, mai sul muso.
+  Niente modello 3D del lupo (esperimento chiuso il 10/12/2026).
 - Codice: `characters/alex.py` (viste, rig, espressioni), `characters/alex_anim.py` (animazioni). Colori: palette
   `"notte"`, occhi `"verde"` di `characters/base/lupo_base_v2.py`. Escluso dal grade V3.
 - Deve essere **vivo**: gesti liberi in ogni scena in cui compare. Niente urla, niente caricature, "mamma mia" vietato.
@@ -53,12 +58,13 @@ Il video di **Santa Lucia** (Andrea) si finisce con le regole con cui è nato. I
 - Ambienti: `world/places/<nome>.js` con `create(spec, ctx)` -> `{scene, camera, anchors, update(t, tau), post}`.
   Elenco e stato in `docs/APPROVATI.md`.
 - Video 3D come dati: `videos/*.json` col blocco `"world3d"` e `"style": "v3"` (`engine/world_video.py`).
-- V3: render 540x960 -> grade "estate mediterranea" + glow + palette di 56 colori -> 360x640 -> 3x nearest = 1080x1920.
+- V3: render 540x960 -> grade "estate mediterranea" + glow + palette di 56 colori **fissa per tutto il video**
+  (`video_palette`) -> 360x640 -> 3x nearest = 1080x1920.
   Orizzontale (deciso, da costruire): 960x540 -> 640x360 -> 1920x1080.
 - Cielo dalla libreria in ogni video (`"sky": "alba|giorno|tramonto|notte"`); il cielo comanda la luce
   (`styles/lights.json`, `world/lib/lighting.js`).
 - `THREE.ColorManagement.enabled = false`. Animazioni d'ambiente periodiche (`loop_period`) per il loop.
-- Vietati: cipressi a cono appuntito, alberi slavati, cielo pallido, marchi, scritte nelle scene.
+- Vietati (regole invariate anche se il balcone ha ancora cipressi a cono da sistemare più avanti): cipressi a cono appuntito, alberi slavati, cielo pallido, marchi, scritte nelle scene.
 - Prova veloce di un fotogramma: `python3 -m tests.still_world videos/<v>.json 0.5 output/x.png`.
 
 ## Pixel stabili (non cambiare senza rifare i test)

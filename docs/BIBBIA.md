@@ -1,23 +1,34 @@
 # 8BIT ITALY: MASTER PROMPT / PROJECT BIBLE
 
-**Versione 1.1, 10 dicembre 2026.** Base: bozza di Giulio (dicembre 2026) e sue decisioni del 10/12/2026.
+**Versione 1.2, 10 dicembre 2026. CHIUSA e approvata da Giulio.** Base: bozza di Giulio (dicembre 2026) e sue
+decisioni del 10/12/2026. Le modifiche future si fanno solo con il suo ok e aggiornano il numero di versione.
 
-Questo documento è la specifica operativa centrale del progetto 8BIT ITALY. Claude Code lo tratta come fonte di verità
+Questo documento è la specifica operativa centrale del progetto 8BIT ITALY. La chat Claude e Claude Code lo trattano
+come fonte di verità
 per struttura, direzione creativa, pipeline, workflow, controlli qualità e regole del progetto. In caso di conflitto
 prevale questo documento, salvo modifiche esplicite approvate dal proprietario (Giulio).
 
 Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio.
 
+### Come si usa: chat e Code
+1. **Giulio** chiede alla **chat Claude** un video: argomento, durata, lingua, formato (e IMPACT MODE se lo vuole).
+2. **La chat** scrive il **prompt video** seguendo questa Bibbia e il modello della sezione 18: concept, fatti
+   verificati con le fonti, testo, Dopamine Loop, scene con tempi, camera, ambienti, Alex, grafica, audio, loop.
+   La chat non produce immagini: descrive.
+3. **Claude Code** riceve il prompt video, lo confronta con la Bibbia (segnala cosa manca o cosa la contraddice) e
+   realizza il video con il workflow della sezione 10: storyboard, proof render, ok di Giulio, render completo, QA.
+
 ### Storico delle versioni
 | Versione | Data | Cosa cambia |
 |---|---|---|
 | 1.0 | dicembre 2026 | Bozza di Giulio. |
-| 1.1 | 10/12/2026 | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
+| 1.1 | 10/12/2026 (mattina) | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
+| 1.2 | 10/12/2026 | Bibbia chiusa. Alex 2.5D approvato (2.12) con la regola della profondità: ciò che nel mondo 3D è più vicino alla camera passa davanti ad Alex, mai sul muso. Palette V3 fissa per tutto il video. Registro degli approvati confermato. Aggiunti il flusso chat -> prompt video -> Code e il modello del prompt video (sezione 18). |
 
 ### Gerarchia dei documenti
 1. **Questa Bibbia** (`docs/BIBBIA.md`): vince su tutto.
 2. **Schede di dettaglio**, che la Bibbia richiama: `docs/ALEX_BIBBIA.md` (Alex), `docs/NPC_BIBBIA.md` (NPC),
-   `docs/ALEX_2_5D.md` (bozza tecnica).
+   `docs/ALEX_2_5D.md` (Alex 2.5D, approvata).
 3. **`CLAUDE.md`**: le regole operative per Claude Code, allineate alla Bibbia (riassunto + comandi).
 4. **`docs/MAPPA.md`** (dove sta ogni cosa) e **`docs/APPROVATI.md`** (registro degli asset approvati).
 5. **`docs/NOTE_TECNICHE.md`**: dettagli tecnici e storia delle prove.
@@ -186,8 +197,19 @@ luce dell'orario, ombra a terra). Non va trasformato in un modello 3D.
 - **Alex:** 2.5D, con animazioni modulari e riutilizzabili.
 - **Finitura:** pixel art V3.
 
-Come funziona nel dettaglio: **[PROPOSTA]** `docs/ALEX_2_5D.md`. La pipeline deve permettere di aggiornare modello,
-rig e animazioni senza ricostruire gli ambienti.
+Come funziona (approvato il 10/12/2026; dettagli in `docs/ALEX_2_5D.md`, foglio `output/alex/10_bozza_2_5d.png`):
+1. Il video dice dove stanno i piedi di Alex nel mondo 3D, **in metri**, e dove guarda.
+2. La camera 3D dà posizione e altezza in pixel (prospettiva): vicino più grande, lontano più piccolo.
+3. Si sceglie uno degli 8 disegni secondo l'angolo rispetto alla camera (girarsi = cambiare disegno).
+4. Alex è ridisegnato a ogni fotogramma alla risoluzione nativa, con i colori approvati (escluso dal grade V3).
+5. Prende la luce dell'orario (alba, giorno, tramonto, notte) e fa un'ombra a pixel sotto i piedi.
+6. **Profondità (regola, 10/12/2026):** Alex usa la profondità del mondo 3D. Gli oggetti più vicini alla camera di
+   Alex (un vaso, una ringhiera, un ramo in primo piano) passano **davanti** a lui; quelli più lontani restano dietro.
+   **Il muso di Alex non viene mai coperto:** se un oggetto vicino gli coprirebbe il muso, si sposta la camera, Alex o
+   l'oggetto. NPC sempre dietro Alex.
+7. Sopra a tutto va la grafica (sottotitoli, firma, titoli).
+
+La pipeline deve permettere di aggiornare modello, rig e animazioni senza ricostruire gli ambienti.
 
 **L'esperimento del lupo 3D è chiuso** (10/12/2026): file tolti dal progetto, restano solo nella storia di git.
 
@@ -270,10 +292,10 @@ Non deve sembrare pixel art primitiva 8-bit.
 - Riferimenti cromatici: terracotta, ocra, giallo dorato, corallo, blu mediterraneo, bianco crema, teal profondo,
   ombre bordeaux.
 - Nessun colore casuale o gradiente che sembri di un altro progetto.
-- **Come funziona oggi (fatto verificato):** la palette di 56 colori viene ricavata **da ogni fotogramma** del render
-  (median cut), più i colori di Alex sempre protetti (`engine/world_video.py`, `chat_finish`).
-  **[PROPOSTA]** Fissare la palette una volta per inquadratura (non per fotogramma): elimina il rischio di colori che
-  "ballano" tra un fotogramma e l'altro.
+- **Palette fissa per tutto il video (dal 10/12/2026):** prima del render si ricavano 56 colori da un fotogramma
+  ogni secondo dell'intero video (median cut), e si usano per tutti i fotogrammi. Così i colori non "ballano" e
+  inizio e fine del loop usano gli stessi colori. I colori di Alex non passano da questa palette.
+  (`engine/world_video.py`, `video_palette`; `"palette": "frame"` nel JSON torna al vecchio modo, solo per prove.)
 
 ## 3.4 Risoluzione e trattamento pixel
 | Formato | Render intermedio | Base pixel art (nativo) | Ingrandimento | Uscita |
@@ -537,9 +559,10 @@ Esito: `LOOP PASS` o `LOOP FAIL`. Un `LOOP FAIL` blocca la consegna: si trova il
 
 Il workflow è sequenziale. Non saltare fasi e non avviare il render completo prima dell'approvazione di Giulio.
 
-1. **Idea e script.** Giulio dà argomento, durata e lingua (italiano o inglese). Claude Code sviluppa il concept,
-   verifica i fatti con fonti affidabili, scrive il testo, struttura il Dopamine Loop e propone il trattamento visivo.
-   Distinguere fatti documentati, interpretazioni e battute.
+1. **Idea e script (chat Claude).** Giulio dà argomento, durata, lingua (italiano o inglese) e formato. La chat
+   sviluppa il concept, verifica i fatti con fonti affidabili, scrive il testo, struttura il Dopamine Loop e scrive il
+   **prompt video** col modello della sezione 18. Distinguere fatti documentati, interpretazioni e battute.
+   Claude Code, ricevuto il prompt, lo controlla contro la Bibbia e segnala a Giulio ciò che manca o non torna.
 2. **Storyboard** con `tools/storyboard.py`: timing, scene, camera, transizioni, azioni, grafiche, audio, payoff,
    raccordo del loop (tutti i verticali) ed eventuale IMPACT MODE (solo se richiesto, al massimo uno).
 3. **Proof render:** solo il render di prova.
@@ -662,14 +685,16 @@ comparabili.
 
 Non le decide Claude Code: può proporre opzioni, segnandole come **[PROPOSTA]**, e aspettare l'ok.
 1. Voce definitiva di Alex (in corso, Giulio questa settimana), vestiti e guardaroba.
-2. Alex 2.5D nel dettaglio: bozza `docs/ALEX_2_5D.md` da approvare.
-3. Monetizzazione: requisiti YouTube, affiliazioni, sponsor.
-4. Vendita del repository e relativa licenza.
-5. KPI e obiettivi per piattaforma.
-6. Palette V3 fissa per inquadratura invece che per fotogramma (proposta in 3.3).
+2. Monetizzazione: requisiti YouTube, affiliazioni, sponsor.
+3. Vendita del repository e relativa licenza.
+4. KPI e obiettivi per piattaforma.
 
 Decise il 10/12/2026: metrica audio (LUFS, sezione 5.5); formato orizzontale 640x360 x3; loop in tutti i verticali brevi; IMPACT solo
-verticali brevi con Alex e solo se richiesto; esperimento lupo 3D chiuso.
+verticali brevi con Alex e solo se richiesto; esperimento lupo 3D chiuso; Alex 2.5D con la profondità; palette V3
+fissa per video.
+
+Problemi noti, da sistemare più avanti senza cambiare le regole: lo sfondo del balcone (`world/places/balcone.js`) ha
+cipressi a cono; quando si sistemerà, si seguirà la regola 3.8.
 
 ------------------------------------------------------------------------
 
@@ -690,3 +715,67 @@ Agisci come responsabile tecnico e creativo della pipeline 8BIT ITALY; Giulio è
 
 **Obiettivo:** un sistema di produzione video coerente, modulare, riproducibile e di qualità, che racconta l'Italia
 con un'identità visiva e narrativa subito riconoscibile: 8BIT ITALY.
+
+------------------------------------------------------------------------
+
+# 18. MODELLO DEL PROMPT VIDEO (lo scrive la chat, lo usa Claude Code)
+
+La chat consegna il prompt video in questo formato, in italiano (anche se il video è in inglese). Ogni tempo è in
+secondi e la somma delle scene coincide con la durata. Se un'informazione manca, la chat la chiede a Giulio invece di
+inventarla.
+
+```
+PROMPT VIDEO 8BIT ITALY  (Bibbia v1.2)
+
+1. DATI
+- Titolo di lavoro:
+- Formato: verticale breve 9:16 (30 / 60 / 90 s)  oppure  orizzontale 16:9 (5 / 10 / 15 min)
+- Durata esatta:
+- Lingua del video: italiano / inglese
+- Alex presente: sì / no
+- IMPACT MODE: no / sì (solo verticale con Alex, richiesto da Giulio)
+- Musica: chiptune in codice / traccia muta (la aggiunge Giulio nell'app)
+
+2. CONCEPT
+- Idea in 2-3 righe e perché funziona per 8BIT ITALY.
+- Formato editoriale: How It Works / storia / curiosità / ...
+
+3. FATTI E FONTI
+- Ogni fatto usato nel video, con 2 fonti affidabili (titolo e link).
+- Cosa è fatto documentato, cosa è interpretazione, cosa è battuta.
+
+4. DOPAMINE LOOP
+- Hook (0-x s):
+- Curiosità:
+- Payoff:
+- Open loop:
+
+5. SCENE (una riga per scena, tempi esatti)
+| # | Da-a (s) | Funzione | Ambiente e orario | Camera (tipo e movimento) | Azione di Alex / NPC | Grafica (titolo, etichette, mappa) | Voce / sottotitolo | Effetti e musica | Transizione |
+
+6. TESTO COMPLETO
+- Battute di Alex e narrazione, con le pause; chiusura con "Capisci?" e occhiolino quando c'è Alex.
+
+7. IMPACT MODE (solo se richiesto)
+- Momento (da-a s), frase, parole della scritta (1-3), posa di Alex, ritorno alla V3.
+
+8. LOOP (verticali)
+- Come l'ultimo fotogramma torna al primo (stessa inquadratura, movimento, luce, audio).
+
+9. PUBBLICAZIONE
+- Titolo, caption, descrizione, hashtag per Reels / TikTok / Shorts (o YouTube).
+
+10. NOTE PER CLAUDE CODE
+- Ambienti da usare tra quelli approvati (sezione 4), eventuali oggetti o ambienti nuovi da costruire.
+- Dubbi o scelte da confermare con Giulio.
+```
+
+Regole per la chat quando scrive il prompt:
+- Segue tutta la Bibbia: tono (1.4), Alex (2), stile V3 (3), ambienti approvati (4), formati e safe area (5),
+  storytelling (6-7), IMPACT (8, solo se richiesto), loop (9), legale (13).
+- Non chiede immagini AI e non descrive marchi, loghi, persone reali riconoscibili o scritte dentro le scene.
+- Alex non dice mai "mamma mia"; prende in giro le abitudini, non le persone; è sempre vivo e gesticola.
+- Niente testo dentro gli ambienti: titoli, etichette e sottotitoli vanno nella colonna "Grafica".
+- Indica la camera per ogni scena con un motivo narrativo; alterna i linguaggi visivi (7.5).
+- Non promette tempi di consegna né pubblica: la realizzazione è di Claude Code, l'approvazione è di Giulio.
+
