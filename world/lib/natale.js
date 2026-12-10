@@ -71,14 +71,16 @@ export function albero(P = 8, h = 2.05) {
     m.userData.noGlow = false; bulbs.push([m, i % 3]);
   }
   const Ls = [lampada(g, 0.0, 0.7, 0.25, 2.2), lampada(g, 0.15, 1.25, 0.2, 1.6), lampada(g, -0.1, 1.7, 0.15, 1.0)];
+  Ls.forEach(L => { L.userData.base0 = L.userData.base; });
   const on = new THREE.Color(LUCE), dim = new THREE.Color('#b08030');
   anim.push((tt) => {
     for (const [m, grp] of bulbs) {
       const k = 0.5 + 0.5 * Math.cos(2 * Math.PI * (tt / P * 4 + grp / 3));      // 4 respiri per loop, 3 gruppi sfasati
       m.material.color.copy(dim).lerp(on, k > 0.35 ? 1 : 0.35);
     }
-    const pulse = 0.9 + 0.1 * Math.cos(2 * Math.PI * tt / P * 4);
-    Ls.forEach(L => { L.userData.mul = pulse; });
+    // luce vera che pulsa: il rig della scheda luce rilegge userData.base a ogni fotogramma (dopo l'update),
+    // quindi basta cambiare la base; ogni lampada segue il suo gruppo di lucine (4 respiri per loop, loop perfetto)
+    Ls.forEach((L, j) => { L.userData.base = L.userData.base0 * (0.55 + 0.45 * (0.5 + 0.5 * Math.cos(2 * Math.PI * (tt / P * 4 + j / 3)))); });
   });
   g.userData.anim = anim;
   return g;

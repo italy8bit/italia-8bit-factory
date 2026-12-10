@@ -93,7 +93,7 @@ def fonts():
 NOTE = {
     "PANDORO": [
         "FORMA (v2, dalle reference di Giulio): tronco di cono a stella con 8 punte e CIMA PIATTA con bordo arrotondato.",
-        "Alto 24 cm, largo 20 cm alla base (ingombro 20 x 20 cm), 12 cm in cima. Fianchi dritti, valli profonde 26% in basso e 20% in alto.",
+        "Alto 20 cm, largo 20 cm alla base (ingombro 20 x 20 cm), 12 cm in cima. Fianchi dritti, valli profonde 26% in basso e 20% in alto.",
         "FETTA: lo stesso solido tagliato tra due altezze, chiuso da stelle di mollica.",
         "TEXTURE 64x64 a pixel: crosta oro bruno più cotta alla base e nelle valli, pori; mollica giallo burro con alveoli finissimi.",
         "TRASPARENTE: il guscio sparisce a puntini Bayer 4x4 fissi sullo schermo, dentro il nucleo di mollica e guide azzurre.",

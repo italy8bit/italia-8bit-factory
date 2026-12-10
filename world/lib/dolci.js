@@ -22,7 +22,7 @@ export const RAMPE = {
   cedro:      ['#0c2008', '#163610', '#22501a', '#326a26', '#4e8638'],                         // cedro candito: verde scuro
   carta:      ['#4a2810', '#6c401c', '#8e5a2a', '#ae783c', '#c89652', '#e0b470'],              // pirottino (carta da forno)
   zucchero:   ['#c8c0c8', '#e0dce2', '#f2eff0', '#fbfaf6', '#ffffff'],
-  piatto:     ['#7e8098', '#a8acbe', '#ccd0da', '#e6e8ec', '#f6f6f2'],
+  piatto:     ['#0c2414', '#163a20', '#22502c', '#33683c', '#4a7c50'],                         // piatto verde bosco di Natale (non brucia sotto la lampada)
   busta:      ['#9ab0c4', '#c0d2de', '#dde8ee', '#f2f7fa', '#ffffff'],
 };
 export const GUIDA = '#b8deef';                 // azzurro delle linee guida (come la moka "How It Works")
@@ -30,7 +30,7 @@ const addRamps = () => { for (const [k, v] of Object.entries(RAMPE)) RAMPS[k] = 
 
 // ------------------------------------------------------------------ forme
 // PANDORO: raggio del profilo all'altezza h (0 base .. 1 inizio della punta) e stella a 8 punte
-export const PD = { H: 0.22, CAP: 0.02, R0: 0.1, R1: 0.06, N: 8 };
+export const PD = { H: 0.18, CAP: 0.02, R0: 0.1, R1: 0.06, N: 8 };
 const pdR = (h) => PD.R1 + (PD.R0 - PD.R1) * (1 - h) + 0.004 * Math.max(0, 0.15 - h) / 0.15;   // fianchi dritti, base appena svasata
 const pdDepth = (h) => 0.26 * (1 - h) + 0.2 * h;                              // valli profonde fino in cima
 export const pdStar = (th, h) => 1 - pdDepth(h) * Math.pow((1 - Math.cos(PD.N * th)) / 2, 1.6);   // creste tonde, valli strette
@@ -128,7 +128,7 @@ export function textures() {
     if (hash(ax, ay, 65) > 0.55 && hd < 1) k -= hd < 0.4 ? 0.3 : 0.16;     // alveoli tondi (più scuri dentro)
     return ['pt_mollica', k];
   });
-  T.piatto = tex(16, (x, y) => ['piatto', y < 1 ? 0.55 : 0.85 + 0.05 * (hash(x, y, 71) - 0.5)]);
+  T.piatto = tex(16, () => ['piatto', 0.5]);                                   // tinta unita (niente puntini)
   T.busta = tex(16, (x, y) => ['busta', 0.75 + (x === 0 || x === 15 ? -0.3 : 0) + (y < 3 ? -0.15 : 0) + 0.1 * (hash(x, y, 72) - 0.5)]);
   T.zucchero = tex(16, (x, y) => ['zucchero', 0.8 + 0.15 * hash(x, y, 73)]);
   T.uvetta = tex(8, (x, y) => ['uvetta', 0.3 + 0.3 * hash(x, y, 74)]);
@@ -332,7 +332,7 @@ export function panettone(T, { phi0 = 0, len = Math.PI * 2, clear = true, inclus
   return g;
 }
 
-// piatto piano di ceramica bianca (3D vero, tornito): fondo con piede, cavetto piatto, tesa che sale, bordo tondo
+// piatto piano di ceramica verde bosco (3D vero, tornito): fondo con piede, cavetto piatto, tesa che sale, bordo tondo
 export function piatto(T, r = 0.13) {
   const P = [[0, 0.004], [r * 0.38, 0.004], [r * 0.4, 0], [r * 0.46, 0], [r * 0.5, 0.003], [r * 0.6, 0.003], [r * 0.66, 0.006],
              [r * 0.85, 0.013], [r * 0.97, 0.017], [r, 0.0185], [r * 1.005, 0.0205], [r * 0.99, 0.022], [r * 0.95, 0.0205],
