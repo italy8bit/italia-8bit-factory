@@ -1,3 +1,5 @@
+> Nota (10/12/2026): la regola ufficiale ora è `docs/BIBBIA.md` v1.1, che prevale su questa scheda. Differenze: i gesti di Alex sono liberi (nessun limite di numero) e IMPACT MODE / loop valgono solo nei verticali con Alex.
+
 # ALEX DONGHI: scheda per la Bibbia ufficiale (versione "Alex Donghi v4", approvata il 7/12)
 
 Questa scheda spiega la mascotte di 8BIT ITALY: chi è, come è fatto, come si muove, dove stanno le reference e gli
@@ -124,7 +126,7 @@ I movimenti si **sommano** (ognuno tocca i suoi pezzi).
 | Carattere completo | `characters/ALEX_CARATTERE.md` |
 | Tabella dei pezzi, gerarchia, storia delle decisioni | `characters/ALEX_PEZZI.md` |
 | Scheda tecnica del lupo (zampe, gambe, teste, regole) | `characters/LUPO_V2.md` |
-| Voce e carattere della prima versione del lupo | `docs/lupo_voce.md` (ramo dello stile v3 `claude/4-sheets-lighting-scenarios-cbnsrd`) |
+| Voce e carattere della prima versione del lupo | `docs/lupo_voce.md` |
 | Fogli finali da guardare | `output/alex/01`...`09` (vedi sotto) |
 
 ## 9. Asset e file del progetto

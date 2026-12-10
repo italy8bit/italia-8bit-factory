@@ -17,7 +17,8 @@ from engine.gfx import hud_v2 as HV
 from engine.web3d import frames
 from engine.world_video import anim_time, put_sky, sky_backdrop, world_spec
 
-SP = Path("/tmp/claude-0/-home-user-italia-8bit-factory/84edc95f-7687-5dac-b568-2a805ef71074/scratchpad")
+SP = Path("output/tmp/storyboard")          # file di lavoro (output/tmp/ non va nei commit)
+SP.mkdir(parents=True, exist_ok=True)
 ROOT = Path(__file__).resolve().parents[1]
 
 

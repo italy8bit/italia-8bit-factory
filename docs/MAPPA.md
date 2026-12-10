@@ -1,0 +1,53 @@
+# MAPPA DEL REPOSITORY (dove sta ogni cosa)
+
+Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve consegnare niente. Basta chiedere
+"dov'è il porto?" o "fammi rivedere i fogli orari" e la risposta si trova qui.
+
+## Cartelle
+| Cartella | Cosa contiene |
+|---|---|
+| `docs/` | Bibbia (`BIBBIA.md`), schede di Alex e NPC, bozza 2.5D, questa mappa, registro degli approvati, note tecniche, fonti dei fatti (`fonti/`), script dei video (`scripts/`), vecchi prompt master (`master/`, solo archivio) |
+| `characters/` | Alex Donghi (`alex.py`, `alex_anim.py`), NPC (`npc.py`, `npc_base.py`), luce sul 2D (`lupo_luce.py`), pezzi del lupo 2D da cui nasce Alex (`lupo_*.py`, `base/`) |
+| `world/` | Mondo 3D three.js: `places/` (un file per ambiente), `lib/` (pixel, luci, libreria materiali, persone, particelle), `vendor/` (three.js, three.quarks) |
+| `engine/` | Motore Python: video, camera, grafica (`gfx/`), audio (`audio/`), movimento a tempo (`motion/`), mondo 3D (`web3d.py`, `world_video.py`), QA (`qa.py`) |
+| `engine3d/` | Ponte tra Python e il browser senza schermo (`runner.cjs`) |
+| `assets/` | Libreria: cieli, materiali, finestre, acqua, oggetti, effetti (`catalog.json`) |
+| `styles/` | Stili `v1`, `v2`, `v3` e schede luce per orario (`lights.json`) |
+| `videos/` | Un video = un file JSON (scene, durata, camera, sottotitoli) |
+| `shots/` | Inquadrature 3D come dati |
+| `scenes/` | Scene 2D del primo motore (video pizza 2D, Italia 2D) |
+| `tools/` | Script di prova e di produzione (storyboard, fogli orari, prove di Alex e NPC, IMPACT) |
+| `tests/` | Test (Alex, NPC, rig, jitter, movimento) |
+| `reference/` | Foto e immagini di riferimento di Giulio: solo ispirazione, mai copiate |
+| `audio/` | Voce (campione di Alex in `voice/alex/`) |
+| `archive/` | Video finiti e consegnati (oggi: `pizza30/`, video ufficiale n.1) |
+| `output/` | Tutto ciò che si guarda: PNG, fogli di contatto, MP4 di prova (gli MP4 non vanno nei commit, salvo dove indicato) |
+
+## Dove guardare per...
+| Voglio vedere... | File |
+|---|---|
+| Alex: fogli e prove | `output/alex/` (01-09), video `output/alex/07_fermo_vivo.mp4`, `08_prova_porto.mp4` |
+| NPC | `output/npc/01_npc_sheet.png`, `03_prova_vicolo.mp4`, `04_scala_alex.png` |
+| Ambienti per orario | `output/fogli_orari/foglio_1_alba.png` ... `foglio_4_sera.png`, `panoramica_16.png` |
+| IMPACT MODE | `output/impact_mode_frame.png` |
+| Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
+
+## I vecchi rami (riuniti il 10/12/2026)
+Prima il lavoro era sparso in 18 rami. Ora è tutto nel ramo unico (poi `main`). I rami vecchi possono restare su
+GitHub ma **non servono più**: la loro storia è dentro il ramo unico.
+
+| Ramo vecchio | Cosa conteneva | Che fine ha fatto |
+|---|---|---|
+| `italian-coffee-project`, `affectionate-hamilton`, `intelligent-hopper`, `nifty-keller`, `4-sheets-lighting-scenarios`, `dazzling-ptolemy` | Una sola linea di lavoro: stili v2/v3, luci, cieli, libreria, ambienti, interni, reference, fogli orari, Santa Lucia | Unita (base del ramo unico) |
+| `epic-brahmagupta`, `cool-brahmagupta` | Alex Donghi v1 -> v4 e la sua scheda | Unita |
+| `6-npc-character-sheet` | I 6 NPC, `npc_base`, prova nel vicolo | Unita |
+| `busy-thompson` | IMPACT MODE, fotogramma di prova | Unita |
+| `dreamy-mendel` | Prova palette n.2 (azzurro), solo fotogramma | Unita |
+| `feat/master-v4` | Master v4, libreria del movimento (`engine/motion`), QA v4 (`tools/qa_report.py`) | Unita |
+| `youthful-johnson` | Video pizza30 (ufficiale n.1) | Archivio in `archive/pizza30/`; il suo codice resta nella storia (commit `cb07db1`) |
+| `magical-heisenberg`, `affectionate-volta` | Vecchie versioni del lupo (V1/V2 3D, sprite nel Colosseo) | Superate da Alex: solo nella storia |
+| `festive-bell` | Mappa automatica del progetto (graphify) | Superata da questa mappa: solo nella storia |
+| `kind-gauss` | Ramo di lavoro di questa sessione | È il ramo unico |
+
+Tolto il 10/12/2026: l'esperimento del lupo 3D (modello, luoghi e video costruiti attorno a lui: caffè, Napoli
+gangster, bar in montagna). Si può recuperare dalla storia di git se mai servisse.
