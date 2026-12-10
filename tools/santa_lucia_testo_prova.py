@@ -1,6 +1,6 @@
-"""Ascolto del testo completo (v4) con la voce scelta e la musica sotto, come nel video da 60 s.
+"""Ascolto del testo completo (v5) con la voce scelta e la musica sotto, come nel video da 60 s.
 
-python3 -m tools.santa_lucia_testo_prova [stile] -> output/santa_lucia/testo_v4_<stile>.m4a
+python3 -m tools.santa_lucia_testo_prova [stile] -> output/santa_lucia/testo_v5_<stile>.m4a
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def main(style: str = T.STILE):
         lines.append((t, b[1], None, style))
         t += len(V.say(b[1], style=style)) / SR + 0.55
     dur = t + 0.6
-    wav = out / f"testo_v4_{style}.wav"
+    wav = out / f"testo_v5_{style}.wav"
     synth.mix_safe(dur, cues, wav, voice=V.track(dur, lines))
     m4a = wav.with_suffix(".m4a")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "192k",

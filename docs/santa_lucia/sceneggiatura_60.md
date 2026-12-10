@@ -61,4 +61,6 @@ nuova (es. "Santa Lucia, parte 2: il corpo rubato!"). Si decide dopo aver visto 
 - Voce (11/12, proprietario): troppo veloce e scandisce male. Da rifare (piu' lenta, frasi spezzate, pause).
 - Frase degli occhi da riscrivere (proprietario, 11/12): "protegge la vista" non si capisce.
 - FATTO (11/12): pezzo 4 il sole tirato giu' col lazo (scena 6).
-- Prossimo pezzo: 5 Palermo (scena 7).
+- FATTO (11/12): testo v5 (frasi complete) e voce `chiara`; durata parlata 76,5 s -> decidere: video ~85 s o 2 video.
+- FATTO (11/12): pezzo 5 Palermo (scena 7).
+- Prossimo pezzo: 6 mappa del viaggio (scena 8).

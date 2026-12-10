@@ -187,6 +187,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Luogo `world/places/collina.js` (collinetta sul mare, ulivi, pagliaio, sole `spec.sole=[{t,y}]`, `spec.fase`
   giorno/tramonto/notte): TRE passate con la stessa camera fuse a dither Bayer (`S.render(..., frames=)`).
   Lucia prende il sole col lazo e lo tira giu' a strattoni, il sole cade in mare, stelle, switch 3D.
+- Pezzo 5 Palermo (10 s): `python3 -m tools.santa_lucia_palermo` -> `output/santa_lucia/pezzo5_palermo.mp4`. Luogo
+  `world/places/palermo.js` (banchina, nave a vela `spec.nave=[{t,x}]`, sacchi, citta' con cupole rosse, monte
+  roccioso). Alba dal nero, poveri affamati con ciotole, nave che attracca, Lucia spunta dal sacco, arancine.
+- TESTO v5 + voce `chiara` (11/12): frasi complete con contesto (v4 troppo scarna). Voce `chiara` = piu' lenta, niente
+  filtro caldo (la `allegra` sembrava raffreddata e si mangiava le parole). Parlato 76,5 s: col montaggio circa 85 s.
+  Ascolto: `python3 -m tools.santa_lucia_testo_prova` -> `output/santa_lucia/testo_v5_chiara.m4a`.
 - Voce: il testo v4 va bene; la voce NO (11/12: troppo veloce, scandisce male). Da rifare prima del montaggio.
   Da riscrivere anche la frase degli occhi ("protegge la vista" non si capisce).
 - `skyDome` accetta rampe con meno di 8 colori (ripete l'ultimo). Font SANS: aggiunto `=`.

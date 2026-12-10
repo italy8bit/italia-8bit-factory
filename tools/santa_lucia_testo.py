@@ -7,7 +7,7 @@ STILE = voce consigliata (engine/audio/voice.STYLES).
 """
 from __future__ import annotations
 
-STILE = "allegra"
+STILE = "chiara"
 
 BATTUTE_V3 = [
     ("borgo", "Al Nord, in tante città, i regali non li porta Babbo Natale: li porta lei. "
@@ -43,7 +43,7 @@ BATTUTE_V3 = [
 
 
 # v4 (11/12): testo piu' vivo, con curiosita' (nave del grano, chiesa sotto la stazione, canzone napoletana)
-BATTUTE = [
+BATTUTE_V4 = [
     ("borgo", "Babbo Natale? Qui non serve: al Nord i regali li porta lei. "
               "E guai a spiarla: cenere negli occhi!",
      "Babbo Natale? *Non serve* | Se la spii: *cenere negli occhi*!"),
@@ -71,6 +71,47 @@ BATTUTE = [
     ("finale", "Stanotte carote per l'asinello, e tutti a letto: passa solo se dormi!",
      "*Carote* per l'asinello | e tutti *a letto*!"),
 ]
+
+# v5 (11/12): frasi complete e con piu' contesto (il proprietario: v4 troppo scarna, non si capiva)
+BATTUTE = [
+    ('borgo',
+     'Al Nord, a Bergamo, Brescia e Verona, i regali non li porta Babbo Natale: li porta Santa Lucia. Ma guai a spiarla: ti butta la cenere negli occhi!',
+     'Regali? Li porta *Santa Lucia* | Se la spii: *cenere negli occhi*!'),
+    ('siracusa',
+     "Chi era? Una ragazza di Siracusa, vissuta nell'anno trecentoquattro. Il suo nome viene dal latino lux, che vuol dire luce.",
+     'Siracusa, anno *304* | LUX = *luce*'),
+    ('poveri',
+     'Regalò tutta la sua dote ai poveri. Il fidanzato si arrabbiò, e la denunciò ai Romani perché era cristiana.',
+     'La dote ai *poveri* | Il fidanzato la *denuncia*'),
+    ('leggende',
+     'La leggenda dice che mille buoi non riuscirono a spostarla. E nemmeno il fuoco riuscì a bruciarla.',
+     '*Mille buoi* non la spostano | Il *fuoco* non la brucia'),
+    ('occhi',
+     'Nei quadri ha due occhi su un piattino: per questo è la santa protettrice della vista.',
+     'Due *occhi* sul piattino | Protettrice della *vista*'),
+    ('sole',
+     'La sua festa è il tredici dicembre. Il proverbio dice: Santa Lucia, il giorno più corto che ci sia!',
+     '*13 dicembre* | Il giorno *più corto*'),
+    ('cuccia',
+     'In Sicilia, quel giorno, niente pane e niente pasta: si ricorda la nave di grano che salvò Palermo dalla fame. Si mangiano cuccìa e arancine!',
+     'Niente *pane* né *pasta* | La *nave del grano* | *Cuccìa* e *arancine*!'),
+    ('viaggio',
+     'Poi, il colpo di scena: il suo corpo viene portato a Costantinopoli. E nel milleduecentoquattro, i Veneziani lo rubano e lo portano a Venezia!',
+     '*Costantinopoli* | 1204: la rubano *i Veneziani*!'),
+    ('venezia',
+     "Ecco perché la stazione di Venezia si chiama Santa Lucia: è stata costruita dove c'era la sua chiesa.",
+     "*Venezia Santa Lucia* | dove c'era la sua *chiesa*"),
+    ('dante',
+     'Anche Dante parla di lei, nella Divina Commedia: è Lucia che lo aiuta nel suo viaggio.',
+     '*Dante* | la *Divina Commedia*'),
+    ('svezia',
+     'In Svezia, il tredici dicembre, le ragazze si vestono di bianco, con una corona di candele in testa.',
+     '*Svezia*: vestite di *bianco* | corona di *candele*'),
+    ('finale',
+     "Stanotte lascia carote e fieno per l'asinello, e vai a letto: Santa Lucia passa solo se dormi!",
+     "*Carote* e *fieno* per l'asinello | e tutti *a letto*!"),
+]
+
 
 def voce():
     return [b[1] for b in BATTUTE]

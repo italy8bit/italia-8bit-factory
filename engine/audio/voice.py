@@ -53,6 +53,9 @@ STYLES = {
     "racconto": dict(speed=1.02, noise=0.667, w=0.8, pause=0.35, warm=True),
     # C piu' allegra: un po' piu' svelta, piu' espressiva, voce alzata del 5% e piu' "presente" (2-4 kHz)
     "allegra": dict(speed=0.96, noise=0.8, w=0.9, pause=0.22, warm=True, pitch=1.05, bright=True),
+    # CHIARA (11/12): la "allegra" si mangiava le parole e sembrava raffreddata (filtro caldo = acuti tagliati).
+    # Piu' lenta, articolazione piu' regolare, pause piu' lunghe, NESSUN filtro caldo, solo un po' di presenza.
+    "chiara": dict(speed=1.12, noise=0.55, w=0.6, pause=0.45, warm=False, bright=True),
 }
 
 

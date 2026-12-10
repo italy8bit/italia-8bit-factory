@@ -50,10 +50,11 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 - Santa Lucia 60 s: sceneggiatura `docs/santa_lucia/sceneggiatura_60.md`, prova voce `python3 -m tools.santa_lucia_voce_prova`
 - Pezzo 1 borgo del Nord: `python3 -m tools.santa_lucia_borgo` -> `output/santa_lucia/pezzo1_borgo.mp4`
 - Prova animata Venezia 2D->3D: `python3 -m tools.santa_lucia_venezia_anim` -> `output/santa_lucia/prova_venezia.mp4`
-- Testo v4 letto con la voce allegra: `python3 -m tools.santa_lucia_testo_prova` -> `output/santa_lucia/testo_v4_allegra.m4a`
+- Testo v5 letto con la voce chiara: `python3 -m tools.santa_lucia_testo_prova` -> `output/santa_lucia/testo_v5_chiara.m4a`
 - Pezzo 2 Siracusa (11,5 s): `python3 -m tools.santa_lucia_siracusa` -> `output/santa_lucia/pezzo2_siracusa.mp4`
 - Pezzo 3 leggenda e occhi (11 s): `python3 -m tools.santa_lucia_leggende` -> `output/santa_lucia/pezzo3_leggende.mp4`
 - Pezzo 4 il giorno piu' corto (5,5 s): `python3 -m tools.santa_lucia_sole` -> `output/santa_lucia/pezzo4_sole.mp4`
+- Pezzo 5 Palermo (10 s): `python3 -m tools.santa_lucia_palermo` -> `output/santa_lucia/pezzo5_palermo.mp4`
 - Comparse (asinello, bue, poveri, fidanzato, soldato, Dante, ragazza svedese, Lucia seduta): `output/personaggi/comparse_foglio.png`
 - Video Santa Lucia: `docs/santa_lucia/info.md` (info verificate), `docs/santa_lucia/sceneggiatura.md`
 ## Video ufficiale: How to make real Italian pizza (30 s, 3D + switch 2D/3D)
