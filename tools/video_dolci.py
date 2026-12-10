@@ -211,8 +211,13 @@ def vspec(s, hide=False):
     return SB.vspec("howitworks_dolci", w3d)
 
 
+def _shot(sid):
+    return next(x for x in SHOTS if x["id"] == sid)
+
+
 def render_shot(s):
     """Fotogrammi grezzi (960x540 -> salvati) e maschera di primo piano dell'inquadratura."""
+    s = _shot(s) if isinstance(s, str) else s
     TMP.mkdir(parents=True, exist_ok=True)
     raw_p, fg_p = TMP / f"{s['id']}_raw.npy", TMP / f"{s['id']}_fg.npy"
     if raw_p.exists() and (fg_p.exists() or not need_fg(s)):
@@ -384,6 +389,7 @@ def grafico(fr, grow, f, talk, alex, u, push):
 
 def compose_shot(args):
     s, pal = args
+    s = _shot(s) if isinstance(s, str) else s
     raw = np.load(TMP / f"{s['id']}_raw.npy", mmap_mode="r")
     fg = np.load(TMP / f"{s['id']}_fg.npy", mmap_mode="r") if need_fg(s) else None
     v = dict(vspec(s), _palette_v3=pal)
@@ -477,7 +483,7 @@ def main():
         for f in TMP.glob("*"):
             f.unlink()
     with ProcessPoolExecutor(3) as ex:
-        for sid, dt in ex.map(render_shot, SHOTS):
+        for sid, dt in ex.map(render_shot, [s["id"] for s in SHOTS]):
             print(f"  3D {sid}: {dt:.0f} s", flush=True)
     if "--solo3d" in sys.argv:
         return
@@ -493,7 +499,7 @@ def main():
     vw = VideoWriter(OUT, fps=FPS, audio=wav, duration=DUR, size=(W, H), scale=3)
     keys, last = [], None
     with ProcessPoolExecutor(3, initializer=_init_icons) as ex:
-        for s, (sid, frs) in zip(SHOTS, ex.map(compose_shot, [(s, pal) for s in SHOTS])):
+        for s, (sid, frs) in zip(SHOTS, ex.map(compose_shot, [(s["id"], pal) for s in SHOTS])):
             first = True
             for k, i in enumerate(frames_of(s)):
                 t, u = i / FPS, i / FPS - s["t0"]
