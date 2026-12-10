@@ -3,7 +3,8 @@
 python3 -m tools.santa_lucia_siracusa  ->  output/santa_lucia/pezzo2_siracusa.mp4 (+ _contact.png, _frame.png)
 
 Regia:
-  0,00-0,80  REWIND (righe strappate, icona <<, il contatore torna da 2026 a 304, nastro che rallenta).
+  0,00-0,30  entrata con un lampo di sole a dither (12/12: tolto il REWIND, rubava spazio alla scena);
+             solo il contatore in alto corre da 2026 a 304.
   1,00-1,75  Lucia SPUNTA da dietro la casetta bassa (si vede solo sopra il tetto) e si guarda intorno.
   1,75-2,25  salta e si SIEDE sul bordo del tetto, gambe che dondolano.
   2,60-2,95  switch 3D sul tetto; tenuta eroe. Su "luce": raggi dorati e lampo.
@@ -23,7 +24,7 @@ from tools import santa_lucia_common as S
 from tools import santa_lucia_testo as T
 
 DUR = 13.3
-T_REW = 0.8
+T_REW = 0.3
 T_PEEK0, T_PEEK1, T_SIT = 1.0, 1.75, 2.25
 T_SW0, T_SW1, T_BACK0, T_BACK1 = 2.6, 2.95, 7.95, 8.30
 T_LUCE = 7.35
@@ -142,12 +143,13 @@ def overlay(fr, t, i, an):
     S.card(fr, CARDS[1], S.ramp(t, 5.15, 5.3) * (1 - S.ramp(t, T_BACK0, T_BACK0 + 0.15)))
     S.card(fr, CARDS[2], S.ramp(t, 8.1, 8.25) * (1 - S.ramp(t, 10.4, 10.55)))
     S.card(fr, CARDS[3], S.ramp(t, 10.55, 10.7))
-    S.rewind(fr, t / T_REW if t < T_REW else 1.0)
+    if t < T_REW:                                          # lampo di sole a dither
+        fr[S.BAY >= S.ramp(t, 0.0, T_REW)] = D.hx("#fff6ec")
     G.signature(fr)
 
 
 def main(out="output/santa_lucia/pezzo2_siracusa.mp4"):
-    cues = [(0.0, "tapestop"), (0.05, "whoosh"), (T_PEEK0, "pop"), (T_SIT, "pop"), (T_SW0 - 0.02, "whoosh"),
+    cues = [(0.0, "ping"), (0.05, "swish"), (T_PEEK0, "pop"), (T_SIT, "pop"), (T_SW0 - 0.02, "whoosh"),
             (T_SW1, "burst"), (T_LUCE, "ping"), (T_LUCE + 0.1, "burst"), (T_BACK0, "whoosh"), (T_DOWN1, "pop"),
             (T_COIN0, "ping"), (T_COIN0 + 0.3, "ping"), (T_COIN0 + 0.6, "ping"), (T_POINT, "boom")]
     S.render(out, SPEC, DUR, overlay, cues, nostab=[(0, T_REW), (T_SW0 - 0.05, T_SW1 + 0.1), (T_BACK0 - 0.05, T_BACK1 + 0.1)],

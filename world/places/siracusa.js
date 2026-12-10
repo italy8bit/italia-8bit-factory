@@ -3,7 +3,7 @@
 // dorico, palme e agavi, un muretto (l'asinello sbircia da dietro). Cielo azzurro, sole forte.
 // spec.foro = true: niente case, il tempio INTERO piu' vicino (piazza del processo, pezzo 3); spec.wall sposta il muretto.
 // I personaggi sono sprite disegnati dal Python: spec.lucia = [{t, x, a, z}], spec.punti = {nome: [x, y, z]}.
-import { skyDome, cloud, TEX, toon, hash, pixelTexture } from '../lib/pixel.js';
+import { skyDome, cloud, cloudBand, TEX, toon, hash, pixelTexture } from '../lib/pixel.js';
 import { mat, color, shadowy } from '../lib/kit.js';
 import { orbitTrack, applyOrbit } from '../lib/orbitcam.js';
 import { walker } from '../lib/people.js';
@@ -176,6 +176,29 @@ export async function create(spec, { THREE, W, H }) {
     }
   };
   if (!foro) palm(-6.5, -1.6, 7.5); palm(10.5, -1.8, 8.5); palm(-15, -1.5, 7);
+  const cypress = (x, z, h) => {                    // cipresso: fuso verde scuro a due toni
+    const c = new THREE.Mesh(new THREE.ConeGeometry(h * 0.16, h, 7), color('#25552b')); c.position.set(x, h / 2 + 0.4, z); scene.add(c);
+    const c2 = new THREE.Mesh(new THREE.ConeGeometry(h * 0.12, h * 0.55, 7), color('#367331')); c2.position.set(x - h * 0.03, h * 0.62, z + h * 0.05); scene.add(c2);
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 0.6, 5), color('#4b2c0f')); tr.position.set(x, 0.3, z); scene.add(tr);
+  };
+  // 12/12: chicche nel foro (meno vuoto): cipressi dietro il tempio, statua su piedistallo, rocchi, anfore
+  if (foro) {
+    for (const [x, z, h] of [[-17, -24, 9], [-14.5, -26, 11], [19, -24, 10], [21.5, -27, 8], [-22, -30, 8]]) cypress(x, z, h);
+    palm(17, -8, 7.5);
+    box(1.3, 1.4, 1.3, color('#feebb9'), 11.5, 0.7, -5.5);                                   // piedistallo
+    const st = new THREE.Group(); st.position.set(11.5, 1.4, -5.5); scene.add(st);            // statua (toga)
+    const tg = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.45, 1.6, 7), color('#f4e1cd')); tg.position.y = 0.8; st.add(tg);
+    const hd = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), color('#f4e1cd')); hd.position.y = 1.85; st.add(hd);
+    const ar = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.18, 0.2), color('#f4e1cd')); ar.position.set(0.35, 1.35, 0.1); ar.rotation.z = 0.5; st.add(ar);
+    for (const [x, z, r] of [[-15, -4.5, 0], [-13.4, -5.2, 0.6]]) {                           // rocchi di colonna caduti
+      const d = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.1, 10), color('#feebb9')); d.position.set(x, 0.55, z); d.rotation.z = r ? 1.57 : 0; d.rotation.y = r; scene.add(d);
+    }
+    for (const [x, z] of [[13.2, -4.2], [13.9, -4.9]]) {                                       // anfore
+      const a = new THREE.Mesh(new THREE.SphereGeometry(0.4, 7, 5), color('#c2562c')); a.scale.y = 1.4; a.position.set(x, 0.55, z); scene.add(a);
+      const n = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 0.35, 6), color('#c2562c')); n.position.set(x, 1.2, z); scene.add(n);
+    }
+  }
+
   for (const [x, z] of (foro ? [[-11, -2.1]] : [[-4.2, -2.3], [3.6, -2.2], [-11, -2.1]])) {
     const ag = new THREE.Group(); ag.position.set(x, 0, z); scene.add(ag);
     for (let k = 0; k < 6; k++) { const l = box(0.18, 1.2, 0.4, color('#76c1ae'), 0, 0.5, 0, ag); l.rotation.z = (k - 2.5) * 0.3; l.rotation.y = k; }
@@ -218,6 +241,7 @@ export async function create(spec, { THREE, W, H }) {
     const c = cloud(THREE, 60 + k * 10, 14, 'bianco', k + 21, 0.75);
     c.position.set(-180 + k * 90, 60 + (k % 2) * 16, -280); scene.add(c);
   }
+  const clouds = cloudBand(THREE, scene, { seed: 41 });
 
   const track = orbitTrack(spec.camera || [{ t: 0, target: [0, 4.6, 0], dist: 75, pitch: 3, yaw: 0, mm: 120 }]);
   const lk = spec.lucia || [{ t: 0, x: 0, a: 0, z: 0 }];
@@ -236,6 +260,7 @@ export async function create(spec, { THREE, W, H }) {
     post: Object.assign({ fogColor: [0.75, 0.86, 0.95], fogNear: 90, fogFar: 500, fogSteps: 4, fogMax: 0.4,
                           sat: 1.2, ditherBias: 0.55, dither: 1.0 }, spec.post || {}),
     update(t) {
+      clouds(t);
       for (const [w, dir, x0] of walkers) {                     // camminano avanti e indietro (periodo 30 s: niente scatti)
         const ph = ((t / 30 + (x0 + 14) / 32) % 1), u = ph < 0.5 ? ph * 2 : 2 - ph * 2;
         w.position.x = -15 + 30 * u; w.rotation.y = (ph < 0.5 ? 1 : -1) * Math.PI / 2;

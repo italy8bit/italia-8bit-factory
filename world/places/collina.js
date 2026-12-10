@@ -2,7 +2,7 @@
 // (l'asinello sbuca da dietro), mare fino all'orizzonte, promontorio lontano, sole grande che TRAMONTA nel mare.
 // spec.fase = 'giorno' | 'tramonto' | 'notte' (il Python le fonde a dither: tre passate con la stessa camera).
 // spec.sole = [{t, y}] quota del sole (sparisce sotto l'orizzonte); spec.lucia = [{t, x, a, z}].
-import { skyDome, toon, hash, pixelTexture, smooth } from '../lib/pixel.js';
+import { skyDome, toon, hash, pixelTexture, smooth, cloudBand } from '../lib/pixel.js';
 import { color, shadowy } from '../lib/kit.js';
 import { orbitTrack, applyOrbit } from '../lib/orbitcam.js';
 
@@ -32,7 +32,7 @@ export async function create(spec, { THREE, W, H }) {
   Object.assign(sunL.shadow.camera, { left: -40, right: 40, top: 30, bottom: -30, near: 1, far: 300 });
   scene.add(sunL);
   const basic = c => new THREE.MeshBasicMaterial({ color: new THREE.Color(c) });
-  const box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); scene.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, p = scene) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); p.add(o); return o; };
 
   // ---- prato (davanti) e spiaggetta, mare fino all'orizzonte, promontorio
   const grassT = pixelTexture(32, (x, y) => ['prato', F.grass + 0.12 * smooth(x, y, 5, 3) + (hash(x, y, 2) > 0.9 ? 0.12 : 0)]);
@@ -64,6 +64,27 @@ export async function create(spec, { THREE, W, H }) {
     }
   };
   olive(-6.5, -3.0, 1.1); olive(-11, -1.0, 1.3); olive(12, -2.5, 1.2);
+  // ---- 12/12: chicche: cipressi, fiori nel prato, staccionata, barca a vela all'orizzonte, nuvole (non di notte)
+  const cypress = (x, z, h) => {
+    const c = new THREE.Mesh(new THREE.ConeGeometry(h * 0.16, h, 7), color('#25552b')); c.position.set(x, h / 2 + 0.3, z); scene.add(c);
+    const c2 = new THREE.Mesh(new THREE.ConeGeometry(h * 0.12, h * 0.55, 7), color('#367331')); c2.position.set(x - h * 0.03, h * 0.6, z + h * 0.05); scene.add(c2);
+  };
+  cypress(14.5, -4, 6); cypress(16, -5.5, 7.5); cypress(-14, -4.5, 6.5);
+  const flowerM = ['#f4d13c', '#fff6ec', '#d23424', '#c86cc0'].map(c => color(c));
+  for (let i = 0; i < 40; i++) {
+    const x = -16 + hash(i, 1, 61) * 32, z = 1 + hash(i, 2, 61) * 7;
+    if (Math.abs(x - HAY.x) < 2 && Math.abs(z - HAY.z) < 2) continue;
+    box(0.18, 0.18, 0.18, flowerM[i % 4], x, 0.12, z);
+  }
+  for (let k = 0; k < 6; k++) {
+    box(0.12, 0.9, 0.12, color('#7d580e'), 6 + k * 1.4, 0.45, 4.5);
+    if (k < 5) for (const y of [0.35, 0.75]) box(1.45, 0.08, 0.06, color('#ae5835'), 6.7 + k * 1.4, y, 4.5);
+  }
+  const boat = new THREE.Group(); boat.position.set(40, 0, -160); scene.add(boat);
+  box(5, 0.9, 1.4, color('#6e201c'), 0, 0.45, 0, boat);
+  const sail = new THREE.Mesh(new THREE.ConeGeometry(1.8, 6, 3), color(spec.fase === 'notte' ? '#564a68' : '#fff6ec')); sail.position.set(0.3, 3.8, 0); sail.scale.z = 0.15; boat.add(sail);
+  const clouds = spec.fase === 'notte' ? (() => {}) :
+    cloudBand(THREE, scene, { seed: 61, ramp: spec.fase === 'tramonto' ? 'cielo' : 'bianco', tone: spec.fase === 'tramonto' ? 0.85 : 0.75, y: 22 });
 
   // ---- pagliaio (l'asinello sbuca da dietro)
   const hay = new THREE.Mesh(new THREE.ConeGeometry(HAY.r, HAY.h, 9), color('#f9d180'));
@@ -111,6 +132,7 @@ export async function create(spec, { THREE, W, H }) {
     post: Object.assign({ fogColor: F.fog, fogNear: 120, fogFar: 600, fogSteps: 4, fogMax: 0.3,
                           sat: 1.2, ditherBias: 0.55, dither: 1.0 }, spec.post || {}),
     update(t) {
+      clouds(t); boat.position.x = 40 - 1.2 * t;
       lx = keys(spec.lucia, t, 'x'); la = keys(spec.lucia, t, 'a'); lz = keys(spec.lucia, t, 'z');
       sy = keys(spec.sole, t, 'y') || 40;
       sunG.position.set(SUN.x, sy, SUN.z);

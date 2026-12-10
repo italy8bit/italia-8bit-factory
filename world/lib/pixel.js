@@ -268,3 +268,17 @@ TEX.nightGlass = (seed = 1, lit = 0.35) => pixelTexture(32, (x, y) => {
 });
 TEX.asphaltWet = () => pixelTexture(32, (x, y) => { const pud = smooth(x, y, 10, 7) > 0.62; return ['notte', (pud ? 0.34 : 0.2) + 0.06 * smooth(x, y, 5, 3) + (hash(x, y, 4) > 0.95 ? 0.2 : 0)]; });
 TEX.bark = () => pixelTexture(16, (x, y) => ['legno', 0.3 + 0.2 * hash(x, Math.floor(y / 3), 2)]);
+
+// Fila di nuvole BASSE (12/12): a z -300 la vista "2D" (mm 120, dist 75) vede il cielo tra y 8 e y 27 circa;
+// prima le nuvole stavano a y 55-70 e restavano fuori dall'inquadratura. Restituisce update(t): scorrono piano.
+export function cloudBand(THREE_, scene, o = {}) {
+  const { n = 5, y = 16, z = -300, ramp = 'bianco', seed = 1, tone = 0.75, x0 = -150, dx = 75, w = 46, h = 11, speed = 0.8 } = o;
+  const list = [];
+  for (let k = 0; k < n; k++) {
+    const c = cloud(THREE_, w + (k % 3) * 10, h + (k % 2) * 3, ramp, seed + k, tone);
+    c.userData.x = x0 + k * dx + hash(k, seed, 7) * 20;
+    c.position.set(c.userData.x, y + (k % 2) * 5 + hash(k, seed, 8) * 3, z - (k % 3) * 20);
+    c.userData.noShadow = true; scene.add(c); list.push(c);
+  }
+  return t => { for (const c of list) c.position.x = c.userData.x + speed * t; };
+}

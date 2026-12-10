@@ -2,7 +2,7 @@
 // mare dietro, una nave a vela che arriva (spec.nave = [{t, x}]), mucchio di sacchi di grano (Lucia spunta da uno),
 // sullo sfondo la citta' con cupole rosse e il grande monte sul mare a sinistra.
 // spec.lucia = [{t, x, a, z}], spec.punti = {nome: [x, y, z]}.
-import { skyDome, cloud, toon, hash, pixelTexture, smooth } from '../lib/pixel.js';
+import { skyDome, cloud, cloudBand, toon, hash, pixelTexture, smooth } from '../lib/pixel.js';
 import { color, shadowy } from '../lib/kit.js';
 import { orbitTrack, applyOrbit } from '../lib/orbitcam.js';
 import { walker } from '../lib/people.js';
@@ -123,6 +123,11 @@ export async function create(spec, { THREE, W, H }) {
   shadowy(scene);
   quay.castShadow = false; sea.castShadow = false; sea.receiveShadow = false;
   for (let k = 0; k < 5; k++) { const c = cloud(THREE, 60 + k * 10, 14, 'bianco', k + 31, 0.75); c.position.set(-180 + k * 90, 55 + (k % 2) * 16, -300); scene.add(c); }
+  const clouds = cloudBand(THREE, scene, { seed: 51, y: 18 });
+  // 12/12: chicche sulla banchina: cima arrotolata, lampione
+  const rope = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.13, 5, 12), color('#d0af90')); rope.rotation.x = -Math.PI / 2; rope.position.set(7.5, 0.1, -0.9); scene.add(rope);
+  cyl(0.07, 0.09, 3.6, color('#2a1c20'), 9.2, 1.8, -0.6);
+  box(0.5, 0.6, 0.5, basic('#fceb7d'), 9.2, 3.8, -0.6); box(0.7, 0.12, 0.7, color('#2a1c20'), 9.2, 4.15, -0.6);
 
   const track = orbitTrack(spec.camera || [{ t: 0, target: [0, 4.6, 0], dist: 75, pitch: 3, yaw: 0, mm: 120 }]);
   const keys = (list, t, key) => {
@@ -140,6 +145,7 @@ export async function create(spec, { THREE, W, H }) {
     post: Object.assign({ fogColor: [0.75, 0.86, 0.95], fogNear: 90, fogFar: 500, fogSteps: 4, fogMax: 0.45,
                           sat: 1.2, ditherBias: 0.55, dither: 1.0 }, spec.post || {}),
     update(t) {
+      clouds(t);
       lx = keys(spec.lucia, t, 'x'); la = keys(spec.lucia, t, 'a'); lz = keys(spec.lucia, t, 'z');
       const nx = keys(spec.nave, t, 'x');
       ship.position.x = nx; ship.position.y = 0.7 + 0.12 * Math.sin(t * 2 * Math.PI / 2.5);

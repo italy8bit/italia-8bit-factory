@@ -56,7 +56,23 @@ STYLES = {
     # CHIARA (11/12): la "allegra" si mangiava le parole e sembrava raffreddata (filtro caldo = acuti tagliati).
     # Piu' lenta, articolazione piu' regolare, pause piu' lunghe, NESSUN filtro caldo, solo un po' di presenza.
     "chiara": dict(speed=1.12, noise=0.55, w=0.6, pause=0.45, warm=False, bright=True),
+    # meno "robotica" (12/12): piu' variazione di intonazione e di ritmo (noise/w vicini ai valori naturali di Piper),
+    # un filo di stanza (senza togliere gli acuti), e ogni frase con un tono appena diverso (+-1,5%)
+    "umana": dict(speed=1.08, noise=0.72, w=0.85, pause=0.38, warm=False, bright=True, room=True, drift=True),
+    "umana2": dict(speed=1.04, noise=0.8, w=0.95, pause=0.4, warm=False, bright=True, room=True, drift=True),
 }
+
+
+def room(x: np.ndarray) -> np.ndarray:
+    """Un filo di stanza: eco cortissima e chiara (niente filtro sugli acuti), cosi' la voce non e' 'secca'."""
+    rng = np.random.default_rng(5)
+    n = int(0.18 * SR)
+    ir = rng.normal(0, 1, n) * np.exp(-np.arange(n) / (0.035 * SR))
+    ir[: int(0.008 * SR)] = 0
+    wet = np.convolve(x, ir)[: len(x)]
+    wet *= 0.07 * (np.abs(x).max() / (np.abs(wet).max() + 1e-9))
+    y = x + wet
+    return y / (np.abs(y).max() + 1e-9) * np.abs(x).max()
 
 
 def warm(x: np.ndarray) -> np.ndarray:
@@ -99,8 +115,12 @@ def say(text: str, speed: float | None = None, style: str = "svelta") -> np.ndar
         f = np.fft.rfftfreq(len(x), 1 / SR)
         x = np.fft.irfft(X * (1 + 0.26 * np.exp(-((f - 3000) / 1200) ** 2)), n=len(x))   # +2 dB a 3 kHz
     p = st.get("pitch", 1.0)
+    if st.get("drift"):                             # tono appena diverso per ogni frase (fisso: dipende dal testo)
+        p *= 1 + 0.015 * (int(hashlib.sha1(text.encode()).hexdigest()[:4], 16) / 65535 * 2 - 1)
     if p != 1.0:                                    # voce piu' alta (e appena piu' svelta)
         x = np.interp(np.arange(int(len(x) / p)) * p, np.arange(len(x)), x)
+    if st.get("room"):
+        x = room(x)
     return warm(x) if st["warm"] else x
 
 

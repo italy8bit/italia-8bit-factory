@@ -77,6 +77,10 @@ def year(t):
 
 
 def overlay(fr, t, i, an):
+    # asinello seduto in gondola: si vede solo sopra il bordo (tormentone), dondola con la barca
+    gx, gy = an["gondola"][:2]
+    by_ = int(an["gondola_bordo"][1])
+    S.put_sprite(fr, C.compose_quad(C.ASINELLO, 0, blanket=True), gx, gy, clip=(0, 0, S.W, by_), k=1.5)
     fx, fy = an["piedi"][:2]
     S.put_sprite(fr, lucia_sprite(t, i), fx, fy)
     S.sparkles(fr, t, fx, fy - 40, rate=9 if t >= T_SW1 else 5)

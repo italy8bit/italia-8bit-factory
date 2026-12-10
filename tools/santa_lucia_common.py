@@ -268,3 +268,28 @@ def rays(fr, cx, cy, u, n=12, r0=20, r1=70):
         a = k * 2 * math.pi / n + 0.1
         D.line(fr, cx + math.cos(a) * rr * 0.55, cy + math.sin(a) * rr * 0.55,
                cx + math.cos(a) * rr, cy + math.sin(a) * rr, D.GOLD_L if k % 2 else D.WHITE)
+
+
+def stills(path, shots, cols=4, label=""):
+    """Solo fotogrammi (niente video): shots = [(titolo, fr 360x640)] -> un foglio PNG per il proprietario."""
+    keys = [(t, f) for t, f in shots]
+    from engine.contact import contact_sheet as _cs
+    _cs(keys, path, cols=cols, title=label)
+    print(path)
+
+
+def still_frames(spec, times, overlay, frames=None):
+    """Fotogrammi singoli di un pezzo ai tempi dati (mondo 3D + grafica), senza fare il video."""
+    anch = web3d.anchors(spec, times) if spec else [{} for _ in times]
+    src = frames(times) if frames else web3d.frames(spec, times)
+    out = []
+    for t, a, fr in zip(times, anch, src):
+        fr = fr.copy()
+        G.W, G.H = W, H
+        NOW[0] = t
+        try:
+            overlay(fr, t, int(round(t * FPS)), a)
+        finally:
+            G.W, G.H = 270, 480
+        out.append((t, fr))
+    return out

@@ -34,7 +34,7 @@ LX, LZ = 3.2, 1.5
 PUNTI = {"sold1": [1.4, 0, 1.6], "sold2": [-0.1, 0, 1.7], "bue1": [-2.2, 0, 1.4], "bue2": [-4.5, 0, 1.6],
          "asino": [6.0, 0, -0.7]}
 WALL = {"x": 6.0, "z": 0.0, "w": 2.4}
-VOICE = [(0.45, T.battuta("leggende")[1], None, T.STILE), (6.05, T.battuta("occhi")[1], None, T.STILE)]
+VOICE = [(0.45, T.battuta("leggende")[1], None, T.STILE), (6.7, T.battuta("occhi")[1], None, T.STILE)]
 CARDS = [c.strip() for c in T.battuta("leggende")[2].split("|")] + [c.strip() for c in T.battuta("occhi")[2].split("|")]
 ROPE, ROPE_D = D.hx("#ca8c43"), D.hx("#7d580e")
 SKY_BLUE = D.hx("#8ad0f0")
@@ -221,10 +221,11 @@ def overlay(fr, t, i, an):
     # grafica
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("leggende", t), " 304")
     G.banner(fr, "SIRACUSA|*LA LEGGENDA*", 40, S.ramp(t, 0.3, 0.6))
-    S.card(fr, CARDS[0], S.ramp(t, 0.5, 0.7) * (1 - S.ramp(t, 2.8, 2.95)))
-    S.card(fr, CARDS[1], S.ramp(t, 2.95, 3.1) * (1 - S.ramp(t, 5.75, 5.9)))
-    S.card(fr, CARDS[2], S.ramp(t, 6.0, 6.15) * (1 - S.ramp(t, 8.0, 8.15)))
-    S.card(fr, CARDS[3], S.ramp(t, 8.15, 8.3))
+    S.card(fr, CARDS[0], S.ramp(t, 0.5, 0.7) * (1 - S.ramp(t, 2.3, 2.45)))        # 12/12: 3 cartelli per la leggenda
+    S.card(fr, CARDS[1], S.ramp(t, 2.45, 2.6) * (1 - S.ramp(t, 4.2, 4.35)))
+    S.card(fr, CARDS[2], S.ramp(t, 4.35, 4.5) * (1 - S.ramp(t, 6.55, 6.7)))
+    S.card(fr, CARDS[3], S.ramp(t, 6.7, 6.85) * (1 - S.ramp(t, 8.6, 8.75)))
+    S.card(fr, CARDS[4], S.ramp(t, 8.75, 8.9))
     G.signature(fr)
 
 

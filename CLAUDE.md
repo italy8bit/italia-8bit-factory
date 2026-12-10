@@ -212,6 +212,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   video senza ricodifica e rifa' l'audio intero (musica `song_santalucia` + effetti + voce + whoosh a ogni taglio)
   -> `output/santa_lucia/santa_lucia_60.mp4`. Mappa: `M.base_map(view, t)`, `view = (lon, lat, pixel per grado)`.
   Pezzi da rifare con calma col testo nuovo (decisione del proprietario: "dopo"): borgo e Venezia sono adattati.
+- CORREZIONI 12/12 (solo fotogrammi, `python3 -m tools.santa_lucia_fix_frames [pezzo]` -> `output/santa_lucia/fix_<pezzo>.png`;
+  `S.still_frames()` + `S.stills()` fanno fotogrammi singoli senza video): frase dei buoi con contesto ("Quando i Romani
+  vollero portarla via..."), 3 cartelli; Siracusa SENZA rewind (lampo di sole 0,3 s); mappa con coste smussate (Chaikin),
+  laghi, Po, Appennini, Elba, Africa; nuvole BASSE `cloudBand()` in pixel.js (quelle alte non si vedevano in 2D);
+  chicche: borgo (pupazzo di neve, slitta, lampione), collina (cipressi, fiori, staccionata, barca), foro (cipressi,
+  statua, rocchi, anfore), Palermo (cima, lampione), asinello in gondola a Venezia (ancore `gondola`, `gondola_bordo`).
+  Voce: nuovi stili `umana`/`umana2` (piu' intonazione, un filo di stanza, tono diverso per frase): prova
+  `output/santa_lucia/voce_prova_{chiara,umana,umana2}.m4a`. Da scegliere col proprietario, poi si rifa' il video.
 - `skyDome` accetta rampe con meno di 8 colori (ripete l'ultimo). Font SANS: aggiunto `=`.
 ## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
 - Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).

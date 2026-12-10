@@ -218,7 +218,9 @@ export async function create(spec, { THREE, W, H }) {
     },
     anchors() {
       const out = {};
-      for (const [k, p] of Object.entries({ piedi: [lx, ly, lz], testa: [lx, ly + 1.45, lz] })) {
+      const gp = gon.position;                    // 12/12: l'asinello in gondola (tormentone)
+      for (const [k, p] of Object.entries({ piedi: [lx, ly, lz], testa: [lx, ly + 1.45, lz],
+                                            gondola: [gp.x + 0.6, gp.y + 0.6, gp.z], gondola_bordo: [gp.x + 0.6, gp.y + 1.0, gp.z] })) {
         vtmp.set(...p).project(camera);
         out[k] = [(vtmp.x + 1) / 2 * W, (1 - vtmp.y) / 2 * H, 1];
       }

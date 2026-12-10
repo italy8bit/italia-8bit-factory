@@ -115,6 +115,27 @@ export async function create(spec, { THREE, W, H }) {
   const doorLight = new THREE.PointLight(0xffc070, 0, 8, 1.4); doorLight.position.set(ld.x, 1.6, FACADE + 1.3); scene.add(doorLight);
   const pk = spec.porta || [1e9, 1e9 + 1];
 
+  // ---- 12/12: chicche (meno vuoto): pupazzo di neve, slitta, lampione acceso
+  const snowman = new THREE.Group(); snowman.position.set(6.7, 0, 0.4); scene.add(snowman);
+  for (const [r, y] of [[0.75, 0.65], [0.55, 1.7], [0.38, 2.45]]) {
+    const b = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), snowMat); b.position.y = y; snowman.add(b);
+  }
+  const coal = color('#120a0e');
+  for (const [x, y] of [[-0.13, 2.55], [0.13, 2.55], [0, 1.85], [0, 1.6]]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.06), coal); c.position.set(x, y, y > 2 ? 0.36 : 0.53); snowman.add(c); }
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.35, 5), color('#f08a2c')); nose.rotation.x = Math.PI / 2; nose.position.set(0, 2.47, 0.5); snowman.add(nose);
+  const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.09, 4, 10), color('#d23424')); scarf.rotation.x = Math.PI / 2; scarf.position.y = 2.12; snowman.add(scarf);
+  const hatB = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 10), coal); hatB.position.y = 2.78; snowman.add(hatB);
+  const hatT = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.45, 10), coal); hatT.position.y = 3.0; snowman.add(hatT);
+  for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.06, 0.06), color('#4b2c0f')); a.position.set(s * 0.85, 1.85, 0); a.rotation.z = s * 0.5; snowman.add(a); }
+  const sled = new THREE.Group(); sled.position.set(-7.4, 0, -1.6); sled.rotation.y = 0.3; scene.add(sled);
+  for (const s of [-1, 1]) box(2.0, 0.1, 0.1, color('#86141a'), 0, 0.12, s * 0.4, sled);
+  for (let k = 0; k < 4; k++) box(0.35, 0.08, 1.0, color('#ae5835'), -0.7 + k * 0.45, 0.42, 0, sled);
+  for (const x of [-0.6, 0.6]) for (const s of [-1, 1]) box(0.08, 0.3, 0.08, color('#4b2c0f'), x, 0.27, s * 0.4, sled);
+  box(0.12, 4.2, 0.12, color('#2a1c20'), 5.1, 2.1, FACADE + 1.6);
+  box(0.55, 0.65, 0.55, basic('#fceb7d'), 5.1, 4.45, FACADE + 1.6);
+  box(0.75, 0.12, 0.75, color('#2a1c20'), 5.1, 4.82, FACADE + 1.6);
+  const lampL = new THREE.PointLight(0xffd090, 2.2, 7, 1.4); lampL.position.set(5.1, 4.0, FACADE + 2.2); scene.add(lampL);
+
   const winLight = new THREE.PointLight(0xffc070, 3, 9, 1.4); winLight.position.set(kw.x, 1.8, FACADE + 1.2); scene.add(winLight);
 
   // ---- festone di lucine colorate lungo le case
