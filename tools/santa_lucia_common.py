@@ -47,10 +47,42 @@ def scale_sprite(img, k):
     return img[ry][:, rx]
 
 
-def put_sprite(fr, sprite, fx, fy, clip=None, dy=0, k=K):
+# MONTAGGIO del video da 60 s (testo v6): pezzo -> durata. L'inizio di ogni pezzo nel video intero viene da qui.
+PIECES = [("borgo", 8.0), ("siracusa", 13.3), ("leggende", 11.0), ("sole", 5.5), ("palermo", 8.0),
+          ("viaggio", 5.0), ("venezia", 4.5), ("finale", 5.0)]
+TOTAL = sum(d for _, d in PIECES)
+
+
+def start(name):
+    out = 0.0
+    for n, d in PIECES:
+        if n == name:
+            return out
+        out += d
+    raise KeyError(name)
+
+
+def progress(name, t):
+    return (start(name) + t) / TOTAL
+
+
+NOW = [0.0]          # tempo del fotogramma in corso (lo aggiorna render): serve al "respiro" delle comparse
+
+
+def alive(fx, k):
+    """Comparse VIVE: ogni comparsa (scala diversa da Lucia) respira/dondola di 1 px, ognuna col suo ritmo."""
+    if k == K:
+        return 0
+    ph = (int(fx) * 37 % 100) / 100
+    return 1 if math.sin(2 * math.pi * (NOW[0] / 0.9 + ph)) > 0.2 else 0
+
+
+def put_sprite(fr, sprite, fx, fy, clip=None, dy=0, k=K, still=False):
     """Sprite (rgb, alpha) a scala k (2 = Lucia) con i piedi (riga FEET_ROW) nel punto (fx, fy).
     clip = (x0, y0, x1, y1): disegna solo dentro il rettangolo (es. il bambino dentro la finestra)."""
     img, a = sprite
+    if not still:
+        dy += alive(fx, k)
     big, ba = scale_sprite(img, k), scale_sprite(a, k)
     x0, y0 = int(round(fx)) - ba.shape[1] // 2, int(round(fy)) - int(round(FEET_ROW * k)) + dy
     cx0, cy0, cx1, cy1 = clip if clip else (0, 0, W, H)
@@ -169,6 +201,7 @@ def render(out, spec, dur, overlay, cues, nostab=(), frame_at=None, title="", co
         fr = fr.copy()
         t = times[i]
         G.W, G.H = W, H
+        NOW[0] = t
         try:
             overlay(fr, t, i, anch[i])
         finally:

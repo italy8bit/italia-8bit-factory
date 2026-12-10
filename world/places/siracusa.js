@@ -6,6 +6,7 @@
 import { skyDome, cloud, TEX, toon, hash, pixelTexture } from '../lib/pixel.js';
 import { mat, color, shadowy } from '../lib/kit.js';
 import { orbitTrack, applyOrbit } from '../lib/orbitcam.js';
+import { walker } from '../lib/people.js';
 
 const FACADE = -3.0;
 export const LOW = { x: 0.5, w: 5.2, h: 3.4, d: 5.0 };          // casetta bassa (tetto piatto, z da -3 a -8)
@@ -17,15 +18,15 @@ export async function create(spec, { THREE, W, H }) {
   const sunDir = new THREE.Vector3(-0.5, 0.6, 0.6).normalize();
   const sky = skyDome('azzurro', { sunDir, hor: 0.95, top: 0.5 });
   sky.userData.noNormals = true; scene.add(sky);
-  scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x9a7a5a, 1.15));
-  const sun = new THREE.DirectionalLight(0xfff0d0, 1.9);
+  scene.add(new THREE.HemisphereLight(0xdcefff, 0xc8a888, 1.75));     // ombre piu' chiare (11/12: troppo scure)
+  const sun = new THREE.DirectionalLight(0xfff0d0, 1.35);
   sun.position.set(-50, 70, 60); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 35, bottom: -35, near: 1, far: 300 });
   scene.add(sun);
 
   const box = (w, h, d, m, x, y, z, parent = scene) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); parent.add(o); return o; };
-  const stone = ['#f4e1cd', '#f9d180', '#ecac7e', '#f1d3b5', '#eaa65a', '#feebb9'];
+  const stone = ['#f4e1cd', '#f9d180', '#ecac7e', '#b4d4ea', '#eaa65a', '#fff6ec', '#f4bcae'];
   const dark = color('#2a1c20');
 
   // ---- piazza lastricata
@@ -38,6 +39,19 @@ export async function create(spec, { THREE, W, H }) {
   ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, 10); ground.receiveShadow = true; scene.add(ground);
   const field = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), color('#a0a83c'));
   field.rotation.x = -Math.PI / 2; field.position.set(0, -0.02, -170); scene.add(field);
+
+  // ---- COLORE (11/12): tende a strisce, drappi, buganvillee, panni stesi, bancarella di frutta, anfore
+  const stripes = (a, b) => pixelTexture(16, (x, y) => (Math.floor(x / 4) % 2 ? a : b));
+  const awnings = [toon({ map: stripes(['salsa', 0.55], ['bianco', 0.95]) }), toon({ map: stripes(['maiolica', 0.5], ['bianco', 0.95]) }),
+                   toon({ map: stripes(['oro', 0.55], ['bianco', 0.95]) }), toon({ map: stripes(['teal', 0.6], ['crema', 0.9]) })];
+  const drapes = ['#d23424', '#336ba3', '#f4c63c', '#26797d', '#c2489a'].map(c => color(c));
+  const bougM = [color('#c2489a'), color('#e46ab4'), color('#4c923e')];
+  const bougainvillea = (parent, x, y, z, n, seed) => {
+    for (let k = 0; k < n; k++) {
+      const b = new THREE.Mesh(new THREE.DodecahedronGeometry(0.35 + hash(k, seed, 2) * 0.25, 0), bougM[k % 3]);
+      b.position.set(x + (hash(k, seed, 3) - 0.5) * 1.6, y - k * 0.32, z); parent.add(b);
+    }
+  };
 
   // ---- case di pietra a due piani, tetto piatto con parapetto, balconi di ferro, persiane
   const house = (x, w, h, i) => {
@@ -61,7 +75,16 @@ export async function create(spec, { THREE, W, H }) {
         box(1.6, 0.12, 0.7, color('#d0af90'), wx, 3.55, 4.35, g);
         box(1.6, 0.6, 0.06, color('#2a1c20'), wx, 3.9, 4.68, g);
         if (hash(i, k, 5) > 0.5) box(0.4, 0.4, 0.4, color('#d23424'), wx + 0.5, 3.85, 4.35, g);   // vaso di gerani
+        if (hash(i, k, 8) > 0.45) box(1.1, 1.0, 0.05, drapes[(i + k) % drapes.length], wx, 3.2, 4.74, g);   // drappo colorato
       }
+      if (!(k === Math.floor(cols / 2) && i % 2 === 0) && hash(i, k, 9) > 0.35) {                 // tenda a strisce
+        const aw = box(1.9, 0.08, 1.1, awnings[(i + k) % awnings.length], wx, 2.62, 4.5, g); aw.rotation.x = 0.38;
+      }
+    }
+    if (i % 3 === 1) bougainvillea(g, w / 2 - 0.7, h - 0.2, 4.25, 9, i);                       // buganvillea sull'angolo
+    if (i % 4 === 2) {                                                                             // panni stesi
+      box(w * 0.8, 0.03, 0.03, color('#2a1c20'), 0, 5.9, 4.9, g);
+      for (let q = 0; q < 5; q++) box(0.5, 0.6 + hash(q, i, 4) * 0.3, 0.04, drapes[(q + i) % drapes.length], -w * 0.35 + q * w * 0.17, 5.55, 4.9, g);
     }
     return g;
   };
@@ -80,6 +103,18 @@ export async function create(spec, { THREE, W, H }) {
   box(0.9, 1.0, 0.12, dark, L.x + 1.3, 1.9, FACADE + 0.02);
   for (const s of [-1, 1]) box(0.45, 1.05, 0.12, color('#26797d'), L.x + 1.3 + s * 0.68, 1.9, FACADE + 0.05);
   box(0.5, 0.5, 0.5, color('#d23424'), L.x + 2.0, L.h + 0.47, FACADE - 0.6);                  // vaso sul tetto
+  const aw = box(1.7, 0.08, 0.9, awnings[1], L.x + 1.3, 2.62, FACADE + 0.4); aw.rotation.x = 0.4;   // tenda blu
+  bougainvillea(scene, L.x - L.w / 2 + 0.4, L.h + 0.1, FACADE + 0.15, 8, 77);                      // buganvillea
+  }
+  if (!foro) {                                                                                   // vasi di fiori lungo le case
+    const petals = [color('#d23424'), color('#e46ab4'), color('#f4dc3c'), color('#fff6ec')];
+    for (let k = 0; k < 14; k++) {
+      const x = -15 + k * 2.3 + hash(k, 1, 13) * 0.8;
+      if (Math.abs(x - L.x) < L.w / 2 + 0.3 || Math.abs(x - WALL.x) < 1.6) continue;
+      const v = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.2, 0.45, 7), color('#cc7c56')); v.position.set(x, 0.22, FACADE + 0.35); scene.add(v);
+      const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(0.33, 0), color('#4c923e')); leaves.position.set(x, 0.6, FACADE + 0.35); scene.add(leaves);
+      for (let q = 0; q < 3; q++) { const f = new THREE.Mesh(new THREE.DodecahedronGeometry(0.12, 0), petals[(k + q) % 4]); f.position.set(x + (q - 1) * 0.18, 0.78 + (q % 2) * 0.1, FACADE + 0.55); scene.add(f); }
+    }
   }
 
   // ---- rovine del tempio dorico (dietro la casetta, si vedono sopra il tetto)
@@ -112,12 +147,32 @@ export async function create(spec, { THREE, W, H }) {
   if (!foro) for (let i = 0; i < 5; i++) box(1.4, 0.7, 1.4, trav, -11 + i * 6 + hash(i, 1, 7) * 2, 0.35, tz + 6.5 + hash(i, 2, 7) * 2);  // rocchi a terra
 
   // ---- palme e agavi
-  const palm = (x, z, h) => {
+  const palm = (x, z, h) => {                       // palma folta: tronco curvo ad anelli, 14 fronde che ricadono, datteri
     const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
-    for (let k = 0; k < 6; k++) { const s = box(0.5 - k * 0.03, h / 6, 0.5 - k * 0.03, color(k % 2 ? '#7d580e' : '#ca8c43'), Math.sin(k * 0.5) * 0.3, h / 12 + k * h / 6, 0, g); }
-    for (let k = 0; k < 7; k++) {
-      const leaf = box(3.2, 0.12, 0.7, color(k % 2 ? '#4c923e' : '#367331'), 0, h, 0, g);
-      leaf.geometry.translate(1.6, 0, 0); leaf.rotation.y = k * 0.9; leaf.rotation.z = -0.45;
+    const n = 9, bend = 0.9;
+    let top = new THREE.Vector3();
+    for (let k = 0; k < n; k++) {
+      const u = k / n, r = 0.36 - u * 0.12;
+      const seg = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.9, r, h / n + 0.05, 7), color(k % 2 ? '#8e4a28' : '#ad6434'));
+      seg.position.set(bend * u * u, h * (k + 0.5) / n, 0); seg.rotation.z = -2 * bend * u / h * 2.2; g.add(seg);
+      top.set(bend, h, 0);
+    }
+    const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(0.45, 0), color('#2a5424')); crown.position.copy(top); g.add(crown);
+    const greens = [color('#4e9a34'), color('#2e7c30'), color('#7cba44')];
+    for (let k = 0; k < 14; k++) {
+      const fr = new THREE.Group(); fr.position.copy(top); fr.rotation.y = k * 2 * Math.PI / 14 + (k % 2) * 0.2; g.add(fr);
+      const lift = k % 2 ? 0.55 : 0.25, len = 2.6 + (k % 3) * 0.4;
+      let px = 0, py = 0, ang = lift;
+      for (let q = 0; q < 4; q++) {                  // 4 tratti sempre piu' inclinati verso il basso, sempre piu' stretti
+        const L = len / 4, w = 0.85 - q * 0.17;
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(L + 0.05, 0.06, w), greens[(k + q) % 3]);
+        leaf.position.set(px + Math.cos(ang) * L / 2, py + Math.sin(ang) * L / 2, 0); leaf.rotation.z = ang; fr.add(leaf);
+        px += Math.cos(ang) * L; py += Math.sin(ang) * L; ang -= 0.42;
+      }
+    }
+    for (let k = 0; k < 5; k++) {                                                       // grappolo di datteri
+      const d = new THREE.Mesh(new THREE.DodecahedronGeometry(0.13, 0), color('#d97a48'));
+      d.position.set(top.x + Math.cos(k) * 0.35, top.y - 0.45 - (k % 2) * 0.15, Math.sin(k) * 0.35); g.add(d);
     }
   };
   if (!foro) palm(-6.5, -1.6, 7.5); palm(10.5, -1.8, 8.5); palm(-15, -1.5, 7);
@@ -130,6 +185,27 @@ export async function create(spec, { THREE, W, H }) {
   const Wl = Object.assign({}, WALL, spec.wall || {});
   box(Wl.w, Wl.h, 0.5, color('#d0af90'), Wl.x, Wl.h / 2, Wl.z);
   box(Wl.w + 0.2, 0.15, 0.6, color('#f1d3b5'), Wl.x, Wl.h + 0.07, Wl.z);
+
+  const walkers = [];
+  if (!foro) {
+    const st = new THREE.Group(); st.position.set(-8.2, 0, -1.6); scene.add(st);              // bancarella di frutta
+    box(2.6, 0.9, 1.1, color('#8e4a28'), 0, 0.45, 0, st);
+    for (const sx of [-1.2, 1.2]) box(0.1, 2.3, 0.1, color('#4e2218'), sx, 1.15, -0.5, st);
+    const can = box(2.9, 0.08, 1.5, awnings[0], 0, 2.35, -0.1, st); can.rotation.x = 0.25;
+    const fruit = [color('#f05a34'), color('#f4dc3c'), color('#4c923e'), color('#d23424')];
+    for (let q = 0; q < 4; q++) {
+      box(0.55, 0.18, 0.7, color('#c98446'), -0.9 + q * 0.6, 0.98, 0.05, st);
+      for (let r = 0; r < 4; r++) { const f = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11, 0), fruit[q]); f.position.set(-1.05 + q * 0.6 + (r % 2) * 0.22, 1.12, -0.1 + Math.floor(r / 2) * 0.25); st.add(f); }
+    }
+    for (const [x, z, h] of [[-5.6, -2.2, 0.9], [-5.1, -2.4, 0.7], [8.4, -2.3, 0.95], [-12.4, -2.2, 0.8]]) {   // anfore
+      const a = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.32, h, 8), color('#cc7c56')); a.position.set(x, h / 2, z); scene.add(a);
+      const n = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 0.18, 8), color('#a85a3e')); n.position.set(x, h + 0.09, z); scene.add(n);
+    }
+    for (let k = 0; k < 4; k++) {                                                                   // passanti sullo sfondo
+      const w = walker(40 + k, 0.85); w.position.set(-14 + k * 8, 0, -2.4); w.rotation.y = k % 2 ? Math.PI / 2 : -Math.PI / 2;
+      scene.add(w); walkers.push([w, k % 2 ? 1 : -1, -14 + k * 8]);
+    }
+  }
 
   // ---- ombre dei personaggi
   const shMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ca8c43') });
@@ -160,6 +236,11 @@ export async function create(spec, { THREE, W, H }) {
     post: Object.assign({ fogColor: [0.75, 0.86, 0.95], fogNear: 90, fogFar: 500, fogSteps: 4, fogMax: 0.4,
                           sat: 1.2, ditherBias: 0.55, dither: 1.0 }, spec.post || {}),
     update(t) {
+      for (const [w, dir, x0] of walkers) {                     // camminano avanti e indietro (periodo 30 s: niente scatti)
+        const ph = ((t / 30 + (x0 + 14) / 32) % 1), u = ph < 0.5 ? ph * 2 : 2 - ph * 2;
+        w.position.x = -15 + 30 * u; w.rotation.y = (ph < 0.5 ? 1 : -1) * Math.PI / 2;
+        w.userData.animate(t * 1.6 + x0);
+      }
       lx = interp(t, 'x'); la = interp(t, 'a'); lz = interp(t, 'z');
       const onRoof = la > 0.5 && lz > FACADE - L.d && lz < FACADE + 0.1 && Math.abs(lx - L.x) < L.w / 2;
       const ground0 = onRoof ? L.h + 0.23 : 0.02;

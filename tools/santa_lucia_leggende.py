@@ -34,8 +34,8 @@ LX, LZ = 3.2, 1.5
 PUNTI = {"sold1": [1.4, 0, 1.6], "sold2": [-0.1, 0, 1.7], "bue1": [-2.2, 0, 1.4], "bue2": [-4.5, 0, 1.6],
          "asino": [6.0, 0, -0.7]}
 WALL = {"x": 6.0, "z": 0.0, "w": 2.4}
-VOICE = [(0.45, T.BATTUTE[3][1], None, T.STILE), (6.05, T.BATTUTE[4][1], None, T.STILE)]
-CARDS = [c.strip() for c in T.BATTUTE[3][2].split("|")] + [c.strip() for c in T.BATTUTE[4][2].split("|")]
+VOICE = [(0.45, T.battuta("leggende")[1], None, T.STILE), (6.05, T.battuta("occhi")[1], None, T.STILE)]
+CARDS = [c.strip() for c in T.battuta("leggende")[2].split("|")] + [c.strip() for c in T.battuta("occhi")[2].split("|")]
 ROPE, ROPE_D = D.hx("#ca8c43"), D.hx("#7d580e")
 SKY_BLUE = D.hx("#8ad0f0")
 
@@ -219,7 +219,7 @@ def overlay(fr, t, i, an):
     if T_POP - 0.05 <= t < T_POP + 0.45:
         S.puff(fr, t, T_POP - 0.05, lx, ly - 30, n=18, seed=3, spread=34, dur=0.45)
     # grafica
-    G.hud(fr, "SANTA LUCIA", D.GOLD, (18.5 + t) / 60.0, " 304")
+    G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("leggende", t), " 304")
     G.banner(fr, "SIRACUSA|*LA LEGGENDA*", 40, S.ramp(t, 0.3, 0.6))
     S.card(fr, CARDS[0], S.ramp(t, 0.5, 0.7) * (1 - S.ramp(t, 2.8, 2.95)))
     S.card(fr, CARDS[1], S.ramp(t, 2.95, 3.1) * (1 - S.ramp(t, 5.75, 5.9)))

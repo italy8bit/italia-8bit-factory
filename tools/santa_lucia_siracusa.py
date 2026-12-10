@@ -22,21 +22,21 @@ from engine.gfx import draw as D
 from tools import santa_lucia_common as S
 from tools import santa_lucia_testo as T
 
-DUR = 11.5
+DUR = 13.3
 T_REW = 0.8
 T_PEEK0, T_PEEK1, T_SIT = 1.0, 1.75, 2.25
-T_SW0, T_SW1, T_BACK0, T_BACK1 = 2.6, 2.95, 7.30, 7.65
-T_LUCE = 6.55
-T_DOWN0, T_DOWN1 = 7.7, 8.2
-T_COIN0, T_COIN1 = 8.3, 9.4
-T_ANGRY, T_POINT = 9.6, 10.4
+T_SW0, T_SW1, T_BACK0, T_BACK1 = 2.6, 2.95, 7.95, 8.30
+T_LUCE = 7.35
+T_DOWN0, T_DOWN1 = 8.35, 8.85
+T_COIN0, T_COIN1 = 8.95, 10.1
+T_ANGRY, T_POINT = 10.6, 11.9
 NPC_K = 1.5
 LOW_X, LOW_H, FACADE, BACK_Z = 0.5, 3.4, -3.0, -8.6
 ROOF = LOW_H + 0.22
 STREET_X = -1.2
 PUNTI = {"povero": [1.9, 0, 0.6], "povera": [3.0, 0, 0.3], "fidanzato": [-4.3, 0, 0.5], "asino": [5.4, 0, -2.2]}
-VOICE = [(0.85, T.BATTUTE[1][1], None, "racconto"), (7.4, T.BATTUTE[2][1], None, "racconto")]
-CARDS = [c.strip() for c in T.BATTUTE[1][2].split("|")] + [c.strip() for c in T.BATTUTE[2][2].split("|")]
+VOICE = [(0.85, T.battuta("siracusa")[1], None, T.STILE), (8.1, T.battuta("poveri")[1], None, T.STILE)]
+CARDS = [c.strip() for c in T.battuta("siracusa")[2].split("|")] + [c.strip() for c in T.battuta("poveri")[2].split("|")]
 
 
 def lucia_pos(t):
@@ -82,7 +82,7 @@ def lucia(t, i):
     if t < T_DOWN1:
         return C.compose(C.SANTA_LUCIA, dict(braccia=("lancio", "lancio"), faccia="felice"))
     arms = ("fianco", "lancio") if T_COIN0 <= t < T_COIN1 + 0.2 else ("fianco", "fianco")
-    return C.compose(C.SANTA_LUCIA, dict(braccia=arms, faccia="calma"), blink=10.8 <= t < 10.87)
+    return C.compose(C.SANTA_LUCIA, dict(braccia=arms, faccia="calma"), blink=12.3 <= t < 12.37)
 
 
 def poor(char, t, k):
@@ -136,12 +136,12 @@ def overlay(fr, t, i, an):
                 tx, ty = tgt[0], tgt[1] - 50
                 S.coin(fr, hx + (tx - hx) * u, hy + (ty - hy) * u - 40 * math.sin(math.pi * u))
     # grafica
-    G.hud(fr, "SANTA LUCIA", D.GOLD, (7.0 + t) / 60.0, counter(t))
+    G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("siracusa", t), counter(t))
     G.banner(fr, "SIRACUSA|*ANNO 304*", 40, S.ramp(t, T_REW, T_REW + 0.35))
     S.card(fr, CARDS[0], S.ramp(t, 1.0, 1.2) * (1 - S.ramp(t, 5.0, 5.15)))
     S.card(fr, CARDS[1], S.ramp(t, 5.15, 5.3) * (1 - S.ramp(t, T_BACK0, T_BACK0 + 0.15)))
-    S.card(fr, CARDS[2], S.ramp(t, 7.45, 7.6) * (1 - S.ramp(t, 9.25, 9.4)))
-    S.card(fr, CARDS[3], S.ramp(t, 9.4, 9.55))
+    S.card(fr, CARDS[2], S.ramp(t, 8.1, 8.25) * (1 - S.ramp(t, 10.4, 10.55)))
+    S.card(fr, CARDS[3], S.ramp(t, 10.55, 10.7))
     S.rewind(fr, t / T_REW if t < T_REW else 1.0)
     G.signature(fr)
 

@@ -73,7 +73,7 @@ BATTUTE_V4 = [
 ]
 
 # v5 (11/12): frasi complete e con piu' contesto (il proprietario: v4 troppo scarna, non si capiva)
-BATTUTE = [
+BATTUTE_V5 = [
     ('borgo',
      'Al Nord, a Bergamo, Brescia e Verona, i regali non li porta Babbo Natale: li porta Santa Lucia. Ma guai a spiarla: ti butta la cenere negli occhi!',
      'Regali? Li porta *Santa Lucia* | Se la spii: *cenere negli occhi*!'),
@@ -111,6 +111,46 @@ BATTUTE = [
      "Stanotte lascia carote e fieno per l'asinello, e vai a letto: Santa Lucia passa solo se dormi!",
      "*Carote* e *fieno* per l'asinello | e tutti *a letto*!"),
 ]
+
+
+# v6 (11/12, DECISO): 60 s, frasi chiare. Tolti Dante, Svezia e Costantinopoli (il proprietario: meglio togliere
+# che correre, la voce deve capirsi). 48 s di parlato con la voce `chiara`.
+BATTUTE = [
+    ('borgo',
+     'Al Nord, i regali non li porta Babbo Natale: li porta Santa Lucia. E guai a spiarla: ti butta la cenere negli occhi!',
+     'Regali? Li porta *Santa Lucia* | Se la spii: *cenere negli occhi*!'),
+    ('siracusa',
+     "Chi era? Una ragazza di Siracusa, vissuta nell'anno trecentoquattro. Il suo nome viene da lux: luce.",
+     'Siracusa, anno *304* | LUX = *luce*'),
+    ('poveri',
+     'Regalò la sua dote ai poveri. Il fidanzato, offeso, la denunciò ai Romani.',
+     'La dote ai *poveri* | Il fidanzato la *denuncia*'),
+    ('leggende',
+     'La leggenda dice che mille buoi non riuscirono a spostarla, e il fuoco non la bruciò.',
+     '*Mille buoi* non la spostano | Il *fuoco* non la brucia'),
+    ('occhi',
+     'Nei quadri ha due occhi su un piattino: è la protettrice della vista.',
+     'Due *occhi* sul piattino | Protettrice della *vista*'),
+    ('sole',
+     'La sua festa è il tredici dicembre: il giorno più corto che ci sia, dice il proverbio!',
+     '*13 dicembre* | Il giorno *più corto*'),
+    ('cuccia',
+     'In Sicilia si mangiano cuccìa e arancine, per ricordare la nave di grano che salvò Palermo dalla fame.',
+     '*Cuccìa* e *arancine* | La *nave del grano* | Palermo salva dalla *fame*'),
+    ('viaggio',
+     'Secoli dopo, i Veneziani rubano il suo corpo e lo portano a Venezia.',
+     '1204: i *Veneziani* | rubano il suo *corpo*!'),
+    ('venezia',
+     'Per questo la stazione di Venezia si chiama Santa Lucia!',
+     'Stazione *Venezia Santa Lucia*'),
+    ('finale',
+     "Stanotte lascia carote e fieno per l'asinello, e vai a letto: passa solo se dormi!",
+     "*Carote* e *fieno* per l'asinello | e tutti *a letto*!"),
+]
+
+
+def battuta(nome):
+    return next(b for b in BATTUTE if b[0] == nome)
 
 
 def voce():

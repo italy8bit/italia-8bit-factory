@@ -241,10 +241,10 @@ def tape_stop(buf: np.ndarray, t: float, dur: float = 0.6) -> None:
 # Mix finale
 # ---------------------------------------------------------------------------
 
-def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.2, voice=None) -> np.ndarray:
+def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.2, voice=None, song=None) -> np.ndarray:
     """cues: lista di (tempo, tipo). voice: traccia mono opzionale (voce narrante): la musica si abbassa
     sotto la voce (ducking) e la voce sta circa 8 dB sopra. Restituisce stereo float -1..1."""
-    mus = music(duration)
+    mus = music(duration) if song is None else np.array(song[:int(duration * SR)], dtype=float)   # song: brano proprio
     slow_spans = []
     for t, kind in cues:
         if kind == "tapestop":
@@ -312,11 +312,12 @@ def aac_peak(wav: Path) -> float:
     return 20 * math.log10(np.abs(d).max() + 1e-12)
 
 
-def mix_safe(duration: float, cues: list, path: Path, rms_db: float = -15.0, target_peak: float = -1.5, voice=None):
+def mix_safe(duration: float, cues: list, path: Path, rms_db: float = -15.0, target_peak: float = -1.5, voice=None,
+             song=None):
     """Mix + verifica del picco dopo l'AAC; se serve, abbassa il limitatore e rifà (max 4 volte)."""
     peak_db = -3.2
     for _ in range(4):
-        data = mix(duration, cues, rms_db, peak_db, voice)
+        data = mix(duration, cues, rms_db, peak_db, voice, song)
         write_wav(path, data)
         p = aac_peak(path)
         if p <= target_peak:

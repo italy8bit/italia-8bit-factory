@@ -1,15 +1,14 @@
-"""Santa Lucia, PEZZO 5: il porto di Palermo, la nave del grano, cuccia' e arancine (scena 7, 10 s).
+"""Santa Lucia, PEZZO 5: il porto di Palermo, cuccia' e arancine, la nave del grano (8 s, testo v6).
 
 python3 -m tools.santa_lucia_palermo  ->  output/santa_lucia/pezzo5_palermo.mp4 (+ _contact.png, _frame.png)
 
-Luogo: world/places/palermo.js. Regia (sulla frase v5: "niente pane e niente pasta... la nave di grano... cuccia'
-e arancine!"):
+Luogo: world/places/palermo.js (vela a strisce, bandierine, marinai, barchette colorate, cassette di agrumi).
+Regia sulla frase v6 "In Sicilia si mangiano cuccia' e arancine, per ricordare la nave di grano che salvo' Palermo":
   0,00-0,50  si schiarisce dal nero (alba dopo la notte del pezzo 4).
-  0,60-3,40  due poveri affamati con le ciotole vuote (pancia che brontola: "?"). La nave entra da destra.
-  3,60       la nave attracca: i poveri esultano.
-  3,90       Lucia SPUNTA DA UN SACCO DI GRANO (fontana di chicchi) e ci resta sopra in piedi.
-  4,40-4,75  switch 3D, tenuta eroe; 6,70-7,05 ritorno al 2D.
-  7,10-10,0  Lucia fa la giocoliera con tre arancine. L'asinello mangia la cuccia' dalla ciotola.
+  0,60       Lucia SPUNTA DA UN SACCO DI GRANO (fontana di chicchi); 1,0-3,4 giocoliera con tre arancine.
+             I poveri, affamati, guardano le arancine ("?"); l'asinello mangia la cuccia'.
+  2,20-4,50  arriva la nave del grano e attracca: i poveri esultano, le ciotole si riempiono.
+  5,00-5,35  switch 3D, tenuta eroe fino alla fine (il pezzo dopo entra dalla mappa). Gabbiani in cielo.
 """
 from __future__ import annotations
 
@@ -23,15 +22,15 @@ from engine.gfx import draw as D
 from tools import santa_lucia_common as S
 from tools import santa_lucia_testo as T
 
-DUR = 10.0
-T_FADE, T_SHIP0, T_DOCK, T_POP = 0.5, 0.8, 3.6, 3.9
-T_SW0, T_SW1, T_BACK0, T_BACK1 = 4.4, 4.75, 6.7, 7.05
-T_JUG = 7.1
+DUR = 8.0
+T_FADE, T_POP, T_SHIP0, T_DOCK = 0.5, 0.6, 2.2, 4.5
+T_SW0, T_SW1 = 5.0, 5.35
+T_JUG, T_JUG_END = 1.0, 3.4
 NPC_K = 1.5
 SACK_X, SACK_Z, SACK_H = -1.2, 0.2, 1.05
 PUNTI = {"povero": [1.6, 0, 1.2], "povera": [2.8, 0, 1.0], "asino": [-6.6, 0, 0.6]}
-VOICE = [(0.5, T.BATTUTE[6][1], None, T.STILE)]
-CARDS = [c.strip() for c in T.BATTUTE[6][2].split("|")]
+VOICE = [(0.5, T.battuta("cuccia")[1], None, T.STILE)]
+CARDS = [c.strip() for c in T.battuta("cuccia")[2].split("|")]
 ARANCINA, ARANCINA_L = D.hx("#e0a048"), D.hx("#f8dc98")
 
 
@@ -51,10 +50,8 @@ SPEC = {
     "camera": [
         dict(t=0.0, target=[-0.5, 4.6, 0], dist=75, pitch=3, yaw=0, mm=118),
         dict(t=T_SW0, target=[-0.3, 4.6, 0], dist=75, pitch=3, yaw=0, mm=124),
-        dict(t=T_SW1, target=[SACK_X - 0.3, 2.2, SACK_Z + 0.5], dist=23, pitch=10, yaw=25, mm=36),
-        dict(t=T_BACK0, target=[SACK_X - 0.3, 2.2, SACK_Z + 0.5], dist=22, pitch=9, yaw=17, mm=36),
-        dict(t=T_BACK1, target=[-0.5, 4.6, 0], dist=75, pitch=3, yaw=0, mm=120),
-        dict(t=DUR, target=[-0.8, 4.4, 0], dist=75, pitch=3, yaw=0, mm=128),
+        dict(t=T_SW1, target=[SACK_X + 0.6, 2.2, SACK_Z + 0.5], dist=23, pitch=10, yaw=-24, mm=36),
+        dict(t=DUR, target=[SACK_X + 0.8, 2.2, SACK_Z + 0.5], dist=21, pitch=9, yaw=-18, mm=36),
     ],
     "lucia": [dict(t=i / 60, x=SACK_X, a=lucia_a(i / 60), z=SACK_Z) for i in range(int(DUR * 60) + 1)],
     "nave": [dict(t=i / 30, x=ship_x(i / 30)) for i in range(int(DUR * 30) + 1)],
@@ -62,12 +59,13 @@ SPEC = {
 
 
 def lucia(t, i):
-    if t < T_JUG:
-        arms = ("su", "su") if t < T_POP + 0.8 or (T_SW1 <= t < T_BACK0 and (i // 8) % 2) else ("fianco", "su")
+    if not T_JUG <= t < T_JUG_END:
+        wave = t >= T_DOCK and (i // 8) % 2
+        arms = ("su", "su") if t < T_JUG or wave else ("fianco", "su")
         return C.compose(C.SANTA_LUCIA, dict(braccia=arms, faccia="felice"))
     up = (i // 7) % 2
     return C.compose(C.SANTA_LUCIA, dict(braccia=("lancio", "fianco") if up else ("fianco", "lancio"), faccia="furba"),
-                     blink=8.6 <= t < 8.67)
+                     blink=2.6 <= t < 2.67)
 
 
 def poor(char, t, k):
@@ -97,6 +95,20 @@ def juggle(fr, t, cx, cy):
         arancina(fr, x, y)
 
 
+def gulls(fr, t):
+    """Tre gabbiani a "v" che planano in cielo (ali su e giu')."""
+    for k in range(3):
+        x = (40 + k * 110 + t * (14 + 5 * k)) % (S.W + 40) - 20
+        y = 120 + k * 28 + 6 * math.sin(t * 1.3 + k)
+        up = int(t * 5 + k) % 2
+        for sd in (-1, 1):
+            for q in range(5):
+                yy = int(y - (q if up else q // 2) + (2 if not up and q > 2 else 0))
+                xx = int(x + sd * q)
+                if 0 <= xx < S.W and 0 <= yy < S.H:
+                    fr[yy, xx] = D.WHITE if q < 4 else D.INK
+
+
 def bowl(fr, x, y, full):
     D.rect(fr, x - 8, y - 5, x + 9, y + 1, D.INK)
     D.rect(fr, x - 7, y - 4, x + 8, y, D.hx("#cc7c56"))
@@ -122,17 +134,18 @@ def overlay(fr, t, i, an):
     inside = t < T_POP + 0.25
     if t >= T_POP - 0.05:
         x0, y0 = S.put_sprite(fr, lucia(t, i), lx, ly, clip=(0, 0, S.W, sy) if inside else None)
-        S.sparkles(fr, t, lx, ly - 40, rate=9 if T_SW1 <= t < T_BACK0 else 5)
+        S.sparkles(fr, t, lx, ly - 40, rate=9 if t >= T_SW1 else 5)
     if T_POP <= t < T_POP + 0.6:                                     # fontana di chicchi di grano
         S.puff(fr, t, T_POP, lx, sy - 6, n=22, seed=6, spread=36, dur=0.6, cols=("#f4dc3c", "#e0a048"), up=1.2)
-    if t >= T_JUG:
+    if T_JUG <= t < T_JUG_END:
         juggle(fr, t, lx, ly - 50)
+    gulls(fr, t)
     # grafica
-    G.hud(fr, "SANTA LUCIA", D.GOLD, (35.0 + t) / 60.0, "1646")
+    G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("palermo", t), "1646")
     G.banner(fr, "PALERMO|*ANNO 1646*", 40, S.ramp(t, 0.3, 0.6))
-    S.card(fr, CARDS[0], S.ramp(t, 0.6, 0.75) * (1 - S.ramp(t, 3.45, 3.6)))
-    S.card(fr, CARDS[1], S.ramp(t, 3.6, 3.75) * (1 - S.ramp(t, 6.85, 7.0)))
-    S.card(fr, CARDS[2], S.ramp(t, 7.0, 7.15))
+    S.card(fr, CARDS[0], S.ramp(t, 0.55, 0.7) * (1 - S.ramp(t, 2.85, 3.0)))
+    S.card(fr, CARDS[1], S.ramp(t, 3.0, 3.15) * (1 - S.ramp(t, 4.65, 4.8)))
+    S.card(fr, CARDS[2], S.ramp(t, 4.8, 4.95))
     G.signature(fr)
     if t < T_FADE:                                                   # alba: dal nero a dither
         m = S.BAY >= t / T_FADE
@@ -140,11 +153,11 @@ def overlay(fr, t, i, an):
 
 
 def main(out="output/santa_lucia/pezzo5_palermo.mp4"):
-    cues = [(0.0, "riser"), (T_SHIP0, "whoosh"), (T_DOCK, "boom"), (T_DOCK + 0.1, "ping"), (T_POP, "pop"),
-            (T_POP + 0.05, "burst"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst"), (T_BACK0, "whoosh")] + \
-           [(T_JUG + k * 0.3, "tick") for k in range(9)]
-    S.render(out, SPEC, DUR, overlay, cues, nostab=[(0, T_FADE), (T_SW0 - 0.05, T_SW1 + 0.1), (T_BACK0 - 0.05, T_BACK1 + 0.1)],
-             frame_at=8.0, title="Santa Lucia - pezzo 5: Palermo", voice=VOICE)
+    cues = [(0.0, "riser"), (T_POP, "pop"), (T_POP + 0.05, "burst"), (T_SHIP0, "whoosh"), (T_DOCK, "boom"),
+            (T_DOCK + 0.1, "ping"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst")] + \
+           [(T_JUG + k * 0.3, "tick") for k in range(8)]
+    S.render(out, SPEC, DUR, overlay, cues, nostab=[(0, T_FADE), (T_SW0 - 0.05, T_SW1 + 0.1)],
+             frame_at=2.5, title="Santa Lucia - pezzo 5: Palermo", voice=VOICE)
 
 
 if __name__ == "__main__":

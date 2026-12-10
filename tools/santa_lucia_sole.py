@@ -30,8 +30,8 @@ SUN_Y = [30, 22, 15.5, 10, 5.5, 2.0]
 T_PLOP, T_SW0, T_SW1 = 3.5, 3.9, 4.25
 NPC_K = 1.5
 LX, LA, LZ = 3.2, 3.4, -2.0
-VOICE = [(0.3, T.BATTUTE[5][1], None, T.STILE)]
-CARDS = [c.strip() for c in T.BATTUTE[5][2].split("|")]
+VOICE = [(0.3, T.battuta("sole")[1], None, T.STILE)]
+CARDS = [c.strip() for c in T.battuta("sole")[2].split("|")]
 ROPE, ROPE_D = D.hx("#ca8c43"), D.hx("#7d580e")
 
 
@@ -158,7 +158,7 @@ def overlay(fr, t, i, an):
         ox, oy = an["orizzonte"][:2]
         S.puff(fr, t, T_PLOP, ox, oy - 2, n=16, seed=12, spread=30, dur=0.55, cols=("#fff6ec", "#7cc8e0"), up=0.9)
     # grafica
-    G.hud(fr, "SANTA LUCIA", D.GOLD, (29.5 + t) / 60.0, "1312")
+    G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("sole", t), "1312")
     G.banner(fr, "SICILIA|*IL TRAMONTO*", 40, S.ramp(t, 0.2, 0.5))
     S.card(fr, CARDS[0], S.ramp(t, 0.35, 0.5) * (1 - S.ramp(t, 2.6, 2.75)))
     S.card(fr, CARDS[1], S.ramp(t, 2.75, 2.9))

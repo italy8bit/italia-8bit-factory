@@ -5,6 +5,7 @@
 import { skyDome, cloud, toon, hash, pixelTexture, smooth } from '../lib/pixel.js';
 import { color, shadowy } from '../lib/kit.js';
 import { orbitTrack, applyOrbit } from '../lib/orbitcam.js';
+import { walker } from '../lib/people.js';
 
 export const QUAY = { edge: -2.0, h: 1.3 };            // bordo della banchina (z) e altezza sul mare
 export const SACKS = { x: -2.6, z: -0.6 };              // mucchio di sacchi
@@ -15,8 +16,8 @@ export async function create(spec, { THREE, W, H }) {
   const camera = new THREE.PerspectiveCamera(30, W / H, 0.5, 1500);
   const sky = skyDome('azzurro', { sunDir: new THREE.Vector3(0, -1, 0), hor: 0.95, top: 0.45 });
   sky.userData.noNormals = true; scene.add(sky);
-  scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x8a6a5a, 1.15));
-  const sun = new THREE.DirectionalLight(0xfff0d0, 1.9);
+  scene.add(new THREE.HemisphereLight(0xdcefff, 0xc8a888, 1.75));     // ombre chiare
+  const sun = new THREE.DirectionalLight(0xfff0d0, 1.35);
   sun.position.set(-50, 70, 60); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 30, bottom: -30, near: 1, far: 300 });
@@ -68,13 +69,33 @@ export async function create(spec, { THREE, W, H }) {
   const bow = new THREE.Mesh(new THREE.ConeGeometry(1.6, 2.6, 4), color('#6e3420'));
   bow.rotation.z = -Math.PI / 2; bow.rotation.x = Math.PI / 4; bow.position.set(5.6, -QUAY.h + 0.75, 0); ship.add(bow);
   cyl(0.15, 0.18, 9, color('#4e2218'), 0.6, -QUAY.h + 6, 0, 6, ship);
-  const sail = box(4.6, 4.2, 0.5, color('#fff6ec'), 0.6, -QUAY.h + 6.4, 0.35, ship);
+  const sailT = pixelTexture(16, (x, y) => (Math.floor(x / 4) % 2 ? ['pomodoro', 0.45] : ['limone', 0.65]));
+  const sail = box(4.6, 4.2, 0.5, toon({ map: sailT }), 0.6, -QUAY.h + 6.4, 0.35, ship);
   sail.scale.z = 1.0;
   box(4.9, 0.18, 0.2, color('#4e2218'), 0.6, -QUAY.h + 8.6, 0.1, ship);
   box(4.9, 0.18, 0.2, color('#4e2218'), 0.6, -QUAY.h + 4.2, 0.1, ship);
   box(1.1, 0.7, 0.05, color('#d23424'), 1.2, -QUAY.h + 10.2, 0, ship);
   for (let k = 0; k < 4; k++) box(0.7, 0.55, 0.7, color('#e4c89c'), -1.5 + k * 0.9, -QUAY.h + 1.95, 0.6 - (k % 2) * 1.1, ship);  // sacchi a bordo
+  const sailors = [];
+  for (let k = 0; k < 2; k++) { const w = walker(60 + k, 0.8); w.position.set(-1.8 + k * 3.2, -QUAY.h + 1.7, 0.4); ship.add(w); sailors.push(w); }
+  const flagM = ['#d23424', '#f4dc3c', '#336ba3', '#fff6ec', '#4c923e'].map(c => color(c));
+  for (let k = 0; k < 9; k++) {                                                                  // bandierine dalla cima
+    const f = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.45, 3), flagM[k % 5]);
+    f.rotation.z = Math.PI; f.position.set(0.6 + (k + 1) * 0.52, -QUAY.h + 10.0 - (k + 1) * 0.72, 0); ship.add(f);
+  }
   ship.position.set(4, 0, -20);
+  const boatC = [['#336ba3', '#f4dc3c'], ['#d23424', '#fff6ec'], ['#26797d', '#f05a34']];
+  for (let k = 0; k < 3; k++) {                                                                  // barchette colorate ormeggiate
+    const b = new THREE.Group(); b.position.set(-12 + k * 3.4, -QUAY.h + 0.25, QUAY.edge - 1.6 - (k % 2) * 0.8); scene.add(b);
+    box(2.6, 0.5, 1.0, color(boatC[k][0]), 0, 0, 0, b); box(2.7, 0.14, 1.06, color(boatC[k][1]), 0, 0.3, 0, b);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.8, 4), color(boatC[k][0])); tip.rotation.z = -Math.PI / 2; tip.position.set(1.65, 0.05, 0); b.add(tip);
+  }
+  const fruitM = [color('#f05a34'), color('#f4dc3c')];
+  for (let k = 0; k < 3; k++) {                                                                  // cassette di arance e limoni
+    const x = 2.2 + k * 0.9;
+    box(0.8, 0.35, 0.6, color('#c98446'), x, 0.18, -1.1, scene);
+    for (let r = 0; r < 6; r++) { const f = new THREE.Mesh(new THREE.DodecahedronGeometry(0.12, 0), fruitM[(k + (r > 2 ? 1 : 0)) % 2]); f.position.set(x - 0.25 + (r % 3) * 0.25, 0.42, -1.25 + Math.floor(r / 3) * 0.28); scene.add(f); }
+  }
 
   // ---- mucchio di sacchi di grano sulla banchina (+ il sacco di Lucia, + una ciotola di cuccia')
   const sackM = color('#e4c89c'), sackM2 = color('#ccaa7e');
@@ -123,6 +144,7 @@ export async function create(spec, { THREE, W, H }) {
       const nx = keys(spec.nave, t, 'x');
       ship.position.x = nx; ship.position.y = 0.7 + 0.12 * Math.sin(t * 2 * Math.PI / 2.5);
       ship.rotation.z = 0.025 * Math.sin(t * 2 * Math.PI / 3);
+      sailors.forEach((w, k) => { w.userData.animate(0.25 * Math.sin(t * 3 + k)); });
       lShadow.position.set(lx, 0.02, lz); lShadow.visible = la < 0.5 && lz > 0.6;
       applyOrbit(camera, track(t));
     },

@@ -193,6 +193,14 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - TESTO v5 + voce `chiara` (11/12): frasi complete con contesto (v4 troppo scarna). Voce `chiara` = piu' lenta, niente
   filtro caldo (la `allegra` sembrava raffreddata e si mangiava le parole). Parlato 76,5 s: col montaggio circa 85 s.
   Ascolto: `python3 -m tools.santa_lucia_testo_prova` -> `output/santa_lucia/testo_v5_chiara.m4a`.
+- DECISO (11/12): TESTO v6 = 60 s, 10 battute (tolti Dante, Svezia, Costantinopoli), 48 s di parlato con voce `chiara`.
+  `T.battuta(nome)` per prendere una battuta. Montaggio in `S.PIECES` (pezzo, durata), `S.start()`, `S.progress()`.
+- Comparse VIVE: `put_sprite` fa "respirare" di 1 px ogni sprite con scala diversa da Lucia (`S.alive`, `S.NOW`).
+- Siracusa piu' colorata (tende a strisce, drappi, buganvillee, panni stesi, vasi di fiori, bancarella di frutta,
+  anfore, passanti `walker`), palme folte con fronde che ricadono, OMBRE CHIARE (emisfero 1,75, sole 1,35).
+  Palermo: vela a strisce rosse e gialle, bandierine, marinai, barchette colorate, cassette di agrumi, gabbiani.
+- MUSICA originale `engine/audio/song_santalucia.py` (60 s, sol maggiore, campanelle, glockenspiel, carillon; sezioni
+  allineate ai pezzi; loop). `synth.mix(..., song=)` usa un brano proprio. Ascolto: `output/santa_lucia/musica_santalucia.m4a`.
 - Voce: il testo v4 va bene; la voce NO (11/12: troppo veloce, scandisce male). Da rifare prima del montaggio.
   Da riscrivere anche la frase degli occhi ("protegge la vista" non si capisce).
 - `skyDome` accetta rampe con meno di 8 colori (ripete l'ultimo). Font SANS: aggiunto `=`.

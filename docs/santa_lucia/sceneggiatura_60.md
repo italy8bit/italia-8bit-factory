@@ -64,3 +64,7 @@ nuova (es. "Santa Lucia, parte 2: il corpo rubato!"). Si decide dopo aver visto 
 - FATTO (11/12): testo v5 (frasi complete) e voce `chiara`; durata parlata 76,5 s -> decidere: video ~85 s o 2 video.
 - FATTO (11/12): pezzo 5 Palermo (scena 7).
 - Prossimo pezzo: 6 mappa del viaggio (scena 8).
+- IDEA del proprietario (11/12): all'inizio, sulla frase "Al Nord, i regali non li porta Babbo Natale...", MAPPA
+  dell'Italia dall'alto con le citta' dove passa Santa Lucia (Bergamo, Brescia, Verona, Mantova, Cremona, Lodi,
+  Udine...): Lucia salta da un punto all'altro (o solo X sulle citta'). Non aggiunge tempo: stessa frase della voce.
+  La stessa mappa serve per il viaggio Siracusa -> Venezia.
