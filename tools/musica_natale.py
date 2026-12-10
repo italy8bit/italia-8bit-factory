@@ -61,7 +61,8 @@ def _sleigh(seed):
     return n * np.exp(-t * 45) * (1 + 0.6 * np.sin(2 * np.pi * 31 * t))
 
 
-def musica(duration: float = 60.0) -> np.ndarray:
+def musica(duration: float = 60.0, parte: str = "tutto") -> np.ndarray:
+    """parte: "tutto", "ritmo" (basso + cassa: non si abbassa sotto la voce) o "melodia" (accordi, sonagli, melodia)."""
     tail = 3.0
     n = int((duration + tail) * SR)
     buf = np.zeros((n, 2))
@@ -71,17 +72,24 @@ def musica(duration: float = 60.0) -> np.ndarray:
         ch = ACCORDI[b % len(ACCORDI)]
         halves = ch if isinstance(ch[0], tuple) else (ch, ch)
         lead_g = 0.15 if b < 26 else 0.15 * (0.55 if b < 29 else 0.45)
+        rit, mel = parte in ("tutto", "ritmo"), parte in ("tutto", "melodia")
         for k in range(4):                                   # basso um-pa + cassa morbida + accordi in levare
             root, tones = halves[k // 2]
             tb = t0 + k * BEAT
             f = S.note(root) * (1.5 if k % 2 else 1.0)
             bs = 0.8 * S.triangle(f, BEAT * 0.8) + 0.2 * S.square(f, BEAT * 0.8, 0.5)
-            S.add(buf, bs * S.env(len(bs), 0.003, 0.1, 0.5, 0.05), tb, 0.42)
+            if rit:
+                S.add(buf, bs * S.env(len(bs), 0.003, 0.1, 0.5, 0.05), tb, 0.42)
             kk = S.sine(np.linspace(120, 45, int(0.14 * SR)), 0.14)          # cassa morbida su ogni battito (120 BPM)
-            S.add(buf, kk * S.env(len(kk), 0.001, 0.12, 0.0, 0.01), tb, 0.6)
+            if rit:
+                S.add(buf, kk * S.env(len(kk), 0.001, 0.12, 0.0, 0.01), tb, 0.6)
+            if not mel:
+                continue
             for i, nt in enumerate(tones):
                 a = S.triangle(S.note(nt), BEAT * 0.4)
                 S.add(buf, a * S.env(len(a), 0.004, 0.08, 0.35, 0.05), tb + BEAT / 2, 0.06, -0.3 + 0.3 * i)
+        if not mel:
+            continue
         for k in range(8):                                   # sonagli sugli ottavi (accento sul battito)
             S.add(buf, _sleigh(b * 8 + k), t0 + k * BEAT / 2, 0.22 if k % 2 == 0 else 0.13, 0.4)
         for bt, d, nt in MELODIA[b % len(MELODIA)]:          # melodia: quadra 25% + campanello un'ottava sopra

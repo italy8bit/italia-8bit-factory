@@ -264,6 +264,21 @@ def render_shot(s):
     return s["id"], time.time() - t_start
 
 
+def _shift_or(m, r, op):
+    out = m.copy()
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            sh = np.roll(np.roll(m, dy, 0), dx, 1)
+            out = (out | sh) if op == "or" else (out & sh)
+    return out
+
+
+def chiudi(m, r=4):
+    """Chiusura morfologica della maschera di primo piano: riempie i buchi dove la tovaglia ha lo stesso colore di
+    ciò che c'è dietro (lì la differenza non si vede e Alex "bucava" la tovaglia con segni bianchi e blu)."""
+    return _shift_or(_shift_or(m, r, "or"), r, "and") | m
+
+
 def need_fg(s):
     return (s["place"] == "cucina" and s.get("alex")) or s.get("behind")
 
@@ -288,12 +303,17 @@ def palette():
 
 
 # ------------------------------------------------------------------ voce, bocca, sottotitoli
+VOCE_RMS = 0.12                               # livello di ogni battuta prima del mix (la voce clonata esce bassa e irregolare)
+MIXV = {"music": 0.8, "fx": 0.45, "voice": 2.6, "duck": 0.08, "style": "classic", "duck_merge": 0.6, "duck_fade": 0.12,
+        "kick": 0}                            # duck 0.25: melodia, accordi e sonagli scendono di 12 dB sotto la voce
+RITMO = 0.85                                   # basso e cassa più presenti (il ritmo si sente anche sotto la voce)
 TEMPO = 1.15                                  # la voce clonata parla lenta: +15% di velocità (stessa altezza)
+                                              # + passa-alto 150 Hz: i bassi della voce coprivano la cassa del 120 BPM
 
 
 def carica_voce(path):
     import subprocess
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-af", f"atempo={TEMPO}", "-f", "f32le", "-ac", "2",
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-af", f"atempo={TEMPO},highpass=f=180:poles=2,highpass=f=180:poles=2", "-f", "f32le", "-ac", "2",
                           "-ar", str(S.SR), "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
 
@@ -307,6 +327,8 @@ def battute():
         a = carica_voce(VOCE / f"{b['id']}.wav")
         nz = np.nonzero(np.abs(a).max(1) > 0.01)[0]
         a = a[nz[0]:nz[-1] + 1] if len(nz) else a[:1]
+        att = np.abs(a).max(1) > 0.02                              # stesso volume per tutte le battute (parte parlata)
+        a = a * (VOCE_RMS / (np.sqrt((a[att] ** 2).mean()) + 1e-9))
         t0 = max(float(b["t"]), prev_end + 0.12)
         out.append(dict(b, t0=t0, t1=t0 + len(a) / S.SR, audio=a))
         prev_end = t0 + len(a) / S.SR
@@ -419,7 +441,7 @@ def compose_shot(args):
             pure = fr.copy()
             fr, _ = SB.alex(fr, s["cam"](u), al["piedi"], al["vista"], sp, espressione(expr, i),
                             braccia, talk, "giorno" if s["place"] == "cucina" else "notte",
-                            None if fg is None else np.array(fg[k]), f=i, fgsrc=pure)
+                            None if fg is None else chiudi(np.array(fg[k])), f=i, fgsrc=pure)
         out.append(fr)
     return s["id"], np.stack(out)
 
@@ -477,11 +499,13 @@ SFX = ([(i * 0.5, "tick") for i in range(10)] + [(6.9, "whoosh"), (8.9, "whoosh"
 
 def audio(bs, path):
     from tools.musica_natale import musica
-    S.music = lambda d, seed=8: musica(d)                  # la musica di questo video (Natale) al posto di quella base
-    S.MIX.update({"music": 0.8, "fx": 0.6, "voice": 1.25, "duck": 0.4, "style": "classic", "duck_merge": 0.6, "duck_fade": 0.12, "kick": 0.7})   # cassa fuori dal ducking: il 120 BPM resta sotto la voce
-    voice = voce_traccia(bs)
+    # la musica di questo video (Natale) al posto di quella base. Sotto la voce si abbassano solo melodia, accordi e
+    # sonagli; basso e cassa restano uguali (il 120 BPM si sente sempre e la voce resta chiara)
+    S.music = lambda d, seed=8: musica(d, "melodia")
+    S.MIX.update(MIXV)
+    voice = voce_traccia(bs) + musica(DUR, "ritmo") * (RITMO * MIXV["music"] / MIXV["voice"])
     duck = [(b["t0"], b["t1"]) for b in bs]
-    data, p = S.mix_safe(DUR, SFX, path, rms_db=-16.0, voice=voice, duck=duck)
+    data, p = S.mix_safe(DUR, SFX, path, rms_db=-16.8, voice=voice, duck=duck)
     return p
 
 
