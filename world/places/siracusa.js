@@ -1,6 +1,7 @@
 // SIRACUSA di giorno, anno 304 (video Santa Lucia): piazzetta con case di pietra chiara a tetto piatto,
 // una casetta bassa al centro (Lucia salta fuori da dietro e si siede sul tetto), dietro le rovine di un tempio
 // dorico, palme e agavi, un muretto (l'asinello sbircia da dietro). Cielo azzurro, sole forte.
+// spec.foro = true: niente case, il tempio INTERO piu' vicino (piazza del processo, pezzo 3); spec.wall sposta il muretto.
 // I personaggi sono sprite disegnati dal Python: spec.lucia = [{t, x, a, z}], spec.punti = {nome: [x, y, z]}.
 import { skyDome, cloud, TEX, toon, hash, pixelTexture } from '../lib/pixel.js';
 import { mat, color, shadowy } from '../lib/kit.js';
@@ -65,31 +66,50 @@ export async function create(spec, { THREE, W, H }) {
     return g;
   };
   const lowL = LOW.x - LOW.w / 2, lowR = LOW.x + LOW.w / 2;
+  const foro = !!spec.foro;
   let xl = lowL, xr = lowR;
-  for (let i = 0; i < 7; i++) { const w = 6 + hash(i, 1, 4) * 3; house(xl - w / 2, w, 6.2 + hash(i, 2, 4) * 1.6, i); xl -= w; }
-  for (let i = 7; i < 14; i++) { const w = 6 + hash(i, 1, 4) * 3; house(xr + w / 2, w, 6.2 + hash(i, 2, 4) * 1.6, i); xr += w; }
+  if (!foro) for (let i = 0; i < 7; i++) { const w = 6 + hash(i, 1, 4) * 3; house(xl - w / 2, w, 6.2 + hash(i, 2, 4) * 1.6, i); xl -= w; }
+  if (!foro) for (let i = 7; i < 14; i++) { const w = 6 + hash(i, 1, 4) * 3; house(xr + w / 2, w, 6.2 + hash(i, 2, 4) * 1.6, i); xr += w; }
 
   // ---- casetta bassa al centro (tetto piatto senza parapetto: Lucia si siede sul bordo)
   const L = LOW;
+  if (!foro) {
   box(L.w, L.h, L.d, color('#feebb9'), L.x, L.h / 2, FACADE - L.d / 2);
   box(L.w + 0.3, 0.22, L.d + 0.3, color('#d0af90'), L.x, L.h + 0.11, FACADE - L.d / 2);
   box(1.2, 2.2, 0.15, color('#7d580e'), L.x - 1.2, 1.1, FACADE + 0.02);
   box(0.9, 1.0, 0.12, dark, L.x + 1.3, 1.9, FACADE + 0.02);
   for (const s of [-1, 1]) box(0.45, 1.05, 0.12, color('#26797d'), L.x + 1.3 + s * 0.68, 1.9, FACADE + 0.05);
   box(0.5, 0.5, 0.5, color('#d23424'), L.x + 2.0, L.h + 0.47, FACADE - 0.6);                  // vaso sul tetto
+  }
 
   // ---- rovine del tempio dorico (dietro la casetta, si vedono sopra il tetto)
-  const tz = -24, trav = color('#f1d3b5');
+  const tz = foro ? -13 : -24, trav = color('#f1d3b5');
   box(26, 1.2, 9, trav, 1, 0.6, tz);
   box(24, 0.6, 7.6, trav, 1, 1.5, tz);
-  const hs = [7.5, 7.5, 5.2, 7.5, 3.0, 7.5, 6.0];
+  const hs = foro ? [7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5] : [7.5, 7.5, 5.2, 7.5, 3.0, 7.5, 6.0];
   for (let i = 0; i < 7; i++) {
     const x = -9.5 + i * 3.5, h = hs[i];
     const c = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.25, h, 12), trav); c.position.set(x, 1.8 + h / 2, tz + 2.5); scene.add(c);
     if (h > 7) box(2.3, 0.5, 2.3, trav, x, 1.8 + h + 0.25, tz + 2.5);
   }
-  box(10.5, 1.1, 2.4, trav, -6, 1.8 + 7.5 + 1.05, tz + 2.5);                                 // pezzo di architrave
-  for (let i = 0; i < 5; i++) box(1.4, 0.7, 1.4, trav, -11 + i * 6 + hash(i, 1, 7) * 2, 0.35, tz + 6.5 + hash(i, 2, 7) * 2);  // rocchi a terra
+  if (foro) {                                                                                 // tempio intero: architrave, fregio, frontone
+    const top = 1.8 + 7.5 + 0.5;
+    box(23.5, 1.1, 2.6, trav, 1, top + 0.55, tz + 2.5);
+    box(23.5, 0.9, 2.4, color('#ecac7e'), 1, top + 1.55, tz + 2.5);
+    for (let i = 0; i < 12; i++) box(0.9, 0.7, 0.1, color('#d0af90'), -9.6 + i * 1.92, top + 1.55, tz + 3.72);   // triglifi
+    box(24.5, 0.35, 3.0, color('#d0af90'), 1, top + 2.15, tz + 2.5);
+    const pg = new THREE.BufferGeometry();
+    const yb = top + 2.33, yt = yb + 3.2, zf = tz + 3.9, zb = tz - 3.5;
+    pg.setAttribute('position', new THREE.Float32BufferAttribute([
+      -11.25, yb, zf, 13.25, yb, zf, 1, yt, zf,   -11.25, yb, zb, 1, yt, zb, 13.25, yb, zb,
+      -11.25, yb, zf, 1, yt, zf, 1, yt, zb,   -11.25, yb, zf, 1, yt, zb, -11.25, yb, zb,
+      13.25, yb, zf, 13.25, yb, zb, 1, yt, zb,   13.25, yb, zf, 1, yt, zb, 1, yt, zf], 3));
+    pg.computeVertexNormals();
+    scene.add(new THREE.Mesh(pg, trav));
+    box(9, 6, 8, color('#7d580e'), 1, 5.6, tz - 1.5);                                         // cella in ombra dietro le colonne
+    for (let i = 0; i < 3; i++) { const h = 0.9 - i * 0.3; box(26 + (i + 1) * 1.5, h, 1.0, trav, 1, h / 2, tz + 5.0 + i * 1.0); }   // gradini
+  } else box(10.5, 1.1, 2.4, trav, -6, 1.8 + 7.5 + 1.05, tz + 2.5);                           // pezzo di architrave
+  if (!foro) for (let i = 0; i < 5; i++) box(1.4, 0.7, 1.4, trav, -11 + i * 6 + hash(i, 1, 7) * 2, 0.35, tz + 6.5 + hash(i, 2, 7) * 2);  // rocchi a terra
 
   // ---- palme e agavi
   const palm = (x, z, h) => {
@@ -100,14 +120,14 @@ export async function create(spec, { THREE, W, H }) {
       leaf.geometry.translate(1.6, 0, 0); leaf.rotation.y = k * 0.9; leaf.rotation.z = -0.45;
     }
   };
-  palm(-6.5, -1.6, 7.5); palm(10.5, -1.8, 8.5); palm(-15, -1.5, 7);
-  for (const [x, z] of [[-4.2, -2.3], [3.6, -2.2], [-11, -2.1]]) {
+  if (!foro) palm(-6.5, -1.6, 7.5); palm(10.5, -1.8, 8.5); palm(-15, -1.5, 7);
+  for (const [x, z] of (foro ? [[-11, -2.1]] : [[-4.2, -2.3], [3.6, -2.2], [-11, -2.1]])) {
     const ag = new THREE.Group(); ag.position.set(x, 0, z); scene.add(ag);
     for (let k = 0; k < 6; k++) { const l = box(0.18, 1.2, 0.4, color('#76c1ae'), 0, 0.5, 0, ag); l.rotation.z = (k - 2.5) * 0.3; l.rotation.y = k; }
   }
 
   // ---- muretto (l'asinello sbircia da dietro) e gradini
-  const Wl = WALL;
+  const Wl = Object.assign({}, WALL, spec.wall || {});
   box(Wl.w, Wl.h, 0.5, color('#d0af90'), Wl.x, Wl.h / 2, Wl.z);
   box(Wl.w + 0.2, 0.15, 0.6, color('#f1d3b5'), Wl.x, Wl.h + 0.07, Wl.z);
 
@@ -153,8 +173,8 @@ export async function create(spec, { THREE, W, H }) {
       const out = {};
       const pts = Object.assign({ piedi: [lx, la, lz], terra: [lx, 0, lz],
                                   tetto_dietro: [lx, L.h + 0.22, FACADE - L.d], tetto: [lx, L.h + 0.22, FACADE],
-                                  muretto: [WALL.x, WALL.h + 0.14, WALL.z],
-                                  muretto_sx: [WALL.x - WALL.w / 2, WALL.h, WALL.z], muretto_dx: [WALL.x + WALL.w / 2, WALL.h, WALL.z] }, punti);
+                                  muretto: [Wl.x, Wl.h + 0.14, Wl.z],
+                                  muretto_sx: [Wl.x - Wl.w / 2, Wl.h, Wl.z], muretto_dx: [Wl.x + Wl.w / 2, Wl.h, Wl.z] }, punti);
       for (const [k, p] of Object.entries(pts)) {
         vtmp.set(...p).project(camera);
         out[k] = [(vtmp.x + 1) / 2 * W, (1 - vtmp.y) / 2 * H, 1];

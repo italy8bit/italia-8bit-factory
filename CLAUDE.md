@@ -179,6 +179,11 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   e si siede sul tetto, switch 3D, raggi su "luce", monete ai poveri, fidanzato arrabbiato. Voce provvisoria (stile C).
 - Testo v4 (11/12, 158 parole) in `tools/santa_lucia_testo.py`, voce `allegra` (`T.STILE`): ascolto completo
   `python3 -m tools.santa_lucia_testo_prova` -> `output/santa_lucia/testo_v4_allegra.m4a` (circa 57 s con le pause).
+- Pezzo 3 leggende+occhi (11 s, globale 18,5-29,5): `python3 -m tools.santa_lucia_leggende` -> `output/santa_lucia/pezzo3_leggende.mp4`.
+  `siracusa.js` con `spec.foro` (niente case, tempio dorico INTERO a z -13 con frontone e gradini) e `spec.wall`.
+  Lucia compare in uno sbuffo, corda con soldati e buoi che si spezza (tutti a gambe all'aria), fuoco a pixel
+  (`flame`, `fire_ring`), nuvoletta con gli occhioni del piattino che guardano e fanno l'occhiolino.
+- Voce: il testo v4 va bene; la voce NO (11/12: troppo veloce, scandisce male). Da rifare prima del montaggio.
 - `skyDome` accetta rampe con meno di 8 colori (ripete l'ultimo). Font SANS: aggiunto `=`.
 ## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
 - Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).
