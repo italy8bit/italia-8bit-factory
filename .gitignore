@@ -4,3 +4,4 @@ output/*.mp4
 output/*.wav
 output/tmp/
 reference/*.mp4
+audio/voices/

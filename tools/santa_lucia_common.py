@@ -39,13 +39,20 @@ def ease_out(u):
     return 1 - (1 - u) ** 3
 
 
-def put_sprite(fr, sprite, fx, fy, clip=None, dy=0):
-    """Sprite (rgb, alpha) a 2x con i piedi (riga FEET_ROW) nel punto (fx, fy).
+def scale_sprite(img, k):
+    """Ingrandimento nearest: k intero (2 = Lucia) o 1,5 (comparse: piu' piccole di Lucia)."""
+    h, w = img.shape[:2]
+    ry = (np.arange(int(round(h * k))) / k).astype(int)
+    rx = (np.arange(int(round(w * k))) / k).astype(int)
+    return img[ry][:, rx]
+
+
+def put_sprite(fr, sprite, fx, fy, clip=None, dy=0, k=K):
+    """Sprite (rgb, alpha) a scala k (2 = Lucia) con i piedi (riga FEET_ROW) nel punto (fx, fy).
     clip = (x0, y0, x1, y1): disegna solo dentro il rettangolo (es. il bambino dentro la finestra)."""
     img, a = sprite
-    big = np.repeat(np.repeat(img, K, 0), K, 1)
-    ba = np.repeat(np.repeat(a, K, 0), K, 1)
-    x0, y0 = int(round(fx)) - C.W * K // 2, int(round(fy)) - FEET_ROW * K + dy
+    big, ba = scale_sprite(img, k), scale_sprite(a, k)
+    x0, y0 = int(round(fx)) - ba.shape[1] // 2, int(round(fy)) - int(round(FEET_ROW * k)) + dy
     cx0, cy0, cx1, cy1 = clip if clip else (0, 0, W, H)
     cx0, cy0, cx1, cy1 = max(cx0, 0), max(cy0, 0), min(cx1, W), min(cy1, H)
     sx0, sy0 = max(x0, cx0), max(y0, cy0)
@@ -139,14 +146,18 @@ def glyph(fr, ch, cx, cy, color, scale=2):
     D.text(fr, cx, cy, ch, color, font="serif", scale=scale, align="center")
 
 
-def render(out, spec, dur, overlay, cues, nostab=(), frame_at=None, title="", contact_every=9):
+def render(out, spec, dur, overlay, cues, nostab=(), frame_at=None, title="", contact_every=9, voice=None):
     """Mondo 3D (spec) -> stabilizzatore (spento negli intervalli nostab) -> overlay(fr, t, i, anchors) -> MP4."""
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     n = int(round(dur * FPS))
     times = [i / FPS for i in range(n)]
     anch = web3d.anchors(spec, times)
     wav = Path(out).with_suffix(".wav")
-    synth.mix_safe(dur, cues, wav)
+    vt = None
+    if voice:                                   # voce narrante (Piper, locale): [(tempo, testo), ...]
+        from engine.audio import voice as V
+        vt = V.track(dur, voice)
+    synth.mix_safe(dur, cues, wav, voice=vt)
     vw = VideoWriter(out, FPS, wav, dur, size=(W, H), scale=3)
     keys, done = [], []
     st = Deflicker()

@@ -241,8 +241,9 @@ def tape_stop(buf: np.ndarray, t: float, dur: float = 0.6) -> None:
 # Mix finale
 # ---------------------------------------------------------------------------
 
-def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.2) -> np.ndarray:
-    """cues: lista di (tempo, tipo). Restituisce stereo float -1..1."""
+def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.2, voice=None) -> np.ndarray:
+    """cues: lista di (tempo, tipo). voice: traccia mono opzionale (voce narrante): la musica si abbassa
+    sotto la voce (ducking) e la voce sta circa 8 dB sopra. Restituisce stereo float -1..1."""
     mus = music(duration)
     slow_spans = []
     for t, kind in cues:
@@ -255,6 +256,17 @@ def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.
         for name, dt in CUE_SOUNDS.get(kind, []):
             add(fx, sfx(name, i), t + dt, 0.9, 0.15 * math.sin(i))
     out = mus * 0.85 + fx
+    if voice is not None:
+        v = np.zeros(out.shape[0])
+        v[:min(len(voice), len(v))] = voice[:len(v)]
+        k = int(0.12 * SR)                                  # inviluppo della voce (120 ms) -> ducking morbido
+        env_v = np.convolve((np.abs(v) > 0.01).astype(float), np.ones(k) / k, mode="same")
+        duck = 1 - 0.65 * np.clip(env_v * 3, 0, 1)
+        bed = mus * 0.85 * duck[:, None] + fx * 0.8
+        act = np.abs(v) > 0.01
+        vr = np.sqrt(np.mean(v[act] ** 2)) if act.any() else 1.0
+        br = np.sqrt(np.mean(bed ** 2)) + 1e-9
+        out = bed + (v * (br * 2.5 / (vr + 1e-9)))[:, None]
     out = band_limit(out, 11000)            # spigoli delle onde quadre: evita picchi dopo l'AAC
     # porta l'RMS al livello richiesto, poi limitatore morbido per i picchi
     rms = np.sqrt(np.mean(out ** 2)) + 1e-9
@@ -300,11 +312,11 @@ def aac_peak(wav: Path) -> float:
     return 20 * math.log10(np.abs(d).max() + 1e-12)
 
 
-def mix_safe(duration: float, cues: list, path: Path, rms_db: float = -15.0, target_peak: float = -1.5):
+def mix_safe(duration: float, cues: list, path: Path, rms_db: float = -15.0, target_peak: float = -1.5, voice=None):
     """Mix + verifica del picco dopo l'AAC; se serve, abbassa il limitatore e rifà (max 4 volte)."""
     peak_db = -3.2
     for _ in range(4):
-        data = mix(duration, cues, rms_db, peak_db)
+        data = mix(duration, cues, rms_db, peak_db, voice)
         write_wav(path, data)
         p = aac_peak(path)
         if p <= target_peak:

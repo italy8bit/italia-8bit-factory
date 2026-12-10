@@ -148,11 +148,20 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   Luogo `world/places/borgo.js` (notte, neve, case con persiane, lucine, abete, luna; `spec.lucia=[{t,x,a}]`
   con `a` = quota: Lucia ARRIVA DALL'ALTO; `spec.babbo` = x di Babbo). Finestra del bambino `KID_WIN`
   (ancore `win_*`, `davanzale`): il bambino e' uno sprite ritagliato nel rettangolo della finestra.
+  Lucia NON scende dal cielo: esce da una stanza accesa (`LUCIA_DOOR`, anta che si apre con `spec.porta`),
+  ritagliata nella porta finche' e' dentro (ancore `door_tl`, `door_br`). Pezzo da 6 s con voce.
+- Comparse (Babbo, bambino) PIU' PICCOLE di Lucia: scala 1,5 (`put_sprite(..., k=1.5)`), Lucia 2x.
+- VOCE narrante (prova): `engine/audio/voice.py` = Piper TTS (gratuito, locale, `pip install piper-tts`), voce
+  femminile italiana "paola"; il modello va in `audio/voices/` (ignorato da git, si scarica da solo).
+  `render(..., voice=[(t, testo, velocita')])`; `synth.mix(..., voice=)` abbassa la musica sotto la voce.
+  Una frase di cartello letta dura circa 3 s (velocita' 0,82): 12 cartelli + voce non stanno in 30 s.
   2D = mm 120, dist 75; switch verso destra (yaw 25). Comparse in `characters/chibi.py`: `BABBO_NATALE`, `BAMBINO`,
   facce `perplessa`, `sorpresa` (foglio: `output/personaggi/comparse_foglio.png`).
 - Prova animata Venezia (6 s): `python3 -m tools.santa_lucia_venezia_anim` -> `output/santa_lucia/prova_venezia.mp4`.
   Camminata LENTA (6 m in 3 s, 6 fotogrammi a posa) -> si gira (3,15 s) -> switch 3D 3,35-3,70 s -> tenuta eroe.
-  Banner "VENEZIA | SANTA LUCIA FS". Gondola con gondoliere davanti a Lucia (parte a x -7, 2,6 m/s).
+  Banner "VENEZIA | SANTA LUCIA FS". Lucia cammina SUI PALI in primo piano (`POLES` in venezia.js: passo 1,5 m,
+  cima 3 m, saltello a ogni palo). Vetrate della stazione con texture a pixel di vetro azzurro (riflessi bianchi,
+  tramonto riflesso in alto). Gondola dietro i pali (z 3,75, parte a x -7, 2,6 m/s).
 - Prova porticato (solo fotogramma, richiesta di Giulio): `spec.portico = true` in venezia.js sostituisce le vetrate gialle
   con una loggia gotica (archi acuti a coppie, colonne, quadrilobi, balaustra, muro interno in ombra con porte accese).
   `python3 -m tools.santa_lucia_portico_test` -> `output/santa_lucia/test_portico.png` e `_confronto.png`. Di base e' spento.

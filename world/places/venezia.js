@@ -8,6 +8,7 @@ import { mat, color, shadowy } from '../lib/kit.js';
 import { orbitTrack, applyOrbit } from '../lib/orbitcam.js';
 
 const QUAY = 1.0;                // quota della fondamenta (l'acqua è a 0)
+export const POLES = { x0: -30, step: 1.5, n: 26, z: 4.6, top: 3.0 };   // pali in primo piano (Lucia ci cammina sopra)
 
 export async function create(spec, { THREE, W, H }) {
   const scene = new THREE.Scene();
@@ -48,10 +49,21 @@ export async function create(spec, { THREE, W, H }) {
   const base = QUAY + 1.5, z0 = -11.5;
   box(64, 13, 18, plaster, 0, base + 6.5, z0 - 9);                          // corpo centrale
   if (spec.portico) portico(THREE, scene, box, base, z0);                  // prova: porticato gotico al posto delle vetrate
-  else for (let i = 0; i < 14; i++) {                                      // grande vetrata del piano terra
-    const x = -29.25 + i * 4.5;
-    box(3.6, 6.2, 0.3, lit, x, base + 3.4, z0 + 0.05);
-    box(3.6, 0.5, 0.35, litL, x, base + 6.2, z0 + 0.1);
+  else {                                                                   // grande vetrata del piano terra: vetro azzurro a pixel
+    const glass = pixelTexture(32, (x, y) => {
+      if (x === 0 || x === 31 || y === 0 || y === 31 || y === 11 || x === 16) return ['acciaio', 0.12];   // montanti scuri
+      if ((x === 5 || x === 6) && y > 2 && y < 24 && y !== 11) return ['bianco', 1.0];                     // riflessi bianchi
+      if ((x === 21 && y > 13 && y < 22) || (x === 24 && y > 2 && y < 7)) return ['bianco', 1.0];
+      if (y >= 26) return ['azzurro', 0.42];                                                                // fascia scura in basso
+      if (y < 11) return ['alba', 0.7 + 0.12 * (1 - y / 11)];                                                // il tramonto riflesso in alto
+      return ['azzurro', 0.66 + 0.16 * (1 - (y - 11) / 15)];
+    });
+    const glassM = new THREE.MeshBasicMaterial({ map: glass });
+    for (let i = 0; i < 14; i++) {
+      const x = -29.25 + i * 4.5;
+      box(3.6, 6.2, 0.3, glassM, x, base + 3.4, z0 + 0.05);
+      box(3.6, 0.4, 0.35, color('#3a3440'), x, base + 6.3, z0 + 0.1);
+    }
   }
   for (const y of [7.2, 9.6, 12.0]) box(66, 0.45, 3.2, plaster, 0, base + y, z0 + 1.2);    // pensiline a sbalzo
   for (let i = 0; i < 20; i++) box(2.0, 1.4, 0.3, dark, -28.5 + i * 3.0, base + 10.8, z0 + 0.05);  // finestre alte
@@ -128,7 +140,7 @@ export async function create(spec, { THREE, W, H }) {
   }
 
   // ---- gondola e paline
-  const gon = new THREE.Group(); gon.position.set(-14, 0.15, 4.8); scene.add(gon);
+  const gon = new THREE.Group(); gon.position.set(-7, 0.15, 3.75); scene.add(gon);
   const hull = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 10, 8, 1), color('#1a1420'));
   hull.rotation.z = Math.PI / 2; hull.scale.set(1, 1, 0.6); gon.add(hull);
   for (const s of [-1, 1]) {
@@ -145,9 +157,13 @@ export async function create(spec, { THREE, W, H }) {
   const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.22, 12), color('#e8d090')); crown.position.set(-3.8, 3.18, 0); gon.add(crown);
   gb(0.62, 0.05, 0.32, '#c42a2a', -3.8, 3.12, 0);                             // nastro del cappello
   const oar = gb(0.1, 4.2, 0.1, '#c89a5a', -3.2, 1.6, 0.6); oar.rotation.z = -0.5; oar.rotation.x = 0.3;
-  for (const [x, z] of [[-14, 6], [-12.5, 6.4], [22, 5.5]]) {
-    box(0.35, 4, 0.35, color('#e8e0d0'), x, 1.6, z);
-    box(0.4, 0.6, 0.4, color('#2a4a9a'), x, 3.0, z);
+  // fila di pali in primo piano: Lucia ci cammina sopra, da un palo all'altro (POLES: x0, passo, z, quota della cima)
+  for (let k = 0; k < POLES.n; k++) {
+    const x = POLES.x0 + k * POLES.step, top = POLES.top;
+    box(0.42, top + 0.6, 0.42, color(k % 2 ? '#a17363' : '#c78577'), x, (top - 0.6) / 2, POLES.z);
+    box(0.46, 0.35, 0.46, color('#336ba3'), x, top - 0.45, POLES.z);
+    box(0.46, 0.12, 0.46, color('#fff6ec'), x, top - 0.2, POLES.z);
+    box(0.5, 0.08, 0.5, color('#76504c'), x, top + 0.02, POLES.z);
   }
 
   // ---- ombra del personaggio (sprite disegnato sopra dal Python)
@@ -172,18 +188,26 @@ export async function create(spec, { THREE, W, H }) {
     }
     return lk[lk.length - 1].x;
   };
+  const lval = (t, key, def) => {
+    if (lk[0][key] === undefined) return def;
+    if (t <= lk[0].t) return lk[0][key];
+    for (let i = 0; i < lk.length - 1; i++) if (t <= lk[i + 1].t) {
+      const u = (t - lk[i].t) / (lk[i + 1].t - lk[i].t); return lk[i][key] + (lk[i + 1][key] - lk[i][key]) * u;
+    }
+    return lk[lk.length - 1][key];
+  };
   const vtmp = new THREE.Vector3();
-  let lx = 0;
+  let lx = 0, ly = QUAY, lz = 0;
   return {
     scene, camera,
     post: Object.assign({ fogColor: [0.85, 0.5, 0.5], fogNear: 60, fogFar: 400, fogSteps: 4, fogMax: 0.45,
                           sat: 1.2, ditherBias: 0.55, dither: 1.0 }, spec.post || {}),
     update(t) {
-      lx = luciaX(t);
-      shadow.position.set(lx, QUAY + 0.02, 0);
+      lx = luciaX(t); ly = lval(t, 'y', QUAY); lz = lval(t, 'z', 0);
+      shadow.position.set(lx, QUAY + 0.02, lz); shadow.visible = lz < 3;
       applyOrbit(camera, track(t));
       sea.material.map.offset.x = t * 0.02;
-      gon.position.set(-7 + 2.6 * t, 0.15 + 0.06 * Math.sin(t * 2.4), 4.8);
+      gon.position.set(-7 + 2.6 * t, 0.15 + 0.06 * Math.sin(t * 2.4), 3.75);
       gon.rotation.z = 0.015 * Math.sin(t * 2.4 + 1);
       const step = Math.floor(t * 5);                                       // riflessi: tremolano 5 volte al secondo
       for (const r of ripples) {
@@ -194,7 +218,7 @@ export async function create(spec, { THREE, W, H }) {
     },
     anchors() {
       const out = {};
-      for (const [k, p] of Object.entries({ piedi: [lx, QUAY, 0], testa: [lx, QUAY + 1.45, 0] })) {
+      for (const [k, p] of Object.entries({ piedi: [lx, ly, lz], testa: [lx, ly + 1.45, lz] })) {
         vtmp.set(...p).project(camera);
         out[k] = [(vtmp.x + 1) / 2 * W, (1 - vtmp.y) / 2 * H, 1];
       }

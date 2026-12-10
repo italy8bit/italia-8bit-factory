@@ -10,6 +10,7 @@ import { orbitTrack, applyOrbit } from '../lib/orbitcam.js';
 
 const FACADE = -3.0;                 // fronte delle case
 export const KID_WIN = { x: 3.6, y0: 0.9, y1: 2.7, w: 1.7 };   // finestra del bambino (piano terra)
+export const LUCIA_DOOR = { x: -1.2, w: 1.5, h: 2.7 };          // porta da cui esce Lucia (stanza accesa)
 
 export async function create(spec, { THREE, W, H }) {
   const scene = new THREE.Scene();
@@ -87,7 +88,7 @@ export async function create(spec, { THREE, W, H }) {
   const kidLeft = KID_WIN.x - KID_WIN.w / 2 - 0.4, kidRight = KID_WIN.x + KID_WIN.w / 2 + 0.4;
   house(4.2, 8.0, 6.6, 0, { door: 2, skip: wx => wx > kidLeft && wx < kidRight });     // casa del bambino
   let xl = 0.2, xr = 8.2;
-  for (let i = 1; i <= 7; i++) { const w = 6.5 + hash(i, 1, 2) * 3; const hh = 5.6 + hash(i, 2, 2) * 3.2; house(xl - w / 2, w, hh, i, { door: i % 3 === 0 ? 0 : -1 }); xl -= w; }
+  for (let i = 1; i <= 7; i++) { const w = 6.5 + hash(i, 1, 2) * 3; const hh = 5.6 + hash(i, 2, 2) * 3.2; house(xl - w / 2, w, hh, i, { door: i % 3 === 0 ? 0 : -1, skip: wx => Math.abs(wx - LUCIA_DOOR.x) < 1.9 }); xl -= w; }
   for (let i = 8; i <= 14; i++) { const w = 6.5 + hash(i, 1, 2) * 3; const hh = 5.6 + hash(i, 2, 2) * 3.2; house(xr + w / 2, w, hh, i, { door: i % 3 === 1 ? 1 : -1 }); xr += w; }
 
   // ---- finestra del bambino: stanza accesa (il bambino è uno sprite) + cornice di legno + neve sul davanzale
@@ -99,6 +100,21 @@ export async function create(spec, { THREE, W, H }) {
   box(kw.w + 0.5, 0.16, 0.55, color('#4b2c0f'), kw.x, kw.y0 - 0.06, FACADE + 0.25);
   box(kw.w + 0.5, 0.14, 0.5, snowMat, kw.x, kw.y0 + 0.07, FACADE + 0.25);
   for (const s of [-1, 1]) box(0.6, kw.y1 - kw.y0 + 0.1, 0.12, color('#367331'), kw.x + s * (kw.w / 2 + 0.45), (kw.y0 + kw.y1) / 2, FACADE + 0.06);
+  // ---- porta di Lucia: stanza accesa dentro, anta che si apre verso la strada (spec.porta = [t0, t1])
+  const ld = LUCIA_DOOR;
+  box(ld.w, ld.h, 0.1, basic('#f9d180'), ld.x, ld.h / 2, FACADE + 0.02);                   // stanza accesa
+  box(ld.w * 0.5, 0.6, 0.1, basic('#eaa65a'), ld.x + 0.35, ld.h - 0.5, FACADE + 0.03);      // quadro/tenda in fondo
+  for (const s of [-1, 1]) box(0.2, ld.h + 0.2, 0.3, color('#4b2c0f'), ld.x + s * (ld.w / 2 + 0.08), ld.h / 2, FACADE + 0.1);
+  box(ld.w + 0.5, 0.25, 0.3, color('#4b2c0f'), ld.x, ld.h + 0.12, FACADE + 0.1);
+  box(ld.w + 0.7, 0.2, 0.8, snowMat, ld.x, ld.h + 0.35, FACADE + 0.4);                    // neve sulla pensilina
+  box(ld.w + 0.4, 0.18, 0.7, color('#8a7c70'), ld.x, 0.09, FACADE + 0.35);                // gradino
+  const hinge = new THREE.Group(); hinge.position.set(ld.x - ld.w / 2, 0, FACADE + 0.12); scene.add(hinge);
+  const leaf = box(ld.w, ld.h, 0.14, color('#6e201c'), ld.w / 2, ld.h / 2, 0, hinge);
+  const wr = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.11, 5, 10), color('#25552b')); wr.position.set(ld.w / 2, 1.8, 0.1); hinge.add(wr);
+  box(0.16, 0.16, 0.1, basic('#d23424'), ld.w / 2, 1.5, 0.16, hinge);
+  const doorLight = new THREE.PointLight(0xffc070, 0, 8, 1.4); doorLight.position.set(ld.x, 1.6, FACADE + 1.3); scene.add(doorLight);
+  const pk = spec.porta || [1e9, 1e9 + 1];
+
   const winLight = new THREE.PointLight(0xffc070, 3, 9, 1.4); winLight.position.set(kw.x, 1.8, FACADE + 1.2); scene.add(winLight);
 
   // ---- festone di lucine colorate lungo le case
@@ -172,16 +188,18 @@ export async function create(spec, { THREE, W, H }) {
   };
   const bx = spec.babbo ?? null;
   const vtmp = new THREE.Vector3();
-  let lx = 0, la = 0;
+  let lx = 0, la = 0, lz = 0;
   return {
     scene, camera,
     post: Object.assign({ fogColor: [0.16, 0.2, 0.42], fogNear: 70, fogFar: 420, fogSteps: 4, fogMax: 0.5,
                           sat: 1.2, ditherBias: 0.55, dither: 1.0 }, spec.post || {}),
     update(t) {
-      lx = interp(t, 'x'); la = interp(t, 'a');
+      lx = interp(t, 'x'); la = interp(t, 'a'); lz = interp(t, 'z');
+      const op = Math.min(1, Math.max(0, (t - pk[0]) / (pk[1] - pk[0])));
+      hinge.rotation.y = -1.75 * (1 - Math.pow(1 - op, 3)); doorLight.intensity = 3.5 * op;
       const k = Math.max(0.15, 1 - la / 6);
-      lShadow.position.set(lx, 0.03, 0); lShadow.scale.set(1.5 * k, 0.75 * k, 1);
-      lShadow.visible = la < 9;
+      lShadow.position.set(lx, 0.03, lz); lShadow.scale.set(1.5 * k, 0.75 * k, 1);
+      lShadow.visible = la < 9 && lz > FACADE + 0.6;
       bShadow.visible = bx !== null;
       if (bx !== null) { bShadow.position.set(bx, 0.03, 0); bShadow.scale.set(1.6, 0.8, 1); }
       applyOrbit(camera, track(t));
@@ -192,7 +210,9 @@ export async function create(spec, { THREE, W, H }) {
     anchors() {
       const out = {};
       const kw = KID_WIN, zf = FACADE + 0.02;
-      const pts = { piedi: [lx, la, 0], terra: [lx, 0, 0], babbo: [bx ?? 0, 0, 0],
+      const ld = LUCIA_DOOR;
+      const pts = { piedi: [lx, la, lz], terra: [lx, 0, lz],
+                    door_tl: [ld.x - ld.w / 2, ld.h, FACADE], door_br: [ld.x + ld.w / 2, 0, FACADE], babbo: [bx ?? 0, 0, 0],
                     win_bl: [kw.x - kw.w / 2, kw.y0, zf], win_br: [kw.x + kw.w / 2, kw.y0, zf],
                     win_tl: [kw.x - kw.w / 2, kw.y1, zf], win_tr: [kw.x + kw.w / 2, kw.y1, zf],
                     davanzale: [kw.x, kw.y0, zf] };
