@@ -1,4 +1,5 @@
-"""Render dello sfondo del vicolo (stile v3, giorno): N fotogrammi 360x640 -> .npy (cielo animato)."""
+"""Render dello sfondo del vicolo (stile v3, giorno): N fotogrammi 360x640 -> .npy (cielo animato).
+Uso: python3 -m tools.render_vicolo <uscita.npy> [cielo] [fotogrammi] [camera JSON]"""
 import sys, time
 import numpy as np
 from engine.web3d import frames

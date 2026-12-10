@@ -1,6 +1,6 @@
 """PROVA NPC + ALEX NEL VICOLO (5 s, giorno): misure e convivenza dei personaggi.
 
-Sfondo: il vicolo del paese in stile v3 (`world/places/vicolo.js` nel ramo dello stile v3, materiali, finestre e oggetti
+Sfondo: il vicolo del paese in stile v3 (`world/places/vicolo.js`, materiali, finestre e oggetti
 della libreria assets/), camera di lato che scorre a destra (carrello 0,6 m/s), salvato in .npy (argomento 1).
 Questo script ricalcola la STESSA proiezione della camera 3D, così Alex e gli NPC stanno nel mondo in metri:
 - Alex cammina di profilo verso destra sulla linea z = 0 (davanti a tutti), senza parlare;
