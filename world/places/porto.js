@@ -5,14 +5,13 @@
 // Sfondo: il borgo di case alte e colorate (persiane verdi, tetti di ardesia, panni stesi) arrampicato sullo scoglio,
 // la chiesa col campanile in cima, le fasce coltivate a vigna sulla collina, gli scogli e il mare aperto all'orizzonte.
 // Cielo e luce: dalla libreria (stile v2, scheda luce del cielo). Animazioni periodiche in P secondi (loop).
-// spec.wolf = true: il lupo in piedi sulla banchina. spec.shots = [{eye, target, mm}] (uno per secondo).
+// spec.shots = [{eye, target, mm}] (uno per secondo).
 import * as THREE from '../vendor/three/three.module.js';
 import { pixelTexture, hash } from '../lib/pixel.js';
 import { matTex, waterTex } from '../lib/library.js';
 import { styleOf } from '../lib/style.js';
-import { createWolfSDF, WOLF_COLORS } from '../lib/wolfsdf.js';
 import { walker } from '../lib/people.js';
-import { Batch, placed, worldUV, cypress, pine, olive, terrain, windowAt, birds, aim, standWolf } from '../lib/landscape.js';
+import { Batch, placed, worldUV, cypress, pine, olive, terrain, windowAt, birds, aim } from '../lib/landscape.js';
 
 const SHOTS = [
   { eye: [0.4, 2.7, 13], target: [-1.5, 6.5, -60], mm: 24 },       // largo: banchina, lupo, gozzi, borgo, faro
@@ -270,12 +269,6 @@ export async function create(spec, { W, H }) {
   put(new THREE.CylinderGeometry(0.015, 0.015, 3.4, 3), woodD, 11.0, 2.0, -22, false).rotation.z = -1.0;
   const gulls = birds(scene, white, 6, { cx: 2, cy: 14, cz: -30, r: 16, P, seed: 9, size: 0.7 });
 
-  let mw = null;
-  if (spec.wolf) {
-    mw = createWolfSDF({ outfit: spec.wolf === true ? 'base' : spec.wolf });
-    mw.root.position.set(-0.2, 0.0, 6.6); mw.root.rotation.y = 0.15; scene.add(mw.root);
-    mw.root.traverse(o => { if (o.isMesh) o.userData.noGlow = true; });
-  }
 
   B.build(scene);
 
@@ -294,9 +287,8 @@ export async function create(spec, { W, H }) {
     gulls(tau);
     gHead.rotation.y = 0.6 * Math.sign(Math.sin(w * 2 * tau));
     laundry.forEach(([m, k]) => { m.rotation.x = 0.15 * Math.sin(w * 2 * tau + k); });
-    if (mw) standWolf(mw, { wave: 0 });
   }
   const anchors = { wolf: new THREE.Vector3(-0.2, 1.4, 6.6), lighthouse: new THREE.Vector3(FX, 11, FZ), church: new THREE.Vector3(KX + 6.5, KY + 18, KZ + 3) };
-  return { scene, camera, anchors, paletteAdd: spec.wolf ? WOLF_COLORS : undefined,
+  return { scene, camera, anchors, paletteAdd: undefined,
     post: { fogColor: [0.72, 0.87, 0.94], fogNear: 60, fogFar: 420, fogSteps: 4, fogMax: 0.5, sat: 1.1, ditherBias: 0.55 }, update };
 }

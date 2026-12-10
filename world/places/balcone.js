@@ -10,7 +10,6 @@ import * as THREE from '../vendor/three/three.module.js';
 import { pixelTexture, hash } from '../lib/pixel.js';
 import { matTex } from '../lib/library.js';
 import { styleOf } from '../lib/style.js';
-import { createWolfSDF, WOLF_COLORS } from '../lib/wolfsdf.js';
 
 const SHOTS = [
   { eye: [0.3, 1.6, 2.9], target: [-0.6, 1.5, -6], mm: 22 },       // largo: tavolo, balcone, città dietro
@@ -281,25 +280,6 @@ export async function create(spec, { W, H }) {
   for (let i = 0; i < 6; i++) put(new THREE.SphereGeometry(60, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), col(i % 2 ? '#4c923e' : '#6e8c30'), -150 + i * 65, -30, -260 - 30 * (i % 2), scene, false);
   for (let i = 0; i < 18; i++) put(new THREE.ConeGeometry(1.4, 9, 6), col('#25552b'), -120 + i * 14 + 5 * hash(i, 1, 9), -10 + 3 * hash(i, 2, 9), -150 - 30 * hash(i, 3, 9), scene, false);
 
-  // ================= il LUPO (facoltativo, spec.wolf): seduto dietro il tavolo, guarda in camera, tazzina in mano
-  let mw = null;
-  if (spec.wolf) {
-    mw = createWolfSDF({ outfit: spec.wolf === true ? 'base' : spec.wolf }); const S = 0.95;
-    mw.root.scale.setScalar(S); mw.root.position.set(0, 0.13, -0.78); scene.add(mw.root);
-    const stool = new THREE.Group(); stool.position.set(0, 0, -0.8); scene.add(stool);
-    put(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 14), wood, 0, 0.46, 0, stool);
-    for (const [a, b] of [[-0.13, -0.13], [0.13, -0.13], [-0.13, 0.13], [0.13, 0.13]]) put(new THREE.CylinderGeometry(0.012, 0.012, 0.46, 6), iron, a, 0.23, b, stool);
-    mw.pose({ legR_up: [-1.45, 0, 0.12], legR_lo: [1.35, 0, 0], legL_up: [-1.45, 0, -0.12], legL_lo: [1.35, 0, 0], footR: [0.1, 0, 0], footL: [0.1, 0, 0], tail1: [0, 0.5, 0.3] });
-    mw.face({ brows: [0.5, 0.5] });
-    const cup = new THREE.Group(); cup.position.set(0.17, TOP + 0.007, -0.3); scene.add(cup);
-    put(new THREE.CylinderGeometry(0.09, 0.09, 0.008, 14), col('#fff6ec'), 0, 0.004, 0, cup);
-    put(new THREE.CylinderGeometry(0.038, 0.03, 0.055, 12), col('#fff6ec'), 0, 0.035, 0, cup);
-    put(new THREE.CylinderGeometry(0.034, 0.034, 0.004, 12), col('#4b2c0f'), 0, 0.061, 0, cup, false);
-    mw.root.updateMatrixWorld(true);
-    mw.reach(1, new THREE.Vector3(0.2, TOP + 0.08, -0.32), new THREE.Vector3(0.6, -0.6, -0.5));
-    mw.reach(-1, new THREE.Vector3(-0.22, TOP + 0.06, -0.36), new THREE.Vector3(-0.6, -0.6, -0.5));
-    mw.root.traverse(o => { if (o.isMesh) o.userData.noGlow = true; });   // il lupo non fa mai alone (e serve da maschera per le palette)
-  }
 
   if (spec.shadowWide) scene.traverse(o => { if (o.isMesh && !o.material.isMeshBasicMaterial) { o.castShadow = true; o.receiveShadow = true; } });
   // solo per le prove di profondità: nasconde tutto ciò che sta oltre la ringhiera (lo sfondo diventa colore chiave)
@@ -318,5 +298,5 @@ export async function create(spec, { W, H }) {
   }
   const anchors = { table: new THREE.Vector3(0, TOP + 0.05, -0.2), ashtray: new THREE.Vector3(-0.08, TOP + 0.04, -0.24),
     plant: new THREE.Vector3(0.09, TOP + 0.12, -0.16), dome: new THREE.Vector3(DX, DY + 28, DZ), railing: new THREE.Vector3(0.8, 1.0, RZ) };
-  return { scene, camera, anchors, paletteAdd: spec.wolf ? WOLF_COLORS : undefined, post: { fogColor: [0.72, 0.87, 0.94], fogNear: 40, fogFar: 320, fogSteps: 4, fogMax: 0.45, sat: 1.1, ditherBias: 0.55 }, update };
+  return { scene, camera, anchors, paletteAdd: undefined, post: { fogColor: [0.72, 0.87, 0.94], fogNear: 40, fogFar: 320, fogSteps: 4, fogMax: 0.45, sat: 1.1, ditherBias: 0.55 }, update };
 }

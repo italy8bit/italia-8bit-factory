@@ -2,7 +2,7 @@
 dello stile scelto, e sotto ogni riquadro: numero, tempo, tappa, cosa succede (battuta).
 Inserti Anatomy (moka esplosa / in sezione) al posto della modalità "funzionamento" (world3d.isolate).
 
-Uso: python3 -m tools.storyboard videos/coffee_talk.json v2 -> output/<nome>_storyboard_<stile>.png
+Uso: python3 -m tools.storyboard videos/<nome>.json v3 -> output/<nome>_storyboard_<stile>.png
 """
 import json
 import re

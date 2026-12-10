@@ -157,12 +157,3 @@ export function aim(camera, s) {
   camera.fov = 2 * Math.atan(12 / (s.mm || 35)) * 180 / Math.PI; camera.updateProjectionMatrix();
 }
 
-// il lupo in piedi, braccia lungo i fianchi o una mano che saluta
-export function standWolf(mw, { wave = 0 } = {}) {
-  mw.pose({ tail1: [0, 0.4, 0.3], tail2: [0, 0.2, 0.1] });
-  mw.face({ brows: [0.4, 0.4] });
-  mw.root.updateMatrixWorld(true);
-  mw.reach(-1, mw.root.localToWorld(new THREE.Vector3(-0.34, 0.5, 0.08)), new THREE.Vector3(-1, -1, -0.5).applyQuaternion(mw.root.quaternion));
-  if (wave > 0) mw.reach(1, mw.root.localToWorld(new THREE.Vector3(0.42, 1.12 + 0.04 * wave, 0.12)), new THREE.Vector3(1, -1, -0.3).applyQuaternion(mw.root.quaternion));
-  else mw.reach(1, mw.root.localToWorld(new THREE.Vector3(0.34, 0.5, 0.08)), new THREE.Vector3(1, -1, -0.5).applyQuaternion(mw.root.quaternion));
-}

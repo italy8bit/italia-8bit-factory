@@ -5,14 +5,13 @@
 // Sfondo: vigna a filari sul pendio a sinistra, uliveto, campi a toppe (grano, arato, prato), rotoballe, colline a
 // strati con cipressi solitari, borgo sulla collina con torre e campanile (finestre che si accendono di notte).
 // Cielo e luce: dalla libreria (stile v2, scheda luce del cielo). Animazioni periodiche in P secondi (loop).
-// spec.wolf = true: il lupo in piedi sulla strada che saluta. spec.shots = [{eye, target, mm}] (uno per secondo).
+// spec.shots = [{eye, target, mm}] (uno per secondo).
 import * as THREE from '../vendor/three/three.module.js';
 import { pixelTexture, hash } from '../lib/pixel.js';
 import { matTex } from '../lib/library.js';
 import { styleOf } from '../lib/style.js';
-import { createWolfSDF, WOLF_COLORS } from '../lib/wolfsdf.js';
 import { walker } from '../lib/people.js';
-import { Batch, placed, worldUV, cypress, pine, olive, fruitTree, terrain, windowAt, birds, aim, standWolf } from '../lib/landscape.js';
+import { Batch, placed, worldUV, cypress, pine, olive, fruitTree, terrain, windowAt, birds, aim } from '../lib/landscape.js';
 
 const SHOTS = [
   { eye: [1.6, 3.4, 10], target: [-1.5, 1.2, -60], mm: 24 },       // largo: strada, lupo, casale, vigna, colline, borgo
@@ -318,12 +317,6 @@ export async function create(spec, { W, H }) {
   for (let i = 0; i < 7; i++) { const s = put(new THREE.IcosahedronGeometry(0.2, 0), col('#d1c9cb'), 0, 0, 0, false); smoke.push(s); }
   const flock = birds(scene, col('#3e171e'), 7, { cx: -10, cy: 22, cz: -60, r: 14, P, seed: 4, size: 0.5 });
 
-  let mw = null;
-  if (spec.wolf) {
-    mw = createWolfSDF({ outfit: spec.wolf === true ? 'base' : spec.wolf });
-    const wz = 1.5, wx = roadX(wz) - 0.1; mw.root.scale.setScalar(1.0); mw.root.position.set(wx, h(wx, wz) + 0.02, wz); mw.root.rotation.y = 0.12; scene.add(mw.root);
-    mw.root.traverse(o => { if (o.isMesh) o.userData.noGlow = true; });
-  }
 
   B.build(scene);
 
@@ -343,9 +336,8 @@ export async function create(spec, { W, H }) {
     flock(tau);
     clothes.forEach(([c, k]) => { c.rotation.x = 0.12 * Math.sin(w * 2 * tau + k * 0.9); });
     hens.forEach(([hd, ph]) => { const s = Math.sin(w * 4 * tau + ph * 6.28); hd.rotation.x = s > 0.6 ? 0.9 : 0; });
-    if (mw) standWolf(mw, { wave: spec.wolfWave === false ? 0 : 1 });
   }
   const anchors = { wolf: new THREE.Vector3(roadX(1.5), 1.4, 1.5), farm: new THREE.Vector3(CX, CY + 8, CZ), borgo: new THREE.Vector3(BX + 3, BY + 31, BZ + 2) };
-  return { scene, camera, anchors, paletteAdd: spec.wolf ? WOLF_COLORS : undefined,
+  return { scene, camera, anchors, paletteAdd: undefined,
     post: { fogColor: [0.72, 0.87, 0.94], fogNear: 60, fogFar: 420, fogSteps: 4, fogMax: 0.5, sat: 1.1, ditherBias: 0.55 }, update };
 }
