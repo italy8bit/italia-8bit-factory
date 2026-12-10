@@ -153,6 +153,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - Prova animata Venezia (6 s): `python3 -m tools.santa_lucia_venezia_anim` -> `output/santa_lucia/prova_venezia.mp4`.
   Camminata LENTA (6 m in 3 s, 6 fotogrammi a posa) -> si gira (3,15 s) -> switch 3D 3,35-3,70 s -> tenuta eroe.
   Banner "VENEZIA | SANTA LUCIA FS". Gondola con gondoliere davanti a Lucia (parte a x -7, 2,6 m/s).
+- Prova porticato (solo fotogramma, richiesta di Giulio): `spec.portico = true` in venezia.js sostituisce le vetrate gialle
+  con una loggia gotica (archi acuti a coppie, colonne, quadrilobi, balaustra, muro interno in ombra con porte accese).
+  `python3 -m tools.santa_lucia_portico_test` -> `output/santa_lucia/test_portico.png` e `_confronto.png`. Di base e' spento.
 ## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
 - Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).
 - `world/lib/orbitcam.js`: camera a orbita a chiavi `{t, target, dist, pitch, yaw, mm}` (Hermite monotona,

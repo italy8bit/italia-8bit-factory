@@ -47,7 +47,8 @@ export async function create(spec, { THREE, W, H }) {
   for (let k = 0; k < 5; k++) box(62 - k * 0.6, 0.3, 1.0, plaster, 0, QUAY + 0.15 + k * 0.3, -6.5 - k * 1.0);
   const base = QUAY + 1.5, z0 = -11.5;
   box(64, 13, 18, plaster, 0, base + 6.5, z0 - 9);                          // corpo centrale
-  for (let i = 0; i < 14; i++) {                                           // grande vetrata del piano terra
+  if (spec.portico) portico(THREE, scene, box, base, z0);                  // prova: porticato gotico al posto delle vetrate
+  else for (let i = 0; i < 14; i++) {                                      // grande vetrata del piano terra
     const x = -29.25 + i * 4.5;
     box(3.6, 6.2, 0.3, lit, x, base + 3.4, z0 + 0.05);
     box(3.6, 0.5, 0.35, litL, x, base + 6.2, z0 + 0.1);
@@ -200,4 +201,66 @@ export async function create(spec, { THREE, W, H }) {
       return out;
     },
   };
+}
+
+// PORTICATO GOTICO (prova): loggia ad archi acuti su colonne bianche, fascia di quadrilobi, balaustra,
+// muro interno in ombra con porte e lanterne. Ispirato alle logge veneziane, geometrie semplificate low poly.
+function portico(THREE, scene, box, base, z0) {
+  const stone = color('#f4e1cd'), stoneD = color('#d0af90');
+  const L = 63, x0 = -31.5, H6 = 6.6, depth = 1.7;
+  const zi = z0, zs = z0 + depth;                // zi = muro interno (facciata della stazione), zs = fronte della loggia
+  // muro interno (in ombra) con porte ad arco scure e qualche lanterna accesa
+  box(L, H6, 0.4, color('#4d2d34'), 0, base + H6 / 2, zi + 0.22);
+  box(L, 0.2, depth, toon({ map: TEX.travertine() }), 0, base + 0.02, zi + depth / 2);     // pavimento della loggia
+  box(L, 0.4, depth + 0.4, color('#3e171e'), 0, base + H6 - 0.2, zi + depth / 2);                    // soffitto
+  const lamp = new THREE.MeshBasicMaterial({ color: new THREE.Color('#fceb7d') });
+  for (let i = 0; i < 14; i++) {
+    const x = -29.25 + i * 4.5;
+    const door = new THREE.Shape();
+    door.moveTo(-0.8, 0); door.lineTo(0.8, 0); door.lineTo(0.8, 2.6); door.absarc(0, 2.6, 0.8, 0, Math.PI, false); door.lineTo(-0.8, 0);
+    const d = new THREE.Mesh(new THREE.ShapeGeometry(door), i % 3 === 1 ? new THREE.MeshBasicMaterial({ color: new THREE.Color('#eaa65a') }) : color('#120a0e'));
+    d.position.set(x, base + 0.1, zi + 0.43); scene.add(d);
+    if (i % 2 === 0) box(0.35, 0.5, 0.35, lamp, x + 2.25, base + 4.2, zi + 0.6);
+  }
+  // facciata della loggia: lastra di pietra bianca con 28 archi acuti (due per campata)
+  const front = new THREE.Shape();
+  front.moveTo(x0, 0); front.lineTo(x0 + L, 0); front.lineTo(x0 + L, H6); front.lineTo(x0, H6); front.lineTo(x0, 0);
+  const a = 0.82, hs = 3.3, apex = hs + Math.sqrt(3) * a;
+  const centers = [];
+  for (let i = 0; i < 28; i++) centers.push(-30.375 + i * 2.25);
+  for (const cx of centers) {
+    const h = new THREE.Path();
+    h.moveTo(cx - a, 0.05); h.lineTo(cx - a, hs);
+    for (let k = 1; k <= 6; k++) { const an = Math.PI - (Math.PI / 3) * k / 6; h.lineTo(cx + a + 2 * a * Math.cos(an), hs + 2 * a * Math.sin(an)); }
+    for (let k = 1; k <= 6; k++) { const an = Math.PI / 3 - (Math.PI / 3) * k / 6; h.lineTo(cx - a + 2 * a * Math.cos(an), hs + 2 * a * Math.sin(an)); }
+    h.lineTo(cx + a, 0.05); h.lineTo(cx - a, 0.05);
+    front.holes.push(h);
+  }
+  // fascia di quadrilobi sopra le colonne (tra un arco e l'altro)
+  const qy = apex + (H6 - apex) / 2 + 0.05, qr = 0.26;
+  for (let i = 0; i <= 28; i++) {
+    const cx = -31.5 + i * 2.25;
+    if (i === 0 || i === 28) continue;
+    const q = new THREE.Path();
+    for (let k = 0; k <= 32; k++) {
+      const an = k / 32 * Math.PI * 2, r = qr * (1 + 0.45 * Math.abs(Math.cos(2 * an)));
+      q[k ? 'lineTo' : 'moveTo'](cx + r * Math.cos(an), qy + r * Math.sin(an));
+    }
+    front.holes.push(q);
+  }
+  const slab = new THREE.Mesh(new THREE.ExtrudeGeometry(front, { depth: 0.5, bevelEnabled: false, curveSegments: 6 }), stone);
+  slab.position.set(0, base, zs - 0.5); scene.add(slab);
+  box(L + 0.4, 0.3, 0.8, stoneD, 0, base + H6 + 0.15, zs - 0.25);                     // cornice
+  // colonne tonde con capitello davanti ai pilastri, e balaustra tra le colonne
+  const colM = color('#fff6ec');
+  for (let i = 1; i < 28; i++) {
+    const cx = -31.5 + i * 2.25;
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, hs - 0.3, 8), colM);
+    c.position.set(cx, base + (hs - 0.3) / 2, zs + 0.12); scene.add(c);
+    box(0.62, 0.35, 0.4, stoneD, cx, base + hs - 0.12, zs + 0.1);                     // capitello
+  }
+  for (const cx of centers) {
+    box(1.5, 0.12, 0.3, stone, cx, base + 1.05, zs - 0.1);                             // corrimano
+    for (let k = 0; k < 5; k++) box(0.1, 0.9, 0.1, stone, cx - 0.6 + k * 0.3, base + 0.55, zs - 0.1);
+  }
 }
