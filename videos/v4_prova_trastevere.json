@@ -1,0 +1,219 @@
+{
+ "name": "v4_prova_trastevere",
+ "bpm": 120,
+ "hud": true,
+ "loop": false,
+ "workers": 4,
+ "contact_every": 0.5,
+ "scenes": [
+  {
+   "builder": "italy.trastevere_v4",
+   "beats": 10,
+   "params": {
+    "camera3d": {
+     "start": {
+      "eye": [
+       0.2,
+       3.0,
+       -1.2
+      ],
+      "target": [
+       0.2,
+       2.1,
+       -14.0
+      ],
+      "mm": 28
+     },
+     "moves": [
+      {
+       "type": "crane",
+       "at_beat": 0,
+       "beats": 4,
+       "via": [
+        -0.1,
+        2.9,
+        -1.6
+       ],
+       "to": {
+        "eye": [
+         -0.5,
+         2.5,
+         -2.4
+        ],
+        "target": [
+         0.1,
+         1.4,
+         -11.3
+        ],
+        "mm": 30
+       },
+       "ease": "inOutSine"
+      },
+      {
+       "type": "orbit",
+       "at_beat": 4,
+       "beats": 4,
+       "ease": "inOutSine",
+       "pivot": [
+        0.0,
+        1.2,
+        -10.6
+       ],
+       "to": {
+        "eye": [
+         0.35,
+         2.1,
+         -3.6
+        ],
+        "target": [
+         0.1,
+         1.6,
+         -10.8
+        ],
+        "mm": 36
+       }
+      },
+      {
+       "type": "push_in",
+       "at_beat": 8,
+       "beats": 2,
+       "ease": "inOutCubic",
+       "to": {
+        "eye": [
+         0.5,
+         2.0,
+         -4.1
+        ],
+        "target": [
+         0.15,
+         1.84,
+         -9.9
+        ],
+        "mm": 42
+       }
+      }
+     ],
+     "secondary": [
+      {
+       "at_beat": 0,
+       "beats": 4,
+       "eye": [
+        -0.3,
+        0,
+        0
+       ]
+      },
+      {
+       "at_beat": 4,
+       "beats": 4,
+       "roll": 0.035
+      }
+     ],
+     "punch_beats": [
+      0,
+      4,
+      8
+     ],
+     "drift": {
+      "eye": 0.015,
+      "target": 0.01,
+      "roll": 0.0015
+     }
+    },
+    "scooter_speed": 0.45,
+    "speed": [
+     {
+      "t": 0,
+      "speed": 1
+     },
+     {
+      "t": 2.0,
+      "speed": 0.25
+     },
+     {
+      "t": 4.0,
+      "speed": 1
+     }
+    ]
+   },
+   "events": [
+    {
+     "type": "caption",
+     "beat": 0,
+     "dur": 10,
+     "text": "how italy must feel like...",
+     "y": 150
+    },
+    {
+     "type": "callout",
+     "beat": 2,
+     "dur": 2,
+     "text": "SCOOTER",
+     "at": "scooter",
+     "box": [
+      16,
+      300
+     ],
+     "tab": "gold"
+    },
+    {
+     "type": "pop",
+     "beat": 4,
+     "dur": 2,
+     "text": "VROOM!",
+     "at": "scooter",
+     "hit": "scooter",
+     "level": "bar",
+     "offset": [
+      0,
+      -78
+     ]
+    },
+    {
+     "type": "rings",
+     "beat": 8,
+     "dur": 2,
+     "at": "riders",
+     "hit": "riders",
+     "level": "bar"
+    },
+    {
+     "type": "pop",
+     "beat": 8,
+     "dur": 2,
+     "text": "CIAO!",
+     "at": "riders",
+     "color": "coral",
+     "hit": "riders",
+     "level": "bar"
+    },
+    {
+     "type": "hud",
+     "beat": 3,
+     "dur": 1,
+     "label": "SLOWING..."
+    },
+    {
+     "type": "tapestop",
+     "beat": 3.5
+    },
+    {
+     "type": "hud",
+     "beat": 4,
+     "dur": 4,
+     "label": "4x SLOWER"
+    },
+    {
+     "type": "speedup",
+     "beat": 8
+    },
+    {
+     "type": "hud",
+     "beat": 8,
+     "dur": 1,
+     "label": "x4 FASTER!"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# Dipendenze solo per il controllo qualità (tools/analyze_video.py, tools/qa_report.py)
+numpy
+scipy
+opencv-python-headless
+pytest
+# serve anche ffmpeg nel PATH

@@ -47,7 +47,8 @@ def build_timeline(spec: dict):
     for sc, f0, f1 in zip(spec["scenes"], cuts, cuts[1:]):
         t0, dur = f0 / fps, (f1 - f0) / fps
         mod = scenes.load(sc["builder"])
-        params = dict(sc.get("params", {}), duration=dur)
+        # la scena riceve anche la lista di eventi (stessa lista di grafica e audio) e il BPM
+        params = dict(sc.get("params", {}), duration=dur, events=sc.get("events", []), bpm=float(spec["bpm"]))
         obj = mod.build(params, sc.get("camera"), fps)
         out.append((t0, dur, obj, sc))
     return out, cuts[-1] / fps
@@ -98,18 +99,23 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
             upscale_png(fr, out_dir / f"{spec['name']}_frame0.png")
         written += 1
 
-    for i in range(n):
-        t = i / fps
-        for t0, dur, obj, _ in timeline:
-            if t < t0 + dur or obj is timeline[-1][2]:
-                frame = obj.frame(t - t0)
-                # maschera calcolata subito dopo frame(): usa la copertura dei livelli appena disegnati
-                allow = getattr(obj, "stable", lambda _t: False)(t - t0)
-                break
+    global _TIMELINE
+    _TIMELINE = timeline
+    workers = int(spec.get("workers", 1))
+    if workers > 1:                     # scene lente (3D in Python): fotogrammi calcolati in parallelo, in ordine
+        import multiprocessing as mp
+        pool = mp.get_context("fork").Pool(workers)
+        produced = pool.imap(_frame_at, [(i, fps) for i in range(n)], chunksize=2)
+    else:
+        pool, produced = None, (_frame_at((i, fps)) for i in range(n))
+    for i, (frame, k, allow) in enumerate(produced):
+        obj = timeline[k][2]                    # stessa scena = stesso gruppo per lo stabilizzatore
         emit(stab.push(frame, obj, allow))
         if i % 30 == 0:
             print(f"\r  fotogramma {i + 1}/{n}", end="", flush=True)
     emit(stab.flush())
+    if pool is not None:
+        pool.close()
     writer.close()
     print(f"\r  {n} fotogrammi in {time.time() - started:.1f}s "
           f"(stabilizzati {stab.fixed} pixel isolati)")
@@ -117,6 +123,21 @@ def render(spec: dict, out_dir: Path = Path("output"), contact_every: float = 1.
                   title=f"{spec['name']}  ({total:.1f}s)")
     loop_report(spec, ends, out_dir)
     return out
+
+
+_TIMELINE = None
+
+
+def _frame_at(arg):
+    """Fotogramma i del montaggio: (immagine, scena, maschera dello stabilizzatore)."""
+    i, fps = arg
+    t = i / fps
+    for k, (t0, dur, obj, _) in enumerate(_TIMELINE):
+        if t < t0 + dur or obj is _TIMELINE[-1][2]:
+            frame = obj.frame(t - t0)
+            # maschera calcolata subito dopo frame(): usa la copertura dei livelli appena disegnati
+            allow = getattr(obj, "stable", lambda _t: False)(t - t0)
+            return frame, k, allow
 
 
 def loop_report(spec: dict, ends: dict, out_dir: Path) -> dict:
@@ -151,6 +172,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Renderizza un video descritto in JSON")
     ap.add_argument("video", type=Path, help="videos/<nome>.json")
     ap.add_argument("--out", type=Path, default=Path("output"))
+    ap.add_argument("--no-qa", action="store_true", help="salta il controllo qualità (solo per prove veloci)")
     args = ap.parse_args()
     if not check(verbose=False):
         check()
@@ -165,7 +187,22 @@ def main() -> int:
     info = probe(out)
     print(f"OK  {out}  {info['width']}x{info['height']}  {info['fps']:.0f} fps  "
           f"{info['duration']:.2f}s  audio={'si' if info['audio'] else 'no'}")
+    if spec.get("qa", True) and not args.no_qa:
+        return quality_check(out, spec)
     return 0
+
+
+def quality_check(out: Path, spec: dict) -> int:
+    """Ultimo passo obbligatorio (v4): misure, confronto col riferimento, foglio di contatto, esito."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+        import qa_report
+    except ImportError as e:            # scipy/opencv mancanti: lo diciamo chiaramente, non si salta in silenzio
+        print(f"QA NON ESEGUITA ({e}): pip install -r requirements-qa.txt")
+        return 1
+    print("Controllo qualità v4 ...")
+    rep = qa_report.run(out, need_loop=spec.get("loop", True))
+    return 0 if rep["esito"] == "CONSEGNABILE" else 3
 
 
 if __name__ == "__main__":

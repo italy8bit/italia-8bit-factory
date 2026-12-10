@@ -25,6 +25,8 @@ Z_REF = 10.0   # profondità del piano medio (parallasse 1, scala 1)
 # Easing
 # ---------------------------------------------------------------------------
 EASE = {
+    # LINEARE ESPLICITO (v4): vietato nelle mosse dei video (il test tests/v4 lo controlla nei JSON);
+    # resta solo per prove tecniche e compatibilità.
     "linear": lambda x: x,
     "inSine": lambda x: 1 - math.cos(x * math.pi / 2),
     "outSine": lambda x: math.sin(x * math.pi / 2),

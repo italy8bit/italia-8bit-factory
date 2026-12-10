@@ -130,3 +130,23 @@ fotogrammi 1080x1920 nelle cartelle `1_alba/` ... `4_sera/`.
 
 ## Santa Lucia (stile v3): fotogrammi delle 8 scene
 `python3 -m tools.santa_lucia` -> `output/santa_lucia/santa_lucia_scene.png` (foglio unico delle 8 scene, lupo V2 2D, mondo 3D unico). Fonti in `docs/fonti/santa_lucia.md`.
+## Controllo qualità (v4)
+Ogni video, prima di essere consegnato, passa un controllo automatico che lo misura e lo confronta con il
+video di riferimento ("spazzolino"). Si lancia così:
+
+```bash
+pip install -r requirements-qa.txt                       # una volta sola
+python3 tools/analyze_video.py output/mio_video.mp4      # solo le misure
+python3 tools/qa_report.py output/mio_video.mp4          # misure + confronto + foglio di contatto + esito
+```
+
+Cosa guarda, in parole semplici:
+- **movimento medio** (deve stare tra 5,5 e 10; il riferimento fa 7,9): quanto è "vivo" il video;
+- **fotogrammi fermi** (meno dell'1 %): la camera non si ferma mai;
+- **tagli netti** (al massimo 1 ogni 5 secondi): si passa da un'idea all'altra con la camera;
+- **rapporto on/off del battito** (tra 1,03 e 1,8): si vede che le cose si muovono a tempo di musica;
+- **audio**: c'è, ha il volume giusto (RMS tra -17 e -13 dB) e va a 120 BPM.
+
+Il risultato è un file `output/mio_video_qa.txt` con scritto **CONSEGNABILE** oppure **NON CONSEGNABILE**
+(con l'elenco di cosa non va), e un foglio di contatto `output/mio_video_qa_contact.png` con un fotogramma
+ogni mezzo secondo, da guardare a occhio. `render.py` lancia il controllo da solo alla fine di ogni video.

@@ -11,6 +11,7 @@ const ease = x => { x = Math.min(Math.max(x, 0), 1); return x * x * (3 - 2 * x);
 
 export function fovFromMM(mm) { return 2 * Math.atan(18 / mm) * 180 / Math.PI; }
 
+// opts.linear = tempo LINEARE ESPLICITO: vietato nei video v4 (solo per prove tecniche).
 export function applyCamera(camera, keys, t, opts = {}) {
   keys = [...keys].sort((a, b) => a.t - b.t);
   const t0 = keys[0].t, t1 = keys[keys.length - 1].t;
