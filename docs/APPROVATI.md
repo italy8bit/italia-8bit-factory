@@ -44,6 +44,9 @@ Prima compilazione: 10/12/2026, ricostruita dalla storia dei commit e dalle sche
 | Interni: cucina, salumeria, barberia, trattoria, soggiorno | `world/places/interni.js` | APPROVATO | 06/12/2026 |
 | Fogli orari (4 orari x 4 scenari) | `output/fogli_orari/` | APPROVATO (riferimento) | 06/12/2026 |
 | Santa Lucia (Italia in miniatura) | `world/places/santa_lucia.js` | PROVA | 06/12/2026 |
+| Pandoro e panettone 3D (solidi, trasparenti, fetta, spicchio, zucchero, piatto) | `world/lib/dolci.js`, foglio `output/dolci/01_studio_pandoro_panettone.png` | IN REVISIONE | 10/12/2026 |
+| Modulo How It Works dei dolci (fondale blu notte, piedistallo) | `world/places/howitworks_dolci.js` | IN REVISIONE | 10/12/2026 |
+| Cucina di Natale (cucina approvata + tavola con i dolci; la cucina non cambia) | `world/places/cucina_natale.js` | IN REVISIONE | 10/12/2026 |
 
 Nota: gli ambienti sono APPROVATI perché la tua bozza della Bibbia li elenca come "approvati esistenti" (sezione 4).
 La data è quella dei fogli orari.
@@ -52,6 +55,7 @@ La data è quella dei fogli orari.
 | Cosa | File | Stato | Data |
 |---|---|---|---|
 | pizza30 "How to make real Italian pizza" (video ufficiale n.1) | `archive/pizza30/` | APPROVATO E CONSEGNATO | 09/12/2026 |
+| "La guerra di Natale: pandoro vs panettone": storyboard | `tools/storyboard_dolci.py`, `output/pandoro_panettone_storyboard_v3.png`, fonti `docs/fonti/pandoro_panettone.md` | IN REVISIONE | 10/12/2026 |
 
 ## Documenti
 | Cosa | File | Stato | Data |

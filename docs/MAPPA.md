@@ -31,6 +31,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | Ambienti per orario | `output/fogli_orari/foglio_1_alba.png` ... `foglio_4_sera.png`, `panoramica_16.png` |
 | IMPACT MODE | `output/impact_mode_frame.png` |
 | Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
+| Pandoro vs panettone: storyboard e studio dei dolci | `output/pandoro_panettone_storyboard_v3.png`, `output/dolci/01_studio_pandoro_panettone.png` |
 
 ## I vecchi rami (riuniti il 10/12/2026)
 Prima il lavoro era sparso in 18 rami. Ora è tutto nel ramo unico (poi `main`). I rami vecchi possono restare su

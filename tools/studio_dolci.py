@@ -35,7 +35,7 @@ def still(items, cam, **kw):
 
 TRE4 = {"eye": [0.0, 0.4, 0.95], "target": [0, 0.13, 0], "mm": 42}
 ALTO = {"eye": [0.0, 0.85, 0.02], "target": [0, 0.0, 0], "mm": 42}
-VICINO = {"eye": [0.06, 0.26, 0.42], "target": [0.04, 0.09, 0.03], "mm": 42}
+VICINO = {"eye": [0.0, 0.2, 0.55], "target": [0.0, 0.1, 0.0], "mm": 42}
 
 PANNELLI = [
     ("PANDORO", [
@@ -52,7 +52,7 @@ PANNELLI = [
         ("dall'alto: taglio a croce", [{"what": "panettone"}], ALTO, {}),
         ("trasparente: uvetta e canditi", [{"what": "panettone", "clear": 1}], TRE4, {}),
         ("lo spicchio esce", [{"what": "panettone", "open": 1, "x": -0.03}], TRE4, {}),
-        ("spicchio: alveoli, uvetta, canditi", [{"what": "panettone", "open": 1, "x": -0.03}], VICINO, {}),
+        ("spicchio: alveoli, uvetta, canditi", [{"what": "spicchio", "rot": -20}], VICINO, {}),
         ("piatto: canditi spostati sul bordo", [{"what": "piatto"}], {"eye": [0, 0.62, 0.1], "target": [0, 0, 0], "mm": 42},
          {"pedestal": False}),
     ]),

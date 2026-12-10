@@ -11,32 +11,33 @@ import * as D from '../lib/dolci.js';
 
 export async function create(spec, { W, H }) {
   const T = D.textures();
+  const K = spec.k || 1;                     // scala del mondo: k = 6 -> dolci "monumento" accanto ad Alex (2,5D in metri)
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(spec.bg || '#141c38');
   const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 50);
   scene.add(camera);
   // fondo: cilindro grande blu notte (il cielo "chiave" non deve vedersi in questo modulo)
-  const wall = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 8, 48, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(spec.bg || '#141c38'), side: THREE.BackSide }));
-  wall.position.y = 2; scene.add(wall);
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(4 * Math.max(K, 1.5), 4 * Math.max(K, 1.5), 8 * Math.max(K, 1.5), 48, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(spec.bg || '#141c38'), side: THREE.BackSide }));
+  wall.position.y = 2 * Math.max(K, 1.5); scene.add(wall);
   scene.add(new THREE.HemisphereLight(0xdce6ff, 0x30304a, 1.1));
-  const key = new THREE.DirectionalLight(0xfff0d8, 2.4); key.position.set(-1.2, 2.2, 1.4);
+  const key = new THREE.DirectionalLight(0xfff0d8, 2.4); key.position.set(-1.2 * K, 2.2 * K, 1.4 * K);
   key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
-  Object.assign(key.shadow.camera, { left: -0.6, right: 0.6, top: 0.6, bottom: -0.6, near: 0.1, far: 6 });
+  Object.assign(key.shadow.camera, { left: -0.6 * K, right: 0.6 * K, top: 0.6 * K, bottom: -0.6 * K, near: 0.1, far: 6 * K });
   scene.add(key);
   const back = new THREE.DirectionalLight(0x9fd8ff, 1.3); back.position.set(1.0, 0.8, -1.5); scene.add(back);
 
   // fondale: pavimento scuro che sfuma nel fondo (piano grande) + grana fissa a puntini
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 48), new THREE.MeshLambertMaterial({ color: new THREE.Color(spec.bg || '#141c38').multiplyScalar(1.25) }));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(3 * Math.max(K, 1.5), 48), new THREE.MeshLambertMaterial({ color: new THREE.Color(spec.bg || '#141c38').multiplyScalar(1.25) }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-  const dots = new THREE.Group(); scene.add(dots);
+  const dots = new THREE.Group(); dots.scale.setScalar(K); scene.add(dots);
   for (let i = 0; i < 60; i++) {                                         // "stelline" fisse nel fondo: profondità senza scritte
     const s = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.012), new THREE.MeshBasicMaterial({ color: new THREE.Color(i % 3 ? '#2c3a6a' : '#3e5288') }));
-    s.position.set((hash(i, 1, 5) - 0.5) * 4, 0.3 + hash(i, 2, 5) * 2.2, -2.2); dots.add(s);
+    s.position.set((hash(i, 1, 5) - 0.5) * 4, 0.3 + hash(i, 2, 5) * 2.2, -2.2); s.scale.setScalar(1); dots.add(s);
   }
   const groups = [];
   const items = spec.items || [{ what: 'pandoro' }];
   for (const it of items) {
-    const g = new THREE.Group(); g.position.set(it.x || 0, 0, it.z || 0); scene.add(g);
+    const g = new THREE.Group(); g.position.set((it.x || 0) * K, 0, (it.z || 0) * K); g.scale.setScalar(K); scene.add(g);
     let y0 = 0;
     if (spec.pedestal !== false && (it.what === 'pandoro' || it.what === 'panettone')) {
       const ped = new THREE.Group(); g.add(ped);
@@ -61,14 +62,17 @@ export async function create(spec, { W, H }) {
       }
     }
     if (it.what === 'panettone') {
-      const len = Math.PI / 4, mid0 = -Math.PI / 4 - len / 2;            // spicchio di 45 gradi, tra destra e camera
+      const len = Math.PI / 4, mid0 = 0;                                 // spicchio di 45 gradi a destra: un taglio guarda la camera
       if (open > 0) {
         const body = D.panettone(T, { phi0: mid0 + len, len: Math.PI * 2 - len }), w = D.panettone(T, { phi0: mid0, len, clear: false, inclusions: false });
         body.userData.setClear(it.clear || 0); s.add(body);
-        w.position.set(0.075 * open, 0.015 * Math.sin(Math.PI * open), 0.075 * open); w.rotation.y = -0.5 * open; s.add(w);
+        w.position.set(0.06 * open, 0.015 * Math.sin(Math.PI * open), 0.11 * open); s.add(w);
       } else {
         const p = D.panettone(T); p.userData.setClear(it.clear || 0); s.add(p);
       }
+    }
+    if (it.what === 'spicchio') {                                        // spicchio da solo, un taglio verso la camera
+      const w = D.panettone(T, { phi0: 0, len: Math.PI / 4, clear: false, inclusions: false }); w.position.x = -0.05; s.add(w);
     }
     if (it.what === 'piatto') {
       s.add(D.piatto(T, 0.14));
@@ -85,7 +89,7 @@ export async function create(spec, { W, H }) {
     const q = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshBasicMaterial({ map: T[n] }));
     q.position.set((i - (spec.swatches.length - 1) / 2) * 0.24, 1.2, 0); scene.add(q);
   });
-  const fall = D.zuccheroCade(T, { r: 0.1, top: 0.45, bottom: 0.06, period: 2 }); scene.add(fall);
+  const fall = D.zuccheroCade(T, { r: 0.1, top: 0.45, bottom: 0.06, period: 2 }); fall.scale.setScalar(K); scene.add(fall);
 
   const cam = spec.cam || { eye: [0, 0.32, 0.9], target: [0, 0.12, 0], mm: 50 };
   const anchors = {};
