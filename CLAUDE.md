@@ -3,6 +3,9 @@
 **La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.1, 10/12/2026).** Questo file ne è il riassunto operativo.
 Se qualcosa qui contraddice la Bibbia, vince la Bibbia: correggi questo file.
 
+## Eccezione
+Il video di **Santa Lucia** (Andrea) si finisce con le regole con cui è nato. I video successivi seguono la Bibbia.
+
 ## Con chi lavori
 - Il proprietario è **Giulio**: lavora da iPad e non è uno sviluppatore. Italiano semplice, risposte brevi; termini o
   frasi in inglese vanno bene quando aiutano.
@@ -25,8 +28,8 @@ Se qualcosa qui contraddice la Bibbia, vince la Bibbia: correggi questo file.
 - Lingua del video: italiano **o** inglese, scelta per ogni video; mai mescolate.
 - Durata: verticali 30, 60 o 90 s; orizzontali 5, 10 o 15 min. La somma delle scene = durata esatta.
 - Dopamine Loop in ogni video: hook, curiosità, payoff, open loop.
-- **Loop perfetto: obbligatorio nei verticali con Alex.** Non richiesto negli orizzontali.
-- **IMPACT MODE: facoltativo, al massimo 1 per video, solo verticali con Alex**, mai nel primo o nell'ultimo
+- **Loop perfetto: obbligatorio in tutti i verticali brevi** (con o senza Alex). Non richiesto negli orizzontali.
+- **IMPACT MODE: solo se Giulio lo chiede in fase di scrittura**, solo verticali brevi con Alex, al massimo 1, mai nel primo o nell'ultimo
   fotogramma; scritta col font dei titoli (`engine/gfx/arcade_font.py`).
 
 ## Alex Donghi (scheda: `docs/ALEX_BIBBIA.md`)

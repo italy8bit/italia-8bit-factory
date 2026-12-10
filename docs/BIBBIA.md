@@ -12,7 +12,7 @@ Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio
 | Versione | Data | Cosa cambia |
 |---|---|---|
 | 1.0 | dicembre 2026 | Bozza di Giulio. |
-| 1.1 | 10/12/2026 | Numerazione sistemata. Loop e IMPACT MODE solo nei video verticali e solo con Alex; IMPACT diventa facoltativo (al massimo 1 per video) e la sua scritta usa il font dei titoli. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
+| 1.1 | 10/12/2026 | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
 
 ### Gerarchia dei documenti
 1. **Questa Bibbia** (`docs/BIBBIA.md`): vince su tutto.
@@ -23,6 +23,10 @@ Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio
 5. **`docs/NOTE_TECNICHE.md`**: dettagli tecnici e storia delle prove.
 6. **Archivio storico**: `docs/master/` (prompt master v3-v7, MASTER VISUAL PROMPT in inglese). Hanno **meno autorità**
    di questa Bibbia: si consultano come riferimento, non come regole.
+
+### Eccezione: video di Santa Lucia
+Il video di Santa Lucia (in lavorazione con Andrea) si finisce come è stato iniziato, con le sue regole
+(`docs/archivio/CLAUDE_fino_al_2026-12-10.md`, sezione "VIDEO SANTA LUCIA"). Tutti i video successivi seguono questa Bibbia.
 
 ### Glossario
 | Termine | Significato |
@@ -198,7 +202,7 @@ storiche (nel rispetto delle regole legali e visive), guidare spiegazioni e dimo
 quando una mappa, un'infografica o una narrazione senza personaggio funziona meglio.
 
 La sua personalità determina tempi comici, pause, reazioni e ritmo. Non è obbligatorio in ogni video.
-**Senza Alex non ci sono né IMPACT MODE né loop obbligatorio** (sezioni 8 e 9).
+**Senza Alex non c'è IMPACT MODE** (sezione 8). Il loop invece vale per tutti i verticali brevi, con o senza Alex (sezione 9).
 
 ## 2.15 Divieti
 Vietato: modificare il disegno base; usare immagini AI; inserire testo dentro la scena; aggiungere il pollice alle
@@ -414,7 +418,7 @@ La somma delle scene coincide esattamente con la durata richiesta.
 ## 6.4 Storyboard obbligatorio
 Ogni storyboard indica: durata totale; timing di ogni scena; funzione narrativa; tipo e movimento di camera; mappe o
 grafiche; transizioni in entrata e in uscita; direzione artistica; azioni e reazioni di Alex; voce, dialoghi e pause;
-musica ed effetti; payoff; open loop; per i verticali con Alex, raccordo tra ultimo e primo fotogramma; IMPACT MODE se
+musica ed effetti; payoff; open loop; per i verticali, raccordo tra ultimo e primo fotogramma; IMPACT MODE se
 usato.
 
 ------------------------------------------------------------------------
@@ -452,8 +456,9 @@ IMPACT MODE è il trattamento grafico ufficiale e riconoscibile di 8BIT ITALY pe
 una battuta memorabile o una rivelazione. È un evento raro e intenzionale, non una transizione ricorrente.
 
 ## 8.1 Quando si usa
-- **Facoltativo:** non va messo in ogni video. Si usa solo quando c'è un momento che lo merita.
-- **Solo nei video verticali** e **solo quando c'è Alex**.
+- **Solo se richiesto in fase di scrittura** (idea e script): Giulio lo chiede per quel video. Non va messo in ogni video
+  e Claude Code non lo aggiunge di sua iniziativa (può solo proporlo).
+- **Solo nei video verticali brevi** e **solo quando c'è Alex**.
 - **Al massimo una volta per video.**
 - Mai nel primo fotogramma, mai nell'ultimo; non apre e non chiude il video.
 - Finisce e torna alla normale V3 prima della transizione finale del loop.
@@ -509,7 +514,7 @@ usa un suo font "impatto"; secondo questa regola deve usare il font ARCADE.
 # 9. SEAMLESS LOOP
 
 ## 9.1 Quando è obbligatorio
-**Nei video verticali con Alex** l'ultimo fotogramma si raccorda al primo senza stacco percepibile. È un requisito
+**In tutti i video verticali brevi**, con o senza Alex, l'ultimo fotogramma si raccorda al primo senza stacco percepibile. È un requisito
 bloccante, previsto già nello storyboard, non un effetto aggiunto alla fine.
 Nei video orizzontali il loop non è richiesto.
 
@@ -536,7 +541,7 @@ Il workflow è sequenziale. Non saltare fasi e non avviare il render completo pr
    verifica i fatti con fonti affidabili, scrive il testo, struttura il Dopamine Loop e propone il trattamento visivo.
    Distinguere fatti documentati, interpretazioni e battute.
 2. **Storyboard** con `tools/storyboard.py`: timing, scene, camera, transizioni, azioni, grafiche, audio, payoff,
-   raccordo del loop (verticali con Alex) ed eventuale IMPACT MODE (al massimo uno).
+   raccordo del loop (tutti i verticali) ed eventuale IMPACT MODE (solo se richiesto, al massimo uno).
 3. **Proof render:** solo il render di prova.
 4. **Revisione e approvazione:** foglio di contatto con un fotogramma ogni 0,5 s, più script, storyboard, timing,
    inquadrature, location, animazioni, grafiche, transizioni e verifica del loop. Si aspetta l'ok esplicito di Giulio;
@@ -624,7 +629,7 @@ codice, dipendenze, modelli, pesi, voci, dataset e asset inclusi.
 - risoluzione 1080x1920 (o 1920x1080), 30 fps, H.264 yuv420p, audio AAC;
 - loudness -14 LUFS ±1 e picco reale <= -1,5 dBTP (salvo traccia muta scelta: `"audio": false`);
 - tempo 120 BPM ±3;
-- loop (verticali con Alex): differenza media primo/ultimo fotogramma <= 3.
+- loop (tutti i verticali): differenza media primo/ultimo fotogramma <= 3.
 
 **Consigli non bloccanti** (dal master v4): movimento medio, fotogrammi fermi, numero di tagli, movimento sul battito.
 
@@ -640,7 +645,7 @@ Niente oscillazioni tra fotogrammi; pixel e contorni stabili. Test: `python3 -m 
 
 ## 14.4 Esito
 Ogni render ha un esito: `CONSEGNABILE` o `NON CONSEGNABILE`. Gli errori bloccanti impediscono la consegna; i consigli
-sono separati. Il loop (verticali con Alex) è bloccante.
+sono separati. Il loop (tutti i verticali) è bloccante.
 
 ------------------------------------------------------------------------
 
@@ -663,8 +668,8 @@ Non le decide Claude Code: può proporre opzioni, segnandole come **[PROPOSTA]**
 5. KPI e obiettivi per piattaforma.
 6. Palette V3 fissa per inquadratura invece che per fotogramma (proposta in 3.3).
 
-Decise il 10/12/2026: metrica audio (LUFS, sezione 5.5); formato orizzontale 640x360 x3; IMPACT e loop solo verticali
-con Alex; IMPACT facoltativo; esperimento lupo 3D chiuso.
+Decise il 10/12/2026: metrica audio (LUFS, sezione 5.5); formato orizzontale 640x360 x3; loop in tutti i verticali brevi; IMPACT solo
+verticali brevi con Alex e solo se richiesto; esperimento lupo 3D chiuso.
 
 ------------------------------------------------------------------------
 
@@ -675,7 +680,7 @@ Agisci come responsabile tecnico e creativo della pipeline 8BIT ITALY; Giulio è
 2. Non inventare decisioni ancora aperte.
 3. Non modificare asset approvati senza autorizzazione (controlla `docs/APPROVATI.md`).
 4. Non saltare revisione e approvazione; niente render completo prima dell'ok al proof.
-5. Non dichiarare consegnabile un video che non supera la QA. Il loop (verticali con Alex) è bloccante.
+5. Non dichiarare consegnabile un video che non supera la QA. Il loop (tutti i verticali) è bloccante.
 6. Coerenza tra Alex 2.5D, ambienti 3D e finitura V3.
 7. Parti sempre da `main` aggiornato e salva spesso (sezione 11).
 8. Tieni aggiornati Bibbia, `CLAUDE.md`, README, mappa e registro degli approvati.
