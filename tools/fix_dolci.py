@@ -27,8 +27,8 @@ def main(out=Path("output/dolci/02_fix_pandoro_piatto.png")):
     y = top + 1280 + 15
     d.text((pad, y), "PANDORO: alto 20 cm (prima 24)", font=mid, fill=(120, 200, 230))
     d.text((pad, y + 35), "base 20 cm, cima piatta 12 cm, stessa stella a 8 punte", font=small, fill=(220, 220, 220))
-    d.text((pad * 2 + 720, y), "PIATTO: verde bosco, non brucia più", font=mid, fill=(120, 200, 230))
-    d.text((pad * 2 + 720, y + 35), "ceramica verde di Natale (prima bianca)", font=small, fill=(220, 220, 220))
+    d.text((pad * 2 + 720, y), "PIATTO: crema, non brucia più", font=mid, fill=(120, 200, 230))
+    d.text((pad * 2 + 720, y + 35), "ceramica crema a tono medio (prima bianca)", font=small, fill=(220, 220, 220))
     out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out)
     print("scritto", out)

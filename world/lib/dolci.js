@@ -22,7 +22,7 @@ export const RAMPE = {
   cedro:      ['#0c2008', '#163610', '#22501a', '#326a26', '#4e8638'],                         // cedro candito: verde scuro
   carta:      ['#4a2810', '#6c401c', '#8e5a2a', '#ae783c', '#c89652', '#e0b470'],              // pirottino (carta da forno)
   zucchero:   ['#c8c0c8', '#e0dce2', '#f2eff0', '#fbfaf6', '#ffffff'],
-  piatto:     ['#0c2414', '#163a20', '#22502c', '#33683c', '#4a7c50'],                         // piatto verde bosco di Natale (non brucia sotto la lampada)
+  piatto:     ['#4b4840', '#645f54', '#7e7766', '#98907c', '#b4ac96'],                         // piatto crema (scelta di Giulio), tono medio: non brucia sotto la lampada
   busta:      ['#9ab0c4', '#c0d2de', '#dde8ee', '#f2f7fa', '#ffffff'],
 };
 export const GUIDA = '#b8deef';                 // azzurro delle linee guida (come la moka "How It Works")
@@ -332,7 +332,7 @@ export function panettone(T, { phi0 = 0, len = Math.PI * 2, clear = true, inclus
   return g;
 }
 
-// piatto piano di ceramica verde bosco (3D vero, tornito): fondo con piede, cavetto piatto, tesa che sale, bordo tondo
+// piatto piano di ceramica crema (3D vero, tornito): fondo con piede, cavetto piatto, tesa che sale, bordo tondo
 export function piatto(T, r = 0.13) {
   const P = [[0, 0.004], [r * 0.38, 0.004], [r * 0.4, 0], [r * 0.46, 0], [r * 0.5, 0.003], [r * 0.6, 0.003], [r * 0.66, 0.006],
              [r * 0.85, 0.013], [r * 0.97, 0.017], [r, 0.0185], [r * 1.005, 0.0205], [r * 0.99, 0.022], [r * 0.95, 0.0205],
