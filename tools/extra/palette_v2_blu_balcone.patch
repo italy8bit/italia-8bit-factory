@@ -1,0 +1,30 @@
+diff --git a/world/places/balcone.js b/world/places/balcone.js
+index 7e93eef..815f730 100644
+--- a/world/places/balcone.js
++++ b/world/places/balcone.js
+@@ -11,6 +11,9 @@ import { pixelTexture, hash } from '../lib/pixel.js';
+ import { matTex } from '../lib/library.js';
+ import { styleOf } from '../lib/style.js';
+ import { createWolfSDF, WOLF_COLORS } from '../lib/wolfsdf.js';
++// pelle 'blu' (Lupo base v2): pelo blu, crema, occhi verdi, foulard rosso, nero e bianco (niente marroni del lupo vecchio)
++const WOLF_COLORS_BLU = ['#3e57a2', '#2a3d78', '#5a76c4', '#1a2752', '#eedabb', '#d8bf9e', '#f9ecd6', '#2c7a44', '#48ac5c',
++  '#84d67c', '#c62a24', '#9a1e1a', '#1c1512', '#ffffff', '#fff6ec'];
+ 
+ const SHOTS = [
+   { eye: [0.3, 1.6, 2.9], target: [-0.6, 1.5, -6], mm: 22 },       // largo: tavolo, balcone, città dietro
+@@ -284,7 +287,7 @@ export async function create(spec, { W, H }) {
+   // ================= il LUPO (facoltativo, spec.wolf): seduto dietro il tavolo, guarda in camera, tazzina in mano
+   let mw = null;
+   if (spec.wolf) {
+-    mw = createWolfSDF({ outfit: spec.wolf === true ? 'base' : spec.wolf }); const S = 0.95;
++    mw = createWolfSDF({ outfit: spec.wolf === true ? 'base' : spec.wolf, skin: spec.wolfSkin || 'base' }); const S = 0.95;
+     mw.root.scale.setScalar(S); mw.root.position.set(0, 0.13, -0.78); scene.add(mw.root);
+     const stool = new THREE.Group(); stool.position.set(0, 0, -0.8); scene.add(stool);
+     put(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 14), wood, 0, 0.46, 0, stool);
+@@ -318,5 +321,5 @@ export async function create(spec, { W, H }) {
+   }
+   const anchors = { table: new THREE.Vector3(0, TOP + 0.05, -0.2), ashtray: new THREE.Vector3(-0.08, TOP + 0.04, -0.24),
+     plant: new THREE.Vector3(0.09, TOP + 0.12, -0.16), dome: new THREE.Vector3(DX, DY + 28, DZ), railing: new THREE.Vector3(0.8, 1.0, RZ) };
+-  return { scene, camera, anchors, paletteAdd: spec.wolf ? WOLF_COLORS : undefined, post: { fogColor: [0.72, 0.87, 0.94], fogNear: 40, fogFar: 320, fogSteps: 4, fogMax: 0.45, sat: 1.1, ditherBias: 0.55 }, update };
++  return { scene, camera, anchors, paletteAdd: spec.wolf ? (spec.wolfSkin === 'blu' ? WOLF_COLORS_BLU : WOLF_COLORS) : undefined, post: { fogColor: [0.72, 0.87, 0.94], fogNear: 40, fogFar: 320, fogSteps: 4, fogMax: 0.45, sat: 1.1, ditherBias: 0.55 }, update };
+ }
