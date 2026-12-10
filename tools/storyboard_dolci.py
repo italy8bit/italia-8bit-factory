@@ -141,11 +141,11 @@ def grafica(fr, sub=None, cap=None, title=None, small=None, labels=(), firma=Tru
 
 
 # ------------------------------------------------------------------ inquadrature
-C1 = {"eye": [-0.85, 1.3, 2.3], "target": [-0.95, 1.0, -1.6], "mm": 22}       # cucina: fotogramma 0 e 59,97
-C1b = {"eye": [-0.88, 1.25, 1.5], "target": [-0.95, 1.02, -1.6], "mm": 22}       # push-in
-C2 = {"eye": [1.2, 1.4, 1.6], "target": [-1.1, 1.05, -2.3], "mm": 22}        # 3/4 da destra, NPC dietro
+C1 = {"eye": [-0.88, 1.25, 1.3], "target": [-0.95, 1.0, -1.6], "mm": 24}       # cucina: fotogramma 0 e 59,97
+C1b = {"eye": [-0.9, 1.2, 0.7], "target": [-0.95, 1.0, -1.6], "mm": 24}       # push-in
+C2 = {"eye": [1.2, 1.4, 1.6], "target": [-1.1, 1.05, -2.3], "mm": 22}        # 3/4 da destra
 C2b = {"eye": [-1.0, 1.05, -0.35], "target": [-1.23, 0.88, -1.15], "mm": 24}     # push-in sul pandoro
-C14 = {"eye": [-0.95, 1.45, -1.02], "target": [-0.95, 0.77, -1.08], "mm": 24}    # top-down sul piatto
+C14 = {"eye": [-0.95, 1.06, -0.5], "target": [-0.95, 0.8, -1.08], "mm": 32}    # dall'alto sul piatto (non sotto la lampada)
 C14b = {"eye": [-0.5, 1.35, 1.2], "target": [-0.95, 1.1, -1.8], "mm": 22}       # tilt su Alex
 C15 = {"eye": [-0.9, 1.35, 0.9], "target": [-0.95, 1.15, -1.6], "mm": 24}         # più stretta
 ALEX_TAVOLA = (-0.95, 0.0, -2.0)
@@ -253,17 +253,17 @@ PANNELLI = [
       "tic-tac dell'orologio",
       b_cucina(C1b, braccia="indica", talk=1, expr="capisci", sub="Pandoro o panettone? Rispondi bene...",
                cap="CUCINA ITALIANA: 24 DICEMBRE")),
-    P(5.0, "2 TENSIONE", "3/4 da destra, poi pan da sx a dx sugli NPC: bimba (lato pandoro) e nonno (lato panettone), "
-      "dietro Alex, muti, si guardano. Alex 3/4 si sistema il foulard.", "Nel quartiere risolvo tutto io. Questa guerra no.",
+    P(5.0, "2 TENSIONE", "3/4 da destra, lento pan da sx a dx: Alex da solo (niente NPC, scelta di Giulio), si sistema il "
+      "foulard. Dietro l'albero acceso e i pacchi.", "Nel quartiere risolvo tutto io. Questa guerra no.",
       "due bip chiptune opposti, uno per lato",
-      b_cucina(C2, vista="34", specchio=True, expr="odio amo", talk=1, npcs=(("bimba", (-2.05, 0, -2.6)), ("nonno", (-0.2, 0, -3.4))),
+      b_cucina(C2, vista="34", specchio=True, expr="odio amo", talk=1,
                sub="Nel quartiere risolvo tutto io. Questa guerra *no*.")),
     P(7.0, "2 -> 3", "Push-in sul pandoro della tavola: diventa il modulo (match cut sulla forma).",
       "Allora... guardiamoli dentro.", "whoosh in arrivo",
       b_cucina(C2b, alex_on=False, sub="Allora... guardiamoli *dentro*.")),
-    P(9.0, "3 INGRESSO MODULO", "La cucina si dissolve nel fondale blu notte: piedistallo rotante, luce dall'alto-sx. "
-      "Il pandoro si ritrova sul piedistallo (dolly avanti). Alex fuori scena.", "(nessuna voce)", "whoosh + arpeggio",
-      b_mod(M5, [{"what": "pandoro", "rot": 10}], sub="Modalità *HOW IT WORKS*")),
+    P(9.0, "3 INGRESSO MODULO", "La cucina si dissolve nel fondale blu notte (scena isolata, nessuna scritta): piedistallo rotante, "
+      "luce dall'alto-sx. Il pandoro si ritrova sul piedistallo (dolly avanti). Alex fuori scena.", "(nessuna voce)", "whoosh + arpeggio",
+      b_mod(M5, [{"what": "pandoro", "rot": 10}], sub="")),
     P(11.5, "4 PANDORO SOLIDO", "Orbit lento 3/4 dall'alto, il pandoro gira 360 gradi. Alex entra in primo piano a dx e indica.",
       "Il pandoro. Verona, stella a otto punte.", "carillon",
       b_mod(M4, [{"what": "pandoro", "rot": 25}], alex_at=(1.75, 0, 0.9), vista="34", specchio=True, braccia="indica avanti", talk=2,
@@ -298,7 +298,7 @@ PANNELLI = [
       b_mod(M5, [{"what": "panettone", "clear": 1}], alex_at=(-1.45, 0, 1.0), vista="34", braccia="zampa sul fianco",
             title="PANETTONE", sub="Almeno il *venti per cento* tra uvetta e canditi.",
             labels3d=(("BURRO: ALMENO 16%", (0.3, 0.8, 0.3), (10, -80)), ("TUORLO: ALMENO 4%", (0.4, 0.4, 0.3), (20, -20)),
-                      ("UVETTA + CANDITI: ALMENO 20%", (0.0, 0.6, 0.45), (-20, 70)), ("LIEVITO NATURALE", (-0.1, 1.0, 0.2), (10, -110))))),
+                      ("UVETTA + CANDITI: ALMENO 20%", (0.0, 0.6, 0.45), (-20, 70))))),
     P(31.5, "11 FUNZIONAMENTO", "Macro: uno spicchio verticale esce dal panettone: uvetta a grappoli e cubetti di arancia e cedro. "
       "Alex sorpreso (\"ma che fai\").", "E se mancano... va scritto sul nome. Come una confessione.", "taglio + bling sui canditi",
       b_mod(M11, [{"what": "panettone", "open": 1, "x": -0.03}], alex_at=(-1.05, 0, 1.3), vista="34", expr="ma che fai", talk=1,
@@ -315,7 +315,7 @@ PANNELLI = [
     P(42.5, "13 PAYOFF", "Push-in sulla barra del pandoro; Alex pausa e guarda in camera prima della battuta.",
       "Il panettone? Ha più carattere.", "-",
       b_grafico(push=True, expr="capisci", braccia="zampa sul fianco", talk=1, sub="Il panettone? Ha più *carattere*.")),
-    P(45.0, "14 BATTUTA", "Le barre si sciolgono in tovaglia: ritorno in cucina. Top-down sul piatto: fetta di panettone, "
+    P(45.0, "14 BATTUTA", "Le barre si sciolgono in tovaglia: ritorno in cucina. Inquadratura dall'alto in 3/4 sul piatto 3D (luce come la scena dopo): fetta di panettone, "
       "canditi spinti sul bordo in un mucchietto.", "E tu che sposti i canditi sul bordo del piatto...", "-",
       b_cucina(C14, table="piatto", alex_on=False, sub="E tu che sposti i canditi sul bordo...")),
     P(48.5, "14 BATTUTA", "Tilt su Alex: 3/4, sopracciglio alzato, indica la camera.", "...ti vedo.", "effetto \"scoperto!\"",
@@ -325,10 +325,13 @@ PANNELLI = [
       "Io? Tutti e due. Una fetta per tradizione... e una per la pace in famiglia. La colomba? Ne parliamo a Pasqua.",
       "musica che scende",
       b_cucina(C15, expr="sorriso vero", braccia="mani sui fianchi", talk=2, sub="La colomba? Ne parliamo a *Pasqua*.")),
-    P(55.5, "15 CHIUSURA", "Pausa, voce bassa, occhiolino.", "Capisci?", "ultimo campanellino sull'occhiolino",
+    P(54.6, "15 CHIUSURA", "Pausa, voce bassa, occhiolino.", "Capisci?", "campanellino sull'occhiolino",
       b_cucina(C15, expr="occhiolino", sub="Capisci?")),
+    P(55.6, "15 BUON NATALE", "Alex saluta con la zampa, sorriso vero (richiesta di Giulio: chiude con Buon Natale).",
+      "Buon Natale!", "ultimo campanellino, la musica scende",
+      b_cucina(C15, expr="sorriso vero", braccia="saluto", talk=2, sub="Buon *Natale*!")),
     P(58.0, "16 RITORNO AL LOOP", "Pull-back fino all'inquadratura esatta del fotogramma 0; Alex torna in posa frontale; "
-      "NPC fuori scena.", "(nessuna voce)", "la musica arriva al punto da cui riparte",
+      "stessa luce.", "(nessuna voce)", "la musica arriva al punto da cui riparte",
       b_cucina(C1, sub="Pandoro o panettone? Scrivilo nei *commenti*.")),
     P(59.97, "16 ULTIMO FOTOGRAMMA", "Fotogramma 1799 = fotogramma 0 (sottotitolo sparito a 59,5): il video ricomincia "
       "senza stacco. QA: differenza media <= 3.", "-", "accordo da cui parte la battuta 1",
@@ -367,10 +370,10 @@ def main(out=OUT / "pandoro_panettone_storyboard_v3.png"):
     d = ImageDraw.Draw(sheet)
     d.text((g, 14), "STORYBOARD - La guerra di Natale: pandoro vs panettone  (60 s, 9:16, italiano, stile V3)",
            font=fb, fill=(244, 170, 60))
-    d.text((g, 62), "IN REVISIONE. 22 momenti chiave su 16 scene (somma 60,0 s). Fotogrammi veri del motore: cucina approvata "
-                    "+ modulo How It Works nuovo (PROVA), Alex 2.5D, grafica V3.", font=fs, fill=(236, 244, 248))
+    d.text((g, 62), "IN REVISIONE (v2, note di Giulio del 10/12). 23 momenti chiave su 16 scene (somma 60,0 s). Fotogrammi veri del motore: cucina approvata "
+                    "+ addobbi di Natale + modulo isolato nuovo (PROVA), solo Alex (niente NPC, scelta di Giulio), Alex 2.5D, grafica V3.", font=fs, fill=(236, 244, 248))
     d.text((g, 86), "Pose e gesti di Alex indicativi (nel video sono animati sui battiti). Voce: campione di prova. "
-                    "Musica: da confermare.", font=fs, fill=(200, 210, 220))
+                    "Musica: chiptune natalizia.", font=fs, fill=(200, 210, 220))
     for i, (p, im) in enumerate(zip(PANNELLI, imgs)):
         r, c = divmod(i, cols)
         x0, y0 = g + c * (W + g), 120 + r * (H + TH + g)

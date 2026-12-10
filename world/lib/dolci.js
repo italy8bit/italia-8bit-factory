@@ -1,7 +1,8 @@
 // DOLCI DI NATALE (PROVA, 10/12/2026): pandoro e panettone in 3D procedurale, tutto in codice (niente immagini).
 // Video "La guerra di Natale: pandoro vs panettone". Misure in METRI, come nella realtà (dolci da 1 kg):
-//   pandoro   alto 21 cm, stella a 8 punte larga 21 cm alla base, punta tonda di 6 cm;
-//   panettone 18 cm di diametro, alto 17,5 cm (10 cm di "cilindro" nel pirottino di carta + cupola).
+//   pandoro   alto 24 cm, stella a 8 punte larga 20 cm alla base e 12 cm in cima, cima PIATTA con bordo tondo;
+//   panettone 20 cm di diametro, alto 20,5 cm (12 cm di cilindro + cupola che sborda un poco), crosta dorata.
+// Ingombro di tutti e due: 20 x 20 cm (indicazione di Giulio, 10/12, con le reference in reference/natale/).
 // Ogni dolce si costruisce a PEZZI (fette): pandoro(h0, h1) = la parte tra due altezze (0..1), con i tagli chiusi
 // dalla mollica; panettone(phi0, phiLen) = uno spicchio verticale (2*PI = intero), con le facce del taglio.
 // Le texture sono a pixel (pixelTexture, rampe di colori proprie qui sotto, dithering Bayer 4x4 come tutto il progetto).
@@ -14,14 +15,14 @@ import { pixelTexture, hash, smooth, RAMPS } from './pixel.js';
 export const RAMPE = {
   pd_crosta:  ['#4e2208', '#7e4210', '#ac6618', '#d08c24', '#e8b23c', '#f6d466', '#fdeaa0'],   // crosta del pandoro: oro bruno
   pd_mollica: ['#9a7a2a', '#c4a038', '#e0c04c', '#f0d662', '#f8e680', '#fdf2aa', '#fffad4'],   // mollica: giallo burro
-  pt_crosta:  ['#24100a', '#3e1c0e', '#602e14', '#84461e', '#a8622a', '#c8843c', '#e2a858'],   // cupola del panettone: bruno scuro
-  pt_mollica: ['#9c8040', '#bea054', '#d8bc6a', '#e8d284', '#f2e2a2', '#faf0c6', '#fffae4'],   // mollica: crema-giallo pallido
-  uvetta:     ['#160810', '#2c1018', '#4a1c24', '#6a2e30', '#8c4840'],
-  arancia:    ['#7a2e06', '#b0500a', '#dc7614', '#f49c2c', '#fcc660'],                         // scorza d'arancia candita
-  cedro:      ['#3c5414', '#628226', '#8cae3e', '#b8d466', '#e0ee9c'],                         // cedro candito
+  pt_crosta:  ['#3a1a0a', '#62300f', '#8c4a18', '#b46a26', '#d08a34', '#e6ac4e', '#f4cc7a'],   // crosta del panettone: dorata
+  pt_mollica: ['#a88a3c', '#c8aa50', '#e0c466', '#eed67e', '#f6e49a', '#fbf0bc', '#fff8dc'],   // mollica: giallo chiaro
+  uvetta:     ['#140a06', '#2a160c', '#442414', '#603620', '#7e4c30'],                         // uvetta: marrone scuro
+  arancia:    ['#6e2a04', '#a8480a', '#d66e12', '#ee9426', '#f8bc52'],                         // arancia candita
+  cedro:      ['#0c2008', '#163610', '#22501a', '#326a26', '#4e8638'],                         // cedro candito: verde scuro
   carta:      ['#4a2810', '#6c401c', '#8e5a2a', '#ae783c', '#c89652', '#e0b470'],              // pirottino (carta da forno)
   zucchero:   ['#c8c0c8', '#e0dce2', '#f2eff0', '#fbfaf6', '#ffffff'],
-  piatto:     ['#8a8ca4', '#b0b4c4', '#d4d6de', '#eceef0', '#fbfbf8'],
+  piatto:     ['#7e8098', '#a8acbe', '#ccd0da', '#e6e8ec', '#f6f6f2'],
   busta:      ['#9ab0c4', '#c0d2de', '#dde8ee', '#f2f7fa', '#ffffff'],
 };
 export const GUIDA = '#b8deef';                 // azzurro delle linee guida (come la moka "How It Works")
@@ -29,25 +30,25 @@ const addRamps = () => { for (const [k, v] of Object.entries(RAMPE)) RAMPS[k] = 
 
 // ------------------------------------------------------------------ forme
 // PANDORO: raggio del profilo all'altezza h (0 base .. 1 inizio della punta) e stella a 8 punte
-export const PD = { H: 0.2, CAP: 0.032, R0: 0.1, R1: 0.03, N: 8 };
-const pdR = (h) => PD.R1 + (PD.R0 - PD.R1) * Math.pow(1 - h, 0.92);
-const pdDepth = (h) => 0.27 * (1 - h) + 0.12 * h;                             // quanto sono profonde le valli
-export const pdStar = (th, h) => 1 - pdDepth(h) * Math.pow((1 - Math.cos(PD.N * th)) / 2, 1.8);   // creste tonde, valli strette
-// h esteso: da 0 a 1 il tronco, da 1 a 1 + CAP/H la punta tonda (quarto di cerchio)
+export const PD = { H: 0.22, CAP: 0.02, R0: 0.1, R1: 0.06, N: 8 };
+const pdR = (h) => PD.R1 + (PD.R0 - PD.R1) * (1 - h) + 0.004 * Math.max(0, 0.15 - h) / 0.15;   // fianchi dritti, base appena svasata
+const pdDepth = (h) => 0.26 * (1 - h) + 0.2 * h;                              // valli profonde fino in cima
+export const pdStar = (th, h) => 1 - pdDepth(h) * Math.pow((1 - Math.cos(PD.N * th)) / 2, 1.6);   // creste tonde, valli strette
+// h esteso: da 0 a 1 il tronco, da 1 a 1 + CAP/H il bordo tondo della cima piatta (quarto di cerchio di raggio CAP)
 function pdPoint(th, hh) {
   if (hh <= 1) return [pdR(hh) * pdStar(th, hh), hh * PD.H];
   const a = Math.min(1, (hh - 1) / (PD.CAP / PD.H)) * Math.PI / 2;
-  return [pdR(1) * Math.cos(a) * pdStar(th, 1 - 0.0 * a), PD.H + PD.CAP * Math.sin(a)];
+  return [((pdR(1) - PD.CAP) + PD.CAP * Math.cos(a)) * pdStar(th, 1), PD.H + PD.CAP * Math.sin(a)];
 }
 export const PD_TOP = 1 + PD.CAP / PD.H;
 
 // PANETTONE: profilo (raggio, altezza) del cilindro + cupola che sborda un poco sulla carta
-export const PT = { R: 0.09, HC: 0.1, HD: 0.075, PAPER: 0.088 };
+export const PT = { R: 0.096, HC: 0.12, HD: 0.085, PAPER: 0.0, OV: 0.004 };
 export function ptProfile(n = 28) {
-  const pts = [[0.0001, 0], [PT.R, 0], [PT.R, PT.HC * 0.92], [PT.R + 0.006, PT.HC], [PT.R + 0.009, PT.HC + 0.012]];
+  const pts = [[0.0001, 0], [PT.R - 0.004, 0], [PT.R, 0.006], [PT.R, PT.HC * 0.9], [PT.R + PT.OV * 0.7, PT.HC], [PT.R + PT.OV, PT.HC + 0.012]];
   for (let i = 1; i <= n; i++) {
-    const a = (i / n) * Math.PI / 2;                                      // quarto di ellisse fino in cima
-    pts.push([Math.max(0.0001, (PT.R + 0.009) * Math.cos(a)), PT.HC + 0.012 + (PT.HD - 0.012) * Math.sin(a)]);
+    const a = (i / n) * Math.PI / 2;                                      // cupola alta e tonda fino in cima
+    pts.push([Math.max(0.0001, (PT.R + PT.OV) * Math.pow(Math.cos(a), 0.8)), PT.HC + 0.012 + (PT.HD - 0.012) * Math.sin(a)]);
   }
   return pts;
 }
@@ -85,38 +86,49 @@ export function textures() {
     else if (hash(x, y, 32) > 0.9) k += 0.1;
     return ['pd_mollica', k];
   });
-  // cupola del panettone: u = giro, v = altezza lungo il profilo. Taglio a croce (scarpatura) con mollica tostata,
-  // uvetta bruciata in superficie, base del cilindro chiara
+  // crosta del panettone (u = giro, v = altezza): fianchi dorati, cupola più cotta e screpolata, uvetta tonda in superficie
   T.ptCrosta = tex(64, (x, y) => {
-    const u = x / 64, v = 1 - y / 64;
-    const dome = v > 0.5, dq = Math.min(Math.abs(((u * 4 + 0.5) % 1) - 0.5), 0.5);     // distanza dai 4 tagli
-    const cut = dome && v > 0.6 && v < 0.97 && dq < 0.05 + 0.03 * smooth(x, y, 3, 9);
-    if (cut) return dq < 0.025 ? ['pt_mollica', 0.45 + 0.1 * hash(x, y, 41)] : ['crosta', 0.55];
-    let k = dome ? 0.5 - 0.2 * (v - 0.5) + 0.1 * (smooth(x, y, 5, 2) - 0.5) : 0.66;
-    if (dome && hash(x, y, 42) > 0.95) return ['uvetta', 0.3];
-    if (hash(x, y, 43) > 0.9) k -= 0.1;
+    const v = 1 - y / 64, dome = v > PT.HC / PT_TOP;
+    const gx = Math.floor(x / 6), gy = Math.floor(y / 5), cx = gx * 6 + 3, cy = gy * 5 + 2.5;      // uvetta su griglia sfalsata
+    if (dome && hash(gx, gy, 44) < 0.3 && ((x - cx) ** 2 / 4.5 + (y - cy) ** 2 / 1.6) < 1)
+      return ['uvetta', 0.35 + (x < cx && y < cy ? 0.35 : 0)];
+    let k = dome ? 0.5 - 0.25 * (v - 0.6) + 0.14 * (smooth(x, y, 4, 2) - 0.5) : 0.68 + 0.06 * Math.sin(x * 1.3) * (hash(x, y >> 3, 45) - 0.3);
+    if (dome && smooth(x, y, 3, 8) > 0.72) k -= 0.18;                       // screpolature
+    if (!dome && v < 0.05) k -= 0.15;                                       // base più cotta
+    if (hash(x, y, 43) > 0.92) k -= 0.08;
     return ['pt_crosta', k];
-  });
+  }, [4, 1]);                                                               // 4 giri di texture attorno: uvetta tonda, non stirata
   // pirottino: carta da forno con pieghe verticali (niente scritte, niente marchi)
   T.carta = tex(32, (x, y) => ['carta', 0.5 + (x % 4 === 0 ? -0.22 : x % 4 === 1 ? 0.12 : 0) + 0.06 * (hash(x >> 2, y >> 3, 51) - 0.5) + (y < 2 ? 0.15 : 0)], [8, 1]);
-  // taglio del panettone (s = raggio 0..1, y = altezza 0..1): alveoli allungati in verticale ("a fiamma"),
-  // uvetta a grappoli scuri, cubetti di arancia e cedro canditi, crosta scura sul bordo della cupola
-  T.ptMollica = tex(64, (x, y) => {
-    const s = (x + 0.5) / 64, h = 1 - (y + 0.5) / 64;
+  // taglio del panettone (s = raggio 0..1, h = altezza 0..1; un pixel in altezza vale circa 1,8 in larghezza):
+  // mollica giallo chiaro con alveoli tondi, CANDITI GROSSI E TONDI (uvetta marrone, arancia, cedro verde scuro)
+  // con la luce in alto a sinistra, crosta dorata sul bordo
+  const IN = [];
+  for (let gy = 0; gy < 12; gy++) for (let gx = 0; gx < 8; gx++) {
+    const r = hash(gx, gy, 61); if (r > 0.62) continue;
+    IN.push({ x: gx * 16 + 3 + hash(gx, gy, 62) * 10, y: gy * 11 + 2 + hash(gx, gy, 63) * 7, r: 4.2 + 2.2 * hash(gx, gy, 64),
+              k: r < 0.3 ? 'uvetta' : r < 0.48 ? 'arancia' : 'cedro' });
+  }
+  T.ptMollica = tex(128, (x, y) => {
+    const s = (x + 0.5) / 128, h = 1 - (y + 0.5) / 128;
     const yy = h * PT_TOP, edge = ptEdge(yy);
-    if (s > edge) return ['pt_crosta', 0.2];
-    if (s > edge - (yy > PT.HC ? 0.07 : 0.03)) return yy > PT.HC ? ['pt_crosta', 0.45] : ['pt_crosta', 0.7];
-    if (h < 0.03) return ['pt_crosta', 0.6];
-    const gx = x >> 2, gy = y >> 2, r = hash(gx, gy, 61);                 // inclusioni su una griglia 4x4 (cubetti)
-    if (r < 0.07 && (x & 3) && (y & 3)) return ['uvetta', 0.25 + 0.4 * hash(x, y, 62)];
-    if (r > 0.955 && (x & 3) && (y & 3)) return ['arancia', 0.45 + 0.3 * hash(x, y, 63)];
-    if (r > 0.935 && r <= 0.955 && (x & 3) && (y & 3)) return ['cedro', 0.5 + 0.2 * hash(x, y, 64)];
-    let k = 0.62 + 0.06 * (smooth(x, y, 7, 6) - 0.5);
-    const al = Math.sin(x * 1.9 + Math.sin(y * 0.35) * 2.2);                // alveoli verticali
-    if (al > 0.82 && hash(x, y >> 2, 65) > 0.45) k -= 0.2;
+    if (s > edge) return ['pt_crosta', 0.3];
+    if (s > edge - 0.035) return ['pt_crosta', yy > PT.HC ? 0.42 : 0.62];
+    if (h < 0.02) return ['pt_crosta', 0.6];
+    for (const c of IN) {
+      const dx = (x - c.x) / c.r, dy = (y - c.y) / (c.r / 1.8), d = dx * dx + dy * dy;
+      if (d < 1 && s < edge - 0.07) {
+        const lit = -dx - dy > 0.4 ? 0.3 : -dx - dy < -0.9 ? -0.2 : 0;
+        return [c.k, (c.k === 'uvetta' ? 0.35 : 0.55) + lit + (d > 0.75 ? -0.2 : 0)];
+      }
+    }
+    let k = 0.64 + 0.06 * (smooth(x, y, 9, 6) - 0.5);
+    const ax = x >> 3, ay = Math.floor(y / 5), hx = ax * 8 + 4 + 3 * (hash(ax, ay, 66) - 0.5), hy = ay * 5 + 2.5;
+    const hd = ((x - hx) / (1.2 + 1.8 * hash(ax, ay, 67))) ** 2 + ((y - hy) / 1.4) ** 2;
+    if (hash(ax, ay, 65) > 0.55 && hd < 1) k -= hd < 0.4 ? 0.3 : 0.16;     // alveoli tondi (più scuri dentro)
     return ['pt_mollica', k];
   });
-  T.piatto = tex(32, (x, y) => ['piatto', 0.8 - (Math.hypot(x - 15.5, y - 15.5) > 13 ? 0.25 : 0) + (hash(x, y, 71) > 0.93 ? -0.05 : 0)]);
+  T.piatto = tex(16, (x, y) => ['piatto', y < 1 ? 0.55 : 0.85 + 0.05 * (hash(x, y, 71) - 0.5)]);
   T.busta = tex(16, (x, y) => ['busta', 0.75 + (x === 0 || x === 15 ? -0.3 : 0) + (y < 3 ? -0.15 : 0) + 0.1 * (hash(x, y, 72) - 0.5)]);
   T.zucchero = tex(16, (x, y) => ['zucchero', 0.8 + 0.15 * hash(x, y, 73)]);
   T.uvetta = tex(8, (x, y) => ['uvetta', 0.3 + 0.3 * hash(x, y, 74)]);
@@ -126,7 +138,7 @@ export function textures() {
 }
 // raggio normalizzato (0..1 del raggio massimo) del profilo del panettone all'altezza y (metri)
 function ptEdge(y) {
-  const P = ptProfile(), Rm = PT.R + 0.009;
+  const P = ptProfile(), Rm = PT.R + PT.OV;
   for (let i = 1; i < P.length; i++) if (y <= P[i][1]) {
     const [r0, y0] = P[i - 1], [r1, y1] = P[i], k = (y - y0) / Math.max(1e-6, y1 - y0);
     return (r0 + (r1 - r0) * k) / Rm;
@@ -202,7 +214,7 @@ function ptShellGeo(phi0, len, ns = 72) {
 }
 // faccia piana del taglio del panettone all'angolo th (sezione verticale dal centro al bordo)
 function ptCutGeo(th, flip) {
-  const P = ptProfile(), Rm = PT.R + 0.009, pos = [], uv = [], idx = [];
+  const P = ptProfile(), Rm = PT.R + PT.OV, pos = [], uv = [], idx = [];
   // striscia: per ogni punto del profilo un vertice sull'asse e uno sul bordo
   for (const [r0, y] of P.slice(1)) {
     const r = r0 * ptBump(th, y);
@@ -235,6 +247,11 @@ export function pandoro(T, { h0 = 0, h1 = PD_TOP, clear = true } = {}) {
   else caps.push(new THREE.Mesh(pdCapGeo(0, false), crust));               // fondo
   if (h1 < PD_TOP - 0.001) caps.push(new THREE.Mesh(pdCapGeo(h1, true), crumb));
   caps.forEach(c => { c.castShadow = true; g.add(c); });
+  let topC = null, topS = null;                                           // cima piatta: crosta, oppure zucchero
+  if (h1 >= PD_TOP - 0.001) {
+    topC = new THREE.Mesh(pdCapGeo(PD_TOP, true), crust); topS = new THREE.Mesh(topC.geometry, ditherMat({ map: T.zucchero }));
+    topS.visible = false; g.add(topC, topS);
+  }
   // dentro (solo per la versione trasparente): un nucleo di mollica un po' più piccolo, a puntini
   const core = new THREE.Mesh(pdShellGeo(Math.max(h0, 0.02), Math.min(h1, PD_TOP - 0.08), 16), ditherMat({ map: T.pdMollica, side: THREE.DoubleSide }));
   core.scale.set(0.88, 1, 0.88); core.visible = false; g.add(core);
@@ -254,23 +271,23 @@ export function pandoro(T, { h0 = 0, h1 = PD_TOP, clear = true } = {}) {
   }
   g.userData.setClear = (x) => {
     const op = 1 - 0.85 * x;
-    crust.userData.op.value = op; sugar.userData.op.value = op;
+    crust.userData.op.value = op; sugar.userData.op.value = op; if (topS) topS.material.userData.op.value = op;
     for (const c of caps) c.material.userData.op.value = c.material === crumb ? 1 : op;
     core.visible = x > 0.05; core.material.userData.op.value = 0.75 * x;
     guides.visible = x > 0.35;
   };
-  g.userData.setSugar = (x) => { shell.visible = x < 0.5; shellS.visible = x >= 0.5; };
+  g.userData.setSugar = (x) => { shell.visible = x < 0.5; shellS.visible = x >= 0.5; if (topC) { topC.visible = x < 0.5; topS.visible = x >= 0.5; } };
   g.userData.setClear(0);
   return g;
 }
 
-export function panettone(T, { phi0 = 0, len = Math.PI * 2, clear = true, inclusions = true } = {}) {
+export function panettone(T, { phi0 = 0, len = Math.PI * 2, clear = true, inclusions = true, carta = false } = {}) {
   const g = new THREE.Group(), full = len > Math.PI * 1.999;
   const crust = ditherMat({ map: T.ptCrosta }), crumb = ditherMat({ map: T.ptMollica, side: THREE.DoubleSide }), paperM = ditherMat({ map: T.carta, side: THREE.DoubleSide });
   const shell = new THREE.Mesh(ptShellGeo(phi0, len), crust); shell.castShadow = shell.receiveShadow = true; g.add(shell);
   // pirottino di carta: fascia appena più larga del cilindro, alta quasi quanto lui
-  const paper = new THREE.Mesh(new THREE.CylinderGeometry(PT.R + 0.002, PT.R + 0.002, PT.PAPER, full ? 72 : 24, 1, true, phi0 + Math.PI / 2, len), paperM);
-  paper.position.y = PT.PAPER / 2; paper.castShadow = true; g.add(paper);
+  const paper = new THREE.Mesh(new THREE.CylinderGeometry(PT.R + 0.002, PT.R + 0.002, 0.088, full ? 72 : 24, 1, true, phi0 + Math.PI / 2, len), paperM);
+  paper.position.y = 0.044; paper.castShadow = true; if (carta) g.add(paper);
   const cuts = [];
   if (!full) {
     cuts.push(new THREE.Mesh(ptCutGeo(phi0, false), crumb), new THREE.Mesh(ptCutGeo(phi0 + len, true), crumb));
@@ -282,13 +299,13 @@ export function panettone(T, { phi0 = 0, len = Math.PI * 2, clear = true, inclus
   const bits = new THREE.Group(); bits.visible = false; g.add(bits);
   if (inclusions) {
     const mU = new THREE.MeshLambertMaterial({ map: T.uvetta }), mA = new THREE.MeshLambertMaterial({ map: T.arancia }), mC = new THREE.MeshLambertMaterial({ map: T.cedro });
-    const gU = new THREE.IcosahedronGeometry(0.0055, 0), gC = new THREE.BoxGeometry(0.008, 0.008, 0.008);
-    for (let i = 0; i < 90; i++) {
+    const gU = new THREE.IcosahedronGeometry(0.007, 1), gC = new THREE.IcosahedronGeometry(0.0075, 1);   // grossi e tondi
+    for (let i = 0; i < 80; i++) {
       const a = phi0 + len * hash(i, 1, 81), r = 0.075 * Math.sqrt(hash(i, 2, 81)), y = 0.012 + (PT_TOP - 0.03) * hash(i, 3, 81);
-      if (r / (PT.R + 0.009) > ptEdge(y) * 0.9) continue;
+      if (r / (PT.R + PT.OV) > ptEdge(y) * 0.9) continue;
       const kind = hash(i, 4, 81), m = new THREE.Mesh(kind < 0.55 ? gU : gC, kind < 0.55 ? mU : kind < 0.82 ? mA : mC);
       m.position.set(r * Math.cos(a), y, -r * Math.sin(a)); m.rotation.set(hash(i, 5, 81) * 3, hash(i, 6, 81) * 3, 0);
-      if (kind < 0.55) m.scale.set(1, 0.7, 1.3);
+      if (kind < 0.55) m.scale.set(1, 0.8, 1.15);
       bits.add(m);
     }
   }
@@ -296,7 +313,7 @@ export function panettone(T, { phi0 = 0, len = Math.PI * 2, clear = true, inclus
   if (clear) {
     const lm = new THREE.LineBasicMaterial({ color: new THREE.Color(GUIDA) }), P = ptProfile();
     for (const y of [0.002, PT.HC, PT.HC + PT.HD * 0.6]) {
-      const r = ptEdge(y) * (PT.R + 0.009) * 1.02, p = [];
+      const r = ptEdge(y) * (PT.R + PT.OV) * 1.02, p = [];
       for (let j = 0; j <= 48; j++) { const th = phi0 + len * j / 48; p.push(new THREE.Vector3(r * Math.cos(th), y, -r * Math.sin(th))); }
       guides.add(new (full ? THREE.LineLoop : THREE.Line)(new THREE.BufferGeometry().setFromPoints(p), lm));
     }
@@ -315,22 +332,24 @@ export function panettone(T, { phi0 = 0, len = Math.PI * 2, clear = true, inclus
   return g;
 }
 
-// piatto bianco con bordo
-export function piatto(T, r = 0.12) {
-  const g = new THREE.Group(), m = new THREE.MeshLambertMaterial({ map: T.piatto });
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.62, r * 0.55, 0.008, 40), m); base.position.y = 0.004;
-  const rim = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.62, 0.016, 40, 1, true), new THREE.MeshLambertMaterial({ map: T.piatto, side: THREE.DoubleSide }));
-  rim.position.y = 0.012; base.receiveShadow = rim.receiveShadow = true; base.castShadow = rim.castShadow = true;
-  g.add(base, rim); return g;
+// piatto piano di ceramica bianca (3D vero, tornito): fondo con piede, cavetto piatto, tesa che sale, bordo tondo
+export function piatto(T, r = 0.13) {
+  const P = [[0, 0.004], [r * 0.38, 0.004], [r * 0.4, 0], [r * 0.46, 0], [r * 0.5, 0.003], [r * 0.6, 0.003], [r * 0.66, 0.006],
+             [r * 0.85, 0.013], [r * 0.97, 0.017], [r, 0.0185], [r * 1.005, 0.0205], [r * 0.99, 0.022], [r * 0.95, 0.0205],
+             [r * 0.83, 0.017], [r * 0.64, 0.0095], [r * 0.6, 0.0075], [0, 0.0075]].map(([a, b]) => new THREE.Vector2(a, b));
+  const geo = new THREE.LatheGeometry(P, 64);
+  const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: T.piatto, side: THREE.DoubleSide }));
+  m.castShadow = m.receiveShadow = true;
+  const g = new THREE.Group(); g.add(m); return g;
 }
 
 // cubetti di canditi (arancia e cedro) in un mucchietto, posizioni fisse
 export function canditi(T, n = 14, spread = 0.03) {
   const g = new THREE.Group(), mA = new THREE.MeshLambertMaterial({ map: T.arancia }), mC = new THREE.MeshLambertMaterial({ map: T.cedro });
-  const geo = new THREE.BoxGeometry(0.009, 0.009, 0.009);
+  const geo = new THREE.IcosahedronGeometry(0.0065, 1);
   for (let i = 0; i < n; i++) {
-    const m = new THREE.Mesh(geo, hash(i, 1, 91) < 0.65 ? mA : mC), a = hash(i, 2, 91) * 6.28, r = spread * Math.sqrt(hash(i, 3, 91));
-    m.position.set(r * Math.cos(a), 0.0045 + (r < spread * 0.4 ? 0.008 : 0), r * Math.sin(a)); m.rotation.set(hash(i, 4, 91), hash(i, 5, 91) * 3, 0);
+    const m = new THREE.Mesh(geo, hash(i, 1, 91) < 0.6 ? mA : mC), a = hash(i, 2, 91) * 6.28, r = spread * Math.sqrt(hash(i, 3, 91));
+    m.position.set(r * Math.cos(a), 0.0055 + (r < spread * 0.4 ? 0.009 : 0), r * Math.sin(a)); m.rotation.set(hash(i, 4, 91), hash(i, 5, 91) * 3, 0);
     m.castShadow = true; g.add(m);
   }
   return g;

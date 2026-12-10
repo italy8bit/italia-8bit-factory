@@ -42,14 +42,14 @@ PANNELLI = [
         ("solido, 3/4", [{"what": "pandoro"}], TRE4, {}),
         ("dall'alto: stella a 8 punte", [{"what": "pandoro"}], ALTO, {}),
         ("con lo zucchero a velo", [{"what": "pandoro", "sugar": 1}], TRE4, {"sugarFall": 0.6}),
-        ("trasparente (How It Works)", [{"what": "pandoro", "clear": 1}], TRE4, {}),
+        ("trasparente (scena isolata)", [{"what": "pandoro", "clear": 1}], TRE4, {}),
         ("la fetta a stella esce", [{"what": "pandoro", "clear": 1, "open": 1, "x": -0.06}], TRE4, {}),
         ("fetta: mollica gialla uniforme", [{"what": "pandoro", "clear": 1, "open": 1, "x": -0.06}],
          {"eye": [0.12, 0.42, 0.35], "target": [0.09, 0.13, 0], "mm": 42}, {}),
     ]),
     ("PANETTONE", [
         ("solido, 3/4", [{"what": "panettone"}], TRE4, {}),
-        ("dall'alto: taglio a croce", [{"what": "panettone"}], ALTO, {}),
+        ("dall'alto: cupola dorata", [{"what": "panettone"}], ALTO, {}),
         ("trasparente: uvetta e canditi", [{"what": "panettone", "clear": 1}], TRE4, {}),
         ("lo spicchio esce", [{"what": "panettone", "open": 1, "x": -0.03}], TRE4, {}),
         ("spicchio: alveoli, uvetta, canditi", [{"what": "spicchio", "rot": -20}], VICINO, {}),
@@ -58,7 +58,7 @@ PANNELLI = [
     ]),
 ]
 CAMPIONI = [("pdCrosta", "crosta pandoro"), ("pdZucchero", "crosta + zucchero"), ("pdMollica", "mollica pandoro"),
-            ("ptCrosta", "cupola panettone"), ("carta", "pirottino di carta"), ("ptMollica", "mollica panettone"),
+            ("ptCrosta", "cupola panettone"), ("ptMollica", "mollica panettone"),
             ("piatto", "piatto"), ("busta", "bustina zucchero")]
 RAMPE_NOMI = ["pd_crosta", "pd_mollica", "pt_crosta", "pt_mollica", "uvetta", "arancia", "cedro", "carta", "zucchero"]
 
@@ -92,20 +92,20 @@ def fonts():
 
 NOTE = {
     "PANDORO": [
-        "FORMA: tronco di cono a stella con 8 punte, alto 23 cm (20 + punta tonda 3), largo 20 cm alla base, 6 cm in cima.",
-        "Costruito anello per anello (31 anelli x 96 spicchi): raggio che si stringe salendo, valli profonde 27% in basso",
-        "e 12% in alto, creste tonde e valli strette. FETTA: lo stesso solido tagliato tra due altezze, chiuso da stelle di mollica.",
+        "FORMA (v2, dalle reference di Giulio): tronco di cono a stella con 8 punte e CIMA PIATTA con bordo arrotondato.",
+        "Alto 24 cm, largo 20 cm alla base (ingombro 20 x 20 cm), 12 cm in cima. Fianchi dritti, valli profonde 26% in basso e 20% in alto.",
+        "FETTA: lo stesso solido tagliato tra due altezze, chiuso da stelle di mollica.",
         "TEXTURE 64x64 a pixel: crosta oro bruno più cotta alla base e nelle valli, pori; mollica giallo burro con alveoli finissimi.",
-        "TRASPARENTE: il guscio sparisce a puntini Bayer 4x4 fissi sullo schermo (come la moka), dentro il nucleo di mollica,",
-        "anelli e creste azzurri come guida. ZUCCHERO: bianco sulle creste e sulla punta che sfuma a puntini; cade a granelli di 1 px.",
+        "TRASPARENTE: il guscio sparisce a puntini Bayer 4x4 fissi sullo schermo, dentro il nucleo di mollica e guide azzurre.",
+        "ZUCCHERO: bianco sulla cima piatta e sulle creste, sfuma a puntini; cade a granelli di 1 px.",
     ],
     "PANETTONE": [
-        "FORMA: profilo ruotato (tornio): cilindro di 18 cm alto 10 cm nel pirottino, cupola di 7,5 cm che sborda di 1 cm.",
-        "Cupola con bozzi irregolari ma fissi (rumore morbido, mai casuale nel tempo). SPICCHIO: lo stesso profilo ruotato",
-        "solo per 45 gradi, chiuso da due facce di taglio. Carta del pirottino a pieghe verticali, senza scritte né marchi.",
-        "TEXTURE: cupola bruno scuro con taglio a croce (scarpatura) che mostra la mollica tostata e qualche uvetta bruciata;",
-        "taglio: mollica crema con alveoli allungati in verticale, uvetta scura a grappoli, cubetti di arancia e cedro canditi.",
-        "TRASPARENTE: guscio a puntini + 90 pezzetti dentro (uvetta 55%, arancia 27%, cedro 18%) in posizioni fisse.",
+        "FORMA (v2, dalle reference di Giulio): profilo ruotato al tornio, alto e dorato: 20 cm di diametro, 20,5 cm di altezza",
+        "(fianchi 12 cm + cupola 8,5 cm che sborda appena). Senza pirottino di carta. SPICCHIO: lo stesso profilo ruotato",
+        "per un angolo, chiuso da due facce di taglio.",
+        "TEXTURE: crosta dorata, cupola bruna con crepe e uvette tonde; mollica giallo chiaro con alveoli tondi.",
+        "CANDITI e UVETTA GROSSI E TONDI (richiesta di Giulio): arancio, marrone scuro e verde scuro, illuminati dall'alto a sinistra.",
+        "TRASPARENTE: guscio a puntini + 80 pezzetti tondi da circa 1,4 cm dentro, in posizioni fisse.",
     ],
 }
 

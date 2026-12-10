@@ -46,7 +46,8 @@ Prima compilazione: 10/12/2026, ricostruita dalla storia dei commit e dalle sche
 | Santa Lucia (Italia in miniatura) | `world/places/santa_lucia.js` | PROVA | 06/12/2026 |
 | Pandoro e panettone 3D (solidi, trasparenti, fetta, spicchio, zucchero, piatto) | `world/lib/dolci.js`, foglio `output/dolci/01_studio_pandoro_panettone.png` | IN REVISIONE | 10/12/2026 |
 | Modulo How It Works dei dolci (fondale blu notte, piedistallo) | `world/places/howitworks_dolci.js` | IN REVISIONE | 10/12/2026 |
-| Cucina di Natale (cucina approvata + tavola con i dolci; la cucina non cambia) | `world/places/cucina_natale.js` | IN REVISIONE | 10/12/2026 |
+| Cucina di Natale (cucina approvata + tovaglia nuova fino a 1/3 delle gambe + dolci 20x20 cm + piatto 3D; la cucina non cambia) | `world/places/cucina_natale.js` | IN REVISIONE | 10/12/2026 |
+| Addobbi di Natale (albero con lucine gialle che fanno luce vera, pacchi, ghirlanda, stella di carta, corona, candele) | `world/lib/natale.js`, reference `reference/natale/` | IN REVISIONE | 10/12/2026 |
 
 Nota: gli ambienti sono APPROVATI perché la tua bozza della Bibbia li elenca come "approvati esistenti" (sezione 4).
 La data è quella dei fogli orari.

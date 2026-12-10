@@ -19,7 +19,7 @@ Le fonti sono quelle indicate dalla chat; Claude Code non le ha riaperte una per
 **Non usati:** origine del nome "pan d'oro", leggenda di Toni.
 
 ## Da verificare prima del proof (segnalato da Claude Code)
-- **"LIEVITO NATURALE" solo sul panettone:** [IPOTESI] il DM chiede il lievito naturale (pasta acida) anche per il
+- **[TOLTO da Giulio il 10/12, "nel dubbio"] etichetta "LIEVITO NATURALE" non usata nel video.** Nota originale - [IPOTESI] il DM chiede il lievito naturale (pasta acida) anche per il
   pandoro. Se è così, l'etichetta solo sul panettone fa pensare a una differenza che non c'è: va messa su tutti e due
   o tolta. Da controllare sul testo del DM.
 - **"0%" di uvetta e canditi nel pandoro (grafico):** corretto come "non previsti dalla ricetta di legge"; non dire
