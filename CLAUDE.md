@@ -183,7 +183,12 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `siracusa.js` con `spec.foro` (niente case, tempio dorico INTERO a z -13 con frontone e gradini) e `spec.wall`.
   Lucia compare in uno sbuffo, corda con soldati e buoi che si spezza (tutti a gambe all'aria), fuoco a pixel
   (`flame`, `fire_ring`), nuvoletta con gli occhioni del piattino che guardano e fanno l'occhiolino.
+- Pezzo 4 sole (5,5 s, globale 29,5-35): `python3 -m tools.santa_lucia_sole` -> `output/santa_lucia/pezzo4_sole.mp4`.
+  Luogo `world/places/collina.js` (collinetta sul mare, ulivi, pagliaio, sole `spec.sole=[{t,y}]`, `spec.fase`
+  giorno/tramonto/notte): TRE passate con la stessa camera fuse a dither Bayer (`S.render(..., frames=)`).
+  Lucia prende il sole col lazo e lo tira giu' a strattoni, il sole cade in mare, stelle, switch 3D.
 - Voce: il testo v4 va bene; la voce NO (11/12: troppo veloce, scandisce male). Da rifare prima del montaggio.
+  Da riscrivere anche la frase degli occhi ("protegge la vista" non si capisce).
 - `skyDome` accetta rampe con meno di 8 colori (ripete l'ultimo). Font SANS: aggiunto `=`.
 ## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
 - Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).

@@ -146,7 +146,8 @@ def glyph(fr, ch, cx, cy, color, scale=2):
     D.text(fr, cx, cy, ch, color, font="serif", scale=scale, align="center")
 
 
-def render(out, spec, dur, overlay, cues, nostab=(), frame_at=None, title="", contact_every=9, voice=None):
+def render(out, spec, dur, overlay, cues, nostab=(), frame_at=None, title="", contact_every=9, voice=None,
+           frames=None):
     """Mondo 3D (spec) -> stabilizzatore (spento negli intervalli nostab) -> overlay(fr, t, i, anchors) -> MP4."""
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     n = int(round(dur * FPS))
@@ -178,7 +179,8 @@ def render(out, spec, dur, overlay, cues, nostab=(), frame_at=None, title="", co
         if frame_at is not None and i == int(frame_at * FPS):
             Image.fromarray(np.repeat(np.repeat(fr, 3, 0), 3, 1)).save(out.replace(".mp4", "_frame.png"))
 
-    for i, fr in enumerate(web3d.frames(spec, times)):
+    src = frames(times) if frames else web3d.frames(spec, times)   # frames: sorgente propria (es. passate fuse)
+    for i, fr in enumerate(src):
         t = times[i]
         allow = not any(a <= t <= b for a, b in nostab)
         o = st.push(fr, None, allow)
