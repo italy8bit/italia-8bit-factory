@@ -182,7 +182,7 @@ export async function create(spec, { THREE, W, H }) {
       shadow.position.set(lx, QUAY + 0.02, 0);
       applyOrbit(camera, track(t));
       sea.material.map.offset.x = t * 0.02;
-      gon.position.set(-14 + 3.0 * t, 0.15 + 0.06 * Math.sin(t * 2.4), 4.8);
+      gon.position.set(-7 + 2.6 * t, 0.15 + 0.06 * Math.sin(t * 2.4), 4.8);
       gon.rotation.z = 0.015 * Math.sin(t * 2.4 + 1);
       const step = Math.floor(t * 5);                                       // riflessi: tremolano 5 volte al secondo
       for (const r of ripples) {

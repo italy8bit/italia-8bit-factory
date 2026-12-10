@@ -141,10 +141,18 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `spec.lucia = [{t, x}]`). Vista "2D" = camera di lato sul canale (pitch 3, mm 90, dist 75); switch 3D = pitch 14,
   yaw -30, mm 36. Prova: `python3 -m tools.santa_lucia_3d` -> `output/santa_lucia/prova3d_*.png`.
   Testo dei cartelli in italiano, cartello a 2x in basso (y 522).
-- Prova animata Venezia (6 s): `python3 -m tools.santa_lucia_venezia_anim` -> `output/santa_lucia/prova_venezia.mp4`
-  (+ `_contact.png`, `_frame.png`). Cammina di profilo -> si ferma e si gira (3,15 s) -> switch 3D 3,35-3,70 s ->
-  tenuta eroe con scintille, cambio cartello a dither, anno 1204->1861. Gondola con gondoliere (parte a x -14, 3 m/s:
-  davanti a Lucia, non le passa sotto), pensilina alla stazione, riflessi che tremolano. Stabilizzatore spento nello switch.
+- Il video si fa A PEZZI (un file per luogo, `tools/santa_lucia_<luogo>.py`), poi si uniscono; pezzi comuni in
+  `tools/santa_lucia_common.py` (sprite 2x, cartello a dither, stelline attorno a Lucia per TUTTA la scena,
+  neve, sbuffi, segni ? ! z, `render()` con stabilizzatore spento nello switch).
+- Pezzo 1 borgo (5 s, cartelli 1-2): `python3 -m tools.santa_lucia_borgo` -> `output/santa_lucia/pezzo1_borgo.mp4`.
+  Luogo `world/places/borgo.js` (notte, neve, case con persiane, lucine, abete, luna; `spec.lucia=[{t,x,a}]`
+  con `a` = quota: Lucia ARRIVA DALL'ALTO; `spec.babbo` = x di Babbo). Finestra del bambino `KID_WIN`
+  (ancore `win_*`, `davanzale`): il bambino e' uno sprite ritagliato nel rettangolo della finestra.
+  2D = mm 120, dist 75; switch verso destra (yaw 25). Comparse in `characters/chibi.py`: `BABBO_NATALE`, `BAMBINO`,
+  facce `perplessa`, `sorpresa` (foglio: `output/personaggi/comparse_foglio.png`).
+- Prova animata Venezia (6 s): `python3 -m tools.santa_lucia_venezia_anim` -> `output/santa_lucia/prova_venezia.mp4`.
+  Camminata LENTA (6 m in 3 s, 6 fotogrammi a posa) -> si gira (3,15 s) -> switch 3D 3,35-3,70 s -> tenuta eroe.
+  Banner "VENEZIA | SANTA LUCIA FS". Gondola con gondoliere davanti a Lucia (parte a x -7, 2,6 m/s).
 ## VIDEO 3D CON SWITCH 2D/3D ("pizza30", primo video ufficiale)
 - Tecnica autorevole: `reference/switch_2d_3d.md` (fasi: 2D piatto, innesco, switch 0,5 s, tenuta eroe, ritorno).
 - `world/lib/orbitcam.js`: camera a orbita a chiavi `{t, target, dist, pitch, yaw, mm}` (Hermite monotona,

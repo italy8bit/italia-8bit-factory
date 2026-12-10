@@ -1,0 +1,181 @@
+"""Santa Lucia: pezzi comuni a tutte le scene (il video si fa A PEZZI, poi si uniscono).
+
+Ogni scena e' un file tools/santa_lucia_<luogo>.py con la sua durata; qui ci sono:
+- sprite chibi a 2x (circa il 17% della larghezza) disegnati sopra il mondo 3D nei punti anchors();
+- cartello di testo a 2x (y 522) con comparsa e uscita a dither Bayer;
+- stelline attorno a Lucia per tutta la scena (piu' fitte nella tenuta eroe);
+- neve che cade, sbuffi di particelle, punto di domanda, "z" del sonno;
+- render(): mondo 3D -> stabilizzatore (spento nello switch) -> grafica -> MP4 + foglio di contatto.
+"""
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from characters import chibi as C
+from engine import web3d
+from engine.audio import synth
+from engine.contact import contact_sheet
+from engine.gfx import components as G
+from engine.gfx import draw as D
+from engine.px import BAYER4, hx
+from engine.stabilize import Deflicker
+from engine.video import VideoWriter, probe
+
+W, H, K, FPS = 360, 640, 2, 30
+FEET_ROW = 37
+_yy, _xx = np.mgrid[0:H, 0:W]
+BAY = BAYER4[_yy % 4, _xx % 4]
+
+
+def ramp(t, a, b):
+    return min(1.0, max(0.0, (t - a) / (b - a)))
+
+
+def ease_out(u):
+    return 1 - (1 - u) ** 3
+
+
+def put_sprite(fr, sprite, fx, fy, clip=None, dy=0):
+    """Sprite (rgb, alpha) a 2x con i piedi (riga FEET_ROW) nel punto (fx, fy).
+    clip = (x0, y0, x1, y1): disegna solo dentro il rettangolo (es. il bambino dentro la finestra)."""
+    img, a = sprite
+    big = np.repeat(np.repeat(img, K, 0), K, 1)
+    ba = np.repeat(np.repeat(a, K, 0), K, 1)
+    x0, y0 = int(round(fx)) - C.W * K // 2, int(round(fy)) - FEET_ROW * K + dy
+    cx0, cy0, cx1, cy1 = clip if clip else (0, 0, W, H)
+    cx0, cy0, cx1, cy1 = max(cx0, 0), max(cy0, 0), min(cx1, W), min(cy1, H)
+    sx0, sy0 = max(x0, cx0), max(y0, cy0)
+    sx1, sy1 = min(x0 + ba.shape[1], cx1), min(y0 + ba.shape[0], cy1)
+    if sx1 <= sx0 or sy1 <= sy0:
+        return x0, y0
+    m = ba[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0]
+    reg = fr[sy0:sy1, sx0:sx1]
+    reg[m] = big[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0][m]
+    return x0, y0
+
+
+def card(f, s, vis, y=522):
+    """Cartello di testo (fino a 3 righe a 2x). vis 0..1: comparsa/uscita a dither Bayer."""
+    if vis <= 0:
+        return
+    layer = f.copy()
+    lines = D.wrap_tokens(D.tokens(s), W - 40, "sans", 2)
+    lh = 20
+    bw = max(D.line_width(l, "sans", 2) for l in lines) + 16
+    bh = len(lines) * lh + 8
+    x0 = (W - bw) // 2
+    D.rect(layer, x0 + 2, y + 3, x0 + bw + 2, y + bh + 3, D.PLUM_D)
+    D.rect(layer, x0 - 1, y - 1, x0 + bw + 1, y + bh + 1, D.INK)
+    D.rect(layer, x0, y, x0 + bw, y + bh, D.PLUM)
+    D.rect(layer, x0 + 1, y + 1, x0 + bw - 1, y + 2, D.hx("#6a2448"))
+    for i, ln in enumerate(lines):
+        lw = D.line_width(ln, "sans", 2)
+        D.rich_line(layer, W // 2 - lw // 2, y + 6 + i * lh, ln, D.CREAM, D.GOLD, "sans", 2, shadow=False)
+    m = BAY < vis
+    f[m] = layer[m]
+
+
+def _star(fr, x, y, size, col):
+    for d in range(-size, size + 1):
+        D.rect(fr, x + d, y, x + d + 1, y + 1, col)
+        D.rect(fr, x, y + d, x + 1, y + d + 1, col)
+
+
+def sparkles(fr, t, cx, cy, rate=5.0, spread=46, seed=7, life=0.32):
+    """Stelline a croce attorno a (cx, cy) per tutta la scena: ne nasce una ogni 1/rate secondi
+    (posizione decisa dal numero della stellina: sempre uguale a ogni render)."""
+    dt = 1.0 / rate
+    j0, j1 = int(math.floor((t - life) / dt)) - 1, int(math.floor(t / dt)) + 1
+    for j in range(j0, j1 + 1):
+        r = np.random.default_rng(abs(j) * 7919 + seed + (0 if j >= 0 else 104729))
+        born = j * dt + r.uniform(0, dt)
+        age = t - born
+        if not 0 <= age < life:
+            continue
+        ang, rad = r.uniform(0, 2 * math.pi), r.uniform(0.45, 1.0) * spread
+        size = [1, 2, 3, 2, 1][min(4, int(age / life * 5))]
+        col = D.GOLD_L if r.uniform() < 0.35 else D.WHITE
+        _star(fr, int(cx + math.cos(ang) * rad), int(cy + math.sin(ang) * rad * 0.85), size, col)
+
+
+def snow(fr, t, n=70, seed=3, wind=6.0):
+    """Neve che cade (davanti a tutto, tranne la grafica). Fiocchi da 1 px (lontani) e 2 px (vicini)."""
+    r = np.random.default_rng(seed)
+    x0, y0 = r.uniform(0, W, n), r.uniform(0, H, n)
+    v = r.uniform(18, 46, n)
+    near = r.uniform(0, 1, n) < 0.3
+    ph = r.uniform(0, 2 * math.pi, n)
+    col = hx("#fff6ec")
+    for k in range(n):
+        sp = v[k] * (1.6 if near[k] else 1.0)
+        y = (y0[k] + sp * t) % (H + 8) - 4
+        x = (x0[k] + wind * t + 4 * math.sin(t * 1.7 + ph[k])) % W
+        s = 2 if near[k] else 1
+        D.rect(fr, int(x), int(y), int(x) + s, int(y) + s, col)
+
+
+def puff(fr, t, t0, cx, cy, n=14, seed=5, spread=30, dur=0.4, cols=("#fff6ec", "#d1c9cb"), up=0.5):
+    """Sbuffo di particelle che si allarga e svanisce (neve all'atterraggio, cenere sulla finestra)."""
+    u = (t - t0) / dur
+    if not 0 <= u < 1:
+        return
+    r = np.random.default_rng(seed)
+    for k in range(n):
+        a = r.uniform(math.pi * (1 + up * 0.0), math.pi * 2) if up else r.uniform(0, 2 * math.pi)
+        d = r.uniform(0.4, 1.0) * spread * ease_out(u)
+        s = 3 if u < 0.35 else (2 if u < 0.7 else 1)
+        if r.uniform() < u * 0.8:
+            continue
+        x, y = int(cx + math.cos(a) * d), int(cy + math.sin(a) * d * 0.6)
+        D.rect(fr, x, y, x + s, y + s, hx(cols[k % len(cols)]))
+
+
+def glyph(fr, ch, cx, cy, color, scale=2):
+    """Un segno grafico (?, !, z) con contorno scuro: livello grafico, non testo di scena."""
+    D.text(fr, cx, cy, ch, color, font="serif", scale=scale, align="center")
+
+
+def render(out, spec, dur, overlay, cues, nostab=(), frame_at=None, title="", contact_every=9):
+    """Mondo 3D (spec) -> stabilizzatore (spento negli intervalli nostab) -> overlay(fr, t, i, anchors) -> MP4."""
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    n = int(round(dur * FPS))
+    times = [i / FPS for i in range(n)]
+    anch = web3d.anchors(spec, times)
+    wav = Path(out).with_suffix(".wav")
+    synth.mix_safe(dur, cues, wav)
+    vw = VideoWriter(out, FPS, wav, dur, size=(W, H), scale=3)
+    keys, done = [], []
+    st = Deflicker()
+
+    def emit(fr):
+        i = len(done)
+        done.append(1)
+        fr = fr.copy()
+        t = times[i]
+        G.W, G.H = W, H
+        try:
+            overlay(fr, t, i, anch[i])
+        finally:
+            G.W, G.H = 270, 480
+        vw.write(fr)
+        if i % contact_every == 0:
+            keys.append((t, fr))
+        if frame_at is not None and i == int(frame_at * FPS):
+            Image.fromarray(np.repeat(np.repeat(fr, 3, 0), 3, 1)).save(out.replace(".mp4", "_frame.png"))
+
+    for i, fr in enumerate(web3d.frames(spec, times)):
+        t = times[i]
+        allow = not any(a <= t <= b for a, b in nostab)
+        o = st.push(fr, None, allow)
+        if o is not None:
+            emit(o)
+    emit(st.flush())
+    print("pixel stabilizzati:", st.fixed)
+    vw.close()
+    wav.unlink(missing_ok=True)
+    contact_sheet(keys, out.replace(".mp4", "_contact.png"), cols=5, title=title)
+    print(probe(out))

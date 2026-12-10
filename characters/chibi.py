@@ -647,6 +647,133 @@ def compose_side(char: dict, step: int = 0, arm: str | None = None, face: str = 
 
 
 # ---------------------------------------------------------------------------
+# COMPARSE del video Santa Lucia (stesso manichino): BABBO NATALE e BAMBINO in pigiama
+# ---------------------------------------------------------------------------
+FACES["perplessa"] = g("""
+................
+................
+................
+................
+.kkkk...........
+...........kkkk.
+...wkk....wkk...
+...kkk....kkk...
+...kkk....kkk...
+..rr........rr..
+................
+......k.kk......
+""")
+FACES["sorpresa"] = g("""
+................
+................
+................
+..kkk......kkk..
+................
+..wkkk....wkkk..
+..kkkk....kkkk..
+..kkkk....kkkk..
+...kk......kk...
+..rr........rr..
+.......kk.......
+.......kk.......
+""")
+# berretto a punta che ricade a destra, con risvolto e pompon (stesso pezzo per Babbo e per il berretto da notte)
+HAT_DOME = g("""
+....cccccccc....
+..cccccccccccc..
+.cccccccccccccc.
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+""")
+HAT_TIP = g("""
+cccc...
+.ccccc.
+..cccc.
+...ccc.
+....cc.
+""")
+HAT_TRIM = g("""
+eeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeee
+""")
+POMPOM = g("""
+.ee.
+eeee
+eeee
+.ee.
+""")
+HAT = [P(HAT_DOME, 16, 3), P(HAT_TIP, 29, 3), P(HAT_TRIM, 14, 9), P(POMPOM, 33, 7)]
+BEARD = sym("""
+ee.......
+eee......
+eeee.....
+eeeeeeeee
+eeeeeeeee
+.eeeeeeee
+.eeeeeeee
+..eeeeeee
+....eeeee
+""")
+MOUSTACHE = sym("""
+..eeeee
+eeeeeee
+""")
+SANTA_COAT = sym("""
+...cccccc
+..ccccccc
+.cccccccc
+eeeeeeeee
+""")
+SANTA_BELT = sym("""
+nnnnnyy
+""")
+SACK = g("""
+....ff.....
+...ffff....
+..ffffff...
+.ffffffff..
+ffffffffff.
+ffffffffff.
+ffffffffff.
+ffffffffff.
+.ffffffff..
+""")
+BABBO_NATALE = {
+    "nome": "Babbo Natale",
+    "pal": dict(
+        c="#d62f2a", C="#86141a",            # vestito rosso
+        e="#fff6ec", E="#b8b8cc",            # pelliccia, barba (bianco)
+        p="#d62f2a", P="#86141a",
+        b="#2a1c20", B="#120a0e",            # stivali
+        n="#24181c", f="#a8743a", F="#6a4420",
+    ),
+    "dietro": [P(SACK, 4, 13)],
+    "sopra_gambe": [P(SANTA_COAT, 15, 28)],
+    "sopra_busto": [P(SANTA_BELT, 17, 27, shade=False)],
+    "capelli": [P(BEARD, 15, 17), P(MOUSTACHE, 17, 18, outline=False)],
+    "copricapo": HAT,
+}
+KID_HAIR = sym("""
+hhhh....
+hhh.....
+hh......
+h.......
+""")
+BAMBINO = {
+    "nome": "Bambino",
+    "pal": dict(
+        c="#4994c6", C="#254987",            # pigiama e berretto da notte azzurri
+        e="#fff6ec", E="#b8b8cc",
+        p="#4994c6", P="#254987",
+        h="#7d580e", H="#4b2c0f",
+    ),
+    "capelli": [P(KID_HAIR, 16, 11)],
+    "copricapo": [P(HAT_DOME, 16, 3), P(HAT_TIP, 29, 3), P(POMPOM, 33, 7)],
+}
+
+
+# ---------------------------------------------------------------------------
 # Foglio di prova
 # ---------------------------------------------------------------------------
 def sheet(path="output/personaggi/santa_lucia_foglio.png", k=8):
@@ -681,5 +808,37 @@ def sheet(path="output/personaggi/santa_lucia_foglio.png", k=8):
     return path
 
 
+def sheet_cast(path="output/personaggi/comparse_foglio.png", k=8):
+    """Foglio delle comparse: Babbo Natale e il bambino."""
+    from pathlib import Path
+
+    from PIL import Image
+
+    from engine.gfx import draw as D
+
+    cells = [
+        ("BABBO", BABBO_NATALE, dict(braccia="incrociate", faccia="perplessa")),
+        ("BABBO !", BABBO_NATALE, dict(braccia=("fianco", "fianco"), faccia="sorpresa")),
+        ("BIMBO", BAMBINO, dict(braccia=("fianco", "fianco"), faccia="calma")),
+        ("DORME", BAMBINO, dict(braccia=("fianco", "fianco"), faccia="occhi_chiusi")),
+    ]
+    pad = 4
+    cw, ch = W + pad * 2, H + 12
+    out = np.zeros((ch + 14, cw * len(cells), 3), np.uint8)
+    out[:] = hx("#24324e")
+    for i, (lab, c, pose) in enumerate(cells):
+        img, a = compose(c, pose)
+        ox, oy = i * cw + pad, 14
+        reg = out[oy:oy + H, ox:ox + W]
+        reg[a] = img[a]
+        D.text(out, i * cw + cw // 2, oy + H + 2, lab, hx("#ffffff"), align="center")
+    D.text(out, out.shape[1] // 2, 3, "COMPARSE - CHIBI 8-BIT", hx("#ffd040"), align="center")
+    big = np.repeat(np.repeat(out, k, 0), k, 1)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(big).save(path)
+    return path
+
+
 if __name__ == "__main__":
     print(sheet())
+    print(sheet_cast())
