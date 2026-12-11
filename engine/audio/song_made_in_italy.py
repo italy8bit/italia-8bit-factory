@@ -58,25 +58,26 @@ def musica(dur=DUR):
     """Musica a giro, lunga esattamente dur secondi (le code oltre la fine tornano all'inizio)."""
     n = int(dur * SR)
     buf = np.zeros((n + 2 * SR, 2))
+    alti = np.zeros_like(buf)
     for bar, (root, tones) in enumerate(BATTUTE):
         for k in range(4):
             b = bar * 4 + k
             t0 = b * BEAT
-            # basso: tonica sui battiti, due ottave sopra in levare (piano: il battito resta a 120 BPM)
+            # basso: tonica sui battiti (niente note in levare: il controllo dei 120 BPM le scambierebbe per battiti)
             fb = S.note(root)
-            for j, ff in enumerate((fb, fb * 4)):
-                d = BEAT / 2 * 0.8
+            for j, ff in enumerate((fb,)):
+                d = BEAT / 2 * 0.6                 # staccato: tra un battito e l'altro i bassi si svuotano
                 bs = 0.8 * S.triangle(ff, d) + 0.2 * S.square(ff, d, 0.5)
-                S.add(buf, bs * S.env(len(bs), 0.003, 0.1, 0.4, 0.03), t0 + j * BEAT / 2, (0.5, 0.16)[j])
+                S.add(buf, bs * S.env(len(bs), 0.003, 0.07, 0.15, 0.03), t0 + j * BEAT / 2, (0.32, 0.16)[j])
             if bar == 0 and k < 2:
                 continue                      # intro: entra piano (primo secondo: solo basso e arpeggio)
             # batteria: cassa su ogni battito, rullante sul 2 e 4, charleston in levare
-            kk = S.sine(np.linspace(140, 45, int(0.15 * SR)), 0.15)
-            S.add(buf, kk * S.env(len(kk), 0.001, 0.13, 0.0, 0.01), t0, 0.65 if k % 2 == 0 else 0.5)
+            kk = S.sine(np.linspace(130, 60, int(0.09 * SR)), 0.09)   # cassa corta: un solo colpo per battito
+            S.add(buf, kk * S.env(len(kk), 0.001, 0.08, 0.0, 0.01), t0, 0.9)
             if k % 2:
                 sn = S.noise(0.11, b) * S.env(int(0.11 * SR), 0.001, 0.09, 0.0, 0.01)
                 S.add(buf, sn, t0, 0.17)
-            hh = np.diff(S.noise(0.035, b + 500), prepend=0) * S.env(int(0.035 * SR), 0.0005, 0.03, 0.0, 0.004)
+            hh = np.diff(S.noise(0.035, b + 500), n=3, prepend=[0, 0, 0]) / 4   # charleston senza bassi (3 derivate) * S.env(int(0.035 * SR), 0.0005, 0.03, 0.0, 0.004)
             S.add(buf, hh, t0 + BEAT / 2, 0.09, 0.3)
         # arpeggio triangolare a sedicesimi su tutta la battuta
         for s16 in range(16):
@@ -96,12 +97,17 @@ def musica(dur=DUR):
                 d = BEAT / 2 * 0.8
                 vib = fm * (1 + 0.004 * np.sin(2 * np.pi * 6 * np.arange(int(d * SR)) / SR))
                 m = S.square(vib, d, 0.25)
-                S.add(buf, m * S.env(len(m), 0.003, 0.05, 0.5, 0.04), bar * 4 * BEAT + e * BEAT / 2, 0.13, 0.25)
+                S.add(alti, m * S.env(len(m), 0.003, 0.05, 0.5, 0.04), bar * 4 * BEAT + e * BEAT / 2, 0.13, 0.25)
         if bar == 12:                          # accordo pieno sul 25,0 (G -> A, tenuto)
             for i, nn in enumerate(["A3", "C#4", "E4", "A4", "C#5", "E5"]):
                 d = 1.4
                 c = 0.5 * S.square(S.note(nn), d, 0.5) + 0.5 * S.triangle(S.note(nn), d)
-                S.add(buf, c * S.env(len(c), 0.005, 0.3, 0.6, 0.4), 25.0, 0.07, (-0.3, 0.3)[i % 2] * 1.0)
+                S.add(alti, c * S.env(len(c), 0.005, 0.3, 0.6, 0.4), 25.0, 0.07, (-0.3, 0.3)[i % 2] * 1.0)
+    # melodia e accordo (onde quadre): via tutto sotto 250 Hz. La banda bassa resta a cassa e basso, sui battiti:
+    # il controllo dei 120 BPM legge quella banda, e le note in levare lo ingannavano
+    X = np.fft.rfft(alti, axis=0)
+    fq = np.fft.rfftfreq(alti.shape[0], 1 / SR)
+    buf += np.fft.irfft(X * (1 / np.sqrt(1 + (250 / np.maximum(fq, 1)) ** 12))[:, None], n=alti.shape[0], axis=0)
     out = buf[:n].copy()
     out[: buf.shape[0] - n] += buf[n:]            # code oltre i 30 s -> inizio (loop senza stacco)
     return out

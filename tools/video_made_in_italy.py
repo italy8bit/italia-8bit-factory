@@ -360,13 +360,30 @@ def audio(path, da=0.0, a=DUR):
     def rms(x, m):
         return float(np.sqrt(np.mean(x[m] ** 2)) + 1e-12)
 
+    # voce: via i bassi sotto 300 Hz (il telefono non li riproduce; la banda della cassa resta alla musica: 120 BPM)
+    X = np.fft.rfft(voce, axis=0)
+    fq = np.fft.rfftfreq(voce.shape[0], 1 / sr)
+    voce = np.fft.irfft(X * (1 / np.sqrt(1 + (300 / np.maximum(fq, 1)) ** 16))[:, None], n=voce.shape[0], axis=0)
     rv = rms(voce, parla)
     g = S.duck_env(DUR, spans, 1.0, 0.08)[:, None]          # 1 = nessun ducking: lo rifaccio sotto con i dB veri
     sotto = S.duck_env(DUR, spans, 10 ** ((LIV["musica_sotto"] - LIV["musica"]) / 20), 0.08)[:, None]
-    mus = mus * (10 ** (LIV["musica"] / 20) * rv / rms(mus, ~parla)) * sotto
+    mus = mus * (10 ** (LIV["musica"] / 20) * rv / rms(mus, ~parla))
+    # sotto la voce scende tutta la parte della musica sopra 150 Hz; cassa e basso (sotto 150 Hz, dove la voce
+    # filtrata non c'è) restano fermi: il battito a 120 BPM si sente sempre e non copre le parole
+    M_ = np.fft.rfft(mus, axis=0)
+    fqm = np.fft.rfftfreq(mus.shape[0], 1 / sr)
+    lp = (1 / np.sqrt(1 + (fqm / 150) ** 8))[:, None]
+    basso = np.fft.irfft(M_ * lp, n=mus.shape[0], axis=0)
+    mus = (mus - basso) * sotto + basso
     fxd = S.duck_env(DUR, spans, 10 ** (LIV["effetti_sotto_voce"] / 20), 0.05)[:, None]
     fx = fx * (10 ** (LIV["effetti"] / 20) * rv / rms(fx, attivo_fx)) * fxd
     del g
+    from engine.qa import loudness
+    tmp = path.replace(".wav", "_stem.wav")
+    for nome, x in (("voce", voce), ("musica", mus), ("effetti", fx)):   # loudness percepita mentre parla la voce
+        S.write_wav(tmp, x * parla[:, None] * 0.5)
+        print(f"  {nome:8s} mentre parla la voce: {loudness(tmp)['lufs']} LUFS")
+    os.unlink(tmp)
     for nome, x in (("voce", voce), ("musica", mus), ("effetti", fx)):
         print(f"  {nome:8s} sotto la voce {20 * np.log10(rms(x, parla) / rv):6.1f} dB   "
               f"senza voce {20 * np.log10(rms(x, ~parla) / rv):6.1f} dB")
