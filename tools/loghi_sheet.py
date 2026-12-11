@@ -69,9 +69,11 @@ def carica(path):
     return a
 
 
-def nativo(a):
+def nativo(a, box=None):
+    """box: (larghezza, altezza) massime in px nativi; senza, LOGO_W x LOGO_H."""
     h, w = a.shape[:2]
-    s = min(LOGO_W / w, LOGO_H / h)
+    bw, bh = box or (LOGO_W, LOGO_H)
+    s = min(bw / w, bh / h)
     nw, nh = max(1, round(w * s)), max(1, round(h * s))
     # riduzione per area con alfa premoltiplicato, poi soglia: pixel netti, colori del marchio
     pm = a.copy()

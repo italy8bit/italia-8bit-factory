@@ -133,9 +133,15 @@ def ricampiona(img, x0, y0, ppn):
     return np.stack(ch, -1)
 
 
-def regioni_raster(x0, y0, ppn):
-    gj = json.load(open(os.path.join(GEO, "regioni_istat_2026.geojson")))
-    ids = Image.new("I", (NW * 4, NH * 4), 0)       # 4x per bordi più precisi, poi si riduce
+_GJ = None
+
+
+def regioni_raster(x0, y0, ppn, w=NW, h=NH):
+    global _GJ
+    if _GJ is None:
+        _GJ = json.load(open(os.path.join(GEO, "regioni_istat_2026.geojson")))
+    gj = _GJ
+    ids = Image.new("I", (w * 4, h * 4), 0)       # 4x per bordi più precisi, poi si riduce
     dr = ImageDraw.Draw(ids)
     nomi = [o[0] for o in ORDINE]
     for f in gj["features"]:
@@ -151,7 +157,7 @@ def regioni_raster(x0, y0, ppn):
                     pts.append(((mx - x0) / ppn * 4, (my - y0) / ppn * 4))
                 if len(pts) > 2:
                     dr.polygon(pts, fill=k if ri == 0 else 0)
-    a = np.asarray(ids, np.int32).reshape(NH, 4, NW, 4)
+    a = np.asarray(ids, np.int32).reshape(h, 4, w, 4)
     # moda semplice: valore del sotto-pixel centrale
     return a[:, 2, :, 2]
 
