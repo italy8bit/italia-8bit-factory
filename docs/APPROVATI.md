@@ -52,6 +52,7 @@ La data è quella dei fogli orari.
 ## Video
 | Cosa | File | Stato | Data |
 |---|---|---|---|
+| Made in Italy: storyboard v2 (25 scene, 30 s; loghi ancorati al 48% della regione, pop grande che si ancora, zoom per regione 2,2-4,5x) | `videos/made_in_italy_storyboard.md`, `tools/storyboard_made_in_italy.py`, `output/made_in_italy/storyboard.png` | APPROVATO | 11/12/2026 |
 | Made in Italy: i 20 loghi (15 di Giulio + 5 da Commons, Armani con aquila), max 100x44 px nativi, contorno scuro se il contrasto è basso | `assets/loghi/made_in_italy/`, `tools/loghi_sheet.py`, `output/made_in_italy/loghi_sheet.png` | APPROVATO | 11/12/2026 |
 | pizza30 "How to make real Italian pizza" (video ufficiale n.1) | `archive/pizza30/` | APPROVATO E CONSEGNATO | 09/12/2026 |
 
