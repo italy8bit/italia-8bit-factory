@@ -6,3 +6,5 @@ output/tmp/
 reference/*.mp4
 audio/tts_cache/
 output/made_in_italy/_cache/
+output/made_in_italy/audio.wav
+output/made_in_italy/proof.wav
