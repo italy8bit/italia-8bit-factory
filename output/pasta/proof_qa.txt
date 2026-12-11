@@ -1,0 +1,19 @@
+CONTROLLO QUALITÀ: proof.mp4
+
+Controlli bloccanti:
+  OK    risoluzione 1080x1920 (1080x1920 verticale o 1920x1080 orizzontale)
+  OK    fotogrammi al secondo 30/1 (obiettivo 30/1)
+  OK    video h264 yuv420p (H.264 yuv420p)
+  OK    audio aac (AAC)
+  OK    loudness -14.3 LUFS (obiettivo -14 ±1; RMS -17.9 dB, solo informativo)
+  OK    picco reale -2.3 dBTP (massimo -1.5)
+  OK    tempo 120 BPM (obiettivo 120 ±3)
+  OK    loop: differenza primo/ultimo fotogramma 1.74 (obiettivo <= 3.0)
+
+Consigli (non bloccanti):
+  nota  movimento medio 3.6 (consigliato 5.5-10.0)
+  nota  fotogrammi fermi 5.1% (consigliato < 1.0%)
+  ok    tagli netti 6 in 30.0 s (consigliato al massimo 6)
+  nota  movimento sul battito 0.93 (consigliato 1.03-1.8)
+
+ESITO: CONSEGNABILE
