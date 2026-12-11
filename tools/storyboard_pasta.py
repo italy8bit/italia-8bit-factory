@@ -52,7 +52,7 @@ def giro(t, t0=0.0):
 
 T0 = -0.5                                       # fase: il video parte a metà del giro della penne (loop)
 ROT0 = -140                                     # a metà giro (fotogramma 0) la penne si vede di 3/4, non di profilo
-SCALA = {"penne": 0.72, "farfalle": 0.78, "spaghetti": 0.62, "conchiglie": 0.9, "fusilli": 0.72}
+SCALA = {"penne": 0.72, "farfalle": 0.78, "spaghetti": 0.62, "conchiglie": 0.62, "fusilli": 0.72}
 TILT_GIRO = {"conchiglie": [35, 0]}
 
 
@@ -163,14 +163,14 @@ PIATTO_T = (0, 0.075, 0)
 CAMS = {
     "penne":      dict(A=cam([0.62, 0.52, 0.92]), C=cam([0.55, 0.55, 1.15], (0, 0.12, 0)), D=cam([0.2, 0.42, 0.5], PIATTO_T, 45),
                        E=cam([0.35, 0.4, 0.72], (0, 0.09, 0))),
-    "farfalle":   dict(A=cam([-0.7, 0.24, 0.88]), C=cam([-0.55, 0.3, 0.95]), D=cam([0.0, 0.9, 0.08], (0, 0.05, 0), 45),
+    "farfalle":   dict(A=cam([-0.7, 0.24, 0.88]), C=cam([-0.55, 0.3, 0.95]), D=cam([0.0, 0.62, 0.12], (0, 0.05, 0), 45),
                        E=cam([-0.35, 0.42, 0.7], (0, 0.09, 0))),
     "spaghetti":  dict(A=cam([0.05, 0.12, 0.8], (0, 0.2, 0), 40), C=cam([0.0, 0.3, 1.1], (0, 0.16, 0)),
-                       D=cam([0.02, 0.72, 0.1], (0, 0.05, 0), 45), E=cam([0.3, 0.42, 0.68], (0, 0.09, 0))),
+                       D=cam([0.02, 0.55, 0.14], (0, 0.05, 0), 45), E=cam([0.3, 0.42, 0.68], (0, 0.09, 0))),
     "conchiglie": dict(A=cam([0.2, 0.4, 0.72], (0, CENTRO - 0.01, 0)), C=cam([0.3, 0.42, 0.95]),
-                       D=cam([0.46, 0.24, 0.4], (0, 0.07, 0), 45), E=cam([-0.3, 0.42, 0.7], (0, 0.09, 0))),
+                       D=cam([0.32, 0.34, 0.42], (0, 0.06, 0), 45), E=cam([-0.3, 0.42, 0.7], (0, 0.09, 0))),
     "fusilli":    dict(A=cam([0.72, 0.48, 0.72], (0, CENTRO, 0)), C=cam([0.45, 0.46, 1.0]),
-                       D=cam([0.0, 0.36, 0.86], (0, 0.08, 0), 45), E=cam([0.0, 0.32, 0.5], (0, 0.08, 0), 45)),
+                       D=cam([0.12, 0.3, 0.46], (0, 0.06, 0), 45), E=cam([-0.1, 0.28, 0.4], (0, 0.06, 0), 45)),
 }
 ROT_A = {"penne": 55, "farfalle": -25, "spaghetti": 10, "conchiglie": -30, "fusilli": 25}
 TILT = {"conchiglie": [50, 0]}
@@ -278,17 +278,16 @@ PANNELLI = [
     P(41.8, "5 CONCHIGLIE D", "Close-up laterale: ogni conchiglia si riempie di ragù; un pezzo di pane entra e fa la "
       "scarpetta.", "Every shell is a tiny bowl. Still bringing the bread, though.", "bloop del ragù",
       b_pasta("conchiglie", "D", sub="Still bringing the *bread*, though.",
-              props=[{"what": "pane", "x": 0.12, "y": 0.09, "z": 0.04, "rot": 160}])),
+              props=[{"what": "pane", "x": 0.1, "y": 0.09, "z": 0.06, "rot": 160, "scale": 0.6}])),
     # 6 FUSILLI + PAYOFF 45-55
     P(45.6, "6 FUSILLI A", "Orbit a cavatappi: la camera gira e sale lungo l'asse.", "Fusilli. Nine to eleven minutes.",
       "pop", b_pasta("fusilli", "A", sub=frase_tempo("fusilli"))),
     P(49.2, "6 FUSILLI C", "Pausa ferma; sagoma del piatto.", "Tomato and basil.", "pop",
       b_pasta("fusilli", "C", clear=1.0, dark=0.35, sub="*Tomato* and *basil*.")),
-    P(51.8, "6 FUSILLI D (payoff)", "Pausa lunga, poi la battuta. Una bottiglia rossa generica (senza marchio) entra da "
-      "destra; un pomodoro maturo rotola da sinistra e la spinge fuori.", "I said tomato, not [bip] ketchup.",
-      "bip chiptune sulla parolaccia, plop del pomodoro, la musica sale",
-      b_pasta("fusilli", "D", sub="I said *tomato*, not f***ing ketchup.",
-              props=[{"what": "bottiglia", "x": 0.1, "y": 0.058, "z": 0.06}, {"what": "pomodoro", "x": -0.1, "y": 0.058, "z": 0.08}])),
+    P(51.8, "6 FUSILLI D (payoff)", "Pausa lunga, poi la battuta, asciutta. Niente bottiglia in scena (scelta di Giulio): "
+      "solo la battuta, sul piatto pieno di fusilli al pomodoro, camera che scivola piano.", "I said tomato, not [bip] ketchup.",
+      "bip chiptune sulla parolaccia, la musica sale",
+      b_pasta("fusilli", "D", sub="I said *tomato*, not f***ing ketchup.")),
     P(54.0, "6 FUSILLI E", "Push-in leggero sul piatto finito; il piatto diventa trasparente e al suo posto torna la "
       "penne che gira.", "(nessuna voce)", "la musica sale", b_pasta("fusilli", "E")),
     # 7 CTA + LOOP 55-60
@@ -340,7 +339,7 @@ def main(out=OUT / "storyboard.png"):
     d.text((g, 62), f"IN REVISIONE. {len(PANNELLI)} momenti chiave su 7 scene (5 + 5 x 10 + 5 = 60,0 s). Fotogrammi veri del motore: "
                     "mondo blu How It Works del video pandoro/panettone, paste e piatti in codice (PROVA).", font=fs, fill=(236, 244, 248))
     d.text((g, 86), "Tempi di cottura da Barilla + De Cecco (docs/fonti/pasta.md). Voce af_heart. Musica chiptune 120 BPM. "
-                    "Livelli: VOCE > MUSICA > EFFETTI. Parolaccia coperta dal bip, asterischi nel sottotitolo.", font=fs, fill=(200, 210, 220))
+                    "Livelli: VOCE > MUSICA > EFFETTI. Bip sulla parolaccia. Sui piatti la camera non sta mai ferma (piatti v2, reference di Giulio).", font=fs, fill=(200, 210, 220))
     rq = OUT / "storyboard_riquadri"
     rq.mkdir(exist_ok=True)
     for i, (p, im) in enumerate(zip(PANNELLI, imgs)):

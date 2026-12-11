@@ -12,7 +12,7 @@ export const RAMPE = {
   pasta:    ['#6a3c0c', '#94601a', '#bc8426', '#d8a234', '#ecbe46', '#f6d662', '#fceaa0'],   // semola cruda: giallo dorato
   pasta_in: ['#8a5c18', '#b08030', '#cc9e40', '#e2b850', '#f0cc66', '#f8e08a', '#fdf0b8'],   // interno (più chiaro e opaco)
   cotta:    ['#7a5418', '#a47a2c', '#c89c40', '#e0b852', '#eecc68', '#f8e08c', '#fdf0bc'],   // pasta cotta (più chiara)
-  pesto:    ['#1a2a0c', '#2a4012', '#3a5618', '#4c6c20', '#62822c', '#7c9a3c', '#9cb458'],
+  pesto:    ['#2a3a10', '#3e5416', '#56701e', '#6e8a2a', '#88a23a', '#a2b850', '#bccc70'],
   pomodoro: ['#3c0806', '#681008', '#961c0c', '#c02c12', '#de4a1c', '#f0702e', '#f8a054'],
   ragu:     ['#260a06', '#44140a', '#62200e', '#803014', '#9c4420', '#b45e30', '#c87c48'],
   carbo:    ['#7a5a14', '#a48224', '#c8a43a', '#e2c052', '#f0d46c', '#f8e490', '#fdf2c0'],   // crema d'uovo e pecorino
@@ -42,11 +42,16 @@ export function textures() {
   TCACHE = {
     pasta: tex(32, grain('pasta', 0.62, 0.3, 1)),
     rigata: tex(32, (x, y) => ['pasta', 0.66 - 0.32 * Math.pow(Math.abs(Math.sin((x / 32) * Math.PI * 4)), 6) + 0.18 * (smooth(x, y, 6, 2) - 0.5) + 0.1 * (hash(x, y, 2) - 0.5)]),
+    cremosa: tex(32, (x, y) => smooth(x, y, 3, 15) + 0.2 * (hash(x, y, 15) - 0.5) > 0.55 ? ['carbo', 0.85 + 0.15 * (hash(x, y, 16) - 0.5)] : ['cotta', 0.72 + 0.25 * (smooth(x, y, 5, 4) - 0.5)]),
+    crema: tex(32, (x, y) => ['carbo', 0.78 + 0.18 * (smooth(x, y, 4, 17) - 0.5) + 0.1 * (hash(x, y, 17) - 0.5)]),
+    pomodorata: tex(32, (x, y) => smooth(x, y, 3, 18) + 0.25 * (hash(x, y, 18) - 0.5) > 0.32 ? ['pomodoro', 0.66 + 0.3 * (smooth(x, y, 4, 19) - 0.5)] : ['cotta', 0.55]),
+    ragutata: tex(32, (x, y) => smooth(x, y, 3, 20) + 0.25 * (hash(x, y, 20) - 0.5) > 0.3 ? (hash(x, y, 21) > 0.7 ? ['ragu', 0.3] : ['pomodoro', 0.55 + 0.3 * (smooth(x, y, 4, 22) - 0.5)]) : ['cotta', 0.6]),
+    taglio: tex(16, (x, y) => { const r = Math.hypot(x - 7.5, y - 7.5); return r < 2 ? ['pomodoro', 0.9] : (r < 5 && hash(x, y, 23) > 0.6 ? ['formaggio', 0.8] : ['pomodoro', r > 6.5 ? 0.45 : 0.78]); }),
     rigataL: tex(32, (x, y) => ['pasta', 0.66 - 0.34 * Math.pow(Math.abs(Math.sin((y / 32) * Math.PI * 4)), 6) + 0.16 * (smooth(x, y, 6, 2) - 0.5) + 0.1 * (hash(x, y, 2) - 0.5)]),
     interno: tex(32, grain('pasta_in', 0.5, 0.3, 3)),
     cotta: tex(32, grain('cotta', 0.62, 0.3, 4)),
     pesto: tex(32, (x, y) => ['pesto', 0.55 + 0.4 * (smooth(x, y, 4, 5) - 0.5) + 0.25 * (hash(x, y, 5) - 0.5)]),
-    pestata: tex(32, (x, y) => smooth(x, y, 2, 13) + 0.25 * (hash(x, y, 13) - 0.5) > 0.62 ? ['pesto', 0.6 + 0.4 * (hash(x, y, 14) - 0.5)] : ['cotta', 0.6 + 0.3 * (smooth(x, y, 6, 4) - 0.5)]),
+    pestata: tex(32, (x, y) => smooth(x, y, 2, 13) + 0.3 * (hash(x, y, 13) - 0.5) > 0.3 ? ['pesto', 0.6 + 0.4 * (hash(x, y, 14) - 0.5)] : ['cotta', 0.6 + 0.3 * (smooth(x, y, 6, 4) - 0.5)]),
     pomodoro: tex(32, (x, y) => ['pomodoro', 0.62 + 0.3 * (smooth(x, y, 5, 6) - 0.5) + 0.12 * (hash(x, y, 6) - 0.5)]),
     ragu: tex(32, (x, y) => ['ragu', 0.5 + 0.5 * (smooth(x, y, 3, 7) - 0.5) + 0.35 * (hash(x, y, 7) - 0.5)]),
     carbo: tex(32, grain('carbo', 0.6, 0.3, 8)),
@@ -161,27 +166,30 @@ export function penne(T, s = 1) {
 }
 
 // ------------------------------------------------------------------ 2. FARFALLE
-// sfoglia rettangolare pizzicata al centro, bordi corti a zig-zag, ali che si alzano, pieghe al centro
-export const FARF = { W: 0.26, H: 0.19 };
+// sfoglia pizzicata al centro (nodo stretto), ali corte e tozze, bordi corti a denti morbidi; superficie liscia
+// (v2, note di Giulio dell'11/12: più morbide, centro più stretto, ali più corte di 1/3)
+export const FARF = { W: 0.19, H: 0.2 };
 export function farfalle(T, s = 1) {
   T = T || textures();
   const { W, H } = FARF;
-  const zig = (v) => { const k = v * 7; const f = k - Math.floor(k); return 0.5 - Math.abs(f - 0.5); };   // 7 denti
+  const teeth = 6;
+  const zig = (v) => { const k = v * teeth, f = k - Math.floor(k); return Math.pow(Math.sin(Math.PI * f), 1.5); };   // denti a punta morbida
   const fn = (u, v) => {
     const uu = u * 2 - 1, vv = v * 2 - 1, au = Math.abs(uu);
-    const pinch = 0.34 + 0.66 * Math.pow(au, 0.75);                       // al centro l'altezza si stringe
-    let x = uu * W / 2 + Math.sign(uu) * Math.pow(au, 8) * zig(v) * 0.045;
-    const y = vv * H / 2 * pinch;
-    let z = 0.035 * uu * uu * (1 - 0.4 * vv * vv)                         // le ali si alzano verso chi guarda
-          + 0.018 * Math.sin(vv * Math.PI * 2.5) * Math.exp(-uu * uu / 0.03)   // pieghe del nodo
-          + 0.012 * Math.exp(-uu * uu / 0.01);                            // nodo più spesso
+    const pinch = 0.2 + 0.8 * Math.pow(au, 0.6);                          // pancia stretta
+    const x = uu * W / 2 + Math.sign(uu) * Math.pow(au, 10) * zig(v) * 0.03;
+    const y = vv * H / 2 * pinch * (1 + 0.06 * au);
+    const z = 0.04 * uu * uu * (1 - 0.5 * vv * vv)                        // le ali si alzano e si incurvano
+            + 0.022 * Math.sin(vv * Math.PI * 1.5) * Math.exp(-uu * uu / 0.02)   // la piega del nodo
+            + 0.016 * Math.exp(-uu * uu / 0.008)                          // nodo spesso
+            - 0.012 * vv * vv * au;
     return [x * s, y * s, z * s];
   };
-  const back = (u, v) => { const p = fn(u, v); return [p[0], p[1], p[2] - 0.006 * s]; };
-  const parts = [{ geo: surf(fn, 64, 40), map: T.pasta }, { geo: surf(back, 64, 40), map: T.interno, inner: true }];
+  const back = (u, v) => { const p = fn(u, v); return [p[0], p[1], p[2] - 0.007 * s]; };
+  const parts = [{ geo: surf(fn, 96, 56), map: T.pasta }, { geo: surf(back, 72, 40), map: T.interno, inner: true }];
   const lines = isoLines(fn, [0.0, 0.25, 0.5, 0.75, 1.0], [0.02, 0.98], 64);
   const g = build(parts, lines);
-  g.userData.size = 0.30 * s;
+  g.userData.size = 0.24 * s;
   return g;
 }
 
@@ -236,7 +244,7 @@ export function conchiglie(T, s = 1) {
 
 // ------------------------------------------------------------------ 5. FUSILLI
 // 3 lame avvolte a elica attorno all'asse (orizzontale), punte che si stringono
-export const FUS = { L: 0.27, R: 0.044, RC: 0.012, TURNS: 2.2, TH: 0.7 };
+export const FUS = { L: 0.27, R: 0.046, RC: 0.01, TURNS: 2.6, TH: 1.0 };
 export function fusilli(T, s = 1) {
   T = T || textures();
   const { L, R, RC, TURNS, TH } = FUS;
@@ -247,7 +255,7 @@ export function fusilli(T, s = 1) {
       const x = -L / 2 + u * L, end = Math.min(1, 6 * Math.min(u, 1 - u) + 0.35);       // le punte si stringono
       const sv = v * TAU, w = (1 - Math.cos(sv)) / 2;                                  // 0 nucleo .. 1 bordo
       const r = (RC + (R - RC) * w) * end;
-      const a = k * TAU / 3 + u * TURNS * TAU + TH * Math.sin(sv) * (1 - 0.55 * w) + 0.35 * w * w;
+      const a = k * TAU / 3 + u * TURNS * TAU + TH * Math.sin(sv) * Math.pow(1 - w, 0.5) * 0.6 + 0.12 * Math.sin(sv) + 0.45 * w * w;   // lama spessa, bordo tondo
       return [x * s, r * Math.cos(a) * s, r * Math.sin(a) * s];
     };
     parts.push({ geo: surf(fn, 160, 16), map: T.pasta });
@@ -274,104 +282,132 @@ export function piatto(T, r = 0.16, fondo = false) {
   return g;
 }
 
-// pasta "cotta" e condita: stessa forma, materiale diverso (map) e scala piccola, posizioni fisse (hash)
+// ------------------------------------------------------------------ PIATTI PIENI (v2, reference di Giulio)
+// Ogni piatto è una "cupola" di pasta condita: un letto di sugo che riempie i vuoti, tanta pasta piccola (misura
+// vera in proporzione al piatto: penne circa 5 cm su un piatto di 26 cm), condimenti sopra.
+// Altezza della cupola alla distanza d dal centro:
+const cupola = (d, R, Hc) => Hc * Math.pow(Math.max(0, 1 - (d / R) * (d / R)), 0.6) + fondo(d);
+// fondo del piatto fondo (r 0,16): piano fino a 8,5 cm, poi la parete sale (niente pasta che buca la parete)
+const fondo = (d) => Math.min(1, Math.max(0, (d - 0.085) / 0.043)) * 0.05;
 function tinta(obj, map) {
   obj.traverse(o => { if (o.isMesh && o.material.map) { o.material.map = map; o.material.needsUpdate = true; } });
   return obj;
 }
-function mucchio(make, n, map, { r = 0.1, h = 0.05, s = 0.3, seed = 1, flat = false } = {}) {
+// la pasta piccola, sparsa nella cupola (più in alto = più visibile), posizioni fisse (hash)
+function mucchio(make, n, map, { R = 0.11, Hc = 0.05, s = 0.2, seed = 1, flat = false, y0 = 0.012 } = {}) {
   const g = new THREE.Group();
   for (let i = 0; i < n; i++) {
     const p = tinta(make(null, s), map);
-    const a = hash(i, 1, seed) * TAU, d = Math.sqrt(hash(i, 2, seed)) * r;
-    p.position.set(Math.cos(a) * d, 0.012 + h * (1 - d / r) * (0.5 + 0.5 * hash(i, 3, seed)), Math.sin(a) * d);
-    if (flat) { const w = new THREE.Group(); w.add(p); p.rotation.x = -Math.PI / 2 + (hash(i, 4, seed) - 0.5) * 0.9; w.position.copy(p.position); p.position.set(0, 0, 0);
-      w.rotation.y = hash(i, 5, seed) * TAU; g.add(w); continue; }
-    p.rotation.set((hash(i, 4, seed) - 0.5) * 1.6, hash(i, 5, seed) * TAU, (hash(i, 6, seed) - 0.5) * 1.6);
-    g.add(p);
+    const a = hash(i, 1, seed) * TAU, d = Math.sqrt(hash(i, 2, seed)) * R;
+    const w = new THREE.Group(); w.add(p);
+    w.position.set(Math.cos(a) * d, y0 + cupola(d, R * 1.05, Hc) * (0.55 + 0.45 * hash(i, 3, seed)), Math.sin(a) * d);
+    if (flat) p.rotation.x = -Math.PI / 2 + (hash(i, 4, seed) - 0.5) * 1.4;
+    else p.rotation.set((hash(i, 4, seed) - 0.5) * 1.4, 0, (hash(i, 6, seed) - 0.5) * 1.2);
+    w.rotation.y = hash(i, 5, seed) * TAU;
+    g.add(w);
   }
   return g;
 }
-function briciole(n, ramp, { r = 0.1, y = 0.05, size = 0.006, seed = 3, spread = 0.03 } = {}) {
-  const g = new THREE.Group(), geo = new THREE.BoxGeometry(size, size, size);
+// pezzetti sopra la cupola (formaggio grattugiato, macinato, pepe, pancetta)
+function briciole(n, ramp, { R = 0.1, Hc = 0.05, size = 0.004, seed = 3, y0 = 0.014, lift = 0.004, box = [1, 1, 1] } = {}) {
+  const g = new THREE.Group(), geo = new THREE.BoxGeometry(size * box[0], size * box[1], size * box[2]);
   for (let i = 0; i < n; i++) {
-    const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: flat(ramp, 0.4 + 0.6 * hash(i, 9, seed)) }));
-    const a = hash(i, 1, seed) * TAU, d = Math.sqrt(hash(i, 2, seed)) * r;
-    m.position.set(Math.cos(a) * d, y + (hash(i, 3, seed) - 0.3) * spread, Math.sin(a) * d);
-    m.rotation.set(hash(i, 4, seed) * 3, hash(i, 5, seed) * 3, 0); g.add(m);
+    const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: flat(ramp, 0.35 + 0.65 * hash(i, 9, seed)) }));
+    const a = hash(i, 1, seed) * TAU, d = Math.sqrt(hash(i, 2, seed)) * R;
+    m.position.set(Math.cos(a) * d, y0 + cupola(d, R * 1.1, Hc) + lift * hash(i, 3, seed), Math.sin(a) * d);
+    m.rotation.set(hash(i, 4, seed) * 3, hash(i, 5, seed) * 3, hash(i, 6, seed) * 3); m.castShadow = true; g.add(m);
   }
   return g;
+}
+// letto di sugo a cupola, bitorzoluto
+function sugo(map, R, Hc, seed, y0 = 0.008) {
+  const fn = (u, v) => { const a = v * TAU, d = R * u * (1 + 0.06 * (smooth(Math.cos(a) * 6 + 9, Math.sin(a) * 6 + 9, 2, seed) - 0.5));
+    return [d * Math.cos(a), y0 + cupola(d, R, Hc) * 0.8 + 0.003 * (hash(Math.round(u * 12), Math.round(v * 48), seed) - 0.5), d * Math.sin(a)]; };
+  const m = new THREE.Mesh(surf(fn, 14, 64), ditherMat({ map, side: THREE.DoubleSide })); m.receiveShadow = true; return m;
 }
 export function fogliaBasilico(T, l = 0.06) {
   T = T || textures();
-  const fn = (u, v) => { const x = (u - 0.5) * l, w = Math.sin(Math.PI * u) * Math.pow(1 - u, 0.3) * l * 0.32, y = (v * 2 - 1) * w; return [x, 0.004 * Math.cos((v * 2 - 1) * 1.5) + 0.006 * Math.sin(Math.PI * u), y]; };
-  const m = new THREE.Mesh(surf(fn, 12, 6), new THREE.MeshLambertMaterial({ map: T.basilico, side: THREE.DoubleSide }));
+  const fn = (u, v) => { const x = (u - 0.5) * l, w = Math.sin(Math.PI * u) * Math.pow(1 - u, 0.3) * l * 0.36, y = (v * 2 - 1) * w;
+    return [x, 0.004 * Math.cos((v * 2 - 1) * 1.6) + 0.007 * Math.sin(Math.PI * u), y]; };
+  const m = new THREE.Mesh(surf(fn, 14, 8), new THREE.MeshLambertMaterial({ map: T.basilico, side: THREE.DoubleSide }));
   m.castShadow = true; return m;
 }
-// sugo: una "pozza" bassa e bitorzoluta
-function sugo(map, r, h, seed) {
-  const fn = (u, v) => { const a = v * TAU, rr = r * u * (1 + 0.08 * (smooth(Math.cos(a) * 8 + 9, Math.sin(a) * 8 + 9, 2, seed) - 0.5));
-    return [rr * Math.cos(a), h * (1 - u * u) + 0.004 * (hash(Math.round(u * 9), Math.round(v * 40), seed) - 0.5), rr * Math.sin(a)]; };
-  const m = new THREE.Mesh(surf(fn, 10, 48), new THREE.MeshLambertMaterial({ map })); m.receiveShadow = true; return m;
+// pomodorino tagliato a metà: mezza sfera rossa + faccia del taglio con i semi
+function pomodorino(T, r = 0.014) {
+  const g = new THREE.Group();
+  const b = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 8, 0, TAU, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ map: T.pomodoro }));
+  b.castShadow = true; g.add(b);
+  const c = new THREE.Mesh(new THREE.CircleGeometry(r, 14), new THREE.MeshLambertMaterial({ map: T.taglio, side: THREE.DoubleSide }));
+  c.rotation.x = -Math.PI / 2; g.add(c);
+  g.rotation.x = Math.PI;                                                // la faccia del taglio verso l'alto
+  return g;
+}
+// spaghetti aggrovigliati "come capelli": fili che vagano nella cupola (passi lisci, posizioni fisse)
+function groviglio(map, n, { R = 0.11, Hc = 0.05, seed = 51, r = 0.0021 } = {}) {
+  const g = new THREE.Group();
+  for (let k = 0; k < n; k++) {
+    const pts = []; let a = hash(k, 1, seed) * TAU, d = Math.sqrt(hash(k, 2, seed)) * R * 0.8, dir = hash(k, 3, seed) * TAU;
+    let h = 0.3 + 0.7 * hash(k, 4, seed);
+    for (let i = 0; i < 70; i++) {
+      dir += (smooth(i * 3, k * 7, 4, seed) - 0.5) * 1.6;                 // curva morbida
+      let x = Math.cos(a) * d + Math.cos(dir) * 0.009, z = Math.sin(a) * d + Math.sin(dir) * 0.009;
+      d = Math.hypot(x, z); a = Math.atan2(z, x);
+      if (d > R) { d = R * 0.96; dir += Math.PI * 0.8; }
+      h = Math.min(1, Math.max(0.15, h + (smooth(i * 2, k * 5, 3, seed + 1) - 0.5) * 0.25));
+      pts.push(new THREE.Vector3(Math.cos(a) * d, 0.01 + cupola(d, R * 1.05, Hc) * h + 0.002, Math.sin(a) * d));
+    }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 140, r, 4, false), ditherMat({ map }));
+    m.castShadow = true; g.add(m);
+  }
+  return g;
 }
 
-// I 5 PIATTI FINITI. Ogni piatto: group con userData.layers = {pasta, condimento, extra} per l'animazione (show 0..1)
+// I 5 PIATTI FINITI. Ogni piatto: group con userData.layers = {piatto, pasta, condimento, extra} (show 0..1)
 export function piattoFinito(T, which) {
   T = T || textures();
   const g = new THREE.Group(), L = {};
   const add = (k, o) => { L[k] = o; g.add(o); return o; };
-  if (which === 'penne') {                   // penne, olio e Parmigiano
-    const p = add('piatto', piatto(T, 0.16));
-    add('pasta', mucchio(penne, 16, T.cotta, { r: 0.09, h: 0.04, s: 0.26, seed: 31 }));
-    const olio = add('condimento', sugo(T.cotta, 0.1, 0.012, 32)); olio.material = new THREE.MeshLambertMaterial({ color: flat('olio', 0.7), transparent: true, opacity: 0.0 }); olio.visible = false;
-    add('extra', briciole(60, 'formaggio', { r: 0.07, y: 0.035, size: 0.003, seed: 33, spread: 0.012 }));
+  const R = 0.105, Hc = 0.055;
+  if (which === 'penne') {                   // penne: olio e Parmigiano diventano una crema (come nella reference)
+    add('piatto', piatto(T, 0.16, true));
+    add('condimento', sugo(T.crema, R * 1.02, Hc * 0.9, 32, 0.014));
+    add('pasta', mucchio(penne, 70, T.cremosa, { R, Hc, s: 0.18, seed: 31, y0: 0.016 }));
+    add('extra', briciole(160, 'formaggio', { R: R * 0.9, Hc, size: 0.0022, seed: 33, y0: 0.022, lift: 0.006 }));
   }
-  if (which === 'farfalle') {                // farfalle al pesto, foglia di basilico
-    add('piatto', piatto(T, 0.15, true));
-    add('pasta', mucchio(farfalle, 14, T.pestata, { r: 0.085, h: 0.035, s: 0.32, seed: 41, flat: true }));
-    add('condimento', sugo(T.pesto, 0.07, 0.012, 42)).position.y = 0.014;
+  if (which === 'farfalle') {                // farfalle coperte di pesto, basilico sopra, qualche pomodorino
+    add('piatto', piatto(T, 0.16, true));
+    add('condimento', sugo(T.pesto, R * 1.02, Hc * 0.85, 42, 0.014));
+    add('pasta', mucchio(farfalle, 64, T.pestata, { R, Hc, s: 0.19, seed: 41, flat: true, y0: 0.016 }));
     const e = add('extra', new THREE.Group());
-    const f1 = fogliaBasilico(T, 0.07); f1.position.set(0.04, 0.075, -0.02); f1.rotation.set(-0.2, 0.6, 0.1); e.add(f1);
-    const f2 = fogliaBasilico(T, 0.055); f2.position.set(0.065, 0.07, 0.0); f2.rotation.set(0.1, -0.5, 0.2); e.add(f2);
+    [[0.05, 0.03], [-0.06, 0.04], [0.02, -0.07], [-0.03, -0.03], [0.075, -0.035]].forEach(([x, z], i) => {
+      const p = pomodorino(T); p.position.set(x, 0.018 + cupola(Math.hypot(x, z), R * 1.05, Hc) + 0.012, z); p.rotation.z = (hash(i, 1, 44) - 0.5) * 0.6; e.add(p); });
+    const f1 = fogliaBasilico(T, 0.07); f1.position.set(-0.005, 0.024 + Hc + 0.008, 0.0); f1.rotation.set(-0.15, 0.7, 0.1); e.add(f1);
+    const f2 = fogliaBasilico(T, 0.055); f2.position.set(0.02, 0.024 + Hc + 0.006, 0.012); f2.rotation.set(0.1, -0.6, 0.15); e.add(f2);
   }
-  if (which === 'spaghetti') {               // nido di spaghetti alla carbonara: crema d'uovo, guanciale, pepe, pecorino
-    add('piatto', piatto(T, 0.16));
-    const nido = add('pasta', new THREE.Group());
-    for (let k = 0; k < 14; k++) {
-      const pts = [];
-      for (let i = 0; i <= 80; i++) { const t = i / 80, a = t * TAU * 2.2 + k * 0.45, rr = 0.025 + 0.06 * Math.sin(Math.PI * (0.15 + 0.85 * t)) * (0.7 + 0.3 * hash(k, 1, 51));
-        pts.push(new THREE.Vector3(Math.cos(a) * rr, 0.012 + 0.035 * Math.sin(Math.PI * t) * (0.6 + 0.4 * hash(k, 2, 51)) + 0.004 * k / 14, Math.sin(a) * rr)); }
-      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.0035, 4, false), ditherMat({ map: T.carbo }));
-      m.castShadow = true; nido.add(m);
-    }
+  if (which === 'spaghetti') {               // spaghetti aggrovigliati e sugosi, pancetta sopra, formaggio grattugiato, pepe
+    add('piatto', piatto(T, 0.16, true));
+    add('condimento', sugo(T.carbo, R * 0.98, Hc * 0.7, 52, 0.014));
+    add('pasta', groviglio(T.carbo, 44, { R, Hc }));
     const e = add('extra', new THREE.Group());
-    e.add(briciole(16, 'guanciale', { r: 0.06, y: 0.045, size: 0.007, seed: 52, spread: 0.02 }));
-    e.add(briciole(60, 'pepe', { r: 0.07, y: 0.055, size: 0.003, seed: 53, spread: 0.02 }));
-    e.add(briciole(40, 'formaggio', { r: 0.06, y: 0.05, size: 0.003, seed: 54, spread: 0.02 }));
-    add('condimento', new THREE.Group());
+    e.add(briciole(26, 'guanciale', { R: R * 0.85, Hc, size: 0.007, seed: 53, y0: 0.02, box: [1, 0.8, 1.3] }));
+    e.add(briciole(90, 'pepe', { R: R * 0.9, Hc, size: 0.0022, seed: 54, y0: 0.022 }));
+    e.add(briciole(140, 'formaggio', { R: R * 0.9, Hc, size: 0.0022, seed: 55, y0: 0.022, lift: 0.004 }));
   }
-  if (which === 'conchiglie') {              // conchiglie col ragù dentro (ogni conchiglia è una ciotolina)
-    add('piatto', piatto(T, 0.15, true));
-    const pasta = add('pasta', new THREE.Group()), cond = add('condimento', new THREE.Group());
-    for (let i = 0; i < 9; i++) {
-      const c = tinta(conchiglie(null, 0.32), T.cotta);
-      const a = hash(i, 1, 61) * TAU, d = Math.sqrt(hash(i, 2, 61)) * 0.075;
-      const holder = new THREE.Group(); holder.position.set(Math.cos(a) * d, 0.016 + 0.02 * (1 - d / 0.075), Math.sin(a) * d);
-      holder.rotation.set((hash(i, 4, 61) - 0.5) * 0.5, hash(i, 5, 61) * TAU, (hash(i, 6, 61) - 0.5) * 0.5);
-      holder.add(c); pasta.add(holder);
-      const fill = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 6, 0, TAU, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ map: T.ragu }));
-      fill.scale.set(1.5, 0.45, 1.1); fill.position.set(holder.position.x, holder.position.y + 0.012, holder.position.z); fill.rotation.y = holder.rotation.y;
-      cond.add(fill);
-    }
-    const r = sugo(T.ragu, 0.09, 0.012, 62); r.position.y = 0.012; cond.add(r);
-    add('extra', new THREE.Group());
-  }
-  if (which === 'fusilli') {                 // fusilli al pomodoro e basilico
-    add('piatto', piatto(T, 0.16));
-    add('pasta', mucchio(fusilli, 12, T.pomodoro, { r: 0.085, h: 0.04, s: 0.28, seed: 71 }));
-    add('condimento', sugo(T.pomodoro, 0.095, 0.016, 72)).position.y = 0.006;
+  if (which === 'conchiglie') {              // conchiglie piccole coperte di sugo rosso col macinato
+    add('piatto', piatto(T, 0.16, true));
+    add('condimento', sugo(T.ragu, R * 1.02, Hc * 0.9, 62, 0.014));
+    add('pasta', mucchio(conchiglie, 80, T.ragutata, { R, Hc, s: 0.15, seed: 61, y0: 0.016 }));
     const e = add('extra', new THREE.Group());
-    for (let i = 0; i < 3; i++) { const f = fogliaBasilico(T, 0.06); f.position.set(-0.01 + 0.03 * i, 0.07 + 0.004 * i, -0.02 + 0.015 * i); f.rotation.set(-0.15, 0.4 + i * 1.7, 0.1); e.add(f); }
+    e.add(briciole(220, 'ragu', { R: R * 0.95, Hc, size: 0.0045, seed: 63, y0: 0.02, lift: 0.006 }));
+    const f = fogliaBasilico(T, 0.045); f.position.set(0.01, 0.026 + Hc + 0.006, -0.01); f.rotation.y = 0.4; e.add(f);
+  }
+  if (which === 'fusilli') {                 // fusilli piccoli, tanti, coperti di sugo rosso, basilico sopra
+    add('piatto', piatto(T, 0.16, true));
+    add('condimento', sugo(T.pomodoro, R * 1.02, Hc * 0.85, 72, 0.014));
+    add('pasta', mucchio(fusilli, 80, T.pomodorata, { R, Hc, s: 0.16, seed: 71, y0: 0.016 }));
+    const e = add('extra', new THREE.Group());
+    [[0.0, 0.0, 0.065], [0.04, -0.03, 0.05], [-0.05, 0.03, 0.05], [0.03, 0.05, 0.045]].forEach(([x, z, l], i) => {
+      const f = fogliaBasilico(T, l); f.position.set(x, 0.026 + cupola(Math.hypot(x, z), R * 1.05, Hc) + 0.006, z); f.rotation.set(-0.1, i * 1.7 + 0.3, 0.1); e.add(f); });
   }
   g.userData.layers = L;
   return g;

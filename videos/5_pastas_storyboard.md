@@ -25,3 +25,13 @@ Scene: 1 hook 0-5 | 2 penne 5-15 | 3 farfalle 15-25 | 4 spaghetti 25-35 | 5 conc
 - Parolaccia: nel sottotitolo "f***ing", nella voce un bip chiptune della stessa durata.
 - Audio: livelli come `tools/video_made_in_italy.py` (`LIV`): musica circa 17 dB sotto la voce mentre parla, effetti
   ancora più sotto.
+
+## v2 (note di Giulio dell'11/12, sera; reference in `reference/pasta/piatto_*.jpg`, `forma_*_b.jpg`)
+- Farfalle più morbide (più poligoni, denti a punta morbida), pancia più stretta, ali più corte di 1/3.
+- Conchiglie della misura di penne e farfalle (anche sul piedistallo); fusilli con lame più spesse e più giri.
+- Piatti rifatti tutti: piatti pieni a cupola, letto di sugo sotto, tanta pasta piccola in proporzione al piatto.
+  Penne: olio e Parmigiano come crema + grattugiato. Farfalle: coperte di pesto, basilico sopra, pomodorini
+  (non si dicono). Spaghetti: aggrovigliati come capelli, sugosi, pancetta a cubetti, formaggio e pepe.
+  Conchiglie: sugo rosso col macinato. Fusilli: tanti e piccoli, sugo rosso, basilico sopra.
+- Tolti bottiglia e pomodoro della gag del ketchup: resta solo la battuta.
+- Sui piatti la camera si muove sempre (anche se il piatto esce dall'inquadratura).
