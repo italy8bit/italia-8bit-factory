@@ -136,12 +136,12 @@ def ricampiona(img, x0, y0, ppn):
 _GJ = None
 
 
-def regioni_raster(x0, y0, ppn, w=NW, h=NH):
+def regioni_raster(x0, y0, ppn, w=NW, h=NH, ss=4):
     global _GJ
     if _GJ is None:
         _GJ = json.load(open(os.path.join(GEO, "regioni_istat_2026.geojson")))
     gj = _GJ
-    ids = Image.new("I", (w * 4, h * 4), 0)       # 4x per bordi più precisi, poi si riduce
+    ids = Image.new("I", (w * ss, h * ss), 0)       # ss x per bordi più precisi, poi si riduce
     dr = ImageDraw.Draw(ids)
     nomi = [o[0] for o in ORDINE]
     for f in gj["features"]:
@@ -154,12 +154,12 @@ def regioni_raster(x0, y0, ppn, w=NW, h=NH):
                 pts = []
                 for lon, lat in ring:
                     mx, my = merc(lon, lat)
-                    pts.append(((mx - x0) / ppn * 4, (my - y0) / ppn * 4))
+                    pts.append(((mx - x0) / ppn * ss, (my - y0) / ppn * ss))
                 if len(pts) > 2:
                     dr.polygon(pts, fill=k if ri == 0 else 0)
-    a = np.asarray(ids, np.int32).reshape(h, 4, w, 4)
+    a = np.asarray(ids, np.int32).reshape(h, ss, w, ss)
     # moda semplice: valore del sotto-pixel centrale
-    return a[:, 2, :, 2]
+    return a[:, ss // 2, :, ss // 2]
 
 
 def centroidi(R):

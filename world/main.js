@@ -81,7 +81,8 @@ window.renderFrame = (tt) => {
     const u = pipe.post.uniforms[k];
     if (u) { if (Array.isArray(v)) u.value.set(...v); else u.value = v; }
   }
-  pipe.render(place.scene, place.camera);
+  if (window.__spec && window.__spec.raw) renderer.render(place.scene, place.camera);   // colori della texture così come sono
+  else pipe.render(place.scene, place.camera);
   const gl = renderer.getContext();
   const buf = new Uint8Array(W * H * 4);
   gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, buf);

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "intro",
+  "text": "Made in Italy.",
+  "dur": 0.82
+ },
+ {
+  "id": "intro2",
+  "text": "One brand per region.",
+  "dur": 1.232
+ },
+ {
+  "id": "b01",
+  "text": "Grivel.",
+  "dur": 0.572
+ },
+ {
+  "id": "b02",
+  "text": "Ferrero. Yes, the Nutella guys.",
+  "dur": 1.816
+ },
+ {
+  "id": "b03",
+  "text": "Armani.",
+  "dur": 0.589
+ },
+ {
+  "id": "b04",
+  "text": "Loacker.",
+  "dur": 0.644
+ },
+ {
+  "id": "b05",
+  "text": "Benetton.",
+  "dur": 0.581
+ },
+ {
+  "id": "b06",
+  "text": "illy.",
+  "dur": 0.432
+ },
+ {
+  "id": "b07",
+  "text": "Costa.",
+  "dur": 0.55
+ },
+ {
+  "id": "b08",
+  "text": "Ferrari. Everybody, stand up.",
+  "dur": 1.801
+ },
+ {
+  "id": "b09",
+  "text": "Gucci.",
+  "dur": 0.572
+ },
+ {
+  "id": "b10",
+  "text": "Perugina.",
+  "dur": 0.762
+ },
+ {
+  "id": "b11",
+  "text": "Tod's.",
+  "dur": 0.551
+ },
+ {
+  "id": "b12",
+  "text": "Eni.",
+  "dur": 0.509
+ },
+ {
+  "id": "b13",
+  "text": "De Cecco.",
+  "dur": 0.738
+ },
+ {
+  "id": "b14",
+  "text": "La Molisana.",
+  "dur": 0.818
+ },
+ {
+  "id": "b15",
+  "text": "MSC.",
+  "dur": 0.844
+ },
+ {
+  "id": "b16",
+  "text": "Natuzzi.",
+  "dur": 0.756
+ },
+ {
+  "id": "b17",
+  "text": "Amaro Lucano.",
+  "dur": 0.955
+ },
+ {
+  "id": "b18",
+  "text": "Amaro del Capo.",
+  "dur": 0.974
+ },
+ {
+  "id": "b19",
+  "text": "Averna. Third amaro. Dinner never ends.",
+  "dur": 1.716
+ },
+ {
+  "id": "b20",
+  "text": "Ichnusa.",
+  "dur": 0.668
+ },
+ {
+  "id": "out1",
+  "text": "How many did you know?",
+  "dur": 1.013
+ },
+ {
+  "id": "out2",
+  "text": "Comment your score out of twenty.",
+  "dur": 1.435
+ }
+]
