@@ -1,6 +1,6 @@
 # 8BIT ITALY: MASTER PROMPT / PROJECT BIBLE
 
-**Versione 1.2, 10 dicembre 2026. CHIUSA e approvata da Giulio.** Base: bozza di Giulio (dicembre 2026) e sue
+**Versione 1.3, 11 dicembre 2026 (1.2 chiusa il 10/12, più l'eccezione "Made in Italy" approvata da Giulio l'11/12).** Base: bozza di Giulio (dicembre 2026) e sue
 decisioni del 10/12/2026. Le modifiche future si fanno solo con il suo ok e aggiornano il numero di versione.
 
 Questo documento è la specifica operativa centrale del progetto 8BIT ITALY. La chat Claude e Claude Code lo trattano
@@ -24,6 +24,7 @@ Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio
 | 1.0 | dicembre 2026 | Bozza di Giulio. |
 | 1.1 | 10/12/2026 (mattina) | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
 | 1.2 | 10/12/2026 | Bibbia chiusa. Alex 2.5D approvato (2.12) con la regola della profondità: ciò che nel mondo 3D è più vicino alla camera passa davanti ad Alex, mai sul muso. Palette V3 fissa per tutto il video. Registro degli approvati confermato. Aggiunti il flusso chat -> prompt video -> Code e il modello del prompt video (sezione 18). |
+| 1.3 | 11/12/2026 | Eccezione "Made in Italy" (3.8 e 13.2): loghi reali dei marchi ammessi solo nel formato "Made in Italy", solo su un livello grafico separato sopra la scena, mai nell'ambiente 3D; non ridisegnati né deformati; fuori dalla palette fissa; fonte di ogni file in `docs/fonti/made_in_italy.md`; Giulio li controlla prima del proof. |
 
 ### Gerarchia dei documenti
 1. **Questa Bibbia** (`docs/BIBBIA.md`): vince su tutto.
@@ -323,7 +324,7 @@ plastici o materiali fotorealistici.
 ## 3.8 Divieti visivi
 Non introdurre: cipressi a cono appuntito (solo smussati "a fiamma"); alberi troppo chiari o slavati; cielo diurno
 pallido o desaturato; marchi o loghi su veicoli e prodotti; scritte casuali nelle scene; grafica corporate generica;
-personaggi o marchi protetti.
+personaggi o marchi protetti. (Eccezione v1.3 per i loghi del formato "Made in Italy": vedi 13.2.)
 
 Titoli, sottotitoli e scritte editoriali stanno nei livelli grafici (sezione 5.4), mai dentro gli ambienti.
 
@@ -627,6 +628,11 @@ niente API a pagamento. Le immagini di riferimento sono solo ispirazione interna
 ## 13.2 Marchi e proprietà intellettuale
 Niente loghi o marchi riconoscibili, personaggi protetti, design di prodotto copiati, scritte o grafiche di terzi.
 Pinterest e immagini online: solo studio interno, mai riprodotti.
+
+**Eccezione v1.3 (11/12/2026), solo formato "Made in Italy":** si usano i loghi reali dei marchi, solo su un livello
+grafico separato sopra la scena (mai dentro l'ambiente 3D). Si preferiscono SVG ufficiali (press kit o Wikimedia Commons),
+salvati in `assets/loghi/made_in_italy/` con la fonte in `docs/fonti/made_in_italy.md`. Non si ridisegnano e non si
+deformano: si portano alla griglia nativa e poi x3, fuori dalla palette fissa (come Alex). Giulio li controlla prima del proof.
 
 ## 13.3 Persone reali e figure storiche
 Niente persone reali riconoscibili. Figure storiche solo con raffigurazioni originali e stilizzate, non

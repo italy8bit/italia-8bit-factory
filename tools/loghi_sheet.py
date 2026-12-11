@@ -1,0 +1,113 @@
+"""Foglio di revisione dei 20 loghi di "Made in Italy" (PROVA, per Giulio).
+
+Ogni logo sta in assets/loghi/made_in_italy/NN_<nome>.(svg|png|jpg). Il logo non si ridisegna e non si deforma:
+  - SVG: rasterizzato da Chromium (tools/svg_png.cjs) a 8x la misura finale;
+  - poi ridotto alla griglia nativa (max LOGO_W x LOGO_H px, proporzioni intatte) e reso a pixel netti
+    (alfa a soglia 50%), infine ingrandito 3x nearest come il video.
+Ogni casella mostra il logo nativo su giallo dorato (il riempimento delle regioni) e sul mare della mappa.
+
+Uso: python3 -m tools.loghi_sheet  ->  output/made_in_italy/loghi_sheet.png
+"""
+from __future__ import annotations
+
+import glob
+import os
+import subprocess
+
+import numpy as np
+from PIL import Image
+
+from tools.italia_mappa_sheet import ORDINE, testo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIR = os.path.join(ROOT, "assets", "loghi", "made_in_italy")
+CACHE = os.path.join(ROOT, "output", "made_in_italy", "_cache")
+LOGO_W, LOGO_H = 70, 40          # massimo in pixel nativi
+ORO = (252, 200, 66)             # giallo dorato (GOLD dell'ARCADE)
+MARE = (30, 112, 176)
+
+
+def trova(i):
+    f = sorted(glob.glob(os.path.join(DIR, f"{i:02d}_*")))
+    f = [x for x in f if os.path.splitext(x)[1].lower() in (".svg", ".png", ".jpg", ".jpeg", ".webp")]
+    return f[0] if f else None
+
+
+def carica(path):
+    if path.lower().endswith(".svg"):
+        os.makedirs(CACHE, exist_ok=True)
+        out = os.path.join(CACHE, os.path.basename(path) + ".png")
+        if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(path):
+            subprocess.run(["node", os.path.join(ROOT, "tools", "svg_png.cjs"), path, out, str(LOGO_W * 8)],
+                           check=True, cwd=ROOT)
+        path = out
+    im = Image.open(path).convert("RGBA")
+    a = np.asarray(im).astype(np.float32)
+    # JPG/PNG senza trasparenza: il fondo bianco (o quasi) diventa trasparente solo se tocca i bordi
+    if a[..., 3].min() == 255:
+        bord = np.concatenate([a[0, :, :3], a[-1, :, :3], a[:, 0, :3], a[:, -1, :3]])
+        fondo = np.median(bord, 0)
+        dist = np.abs(a[..., :3] - fondo).max(-1)
+        a[..., 3] = np.where(dist < 24, 0, 255)
+    # ritaglia al contenuto
+    ys, xs = np.nonzero(a[..., 3] > 8)
+    a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    return a
+
+
+def nativo(a):
+    h, w = a.shape[:2]
+    s = min(LOGO_W / w, LOGO_H / h)
+    nw, nh = max(1, round(w * s)), max(1, round(h * s))
+    # riduzione per area con alfa premoltiplicato, poi soglia: pixel netti, colori del marchio
+    pm = a.copy()
+    pm[..., :3] *= pm[..., 3:4] / 255
+    ch = [np.asarray(Image.fromarray(pm[..., c], "F").resize((nw, nh), Image.BOX)) for c in range(4)]
+    r = np.stack(ch, -1)
+    al = r[..., 3:4]
+    rgb = np.where(al > 0, r[..., :3] * 255 / np.maximum(al, 1e-3), 0)
+    return np.clip(rgb, 0, 255).astype(np.uint8), (al[..., 0] >= 128)
+
+
+def posa(dst, x, y, rgb, m):
+    h, w = m.shape
+    sub = dst[y:y + h, x:x + w]
+    sub[m] = rgb[m]
+
+
+def main(path=os.path.join(ROOT, "output", "made_in_italy", "loghi_sheet.png")):
+    K = 3
+    cw, ch = 2 * (LOGO_W + 12) * K + 24, (LOGO_H + 12) * K + 64
+    cols, rows = 4, 5
+    W, H = cols * cw + 24, rows * ch + 70
+    S = np.full((H, W, 3), (16, 26, 46), np.uint8)
+    testo(S, 16, 14, "MADE IN ITALY: 20 LOGHI (NATIVI, QUI 3X)", scale=2)
+    testo(S, 16, 40, "SINISTRA SU GIALLO DORATO, DESTRA SUL MARE. ROSSO = MANCA O DA CONTROLLARE", (160, 180, 200))
+    for i, (_, reg, marca) in enumerate(ORDINE):
+        n = i + 1
+        cx, cy = 16 + (i % cols) * cw, 64 + (i // cols) * ch
+        f = trova(n)
+        testo(S, cx, cy, f"{n}. {reg.upper()}", (160, 180, 200))
+        testo(S, cx, cy + 12, marca, (244, 170, 60), scale=2)
+        bw, bh = (LOGO_W + 12), (LOGO_H + 12)
+        for j, fondo in enumerate((ORO, MARE)):
+            box = np.zeros((bh, bw, 3), np.uint8)
+            box[:] = fondo
+            if f:
+                rgb, m = nativo(carica(f))
+                posa(box, (bw - m.shape[1]) // 2, (bh - m.shape[0]) // 2, rgb, m)
+            big = np.kron(box, np.ones((K, K, 1), np.uint8))
+            x = cx + j * (bw * K + 8)
+            S[cy + 34:cy + 34 + big.shape[0], x:x + big.shape[1]] = big
+        if not f:
+            testo(S, cx + 8, cy + 34 + bh * K // 2 - 4, "MANCA", (232, 60, 50), scale=2)
+        else:
+            testo(S, cx, cy + 36 + bh * K, os.path.basename(f)[:46], (120, 140, 160))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    Image.fromarray(S).save(path)
+    print(path)
+    return path
+
+
+if __name__ == "__main__":
+    main()

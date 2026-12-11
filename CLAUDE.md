@@ -1,6 +1,6 @@
 # CLAUDE.md: regole operative di 8BIT ITALY
 
-**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.2, chiusa il 10/12/2026).** Questo file ne è il riassunto operativo.
+**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.3: v1.2 chiusa il 10/12/2026 + eccezione "Made in Italy" dell'11/12).** Questo file ne è il riassunto operativo.
 Se qualcosa qui contraddice la Bibbia, vince la Bibbia: correggi questo file.
 
 ## Eccezione
@@ -64,6 +64,7 @@ Claude Code lo controlla contro la Bibbia, segnala cosa manca, poi storyboard, p
 - Cielo dalla libreria in ogni video (`"sky": "alba|giorno|tramonto|notte"`); il cielo comanda la luce
   (`styles/lights.json`, `world/lib/lighting.js`).
 - `THREE.ColorManagement.enabled = false`. Animazioni d'ambiente periodiche (`loop_period`) per il loop.
+- Loghi reali: ammessi solo nel formato "Made in Italy" (Bibbia 13.2, v1.3), su livello grafico separato.
 - Vietati (regole invariate anche se il balcone ha ancora cipressi a cono da sistemare più avanti): cipressi a cono appuntito, alberi slavati, cielo pallido, marchi, scritte nelle scene.
 - Prova veloce di un fotogramma: `python3 -m tests.still_world videos/<v>.json 0.5 output/x.png`.
 
