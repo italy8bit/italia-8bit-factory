@@ -1,0 +1,158 @@
+[
+ {
+  "id": "h1",
+  "text": "Five pastas.",
+  "dur": 0.977,
+  "phonemes": "fˈaɪv pˈɑːstəz."
+ },
+ {
+  "id": "h2",
+  "text": "Five perfect partners.",
+  "dur": 1.375,
+  "phonemes": "fˈaɪv pˈɜːfɛkt pˈɑːɹtnɚz."
+ },
+ {
+  "id": "h3",
+  "text": "Stop mixing them up.",
+  "dur": 1.138,
+  "phonemes": "stˈɑːp mˈɪksɪŋ ðˌɛm ˈʌp."
+ },
+ {
+  "id": "pe_a",
+  "text": "Penne. Ten to twelve minutes.",
+  "dur": 1.605,
+  "phonemes": "pˈɛneɪ. tˈɛn tə twˈɛlv mˈɪnɪts."
+ },
+ {
+  "id": "pe_c",
+  "text": "Oil and Parmesan.",
+  "dur": 1.085,
+  "phonemes": "ˈɔɪl ænd pˈɑːɹmᵻzˌɑːn."
+ },
+ {
+  "id": "pe_d1",
+  "text": "Fridge empty? Dinner solved.",
+  "dur": 1.664,
+  "phonemes": "fɹˈɪdʒ ˈɛmpti? dˈɪnɚ sˈɑːlvd."
+ },
+ {
+  "id": "pe_d2",
+  "text": "And somehow it still wins.",
+  "dur": 1.516,
+  "phonemes": "ænd sˈʌmhaʊ, ɪt stˈɪl wˈɪnz."
+ },
+ {
+  "id": "fa_a",
+  "text": "Farfalle. Eleven to thirteen minutes.",
+  "dur": 2.3,
+  "phonemes": "fɑːɹfˈɑːleɪ. ᵻlˈɛvən tə θˈɜːtiːn mˈɪnɪts."
+ },
+ {
+  "id": "fa_c",
+  "text": "Pesto.",
+  "dur": 0.538,
+  "phonemes": "pˈɛstoʊ."
+ },
+ {
+  "id": "fa_d1",
+  "text": "Looks like a bow tie,",
+  "dur": 1.08,
+  "phonemes": "lˈʊks lˈaɪk ɐ bˈoʊ tˈaɪ,"
+ },
+ {
+  "id": "fa_d2",
+  "text": "tastes like a green hug.",
+  "dur": 1.249,
+  "phonemes": "tˈeɪsts lˈaɪk ɐ ɡɹˈiːn hˈʌɡ."
+ },
+ {
+  "id": "sp_a",
+  "text": "Spaghetti. Nine to twelve minutes.",
+  "dur": 1.968,
+  "phonemes": "spɑːɡˈɛti. nˈaɪn tə twˈɛlv mˈɪnɪts."
+ },
+ {
+  "id": "sp_c",
+  "text": "Carbonara.",
+  "dur": 0.77,
+  "phonemes": "kˌɑːɹboʊnˈɑːɹə."
+ },
+ {
+  "id": "sp_d1",
+  "text": "And please, no cream.",
+  "dur": 1.185,
+  "phonemes": "ænd plˈiːz, nˈoʊ kɹˈiːm."
+ },
+ {
+  "id": "sp_d2",
+  "text": "We need to talk about the cream.",
+  "dur": 1.414,
+  "phonemes": "wiː nˈiːd tə tˈɔːk ɐbˌaʊt ðə kɹˈiːm."
+ },
+ {
+  "id": "co_a",
+  "text": "Conchiglie. Eleven to thirteen minutes.",
+  "dur": 2.418,
+  "phonemes": "kɑːŋkˈiːljeɪ. ᵻlˈɛvən tə θˈɜːtiːn mˈɪnɪts."
+ },
+ {
+  "id": "co_c",
+  "text": "Bolognese.",
+  "dur": 0.917,
+  "phonemes": "bˌoʊloʊnjˈeɪzeɪ."
+ },
+ {
+  "id": "co_d1",
+  "text": "Every shell is a tiny bowl.",
+  "dur": 1.473,
+  "phonemes": "ˈɛvɹi ʃˈɛl ɪz ɐ tˈaɪni bˈoʊl."
+ },
+ {
+  "id": "co_d2",
+  "text": "Still bringing the bread, though.",
+  "dur": 1.25,
+  "phonemes": "stˈɪl bɹˈɪŋɪŋ ðə bɹˈɛd, ðˌoʊ."
+ },
+ {
+  "id": "fu_a",
+  "text": "Fusilli. Nine to eleven minutes.",
+  "dur": 2.025,
+  "phonemes": "fuːzˈiːli. nˈaɪn tʊ ᵻlˈɛvən mˈɪnɪts."
+ },
+ {
+  "id": "fu_c",
+  "text": "Tomato and basil.",
+  "dur": 1.119,
+  "phonemes": "təmˈeɪɾoʊ ænd bˈeɪzəl."
+ },
+ {
+  "id": "fu_d1",
+  "text": "I said tomato, not",
+  "dur": 1.258,
+  "phonemes": "aɪ sˈɛd təmˈeɪɾoʊ, nˈɑːt"
+ },
+ {
+  "id": "fu_d2",
+  "text": "ketchup.",
+  "dur": 0.604,
+  "phonemes": "kˈɛtʃʌp."
+ },
+ {
+  "id": "c1",
+  "text": "What's your favorite pasta?",
+  "dur": 1.316,
+  "phonemes": "wˌʌts jʊɹ fˈeɪvɚɹᵻt pˈɑːstə?"
+ },
+ {
+  "id": "c2",
+  "text": "Let me know in the comments.",
+  "dur": 1.222,
+  "phonemes": "lˈɛt mˌiː nˈoʊ ɪnðə kˈɑːmɛnts."
+ },
+ {
+  "id": "c3",
+  "text": "Ciao!",
+  "dur": 0.472,
+  "phonemes": "tʃˈaʊ!"
+ }
+]

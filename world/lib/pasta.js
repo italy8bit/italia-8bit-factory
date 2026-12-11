@@ -126,7 +126,7 @@ function build(parts, lines, extra = []) {
       // trasparente: il guscio resta al 15% (si vede la forma interna); l'interno resta di più
       const c = inner ? 1 - 0.55 * clear : 1 - 0.85 * clear;
       m.userData.op.value = c * fade; m.userData.inv.value = inv ? 1 : 0;
-      if (m.userData.mesh) m.userData.mesh.castShadow = fade >= 0.5;     // la pasta che sparisce non fa più ombra
+      if (m.userData.mesh) m.userData.mesh.castShadow = c * fade >= 0.5; // la pasta che sparisce o trasparente non fa ombra
     }
     guides.visible = clear > 0.35 && fade > 0.5;
     lm.opacity = 1;

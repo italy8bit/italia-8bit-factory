@@ -57,7 +57,8 @@ La data è quella dei fogli orari.
 | Made in Italy: storyboard v2 (25 scene, 30 s; loghi ancorati al 48% della regione, pop grande che si ancora, zoom per regione 2,2-4,5x) | `videos/made_in_italy_storyboard.md`, `tools/storyboard_made_in_italy.py`, `output/made_in_italy/storyboard.png` | APPROVATO | 11/12/2026 |
 | Made in Italy: i 20 loghi (15 di Giulio + 5 da Commons, Armani con aquila), max 100x44 px nativi, contorno scuro se il contrasto è basso | `assets/loghi/made_in_italy/`, `tools/loghi_sheet.py`, `output/made_in_italy/loghi_sheet.png` | APPROVATO | 11/12/2026 |
 | Made in Italy "one brand per region" (video n.2, 30 s, mappa 3D, voce af_heart, voce > musica > effetti) | `archive/made_in_italy/`, `tools/video_made_in_italy.py` | APPROVATO E ARCHIVIATO | 11/12/2026 |
-| "5 pastas, 5 pairings": storyboard (27 momenti, 60 s) | `tools/storyboard_pasta.py`, `output/pasta/storyboard.png`, `videos/5_pastas_storyboard.md`, fonti `docs/fonti/pasta.md` | IN REVISIONE | 11/12/2026 |
+| "5 pastas, 5 pairings": storyboard v2 (27 momenti, 60 s, piatti pieni) | `tools/storyboard_pasta.py`, `output/pasta/storyboard.png`, `videos/5_pastas_storyboard.md`, fonti `docs/fonti/pasta.md` | APPROVATO (Giulio: "ok approvato, vai col proof") | 11/12/2026 |
+| "5 pastas, 5 pairings": proof (0-15 s + 45-60 s) | `tools/video_pasta.py`, voce `tools/voce_pasta.py`, musica `engine/audio/song_pasta.py`, `output/pasta/proof.mp4` | PROVA | 11/12/2026 |
 | pizza30 "How to make real Italian pizza" (video ufficiale n.1) | `archive/pizza30/` | APPROVATO E CONSEGNATO | 09/12/2026 |
 
 ## Documenti

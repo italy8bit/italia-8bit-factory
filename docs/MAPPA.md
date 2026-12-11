@@ -32,6 +32,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | IMPACT MODE | `output/impact_mode_frame.png` |
 | Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
 | 5 pastas, 5 pairings: storyboard | `output/pasta/storyboard.png`, riquadri `output/pasta/storyboard_riquadri/` |
+| 5 pastas, 5 pairings: proof e video | `output/pasta/proof.mp4` (+ `_contact.png`); generatore `tools/video_pasta.py`; voce `audio/voice/5_pastas_af_heart/` (`tools/voce_pasta.py`); musica `engine/audio/song_pasta.py` |
 
 ## I vecchi rami (riuniti il 10/12/2026)
 Prima il lavoro era sparso in 18 rami. Ora è tutto nel ramo unico (poi `main`). I rami vecchi possono restare su

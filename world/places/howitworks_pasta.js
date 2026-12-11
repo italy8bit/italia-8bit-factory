@@ -64,9 +64,13 @@ export async function create(spec, { W, H }) {
       if (p.clear !== undefined) setAll(obj, 'clear', p.clear);
       if (p.fade !== undefined) setAll(obj, 'fade', p.fade, p.inv);
       if (p.show !== undefined) g.visible = !!p.show;
-      if (p.dark !== undefined) obj.traverse(o => { if (o.isMesh && o.material.color) {      // sagoma scura (0 = colori veri)
-        if (!o.userData.c0) o.userData.c0 = o.material.color.clone();
-        o.material.color.copy(o.userData.c0).lerp(new THREE.Color('#0c1228'), p.dark); } });
+      if (p.dark !== undefined) {                                  // sagoma scura (0 = colori veri)
+        const fatti = new Set();                                   // materiali condivisi: una volta sola, colore originale sul materiale
+        obj.traverse(o => { if (o.isMesh && o.material.color && !fatti.has(o.material)) {
+          fatti.add(o.material);
+          if (!o.material.userData.c0) o.material.userData.c0 = o.material.color.clone();
+          o.material.color.copy(o.material.userData.c0).lerp(new THREE.Color('#0c1228'), p.dark); } });
+      }
       if (p.layers && obj.userData.layers) for (const [k, v] of Object.entries(p.layers)) {
         const L = obj.userData.layers[k]; if (!L) continue;
         L.visible = v > 0.001; setAll(L, 'fade', Math.min(1, v));
