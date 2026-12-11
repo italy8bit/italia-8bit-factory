@@ -31,6 +31,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | Ambienti per orario | `output/fogli_orari/foglio_1_alba.png` ... `foglio_4_sera.png`, `panoramica_16.png` |
 | IMPACT MODE | `output/impact_mode_frame.png` |
 | Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
+| 5 pastas, 5 pairings: storyboard | `output/pasta/storyboard.png`, riquadri `output/pasta/storyboard_riquadri/` |
 
 ## I vecchi rami (riuniti il 10/12/2026)
 Prima il lavoro era sparso in 18 rami. Ora è tutto nel ramo unico (poi `main`). I rami vecchi possono restare su
