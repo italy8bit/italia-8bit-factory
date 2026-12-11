@@ -43,12 +43,26 @@ def carica(path):
         path = out
     im = Image.open(path).convert("RGBA")
     a = np.asarray(im).astype(np.float32)
-    # JPG/PNG senza trasparenza: il fondo bianco (o quasi) diventa trasparente solo se tocca i bordi
+    # JPG/PNG/WebP senza trasparenza: è sfondo solo il colore dei bordi COLLEGATO ai bordi (riempimento dai bordi),
+    # così il bianco dentro il logo (es. le lettere di Loacker) resta
     if a[..., 3].min() == 255:
+        h, w = a.shape[:2]
         bord = np.concatenate([a[0, :, :3], a[-1, :, :3], a[:, 0, :3], a[:, -1, :3]])
         fondo = np.median(bord, 0)
-        dist = np.abs(a[..., :3] - fondo).max(-1)
-        a[..., 3] = np.where(dist < 24, 0, 255)
+        simile = np.abs(a[..., :3] - fondo).max(-1) < 48
+        bg = np.zeros((h, w), bool)
+        bg[0], bg[-1], bg[:, 0], bg[:, -1] = simile[0], simile[-1], simile[:, 0], simile[:, -1]
+        while True:
+            n = bg.copy()
+            n[1:] |= bg[:-1]; n[:-1] |= bg[1:]; n[:, 1:] |= bg[:, :-1]; n[:, :-1] |= bg[:, 1:]
+            n &= simile
+            if (n == bg).all():
+                break
+            bg = n
+        a[..., 3] = np.where(bg, 0, 255)
+        # briciole di ritaglio vicino ai bordi della foto (es. una lettera tagliata): via il 3% esterno
+        mh, mw = max(2, h * 3 // 100), max(2, w * 3 // 100)
+        a[:mh, :, 3] = 0; a[-mh:, :, 3] = 0; a[:, :mw, 3] = 0; a[:, -mw:, 3] = 0
     # ritaglia al contenuto
     ys, xs = np.nonzero(a[..., 3] > 8)
     a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
@@ -66,11 +80,28 @@ def nativo(a):
     r = np.stack(ch, -1)
     al = r[..., 3:4]
     rgb = np.where(al > 0, r[..., :3] * 255 / np.maximum(al, 1e-3), 0)
-    return np.clip(rgb, 0, 255).astype(np.uint8), (al[..., 0] >= 128)
+    return np.clip(rgb, 0, 255).astype(np.uint8), (al[..., 0] >= 80)   # 80: i tratti sottili non si spezzano
 
 
-def posa(dst, x, y, rgb, m):
+INK = (39, 29, 25)
+
+
+def lum(c):
+    c = np.asarray(c, np.float32)
+    return c[..., 0] * 0.299 + c[..., 1] * 0.587 + c[..., 2] * 0.114
+
+
+def posa(dst, x, y, rgb, m, fondo):
+    """Posa il logo; se il contrasto col fondo è basso aggiunge un contorno scuro da 1 px (regola del prompt)."""
     h, w = m.shape
+    d = np.sqrt(((rgb[m].astype(np.float32) - np.asarray(fondo, np.float32)) ** 2).sum(-1))
+    if abs(lum(rgb[m]).mean() - lum(fondo)) < 70 or (d < 150).mean() > 0.3:
+        o = np.zeros((h + 2, w + 2), bool)
+        for dy in range(3):
+            for dx in range(3):
+                o[dy:dy + h, dx:dx + w] |= m
+        sub = dst[y - 1:y + h + 1, x - 1:x + w + 1]
+        sub[o] = INK
     sub = dst[y:y + h, x:x + w]
     sub[m] = rgb[m]
 
@@ -82,7 +113,7 @@ def main(path=os.path.join(ROOT, "output", "made_in_italy", "loghi_sheet.png")):
     W, H = cols * cw + 24, rows * ch + 70
     S = np.full((H, W, 3), (16, 26, 46), np.uint8)
     testo(S, 16, 14, "MADE IN ITALY: 20 LOGHI (NATIVI, QUI 3X)", scale=2)
-    testo(S, 16, 40, "SINISTRA SU GIALLO DORATO, DESTRA SUL MARE. ROSSO = MANCA O DA CONTROLLARE", (160, 180, 200))
+    testo(S, 16, 40, "SINISTRA SU GIALLO DORATO, DESTRA SUL MARE. CONTORNO SCURO AUTOMATICO SE IL CONTRASTO E' BASSO", (160, 180, 200))
     for i, (_, reg, marca) in enumerate(ORDINE):
         n = i + 1
         cx, cy = 16 + (i % cols) * cw, 64 + (i // cols) * ch
@@ -95,7 +126,7 @@ def main(path=os.path.join(ROOT, "output", "made_in_italy", "loghi_sheet.png")):
             box[:] = fondo
             if f:
                 rgb, m = nativo(carica(f))
-                posa(box, (bw - m.shape[1]) // 2, (bh - m.shape[0]) // 2, rgb, m)
+                posa(box, (bw - m.shape[1]) // 2, (bh - m.shape[0]) // 2, rgb, m, fondo)
             big = np.kron(box, np.ones((K, K, 1), np.uint8))
             x = cx + j * (bw * K + 8)
             S[cy + 34:cy + 34 + big.shape[0], x:x + big.shape[1]] = big

@@ -32,19 +32,30 @@ Prime 5 righe verificate dalla chat (11/12/2026); le altre 15 verificate da Clau
 
 Eccezione Bibbia v1.3. Giulio controlla ogni logo prima del proof.
 
-| File | Marchio | Fonte del file | Licenza dichiarata sulla pagina |
+| File | Marchio | Fonte del file | Note |
 |---|---|---|---|
-| 01_grivel.png | Grivel | commons.wikimedia.org/wiki/File:GRIVEL_WORDMARK.png | Public domain (logo semplice) |
-| 02_ferrero.svg | Ferrero | en.wikipedia.org/wiki/File:Ferrero_logo.svg | PD (logo semplice) |
-| 05_benetton.svg | Benetton | commons.wikimedia.org/wiki/File:United_Colors_of_Benetton_-_logo_(Italy,_2011).svg | Public domain (logo semplice) |
-| 06_illy.svg | illy | commons.wikimedia.org/wiki/File:Logo_Illy.svg | Public domain (logo semplice) |
-| 07_costa.svg | Costa Crociere | commons.wikimedia.org/wiki/File:Costa-logo-2021.svg | Public domain (logo semplice) |
-| 09_gucci.svg | Gucci | commons.wikimedia.org/wiki/File:Gucci_Logo.svg | Public domain (logo semplice) |
-| 10_perugina.svg | Perugina | commons.wikimedia.org/wiki/File:Logo_Perugina.svg | Public domain (logo semplice) |
-| 12_eni.svg | Eni | en.wikipedia.org/wiki/File:Eni_logo_2025.svg | Fair use (non libero) |
-| 13_dececco.jpg | De Cecco | commons.wikimedia.org/wiki/File:Logo_De_Cecco.jpg | Public domain (logo semplice) |
-| 14_lamolisana.jpg | La Molisana | en.wikipedia.org/wiki/File:La-molisana-logo.jpg | Fair use (non libero) |
-| 15_msc.png | MSC Cruises | commons.wikimedia.org/wiki/File:MSC_Cruises_Logo.png | Public domain (logo semplice) |
+| 01_grivel.jpg | Grivel | fornito da Giulio (11/12/2026) | bianco su nero: contorno scuro automatico |
+| 02_ferrero.jpg | Ferrero | fornito da Giulio | |
+| 03_armani.svg | Armani | commons.wikimedia.org/wiki/File:Giorgio_Armani.svg (public domain, logo semplice) | tolti i riferimenti `clip-path` rotti del file (correzione tecnica, disegno invariato) |
+| 04_loacker.png | Loacker | fornito da Giulio | |
+| 05_benetton.svg | Benetton | commons.wikimedia.org/wiki/File:United_Colors_of_Benetton_-_logo_(Italy,_2011).svg (public domain, logo semplice) | |
+| 06_illy.svg | illy | commons.wikimedia.org/wiki/File:Logo_Illy.svg (public domain, logo semplice) | |
+| 07_costa.svg | Costa Crociere | commons.wikimedia.org/wiki/File:Costa-logo-2021.svg (public domain, logo semplice) | |
+| 08_ferrari.png | Ferrari | fornito da Giulio | |
+| 09_gucci.svg | Gucci | commons.wikimedia.org/wiki/File:Gucci_Logo.svg (public domain, logo semplice) | |
+| 10_perugina.png | Perugina | fornito da Giulio | |
+| 11_tods.jpg | Tod's | fornito da Giulio | |
+| 12_eni.jpg | Eni | fornito da Giulio | giallo su giallo: contorno scuro automatico |
+| 13_dececco.jpg | De Cecco | fornito da Giulio | |
+| 14_lamolisana.jpg | La Molisana | fornito da Giulio | contorno scuro automatico sul giallo |
+| 15_msc.webp | MSC Cruises | fornito da Giulio | bianco su blu notte: contorno scuro automatico |
+| 16_natuzzi.webp | Natuzzi | fornito da Giulio | |
+| 17_amarolucano.png | Amaro Lucano | fornito da Giulio | |
+| 18_amarodelcapo.jpg | Vecchio Amaro del Capo | fornito da Giulio | |
+| 19_averna.png | Averna | fornito da Giulio | |
+| 20_ichnusa.jpg | Ichnusa | fornito da Giulio | |
+
+Sfondo tolto in codice (solo il colore dei bordi collegato ai bordi); il disegno del logo non si tocca.
 
 "Public domain" qui vale solo per il diritto d'autore (logo troppo semplice): il **marchio** resta registrato.
 
