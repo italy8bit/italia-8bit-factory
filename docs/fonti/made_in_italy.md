@@ -36,7 +36,7 @@ Eccezione Bibbia v1.3. Giulio controlla ogni logo prima del proof.
 |---|---|---|---|
 | 01_grivel.jpg | Grivel | fornito da Giulio (11/12/2026) | bianco su nero: contorno scuro automatico |
 | 02_ferrero.jpg | Ferrero | fornito da Giulio | |
-| 03_armani.svg | Armani | commons.wikimedia.org/wiki/File:Giorgio_Armani.svg (public domain, logo semplice) | tolti i riferimenti `clip-path` rotti del file (correzione tecnica, disegno invariato) |
+| 03_armani.jpg | Armani | fornito da Giulio (aquila GA + scritta, scelto l'11/12/2026) | |
 | 04_loacker.png | Loacker | fornito da Giulio | |
 | 05_benetton.svg | Benetton | commons.wikimedia.org/wiki/File:United_Colors_of_Benetton_-_logo_(Italy,_2011).svg (public domain, logo semplice) | |
 | 06_illy.svg | illy | commons.wikimedia.org/wiki/File:Logo_Illy.svg (public domain, logo semplice) | |

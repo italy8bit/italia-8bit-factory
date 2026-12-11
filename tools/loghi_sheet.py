@@ -22,7 +22,7 @@ from tools.italia_mappa_sheet import ORDINE, testo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "assets", "loghi", "made_in_italy")
 CACHE = os.path.join(ROOT, "output", "made_in_italy", "_cache")
-LOGO_W, LOGO_H = 70, 40          # massimo in pixel nativi
+LOGO_W, LOGO_H = 100, 44         # massimo in pixel nativi (100 px approvato da Giulio l'11/12)
 ORO = (252, 200, 66)             # giallo dorato (GOLD dell'ARCADE)
 MARE = (30, 112, 176)
 

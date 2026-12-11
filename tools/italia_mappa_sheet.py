@@ -91,11 +91,11 @@ def vista_intera():
     return x0, y0, ppn
 
 
-def colori_satellite(E):
+def colori_satellite(E, terra_ovunque=False):
     gy, gx = np.gradient(E)
     # luce da nord-ovest, in alto a sinistra
     shade = np.clip(1.0 + (-gx * 0.7 - gy * 0.7) * 0.012, 0.55, 1.35)
-    land = E > 0
+    land = (E > 0) | terra_ovunque
     col = np.where(land[..., None], _ramp(E, TERRA), _ramp(E, MARE))
     # a sud la pianura diventa più ocra (estate secca)
     H = E.shape[0]
@@ -196,7 +196,12 @@ def main(path=os.path.join(ROOT, "output", "made_in_italy", "mappa_sheet.png")):
     x0, y0, ppn = vista_intera()
     R = regioni_raster(x0, y0, ppn)
     rgb = ricampiona(col, x0, y0, ppn)
-    terra = ricampiona(E, x0, y0, ppn) > 0
+    # dentro i confini ISTAT è sempre terra, anche sotto quota 0 (laguna, delta del Po, bonifiche):
+    # la costa italiana segue i confini delle regioni
+    col_terra, _ = colori_satellite(np.maximum(E, 3), terra_ovunque=True)
+    rgb_terra = ricampiona(col_terra, x0, y0, ppn)
+    rgb[R > 0] = rgb_terra[R > 0]
+    terra = (ricampiona(E, x0, y0, ppn) > 0) | (R > 0)
     estero = terra & (R == 0)
     grigio = rgb.mean(-1, keepdims=True)
     rgb[estero] = (rgb * 0.45 + grigio * 0.55)[estero] * 0.62 + np.array((20, 30, 40), np.float32) * 0.38
