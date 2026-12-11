@@ -5,3 +5,4 @@ output/*.wav
 output/tmp/
 reference/*.mp4
 audio/tts_cache/
+output/made_in_italy/_cache/
