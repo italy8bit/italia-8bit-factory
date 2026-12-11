@@ -329,6 +329,10 @@ def fotogrammi(W, R3, P, da, a):
 
 
 # ---------------------------------------------------------------- audio
+# livelli rispetto alla voce (dB di RMS): la voce comanda, la musica le sta sotto, gli effetti sotto la musica
+LIV = {"musica": -9.0, "musica_sotto": -17.0, "effetti": -14.0, "effetti_sotto_voce": -6.0}
+
+
 def audio(path, da=0.0, a=DUR):
     b = battute_cache()
     voce = np.zeros((int(DUR * S.SR), 2))
@@ -346,10 +350,29 @@ def audio(path, da=0.0, a=DUR):
              (23.0, "bicchieri")]
     mus = SONG.musica(DUR)
     fx = SONG.effetti(cues, DUR)
-    g = S.duck_env(DUR, spans, 0.45, 0.06)[:, None]
+    # GERARCHIA (regola di Giulio, 11/12/2026): VOCE > MUSICA > EFFETTI, misurata sulle tracce separate.
+    sr = S.SR
+    parla = np.zeros(len(voce), bool)
+    for t0, t1 in spans:
+        parla[int(t0 * sr):int(t1 * sr)] = True
+    attivo_fx = np.abs(fx).max(1) > 1e-3
+
+    def rms(x, m):
+        return float(np.sqrt(np.mean(x[m] ** 2)) + 1e-12)
+
+    rv = rms(voce, parla)
+    g = S.duck_env(DUR, spans, 1.0, 0.08)[:, None]          # 1 = nessun ducking: lo rifaccio sotto con i dB veri
+    sotto = S.duck_env(DUR, spans, 10 ** ((LIV["musica_sotto"] - LIV["musica"]) / 20), 0.08)[:, None]
+    mus = mus * (10 ** (LIV["musica"] / 20) * rv / rms(mus, ~parla)) * sotto
+    fxd = S.duck_env(DUR, spans, 10 ** (LIV["effetti_sotto_voce"] / 20), 0.05)[:, None]
+    fx = fx * (10 ** (LIV["effetti"] / 20) * rv / rms(fx, attivo_fx)) * fxd
+    del g
+    for nome, x in (("voce", voce), ("musica", mus), ("effetti", fx)):
+        print(f"  {nome:8s} sotto la voce {20 * np.log10(rms(x, parla) / rv):6.1f} dB   "
+              f"senza voce {20 * np.log10(rms(x, ~parla) / rv):6.1f} dB")
     gain, tetto = 1.0, -3.0
     for _ in range(8):
-        out = (mus * g * 0.8 + fx * 0.9 + voce * 1.25) * gain
+        out = (mus + fx + voce) * gain
         out = S.band_limit(limita(out, 10 ** (tetto / 20)), 11000)
         nf = int(0.02 * S.SR)
         ramp = np.linspace(0, 1, nf)[:, None]

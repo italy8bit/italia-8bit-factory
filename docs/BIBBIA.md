@@ -400,6 +400,10 @@ Sempre su un livello separato sopra la scena, mai dentro gli ambienti. Misure in
 - **Livelli (deciso il 10/12/2026):** loudness integrata **-14 LUFS ±1** (EBU R128) e **picco reale non sopra
   -1,5 dBTP**, misurati sull'MP4 finale. Il vecchio "RMS -15 dB" resta solo come informazione (sui nostri mix
   corrisponde a circa -14 LUFS: pizza30 misura -14,1 LUFS e -1,9 dBTP).
+- **Gerarchia (decisa da Giulio l'11/12/2026, vale per tutti i video): VOCE > MUSICA > EFFETTI.** La voce si capisce
+  sempre: mentre parla, la musica sta circa 17 dB sotto e gli effetti ancora più sotto. Senza voce la musica sta
+  circa 9 dB sotto il livello della voce, gli effetti circa 14 dB sotto. Si misura sulle tracce separate (riferimento:
+  `tools/video_made_in_italy.py`, `LIV`).
 
 ## 5.6 Voce
 - Voce di Alex: in definizione da parte di Giulio (consegna prevista questa settimana).

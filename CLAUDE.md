@@ -80,6 +80,7 @@ Claude Code lo controlla contro la Bibbia, segnala cosa manca, poi storyboard, p
 
 ## Audio
 - 120 BPM. Chiptune in codice (`engine/audio/synth.py`) oppure traccia muta (`"audio": false`).
+- **Gerarchia fissa: VOCE > MUSICA > EFFETTI** (Giulio, 11/12): mentre parla la voce, musica ~17 dB sotto, effetti ancora più sotto.
 - Livelli: **-14 LUFS ±1** integrati e **picco reale <= -1,5 dBTP**, misurati sull'MP4.
 - Micro-dissolvenze di 20 ms all'inizio e alla fine; `mix_safe()` tiene il picco sotto controllo dopo l'AAC.
 
