@@ -16,15 +16,16 @@ Generatore: `python3 -m tools.storyboard_made_in_italy`.
 ## Ritmo di ogni regione (1,0 s = 30 fotogrammi)
 | Fotogrammi | Cosa succede |
 |---|---|
-| 0-3 | la camera è arrivata; la regione si schiarisce (la "domanda": chi guarda prova a indovinare) |
+| 0-3 | la camera è arrivata; la regione diventa gialla trasparente (la "domanda": chi guarda prova a indovinare) |
 | 4-7 | la regione si riempie di giallo dorato a dithering |
-| 8 (battito) | pop del logo: scala 0 -> 110% -> 100% in 4 fotogrammi; blip; il contatore sale (n/20); nome nel sottotitolo; la voce inizia entro 2 fotogrammi |
-| 8-19 | logo fermo, leggibile (0,4 s di camera ferma + 0,33 s mentre parte) |
-| 20-29 | la camera va alla regione dopo (ease in/out, arriva sul battito); il logo diventa piccolo (32x18) e resta sulla regione [PROPOSTA] |
+| 8-10 (battito) | pop del logo: 55% -> 115% -> 155% della misura ancorata; blip; il contatore sale (n/20); nome nel sottotitolo; la voce inizia entro 2 fotogrammi |
+| 10-15 | logo grande (145%), leggibile, sempre dentro lo schermo e fuori dalle safe area |
+| 15-19 | il logo si rimpicciolisce e si ancora alla regione |
+| 20-29 | la camera va alla regione dopo; il logo resta ancorato: si muove e scala con la mappa, non vola mai da solo |
 
 Regioni da 2,0 s (Piemonte, Emilia-Romagna, Sicilia): stessa cosa nel primo secondo; il secondo è per la battuta.
 Riempimento: 3 toni di giallo dorato secondo il rilievo, bordo Bayer di 2 px verso il satellite, confini crema da 1 px.
-Loghi sopra la mappa, fuori palette, contorno scuro da 1 px se il contrasto è basso; mai nelle safe area.
+Loghi: ancorati alla regione, rettangolo del logo circa 48% dell'area della regione (almeno 88% dentro i confini), centro vicino al baricentro. Zoom della camera per regione: il logo ancorato è largo circa 120 px nativi (zoom tra 2,2x e 4,5x). Fuori palette, contorno scuro da 1 px se il contrasto col fondo reale è basso. Test: `output/made_in_italy/test_copertura_loghi.png`, `test_pop_toscana.png`.
 
 ## Scene
 | # | Tempo (s) | Funzione | Camera | Immagine e grafica | Voce / sottotitolo | Suono | Transizione |
@@ -67,6 +68,5 @@ La voce finisce a 28,5 s; la musica chiude sulla prima nota dell'intro (micro-di
 
 ## Note
 - I riquadri sono un'anteprima 2D: nel video la mappa è 3D (rilievo + inclinazione), stessa resa approvata.
-- [PROPOSTA] Loghi delle regioni già accese ridotti a 32x18 quando parte la regione dopo (altrimenti si coprono).
-- Payoff: i titoli stanno su una targa blu notte e i loghi del nord scendono sotto la targa (y >= 156).
+- Payoff e open loop: titoli su una riga, su targa blu notte in alto (y 96-128); i loghi restano ancorati.
 - Fonti: `docs/fonti/made_in_italy.md`. Confini ISTAT (CC BY): da citare nella descrizione.
