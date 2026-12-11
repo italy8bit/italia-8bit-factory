@@ -44,7 +44,7 @@ Prima compilazione: 10/12/2026, ricostruita dalla storia dei commit e dalle sche
 | Interni: cucina, salumeria, barberia, trattoria, soggiorno | `world/places/interni.js` | APPROVATO | 06/12/2026 |
 | Fogli orari (4 orari x 4 scenari) | `output/fogli_orari/` | APPROVATO (riferimento) | 06/12/2026 |
 | Santa Lucia (Italia in miniatura) | `world/places/santa_lucia.js` | PROVA | 06/12/2026 |
-| Mappa Italia "dal satellite" in codice (rilievo SRTM/ETOPO, terra che segue i confini ISTAT, paesi vicini scuriti) + 20 regioni con confini crema | `tools/italia_mappa_sheet.py`, `assets/geo/italia/`, `output/made_in_italy/mappa_sheet.png` | APPROVATO (look; la versione 3D in `world/places/italia_mappa.js` va ancora costruita) | 11/12/2026 |
+| Mappa Italia "dal satellite" in codice (rilievo SRTM/ETOPO, terra che segue i confini ISTAT, paesi vicini scuriti) + 20 regioni con confini crema | `tools/italia_mappa_sheet.py`, `assets/geo/italia/`, `output/made_in_italy/mappa_sheet.png` | APPROVATO (look e versione 3D `world/places/italia_mappa.js`) | 11/12/2026 |
 
 Nota: gli ambienti sono APPROVATI perché la tua bozza della Bibbia li elenca come "approvati esistenti" (sezione 4).
 La data è quella dei fogli orari.
@@ -54,10 +54,12 @@ La data è quella dei fogli orari.
 |---|---|---|---|
 | Made in Italy: storyboard v2 (25 scene, 30 s; loghi ancorati al 48% della regione, pop grande che si ancora, zoom per regione 2,2-4,5x) | `videos/made_in_italy_storyboard.md`, `tools/storyboard_made_in_italy.py`, `output/made_in_italy/storyboard.png` | APPROVATO | 11/12/2026 |
 | Made in Italy: i 20 loghi (15 di Giulio + 5 da Commons, Armani con aquila), max 100x44 px nativi, contorno scuro se il contrasto è basso | `assets/loghi/made_in_italy/`, `tools/loghi_sheet.py`, `output/made_in_italy/loghi_sheet.png` | APPROVATO | 11/12/2026 |
+| Made in Italy "one brand per region" (video n.2, 30 s, mappa 3D, voce af_heart, voce > musica > effetti) | `archive/made_in_italy/`, `tools/video_made_in_italy.py` | APPROVATO E ARCHIVIATO | 11/12/2026 |
 | pizza30 "How to make real Italian pizza" (video ufficiale n.1) | `archive/pizza30/` | APPROVATO E CONSEGNATO | 09/12/2026 |
 
 ## Documenti
 | Cosa | File | Stato | Data |
 |---|---|---|---|
+| Regola audio: voce > musica > effetti | `docs/BIBBIA.md` 5.5, `CLAUDE.md` | APPROVATO | 11/12/2026 |
 | Bibbia v1.3 (eccezione loghi "Made in Italy") | `docs/BIBBIA.md` | APPROVATO | 11/12/2026 |
 | Bibbia v1.2 (chiusa) | `docs/BIBBIA.md` | APPROVATO | 10/12/2026 |

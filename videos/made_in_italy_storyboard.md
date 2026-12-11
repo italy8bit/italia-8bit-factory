@@ -1,4 +1,4 @@
-# Storyboard: Made in Italy, one brand per region (IN REVISIONE)
+# Storyboard: Made in Italy, one brand per region (APPROVATO E ARCHIVIATO, 11/12/2026)
 
 Prompt della chat dell'11/12/2026 + decisioni di Giulio dell'11/12 (loghi fino a 100 px, logo Armani con aquila,
 logo al fotogramma 8, payoff con loghi piccoli, 4 alcolici confermati, contatore n/20, musica chiptune).

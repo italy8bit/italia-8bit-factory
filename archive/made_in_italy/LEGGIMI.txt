@@ -1,0 +1,9 @@
+ARCHIVIO: "MADE IN ITALY, ONE BRAND PER REGION" (video n.2, 30 s, 9:16, inglese, senza Alex, loop perfetto)
+Approvato e archiviato da Giulio l'11/12/2026.
+- made_in_italy_final.mp4: video finale (copia leggera, H.264 CRF 23, stesso audio; QA CONSEGNABILE)
+- made_in_italy_caption.txt: titolo, caption, descrizione, hashtag
+- made_in_italy_qa.txt, contatto, storyboard
+Rigenerare l'originale (CRF 14, circa 9 minuti): python3 -m tools.video_made_in_italy full
+  (voce: /home/user/voci/.venv con kokoro-onnx; le battute sono già in audio/voice/made_in_italy_af_heart/)
+Codice: tools/video_made_in_italy.py, world/places/italia_mappa.js, engine/audio/song_made_in_italy.py,
+tools/storyboard_made_in_italy.py. Fonti e loghi: docs/fonti/made_in_italy.md.
