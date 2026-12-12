@@ -45,13 +45,13 @@ def occhiali(F, c, pos="su"):
     """Occhiali da sole sopra Alex già disegnato (c = Ctx restituito da alex.draw)."""
     _ramps(F)
     x, y, k = A._head_xy(c)
-    giu = 0.0 if pos != "giu" else (3.6 if c.view == "davanti" else 5.5)   # abbassati: sul dorso del muso
+    u = pos if isinstance(pos, (int, float)) else (1.0 if pos == "giu" else 0.0)   # 0 su .. 1 giu (anche a metà)
+    pos = "giu" if u >= 0.5 else "su"
+    giu = u * (3.6 if c.view == "davanti" else 5.5)       # abbassati: sul dorso del muso
     with c.under("testa"):
         if c.view == "davanti":
-            ey = y + (-1.5 + giu) * k
-            ry = 7.0 if pos != "giu" else 5.0
-            if pos == "giu":
-                ey = y + 5.6 * k
+            ey = y + (-1.5 + 7.1 * u) * k
+            ry = 7.0 - 2.0 * u
             for s in (-1, 1):
                 _lente(F, x + s * 10.8 * k, ey, 9.4 * k, ry * k, k)
             br = B.tube(F, [(x - 4 * k, ey - 3.2 * k), (x + 4 * k, ey - 3.2 * k)], [1.1 * k, 1.1 * k])[0]
@@ -59,8 +59,8 @@ def occhiali(F, c, pos="su"):
                   B.tube(F, [(x + 18.6 * k, ey - 3.5 * k), (x + 24 * k, ey - 4.5 * k)], [1.0 * k, 1.0 * k])[0])
             B.layer(F, br | st, [(None, "mont")], blur=1 * k, fur=False)
         elif c.view == "34":
-            ey = y + (-4.5 + (7.5 if pos == "giu" else 0)) * k
-            ry = 5.4 if pos == "giu" else 7.0
+            ey = y + (-4.5 + 7.5 * u) * k
+            ry = 7.0 - 1.6 * u
             nx, fx = x + A.EYE34["vicino"][0] * k, x + A.EYE34["lontano"][0] * k
             _lente(F, nx, ey, 9.2 * k * 0.92, ry * k, k)
             far = _lente(F, fx, ey - 0.5 * k, 9.2 * k * 0.62, (ry - 0.4) * k, k)
@@ -101,9 +101,10 @@ DOPO = {"davanti": {"su": (), "giu": ("naso",)}, "34": {"su": ("braccio vicino",
 
 def draw(F, x, g, k, view, pos="su", **kw):
     """Alex con gli occhiali (pos "su", "giu" o None): stesso alex.draw, con gli occhiali nell'ordine giusto."""
-    if not pos:
+    if pos is None or pos == "" or pos is False:
         return A.draw(F, x, g, k, view, **kw)
-    dopo = set(DOPO.get(view, {}).get(pos, ()))
+    chiave = pos if isinstance(pos, str) else ("giu" if pos >= 0.5 else "su")
+    dopo = set(DOPO.get(view, {}).get(chiave, ()))
     tutti = {n for n, _, _ in A.STRATI[view]}
     c = A.draw(F, x, g, k, view, solo=tutti - dopo, **kw)
     occhiali(F, c, pos)
