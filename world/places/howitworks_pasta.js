@@ -23,7 +23,7 @@ export async function create(spec, { W, H }) {
   const bg = spec.bg || (pop ? '#3a7ef0' : '#141c38');
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(bg);
-  const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 50);
+  const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, griglia ? 400 : 50);
   scene.add(camera);
   let uT = null;
   if (pop) {
@@ -59,7 +59,7 @@ export async function create(spec, { W, H }) {
       const wall = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 12, 96, 1, true), sm);
       wall.position.y = 3; scene.add(wall);
     }
-    scene.add(new THREE.HemisphereLight(0xf2f6ff, griglia ? 0x4a64b8 : 0x6a86d8, griglia ? 1.45 : 1.7));   // griglia: piatti +10% di contrasto
+    scene.add(new THREE.HemisphereLight(0xf2f6ff, griglia ? 0x4a64b8 : 0x6a86d8, griglia ? 1.3 : 1.7));   // griglia: piatti +10% di contrasto
   } else {
     const wall = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 12, 48, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(bg), side: THREE.BackSide }));
     wall.position.y = 3; scene.add(wall);
@@ -71,7 +71,7 @@ export async function create(spec, { W, H }) {
   scene.add(key);
   const back = new THREE.DirectionalLight(0x9fd8ff, 1.3); back.position.set(1.0, 0.8, -1.5); scene.add(back);
   if (pop) { const fill = new THREE.DirectionalLight(0xfff6e0, griglia ? 0.55 : 0.8); fill.position.set(0.6, 1.0, 2.0); scene.add(fill); }
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(griglia ? 30 : pop ? 2.9 : 4.5, griglia ? 128 : 64), new THREE.MeshLambertMaterial({ color: new THREE.Color(griglia ? '#0e1c44' : pop ? '#3f78e0' : bg).multiplyScalar(pop ? 1.0 : 1.25) }));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(griglia ? 200 : pop ? 2.9 : 4.5, griglia ? 128 : 64), new THREE.MeshLambertMaterial({ color: new THREE.Color(griglia ? '#0e1c44' : pop ? '#3f78e0' : bg).multiplyScalar(pop ? 1.0 : 1.25) }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   if (griglia) {
     // PAVIMENTO A GRIGLIA (reference reference/pasta/pavimento_griglia.jpg, toni azzurri): linee azzurre luminose ogni
@@ -85,14 +85,16 @@ export async function create(spec, { W, H }) {
         { vec2 q = vGW.xz / 0.2; vec2 fw = fwidth(q);
           vec2 g = abs(fract(q - 0.5) - 0.5) / max(fw, 1e-4);
           float line = 1.0 - min(min(g.x, g.y) / 1.2, 1.0);
-          float far = 1.0 - smoothstep(0.25, 0.6, max(fw.x, fw.y));
+          float far = 1.0 - smoothstep(0.12, 0.3, max(fw.x, fw.y));
           float d = length(vGW.xz);
           vec2 sc = floor(vGW.xz / 0.05);
           float star = step(0.97, gh(sc)) * step(length(fract(vGW.xz / 0.05) - 0.5), 0.1) * (1.0 - smoothstep(0.1, 0.3, max(fw.x, fw.y) * 4.0));
-          vec3 glass = mix(vec3(0.06, 0.15, 0.36), vec3(0.03, 0.06, 0.16), smoothstep(0.2, 2.5, d));
+          vec3 glass = mix(vec3(0.06, 0.15, 0.36), vec3(0.04, 0.09, 0.22), smoothstep(0.2, 2.5, d));
+          glass = mix(glass, vec3(0.17, 0.34, 0.58), smoothstep(2.5, 14.0, d));   // lontano sfuma nel blu del fondo del cielo
           diffuseColor.rgb = glass + vec3(0.35, 0.55, 0.8) * star * 0.6;
           totalEmissiveRadiance += vec3(0.30, 0.78, 1.0) * line * far * (1.0 - 0.6 * smoothstep(1.0, 6.0, d))
-                                 + vec3(0.03, 0.08, 0.16) * far * (1.0 - smoothstep(0.0, 1.5, d)); }`);
+                                 + vec3(0.03, 0.08, 0.16) * far * (1.0 - smoothstep(0.0, 1.5, d))
+                                 + vec3(0.16, 0.30, 0.52) * smoothstep(2.5, 20.0, d); }   // lontano: luce propria, si unisce al cielo`);
     };
   }
   if (pop) {                                   // pozza di luce sotto il piedistallo (più tenue sulla griglia)
@@ -171,5 +173,6 @@ export async function create(spec, { W, H }) {
       handles.forEach((h, i) => { if (F[i]) h.set(F[i]); });
     }
   }
-  return { scene, camera, anchors: {}, update, ownsLight: true, post: { fogMax: 0.0 } };
+  // griglia: niente AO in spazio schermo (sul pavimento lontano, radente, faceva una fascia scura sotto l'orizzonte)
+  return { scene, camera, anchors: {}, update, ownsLight: true, post: griglia ? { fogMax: 0.0, aoStrength: 0.0 } : { fogMax: 0.0 } };
 }

@@ -26,3 +26,6 @@ Confezioni e marchi visibili negli screenshot: da ignorare (Bibbia 13.2).
 - `prova_pop_note_giulio.jpg`: segnata in rosso la fascia del fondale da sostituire. Colore della pasta: buono.
   Piatti troppo illuminati: +10% di contrasto e ombre.
 - Risposta: `look: "griglia"` in `world/places/howitworks_pasta.js` (PROVA), `output/pasta/prova_griglia.png`.
+- `orizzonte_note_giulio.jpg` (12/12): l'orizzonte del cielo non combaciava con il pavimento. Risposta: il cielo finisce
+  dove la camera vede finire la griglia (`CieloAllineato` in `tools/storyboard_pasta.py`), pavimento lontano che sfuma
+  nel blu del fondo del cielo, niente AO sul pavimento radente (faceva la fascia scura).

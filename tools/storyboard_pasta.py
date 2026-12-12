@@ -85,7 +85,7 @@ def vspec(w3d):
 def render3d(w3d, t=0.5):
     v = vspec(w3d)
     raw = next(frames(world_spec(v), [(t, t)]))
-    return finish_frame(raw, v, sky_backdrop(v), t)
+    return finish_frame(raw, v, cielo(sky_backdrop(v), w3d["cam"]), t)
 
 
 def proietta(cam, p):
@@ -98,6 +98,34 @@ def proietta(cam, p):
     d = np.asarray(p, float) - e
     zc = d @ fw
     return W / 2 + foc * (d @ rt) / zc, H / 2 - foc * (d @ up) / zc
+
+
+class CieloAllineato:
+    """Look "griglia" (12/12, Giulio): il cielo notturno della libreria finisce esattamente dove la camera vede finire il
+    pavimento a griglia. A ogni fotogramma si calcola l'altezza dell'orizzonte (bordo del pavimento a 200 m) e la parte
+    bassa del cielo (la più chiara, dove nasce l'orizzonte) viene portata lì, un po' compressa (1,6x) per tenere le
+    stelle. Sopra l'orizzonte resta il cielo in movimento della libreria."""
+    S = 1.6
+
+    def __init__(self, bd, cam):
+        self.bd, self.soft = bd, bd.soft
+        e = np.array(cam["eye"], float)
+        fw = np.array(cam["target"], float) - e
+        fw[1] = 0
+        n = np.linalg.norm(fw)
+        fw = fw / n if n > 1e-6 else np.array([0, 0, -1.0])
+        self.hy = proietta(cam, e * [1, 0, 1] + fw * 200.0)[1]
+
+    def frame(self, t):
+        sk = self.bd.frame(t)
+        h = sk.shape[0]
+        y = np.arange(h, dtype=float)
+        src = np.clip(np.rint(h - 1 - (self.hy - y) * self.S), 0, h - 1).astype(int)
+        return sk[src]
+
+
+def cielo(bd, cam):
+    return CieloAllineato(bd, cam) if LOOK.get("look") == "griglia" and bd is not None else bd
 
 
 # ------------------------------------------------------------------ grafica V3 (livello separato)

@@ -308,7 +308,7 @@ def render_blocco(args):
     bd = sky_backdrop(v)
     out = []
     for k, raw in enumerate(frames(world_spec(v), [(k, f / FPS) for k, f in enumerate(fr_list)])):
-        out.append(finish_frame(np.array(raw), v, bd, fr_list[k] / FPS))
+        out.append(finish_frame(np.array(raw), v, SB.cielo(bd, st[k][1]), fr_list[k] / FPS))
     arr = np.stack(out)
     p = TMP / f"blocco_{tag}.npy"
     np.save(p, arr)
@@ -333,7 +333,7 @@ def palette():
     bd = sky_backdrop(v)
     imgs = []
     for k, raw in enumerate(frames(world_spec(v), [(k, f / FPS) for k, f in enumerate(idx)])):
-        imgs.append(style_glow(put_sky(raw, bd, idx[k] / FPS), dict(v, _palette_probe=True), noglow_mask(raw, v)))
+        imgs.append(style_glow(put_sky(raw, SB.cielo(bd, st[k][1]), idx[k] / FPS), dict(v, _palette_probe=True), noglow_mask(raw, v)))
     # metà dei 56 colori come sempre (pesati: il blu del fondale, che c'è in ogni fotogramma), metà contando ogni
     # colore una volta sola (a passi di 4 livelli): così anche il giallo delle penne, il verde del pesto e il rosso
     # del sugo hanno i loro toni
