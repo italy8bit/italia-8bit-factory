@@ -73,7 +73,7 @@ def items_giro(t, t0=0.0, prima=None):
 
 
 # ------------------------------------------------------------------ mondo 3D
-LOOK = {"sky": "notte"}                         # prova "pop" del 12/12: LOOK = {"sky": "giorno", "look": "pop"}
+LOOK = {"sky": "notte", "look": "griglia"}       # look griglia scelto da Giulio il 12/12 (prima: {"sky": "notte"})
 
 
 def vspec(w3d):
