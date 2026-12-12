@@ -48,6 +48,10 @@ Solo per questo video (storyboard: `videos/who_is_alex_storyboard.md`), in derog
 3. La parolaccia resta: in audio si sente intera, senza bip; nelle scritte (sottotitolo e titolo) è "f***", con gli
    asterischi mostrati come caratteri (nel testo dell'HUD si scrive `∗`, perché `*parola*` è il colore accento, 5.4).
 4. Durata 28,0 s invece di 30 (Giulio, 13/12: "se sfori o sei meno di 30 s va benissimo"): 14 battute a 120 BPM.
+5. **Due IMPACT MODE** invece di uno (Giulio, 13/12, con reference): "WHO AM I?" in primissimo piano (1,84-2,8 s) e
+   le etichette FOOD/HISTORY/CULTURE/STATS al bar (18,5-21,2 s). Nella prima scritta "AM" è rossa (reference).
+6. Scritte grandi sul video (livello grafico separato, font ARCADE con contorno): "ALEX DONGHI", "FOOD", "FOOTBALL",
+   "MUM", sopra la testa di Alex, mai sul muso.
 Tutti gli altri video seguono le regole normali.
 
 ### Glossario

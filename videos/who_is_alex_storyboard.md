@@ -1,5 +1,18 @@
 # Storyboard: Who is Alex Donghi? (IN REVISIONE, 13/12/2026)
 
+## Decisioni di Giulio (13/12/2026, sera), dopo il primo proof completo
+- Spiaggia (scena 1 e ultima): **niente NPC**.
+- **IMPACT 1** (1,84-2,8 s): primissimo piano, fondo verde, outline bianca di Alex, "WHO AM I?" dietro di lui
+  (WHO e I? crema, AM rossa). **IMPACT 2** (18,5-21,2 s): fondo verde, Alex e le quattro etichette con outline
+  bianca, parole nello stile della scritta del primo IMPACT. Eccezione: due IMPACT (Bibbia v1.4, punto 5).
+- "ALEX DONGHI" grande, con contorno, quando dice il nome; "FOOD", "FOOTBALL", "MUM" grandi al centro, sopra la
+  testa, nei nuovi primi piani al bar.
+- "I'm from Italy!": **primo piano**, senza NPC.
+- Bar: gli NPC **seduti sulle sedie** (all'altezza di Alex, mai più grandi di lui); **tolto l'uomo adulto** (anche
+  dal vicolo, sostituito dal bimbo).
+- Montaggio più dinamico: primi piani su food (9,3), football (10,15), mum (12,4), punch-in su "everything" (16,24),
+  in spiaggia stretto su "pineapple" (22,55), primissimo su "Capisci?" (25,8). Il bar dura fino a 21,4 (whip-pan).
+
 ## Decisioni di Giulio (13/12/2026), dopo il proof della scena 1
 - Niente tempi morti all'inizio: **zoom veloce 0-0,5 s** (a chiavi), Alex dice **"Sooo..."** appena la camera atterra
   (0,5 s), **0,3 s di pausa**, poi "who the fuck am I?".
