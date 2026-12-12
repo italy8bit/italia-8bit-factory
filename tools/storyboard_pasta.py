@@ -77,7 +77,7 @@ LOOK = {"sky": "notte", "look": "griglia"}       # look griglia scelto da Giulio
 
 
 def vspec(w3d):
-    w3d = dict(w3d, look=LOOK.get("look"))
+    w3d = dict(w3d, look=LOOK.get("look"), loop_period=60)     # nuvole e stelle del cielo tornano uguali dopo 60 s (loop)
     return {"name": "5_pastas", "style": "v3", "sky": LOOK["sky"], "bpm": 120, "palette": "frame",
             "world3d": dict({"place": "howitworks_pasta"}, **w3d), "scenes": [{"name": "a", "duration": 60}]}
 
