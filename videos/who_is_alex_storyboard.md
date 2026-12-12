@@ -1,5 +1,11 @@
 # Storyboard: Who is Alex Donghi? (IN REVISIONE, 13/12/2026)
 
+## Decisioni di Giulio (13/12/2026, notte)
+- IMPACT 2: etichette (sprite e parole) **+15%**, negli angoli, mai sul volto di Alex.
+- Scritte a tempo con la voce: WHO 1,84 / AM 2,16 / I? 2,34; ALEX 3,90 / DONGHI 4,28.
+- "my mum": la camera va veloce sulla **mamma (NPC donna)** con "MUM" sopra la testa, poi torna su Alex.
+- Battuta cambiata: **"the woman of my life!"** (era "the best girl in the world!"): voce e sottotitolo.
+
 ## Decisioni di Giulio (13/12/2026, sera), dopo il primo proof completo
 - Spiaggia (scena 1 e ultima): **niente NPC**.
 - **IMPACT 1** (1,84-2,8 s): primissimo piano, fondo verde, outline bianca di Alex, "WHO AM I?" dietro di lui

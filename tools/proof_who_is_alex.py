@@ -91,7 +91,7 @@ FACCIA = {"eye": [0.0, 2.6, -0.35], "target": [0.0, 0.0, -0.55], "mm": 30}      
 SPIAGGIA_STRETTO = {"eye": [0.0, 3.4, 0.3], "target": [0.0, 0.0, -0.3], "mm": 30}
 CU_FOOD = {"eye": [8.05, 1.55, 5.6], "target": [7.6, 1.75, 2.3], "mm": 30}              # spazio sopra la testa
 CU_FOOTBALL = {"eye": [6.95, 1.3, 5.5], "target": [7.45, 1.8, 2.3], "mm": 30}           # per la scritta
-CU_MUM = {"eye": [7.5, 1.6, 5.0], "target": [7.5, 1.8, 2.3], "mm": 30}
+CU_DONNA = {"eye": [5.7, 1.4, 5.2], "target": [6.2, 1.3, 2.7], "mm": 30}   # "my mum": la camera va sulla mamma
 FRONT_PUNCH = {"eye": [7.5, 1.5, 4.1], "target": [7.5, 1.45, 2.3], "mm": 30}
 X_STOP = -2.0 + 0.9 * (7.1 - 3.0)
 VIC_CU = {"eye": [X_STOP, 1.25, 2.5], "target": [X_STOP, 1.2, 0.0], "mm": 28}
@@ -113,7 +113,7 @@ def percorso(keys, t):
 
 
 BAR = [(8.5, 8.5, SB.BAR_WIDE), (9.3, 9.5, CU_FOOD), (10.15, 10.4, CU_FOOTBALL), (11.4, 11.7, SB.BAR_ZOOM),
-       (12.4, 12.6, CU_MUM), (13.3, 13.55, SB.BAR_ZOOM), (15.25, 15.55, SB.BAR_FRONT), (16.24, 16.36, FRONT_PUNCH),
+       (12.35, 12.55, CU_DONNA), (13.25, 13.45, SB.BAR_ZOOM), (15.25, 15.55, SB.BAR_FRONT), (16.24, 16.36, FRONT_PUNCH),
        (18.15, 18.45, SB.BAR_SIDE)]
 SPIAGGIA_FINE = [(21.4, 21.4, SB.BEACH_CLOSE), (22.55, 22.75, SPIAGGIA_STRETTO), (24.4, 24.6, SB.BEACH_CLOSE),
                  (25.8, 25.95, FACCIA), (26.85, 27.6, SB.BEACH_WIDE)]                  # dolly out = primo fotogramma
@@ -183,8 +183,8 @@ SOTTOTITOLI = [                                              # (da, a, testo): '
     (ti("yes..."), 8.45, "yes... I'm from *Italy*!"),
     (ti("Of course I love food."), ti("I love football."), "Of course I love *food*."),
     (ti("I love football."), 11.6, "I love *football*."),
-    (ti("And..."), ti("the best girl in the world!"), "And... my mum..."),
-    (ti("the best girl in the world!"), 15.4, "...the best girl in the world!"),
+    (ti("And..."), ti("the woman of my life!"), "And... my mum..."),
+    (ti("the woman of my life!"), 15.4, "...the woman of my life!"),
     (ti("I'm here to teach you everything about Italy."), 18.45, "I'm here to teach you *everything* about Italy."),
     (ti("Food."), ti("History."), "Food."),
     (ti("History."), ti("Culture."), "Food. History."),
@@ -198,12 +198,12 @@ SOTTOTITOLI = [                                              # (da, a, testo): '
 PAROLE = [(ti(w), n) for w, n in (("Food.", "food"), ("History.", "history"), ("Culture.", "culture"),
                                   ("Statistics.", "stats"))]
 # attacchi delle parole dentro le battute (dal volume della voce am_michael)
-T_AM, T_ALEX, T_DONGHI, T_FOOD, T_FOOTBALL, T_MUM, T_EVERYTHING = 2.16, 3.9, 4.3, 9.5, 10.45, 12.58, 16.36
+T_AM, T_I, T_ALEX, T_DONGHI, T_FOOD, T_FOOTBALL, T_MUM, T_EVERYTHING = 2.16, 2.34, 3.9, 4.28, 9.5, 10.45, 12.58, 16.36
 # scritte grandi sul video (livello grafico, font ARCADE con contorno): (da, a, righe, stile, y del centro)
 SCRITTE = [(T_ALEX, 5.25, [("ALEX", T_ALEX), ("DONGHI", T_DONGHI)], "cream", 150),
            (T_FOOD, 10.15, [("FOOD", T_FOOD)], "gold", 205),
            (T_FOOTBALL, 11.4, [("FOOTBALL", T_FOOTBALL)], "gold", 205),
-           (T_MUM, 13.3, [("MUM", T_MUM)], "gold", 205)]
+           (T_MUM, 13.3, [("MUM", T_MUM)], "gold", 150)]                 # sopra la testa della mamma
 
 
 def sottotitolo(t):
@@ -242,10 +242,14 @@ def _incolla(fr, im, x, y):
 ROSSO = (np.array([0xE8, 0x43, 0x2C]), np.array([0xB0, 0x26, 0x1A]))
 
 
-def parola_impact(img, parti, scala, cy, cx=None):
+def parola_impact(img, parti, scala, cy, cx=None, mostra=None, ingrandisci=1.0):
     """Scritta ARCADE gigante in stile IMPACT (faccia crema, bordo ed estrusione verde scuro) sul fondo verde.
     parti = [(testo, "crema"|"rosso")]. Restituisce la maschera occupata."""
     ms = [np.repeat(np.repeat(AF.text_mask(tx), scala, 0), scala, 1) for tx, _ in parti]
+    if ingrandisci != 1.0:                                  # +15% (etichette): ingrandimento nearest della maschera
+        ms = [np.asarray(Image.fromarray(m.astype(np.uint8) * 255).resize(
+            (round(m.shape[1] * ingrandisci), round(m.shape[0] * ingrandisci)), Image.NEAREST)) > 127 for m in ms]
+    mostra = mostra or [True] * len(parti)
     gap = 6 * scala
     h = max(m.shape[0] for m in ms)
     w = sum(m.shape[1] for m in ms) + gap * (len(ms) - 1)
@@ -254,7 +258,10 @@ def parola_impact(img, parti, scala, cy, cx=None):
     full = np.zeros((H, W), bool)
     rosso = np.zeros((H, W), bool)
     x = x0
-    for m, (_, col) in zip(ms, parti):
+    for m, (_, col), vis in zip(ms, parti, mostra):
+        if not vis:
+            x += m.shape[1] + gap
+            continue
         sub = np.zeros((H, W), bool)
         ys, xs = np.nonzero(m)
         ok = (ys + y0 >= 0) & (ys + y0 < H) & (xs + x >= 0) & (xs + x < W)
@@ -332,7 +339,7 @@ def etichetta_impact(img, cx, cy, nome, k, fase=0.0):
     img[IF.dilate(m, 4) & ~IF.dilate(m, 3)] = IF.PAL[0]
     img[ring] = IF.IVORY
     img[m] = col[m]
-    parola_impact(img, [(SE.SPRITE[nome][1], "crema")], 1, y0 + n * 0.78, cx)
+    parola_impact(img, [(SE.SPRITE[nome][1], "crema")], 1, y0 + n * 0.78, cx, ingrandisci=1.15)
 
 
 # ---------------------------------------------------------------- gesti (braccia a chiavi, pose tenute 2 fotogrammi)
@@ -377,10 +384,9 @@ SX_SPIAGGIA = [(0.0, FIANCO), (ti("who the fuck am I?") + 0.25, TA_DA), (2.75, F
                (ti("Capisci?") - 0.05, FIANCO)]
 DX_SPIAGGIA = [(0.0, CALICE), (27.0, SORSO), (27.5, CALICE)]
 # bar (vista davanti): sinistra e destra dello schermo
-SX_BAR = [(8.5, RIPOSO), (T_FOOD, TA_DA_SU), (10.1, RIPOSO), (ti("And..."), FIANCO),
-          (ti("the best girl in the world!") + 0.1, TA_DA_SU), (15.2, FIANCO), (T_EVERYTHING, TA_DA_SU), (17.2, FIANCO)]
-DX_BAR = [(8.5, RIPOSO), (T_FOOD, TA_DA_SU), (10.1, RIPOSO), (T_FOOTBALL, PUGNO_SU), (11.3, RIPOSO), (T_MUM, CUORE),
-          (ti("the best girl in the world!") + 0.1, TA_DA_SU), (15.2, RIPOSO), (15.6, FOULARD), (15.75, FOULARD2),
+SX_BAR = [(8.5, RIPOSO), (T_FOOD, TA_DA_SU), (10.1, RIPOSO), (ti("And..."), FIANCO), (15.2, FIANCO), (T_EVERYTHING, TA_DA_SU), (17.2, FIANCO)]
+DX_BAR = [(8.5, RIPOSO), (T_FOOD, TA_DA_SU), (10.1, RIPOSO), (T_FOOTBALL, PUGNO_SU), (11.3, RIPOSO), (ti("And..."), RIPOSO),
+          (ti("the woman of my life!") + 0.1, CUORE), (15.2, RIPOSO), (15.6, FOULARD), (15.75, FOULARD2),
           (15.9, FOULARD), (16.05, FOULARD2), (16.2, FOULARD), (T_EVERYTHING, TA_DA_SU), (17.2, INDICA), (18.1, RIPOSO)]
 # bar (vista 3/4, IMPACT): zampa su a ogni parola
 SU_34, META_34 = M.Arm(-30, -48, "palmo", roll=45), M.Arm(0, -40, "palmo", roll=45)
@@ -403,8 +409,8 @@ def spiaggia(fr, t, f, cam, talk):
     if impact:                                              # IMPACT: fondo verde, scritta dietro Alex
         fr = verde(fr)
         parola_impact(fr, [("WHO", "crema")], 5, 92)
-        if t >= T_AM:
-            parola_impact(fr, [("AM", "rosso"), ("I?", "crema")], 5, 178)
+        if t >= T_AM:                                       # ogni parola entra quando la dice
+            parola_impact(fr, [("AM", "rosso"), ("I?", "crema")], 5, 178, mostra=(True, t >= T_I))
     fr, m = alex_m(fr, (0.0, 0.03, 0.95), cam, "davanti", expr, occ, op, calice=pr, f=i_of(t))
     if impact:
         outline(fr, m, None)
@@ -483,10 +489,14 @@ def bar(fr, t, f, cam, talk, bg, masks):
 def etichette(fr, t):
     if not (IMPACT2[0] <= t < IMPACT2[1]):
         return
-    for (tw, nome), (x, y) in zip(PAROLE, ((66, 150), (W - 66, 150), (66, 468), (W - 66, 468))):
+    for (tw, nome), (x, y) in zip(PAROLE, POSTI_ETICHETTE):
         if t >= tw:
             u = ease_out((t - tw) / 0.15)
-            etichetta_impact(fr, x, y, nome, 1.35 * (0.55 + 0.45 * u) + 0.12 * math.sin(math.pi * u), fase=t)
+            etichetta_impact(fr, x, y, nome, K_ETICHETTA * (0.55 + 0.45 * u) + 0.12 * math.sin(math.pi * u), fase=t)
+
+
+K_ETICHETTA = 1.35 * 1.15                                  # +15% (Giulio, 13/12)
+POSTI_ETICHETTE = ((66, 122), (W - 66, 122), (66, 478), (W - 66, 478))   # negli angoli, mai sul volto
 
 
 # ---------------------------------------------------------------- mondo 3D

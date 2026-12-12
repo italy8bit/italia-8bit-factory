@@ -36,7 +36,7 @@ PEZZI = [                        # 13/12 (Giulio): video da 28 s; "Sooo..." appe
     (10.15, 11.45, "I love football.", "en"),
     (11.75, 12.30, "And...", "en"),
     (12.35, 13.30, "my mum...", "en"),
-    (13.40, 15.40, "the best girl in the world!", "en"),
+    (13.40, 15.40, "the woman of my life!", "en"),       # Giulio, 13/12 (era "the best girl in the world!")
     (15.60, 18.45, "I'm here to teach you everything about Italy.", "en"),
     (18.50, 19.15, "Food.", "en"),
     (19.15, 19.80, "History.", "en"),

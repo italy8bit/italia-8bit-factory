@@ -145,6 +145,6 @@ def effetti(cues, dur=DUR):
 # transizioni di camera (whoosh): tutte veloci (Giulio, 13/12); boom sui due IMPACT; pop sulle scritte grandi
 TAGLI = [0.0, 3.0, 8.5, 21.4, 26.85]
 CUES = ([(t, "whoosh") for t in TAGLI] + [(1.84, "boom"), (18.5, "boom"), (10.9, "bicchieri"), (27.15, "sorso")]
-        + [(t, "pop") for t in (3.9, 4.3, 9.5, 10.45, 12.58)]
+        + [(t, "pop") for t in (2.16, 2.34, 3.9, 4.28, 9.5, 10.45, 12.58)]
         + [(3.0 + 0.5 * i, "passo", i) for i in range(9)]
         + [(t, "blip", k) for k, t in enumerate((18.5, 19.15, 19.86, 20.54))])
