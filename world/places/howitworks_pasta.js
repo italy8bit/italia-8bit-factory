@@ -16,8 +16,9 @@ export const CENTRO = 0.17;                   // altezza del centro della pasta 
 const ALZA = { penne: 0, farfalle: 0, spaghetti: 0, conchiglie: -0.03, fusilli: 0 };
 
 export async function create(spec, { W, H }) {
-  const pop = spec.look === 'pop';
-  if (pop) P.usaPop();
+  const griglia = spec.look === 'griglia';   // PROVA 12/12 (2): cielo notturno della libreria + pavimento a griglia azzurra
+  const pop = spec.look === 'pop' || griglia;
+  if (pop) P.usaPop(griglia);
   const T = P.textures();
   const bg = spec.bg || (pop ? '#3a7ef0' : '#141c38');
   const scene = new THREE.Scene();
@@ -54,9 +55,11 @@ export async function create(spec, { W, H }) {
             c += vec3(0.34, 0.38, 0.30) * (1.0 - smoothstep(rad * 0.6, rad, d)) * smoothstep(0.0, 0.5, y); }
           gl_FragColor = vec4(c, 1.0);
         }` });
-    const wall = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 12, 96, 1, true), sm);
-    wall.position.y = 3; scene.add(wall);
-    scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x6a86d8, 1.7));
+    if (!griglia) {                            // con la griglia niente parete: dietro c'è il cielo notturno della libreria
+      const wall = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 12, 96, 1, true), sm);
+      wall.position.y = 3; scene.add(wall);
+    }
+    scene.add(new THREE.HemisphereLight(0xf2f6ff, griglia ? 0x4a64b8 : 0x6a86d8, griglia ? 1.45 : 1.7));   // griglia: piatti +10% di contrasto
   } else {
     const wall = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 12, 48, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(bg), side: THREE.BackSide }));
     wall.position.y = 3; scene.add(wall);
@@ -67,13 +70,36 @@ export async function create(spec, { W, H }) {
   Object.assign(key.shadow.camera, { left: -0.6, right: 0.6, top: 0.6, bottom: -0.6, near: 0.1, far: 6 });
   scene.add(key);
   const back = new THREE.DirectionalLight(0x9fd8ff, 1.3); back.position.set(1.0, 0.8, -1.5); scene.add(back);
-  if (pop) { const fill = new THREE.DirectionalLight(0xfff6e0, 0.8); fill.position.set(0.6, 1.0, 2.0); scene.add(fill); }
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(pop ? 2.9 : 4.5, 64), new THREE.MeshLambertMaterial({ color: new THREE.Color(pop ? '#3f78e0' : bg).multiplyScalar(pop ? 1.0 : 1.25) }));
+  if (pop) { const fill = new THREE.DirectionalLight(0xfff6e0, griglia ? 0.55 : 0.8); fill.position.set(0.6, 1.0, 2.0); scene.add(fill); }
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(griglia ? 30 : pop ? 2.9 : 4.5, griglia ? 128 : 64), new THREE.MeshLambertMaterial({ color: new THREE.Color(griglia ? '#0e1c44' : pop ? '#3f78e0' : bg).multiplyScalar(pop ? 1.0 : 1.25) }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-  if (pop) {                                   // pozza di luce sotto il piedistallo
+  if (griglia) {
+    // PAVIMENTO A GRIGLIA (reference reference/pasta/pavimento_griglia.jpg, toni azzurri): linee azzurre luminose ogni
+    // 20 cm, quadrati blu notte "di vetro" (trasparenza parziale: sotto si vedono stelline fisse e un riflesso azzurro
+    // che sfuma con la distanza). Linee lontane sfumate per non fare moiré (pixel stabili). Riceve le ombre.
+    floor.material.onBeforeCompile = (sh) => {
+      sh.vertexShader = 'varying vec3 vGW;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n vGW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = 'varying vec3 vGW;\nfloat gh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n' +
+        sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        { vec2 q = vGW.xz / 0.2; vec2 fw = fwidth(q);
+          vec2 g = abs(fract(q - 0.5) - 0.5) / max(fw, 1e-4);
+          float line = 1.0 - min(min(g.x, g.y) / 1.2, 1.0);
+          float far = 1.0 - smoothstep(0.25, 0.6, max(fw.x, fw.y));
+          float d = length(vGW.xz);
+          vec2 sc = floor(vGW.xz / 0.05);
+          float star = step(0.97, gh(sc)) * step(length(fract(vGW.xz / 0.05) - 0.5), 0.1) * (1.0 - smoothstep(0.1, 0.3, max(fw.x, fw.y) * 4.0));
+          vec3 glass = mix(vec3(0.06, 0.15, 0.36), vec3(0.03, 0.06, 0.16), smoothstep(0.2, 2.5, d));
+          diffuseColor.rgb = glass + vec3(0.35, 0.55, 0.8) * star * 0.6;
+          totalEmissiveRadiance += vec3(0.30, 0.78, 1.0) * line * far * (1.0 - 0.6 * smoothstep(1.0, 6.0, d))
+                                 + vec3(0.03, 0.08, 0.16) * far * (1.0 - smoothstep(0.0, 1.5, d)); }`);
+    };
+  }
+  if (pop) {                                   // pozza di luce sotto il piedistallo (più tenue sulla griglia)
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
     const g = cv.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(210,240,255,0.32)'); gr.addColorStop(0.5, 'rgba(160,215,255,0.12)'); gr.addColorStop(1, 'rgba(160,215,255,0)');
+    const ka = griglia ? 0.55 : 1.0;
+    gr.addColorStop(0, `rgba(210,240,255,${0.32 * ka})`); gr.addColorStop(0.5, `rgba(160,215,255,${0.12 * ka})`); gr.addColorStop(1, 'rgba(160,215,255,0)');
     g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
     const tx = new THREE.CanvasTexture(cv);
     const pool = new THREE.Mesh(new THREE.CircleGeometry(1.1, 64), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));

@@ -19,3 +19,10 @@ Confezioni e marchi visibili negli screenshot: da ignorare (Bibbia 13.2).
   pieno. Solo riferimento di colore: il marchio non si usa e non compare mai nel video.
 - `colore_prima_troppo_scuro.jpg`: fotogramma del proof dell'11/12 ("troppo bruciata e contrastata"; fondale "scuro
   e piatto, deprimente"). Risposta: look "pop" (PROVA) in `world/places/howitworks_pasta.js` (`look: "pop"`).
+
+## Prova 2 (12/12/2026, Giulio)
+- `pavimento_griglia.jpg`: pavimento a griglia come la reference, in toni e luci azzurre, quadrati con trasparenza
+  parziale, nel mondo 3D. Dietro il nostro cielo notturno (libreria, `"sky": "notte"`).
+- `prova_pop_note_giulio.jpg`: segnata in rosso la fascia del fondale da sostituire. Colore della pasta: buono.
+  Piatti troppo illuminati: +10% di contrasto e ombre.
+- Risposta: `look: "griglia"` in `world/places/howitworks_pasta.js` (PROVA), `output/pasta/prova_griglia.png`.

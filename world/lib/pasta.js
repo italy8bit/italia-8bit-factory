@@ -30,7 +30,7 @@ export const RAMPE = {
 };
 // LOOK "POP" (PROVA, 12/12/2026, Giulio: "giallo più acceso e chiaro, come la scatola"): semola gialla luminosa,
 // niente marroni bruciati nelle ombre (le ombre restano oro). Da chiamare prima di textures().
-export function usaPop() {
+export function usaPop(griglia = false) {
   Object.assign(RAMPE, {
     pasta:    ['#c88e22', '#dca630', '#ecbc3c', '#f6cf4e', '#fbdd68', '#fee98c', '#fff4c0'],
     pasta_in: ['#d29a2c', '#e2b03e', '#efc452', '#f7d468', '#fbe084', '#feeba6', '#fff6d0'],
@@ -38,6 +38,8 @@ export function usaPop() {
     carbo:    ['#cc9418', '#e0ac24', '#eec236', '#f8d24c', '#fcde66', '#ffea8c', '#fff4ba'],
     piatto:   ['#7e8496', '#989eb0', '#b2b8c8', '#c8cedc', '#dce0ea', '#eceff5'],
   });
+  if (griglia)                                    // 12/12 (2): piatti meno illuminati, circa +10% di contrasto
+    RAMPE.piatto = ['#6a7086', '#868ca2', '#a2a8bc', '#bcc2d2', '#d2d6e2', '#e4e7ef'];
   TCACHE = null;
 }
 export const GUIDA = '#b8deef';                  // azzurro delle linee guida (come la moka e i dolci)
