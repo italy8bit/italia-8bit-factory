@@ -137,7 +137,7 @@ def track(duration: float, lines: list) -> np.ndarray:
     return out
 
 
-def load_external(path, rms_db: float = -15.5, fit: float | None = None) -> np.ndarray:
+def load_external(path, rms_db: float = -15.5, fit: float | None = None, tempo: float = 1.0) -> np.ndarray:
     """Voce registrata fuori (Gemini, ChatGPT, microfono...): qualsiasi formato -> mono a SR, bordi muti tagliati,
     volume portato a rms_db (come la voce Piper). fit = durata massima in secondi: se la frase e' piu' lunga viene
     accelerata SENZA cambiare il tono (atempo di ffmpeg, al massimo +15%)."""
@@ -148,8 +148,10 @@ def load_external(path, rms_db: float = -15.5, fit: float | None = None) -> np.n
     nz = np.nonzero(np.abs(x) > max(0.01, peak * 0.03))[0]
     if len(nz):
         x = x[max(0, nz[0] - int(0.02 * SR)):nz[-1] + int(0.08 * SR)]
+    k = tempo
     if fit and len(x) / SR > fit:
-        k = min(1.15, len(x) / SR / fit)
+        k = max(k, min(1.15, len(x) / SR / fit))
+    if k > 1.001:
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                               "-af", f"atempo={k:.4f}", "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(),
                              capture_output=True, check=True).stdout

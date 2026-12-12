@@ -138,13 +138,13 @@ BATTUTE = [
      'In Sicilia si mangiano cuccìa e arancine, per ricordare la nave di grano che salvò Palermo dalla fame.',
      '*Cuccìa* e *arancine* | La *nave del grano* | Palermo salva dalla *fame*'),
     ('viaggio',
-     'Secoli dopo, i Veneziani la portano a Venezia. Ecco perché la stazione si chiama così!',
+     'Poi i Veneziani la portano a Venezia: ecco perché la stazione si chiama così!',
      '1204: i *Veneziani* | la portano a *Venezia*!'),
     ('venezia',
-     'Sai perché la stazione di Venezia si chiama Santa Lucia? Te lo racconto in un minuto!',
+     'Sai perché la stazione di Venezia si chiama Santa Lucia? Te lo racconto!',
      'Perché si chiama *Santa Lucia*?'),
     ('finale',
-     "Stanotte lascia carote e fieno per l'asinello, e vai a letto: passa solo se dormi!",
+     "Lascia carote e fieno per l'asinello, e vai a letto: passa solo se dormi!",
      "*Carote* e *fieno* per l'asinello | e tutti *a letto*!"),
 ]
 

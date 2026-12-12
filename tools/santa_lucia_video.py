@@ -85,13 +85,24 @@ def external_voice(total, voice):
     if not any(files):
         return None
     assert all(files), f"voce esterna incompleta: mancano {[n for n, f in zip(names, files) if not f]}"
-    track = np.zeros(int(total * V.SR))
+    # la voce B e' un po' piu' lenta del previsto: le frasi partono al loro tempo, ma mai prima che sia finita la
+    # precedente (+0,15 s); tutta la voce accelera insieme (senza cambiare tono) quanto basta per finire entro il video.
+    raw = [V.load_external(f) for f in files]
     starts = [v[0] for v in voice]
-    for k, (t, f) in enumerate(zip(starts, files)):
-        end = starts[k + 1] if k + 1 < len(starts) else total
-        clip = V.load_external(f, fit=end - t - 0.25)
-        print(f"voce esterna {f.name}: {len(clip) / V.SR:.2f} s a {t:.2f} s (spazio {end - t - 0.25:.2f} s)")
-        i0 = int(t * V.SR)
+    for tempo in np.arange(1.0, 1.181, 0.01):
+        plan, end = [], 0.0
+        for t, c in zip(starts, raw):
+            t0 = max(t - 0.1, end + 0.15) if plan else max(0.15, t - 0.1)
+            end = t0 + len(c) / V.SR / tempo
+            plan.append(t0)
+        if end <= total - 0.12:
+            break
+    print(f"voce esterna: accelerata x{tempo:.2f}, finisce a {end:.2f} s")
+    track = np.zeros(int(total * V.SR))
+    for t0, t, f in zip(plan, starts, files):
+        clip = V.load_external(f, tempo=tempo)
+        print(f"  {f.name}: {t0:.2f}-{t0 + len(clip) / V.SR:.2f} s (previsto {t:.2f})")
+        i0 = int(t0 * V.SR)
         n = min(len(clip), len(track) - i0)
         track[i0:i0 + n] += clip[:n]
     return track
