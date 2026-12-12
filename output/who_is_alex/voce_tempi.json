@@ -1,0 +1,288 @@
+{
+ "im_nicola": [
+  {
+   "testo": "So...",
+   "inizio": 3.0,
+   "fine": 3.544,
+   "finestra": [
+    3.0,
+    3.5
+   ],
+   "sfora_s": 0.044
+  },
+  {
+   "testo": "yes...",
+   "inizio": 8.6,
+   "fine": 9.175,
+   "finestra": [
+    8.6,
+    9.1
+   ],
+   "sfora_s": 0.075
+  },
+  {
+   "testo": "I'm from Italy!",
+   "inizio": 9.235,
+   "fine": 10.418,
+   "finestra": [
+    9.15,
+    10.4
+   ],
+   "sfora_s": 0.018
+  },
+  {
+   "testo": "Of course I love food.",
+   "inizio": 10.75,
+   "fine": 12.375,
+   "finestra": [
+    10.75,
+    12.1
+   ],
+   "sfora_s": 0.275
+  },
+  {
+   "testo": "I love football.",
+   "inizio": 12.435,
+   "fine": 13.619,
+   "finestra": [
+    12.15,
+    13.45
+   ],
+   "sfora_s": 0.169
+  },
+  {
+   "testo": "Food.",
+   "inizio": 20.55,
+   "fine": 21.22,
+   "finestra": [
+    20.55,
+    21.15
+   ],
+   "sfora_s": 0.07
+  },
+  {
+   "testo": "History.",
+   "inizio": 21.279,
+   "fine": 22.047,
+   "finestra": [
+    21.15,
+    21.8
+   ],
+   "sfora_s": 0.247
+  },
+  {
+   "testo": "Culture.",
+   "inizio": 22.107,
+   "fine": 22.823,
+   "finestra": [
+    21.8,
+    22.45
+   ],
+   "sfora_s": 0.373
+  },
+  {
+   "testo": "Statistics.",
+   "inizio": 22.883,
+   "fine": 23.698,
+   "finestra": [
+    22.45,
+    23.25
+   ],
+   "sfora_s": 0.448
+  },
+  {
+   "testo": "So unless you're French,",
+   "inizio": 23.758,
+   "fine": 25.056,
+   "finestra": [
+    23.3,
+    24.6
+   ],
+   "sfora_s": 0.456
+  },
+  {
+   "testo": "or you put pineapple on pizza...",
+   "inizio": 25.116,
+   "fine": 27.023,
+   "finestra": [
+    24.65,
+    26.0
+   ],
+   "sfora_s": 1.023
+  },
+  {
+   "testo": "hit that follow button.",
+   "inizio": 27.083,
+   "fine": 28.578,
+   "finestra": [
+    26.05,
+    27.15
+   ],
+   "sfora_s": 1.428
+  },
+  {
+   "testo": "Capisci?",
+   "inizio": 28.638,
+   "fine": 29.428,
+   "finestra": [
+    27.3,
+    28.0
+   ],
+   "sfora_s": 1.428
+  }
+ ],
+ "am_puck": [
+  {
+   "testo": "So...",
+   "inizio": 3.0,
+   "fine": 3.523,
+   "finestra": [
+    3.0,
+    3.5
+   ],
+   "sfora_s": 0.023
+  },
+  {
+   "testo": "yes...",
+   "inizio": 8.6,
+   "fine": 9.155,
+   "finestra": [
+    8.6,
+    9.1
+   ],
+   "sfora_s": 0.055
+  },
+  {
+   "testo": "or you put pineapple on pizza...",
+   "inizio": 24.65,
+   "fine": 26.14,
+   "finestra": [
+    24.65,
+    26.0
+   ],
+   "sfora_s": 0.14
+  },
+  {
+   "testo": "hit that follow button.",
+   "inizio": 26.2,
+   "fine": 27.183,
+   "finestra": [
+    26.05,
+    27.15
+   ],
+   "sfora_s": 0.033
+  }
+ ],
+ "am_michael": [
+  {
+   "testo": "So...",
+   "inizio": 3.0,
+   "fine": 3.577,
+   "finestra": [
+    3.0,
+    3.5
+   ],
+   "sfora_s": 0.077
+  },
+  {
+   "testo": "My name is Alex Donghi, and...",
+   "inizio": 5.25,
+   "fine": 7.255,
+   "finestra": [
+    5.25,
+    7.2
+   ],
+   "sfora_s": 0.055
+  },
+  {
+   "testo": "yes...",
+   "inizio": 8.6,
+   "fine": 9.215,
+   "finestra": [
+    8.6,
+    9.1
+   ],
+   "sfora_s": 0.115
+  },
+  {
+   "testo": "Of course I love food.",
+   "inizio": 10.75,
+   "fine": 12.123,
+   "finestra": [
+    10.75,
+    12.1
+   ],
+   "sfora_s": 0.023
+  },
+  {
+   "testo": "History.",
+   "inizio": 21.207,
+   "fine": 21.88,
+   "finestra": [
+    21.15,
+    21.8
+   ],
+   "sfora_s": 0.079
+  },
+  {
+   "testo": "Culture.",
+   "inizio": 21.939,
+   "fine": 22.578,
+   "finestra": [
+    21.8,
+    22.45
+   ],
+   "sfora_s": 0.128
+  },
+  {
+   "testo": "Statistics.",
+   "inizio": 22.638,
+   "fine": 23.493,
+   "finestra": [
+    22.45,
+    23.25
+   ],
+   "sfora_s": 0.243
+  },
+  {
+   "testo": "So unless you're French,",
+   "inizio": 23.553,
+   "fine": 24.789,
+   "finestra": [
+    23.3,
+    24.6
+   ],
+   "sfora_s": 0.189
+  },
+  {
+   "testo": "or you put pineapple on pizza...",
+   "inizio": 24.849,
+   "fine": 26.678,
+   "finestra": [
+    24.65,
+    26.0
+   ],
+   "sfora_s": 0.678
+  },
+  {
+   "testo": "hit that follow button.",
+   "inizio": 26.738,
+   "fine": 28.083,
+   "finestra": [
+    26.05,
+    27.15
+   ],
+   "sfora_s": 0.933
+  },
+  {
+   "testo": "Capisci?",
+   "inizio": 28.143,
+   "fine": 28.896,
+   "finestra": [
+    27.3,
+    28.0
+   ],
+   "sfora_s": 0.896
+  }
+ ]
+}

@@ -1,5 +1,18 @@
 # Storyboard: Who is Alex Donghi? (IN REVISIONE, 12/12/2026)
 
+## Decisioni di Giulio (12/12/2026)
+- Approvate le proposte 1 (occhiali giù da 2,5 a 28,0), 2 (zampa su a ogni parola), 3 (NPC "in piedi" in spiaggia),
+  5 (nessun sottotitolo dove non c'è voce: 0-3 s e 28-30 s), 6 (Alex seduto al tavolo nelle scene 4a e 4b).
+- **Nessuna freccia** per il tasto follow.
+- Musica: **chiptune in codice**, la crea Claude Code (`engine/audio/song_who_is_alex.py`).
+- Voce: da moduli gratuiti, pulita, incisa, simpatica, a tempo. Kokoro (locale, Apache 2.0): 3 campioni
+  (`output/who_is_alex/voce_*.m4a`); **[PROPOSTA]** `am_puck`, l'unica che sta nei tempi senza accelerare.
+- Etichette: ogni parola con uno sprite in codice con contorno e la parola ARCADE sopra: FOOD = piatto di pasta,
+  HISTORY = elmo romano, CULTURE = bandiera italiana (sventola), STATS = grafico (`engine/gfx/sprite_etichette.py`,
+  foglio `output/who_is_alex/etichette.png`). Entrano una per volta col blip: 20,55 / 21,15 / 21,80 / 22,45 s.
+- Audio di prova completo (voce am_puck + musica + effetti + mare): `output/who_is_alex/audio_prova.m4a`
+  (`python3 -m tools.audio_who_is_alex`): -14,2 LUFS, -2,4 dBTP, 120 BPM; musica 16,6 dB sotto la voce mentre parla.
+
 Prompt della chat del 12/12/2026 + reference di Giulio per camera e inquadrature
 (`reference/who_is_alex/storyboard_ref.jpg`). Eccezioni approvate da Giulio: Bibbia v1.4, "Eccezione: Who is Alex Donghi?".
 Immagine: `output/who_is_alex/storyboard.png`; riquadri a 1080x1920 in `output/who_is_alex/storyboard_riquadri/`.
@@ -27,7 +40,7 @@ Generatore: `python3 -m tools.storyboard_who_is_alex`. Accessori: `python3 -m ch
 | 9 | "Conta con la zampa" (4b) | Le zampe non hanno dita (né pollice): **[PROPOSTA]** alza la zampa a ogni parola, un'etichetta per volta. |
 | 10 | Occhiali e "occhi sinceri" / occhiolino | Con gli occhiali su gli occhi non si vedono. **[PROPOSTA]** a 2,5 li abbassa e li tiene abbassati fino a 28,0 (gli occhi verdi si vedono da sopra), poi li rialza: torna uguale al primo fotogramma. |
 | 11 | NPC in spiaggia dall'alto | Gli NPC hanno solo le viste davanti e dietro. **[PROPOSTA]** camera dall'alto un po' inclinata e NPC "in piedi" come nella reference (trucco 2.5D). |
-| 12 | Freccia "follow" | Il tasto follow cambia posto: TikTok a destra a metà schermo, Reels e Shorts in basso a sinistra (dentro la safe area). **[PROPOSTA]** freccia a destra, a metà altezza, che punta in basso a destra, senza scritta. |
+| 12 | Freccia "follow" (TOLTA: Giulio, 12/12) | Il tasto follow cambia posto: TikTok a destra a metà schermo, Reels e Shorts in basso a sinistra (dentro la safe area). **[PROPOSTA]** freccia a destra, a metà altezza, che punta in basso a destra, senza scritta. |
 | 13 | Sottotitoli senza voce (0-3 s, 28-30 s) | La Bibbia li vuole sempre presenti. **[PROPOSTA]** lì nessun riquadro, così primo e ultimo fotogramma sono puliti per il loop. Da decidere. |
 | 14 | Scene 4a e 4b | **[PROPOSTA]** Alex resta seduto al tavolo (stessa piazzetta, continuità), cambia solo la camera. |
 | 15 | Alex disteso e seduto | Nessun disegno nuovo: disteso = vista "davanti" sdraiata sul telo (camera dall'alto); seduto = vista "davanti" con le gambe nascoste dalla tovaglia (maschera di profondità). |

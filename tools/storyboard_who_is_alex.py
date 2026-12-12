@@ -26,6 +26,7 @@ from characters import lupo_walk as Lw
 from characters import npc as N
 from characters.base import lupo_base_v2 as B
 from engine.gfx import arcade_font as AF
+from engine.gfx import sprite_etichette as SE
 from engine.gfx import font
 from engine.gfx import hud_v2 as HV
 from engine.web3d import frames
@@ -266,19 +267,17 @@ def scene():
                   voce="I'm here to teach you everything about Italy.", nota="Si sistema il foulard (tic). Accento musicale."))
     fr, info = bar(3, BAR_SIDE, "34", "capisci", {"braccio vicino": M.Arm(-30, -48, "palmo", roll=45), "talk": 1},
                    "Food. History. Culture. Statistics...")
-    for txt, x, y, al in (("FOOD", 14, 120, "left"), ("HISTORY", W - 14, 120, "right"),
-                          ("CULTURE", 14, 430, "left"), ("STATS", W - 14, 430, "right")):
-        AF.draw(fr, x, y, txt, "gold", 1, al)
+    for nome, x, y in (("food", 66, 150), ("history", W - 66, 150), ("culture", 66, 468), ("stats", W - 66, 468)):
+        SE.draw(fr, x, y, nome, 1.35)
     S.append(dict(img=fr, n=7, t="20,5-23,0", f="MISSIONE", cam="Primo piano laterale; esce con whip-pan",
                   voce="Food. History. Culture. Statistics...",
-                  nota="Si gira verso la camera; un'etichetta ARCADE + blip per parola."))
+                  nota="Zampa su a ogni parola; sprite + parola ARCADE con blip, uno per battito."))
     # 8-10: di nuovo in spiaggia
     fr, _ = disteso(bb[2].copy(), BEACH_CLOSE, "capisci", "giu", talk=1, pieno=0.6)
-    freccia(fr, 300, 452)
     sottotitolo(fr, "So unless you're French, or you put pineapple on pizza... hit that follow button."); firma(fr)
     S.append(dict(img=fr, n=8, t="23,0-27,0", f="INVITO", cam="Primo piano dall'alto (spiaggia del riquadro 1)",
                   voce="So unless you're French, or you put pineapple on pizza... hit that follow button.",
-                  nota="Freccia verso il tasto follow (posizione da decidere)."))
+                  nota="Niente freccia (Giulio, 12/12). Calice a metà."))
     fr, _ = disteso(bb[3].copy(), BEACH_CLOSE, "occhiolino", "giu", pieno=0.6)
     sottotitolo(fr, "Capisci?"); firma(fr)
     S.append(dict(img=fr, n=9, t="27,3-28,0", f="OPEN LOOP", cam="Primo piano dall'alto, fermo",
@@ -306,9 +305,9 @@ def main(path=os.path.join(OUT, "storyboard.png")):
     S = np.full((Ht, Wt, 3), (16, 26, 46), np.uint8)
     AF.draw(S, 20, 14, "WHO IS ALEX DONGHI? - STORYBOARD", "cream", 1)
     scrivi(S, 20, 46, "30,0 s, 9:16, inglese, con Alex. Riquadri veri alla griglia nativa 360x640 (V3). IN REVISIONE: "
-                      "spiaggia, occhiali, calice e tavolo sono PROVE da approvare prima del proof.", (160, 180, 200))
+                      "spiaggia, occhiali, calice, tavolo e sprite sono PROVE da approvare prima del proof.", (160, 180, 200))
     scrivi(S, 20, 62, "Loop: il riquadro 10 finisce identico al riquadro 1. Occhiali: giù da 2,5 a 28,0 (si vedono gli occhi), "
-                      "su a inizio e fine. Musica e voce: da confermare.", (160, 180, 200))
+                      "su a inizio e fine. Musica chiptune in codice, voce Kokoro am_puck (proposta).", (160, 180, 200))
     scrivi(S, 20, 78, "Reference di Giulio usata solo per camera e inquadrature: Alex resta il lupo blu v4, "
                       "niente scritte sulla maglia né insegne.", (160, 180, 200))
     for i, s in enumerate(sc):
