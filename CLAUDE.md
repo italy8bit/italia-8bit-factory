@@ -262,3 +262,9 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   `tools/santa_lucia_video.py` li usa al posto di Piper (`V.load_external`: silenzi tagliati, RMS -15,5 dB,
   accelerazione fino al 15% senza cambiare tono se la frase non sta nel suo spazio).
 - Da rifare prima di postare: pezzi 1 (borgo), 6 (viaggio) e 8 (finale: il loop usa il nuovo inizio), poi l'unione.
+- VOCE SCELTA (12/12 sera): "B vivace" = Chatterbox multilingue (MIT, locale, CPU) con timbro copiato dal video
+  Gemini del proprietario (`exaggeration 0.75, cfg_weight 0.35, temperature 0.8, seed 7`, lingua "it"). Controllo:
+  trascrizione con faster-whisper + somiglianza di timbro. Ordine nuovo deciso: VENEZIA ALL'INIZIO (domanda), risposta
+  nel viaggio, loop finale verso Venezia.
+- Cartello di testo: stili `S.CARD_STYLES` (prugna, rosso con neve, abete con agrifoglio, zucchero, notte con lucine),
+  scelta in `S.CARD_STYLE`. Prova: `python3 -m tools.santa_lucia_prova_testo` -> `output/santa_lucia/prova_testo.png`.

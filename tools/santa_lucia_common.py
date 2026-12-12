@@ -97,23 +97,102 @@ def put_sprite(fr, sprite, fx, fy, clip=None, dy=0, k=K, still=False):
     return x0, y0
 
 
-def card(f, s, vis, y=522):
+# Stili del cartello di testo (12/12 sera: prove "natalizie"). CARD_STYLE sceglie quello usato nel video.
+CARD_STYLES = {
+    "prugna":   dict(box="#4a1838", rim="#6a2448", shadow="#2a0c20", txt="#fff6e0", key="#ffd23c"),           # quello di prima
+    "rosso":    dict(box="#b8202c", rim="#e04848", shadow="#5a0c14", txt="#fff6ec", key="#ffd23c", border="#ffd23c",
+                     snow=True),                                                                             # rosso Natale + neve
+    "abete":    dict(box="#1e5a32", rim="#2f7a44", shadow="#0c2a16", txt="#fff6ec", key="#ff5a5a", border="#ffd23c",
+                     holly=True),                                                                            # verde abete + agrifoglio
+    "zucchero": dict(box="#fff6ec", rim="#ffffff", shadow="#7a1420", txt="#8a1020", key="#1e7a3a", border="candy",
+                     outline="#fff6ec"),                                                                     # bastoncino di zucchero
+    "notte":    dict(box="#1a2a6a", rim="#2a44a0", shadow="#0a1030", txt="#ffffff", key=["#ff4a4a", "#4ad86a", "#ffd23c"],
+                     border="#ffd23c", lights=True),                                                         # blu notte + lucine colorate
+}
+CARD_STYLE = ["rosso"]
+
+
+def card(f, s, vis, y=522, style=None):
     """Cartello di testo (fino a 3 righe a 2x). vis 0..1: comparsa/uscita a dither Bayer."""
     if vis <= 0:
         return
+    st = CARD_STYLES[style or CARD_STYLE[0]]
+    hx_ = D.hx
     layer = f.copy()
-    lines = D.wrap_tokens(D.tokens(s), W - 40, "sans", 2)
+    toks = D.tokens(s)
+    lines = D.wrap_tokens(toks, W - 40, "sans", 2)
     lh = 20
     bw = max(D.line_width(l, "sans", 2) for l in lines) + 16
     bh = len(lines) * lh + 8
     x0 = (W - bw) // 2
-    D.rect(layer, x0 + 2, y + 3, x0 + bw + 2, y + bh + 3, D.PLUM_D)
+    D.rect(layer, x0 + 2, y + 3, x0 + bw + 2, y + bh + 3, hx_(st["shadow"]))
     D.rect(layer, x0 - 1, y - 1, x0 + bw + 1, y + bh + 1, D.INK)
-    D.rect(layer, x0, y, x0 + bw, y + bh, D.PLUM)
-    D.rect(layer, x0 + 1, y + 1, x0 + bw - 1, y + 2, D.hx("#6a2448"))
+    bd = st.get("border")
+    if bd == "candy":                                       # bordo a strisce bianche e rosse
+        for k in range(-bh, bw + bh, 6):
+            for d in range(3):
+                for yy in (y, y + 1, y + bh - 2, y + bh - 1):
+                    xx = x0 + k + d + (yy - y)
+                    if x0 <= xx < x0 + bw:
+                        D.rect(layer, xx, yy, xx + 1, yy + 1, hx_("#d0202c"))
+        D.rect(layer, x0, y + 2, x0 + bw, y + bh - 2, hx_(st["box"]))
+        for xx in (x0, x0 + 1, x0 + bw - 2, x0 + bw - 1):
+            for yy in range(y, y + bh):
+                if ((yy - y) // 3) % 2 == 0:
+                    D.rect(layer, xx, yy, xx + 1, yy + 1, hx_("#d0202c"))
+                else:
+                    D.rect(layer, xx, yy, xx + 1, yy + 1, hx_("#ffffff"))
+    elif bd:
+        D.rect(layer, x0, y, x0 + bw, y + bh, hx_(bd))
+        D.rect(layer, x0 + 2, y + 2, x0 + bw - 2, y + bh - 2, hx_(st["box"]))
+        D.rect(layer, x0 + 2, y + 2, x0 + bw - 2, y + 3, hx_(st["rim"]))
+    else:
+        D.rect(layer, x0, y, x0 + bw, y + bh, hx_(st["box"]))
+        D.rect(layer, x0 + 1, y + 1, x0 + bw - 1, y + 2, hx_(st["rim"]))
+    outline = hx_(st["outline"]) if st.get("outline") else D.INK
+    key = st["key"]
+    kn = 0
     for i, ln in enumerate(lines):
         lw = D.line_width(ln, "sans", 2)
-        D.rich_line(layer, W // 2 - lw // 2, y + 6 + i * lh, ln, D.CREAM, D.GOLD, "sans", 2, shadow=False)
+        if isinstance(key, list):                           # parole chiave a colori alterni (rosso, verde, oro)
+            cx = W // 2 - lw // 2
+            space = D.F.measure(" ", "sans", 2) + 2
+            for wd in ln:
+                for seg, k in wd:
+                    col = hx_(key[kn % len(key)]) if k else hx_(st["txt"])
+                    D.text(layer, cx, y + 6 + i * lh, seg, col, "sans", 2, outline, False)
+                    cx += D.F.measure(seg, "sans", 2) + 2
+                if any(k for _, k in wd):
+                    kn += 1
+                cx += space - 2
+        else:
+            D.rich_line(layer, W // 2 - lw // 2, y + 6 + i * lh, ln, hx_(st["txt"]), hx_(key), "sans", 2,
+                        outline=outline, shadow=False)
+    if st.get("snow"):                                      # neve che cola dal bordo di sopra
+        for xx in range(x0 - 1, x0 + bw + 1):
+            h = 4 + int(2.5 * (1 + math.sin(xx * 0.45) * math.sin(xx * 0.17)))
+            D.rect(layer, xx, y - 5, xx + 1, y - 5 + h, hx_("#ffffff"))
+            D.rect(layer, xx, y - 6, xx + 1, y - 5, D.INK)
+            D.rect(layer, xx, y - 5 + h, xx + 1, y - 4 + h, hx_("#b8d4ec"))
+    if st.get("holly"):                                     # agrifoglio sugli angoli
+        for cx, cy in ((x0 + 1, y + 1), (x0 + bw - 1, y + 1)):
+            for dx, dy in ((-9, -3), (2, -3)):
+                D.rect(layer, cx + dx - 1, cy + dy - 1, cx + dx + 8, cy + dy + 4, D.INK)
+                D.rect(layer, cx + dx, cy + dy, cx + dx + 7, cy + dy + 3, hx_("#3aa050"))
+                D.rect(layer, cx + dx + 1, cy + dy + 1, cx + dx + 6, cy + dy + 2, hx_("#1e6a32"))
+            for dx in (-3, 1):
+                D.rect(layer, cx + dx - 1, cy - 7, cx + dx + 4, cy - 2, D.INK)
+                D.rect(layer, cx + dx, cy - 6, cx + dx + 3, cy - 3, hx_("#e02020"))
+                D.rect(layer, cx + dx, cy - 6, cx + dx + 1, cy - 5, hx_("#ffb0b0"))
+    if st.get("lights"):                                    # filo di lucine colorate sul bordo di sopra
+        cols = ["#ff4a4a", "#4ad86a", "#ffd23c", "#4ac8ff"]
+        D.rect(layer, x0 - 1, y - 2, x0 + bw + 1, y - 1, hx_("#2a5a2a"))
+        for k, xx in enumerate(range(x0 + 5, x0 + bw - 3, 12)):
+            yy = y - 2
+            D.rect(layer, xx - 1, yy - 1, xx + 4, yy + 6, D.INK)
+            on = (int(NOW[0] * 4) + k) % 4 != 0
+            D.rect(layer, xx, yy, xx + 3, yy + 5, hx_(cols[k % 4]) if on else hx_("#5a5a6a"))
+            D.rect(layer, xx, yy, xx + 1, yy + 1, hx_("#ffffff"))
     m = BAY < vis
     f[m] = layer[m]
 
