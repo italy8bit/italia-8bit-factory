@@ -250,3 +250,15 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
 - `engine/qa.py`: `python3 -m engine.qa videos/pizza30.json` -> `output/pizza30_qa.txt` (PASS/FAIL, LOOP PASS,
   CONSEGNABILE). Usa `output/<nome>_report.json` e `_anchors.json` scritti dal render.
 - Flusso: storyboard + prova -> approvazione del proprietario -> render completo -> QA -> CONSEGNABILE.
+- 12/12 (3): MAPPE DAL SATELLITE (le stesse del video Made in Italy): `tools/santa_lucia_sat.py` (rilievo SRTM/NASA
+  in `assets/geo/italia`, confini ISTAT delle regioni, palette fissa + Bayer, Mercatore). `M.proj` e `M.base_map(view,
+  t, lit=)` ora usano questa mappa (la vecchia disegnata a mano resta come `base_map_old`). Vista viaggio (13,4, 42,2, 38).
+  Mappa del Nord: domanda "CHI PORTA I REGALI AL NORD ITALIA?", solo Bergamo -> Verona -> Trento, regioni che si
+  accendono d'oro (Lombardia, Veneto, Trentino, poi Friuli ed Emilia-Romagna) con i loro nomi.
+  Borgo: Babbo Natale SUL TETTO (`spec.babboTetto`, ancora `babbo` sul colmo) con la RENNA accanto (`C.RENNA`,
+  ancora `renna`). Voce borgo: "Al Nord Italia, ...".
+- VOCE ESTERNA (Gemini/ChatGPT): copione e tempi in `docs/santa_lucia/voce_esterna.md`. File `01_borgo.*` ...
+  `10_finale.*` (o un unico `tutte.*` con 2 s di silenzio tra le frasi) in `audio/voce_esterna/santa_lucia/`:
+  `tools/santa_lucia_video.py` li usa al posto di Piper (`V.load_external`: silenzi tagliati, RMS -15,5 dB,
+  accelerazione fino al 15% senza cambiare tono se la frase non sta nel suo spazio).
+- Da rifare prima di postare: pezzi 1 (borgo), 6 (viaggio) e 8 (finale: il loop usa il nuovo inizio), poi l'unione.

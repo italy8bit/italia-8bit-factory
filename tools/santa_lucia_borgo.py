@@ -45,8 +45,13 @@ VOICE = [(0.3, T.battuta("borgo")[1], None, T.STILE)]
 CARDS = [c.strip() for c in T.battuta("borgo")[2].split("|")]
 DUR8, OFF = 8.0, 2.4                 # pezzo nuovo: 8 s, borgo spostato di 2,4 s (prima la mappa)
 T_MAP0, T_MAP1 = 3.4, 3.8           # la mappa si scioglie nel borgo
-HOPS = ["Lodi", "Bergamo", "Cremona", "Brescia", "Mantova", "Verona", "Trento", "Venezia", "Udine"]
-HOP0, HOP_DT = 0.55, 0.3
+HOPS = ["Bergamo", "Verona", "Trento"]          # 12/12 (3): solo tre citta', poi le REGIONI
+HOP0, HOP_DT = 0.55, 0.7
+HOP_REG = ["Lombardia", "Veneto", "Trentino"]    # regione accesa quando Lucia arriva nella citta'
+T_REST = HOP0 + 2 * HOP_DT + 0.35               # poi si accendono anche Friuli ed Emilia-Romagna
+REG_LABELS = [("LOMBARDIA", "Lombardia", 9.75, 45.45), ("VENETO", "Veneto", 12.05, 45.5),
+              ("TRENTINO", "Trentino", 11.45, 46.72), ("FRIULI", "Friuli", 13.0, 46.25),
+              ("EMILIA-ROMAGNA", "Emilia", 11.0, 44.55)]
 T_HOOK = 1.9                        # la domanda d'aggancio resta fino a qui
 
 
@@ -57,7 +62,7 @@ def lucia_pos(t):
 
 
 SPEC = {
-    "place": "borgo", "width": S.W, "height": S.H, "babbo": BX, "porta": [T_OPEN0, T_OPEN1],
+    "place": "borgo", "width": S.W, "height": S.H, "babbo": BX, "babboTetto": True, "porta": [T_OPEN0, T_OPEN1],
     "camera": [
         dict(t=0.0, target=[0, 4.6, 0], mm=120, **CAM_2D),
         dict(t=T_OUT, target=[0, 4.4, 0], mm=128, **CAM_2D),
@@ -82,38 +87,62 @@ def shifted(spec, off):
 def map_view(t):
     """Dall'Italia intera (scala 44) al Nord (scala 82), con zoom morbido."""
     u = S.ease_out(S.ramp(t, 0.0, 0.9))
-    a, b = (12.4, 42.6, 44.0), (11.0, 45.35, 82.0)
+    a, b = (12.4, 42.6, 44.0), (11.1, 45.7, 82.0)
     return tuple(a[k] + (b[k] - a[k]) * u for k in range(3))
 
 
+def lit_regions(t):
+    """Regioni accese (indice, quantita'): ognuna quando Lucia ci arriva, le ultime due tutte insieme."""
+    out = []
+    for j, name in enumerate(HOP_REG):
+        t0 = HOP0 + (j - 1) * HOP_DT + HOP_DT / 1.4 if j else 0.15
+        if t >= t0:
+            out.append((M.SAT.region_index(name), 0.42 * S.ramp(t, t0, t0 + 0.15)))
+    for name in ("Friuli", "Emilia"):
+        if t >= T_REST:
+            out.append((M.SAT.region_index(name), 0.42 * S.ramp(t, T_REST, T_REST + 0.2)))
+    return out
+
+
 def nord_map(t, i):
-    """Mappa del Nord: Lucia saltella da una citta' all'altra, le citta' visitate si accendono (stella d'oro)."""
+    """Mappa del Nord dal satellite: Lucia saltella Bergamo -> Verona -> Trento, le regioni si accendono d'oro."""
     view = map_view(t)
-    fr = M.base_map(view, t)
+    fr = M.base_map(view, t, lit=lit_regions(t))
+    if t >= 0.7:                                          # nomi delle regioni
+        for txt, name, lon, lat in REG_LABELS:
+            x, y = M.proj(view, lon, lat)
+            on = any(k == M.SAT.region_index(name) for k, _ in lit_regions(t))
+            D.text(fr, int(x), int(y), txt, D.WHITE if on else D.CREAM, font="sans", scale=1, align="center")
     k = int((t - HOP0) // HOP_DT) if t >= HOP0 else -1
     for j, n in enumerate(HOPS):
-        on = j <= k
+        on = j <= k + (1 if t >= HOP0 + (k + 1) * HOP_DT - 0.01 else 0) or j == 0
         x, y = M.city(fr, view, n, t, on=on)
         if on:
             S._star(fr, int(x), int(y) - 7, 3 if (i // 4 + j) % 2 else 2, D.GOLD)
         if t >= 0.7:
             M.label(fr, view, n, dx=6, dy=2, color=D.GOLD if on else None)
+    if t >= T_REST:                                       # stelline sulle altre citta' (senza nomi)
+        for lon, lat in ((13.24, 46.06), (10.21, 45.54), (10.02, 45.13), (9.69, 45.05), (10.33, 44.8)):
+            x, y = M.proj(view, lon, lat)
+            if S.ramp(t, T_REST, T_REST + 0.3) > 0.5:
+                S._star(fr, int(x), int(y), 2 if (i // 5) % 2 else 1, D.GOLD)
     # Lucia salta ad arco da una citta' alla successiva
-    if t >= 0.0:                                          # 12/12: Lucia c'e' gia' dal primo fotogramma
-        kk = max(0, min(len(HOPS) - 1, k))
-        u = 0.0 if t < HOP0 else min(1.0, ((t - HOP0) % HOP_DT) / HOP_DT * 1.4)
-        a = M.proj(view, *M.CITTA[HOPS[kk]])
-        b = M.proj(view, *M.CITTA[HOPS[min(kk + 1, len(HOPS) - 1)]]) if t >= HOP0 and k < len(HOPS) - 1 else a
-        if k < 0:
-            a = b = M.proj(view, *M.CITTA[HOPS[0]])
-        x = a[0] + (b[0] - a[0]) * u
-        y = a[1] + (b[1] - a[1]) * u - 22 * math.sin(math.pi * u)
-        pose = dict(braccia=("su", "su") if u < 1 and t >= HOP0 else ("fianco", "lancio"), faccia="felice")
-        S.put_sprite(fr, C.compose(C.SANTA_LUCIA, pose), x, y - 3, k=1, still=True)
-        S.sparkles(fr, t, x, y - 14, rate=6, spread=20)
-    # Babbo Natale in basso (al Centro-Sud), braccia incrociate e "?"
+    kk = max(0, min(len(HOPS) - 1, k))
+    u = 0.0 if t < HOP0 else min(1.0, ((t - HOP0) % HOP_DT) / HOP_DT * 1.4)
+    a = M.proj(view, *M.CITTA[HOPS[kk]])
+    b = M.proj(view, *M.CITTA[HOPS[min(kk + 1, len(HOPS) - 1)]]) if t >= HOP0 and k < len(HOPS) - 1 else a
+    if k < 0:
+        a = b = M.proj(view, *M.CITTA[HOPS[0]])
+    if k >= len(HOPS) - 1:
+        u = 1.0
+    x = a[0] + (b[0] - a[0]) * u
+    y = a[1] + (b[1] - a[1]) * u - 30 * math.sin(math.pi * u)
+    pose = dict(braccia=("su", "su") if u < 1 and t >= HOP0 else ("fianco", "lancio"), faccia="felice")
+    S.put_sprite(fr, C.compose(C.SANTA_LUCIA, pose), x, y - 3, k=1, still=True)
+    S.sparkles(fr, t, x, y - 14, rate=6, spread=20)
+    # Babbo Natale in basso (al Centro), braccia incrociate e "?"
     if t >= 1.2:
-        bx, by = M.proj(view, 12.2, 43.3)
+        bx, by = M.proj(view, 12.0, 43.75)
         S.put_sprite(fr, C.compose(C.BABBO_NATALE, dict(braccia="incrociate", faccia="perplessa")), bx, by, k=1.5)
         p = S.ramp(t, 1.2, 1.35)
         S.glyph(fr, "?", int(bx) + 10, int(by - 72 + 2 * math.sin(t * 6) - (1 - p) * 8), D.GOLD, scale=2)
@@ -168,12 +197,14 @@ def overlay(fr, t, i, an):
     S.put_sprite(fr, kid(t), sx, sy + 23, clip=clip, dy=droop, k=NPC_K)
     # Babbo Natale (piu' piccolo di Lucia)
     bx, by = an["babbo"][:2]
+    rx, ry = an["renna"][:2]                              # 12/12 (3): la renna sul tetto, accanto a Babbo
+    S.put_sprite(fr, C.compose_quad(C.RENNA, 0), rx, ry, k=NPC_K)
     S.put_sprite(fr, babbo(t), bx, by, k=NPC_K)
     if 0.5 <= t < T_SEEN:
         p = S.ramp(t, 0.5, 0.62)
-        S.glyph(fr, "?", int(bx) + 10, int(by - 72 + 2 * math.sin(t * 6) - (1 - p) * 8), D.GOLD, scale=2 if p >= 1 else 3)
+        S.glyph(fr, "?", int(bx) + 10, int(by - 58 + 2 * math.sin(t * 6) - (1 - p) * 8), D.GOLD, scale=2 if p >= 1 else 3)
     if T_SEEN <= t < T_SEEN + 0.7:
-        G.effect_word(fr, "!", int(bx) + 10, int(by) - 70, S.ramp(t, T_SEEN, T_SEEN + 0.7))
+        G.effect_word(fr, "!", int(bx) + 10, int(by) - 56, S.ramp(t, T_SEEN, T_SEEN + 0.7))
     # Lucia: esce dalla stanza accesa (ritagliata nella porta finche' e' dentro), stelline per tutta la scena
     if t >= T_SEEN:
         fx, fy = an["piedi"][:2]
@@ -202,9 +233,10 @@ def hook(fr, t):
         return
     u = S.ramp(t, T_HOOK - 0.25, T_HOOK)
     tmp = fr.copy()
-    for k, (line, col) in enumerate((("CHI PORTA", D.WHITE), ("I REGALI", D.WHITE), ("AL NORD?", D.GOLD))):
+    for k, (line, col) in enumerate((("CHI PORTA", D.WHITE), ("I REGALI", D.WHITE), ("AL NORD", D.GOLD),
+                                     ("ITALIA?", D.GOLD))):
         wob = int(round(1.5 * math.sin(t * 9 + k * 1.3)))
-        D.text(tmp, S.W // 2, 104 + k * 30 + wob, line, col, font="sans", scale=4, align="center")
+        D.text(tmp, S.W // 2, 96 + k * 30 + wob, line, col, font="sans", scale=4, align="center")
     m = S.BAY >= u                                        # se ne va a dither
     fr[m] = tmp[m]
 
@@ -228,7 +260,7 @@ H_ALL = S.H
 
 
 def main(out="output/santa_lucia/pezzo1_borgo.mp4"):
-    hops = [(HOP0 + j * HOP_DT + HOP_DT / 1.4, "pop") for j in range(len(HOPS))]
+    hops = [(HOP0 + j * HOP_DT + HOP_DT / 1.4, "pop") for j in range(len(HOPS) - 1)] + [(T_REST, "ping")]
     cues = [(0.0, "whoosh"), (1.2, "tick")] + hops + [(T_MAP0, "swish")] + [
         (c + OFF, n) for c, n in [(T_OPEN0, "swish"), (T_SEEN, "ping"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst"),
                                   (T_THROW, "swish"), (T_HIT, "pop"), (T_HIT + 0.35, "tick"), (T_HIT + 0.65, "tick")]]

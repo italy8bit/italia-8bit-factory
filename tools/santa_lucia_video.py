@@ -29,6 +29,68 @@ FILES = {"borgo": "pezzo1_borgo", "siracusa": "pezzo2_siracusa", "leggende": "pe
          "palermo": "pezzo5_palermo", "viaggio": "pezzo6_viaggio", "venezia": "pezzo7_venezia", "finale": "pezzo8_finale"}
 
 
+VOCE_EXT = Path("audio/voce_esterna/santa_lucia")     # 01_borgo.wav ... 10_finale.wav (vedi docs/santa_lucia/voce_esterna.md)
+
+
+def split_single(names):
+    """Un file unico (tutte.*) con le 10 frasi separate da circa 2 s di silenzio -> 01_borgo.wav ... 10_finale.wav."""
+    if not VOCE_EXT.exists() or sorted(VOCE_EXT.glob("01_*")):
+        return
+    one = sorted(VOCE_EXT.glob("tutte.*"))
+    if not one:
+        return
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(one[0]), "-ac", "1", "-ar", str(V.SR), "-f", "f32le",
+                          "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32)
+    hop = V.SR // 50                                    # finestre da 20 ms
+    env = np.array([np.abs(x[i:i + hop]).max() for i in range(0, len(x) - hop, hop)])
+    loud = env > max(0.02, env.max() * 0.04)
+    segs, start, quiet = [], None, 0
+    for k, on in enumerate(loud):
+        if on:
+            start = k if start is None else start
+            quiet = 0
+        elif start is not None:
+            quiet += 1
+            if quiet >= 50:                             # 1 s di silenzio = fine della frase
+                segs.append((start, k - quiet + 1))
+                start, quiet = None, 0
+    if start is not None:
+        segs.append((start, len(loud)))
+    assert len(segs) == len(names), f"nel file unico trovo {len(segs)} frasi invece di {len(names)}"
+    import wave
+    for k, ((a, b), n) in enumerate(zip(segs, names)):
+        clip = x[max(0, a * hop - hop):(b + 2) * hop]
+        with wave.open(str(VOCE_EXT / f"{k + 1:02d}_{n}.wav"), "wb") as w:
+            w.setnchannels(1), w.setsampwidth(2), w.setframerate(V.SR)
+            w.writeframes((np.clip(clip, -1, 1) * 32767).astype("<i2").tobytes())
+    print(f"file unico diviso in {len(segs)} frasi")
+
+
+def external_voice(total, voice):
+    """Se ci sono i file della voce esterna (uno per frase, in ordine), li usa al posto di Piper, agli stessi tempi."""
+    from tools import santa_lucia_testo as T
+    names = [b[0] for b in T.BATTUTE]
+    split_single(names)
+    files = []
+    for k, n in enumerate(names):
+        hit = sorted(VOCE_EXT.glob(f"{k + 1:02d}_*")) if VOCE_EXT.exists() else []
+        files.append(hit[0] if hit else None)
+    if not any(files):
+        return None
+    assert all(files), f"voce esterna incompleta: mancano {[n for n, f in zip(names, files) if not f]}"
+    track = np.zeros(int(total * V.SR))
+    starts = [v[0] for v in voice]
+    for k, (t, f) in enumerate(zip(starts, files)):
+        end = starts[k + 1] if k + 1 < len(starts) else total
+        clip = V.load_external(f, fit=end - t - 0.25)
+        print(f"voce esterna {f.name}: {len(clip) / V.SR:.2f} s (spazio {end - t - 0.25:.2f} s)")
+        i0 = int(t * V.SR)
+        n = min(len(clip), len(track) - i0)
+        track[i0:i0 + n] += clip[:n]
+    return track
+
+
 def main(out=DIR / "santa_lucia_60.mp4"):
     cues, voice, t0 = [], [], 0.0
     for name, dur in S.PIECES:
@@ -49,7 +111,9 @@ def main(out=DIR / "santa_lucia_60.mp4"):
                     "-an", "-c:v", "copy", str(silent)], check=True)
     # audio di tutto il video
     wav = DIR / "_audio.wav"
-    _, peak = synth.mix_safe(total, cues, wav, voice=V.track(total, voice), song=SONG.track(total))
+    ext = external_voice(total, voice)
+    _, peak = synth.mix_safe(total, cues, wav, voice=V.track(total, voice) if ext is None else ext,
+                             song=SONG.track(total))
     print(f"picco AAC: {peak:.2f} dBFS")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],

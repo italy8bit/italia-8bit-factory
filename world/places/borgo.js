@@ -53,7 +53,9 @@ export async function create(spec, { THREE, W, H }) {
     const g = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false });
     g.translate(0, 0, -w / 2); g.rotateY(Math.PI / 2); return g;
   };
+  const houses = [];
   const house = (x, w, h, i, opts = {}) => {
+    houses.push({ x, w, h });
     const g = new THREE.Group(); g.position.set(x, 0, FACADE - 4); scene.add(g);
     const wall = color(walls[i % walls.length]);
     box(w, h, 8, wall, 0, h / 2, 0, g);
@@ -208,6 +210,10 @@ export async function create(spec, { THREE, W, H }) {
     return lk[lk.length - 1][key] ?? 0;
   };
   const bx = spec.babbo ?? null;
+  // 12/12 (3): spec.babboTetto = Babbo sul colmo del tetto della casa che sta sopra bx, con la renna accanto
+  const roofY = x => { const hs = houses.find(o => Math.abs(x - o.x) <= o.w / 2); return hs ? hs.h + 2.62 : 0; };
+  const onRoof = !!spec.babboTetto && bx !== null;
+  const rx = bx !== null ? bx - (spec.rennaDx ?? 1.9) : 0;
   const vtmp = new THREE.Vector3();
   let lx = 0, la = 0, lz = 0;
   return {
@@ -221,7 +227,7 @@ export async function create(spec, { THREE, W, H }) {
       const k = Math.max(0.15, 1 - la / 6);
       lShadow.position.set(lx, 0.03, lz); lShadow.scale.set(1.5 * k, 0.75 * k, 1);
       lShadow.visible = la < 9 && lz > FACADE + 0.6;
-      bShadow.visible = bx !== null;
+      bShadow.visible = bx !== null && !onRoof;
       if (bx !== null) { bShadow.position.set(bx, 0.03, 0); bShadow.scale.set(1.6, 0.8, 1); }
       applyOrbit(camera, track(t));
       const step = Math.floor(t * 4);                                     // lucine: cambiano 4 volte al secondo
@@ -233,7 +239,8 @@ export async function create(spec, { THREE, W, H }) {
       const kw = KID_WIN, zf = FACADE + 0.02;
       const ld = LUCIA_DOOR;
       const pts = { piedi: [lx, la, lz], terra: [lx, 0, lz],
-                    door_tl: [ld.x - ld.w / 2, ld.h, FACADE], door_br: [ld.x + ld.w / 2, 0, FACADE], babbo: [bx ?? 0, 0, 0],
+                    door_tl: [ld.x - ld.w / 2, ld.h, FACADE], door_br: [ld.x + ld.w / 2, 0, FACADE], babbo: onRoof ? [bx, roofY(bx), FACADE - 4] : [bx ?? 0, 0, 0],
+                    renna: [rx, onRoof ? roofY(rx) : 0, FACADE - 4],
                     win_bl: [kw.x - kw.w / 2, kw.y0, zf], win_br: [kw.x + kw.w / 2, kw.y0, zf],
                     win_tl: [kw.x - kw.w / 2, kw.y1, zf], win_tr: [kw.x + kw.w / 2, kw.y1, zf],
                     davanzale: [kw.x, kw.y0, zf] };

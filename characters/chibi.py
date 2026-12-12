@@ -1107,6 +1107,25 @@ BUE = {"nome": "Bue", "orecchie": "corna",
        "pal": dict(a="#ae5835", A="#6e201c", e="#f4e1cd", E="#d0af90", h="#4b2c0f", H="#2a1c20",
                    b="#2a1c20", B="#120a0e", y="#f4e1cd", Y="#aba1ac")}
 
+RENNA = {"nome": "Renna", "orecchie": "palchi",          # renna di Babbo Natale (12/12): palchi, naso rosso, sonaglio
+         "pal": dict(a="#9a6236", A="#5e3418", e="#e8cfa4", E="#c09c70", h="#2a1c20", H="#120a0e",
+                     b="#2a1c20", B="#120a0e", y="#e8cfa4", Y="#a8865c", c="#d23424", C="#86141a")}
+Q_ANTLER = g("""
+y...y..y
+yy..y.y.
+.y.yy.y.
+.yyy.yy.
+..yyyy..
+...yy...
+...y....
+""")
+Q_COLLAR = g("""
+cc...
+.cc..
+..cc.
+..yy.
+""")
+
 
 def compose_quad(char: dict, step: int = 0, blanket: bool = True):
     """Quadrupede di profilo (zampe alternate con step 0/1). Restituisce (rgb, alpha) 48x40, zoccoli a riga 37."""
@@ -1121,11 +1140,15 @@ def compose_quad(char: dict, step: int = 0, blanket: bool = True):
     L += [P(Q_LEG, 13 + o, 28), P(Q_LEG, 28 - o, 28)]
     if char.get("orecchie") == "lunghe":
         L += [P(Q_EAR, 32, 1), P(Q_MANE, 30, 9, outline=False)]
+    elif char.get("orecchie") == "palchi":
+        L += [P(Q_ANTLER, 30, 2, shade=False), P(Q_ANTLER, 36, 2, shade=False), P(g("cccc\n.yy."), 29, 16)]
     else:
         L += [P(Q_HORN, 33, 5, shade=False), P([r[::-1] for r in Q_HORN], 38, 5, shade=False)]
-    if blanket and "c" in char["pal"]:
+    if blanket and "c" in char["pal"] and char.get("orecchie") != "palchi":
         L += [P(Q_BLANKET, 15, 16)]
     L += [P(g("kk\nkw"), 37, 11, outline=False, shade=False), P(g("k"), 43, 13, outline=False, shade=False)]
+    if char.get("orecchie") == "palchi":                                       # naso rosso
+        L += [P(g("cc\ncc"), 43, 10, outline=False, shade=False)]
     for part in L:
         paint(img, alpha, part, pal)
     return img, alpha

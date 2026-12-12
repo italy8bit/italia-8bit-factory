@@ -9,7 +9,7 @@ import sys
 from tools import santa_lucia_common as S
 
 SHOTS = {"siracusa": [1.2, 4.5, 6.0, 9.5, 11.5], "leggende": [1.5, 4.0, 6.2, 9.0], "sole": [0.6, 2.6, 4.8],
-         "palermo": [1.5, 3.65, 4.0, 6.5], "borgo": [4.2, 7.0], "venezia": [0.6, 1.6, 3.5], "finale": [1.6, 4.0, 4.7, 4.967]}
+         "palermo": [1.5, 3.65, 4.0, 6.5], "borgo": [0.0, 1.0, 2.0, 3.0, 4.2, 7.0], "venezia": [0.6, 1.6, 3.5], "mappa": [0.5, 2.5, 4.6], "finale": [1.6, 4.0, 4.7, 4.967]}
 
 
 def main(names=None):

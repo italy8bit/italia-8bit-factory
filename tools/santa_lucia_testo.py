@@ -117,7 +117,7 @@ BATTUTE_V5 = [
 # che correre, la voce deve capirsi). 48 s di parlato con la voce `chiara`.
 BATTUTE = [
     ('borgo',
-     'Al Nord, i regali non li porta Babbo Natale: li porta Santa Lucia. E guai a spiarla: ti butta la cenere negli occhi!',
+     'Al Nord Italia, i regali non li porta Babbo Natale: li porta Santa Lucia. E guai a spiarla: ti butta la cenere negli occhi!',
      'Regali? Li porta *Santa Lucia* | Se la spii: *cenere negli occhi*!'),
     ('siracusa',
      "Chi era? Una ragazza di Siracusa, vissuta nell'anno trecentoquattro. Il suo nome viene da lux: luce.",

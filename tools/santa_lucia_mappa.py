@@ -20,6 +20,7 @@ from characters import chibi as C
 from engine.gfx import components as G
 from engine.gfx import draw as D
 from tools import santa_lucia_common as S
+from tools import santa_lucia_sat as SAT
 from tools import santa_lucia_testo as T
 
 W, H = S.W, S.H
@@ -99,6 +100,22 @@ ALPI = [D.hx("#fff6ec"), D.hx("#a89ca8")]
 
 
 def proj(view, lon, lat):
+    """12/12 (3): mappa dal satellite (Mercatore), la stessa del video Made in Italy."""
+    return SAT.proj(view, lon, lat)
+
+
+def base_map(view, t=0.0, lit=()):
+    """Mappa dal satellite (rilievo SRTM/NASA, confini ISTAT delle regioni), con luccichii che scorrono sul mare."""
+    fr, R = SAT.sat_map(view, lit=lit)
+    fr = fr.copy()
+    yy, xx = np.mgrid[0:H, 0:W]
+    sea = (R == 0) & (fr[..., 2] > fr[..., 1]) & (fr[..., 2] > 110)
+    wave = sea & (((xx + int(t * 8)) // 3 + yy // 7 * 5) % 23 == 0) & (yy % 7 == 0)
+    fr[wave] = D.hx("#bce8f4")
+    return fr
+
+
+def proj_old(view, lon, lat):
     """view = (lon0, lat0, pixel per grado di latitudine): equirettangolare con cos(lat) per la longitudine."""
     lon0, lat0, k = view
     return W / 2 + (lon - lon0) * k * math.cos(math.radians(lat0)), H * 0.46 - (lat - lat0) * k
@@ -108,8 +125,8 @@ _r = np.random.default_rng(5)
 SPECK = np.kron(_r.random((H // 2 + 1, W // 2 + 1)) > 0.82, np.ones((2, 2), bool))[:H, :W]   # macchioline a 2 px
 
 
-def base_map(view, t=0.0):
-    """Mare a dither con onde che scorrono, terre a due toni (dither), coste a contorno scuro, Alpi a triangolini."""
+def base_map_old(view, t=0.0):
+    """VECCHIA mappa disegnata a mano (non piu' usata). Mare a dither con onde che scorrono, terre a due toni (dither), coste a contorno scuro, Alpi a triangolini."""
     img = Image.new("L", (W, H), 0)
     dr = ImageDraw.Draw(img)
     for poly, v in ((EUROPA, 1), (AFRICA, 1), (ITALIA, 2), (SICILIA, 2), (SARDEGNA, 2), (CORSICA, 1), (ELBA, 2)):
@@ -214,7 +231,7 @@ def ship(fr, x, y, dirx, t):
 # ------------------------------------------------------------------ pezzo 6: il viaggio (Siracusa -> Venezia)
 DUR = 5.0
 T_OPEN, T_SAIL0, T_SAIL1 = 0.35, 0.7, 4.0
-VIEW = (13.6, 41.6, 44.0)
+VIEW = (13.4, 42.2, 38.0)            # 12/12 (3): mappa dal satellite (Mercatore): Venezia sotto il banner
 VOICE = [(0.3, T.battuta("viaggio")[1], None, T.STILE)]
 CARDS = [c.strip() for c in T.battuta("viaggio")[2].split("|")]
 
