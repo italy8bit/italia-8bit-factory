@@ -241,9 +241,11 @@ def tape_stop(buf: np.ndarray, t: float, dur: float = 0.6) -> None:
 # Mix finale
 # ---------------------------------------------------------------------------
 
-def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.2, voice=None, song=None) -> np.ndarray:
+def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.2, voice=None, song=None,
+        fx_gain: float = 1.0) -> np.ndarray:
     """cues: lista di (tempo, tipo). voice: traccia mono opzionale (voce narrante): la musica si abbassa
-    sotto la voce (ducking) e la voce sta circa 8 dB sopra. Restituisce stereo float -1..1."""
+    sotto la voce (ducking) e la voce sta circa 8 dB sopra. fx_gain = volume degli effetti (1 = come prima; sotto 1
+    gli effetti stanno sotto la musica). Restituisce stereo float -1..1."""
     mus = music(duration) if song is None else np.array(song[:int(duration * SR)], dtype=float)   # song: brano proprio
     slow_spans = []
     for t, kind in cues:
@@ -254,7 +256,7 @@ def mix(duration: float, cues: list, rms_db: float = -15.0, peak_db: float = -3.
     fx = np.zeros_like(mus)
     for i, (t, kind) in enumerate(cues):
         for name, dt in CUE_SOUNDS.get(kind, []):
-            add(fx, sfx(name, i), t + dt, 0.9, 0.15 * math.sin(i))
+            add(fx, sfx(name, i), t + dt, 0.9 * fx_gain, 0.15 * math.sin(i))
     out = mus * 0.85 + fx
     if voice is not None:
         v = np.zeros(out.shape[0])
@@ -313,11 +315,11 @@ def aac_peak(wav: Path) -> float:
 
 
 def mix_safe(duration: float, cues: list, path: Path, rms_db: float = -15.0, target_peak: float = -1.5, voice=None,
-             song=None):
+             song=None, fx_gain: float = 1.0):
     """Mix + verifica del picco dopo l'AAC; se serve, abbassa il limitatore e rifà (max 4 volte)."""
     peak_db = -3.2
     for _ in range(4):
-        data = mix(duration, cues, rms_db, peak_db, voice, song)
+        data = mix(duration, cues, rms_db, peak_db, voice, song, fx_gain)
         write_wav(path, data)
         p = aac_peak(path)
         if p <= target_peak:

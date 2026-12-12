@@ -236,7 +236,7 @@ def hook(fr, t):
     for k, (line, col) in enumerate((("CHI PORTA", D.WHITE), ("I REGALI", D.WHITE), ("AL NORD", D.GOLD),
                                      ("ITALIA?", D.GOLD))):
         wob = int(round(1.5 * math.sin(t * 9 + k * 1.3)))
-        D.text(tmp, S.W // 2, 96 + k * 30 + wob, line, col, font="sans", scale=4, align="center")
+        D.text(tmp, S.W // 2, 120 + k * 30 + wob, line, col, font="sans", scale=4, align="center")
     m = S.BAY >= u                                        # se ne va a dither
     fr[m] = tmp[m]
 
@@ -249,7 +249,7 @@ def overlay8(fr, t, i, an):
         m = S.BAY >= S.ramp(t, T_MAP0, T_MAP1)
         fr[m] = nord_map(t, i)[m]
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("borgo", t), "2026")
-    G.banner(fr, "NORD ITALIA|*NOTTE DEL 12 DICEMBRE*", 40, S.ramp(t, 0.0, 0.35))
+    S.banner(fr, "NORD ITALIA|*NOTTE DEL 12 DICEMBRE*", 40, S.ramp(t, 0.0, 0.35))
     S.card(fr, CARDS[0], S.ramp(t, T_HOOK, T_HOOK + 0.2) * (1 - S.ramp(t, 5.2, 5.35)))
     S.card(fr, CARDS[1], S.ramp(t, 5.37, 5.55))
     G.signature(fr)

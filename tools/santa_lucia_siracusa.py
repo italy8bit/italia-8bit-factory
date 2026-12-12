@@ -144,7 +144,7 @@ def overlay(fr, t, i, an):
                 S.coin(fr, hx + (tx - hx) * u, hy + (ty - hy) * u - 40 * math.sin(math.pi * u))
     # grafica
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("siracusa", t), counter(t))
-    G.banner(fr, "SIRACUSA|*ANNO 304*", 40, S.ramp(t, T_REW, T_REW + 0.35))
+    S.banner(fr, "SIRACUSA|*ANNO 304*", 40, S.ramp(t, T_REW, T_REW + 0.35))
     S.card(fr, CARDS[0], S.ramp(t, 1.0, 1.2) * (1 - S.ramp(t, 5.0, 5.15)))
     S.card(fr, CARDS[1], S.ramp(t, 5.15, 5.3) * (1 - S.ramp(t, T_BACK0, T_BACK0 + 0.15)))
     S.card(fr, CARDS[2], S.ramp(t, 8.1, 8.25) * (1 - S.ramp(t, 10.4, 10.55)))

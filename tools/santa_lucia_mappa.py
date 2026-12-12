@@ -282,7 +282,7 @@ def overlay(fr, t, i, an):
     # grafica
     year = 304 + int((1204 - 304) * S.ease_out(S.ramp(t, 0.2, 1.2)))
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("viaggio", t), f"{year:4d}")
-    G.banner(fr, "IL VIAGGIO|*SIRACUSA - VENEZIA*", 40, S.ramp(t, 0.3, 0.6))
+    S.banner(fr, "IL VIAGGIO|*SIRACUSA - VENEZIA*", 40, S.ramp(t, 0.3, 0.6))
     S.card(fr, CARDS[0], S.ramp(t, 0.4, 0.55) * (1 - S.ramp(t, 2.3, 2.45)))
     S.card(fr, CARDS[1], S.ramp(t, 2.45, 2.6))
     G.signature(fr)

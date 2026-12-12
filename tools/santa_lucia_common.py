@@ -49,7 +49,7 @@ def scale_sprite(img, k):
 
 # MONTAGGIO del video da 60 s (testo v6): pezzo -> durata. L'inizio di ogni pezzo nel video intero viene da qui.
 PIECES = [("venezia", 4.5), ("borgo", 8.0), ("siracusa", 13.3), ("leggende", 10.7), ("sole", 5.5),
-          ("palermo", 8.0), ("viaggio", 5.0), ("finale", 5.0)]       # 12/12 sera: Venezia all'inizio
+          ("palermo", 8.0), ("viaggio", 5.0), ("finale", 14.4)]       # 12/12 sera: Venezia all'inizio
 TOTAL = sum(d for _, d in PIECES)
 
 
@@ -120,22 +120,9 @@ CARD_STYLES.update({                                        # 12/12 sera: varian
 CARD_STYLE = ["5B_neve"]                                  # scelto il 12/12 sera
 
 
-def card(f, s, vis, y=522, style=None):
-    """Cartello di testo (fino a 3 righe a 2x). vis 0..1: comparsa/uscita a dither Bayer."""
-    if vis <= 0:
-        return
-    st = CARD_STYLES[style or CARD_STYLE[0]]
+def _box(layer, x0, y, bw, bh, st):
+    """Riquadro del cartello (ombra, contorno, bordo, fondo) nello stile st."""
     hx_ = D.hx
-    layer = f.copy()
-    toks = D.tokens(s)
-    pad = st.get("pad", 0)                                  # riquadro piu' grande (margine in piu')
-    lines = D.wrap_tokens(toks, W - 40 - 2 * pad, "sans", 2)
-    lh = 20 + st.get("lh", 0)
-    bw = max(D.line_width(l, "sans", 2) for l in lines) + 16 + 2 * pad
-    bh = len(lines) * lh + 8 + 2 * pad
-    y = y - pad - (len(lines) - 1) * st.get("lh", 0)        # resta appoggiato in basso come prima
-    x0 = (W - bw) // 2
-    ty = y + 6 + pad
     D.rect(layer, x0 + 2, y + 3, x0 + bw + 2, y + bh + 3, hx_(st["shadow"]))
     D.rect(layer, x0 - 1, y - 1, x0 + bw + 1, y + bh + 1, D.INK)
     bd = st.get("border")
@@ -160,25 +147,11 @@ def card(f, s, vis, y=522, style=None):
     else:
         D.rect(layer, x0, y, x0 + bw, y + bh, hx_(st["box"]))
         D.rect(layer, x0 + 1, y + 1, x0 + bw - 1, y + 2, hx_(st["rim"]))
-    outline = hx_(st["outline"]) if st.get("outline") else D.INK
-    key = st["key"]
-    kn = 0
-    for i, ln in enumerate(lines):
-        lw = D.line_width(ln, "sans", 2)
-        if isinstance(key, list):                           # parole chiave a colori alterni (rosso, verde, oro)
-            cx = W // 2 - lw // 2
-            space = D.F.measure(" ", "sans", 2) + 2
-            for wd in ln:
-                for seg, k in wd:
-                    col = hx_(key[kn % len(key)]) if k else hx_(st["txt"])
-                    D.text(layer, cx, ty + i * lh, seg, col, "sans", 2, outline, False)
-                    cx += D.F.measure(seg, "sans", 2) + 2
-                if any(k for _, k in wd):
-                    kn += 1
-                cx += space - 2
-        else:
-            D.rich_line(layer, W // 2 - lw // 2, ty + i * lh, ln, hx_(st["txt"]), hx_(key), "sans", 2,
-                        outline=outline, shadow=False)
+
+
+def _deco(layer, x0, y, bw, bh, st):
+    """Decorazioni natalizie del riquadro: neve, agrifoglio, fiocchi, lucine."""
+    hx_ = D.hx
     if st.get("snow") == "frame":                           # cumuli di neve sotto, agli angoli in basso
         for xx in range(x0 - 3, x0 + bw + 3):
             h = 2 + int(1.5 * (1 + math.sin(xx * 0.31 + 1) * math.sin(xx * 0.13)))
@@ -248,6 +221,75 @@ def card(f, s, vis, y=522, style=None):
             if on and b:                                    # alone di luce attorno
                 for gx, gy in ((xx - 4 - b, yy + 3), (xx + 5 + b, yy + 3), (xx, yy + 9 + 2 * b)):
                     D.rect(layer, gx, gy, gx + 1, gy + 1, hx_(cols[k % 5]))
+
+
+BANNER_STYLE = dict(pad=6, snow=True, snow_h=5, lights="bottom", bulb=1, step=14)   # titoli in alto (12/12, Giulio)
+
+
+def banner(f, text, y=40, p=1.0, out=0.0, style=None):
+    """TITOLO in alto nello stesso stile dei sottotitoli (blu, bordo d'oro, neve, lucine) ma piu' importante:
+    riquadro piu' largo, prima riga GRANDE (sans 3x, bianca), seconda riga in serif oro. Entra dall'alto con
+    un rimbalzo (p 0..1), esce risalendo (out 0..1). Righe separate da '|', parole chiave tra *asterischi*."""
+    if p <= 0:
+        return
+    st = dict(CARD_STYLES[style or CARD_STYLE[0]], **BANNER_STYLE)
+    hx_ = D.hx
+    parts = text.split("|")
+    big, small = D.tokens(parts[0].replace("*", "")), D.tokens(parts[1]) if len(parts) > 1 else None
+    pad = st["pad"]
+    w1 = D.line_width(big, "sans", 3)
+    w2 = D.line_width(small, "serif") if small else 0
+    bw = min(W - 20, max(w1, w2, 200) + 28 + 2 * pad)
+    bh = 21 + (18 if small else 0) + 8 + 2 * pad
+    x0 = (W - bw) // 2
+    off = int(round((1 - D.ease_out_back(p)) * -(bh + y + 12) + D.ease_out(out) * -(bh + y + 12)))
+    yy = y + off
+    _box(f, x0, yy, bw, bh, st)
+    ty = yy + 4 + pad
+    D.rich_line(f, W // 2, ty, big, hx_(st["txt"]), hx_(st["txt"]), "sans", 3, align="center", shadow=False)
+    if small:
+        D.rich_line(f, W // 2, ty + 25, small, hx_("#ffd23c"), hx_("#ffd23c"), "serif", align="center",
+                    shadow=False)
+    _deco(f, x0, yy, bw, bh, st)
+
+
+def card(f, s, vis, y=522, style=None):
+    """Cartello di testo (fino a 3 righe a 2x). vis 0..1: comparsa/uscita a dither Bayer."""
+    if vis <= 0:
+        return
+    st = CARD_STYLES[style or CARD_STYLE[0]]
+    hx_ = D.hx
+    layer = f.copy()
+    toks = D.tokens(s)
+    pad = st.get("pad", 0)                                  # riquadro piu' grande (margine in piu')
+    lines = D.wrap_tokens(toks, W - 40 - 2 * pad, "sans", 2)
+    lh = 20 + st.get("lh", 0)
+    bw = max(D.line_width(l, "sans", 2) for l in lines) + 16 + 2 * pad
+    bh = len(lines) * lh + 8 + 2 * pad
+    y = y - pad - (len(lines) - 1) * st.get("lh", 0)        # resta appoggiato in basso come prima
+    x0 = (W - bw) // 2
+    ty = y + 6 + pad
+    _box(layer, x0, y, bw, bh, st)
+    outline = hx_(st["outline"]) if st.get("outline") else D.INK
+    key = st["key"]
+    kn = 0
+    for i, ln in enumerate(lines):
+        lw = D.line_width(ln, "sans", 2)
+        if isinstance(key, list):                           # parole chiave a colori alterni (rosso, verde, oro)
+            cx = W // 2 - lw // 2
+            space = D.F.measure(" ", "sans", 2) + 2
+            for wd in ln:
+                for seg, k in wd:
+                    col = hx_(key[kn % len(key)]) if k else hx_(st["txt"])
+                    D.text(layer, cx, ty + i * lh, seg, col, "sans", 2, outline, False)
+                    cx += D.F.measure(seg, "sans", 2) + 2
+                if any(k for _, k in wd):
+                    kn += 1
+                cx += space - 2
+        else:
+            D.rich_line(layer, W // 2 - lw // 2, ty + i * lh, ln, hx_(st["txt"]), hx_(key), "sans", 2,
+                        outline=outline, shadow=False)
+    _deco(layer, x0, y, bw, bh, st)
     m = BAY < vis
     f[m] = layer[m]
 

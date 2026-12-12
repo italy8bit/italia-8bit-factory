@@ -85,7 +85,7 @@ def hook(fr, t):
     for k, (line, col) in enumerate((("PERCHÉ SI", D.WHITE), ("CHIAMA", D.WHITE), ("SANTA", D.GOLD),
                                      ("LUCIA?", D.GOLD))):
         wob = int(round(1.5 * math.sin(t * 9 + k * 1.3)))
-        D.text(tmp, S.W // 2, 96 + k * 30 + wob, line, col, font="sans", scale=4, align="center")
+        D.text(tmp, S.W // 2, 120 + k * 30 + wob, line, col, font="sans", scale=4, align="center")
     m = S.BAY >= u
     fr[m] = tmp[m]
 
@@ -99,7 +99,7 @@ def overlay(fr, t, i, an):
     S.put_sprite(fr, lucia_sprite(t, i), fx, fy)
     S.sparkles(fr, t, fx, fy - 40, rate=9 if t >= T_SW1 else 5)
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("venezia", t), year(t))
-    G.banner(fr, "VENEZIA|*STAZIONE SANTA LUCIA*", 40, 1.0)
+    S.banner(fr, "VENEZIA|*STAZIONE SANTA LUCIA*", 40, 1.0)
     S.card(fr, CARD, S.ramp(t, T_HOOK - 0.1, T_HOOK + 0.1))
     G.signature(fr)
     hook(fr, t)

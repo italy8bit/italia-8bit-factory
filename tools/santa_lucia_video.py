@@ -29,6 +29,7 @@ FILES = {"borgo": "pezzo1_borgo", "siracusa": "pezzo2_siracusa", "leggende": "pe
          "palermo": "pezzo5_palermo", "viaggio": "pezzo6_viaggio", "venezia": "pezzo7_venezia", "finale": "pezzo8_finale"}
 
 
+FX_GAIN = 0.4
 VOCE_EXT = Path("audio/voce_esterna/santa_lucia")     # 01_borgo.wav ... 10_finale.wav (vedi docs/santa_lucia/voce_esterna.md)
 
 
@@ -129,8 +130,9 @@ def main(out=DIR / "santa_lucia_60.mp4"):
     # audio di tutto il video
     wav = DIR / "_audio.wav"
     ext = external_voice(total, voice)
+    # gerarchia dei suoni (Giulio, 12/12): 1 voce, 2 musica, 3 effetti (effetti a -8 dB, sotto la musica)
     _, peak = synth.mix_safe(total, cues, wav, voice=V.track(total, voice) if ext is None else ext,
-                             song=SONG.track(total))
+                             song=SONG.track(total), fx_gain=FX_GAIN)
     print(f"picco AAC: {peak:.2f} dBFS")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],
@@ -163,6 +165,26 @@ def main(out=DIR / "santa_lucia_60.mp4"):
             print(line.split("]")[-1].strip())
 
 
+def anteprima(name):
+    """Anteprima di UN pezzo con la voce vera (esterna), la musica nel suo punto e gli effetti piu' bassi:
+    output/santa_lucia/anteprima_<pezzo>.mp4 (per far vedere una modifica senza rifare tutto il video)."""
+    side = json.loads((DIR / f"{FILES[name]}_audio.json").read_text())
+    dur = side["dur"]
+    t0 = S.start(name)
+    song = SONG.track(S.TOTAL)[int(t0 * V.SR):int((t0 + dur) * V.SR)]
+    voice = [tuple(v) for v in side["voice"]]
+    ext = external_voice(dur, voice)
+    wav = DIR / "_anteprima.wav"
+    synth.mix_safe(dur, [tuple(c) for c in side["cues"]], wav, voice=ext, song=song, fx_gain=FX_GAIN)
+    out = DIR / f"anteprima_{name}.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(DIR / (FILES[name] + ".mp4")), "-i", str(wav),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                    "-movflags", "+faststart", str(out)], check=True)
+    wav.unlink(missing_ok=True)
+    print(probe(str(out)))
+    return out
+
+
 def social(src=DIR / "santa_lucia_60.mp4", out=DIR / "SANTA_LUCIA_SOCIAL.mp4"):
     """Versione da caricare su Instagram Reels, YouTube Shorts e TikTok: 1080x1920 (9:16), 30 fps, 60,0 s,
     H.264 High 4.2 yuv420p (BT.709), AAC 48 kHz stereo 256k, +faststart, file piu' leggero (crf 18)."""
@@ -180,5 +202,9 @@ def social(src=DIR / "santa_lucia_60.mp4", out=DIR / "SANTA_LUCIA_SOCIAL.mp4"):
 
 
 if __name__ == "__main__":
-    main()
-    social()
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "anteprima":
+        anteprima(sys.argv[2])
+    else:
+        main()
+        social()

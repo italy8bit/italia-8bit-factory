@@ -238,7 +238,7 @@ def overlay(fr, t, i, an):
         S.puff(fr, t, T_POP - 0.05, lx, ly - 30, n=18, seed=3, spread=34, dur=0.45)
     # grafica
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("leggende", t), " 304")
-    G.banner(fr, "SIRACUSA|*LA LEGGENDA*", 40, S.ramp(t, 0.3, 0.6))
+    S.banner(fr, "SIRACUSA|*LA LEGGENDA*", 40, S.ramp(t, 0.3, 0.6))
     S.card(fr, CARDS[0], S.ramp(t, 0.5, 0.7) * (1 - S.ramp(t, 2.3, 2.45)))        # 12/12: 3 cartelli per la leggenda
     S.card(fr, CARDS[1], S.ramp(t, 2.45, 2.6) * (1 - S.ramp(t, 4.7, 4.85)))
     S.card(fr, CARDS[2], S.ramp(t, 4.85, 5.0) * (1 - S.ramp(t, 6.55, 6.7)))

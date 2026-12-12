@@ -77,7 +77,7 @@ def overlay(fr, t, i, an):
     S.put_sprite(fr, lucia_sprite(t, i), fx, fy)
     S.sparkles(fr, t, fx, fy - 40, rate=9 if t >= T_SW1 else 5)
     G.hud(fr, "SANTA LUCIA", D.GOLD, 0.6 + 0.1 * t / DUR, year(t))
-    G.banner(fr, "VENEZIA|*SANTA LUCIA FS*", 40, 1.0)
+    S.banner(fr, "VENEZIA|*SANTA LUCIA FS*", 40, 1.0)
     S.card(fr, CARD9, S.ramp(t, 0.0, 0.2) * (1 - S.ramp(t, T_SW0, T_SW0 + 0.2)))
     S.card(fr, CARD10, S.ramp(t, T_SW1 - 0.05, T_SW1 + 0.15))
     G.signature(fr)

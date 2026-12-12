@@ -143,9 +143,13 @@ BATTUTE = [
     ('venezia',
      'Sai perché la stazione di Venezia si chiama Santa Lucia? Te lo racconto!',
      'Perché si chiama *Santa Lucia*?'),
-    ('finale',
-     "Lascia carote e fieno per l'asinello, e vai a letto: passa solo se dormi!",
-     "*Carote* e *fieno* per l'asinello | e tutti *a letto*!"),
+    ('finale',                                   # 12/12 sera, testo di Giulio
+     "La notte del dodici dicembre, porta regali ai bambini che si sono comportati bene. "
+     "Ricordati di lasciare carote e fieno per l'asinello, e vai a letto presto!",
+     "Regali ai bambini *buoni* | *Carote* e *fieno* per l'asinello | e tutti *a letto presto*!"),
+    ('cta',                                      # chiusura: Lucia guarda in camera
+     "E te? Hai fatto il bravo quest'anno?",
+     "E te, hai fatto il *bravo* quest'anno?"),
 ]
 
 

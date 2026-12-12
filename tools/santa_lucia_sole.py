@@ -159,7 +159,7 @@ def overlay(fr, t, i, an):
         S.puff(fr, t, T_PLOP, ox, oy - 2, n=16, seed=12, spread=30, dur=0.55, cols=("#fff6ec", "#7cc8e0"), up=0.9)
     # grafica
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("sole", t), "1312")
-    G.banner(fr, "SICILIA|*IL TRAMONTO*", 40, S.ramp(t, 0.2, 0.5))
+    S.banner(fr, "SICILIA|*IL TRAMONTO*", 40, S.ramp(t, 0.2, 0.5))
     S.card(fr, CARDS[0], S.ramp(t, 0.35, 0.5) * (1 - S.ramp(t, 2.6, 2.75)))
     S.card(fr, CARDS[1], S.ramp(t, 2.75, 2.9))
     G.signature(fr)

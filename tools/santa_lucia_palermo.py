@@ -154,7 +154,7 @@ def overlay(fr, t, i, an):
     gulls(fr, t)
     # grafica
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("palermo", t), "1646")
-    G.banner(fr, "PALERMO|*ANNO 1646*", 40, S.ramp(t, 0.3, 0.6))
+    S.banner(fr, "PALERMO|*ANNO 1646*", 40, S.ramp(t, 0.3, 0.6))
     S.card(fr, CARDS[0], S.ramp(t, 0.55, 0.7) * (1 - S.ramp(t, 2.85, 3.0)))
     S.card(fr, CARDS[1], S.ramp(t, 3.0, 3.15) * (1 - S.ramp(t, 4.65, 4.8)))
     S.card(fr, CARDS[2], S.ramp(t, 4.8, 4.95))

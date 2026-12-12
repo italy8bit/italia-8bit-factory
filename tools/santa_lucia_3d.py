@@ -57,7 +57,7 @@ def card(f, s, y=522):
 def graphics(f, place, year, progress, text):
     G.W, G.H = W, H                       # i componenti leggono la larghezza dello schermo da qui
     G.hud(f, "SANTA LUCIA", D.GOLD, progress, year)
-    G.banner(f, place, 40, 1.0)
+    S.banner(f, place, 40, 1.0)
     card(f, text)
     G.signature(f)
     G.W, G.H = 270, 480

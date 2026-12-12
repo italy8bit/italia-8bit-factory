@@ -20,8 +20,8 @@ REF = OUT / "_riferimento.wav"
 PARAMS = dict(exaggeration=0.75, cfg_weight=0.35, temperature=0.8)     # "B vivace", scelta il 12/12
 SEEDS = [7, 11, 23, 42, 77]
 MAXLEN = {"borgo": 8.2, "siracusa": 7.0, "poveri": 5.4, "leggende": 6.0, "occhi": 4.0, "sole": 5.4,
-          "cuccia": 7.5, "viaggio": 4.9, "venezia": 4.3, "finale": 4.4}
-NUM = {"trecentoquattro": "304", "tredici": "13", "mille": "1000"}
+          "cuccia": 7.5, "viaggio": 4.9, "venezia": 4.3, "finale": 11.0, "cta": 3.5}
+NUM = {"trecentoquattro": "304", "tredici": "13", "mille": "1000", "dodici": "12"}
 
 
 def words(s):

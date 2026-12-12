@@ -231,7 +231,7 @@ def card(f, s, y=308):
 
 def graphics(f, place, year, progress, text):
     G.hud(f, "SANTA LUCIA", D.GOLD, progress, year)
-    G.banner(f, place, 32, 1.0)
+    S.banner(f, place, 32, 1.0)
     card(f, text)
     G.signature(f)
 
