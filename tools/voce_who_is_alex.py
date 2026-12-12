@@ -22,31 +22,32 @@ ROOT = Path(__file__).resolve().parents[1]
 MOD = Path("/home/user/voci")
 SR = 24000
 GAP = 0.04                       # pausa minima tra due pezzi (s)
-DUR = 30.0
+DUR = 28.0                       # 14 battute a 120 BPM (Giulio, 13/12: va bene anche meno di 30 s)
 
 # (istante di partenza in s, fine massima in s, testo detto, lingua) - lingua "it" = pronuncia italiana vera
-PEZZI = [
-    (3.00, 3.50, "So...", "en"),
-    (3.55, 5.00, "who the fuck am I?", "en"),
-    (5.25, 7.20, "My name is Alex Donghi, and...", "en"),
-    (7.30, 8.50, "mamma mia...", "it"),
-    (8.60, 9.10, "yes...", "en"),
-    (9.15, 10.40, "I'm from Italy!", "en"),
-    (10.75, 12.10, "Of course I love food.", "en"),
-    (12.15, 13.45, "I love football.", "en"),
-    (13.75, 14.30, "And...", "en"),
-    (14.35, 15.30, "my mum...", "en"),
-    (15.40, 17.40, "the best girl in the world!", "en"),
-    (17.60, 20.45, "I'm here to teach you everything about Italy.", "en"),
-    (20.50, 21.15, "Food.", "en"),
-    (21.15, 21.80, "History.", "en"),
-    (21.80, 22.45, "Culture.", "en"),
-    (22.45, 23.25, "Statistics.", "en"),
-    (23.30, 24.60, "So unless you're French,", "en"),
-    (24.65, 26.00, "or you put pineapple on pizza...", "en"),
-    (26.05, 27.15, "hit that follow button.", "en"),
-    (27.30, 28.80, "Capisci?", "it"),
+PEZZI = [                        # 13/12 (Giulio): video da 28 s; "Sooo..." appena la camera atterra (0,5 s),
+    (0.50, 1.70, "So...", "en", 0.62),          # detto lento (velocità 0,65: è la sua "o" lunga, non un'accelerata),
+    (None, 3.00, "who the fuck am I?", "en"),   # poi 0,3 s di pausa (None = subito dopo la pausa) e la battuta
+    (3.25, 5.20, "My name is Alex Donghi, and...", "en"),
+    (5.30, 6.50, "mamma mia...", "it"),
+    (6.60, 7.10, "yes...", "en"),
+    (7.15, 8.40, "I'm from Italy!", "en"),
+    (8.75, 10.10, "Of course I love food.", "en"),
+    (10.15, 11.45, "I love football.", "en"),
+    (11.75, 12.30, "And...", "en"),
+    (12.35, 13.30, "my mum...", "en"),
+    (13.40, 15.40, "the best girl in the world!", "en"),
+    (15.60, 18.45, "I'm here to teach you everything about Italy.", "en"),
+    (18.50, 19.15, "Food.", "en"),
+    (19.15, 19.80, "History.", "en"),
+    (19.80, 20.45, "Culture.", "en"),
+    (20.45, 21.25, "Statistics.", "en"),
+    (21.30, 22.60, "So unless you're French,", "en"),
+    (22.65, 24.00, "or you put pineapple on pizza...", "en"),
+    (24.05, 25.15, "hit that follow button.", "en"),
+    (25.30, 26.80, "Capisci?", "it"),
 ]
+PAUSA_SO = 0.30                  # dopo "Sooo..." (Giulio, 13/12)
 # voce -> (velocità, come si scrive "Donghi" perché lo dica all'italiana)
 VOCI = {"im_nicola": (1.0, "Donghi"), "am_puck": (1.05, "Dong-ghee"), "am_michael": (1.05, "Dong-ghee")}
 
@@ -66,16 +67,18 @@ def genera(voce):
     vel, donghi = VOCI[voce]
     out = np.zeros(int(DUR * SR), np.float32)
     info, fine = [], 0.0
-    for t0, t1, testo, lang in PEZZI:
+    for t0, t1, testo, lang, *vv in PEZZI:
+        lento = vv[0] if vv else 1.0
         detto = testo.replace("Donghi", donghi)
         if lang == "it":
             s, _ = K.create(detto, voice="im_nicola" if voce == "im_nicola" else voce, speed=vel * 0.95, lang="it")
         else:
-            s, _ = K.create(detto, voice=voce, speed=vel, lang="en-us")
+            s, _ = K.create(detto, voice=voce, speed=vel * lento, lang="en-us")
         s = pulisci(np.asarray(s, np.float32))
         if testo == "Capisci?":
             s *= 0.75                                    # "Capisci?" basso
-        start = max(t0, fine + GAP)
+        start = fine + PAUSA_SO if t0 is None else max(t0, fine + GAP)
+        t0 = start if t0 is None else t0
         d = len(s) / SR
         sfora = start + d - t1
         info.append({"testo": testo, "inizio": round(start, 3), "fine": round(start + d, 3), "finestra": [t0, t1],

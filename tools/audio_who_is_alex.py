@@ -1,8 +1,8 @@
-"""AUDIO di "Who is Alex Donghi?" (30 s): voce di Alex + musica chiptune + effetti + mare. PROVA 12/12/2026.
+"""AUDIO di "Who is Alex Donghi?" (28 s): voce di Alex + musica chiptune + effetti + mare. PROVA 12/12/2026.
 
 Gerarchia fissa (Bibbia 5.5): VOCE > MUSICA > EFFETTI, misurata sulle tracce separate come in Made in Italy:
 musica circa 17 dB sotto la voce mentre parla (9 dB senza voce), effetti ancora più sotto. Il mare sta con gli effetti,
-solo in spiaggia (0-5 s e 23-30 s), e a 0 e 30 s ha lo stesso livello (loop). -14 LUFS, picco <= -1,8 dBTP dopo l'AAC.
+solo in spiaggia (0-3 s e 21-28 s), e all'inizio e alla fine ha lo stesso livello (loop). -14 LUFS, picco <= -1,8 dBTP dopo l'AAC.
 
 Uso: python3 -m tools.audio_who_is_alex [voce]  -> output/who_is_alex/audio_prova.wav e .m4a
 (la voce va generata prima: tools/voce_who_is_alex.py <voce> -> audio/voice/who_is_alex/<voce>.wav + pezzi.json)
@@ -21,7 +21,7 @@ from engine.audio import synth as S
 from tools.video_made_in_italy import limita, misura
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DUR = 30.0
+DUR = 28.0
 LIV = {"musica": -9.0, "musica_sotto": -18.5, "effetti": -14.0, "effetti_sotto_voce": -6.0, "mare": -19.0}
 
 
@@ -56,9 +56,9 @@ def audio(path, voce_nome="am_michael"):
     attivo = np.abs(fx).max(1) > 1e-3
     fxd = S.duck_env(DUR, spans, 10 ** (LIV["effetti_sotto_voce"] / 20), 0.05)[:, None]
     fx = fx * (10 ** (LIV["effetti"] / 20) * rv / rms(fx, attivo)) * fxd
-    # mare: solo in spiaggia (0-5 s e 23-30 s, dissolvenze di 0,4 s), sotto la voce come gli effetti
+    # mare: solo in spiaggia (0-3 s e 21-28 s, dissolvenze di 0,3 s), sotto la voce come gli effetti
     t = np.arange(len(voce)) / sr
-    spiaggia = np.clip(np.minimum((5.0 - t) / 0.4, 1), 0, 1) + np.clip((t - 23.0) / 0.4, 0, 1)
+    spiaggia = np.clip(np.minimum((3.15 - t) / 0.3, 1), 0, 1) + np.clip((t - 20.85) / 0.3, 0, 1)
     m = SONG.mare(DUR)
     m = m * (10 ** (LIV["mare"] / 20) * rv / rms(m, np.ones(len(m), bool))) * np.clip(spiaggia, 0, 1)[:, None] * fxd
     for nome, x in (("voce", voce), ("musica", mus), ("effetti", fx), ("mare", m)):

@@ -1,4 +1,26 @@
-# Storyboard: Who is Alex Donghi? (IN REVISIONE, 12/12/2026)
+# Storyboard: Who is Alex Donghi? (IN REVISIONE, 13/12/2026)
+
+## Decisioni di Giulio (13/12/2026), dopo il proof della scena 1
+- Niente tempi morti all'inizio: **zoom veloce 0-0,5 s** (a chiavi), Alex dice **"Sooo..."** appena la camera atterra
+  (0,5 s), **0,3 s di pausa**, poi "who the fuck am I?".
+- **Tra una scena e l'altra: transizione con la camera in movimento**, movimenti sempre veloci (whip-pan con scia tra
+  luoghi diversi; carrello/zoom rapido di 0,3 s dentro la piazzetta; dolly out finale 0,75 s).
+- Il video si accorcia: **28,0 s** (14 battute a 120 BPM). Giulio: "se sfori o sei meno di 30 s va benissimo".
+- Proof completo: `python3 -m tools.proof_who_is_alex` -> `output/who_is_alex/proof_who_is_alex.mp4` + foglio di contatto.
+
+### Scene (28 s, sostituisce la tabella del 12/12 qui sotto)
+| # | Tempo (s) | Camera | Alex | Voce |
+|---|---|---|---|---|
+| 1 | 0,0-3,0 | Dall'alto: zoom veloce 0-0,5 sul telo, poi fermo; esce con whip-pan | Disteso, spritz; durante "Sooo" abbassa gli occhiali; zampa aperta sulla battuta | "Sooo..." 0,50 / "who the fuck am I?" 1,84-2,85 |
+| 2 | 3,0-8,5 | Vicolo: entra con whip-pan, carrellata che lo segue, frena quando si ferma | Cammina di profilo un passo per battito; a 7,1 si gira, zampe sui fianchi su "Italy" | "My name is Alex Donghi, and... mamma mia... yes... I'm from Italy!" |
+| 3 | 8,5-11,4 | Piazzetta: whip-pan, totale del tavolo | Seduto con 3 NPC; zampe su per "food", pugno su "football" | "Of course I love food. I love football." |
+| 4 | 11,4-15,25 | Zoom rapido (0,3 s) al primo piano | Zampa sul cuore su "mum", zampe aperte su "world" | "And... my mum... the best girl in the world!" |
+| 5 | 15,25-18,2 | Carrello rapido al frontale | Tic del foulard, zampe aperte su "everything", indica | "I'm here to teach you everything about Italy." |
+| 6 | 18,2-21,0 | Carrello rapido al laterale (3/4); esce con whip-pan | Zampa su a ogni parola; FOOD, HISTORY, CULTURE, STATS con blip | "Food. History. Culture. Statistics." 18,50-21,40 |
+| 7 | 21,0-26,85 | Spiaggia: whip-pan, primo piano dall'alto | Zampa aperta ("French"), stop ("pineapple"), indica ("follow"); occhiolino su "Capisci?" | ... "Capisci?" 25,97-26,72 |
+| 8 | 26,85-28,0 | Dolly out veloce fino alla vista del primo fotogramma | Rialza gli occhiali, sorso (27,0) | - (loop) |
+Musica e onde a ciclo di 28 s (onda ogni 7 s). Whoosh a ogni mossa di camera.
+
 
 ## Decisioni di Giulio (12/12/2026)
 - Approvate le proposte 1 (occhiali giù da 2,5 a 28,0), 2 (zampa su a ogni parola), 3 (NPC "in piedi" in spiaggia),

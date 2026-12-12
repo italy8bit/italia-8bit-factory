@@ -47,6 +47,7 @@ Solo per questo video (storyboard: `videos/who_is_alex_storyboard.md`), in derog
 2. La battuta su "French" è ammessa (scena 5).
 3. La parolaccia resta: in audio si sente intera, senza bip; nelle scritte (sottotitolo e titolo) è "f***", con gli
    asterischi mostrati come caratteri (nel testo dell'HUD si scrive `∗`, perché `*parola*` è il colore accento, 5.4).
+4. Durata 28,0 s invece di 30 (Giulio, 13/12: "se sfori o sei meno di 30 s va benissimo"): 14 battute a 120 BPM.
 Tutti gli altri video seguono le regole normali.
 
 ### Glossario
