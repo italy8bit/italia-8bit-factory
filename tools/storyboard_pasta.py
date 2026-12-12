@@ -73,8 +73,12 @@ def items_giro(t, t0=0.0, prima=None):
 
 
 # ------------------------------------------------------------------ mondo 3D
+LOOK = {"sky": "notte"}                         # prova "pop" del 12/12: LOOK = {"sky": "giorno", "look": "pop"}
+
+
 def vspec(w3d):
-    return {"name": "5_pastas", "style": "v3", "sky": "notte", "bpm": 120, "palette": "frame",
+    w3d = dict(w3d, look=LOOK.get("look"))
+    return {"name": "5_pastas", "style": "v3", "sky": LOOK["sky"], "bpm": 120, "palette": "frame",
             "world3d": dict({"place": "howitworks_pasta"}, **w3d), "scenes": [{"name": "a", "duration": 60}]}
 
 

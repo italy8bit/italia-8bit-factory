@@ -13,3 +13,9 @@ Confezioni e marchi visibili negli screenshot: da ignorare (Bibbia 13.2).
   4 conchiglie piccole coperte di sugo rosso con macinato; 5 fusilli piccoli, tanti, sugo rosso, basilico sopra.
 - Note sulle forme: farfalle più morbide, centro più stretto, ali più corte di 1/3; conchiglie della misura di penne
   e farfalle (non conchiglioni); niente bottiglia di ketchup (resta solo la battuta).
+
+## Colori (12/12/2026, Giulio)
+- `colore_giallo_scatola.jpg`: come devono uscire i colori. Giallo della semola acceso e chiaro, fondo blu/azzurro
+  pieno. Solo riferimento di colore: il marchio non si usa e non compare mai nel video.
+- `colore_prima_troppo_scuro.jpg`: fotogramma del proof dell'11/12 ("troppo bruciata e contrastata"; fondale "scuro
+  e piatto, deprimente"). Risposta: look "pop" (PROVA) in `world/places/howitworks_pasta.js` (`look: "pop"`).
