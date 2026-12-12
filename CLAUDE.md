@@ -282,3 +282,7 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   groppa all'asinello, piu' grande, indica, saluta, occhiolino, poi loop su Venezia. Totale circa 69,4 s.
   Gerarchia audio: voce > musica > effetti (`FX_GAIN 0.4` in `santa_lucia_video.py`, `synth.mix(fx_gain=)`).
   Anteprima di un pezzo con la voce vera: `python3 -m tools.santa_lucia_video anteprima <pezzo>`.
+- SANTA LUCIA COMPLETATO E PUBBLICATO (12/12): video finale `output/santa_lucia/SANTA_LUCIA_SOCIAL.mp4` (69,4 s, non su git),
+  testi social `output/santa_lucia/CAPTION_SOCIAL.md`, copertine `python3 -m tools.santa_lucia_thumb` ->
+  `THUMB_9x16.png` (Reels/TikTok/Shorts), `THUMB_4x5.png` (feed Instagram), `THUMB_3x4.png` (griglia profilo).
+  Progetto archiviato: non serve altro lavoro, resta come base per i prossimi personaggi.
