@@ -22,7 +22,7 @@ from tools.video_made_in_italy import limita, misura
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DUR = 30.0
-LIV = {"musica": -9.0, "musica_sotto": -17.0, "effetti": -14.0, "effetti_sotto_voce": -6.0, "mare": -19.0}
+LIV = {"musica": -9.0, "musica_sotto": -18.5, "effetti": -14.0, "effetti_sotto_voce": -6.0, "mare": -19.0}
 
 
 def _hp(x, fc, ordine=16):
@@ -31,7 +31,7 @@ def _hp(x, fc, ordine=16):
     return np.fft.irfft(X * (1 / np.sqrt(1 + (fc / np.maximum(fq, 1)) ** ordine))[:, None], n=x.shape[0], axis=0)
 
 
-def audio(path, voce_nome="am_puck"):
+def audio(path, voce_nome="am_michael"):
     d = os.path.join(ROOT, "audio", "voice", "who_is_alex")
     info = json.load(open(os.path.join(d, "pezzi.json")))
     voce = S.load_wav(os.path.join(d, f"{voce_nome}.wav"), DUR)[: int(DUR * S.SR)]
@@ -84,7 +84,7 @@ def audio(path, voce_nome="am_puck"):
 
 
 if __name__ == "__main__":
-    v = sys.argv[1] if len(sys.argv) > 1 else "am_puck"
+    v = sys.argv[1] if len(sys.argv) > 1 else "am_michael"
     p = os.path.join(ROOT, "output", "who_is_alex", "audio_prova.wav")
     audio(p, v)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-c:a", "aac", "-b:a", "192k", p.replace(".wav", ".m4a")],

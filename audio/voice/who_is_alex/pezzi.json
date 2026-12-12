@@ -1,20 +1,20 @@
 {
- "voce": "am_puck",
+ "voce": "am_michael",
  "pezzi": [
   {
    "testo": "So...",
    "inizio": 3.0,
-   "fine": 3.523,
+   "fine": 3.577,
    "finestra": [
     3.0,
     3.5
    ],
-   "sfora_s": 0.023
+   "sfora_s": 0.077
   },
   {
    "testo": "who the fuck am I?",
-   "inizio": 3.583,
-   "fine": 4.451,
+   "inizio": 3.617,
+   "fine": 4.628,
    "finestra": [
     3.55,
     5.0
@@ -24,17 +24,17 @@
   {
    "testo": "My name is Alex Donghi, and...",
    "inizio": 5.25,
-   "fine": 6.883,
+   "fine": 7.255,
    "finestra": [
     5.25,
     7.2
    ],
-   "sfora_s": 0.0
+   "sfora_s": 0.055
   },
   {
    "testo": "mamma mia...",
    "inizio": 7.3,
-   "fine": 8.119,
+   "fine": 8.2,
    "finestra": [
     7.3,
     8.5
@@ -44,17 +44,17 @@
   {
    "testo": "yes...",
    "inizio": 8.6,
-   "fine": 9.155,
+   "fine": 9.215,
    "finestra": [
     8.6,
     9.1
    ],
-   "sfora_s": 0.055
+   "sfora_s": 0.115
   },
   {
    "testo": "I'm from Italy!",
-   "inizio": 9.215,
-   "fine": 10.015,
+   "inizio": 9.255,
+   "fine": 10.237,
    "finestra": [
     9.15,
     10.4
@@ -64,17 +64,17 @@
   {
    "testo": "Of course I love food.",
    "inizio": 10.75,
-   "fine": 11.872,
+   "fine": 12.123,
    "finestra": [
     10.75,
     12.1
    ],
-   "sfora_s": 0.0
+   "sfora_s": 0.023
   },
   {
    "testo": "I love football.",
-   "inizio": 12.15,
-   "fine": 13.035,
+   "inizio": 12.163,
+   "fine": 13.23,
    "finestra": [
     12.15,
     13.45
@@ -84,7 +84,7 @@
   {
    "testo": "And...",
    "inizio": 13.75,
-   "fine": 14.232,
+   "fine": 14.239,
    "finestra": [
     13.75,
     14.3
@@ -94,7 +94,7 @@
   {
    "testo": "my mum...",
    "inizio": 14.35,
-   "fine": 15.007,
+   "fine": 15.094,
    "finestra": [
     14.35,
     15.3
@@ -104,7 +104,7 @@
   {
    "testo": "the best girl in the world!",
    "inizio": 15.4,
-   "fine": 16.467,
+   "fine": 16.784,
    "finestra": [
     15.4,
     17.4
@@ -114,7 +114,7 @@
   {
    "testo": "I'm here to teach you everything about Italy.",
    "inizio": 17.6,
-   "fine": 19.609,
+   "fine": 20.127,
    "finestra": [
     17.6,
     20.45
@@ -123,10 +123,10 @@
   },
   {
    "testo": "Food.",
-   "inizio": 20.55,
-   "fine": 21.051,
+   "inizio": 20.5,
+   "fine": 21.097,
    "finestra": [
-    20.55,
+    20.5,
     21.15
    ],
    "sfora_s": 0.0
@@ -134,70 +134,70 @@
   {
    "testo": "History.",
    "inizio": 21.15,
-   "fine": 21.761,
+   "fine": 21.822,
    "finestra": [
     21.15,
     21.8
    ],
-   "sfora_s": 0.0
+   "sfora_s": 0.022
   },
   {
    "testo": "Culture.",
-   "inizio": 21.821,
-   "fine": 22.425,
+   "inizio": 21.862,
+   "fine": 22.501,
    "finestra": [
     21.8,
     22.45
    ],
-   "sfora_s": 0.0
+   "sfora_s": 0.051
   },
   {
    "testo": "Statistics.",
-   "inizio": 22.485,
-   "fine": 23.195,
+   "inizio": 22.541,
+   "fine": 23.396,
    "finestra": [
     22.45,
     23.25
    ],
-   "sfora_s": 0.0
+   "sfora_s": 0.146
   },
   {
    "testo": "So unless you're French,",
-   "inizio": 23.3,
-   "fine": 24.27,
+   "inizio": 23.436,
+   "fine": 24.671,
    "finestra": [
     23.3,
     24.6
    ],
-   "sfora_s": 0.0
+   "sfora_s": 0.071
   },
   {
    "testo": "or you put pineapple on pizza...",
-   "inizio": 24.65,
-   "fine": 26.14,
+   "inizio": 24.711,
+   "fine": 26.541,
    "finestra": [
     24.65,
     26.0
    ],
-   "sfora_s": 0.14
+   "sfora_s": 0.541
   },
   {
    "testo": "hit that follow button.",
-   "inizio": 26.2,
-   "fine": 27.183,
+   "inizio": 26.581,
+   "fine": 27.926,
    "finestra": [
     26.05,
     27.15
    ],
-   "sfora_s": 0.033
+   "sfora_s": 0.776
   },
   {
    "testo": "Capisci?",
-   "inizio": 27.3,
-   "fine": 27.991,
+   "inizio": 27.966,
+   "fine": 28.718,
    "finestra": [
     27.3,
-    28.0
+    28.8
    ],
    "sfora_s": 0.0
   }

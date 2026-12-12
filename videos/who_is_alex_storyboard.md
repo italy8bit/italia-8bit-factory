@@ -6,12 +6,14 @@
 - **Nessuna freccia** per il tasto follow.
 - Musica: **chiptune in codice**, la crea Claude Code (`engine/audio/song_who_is_alex.py`).
 - Voce: da moduli gratuiti, pulita, incisa, simpatica, a tempo. Kokoro (locale, Apache 2.0): 3 campioni
-  (`output/who_is_alex/voce_*.m4a`); **[PROPOSTA]** `am_puck`, l'unica che sta nei tempi senza accelerare.
+  (`output/who_is_alex/voce_*.m4a`). **Scelta di Giulio: `am_michael`** (12/12). Non si accelera: pause minime tra i
+  pezzi 0,04 s, lista da 20,50 s; così "Capisci?" va da 27,97 a 28,72 s (non 27,3-28,0): occhiolino lì, poi a 28,8
+  rialza gli occhiali e beve (sorso a 29,0), il dolly out finisce comunque a 30,0. Tempi veri: `audio/voice/who_is_alex/pezzi.json`.
 - Etichette: ogni parola con uno sprite in codice con contorno e la parola ARCADE sopra: FOOD = piatto di pasta,
   HISTORY = elmo romano, CULTURE = bandiera italiana (sventola), STATS = grafico (`engine/gfx/sprite_etichette.py`,
-  foglio `output/who_is_alex/etichette.png`). Entrano una per volta col blip: 20,55 / 21,15 / 21,80 / 22,45 s.
-- Audio di prova completo (voce am_puck + musica + effetti + mare): `output/who_is_alex/audio_prova.m4a`
-  (`python3 -m tools.audio_who_is_alex`): -14,2 LUFS, -2,4 dBTP, 120 BPM; musica 16,6 dB sotto la voce mentre parla.
+  foglio `output/who_is_alex/etichette.png`). Entrano una per volta col blip, con la voce: 20,50 / 21,15 / 21,86 / 22,54 s.
+- Audio di prova completo (voce am_michael + musica + effetti + mare): `output/who_is_alex/audio_prova.m4a`
+  (`python3 -m tools.audio_who_is_alex`): -14,2 LUFS, -2,4 dBTP, 120 BPM; musica 16,2 dB sotto la voce mentre parla.
 
 Prompt della chat del 12/12/2026 + reference di Giulio per camera e inquadrature
 (`reference/who_is_alex/storyboard_ref.jpg`). Eccezioni approvate da Giulio: Bibbia v1.4, "Eccezione: Who is Alex Donghi?".

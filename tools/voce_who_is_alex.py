@@ -21,6 +21,7 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parents[1]
 MOD = Path("/home/user/voci")
 SR = 24000
+GAP = 0.04                       # pausa minima tra due pezzi (s)
 DUR = 30.0
 
 # (istante di partenza in s, fine massima in s, testo detto, lingua) - lingua "it" = pronuncia italiana vera
@@ -37,14 +38,14 @@ PEZZI = [
     (14.35, 15.30, "my mum...", "en"),
     (15.40, 17.40, "the best girl in the world!", "en"),
     (17.60, 20.45, "I'm here to teach you everything about Italy.", "en"),
-    (20.55, 21.15, "Food.", "en"),
+    (20.50, 21.15, "Food.", "en"),
     (21.15, 21.80, "History.", "en"),
     (21.80, 22.45, "Culture.", "en"),
     (22.45, 23.25, "Statistics.", "en"),
     (23.30, 24.60, "So unless you're French,", "en"),
     (24.65, 26.00, "or you put pineapple on pizza...", "en"),
     (26.05, 27.15, "hit that follow button.", "en"),
-    (27.30, 28.00, "Capisci?", "it"),
+    (27.30, 28.80, "Capisci?", "it"),
 ]
 # voce -> (velocità, come si scrive "Donghi" perché lo dica all'italiana)
 VOCI = {"im_nicola": (1.0, "Donghi"), "am_puck": (1.05, "Dong-ghee"), "am_michael": (1.05, "Dong-ghee")}
@@ -74,7 +75,7 @@ def genera(voce):
         s = pulisci(np.asarray(s, np.float32))
         if testo == "Capisci?":
             s *= 0.75                                    # "Capisci?" basso
-        start = max(t0, fine + 0.06)
+        start = max(t0, fine + GAP)
         d = len(s) / SR
         sfora = start + d - t1
         info.append({"testo": testo, "inizio": round(start, 3), "fine": round(start + d, 3), "finestra": [t0, t1],

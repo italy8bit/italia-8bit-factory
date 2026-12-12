@@ -142,6 +142,6 @@ def effetti(cues, dur=DUR):
     return out
 
 
-CUES = ([(0.5, "whoosh"), (23.0, "whoosh"), (12.9, "bicchieri"), (28.6, "sorso")]
+CUES = ([(0.5, "whoosh"), (23.0, "whoosh"), (12.9, "bicchieri"), (29.0, "sorso")]
         + [(5.0 + 0.5 * i, "passo", i) for i in range(11)]
-        + [(t, "blip", k) for k, t in enumerate((20.55, 21.15, 21.8, 22.45))])
+        + [(t, "blip", k) for k, t in enumerate((20.5, 21.15, 21.86, 22.54))])
