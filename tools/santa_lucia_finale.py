@@ -182,14 +182,13 @@ _FIRST = []
 
 
 def loop_frame():
-    """Il primo fotogramma del pezzo 1 (mappa del Nord a t=0, con la domanda d'aggancio)."""
+    """Il primo fotogramma del video: Venezia a t=0 (mondo 3D + grafica, con la domanda d'aggancio)."""
     if not _FIRST:
-        from tools import santa_lucia_borgo as B
-        f = np.zeros((S.H, S.W, 3), np.uint8)
+        from tools import santa_lucia_venezia as VZ
         now = S.NOW[0]
-        S.NOW[0] = 0.0
-        B.overlay8(f, 0.0, 0, {})
+        f = S.still_frames(VZ.SPEC, [0.0], VZ.overlay)[0][1]
         S.NOW[0] = now
+        S.G.W, S.G.H = S.W, S.H
         _FIRST.append(f)
     return _FIRST[0]
 
@@ -198,6 +197,7 @@ def main(out="output/santa_lucia/pezzo8_finale.mp4"):
     cues = [(0.25, "pop"), (0.6, "tick"), (1.0, "tick"), (1.4, "tick"), (T_STOP, "pop"),
             (T_EAT0 + 0.1, "click"), (T_EAT0 + 0.5, "click"), (T_EAT0 + 0.9, "click"), (T_SEE, "ping"),
             (T_SLEEP + 0.25, "tick"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst"), (T_WINK, "ping"), (T_OUT, "swish")]
+    loop_frame()                                          # primo fotogramma del video (Venezia), calcolato prima
     S.render(out, SPEC, DUR, overlay, cues, nostab=[(T_SW0 - 0.05, T_SW1 + 0.1)], frame_at=4.0, voice=VOICE,
              title="Santa Lucia - pezzo 8: finale nel borgo")
 

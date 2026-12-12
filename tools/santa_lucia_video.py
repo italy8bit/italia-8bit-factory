@@ -68,14 +68,20 @@ def split_single(names):
 
 
 def external_voice(total, voice):
-    """Se ci sono i file della voce esterna (uno per frase, in ordine), li usa al posto di Piper, agli stessi tempi."""
+    """Voce esterna: per ogni frase dei pezzi cerca il file della sua battuta (<nome>.wav, oppure NN_<nome>.*) e lo
+    mette allo stesso tempo, al posto di Piper. Se non c'e' nessun file restituisce None (si usa Piper)."""
     from tools import santa_lucia_testo as T
-    names = [b[0] for b in T.BATTUTE]
-    split_single(names)
-    files = []
-    for k, n in enumerate(names):
-        hit = sorted(VOCE_EXT.glob(f"{k + 1:02d}_*")) if VOCE_EXT.exists() else []
-        files.append(hit[0] if hit else None)
+    by_text = {b[1]: b[0] for b in T.BATTUTE}
+    split_single([b[0] for b in T.BATTUTE])
+
+    def find(name):
+        if not VOCE_EXT.exists():
+            return None
+        hit = sorted(VOCE_EXT.glob(f"{name}.*")) + sorted(VOCE_EXT.glob(f"[0-9][0-9]_{name}.*"))
+        return hit[0] if hit else None
+
+    names = [by_text.get(v[1]) for v in voice]
+    files = [find(n) if n else None for n in names]
     if not any(files):
         return None
     assert all(files), f"voce esterna incompleta: mancano {[n for n, f in zip(names, files) if not f]}"
@@ -84,7 +90,7 @@ def external_voice(total, voice):
     for k, (t, f) in enumerate(zip(starts, files)):
         end = starts[k + 1] if k + 1 < len(starts) else total
         clip = V.load_external(f, fit=end - t - 0.25)
-        print(f"voce esterna {f.name}: {len(clip) / V.SR:.2f} s (spazio {end - t - 0.25:.2f} s)")
+        print(f"voce esterna {f.name}: {len(clip) / V.SR:.2f} s a {t:.2f} s (spazio {end - t - 0.25:.2f} s)")
         i0 = int(t * V.SR)
         n = min(len(clip), len(track) - i0)
         track[i0:i0 + n] += clip[:n]
@@ -146,5 +152,22 @@ def main(out=DIR / "santa_lucia_60.mp4"):
             print(line.split("]")[-1].strip())
 
 
+def social(src=DIR / "santa_lucia_60.mp4", out=DIR / "SANTA_LUCIA_SOCIAL.mp4"):
+    """Versione da caricare su Instagram Reels, YouTube Shorts e TikTok: 1080x1920 (9:16), 30 fps, 60,0 s,
+    H.264 High 4.2 yuv420p (BT.709), AAC 48 kHz stereo 256k, +faststart, file piu' leggero (crf 18)."""
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-c:v", "libx264", "-preset", "slow",
+                    "-crf", "18", "-maxrate", "25M", "-bufsize", "50M", "-profile:v", "high", "-level", "4.2",
+                    "-pix_fmt", "yuv420p", "-r", "30", "-g", "30", "-colorspace", "bt709", "-color_primaries", "bt709",
+                    "-color_trc", "bt709", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
+                    "-movflags", "+faststart", "-metadata", "title=Santa Lucia in 60 secondi - @8bititaly", str(out)],
+                   check=True)
+    print(probe(str(out)), f"{out.stat().st_size / 1e6:.1f} MB")
+    cover = DIR / "SANTA_LUCIA_COPERTINA.png"           # copertina: fotogramma della tenuta eroe a Venezia
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "3.2", "-i", str(src), "-frames:v", "1", str(cover)],
+                   check=True)
+    print(cover)
+
+
 if __name__ == "__main__":
     main()
+    social()

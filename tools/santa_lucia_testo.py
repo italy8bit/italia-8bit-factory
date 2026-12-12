@@ -7,7 +7,7 @@ STILE = voce consigliata (engine/audio/voice.STYLES).
 """
 from __future__ import annotations
 
-STILE = "chiara"
+STILE = "chiara"            # voce Piper di riserva; la voce vera e' quella esterna (B vivace)
 
 BATTUTE_V3 = [
     ("borgo", "Al Nord, in tante città, i regali non li porta Babbo Natale: li porta lei. "
@@ -138,11 +138,11 @@ BATTUTE = [
      'In Sicilia si mangiano cuccìa e arancine, per ricordare la nave di grano che salvò Palermo dalla fame.',
      '*Cuccìa* e *arancine* | La *nave del grano* | Palermo salva dalla *fame*'),
     ('viaggio',
-     'Secoli dopo, i Veneziani rubano il suo corpo e lo portano a Venezia.',
-     '1204: i *Veneziani* | rubano il suo *corpo*!'),
+     'Secoli dopo, i Veneziani la portano a Venezia. Ecco perché la stazione si chiama così!',
+     '1204: i *Veneziani* | la portano a *Venezia*!'),
     ('venezia',
-     'Per questo la stazione di Venezia si chiama Santa Lucia!',
-     'Stazione *Venezia Santa Lucia*'),
+     'Sai perché la stazione di Venezia si chiama Santa Lucia? Te lo racconto in un minuto!',
+     'Perché si chiama *Santa Lucia*?'),
     ('finale',
      "Stanotte lascia carote e fieno per l'asinello, e vai a letto: passa solo se dormi!",
      "*Carote* e *fieno* per l'asinello | e tutti *a letto*!"),

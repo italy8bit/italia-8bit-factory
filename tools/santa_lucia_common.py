@@ -48,8 +48,8 @@ def scale_sprite(img, k):
 
 
 # MONTAGGIO del video da 60 s (testo v6): pezzo -> durata. L'inizio di ogni pezzo nel video intero viene da qui.
-PIECES = [("borgo", 8.0), ("siracusa", 13.3), ("leggende", 10.7), ("sole", 5.5), ("palermo", 8.0),
-          ("viaggio", 5.0), ("venezia", 4.5), ("finale", 5.0)]
+PIECES = [("venezia", 4.5), ("borgo", 8.0), ("siracusa", 13.3), ("leggende", 10.7), ("sole", 5.5),
+          ("palermo", 8.0), ("viaggio", 5.0), ("finale", 5.0)]       # 12/12 sera: Venezia all'inizio
 TOTAL = sum(d for _, d in PIECES)
 
 
@@ -117,7 +117,7 @@ CARD_STYLES.update({                                        # 12/12 sera: varian
     "5D_festa":   dict(_NOTTE, pad=5, lh=2, snow="frame", snow_h=5, lights="sag", flakes=True, bulb=1, step=14),
     "5E_grande_festa": dict(_NOTTE, pad=7, lh=3, snow="frame", snow_h=6, lights="all", flakes=True, bulb=1, step=15),
 })
-CARD_STYLE = ["rosso"]
+CARD_STYLE = ["5B_neve"]                                  # scelto il 12/12 sera
 
 
 def card(f, s, vis, y=522, style=None):

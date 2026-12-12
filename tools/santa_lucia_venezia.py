@@ -1,8 +1,8 @@
 """Santa Lucia, PEZZO 7: Venezia, stazione Santa Lucia (4,5 s, testo v6 "venezia").
 
 python3 -m tools.santa_lucia_venezia  ->  output/santa_lucia/pezzo7_venezia.mp4 (+ _contact.png, _frame.png)
-Stessa regia della prova (tools/santa_lucia_venezia_anim.py) ma piu' stretta: entra con un lampo bianco a dither
-(arriva dalla mappa, dove la nave raggiunge Venezia), cammina sui pali 0-1,8 s, si gira, switch 2,0-2,35 s, tenuta eroe.
+12/12 sera: APRE IL VIDEO. Domanda grande "PERCHE' SI CHIAMA SANTA LUCIA?" fino a 1,85 s (anche nel primo
+fotogramma: il finale si scioglie qui), cammina sui pali 0-1,8 s, si gira, switch 2,0-2,35 s, tenuta eroe.
 Testo della prova (6 s):
 
 Regia (reference/switch_2d_3d.md):
@@ -70,10 +70,24 @@ def lucia_sprite(t, i):
 
 
 def year(t):
-    if t < T_SW0:
-        return "1204"
-    u = S.ramp(t, T_SW0, T_SW1)
-    return f"{int(round(1204 + (1861 - 1204) * u)):04d}"
+    return "2026"                                         # 12/12 sera: Venezia apre il video (oggi)
+
+
+T_HOOK = 1.85                                             # domanda grande d'aggancio fino a qui
+
+
+def hook(fr, t):
+    """GANCIO: la domanda grande sopra la stazione, gia' visibile al fotogramma 0 (anche l'ultimo del video)."""
+    if t >= T_HOOK:
+        return
+    u = S.ramp(t, T_HOOK - 0.25, T_HOOK)
+    tmp = fr.copy()
+    for k, (line, col) in enumerate((("PERCHÉ SI", D.WHITE), ("CHIAMA", D.WHITE), ("SANTA", D.GOLD),
+                                     ("LUCIA?", D.GOLD))):
+        wob = int(round(1.5 * math.sin(t * 9 + k * 1.3)))
+        D.text(tmp, S.W // 2, 96 + k * 30 + wob, line, col, font="sans", scale=4, align="center")
+    m = S.BAY >= u
+    fr[m] = tmp[m]
 
 
 def overlay(fr, t, i, an):
@@ -85,16 +99,15 @@ def overlay(fr, t, i, an):
     S.put_sprite(fr, lucia_sprite(t, i), fx, fy)
     S.sparkles(fr, t, fx, fy - 40, rate=9 if t >= T_SW1 else 5)
     G.hud(fr, "SANTA LUCIA", D.GOLD, S.progress("venezia", t), year(t))
-    G.banner(fr, "VENEZIA|*SANTA LUCIA FS*", 40, S.ramp(t, 0.1, 0.4))
-    S.card(fr, CARD, S.ramp(t, 0.3, 0.5))
+    G.banner(fr, "VENEZIA|*STAZIONE SANTA LUCIA*", 40, 1.0)
+    S.card(fr, CARD, S.ramp(t, T_HOOK - 0.1, T_HOOK + 0.1))
     G.signature(fr)
-    if t < 0.3:                                           # lampo bianco a dither (arrivo dalla mappa)
-        fr[S.BAY >= S.ramp(t, 0.0, 0.3)] = D.WHITE
+    hook(fr, t)
 
 
 def main(out="output/santa_lucia/pezzo7_venezia.mp4"):
-    cues = [(0.0, "ping"), (T_TURN, "pop"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst"), (3.2, "burst")]
-    S.render(out, SPEC, DUR, overlay, cues, nostab=[(0, 0.35), (T_SW0 - 0.05, T_SW1 + 0.1)], frame_at=3.2,
+    cues = [(0.0, "ping"), (T_HOOK, "swish"), (T_TURN, "pop"), (T_SW0 - 0.02, "whoosh"), (T_SW1, "burst"), (3.2, "burst")]
+    S.render(out, SPEC, DUR, overlay, cues, nostab=[(T_SW0 - 0.05, T_SW1 + 0.1)], frame_at=3.2,
              voice=VOICE, title="Santa Lucia - pezzo 7: Venezia")
 
 
