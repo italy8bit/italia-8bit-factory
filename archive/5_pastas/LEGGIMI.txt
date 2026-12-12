@@ -1,0 +1,13 @@
+ARCHIVIO: "5 PASTAS, 5 PAIRINGS" (video n.3, 60 s, 9:16, inglese, senza Alex, loop perfetto)
+Archiviato su richiesta di Giulio il 12/12/2026.
+- 5_pastas_final.mp4: video finale (copia leggera, H.264 11 Mbit/s, stesso audio; QA CONSEGNABILE,
+  -14,3 LUFS, -2,3 dBTP, 120 BPM, loop 1,96)
+- 5_pastas_thumbnail.png: copertina 1080x1920
+- 5_pastas_caption.txt: titolo, caption, descrizione, hashtag
+- 5_pastas_qa.txt, contatto, storyboard
+Look: cielo "notte" della libreria allineato all'orizzonte, pavimento a griglia azzurra in 3D, pasta gialla "pop".
+Rigenerare l'originale (CRF alto, circa 340 MB): python3 -m tools.video_pasta full
+  (voce: /home/user/voci/.venv con kokoro-onnx, python tools/voce_pasta.py; battute già in audio/voice/5_pastas_af_heart/)
+Thumbnail: python3 -m tools.thumbnail_pasta (scrive in output/pasta/).
+Codice: tools/video_pasta.py, tools/storyboard_pasta.py, world/places/howitworks_pasta.js, world/lib/pasta.js,
+engine/audio/song_pasta.py, tools/voce_pasta.py. Storyboard: videos/5_pastas_storyboard.md. Fonti: docs/fonti/pasta.md.

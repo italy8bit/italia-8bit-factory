@@ -20,7 +20,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | `tests/` | Test (Alex, NPC, rig, jitter, movimento) |
 | `reference/` | Foto e immagini di riferimento di Giulio: solo ispirazione, mai copiate |
 | `audio/` | Voce (campione di Alex in `voice/alex/`) |
-| `archive/` | Video finiti e consegnati (oggi: `pizza30/`, video ufficiale n.1) |
+| `archive/` | Video finiti e consegnati (`pizza30/` n.1, `made_in_italy/` n.2, `5_pastas/` n.3) |
 | `output/` | Tutto ciò che si guarda: PNG, fogli di contatto, MP4 di prova (gli MP4 non vanno nei commit, salvo dove indicato) |
 
 ## Dove guardare per...
@@ -31,8 +31,8 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | Ambienti per orario | `output/fogli_orari/foglio_1_alba.png` ... `foglio_4_sera.png`, `panoramica_16.png` |
 | IMPACT MODE | `output/impact_mode_frame.png` |
 | Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
-| 5 pastas, 5 pairings: storyboard | `output/pasta/storyboard.png`, riquadri `output/pasta/storyboard_riquadri/` |
-| 5 pastas, 5 pairings: proof e video | `output/pasta/proof.mp4` (+ `_contact.png`); finale `output/pasta/5_pastas_ipad.mp4`, thumbnail `output/pasta/5_pastas_thumbnail.png` (`tools/thumbnail_pasta.py`); generatore `tools/video_pasta.py`; voce `audio/voice/5_pastas_af_heart/` (`tools/voce_pasta.py`); musica `engine/audio/song_pasta.py` |
+| 5 pastas, 5 pairings: storyboard | `archive/5_pastas/5_pastas_storyboard.png`, riquadri `output/pasta/storyboard_riquadri/` |
+| 5 pastas, 5 pairings: proof e video | `output/pasta/proof.mp4` (+ `_contact.png`); finale, thumbnail e caption in `archive/5_pastas/` (thumbnail: `tools/thumbnail_pasta.py`); generatore `tools/video_pasta.py`; voce `audio/voice/5_pastas_af_heart/` (`tools/voce_pasta.py`); musica `engine/audio/song_pasta.py` |
 
 ## I vecchi rami (riuniti il 10/12/2026)
 Prima il lavoro era sparso in 18 rami. Ora è tutto nel ramo unico (poi `main`). I rami vecchi possono restare su
