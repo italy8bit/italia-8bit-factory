@@ -30,6 +30,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | NPC | `output/npc/01_npc_sheet.png`, `03_prova_vicolo.mp4`, `04_scala_alex.png` |
 | Ambienti per orario | `output/fogli_orari/foglio_1_alba.png` ... `foglio_4_sera.png`, `panoramica_16.png` |
 | IMPACT MODE | `output/impact_mode_frame.png` |
+| Who is Alex Donghi? (storyboard e accessori) | `output/who_is_alex/storyboard.png`, `storyboard_riquadri/`, `accessori.png`; testo `videos/who_is_alex_storyboard.md` |
 | Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
 
 ## I vecchi rami (riuniti il 10/12/2026)

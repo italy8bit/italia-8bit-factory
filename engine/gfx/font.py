@@ -152,6 +152,9 @@ def _serifize(g: np.ndarray) -> np.ndarray:
 
 
 SANS["="] = np.array([[0] * 5, [0] * 5, [1] * 5, [0] * 5, [1] * 5] + [[0] * 5] * 4, bool)   # segno uguale (LUX = LIGHT)
+# asterisco vero (es. "f***" nei sottotitoli, 12/12/2026). Nei testi dell'HUD "*parola*" resta il colore accento:
+# per far vedere l'asterisco come carattere si scrive "∗" (U+2217), che si disegna con questo stesso glifo.
+SANS["*"] = SANS["∗"] = _parse("..#..|#.#.#|.###.|#.#.#|..#..|.....|.....", SANS_H)
 
 SERIF: dict[str, np.ndarray] = {}
 for _k, _g in SANS.items():

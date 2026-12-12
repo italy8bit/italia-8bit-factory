@@ -46,6 +46,11 @@ window.setup = async (spec) => {
       alphaTest: mm.alphaTest, vertexColors: mm.vertexColors }), { userData: mm.userData }) : mm;
     if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material);
   });
+  // maschera della profondità per i personaggi 2.5D (12/12/2026): si vedono solo gli oggetti segnati
+  // userData.davanti (es. il tavolo davanti ad Alex); il resto diventa colore chiave. Il Python usa questa maschera per
+  // rimettere quegli oggetti DAVANTI ad Alex (Bibbia 2.12, regola della profondità).
+  if (spec.soloDavanti) place.scene.traverse(o => {
+    if ((o.isMesh || o.isPoints || o.isSprite) && !(o.userData.davanti && (spec.soloDavanti === true || o.userData.davanti === spec.soloDavanti))) o.visible = false; });
   window.__spec = spec;
   // stile v2: la scheda luce del cielo comanda sole, cielo, suolo e luci della città di QUALSIASI luogo
   // (la piazzetta la legge già da sola; per gli altri luoghi la applica qui, dopo ogni update)
@@ -74,6 +79,9 @@ window.renderFrame = (tt) => {
   place.update(t, tau);
   if (window.__spec && window.__spec.camShots) {       // angolazioni scelte dal video: una per secondo (stesso tau = stesso istante)
     const S = window.__spec.camShots; aim(place.camera, S[Math.min(S.length - 1, Math.max(0, Math.floor(t)))]);
+  }
+  if (window.__spec && window.__spec.camFrames && !place.ownsCamFrames) {   // camera decisa dal video, una per fotogramma
+    const S = window.__spec.camFrames; aim(place.camera, S[Math.min(S.length - 1, Math.max(0, Math.round(t * 30)))]);
   }
   if (rig) rig(t);
   const postAll = Object.assign({}, place.post || {}, (window.__spec && window.__spec.stylePost) || {});

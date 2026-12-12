@@ -1,10 +1,13 @@
 # CLAUDE.md: regole operative di 8BIT ITALY
 
-**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.3: v1.2 chiusa il 10/12/2026 + eccezione "Made in Italy" dell'11/12).** Questo file ne è il riassunto operativo.
+**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.4: v1.2 chiusa il 10/12/2026 + eccezioni "Made in Italy" dell'11/12 e "Who is Alex Donghi?" del 12/12).** Questo file ne è il riassunto operativo.
 Se qualcosa qui contraddice la Bibbia, vince la Bibbia: correggi questo file.
 
 ## Eccezione
 Il video di **Santa Lucia** (Andrea) si finisce con le regole con cui è nato. I video successivi seguono la Bibbia.
+
+Eccezione del solo video **"Who is Alex Donghi?"** (Giulio, 12/12): "mamma mia", battuta su "French" e parolaccia
+ammessi (Bibbia v1.4).
 
 ## Il flusso
 Giulio chiede il video alla chat Claude -> la chat scrive il **prompt video** (modello: Bibbia, sezione 18) ->
@@ -76,7 +79,7 @@ Claude Code lo controlla contro la Bibbia, segnala cosa manca, poi storyboard, p
 ## Grafica (livello separato, `engine/gfx/hud_v2.py` per la V3)
 - Safe area: verticale y < 96 e y > 512 (nativi 360x640); orizzontale y < 54 e y > 288 (nativi 640x360).
 - Sottotitoli centrati a y circa 550, sempre presenti; firma `@8bititaly` a x 12, y circa 622.
-- Testo SANS 5x7 (`engine/gfx/font.py`), parole `*chiave*` in arancio `#F4AA3C`. Titoli: font ARCADE.
+- Testo SANS 5x7 (`engine/gfx/font.py`), parole `*chiave*` in arancio `#F4AA3C`; asterisco vero = `∗`. Titoli: font ARCADE.
 
 ## Audio
 - 120 BPM. Chiptune in codice (`engine/audio/synth.py`) oppure traccia muta (`"audio": false`).

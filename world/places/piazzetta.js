@@ -5,7 +5,7 @@
 // Cielo e nuvole NON sono qui: li mette il montaggio dalla libreria (world3d.sky, colore chiave).
 // Camera: arco avanti e indietro attorno alla fontana, loop esatto di P secondi.
 import * as THREE from '../vendor/three/three.module.js';
-import { toon } from '../lib/pixel.js';
+import { toon, pixelTexture } from '../lib/pixel.js';
 import { color } from '../lib/kit.js';
 import { matTex, waterTex } from '../lib/library.js';
 import { particles } from '../lib/particles.js';
@@ -136,7 +136,8 @@ export async function create(spec, { W, H }) {
   for (let z = -1; z <= 14; z += 3) box(0.6, 1.0, 3, M.tufo, -10.5, 0, z);
   // ---------------- dehors del bar: pedana di cotto, tavolini con piano in maiolica, sedie
   box(6.5, 0.15, 4.5, M.cotto, 7.5, 0, 3);
-  for (const [tx, tz] of [[6, 2.2], [9, 3.8]]) {
+  if (spec.tavolo) tavoloBar(spec.tavolo);              // video "Who is Alex Donghi?": il tavolo apparecchiato
+  for (const [tx, tz] of (spec.tavolo ? [] : [[6, 2.2], [9, 3.8]])) {
     put(new THREE.CylinderGeometry(0.07, 0.07, 0.72, 6), iron, tx, 0.15 + 0.36, tz);
     put(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 8), M.maiolica, tx, 0.9, tz);
     put(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 8), iron, tx, 0.17, tz);
@@ -144,6 +145,53 @@ export async function create(spec, { W, H }) {
       box(0.45, 0.06, 0.45, M.parquet, tx + s * 0.75, 0.6, tz);
       box(0.05, 0.45, 0.45, M.parquet, tx + s * 0.97, 0.66, tz);
       for (const [ax, az] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) box(0.05, 0.45, 0.05, iron, tx + s * 0.75 + ax, 0.15, tz + az);
+    }
+  }
+  // ---------------- TAVOLO DEL BAR (PROVA 12/12/2026, solo se spec.tavolo = {x, z}): tavolo rettangolare con la
+  // tovaglia a quadri bianchi e rossi che scende fino alle gambe di chi è seduto, una bottiglia di rosso senza etichetta,
+  // 4 calici (2 pieni, 1 a metà, 1 vuoto), 4 sedie. Tavolo, tovaglia e bicchieri sono userData.davanti = 'tavolo'
+  // (passano davanti ad Alex seduto); le sedie ai lati userData.davanti = 'sedie' (davanti agli NPC che fluttuano).
+  function tavoloBar({ x: tx, z: tz }) {
+    const tag = (m, t) => { m.userData.davanti = t; return m; };
+    const quadri = pixelTexture(16, (x, y) => ((x >> 2) + (y >> 2)) % 2 ? ['pomodoro', 0.5] : ['bianco', 0.95]);
+    const cloth = surf({ map: quadri });
+    const wood = M.parquet, glassM = surf({ color: new THREE.Color('#d8eef4') }), wine = surf({ color: new THREE.Color('#7c141c') });
+    const bott = surf({ color: new THREE.Color('#1e4a2c') });
+    const y0 = 0.15, top = y0 + 0.76;
+    // tovaglia: piano + 4 bordi che scendono di 0,42 m (la texture a quadri in metri: 1 quadro = 0,15 m)
+    const L = 1.5, D = 0.85, drop = 0.6;
+    const pc = (geo) => { const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2.5, uv.getY(i) * 2.5); return geo; };
+    const cl = (w, h, d, x, y, z) => { const g = worldUV(new THREE.BoxGeometry(w, h, d)); pc(g); g.translate(x, y, z);
+      const m = new THREE.Mesh(g, cloth); m.castShadow = m.receiveShadow = true; scene.add(m); return tag(m, 'tavolo'); };
+    cl(L + 0.06, 0.03, D + 0.06, tx, top, tz);
+    cl(L + 0.06, drop, 0.02, tx, top - drop / 2, tz + D / 2 + 0.03); cl(L + 0.06, drop, 0.02, tx, top - drop / 2, tz - D / 2 - 0.03);
+    cl(0.02, drop, D + 0.06, tx - L / 2 - 0.03, top - drop / 2, tz); cl(0.02, drop, D + 0.06, tx + L / 2 + 0.03, top - drop / 2, tz);
+    for (const [ax, az] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) tag(box(0.06, top - y0 - 0.02, 0.06, wood, tx + ax * (L / 2 - 0.08), y0, tz + az * (D / 2 - 0.08)), 'tavolo');
+    // bottiglia (senza etichetta) e 4 calici: pieni, a metà, vuoto
+    tag(put(new THREE.CylinderGeometry(0.045, 0.045, 0.24, 10), bott, tx + 0.52, top + 0.135, tz - 0.2), 'tavolo');
+    tag(put(new THREE.CylinderGeometry(0.014, 0.04, 0.12, 10), bott, tx + 0.52, top + 0.315, tz - 0.2), 'tavolo');
+    [[-0.6, 0.18, 1], [-0.25, 0.25, 0.5], [0.2, 0.22, 1], [0.62, 0.2, 0]].forEach(([gx, gz, full]) => {
+      const X = tx + gx, Z = tz + gz;
+      tag(put(new THREE.CylinderGeometry(0.035, 0.035, 0.01, 8), glassM, X, top + 0.02, Z), 'tavolo');
+      tag(put(new THREE.CylinderGeometry(0.006, 0.006, 0.08, 5), glassM, X, top + 0.06, Z), 'tavolo');
+      tag(put(new THREE.CylinderGeometry(0.045, 0.025, 0.09, 10, 1, true), glassM, X, top + 0.145, Z), 'tavolo');
+      if (full > 0) tag(put(new THREE.CylinderGeometry(0.038 - 0.008 * (1 - full), 0.026, 0.065 * full, 10), wine, X, top + 0.105 + 0.0325 * full, Z), 'tavolo');
+    });
+    // sedie: dietro (Alex), ai lati (NPC); schienale verso l'esterno
+    const sedia = (x, z, ry, t) => {
+      const g = new THREE.Group(); g.position.set(x, y0, z); g.rotation.y = ry; scene.add(g);
+      const add = (w, h, d, m, px, py, pz) => { const mm = new THREE.Mesh(worldUV(new THREE.BoxGeometry(w, h, d)), m);
+        mm.position.set(px, py, pz); mm.castShadow = mm.receiveShadow = true; if (t) mm.userData.davanti = t; g.add(mm); };
+      add(0.45, 0.05, 0.45, wood, 0, 0.47, 0); add(0.45, 0.5, 0.05, wood, 0, 0.75, -0.2);
+      for (const [ax, az] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add(0.04, 0.46, 0.04, iron, ax * 0.18, 0.23, az * 0.18);
+    };
+    sedia(tx, tz - 0.75, 0, null);
+    sedia(tx - 1.1, tz - 0.3, Math.PI / 2, 'sedie'); sedia(tx + 1.1, tz - 0.3, -Math.PI / 2, 'sedie');
+    sedia(tx - 0.55, tz - 0.9, 0.3, null);
+    // due ombrelloni da bar color crema dietro il tavolo
+    for (const [ux, uz] of [[-2.2, -1.6], [2.4, -1.8]]) {
+      put(new THREE.CylinderGeometry(0.04, 0.04, 2.4, 6), iron, tx + ux, y0 + 1.2, tz + uz);
+      put(new THREE.ConeGeometry(1.5, 0.5, 8, 1, true), surf({ color: new THREE.Color('#f4ead2'), side: THREE.DoubleSide }), tx + ux, y0 + 2.5, tz + uz);
     }
   }
   // ---------------- lampioni in ghisa (low poly)
