@@ -59,6 +59,7 @@ La data è quella dei fogli orari.
 | Made in Italy "one brand per region" (video n.2, 30 s, mappa 3D, voce af_heart, voce > musica > effetti) | `archive/made_in_italy/`, `tools/video_made_in_italy.py` | APPROVATO E ARCHIVIATO | 11/12/2026 |
 | "5 pastas, 5 pairings": storyboard v2 (27 momenti, 60 s, piatti pieni) | `tools/storyboard_pasta.py`, `output/pasta/storyboard.png`, `videos/5_pastas_storyboard.md`, fonti `docs/fonti/pasta.md` | APPROVATO (Giulio: "ok approvato, vai col proof") | 11/12/2026 |
 | "5 pastas, 5 pairings": proof (0-15 s + 45-60 s) | `tools/video_pasta.py`, voce `tools/voce_pasta.py`, musica `engine/audio/song_pasta.py`, `output/pasta/proof_ipad.mp4` | PROVA (rifatto il 12/12 col look griglia scelto da Giulio) | 12/12/2026 |
+| "5 pastas, 5 pairings": video finale 60 s (cielo notturno, griglia, voce senza bip, sottotitolo con asterischi) + thumbnail | `output/pasta/5_pastas_ipad.mp4`, `output/pasta/5_pastas_thumbnail.png`, `tools/thumbnail_pasta.py` | IN REVISIONE (QA CONSEGNABILE) | 12/12/2026 |
 | pizza30 "How to make real Italian pizza" (video ufficiale n.1) | `archive/pizza30/` | APPROVATO E CONSEGNATO | 09/12/2026 |
 
 ## Documenti
