@@ -109,6 +109,14 @@ CARD_STYLES = {
     "notte":    dict(box="#1a2a6a", rim="#2a44a0", shadow="#0a1030", txt="#ffffff", key=["#ff4a4a", "#4ad86a", "#ffd23c"],
                      border="#ffd23c", lights=True),                                                         # blu notte + lucine colorate
 }
+_NOTTE = CARD_STYLES["notte"]
+CARD_STYLES.update({                                        # 12/12 sera: varianti della 5 (piu' grandi, neve, lucine)
+    "5A_grande":  dict(_NOTTE, pad=4, lh=2, lights="top"),
+    "5B_neve":    dict(_NOTTE, pad=4, lh=2, snow=True, lights="bottom"),
+    "5C_lucine":  dict(_NOTTE, pad=5, lh=2, lights="all"),
+    "5D_festa":   dict(_NOTTE, pad=5, lh=2, snow="frame", snow_h=5, lights="sag", flakes=True, bulb=1, step=14),
+    "5E_grande_festa": dict(_NOTTE, pad=7, lh=3, snow="frame", snow_h=6, lights="all", flakes=True, bulb=1, step=15),
+})
 CARD_STYLE = ["rosso"]
 
 
@@ -120,11 +128,14 @@ def card(f, s, vis, y=522, style=None):
     hx_ = D.hx
     layer = f.copy()
     toks = D.tokens(s)
-    lines = D.wrap_tokens(toks, W - 40, "sans", 2)
-    lh = 20
-    bw = max(D.line_width(l, "sans", 2) for l in lines) + 16
-    bh = len(lines) * lh + 8
+    pad = st.get("pad", 0)                                  # riquadro piu' grande (margine in piu')
+    lines = D.wrap_tokens(toks, W - 40 - 2 * pad, "sans", 2)
+    lh = 20 + st.get("lh", 0)
+    bw = max(D.line_width(l, "sans", 2) for l in lines) + 16 + 2 * pad
+    bh = len(lines) * lh + 8 + 2 * pad
+    y = y - pad - (len(lines) - 1) * st.get("lh", 0)        # resta appoggiato in basso come prima
     x0 = (W - bw) // 2
+    ty = y + 6 + pad
     D.rect(layer, x0 + 2, y + 3, x0 + bw + 2, y + bh + 3, hx_(st["shadow"]))
     D.rect(layer, x0 - 1, y - 1, x0 + bw + 1, y + bh + 1, D.INK)
     bd = st.get("border")
@@ -160,17 +171,25 @@ def card(f, s, vis, y=522, style=None):
             for wd in ln:
                 for seg, k in wd:
                     col = hx_(key[kn % len(key)]) if k else hx_(st["txt"])
-                    D.text(layer, cx, y + 6 + i * lh, seg, col, "sans", 2, outline, False)
+                    D.text(layer, cx, ty + i * lh, seg, col, "sans", 2, outline, False)
                     cx += D.F.measure(seg, "sans", 2) + 2
                 if any(k for _, k in wd):
                     kn += 1
                 cx += space - 2
         else:
-            D.rich_line(layer, W // 2 - lw // 2, y + 6 + i * lh, ln, hx_(st["txt"]), hx_(key), "sans", 2,
+            D.rich_line(layer, W // 2 - lw // 2, ty + i * lh, ln, hx_(st["txt"]), hx_(key), "sans", 2,
                         outline=outline, shadow=False)
+    if st.get("snow") == "frame":                           # cumuli di neve sotto, agli angoli in basso
+        for xx in range(x0 - 3, x0 + bw + 3):
+            h = 2 + int(1.5 * (1 + math.sin(xx * 0.31 + 1) * math.sin(xx * 0.13)))
+            if xx < x0 + 14 or xx > x0 + bw - 14:
+                h += 2
+            D.rect(layer, xx, y + bh + 1 - h, xx + 1, y + bh + 2, hx_("#ffffff"))
+            D.rect(layer, xx, y + bh - h, xx + 1, y + bh + 1 - h, D.INK)
+            D.rect(layer, xx, y + bh + 2, xx + 1, y + bh + 3, D.INK)
     if st.get("snow"):                                      # neve che cola dal bordo di sopra
         for xx in range(x0 - 1, x0 + bw + 1):
-            h = 4 + int(2.5 * (1 + math.sin(xx * 0.45) * math.sin(xx * 0.17)))
+            h = st.get("snow_h", 4) + int(2.5 * (1 + math.sin(xx * 0.45) * math.sin(xx * 0.17)))
             D.rect(layer, xx, y - 5, xx + 1, y - 5 + h, hx_("#ffffff"))
             D.rect(layer, xx, y - 6, xx + 1, y - 5, D.INK)
             D.rect(layer, xx, y - 5 + h, xx + 1, y - 4 + h, hx_("#b8d4ec"))
@@ -184,15 +203,51 @@ def card(f, s, vis, y=522, style=None):
                 D.rect(layer, cx + dx - 1, cy - 7, cx + dx + 4, cy - 2, D.INK)
                 D.rect(layer, cx + dx, cy - 6, cx + dx + 3, cy - 3, hx_("#e02020"))
                 D.rect(layer, cx + dx, cy - 6, cx + dx + 1, cy - 5, hx_("#ffb0b0"))
-    if st.get("lights"):                                    # filo di lucine colorate sul bordo di sopra
-        cols = ["#ff4a4a", "#4ad86a", "#ffd23c", "#4ac8ff"]
-        D.rect(layer, x0 - 1, y - 2, x0 + bw + 1, y - 1, hx_("#2a5a2a"))
-        for k, xx in enumerate(range(x0 + 5, x0 + bw - 3, 12)):
-            yy = y - 2
-            D.rect(layer, xx - 1, yy - 1, xx + 4, yy + 6, D.INK)
-            on = (int(NOW[0] * 4) + k) % 4 != 0
-            D.rect(layer, xx, yy, xx + 3, yy + 5, hx_(cols[k % 4]) if on else hx_("#5a5a6a"))
-            D.rect(layer, xx, yy, xx + 1, yy + 1, hx_("#ffffff"))
+    if st.get("flakes"):                                    # fiocchi di neve agli angoli
+        for k, (cx, cy) in enumerate(((x0 - 9, y + bh // 2), (x0 + bw + 8, y + bh // 2))):
+            tw = (int(NOW[0] * 3) + k) % 2
+            r = 5
+            for pass_ in (0, 1):
+                for d in range(-r, r + 1):
+                    a = abs(d)
+                    for px, py in ((cx + d, cy), (cx, cy + d)) + (((cx + d, cy + d), (cx + d, cy - d)) if a < r - 1 else ()):
+                        if pass_ == 0:
+                            D.rect(layer, px - 1, py - 1, px + 2, py + 2, D.INK)
+                        else:
+                            D.rect(layer, px, py, px + 1, py + 1, hx_("#ffffff") if (tw or a < 3) else hx_("#b8d4ec"))
+    lights = st.get("lights")
+    if lights:                                              # lucine di Natale su un filo verde
+        cols = ["#ff4a4a", "#4ad86a", "#ffd23c", "#4ac8ff", "#ff8ad8"]
+        if lights is True:
+            lights = "top"
+        pts, wire = [], []
+        if lights in ("top", "all", "sag"):
+            ys = y - 2
+            for xx in range(x0 - 2, x0 + bw + 2):
+                yy = ys + (int(round(6 * math.sin(math.pi * ((xx - x0 + 2) % 40) / 40))) - 4 if lights == "sag" else 0)
+                wire.append((xx, yy))
+            pts += [(xx, yy) for xx, yy in wire[6:-3:st.get("step", 12)]]
+        if lights in ("all", "bottom"):
+            row = [(xx, y + bh + 1) for xx in range(x0 - 2, x0 + bw + 2)]
+            wire += row
+            pts += row[6:-3:st.get("step", 12)]
+        if lights == "all":
+            for xx in (x0 - 2, x0 + bw + 1):
+                col = [(xx, yy) for yy in range(y - 2, y + bh + 2)]
+                wire += col
+                pts += col[8:-5:st.get("step", 12)]
+        for xx, yy in wire:
+            D.rect(layer, xx, yy, xx + 1, yy + 1, hx_("#1e4a22"))
+        for k, (xx, yy) in enumerate(pts):
+            on = (int(NOW[0] * 4) + k) % 5 != 0
+            b = st.get("bulb", 0)                           # lampadine piu' grandi (b = 1)
+            D.rect(layer, xx - 2 - b, yy - 1, xx + 3 + b, yy + 6 + 2 * b, D.INK)
+            D.rect(layer, xx - 1 - b, yy, xx + 2 + b, yy + 5 + 2 * b, hx_(cols[k % 5]) if on else hx_("#5a5a6a"))
+            D.rect(layer, xx - 1 - b, yy, xx - b + b, yy + 1 + b, hx_("#ffffff"))
+            D.rect(layer, xx - 1, yy - 1, xx + 2, yy, hx_("#8a8a8a"))
+            if on and b:                                    # alone di luce attorno
+                for gx, gy in ((xx - 4 - b, yy + 3), (xx + 5 + b, yy + 3), (xx, yy + 9 + 2 * b)):
+                    D.rect(layer, gx, gy, gx + 1, gy + 1, hx_(cols[k % 5]))
     m = BAY < vis
     f[m] = layer[m]
 

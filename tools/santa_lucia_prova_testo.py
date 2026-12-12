@@ -7,10 +7,11 @@ from __future__ import annotations
 from engine import web3d
 from tools import santa_lucia_common as S
 
-SCENES = [("borgo", 4.6), ("siracusa", 6.0), ("palermo", 6.5)]
+STYLES = ["5A_grande", "5B_neve", "5C_lucine", "5D_festa", "5E_grande_festa"]
+SCENES = [("borgo", 4.6), ("siracusa", 6.0), ("leggende", 3.0)]
 
 
-def main(path="output/santa_lucia/prova_testo.png"):
+def main(path="output/santa_lucia/prova_testo2.png"):
     import importlib
     base = []
     for name, t in SCENES:
@@ -20,7 +21,7 @@ def main(path="output/santa_lucia/prova_testo.png"):
         fr = next(iter(web3d.frames(spec, [t])))
         base.append((name, t, ov, an, fr))
     shots = []
-    for style in S.CARD_STYLES:
+    for style in STYLES:
         S.CARD_STYLE[0] = style
         for name, t, ov, an, fr in base:
             f = fr.copy()
@@ -33,9 +34,9 @@ def main(path="output/santa_lucia/prova_testo.png"):
             shots.append((style, f))
     from PIL import Image, ImageDraw
     n = len(SCENES)
-    rows = len(S.CARD_STYLES)
+    rows = len(STYLES)
     k = 2                                                  # ingrandito 2x, solo la meta' bassa (dove c'e' il testo)
-    ch = (640 - 330) * k
+    ch = (640 - 430) * k
     sheet = Image.new("RGB", (n * 360 * k + (n + 1) * 10, rows * (ch + 46) + 10), (24, 20, 30))
     dr = ImageDraw.Draw(sheet)
     for i, (style, f) in enumerate(shots):
@@ -43,7 +44,7 @@ def main(path="output/santa_lucia/prova_testo.png"):
         x, y = 10 + c * (360 * k + 10), 10 + r * (ch + 46)
         if c == 0:
             dr.text((x, y + 4), f"{r + 1}. {style.upper()}", fill=(255, 230, 160), font_size=30)
-        sheet.paste(Image.fromarray(f[330:]).resize((360 * k, ch), Image.NEAREST), (x, y + 42))
+        sheet.paste(Image.fromarray(f[430:]).resize((360 * k, ch), Image.NEAREST), (x, y + 42))
     sheet.save(path)
     print(path)
 
