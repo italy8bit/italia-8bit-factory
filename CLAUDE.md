@@ -275,3 +275,10 @@ Specifica: prompt `prompt_claude_code_mondo_3d_lowpoly.md` (fasi 1-7). Stack sce
   precedente, accelerate insieme quanto basta (x1,06). `python3 -m tools.santa_lucia_video` -> `santa_lucia_60.mp4` e
   `SANTA_LUCIA_SOCIAL.mp4` (Reels/Shorts/TikTok: 1080x1920, 30 fps, H.264 High 4.2, AAC 48 kHz stereo; non va su git,
   e' oltre 100 MB) + `SANTA_LUCIA_COPERTINA.png`. Lettera `É` aggiunta al font SANS.
+- MODIFICHE GIULIO (12/12, ora gestisce lui il progetto): titoli in alto `S.banner()` nello stile dei cartelli
+  (blu, bordo oro, neve, lucine; piu' grandi dei sottotitoli). Domande d'apertura sotto il titolo: Venezia y 158,
+  Nord diviso in due (CHI PORTA I REGALI y 172 / AL NORD ITALIA? y 452). Finale 14,4 s con battuta di Giulio
+  ("La notte del 12 dicembre...") e CTA "E te? Hai fatto il bravo quest'anno?" (voce `cta.wav`): Lucia al centro in
+  groppa all'asinello, piu' grande, indica, saluta, occhiolino, poi loop su Venezia. Totale circa 69,4 s.
+  Gerarchia audio: voce > musica > effetti (`FX_GAIN 0.4` in `santa_lucia_video.py`, `synth.mix(fx_gain=)`).
+  Anteprima di un pezzo con la voce vera: `python3 -m tools.santa_lucia_video anteprima <pezzo>`.

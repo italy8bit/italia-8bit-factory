@@ -63,6 +63,7 @@ Il mondo 3D è fatto con three.js e disegnato in pixel art, tutto in codice, sen
 - Voce esterna (Gemini/ChatGPT): copione e tempi in `docs/santa_lucia/voce_esterna.md`; i file vanno in `audio/voce_esterna/santa_lucia/` (`01_borgo.wav` ... `10_finale.wav`), il montaggio li usa da solo.
 - Mappe dal satellite (rilievo SRTM/NASA, regioni ISTAT): `tools/santa_lucia_sat.py`.
 - Video da caricare (Instagram, Shorts, TikTok): `python3 -m tools.santa_lucia_video` -> `output/santa_lucia/SANTA_LUCIA_SOCIAL.mp4` + `SANTA_LUCIA_COPERTINA.png`.
+- Anteprima di un pezzo con voce e musica vere: `python3 -m tools.santa_lucia_video anteprima finale`. Video completo circa 69 s (finale con CTA).
 - Comparse (asinello, bue, poveri, fidanzato, soldato, Dante, ragazza svedese, Lucia seduta): `output/personaggi/comparse_foglio.png`
 - Video Santa Lucia: `docs/santa_lucia/info.md` (info verificate), `docs/santa_lucia/sceneggiatura.md`
 ## Video ufficiale: How to make real Italian pizza (30 s, 3D + switch 2D/3D)

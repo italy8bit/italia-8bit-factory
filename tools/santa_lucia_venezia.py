@@ -85,7 +85,7 @@ def hook(fr, t):
     for k, (line, col) in enumerate((("PERCHÉ SI", D.WHITE), ("CHIAMA", D.WHITE), ("SANTA", D.GOLD),
                                      ("LUCIA?", D.GOLD))):
         wob = int(round(1.5 * math.sin(t * 9 + k * 1.3)))
-        D.text(tmp, S.W // 2, 120 + k * 30 + wob, line, col, font="sans", scale=4, align="center")
+        D.text(tmp, S.W // 2, 158 + k * 30 + wob, line, col, font="sans", scale=4, align="center")
     m = S.BAY >= u
     fr[m] = tmp[m]
 
