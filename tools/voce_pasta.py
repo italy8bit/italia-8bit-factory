@@ -7,8 +7,8 @@ Modello: /home/user/voci/kokoro-v1.0.onnx e voices-v1.0.bin (release di kokoro-o
 
 Pronuncia dei nomi italiani (tabella del prompt video, sezione 6): le parole tra {graffe} non passano dal
 fonemizzatore inglese, che le storpia ("Penne" -> "pen", "Fusilli" -> "fiusilli"), ma sono scritte in fonemi a mano.
-La parolaccia non si registra: la battuta del ketchup è in due pezzi ("..., not" + "ketchup.") e in mezzo va il bip
-chiptune (tools/video_pasta.py).
+La battuta del ketchup si dice intera, parolaccia compresa (Giulio, 12/12: niente bip); nel sottotitolo resta
+"f***ing" (tools/video_pasta.py).
 """
 import json
 import re
@@ -50,14 +50,13 @@ BATTUTE = [
     ("co_d2", "Still bringing the bread, though.", "Still bringing the bread, though."),
     ("fu_a", "Fusilli. Nine to eleven minutes.", "{Fusilli}. Nine to eleven minutes."),
     ("fu_c", "Tomato and basil.", "Tomato and basil."),
-    ("fu_d1", "I said tomato, not", "I said tomato, not"),
-    ("fu_d2", "ketchup.", "ketchup."),
+    ("fu_d1", "I said tomato, not f***ing ketchup.", "I said tomato, not fucking ketchup."),
     ("c1", "What's your favorite pasta?", "What's your favorite pasta?"),
     ("c2", "Let me know in the comments.", "Let me know in the comments."),
     ("c3", "Ciao!", "{Ciao}!"),
 ]
 VELOCITA = {"af_heart": 1.0}
-PIU_VELOCE = {"fu_d1": 0.95, "fu_d2": 0.92}       # battuta del ketchup: asciutta, un filo più lenta
+PIU_VELOCE = {"fu_d1": 0.93}       # battuta del ketchup: asciutta, un filo più lenta
 
 
 def tts():

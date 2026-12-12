@@ -90,11 +90,11 @@ export async function create(spec, { W, H }) {
           vec2 sc = floor(vGW.xz / 0.05);
           float star = step(0.97, gh(sc)) * step(length(fract(vGW.xz / 0.05) - 0.5), 0.1) * (1.0 - smoothstep(0.1, 0.3, max(fw.x, fw.y) * 4.0));
           vec3 glass = mix(vec3(0.06, 0.15, 0.36), vec3(0.04, 0.09, 0.22), smoothstep(0.2, 2.5, d));
-          glass = mix(glass, vec3(0.17, 0.34, 0.58), smoothstep(2.5, 14.0, d));   // lontano sfuma nel blu del fondo del cielo
+          glass = mix(glass, vec3(0.07, 0.10, 0.22), smoothstep(2.5, 14.0, d));   // lontano sfuma nel blu del fondo del cielo
           diffuseColor.rgb = glass + vec3(0.35, 0.55, 0.8) * star * 0.6;
           totalEmissiveRadiance += vec3(0.30, 0.78, 1.0) * line * far * (1.0 - 0.6 * smoothstep(1.0, 6.0, d))
                                  + vec3(0.03, 0.08, 0.16) * far * (1.0 - smoothstep(0.0, 1.5, d))
-                                 + vec3(0.16, 0.30, 0.52) * smoothstep(2.5, 20.0, d); }   // lontano: luce propria, si unisce al cielo`);
+                                 + vec3(0.06, 0.09, 0.18) * smoothstep(2.5, 20.0, d); }   // lontano: luce propria, si unisce al cielo`);
     };
   }
   if (pop) {                                   // pozza di luce sotto il piedistallo (più tenue sulla griglia)

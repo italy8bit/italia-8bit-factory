@@ -92,17 +92,14 @@ def _t_battute():
 def battute():
     meta = {m["id"]: m for m in json.load(open(VOCE / "lines.json"))}
     t = _t_battute()
-    # seconde metà delle battute: subito dopo la prima (pausa breve); il ketchup dopo una pausa lunga e il bip
+    # seconde metà delle battute: subito dopo la prima (pausa breve); il ketchup dopo una pausa lunga, intero (niente bip, Giulio 12/12)
     t["fu_d1"] = 45.0 + 6.0
     for p in ("pe", "fa", "sp", "co"):
         t[f"{p}_d2"] = t[f"{p}_d1"] + meta[f"{p}_d1"]["dur"] + (0.1 if p == "fa" else 0.28)
-    t["bip"] = t["fu_d1"] + meta["fu_d1"]["dur"] + 0.02
-    t["fu_d2"] = t["bip"] + BIP + 0.02
     out = [dict(id=k, t=t[k], dur=m["dur"], text=m["text"], wav=VOCE / f"{k}.wav") for k, m in meta.items()]
     return sorted(out, key=lambda b: b["t"]), t
 
 
-BIP = 0.34
 _B = None
 
 
@@ -122,7 +119,7 @@ SUB = {"h1": "*Five* pastas.", "h2": "*Five* perfect partners.", "h3": "Stop *mi
        "c1": "What's your *favorite* pasta?", "c2": "Let me know in the *comments*.", "c3": "*Ciao!*"}
 for _n in ORDINE:
     SUB[_n[:2] + "_a"] = SB.frase_tempo(_n)
-UNITE = {"fa_d2": "fa_d1", "fu_d2": "fu_d1"}          # seconde metà che restano sotto lo stesso sottotitolo
+UNITE = {"fa_d2": "fa_d1"}          # seconde metà che restano sotto lo stesso sottotitolo
 
 
 def sottotitolo(t):
@@ -405,12 +402,6 @@ def audio(path, tratti):
         m = min(len(v), len(voce) - i)
         voce[i:i + m] += v[:m]
         spans.append((x["t"], x["t"] + x["dur"]))
-    # bip della parolaccia: sta nella traccia della voce (prende il suo posto), allo stesso livello
-    bp = SONG.bip(BIP)
-    i = int(tt["bip"] * sr)
-    ref = np.sqrt(np.mean(voce[int(tt["fu_d1"] * sr):i] ** 2)) + 1e-9
-    voce[i:i + len(bp)] += (bp * ref / np.sqrt(np.mean(bp ** 2)) * 0.8)[:, None]
-    spans.append((tt["bip"], tt["bip"] + BIP))
     mus = SONG.musica(DUR)
     fx = SONG.effetti(cues(), DUR)
     parla = np.zeros(len(voce), bool)

@@ -102,10 +102,11 @@ def proietta(cam, p):
 
 class CieloAllineato:
     """Look "griglia" (12/12, Giulio): il cielo notturno della libreria finisce esattamente dove la camera vede finire il
-    pavimento a griglia. A ogni fotogramma si calcola l'altezza dell'orizzonte (bordo del pavimento a 200 m) e la parte
-    bassa del cielo (la più chiara, dove nasce l'orizzonte) viene portata lì, un po' compressa (1,6x) per tenere le
-    stelle. Sopra l'orizzonte resta il cielo in movimento della libreria."""
-    S = 1.6
+    pavimento a griglia. A ogni fotogramma si calcola l'altezza dell'orizzonte (bordo del pavimento a 200 m) e il cielo
+    si sposta in verticale (senza deformarlo) perché all'orizzonte arrivi la sua riga RIGA: la parte notturna, blu
+    scura, con stelle, luna e nuvole (Giulio: "mi piaceva il cielo notturno più che azzurro"). Se l'orizzonte è più
+    in basso di RIGA il cielo resta com'è (nessuna riga ripetuta in alto)."""
+    RIGA = 200
 
     def __init__(self, bd, cam):
         self.bd, self.soft = bd, bd.soft
@@ -119,8 +120,8 @@ class CieloAllineato:
     def frame(self, t):
         sk = self.bd.frame(t)
         h = sk.shape[0]
-        y = np.arange(h, dtype=float)
-        src = np.clip(np.rint(h - 1 - (self.hy - y) * self.S), 0, h - 1).astype(int)
+        off = int(round(max(self.RIGA, self.hy) - self.hy))
+        src = np.clip(np.arange(h) + off, 0, h - 1)
         return sk[src]
 
 

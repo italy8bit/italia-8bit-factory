@@ -127,15 +127,9 @@
  },
  {
   "id": "fu_d1",
-  "text": "I said tomato, not",
-  "dur": 1.258,
-  "phonemes": "aɪ sˈɛd təmˈeɪɾoʊ, nˈɑːt"
- },
- {
-  "id": "fu_d2",
-  "text": "ketchup.",
-  "dur": 0.604,
-  "phonemes": "kˈɛtʃʌp."
+  "text": "I said tomato, not f***ing ketchup.",
+  "dur": 2.296,
+  "phonemes": "aɪ sˈɛd təmˈeɪɾoʊ, nˌɑːt fˈʌkɪŋ kˈɛtʃʌp."
  },
  {
   "id": "c1",
