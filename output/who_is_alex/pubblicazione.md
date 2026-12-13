@@ -18,7 +18,7 @@ Food. History. Culture. Statistics. (Sorry, France.) 🍝🏛️🇮🇹📊
 #italy #italian #pixelart #8bit #italianculture #italianfood #8bititaly
 
 ## Per piattaforma
-- **Instagram Reels:** caption + descrizione + hashtag. Copertina: il fotogramma IMPACT "WHO AM I?" (circa 2,4 s).
+- **Instagram Reels:** caption + descrizione + hashtag. Copertina: `who_is_alex_donghi_thumbnail.png` (IMPACT "WHO AM I?", senza sottotitoli, @8bititaly in basso).
 - **TikTok:** caption breve "Who the f*** is Alex Donghi? 🇮🇹 Follow him, capisci?" + 4-5 hashtag
   (#italy #italian #pixelart #8bititaly #italianfood).
 - **YouTube Shorts:** titolo "Who is Alex Donghi? 🇮🇹 #shorts" (senza parolaccia nel titolo, più sicuro per

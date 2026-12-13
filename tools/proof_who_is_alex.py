@@ -31,6 +31,7 @@ from characters import npc as NPCM
 from characters import lupo_luce as LU
 from characters.base import lupo_base_v2 as B
 from engine.gfx import arcade_font as AF
+from engine.gfx import hud_v2 as HV
 from engine.gfx import sprite_etichette as SE
 from tools import impact_frame as IF
 from engine.scene import hblur
@@ -543,9 +544,18 @@ def disegna(i, raw_finito, talk, masks=None):
     scritte(fr, t)
     if blur:
         fr = hblur(fr, blur)
-    SB.sottotitolo(fr, sottotitolo(t))
-    SB.firma(fr)
+    if COPERTINA:                                           # thumbnail: niente sottotitoli, firma in basso al centro
+        f, y = "@8bititaly", H - 30                         # stesso font della firma, minuscolo, su un riquadro
+        w = HV.measure(f)
+        HV.box(fr, (W - w) // 2 - 8, y - 4, (W + w) // 2 + 8, y + 13)
+        HV.text(fr, f, (W - w) // 2, y)
+    else:
+        SB.sottotitolo(fr, sottotitolo(t))
+        SB.firma(fr)
     return fr
+
+
+COPERTINA = False
 
 
 def corse(idx):
@@ -627,6 +637,12 @@ def main(argv):
         rendi(range(a, b), salva_png)
     elif argv and argv[0] == "monta":
         monta()
+    elif argv and argv[0] == "copertina":                  # thumbnail: IMPACT "WHO AM I?" completo
+        global COPERTINA
+        COPERTINA = True
+        t = float(argv[1]) if len(argv) > 1 else 2.5
+        rendi([int(round(t * FPS))], lambda i, img: Image.fromarray(img).resize((W * 3, H * 3), Image.NEAREST)
+              .save(os.path.join(OUT, "who_is_alex_donghi_thumbnail.png")))
     elif argv and argv[0] == "finale":                     # dopo l'ok di Giulio: stessi fotogrammi del proof
         monta("who_is_alex_donghi")
     elif argv and argv[0] == "prova":
