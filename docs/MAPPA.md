@@ -6,7 +6,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 ## Cartelle
 | Cartella | Cosa contiene |
 |---|---|
-| `docs/` | Bibbia (`BIBBIA.md`), schede di Alex e NPC, bozza 2.5D, questa mappa, registro degli approvati, note tecniche, fonti dei fatti (`fonti/`), script dei video (`scripts/`), vecchi prompt master (`master/`, solo archivio) |
+| `docs/` | Bibbia (`BIBBIA.md`), schede di Alex e NPC, bozza 2.5D, questa mappa, registro degli approvati, stile "montaggio dinamico + IMPACT" (`STILE_MONTAGGIO_DINAMICO.md`, proposta), note tecniche, fonti dei fatti (`fonti/`), script dei video (`scripts/`), vecchi prompt master (`master/`, solo archivio) |
 | `characters/` | Alex Donghi (`alex.py`, `alex_anim.py`), NPC (`npc.py`, `npc_base.py`), luce sul 2D (`lupo_luce.py`), pezzi del lupo 2D da cui nasce Alex (`lupo_*.py`, `base/`) |
 | `world/` | Mondo 3D three.js: `places/` (un file per ambiente), `lib/` (pixel, luci, libreria materiali, persone, particelle), `vendor/` (three.js, three.quarks) |
 | `engine/` | Motore Python: video, camera, grafica (`gfx/`), audio (`audio/`), movimento a tempo (`motion/`), mondo 3D (`web3d.py`, `world_video.py`), QA (`qa.py`) |

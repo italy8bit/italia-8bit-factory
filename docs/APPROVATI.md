@@ -62,6 +62,7 @@ La data è quella dei fogli orari.
 | Who is Alex Donghi?: durata 28 s, "Sooo..." a 0,5 s dopo lo zoom veloce, transizioni con camera veloce (Giulio, 13/12) | `videos/who_is_alex_storyboard.md` | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi?: note sul proof (niente NPC in spiaggia, 2 IMPACT, scritte grandi, primi piani, NPC seduti, niente uomo adulto) | `videos/who_is_alex_storyboard.md`, Bibbia v1.4 punti 5-6 | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi?: thumbnail (IMPACT "WHO AM I?", senza sottotitoli, @8bititaly in basso) | `archive/who_is_alex/who_is_alex_thumbnail.png` (`python3 -m tools.proof_who_is_alex copertina`) | APPROVATO | 13/12/2026 |
+| Stile "montaggio dinamico + IMPACT di rinforzo" (estratto da Who is Alex, per i prossimi prompt video) | `docs/STILE_MONTAGGIO_DINAMICO.md` | IN REVISIONE | 13/12/2026 |
 | Who is Alex Donghi? (28 s, con Alex, 2 IMPACT, voce am_michael, voce > musica > effetti) | `archive/who_is_alex/`, `tools/proof_who_is_alex.py` | APPROVATO E ARCHIVIATO | 13/12/2026 |
 | Who is Alex Donghi?: storyboard (10 riquadri veri, 30 s) | `videos/who_is_alex_storyboard.md`, `tools/storyboard_who_is_alex.py`, `output/who_is_alex/storyboard.png` | APPROVATO | 13/12/2026 |
 | Made in Italy: storyboard v2 (25 scene, 30 s; loghi ancorati al 48% della regione, pop grande che si ancora, zoom per regione 2,2-4,5x) | `videos/made_in_italy_storyboard.md`, `tools/storyboard_made_in_italy.py`, `output/made_in_italy/storyboard.png` | APPROVATO | 11/12/2026 |
