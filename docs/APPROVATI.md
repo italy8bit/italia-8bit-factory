@@ -61,7 +61,7 @@ La data è quella dei fogli orari.
 | Who is Alex Donghi?: musica chiptune e audio di prova | `engine/audio/song_who_is_alex.py`, `tools/voce_who_is_alex.py`, `tools/audio_who_is_alex.py`, `output/who_is_alex/audio_prova.m4a` | PROVA | 12/12/2026 |
 | Who is Alex Donghi?: durata 28 s, "Sooo..." a 0,5 s dopo lo zoom veloce, transizioni con camera veloce (Giulio, 13/12) | `videos/who_is_alex_storyboard.md` | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi?: note sul proof (niente NPC in spiaggia, 2 IMPACT, scritte grandi, primi piani, NPC seduti, niente uomo adulto) | `videos/who_is_alex_storyboard.md`, Bibbia v1.4 punti 5-6 | APPROVATO | 13/12/2026 |
-| Who is Alex Donghi?: proof completo (28 s) | `tools/proof_who_is_alex.py`, `output/who_is_alex/proof_who_is_alex.mp4` | IN REVISIONE | 13/12/2026 |
+| Who is Alex Donghi?: video finale (28 s, ok di Giulio al proof: "Render") | `tools/proof_who_is_alex.py`, `output/who_is_alex/who_is_alex_donghi.mp4`, `output/who_is_alex/pubblicazione.md` | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi?: storyboard (10 riquadri veri, 30 s) | `videos/who_is_alex_storyboard.md`, `tools/storyboard_who_is_alex.py`, `output/who_is_alex/storyboard.png` | IN REVISIONE | 12/12/2026 |
 | Made in Italy: storyboard v2 (25 scene, 30 s; loghi ancorati al 48% della regione, pop grande che si ancora, zoom per regione 2,2-4,5x) | `videos/made_in_italy_storyboard.md`, `tools/storyboard_made_in_italy.py`, `output/made_in_italy/storyboard.png` | APPROVATO | 11/12/2026 |
 | Made in Italy: i 20 loghi (15 di Giulio + 5 da Commons, Armani con aquila), max 100x44 px nativi, contorno scuro se il contrasto è basso | `assets/loghi/made_in_italy/`, `tools/loghi_sheet.py`, `output/made_in_italy/loghi_sheet.png` | APPROVATO | 11/12/2026 |

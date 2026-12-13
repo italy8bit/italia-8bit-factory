@@ -598,10 +598,10 @@ def salva_png(i, img):
         print(f"  fotogramma {i}", flush=True)
 
 
-def monta():
+def monta(nome="proof_who_is_alex"):
     from engine.contact import contact_sheet
     from engine.video import VideoWriter
-    out = os.path.join(OUT, "proof_who_is_alex.mp4")
+    out = os.path.join(OUT, f"{nome}.mp4")
     wav = os.path.join(TMP, "audio.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MIX, "-ar", "48000", wav], check=True)
     wr = VideoWriter(out, FPS, wav, DUR, size=(W, H), scale=3)
@@ -612,7 +612,7 @@ def monta():
         if i % 15 == 0 or i == N - 1:
             keys.append((i / FPS, img))
     wr.close()
-    contact_sheet(keys, os.path.join(OUT, "proof_who_is_alex_contact.png"), cols=8,
+    contact_sheet(keys, os.path.join(OUT, f"{nome}_contact.png"), cols=8,
                   title="Who is Alex Donghi? - proof (28 s, un fotogramma ogni 0,5 s)")
     print("  scritto", out)
     return out
@@ -627,6 +627,8 @@ def main(argv):
         rendi(range(a, b), salva_png)
     elif argv and argv[0] == "monta":
         monta()
+    elif argv and argv[0] == "finale":                     # dopo l'ok di Giulio: stessi fotogrammi del proof
+        monta("who_is_alex_donghi")
     elif argv and argv[0] == "prova":
         if not os.path.exists(os.path.join(TMP, "palette.json")):
             palette()

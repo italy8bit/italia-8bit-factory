@@ -1,4 +1,4 @@
-# Storyboard: Who is Alex Donghi? (IN REVISIONE, 13/12/2026)
+# Storyboard: Who is Alex Donghi? (APPROVATO, video finale 13/12/2026)
 
 ## Decisioni di Giulio (13/12/2026, notte)
 - IMPACT 2: etichette (sprite e parole) **+15%**, negli angoli, mai sul volto di Alex.
