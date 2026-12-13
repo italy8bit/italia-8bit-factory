@@ -103,3 +103,8 @@ città portuale dall'alto) vanno bene **come atmosfera**: colori, luce, composiz
 5. Mappa "come la vedeva Colombo" (senza America)?
 6. Voce di Alex: la stessa di "Who is Alex Donghi?" (Kokoro `am_michael`)? Musica chiptune in codice?
 7. Posso partire dalle prove di rischio (mare + palette)?
+
+## Risposte di Giulio (13/12/2026)
+1. Alex racconta da Alex vestito da Colombo: sì. 2. NPC: 2D (in attesa di conferma esplicita). 3. Costume minimo: sì.
+4-5. Da spiegare meglio (Lucayan "da lontano", mappa "senza America"). 6. Voce `am_michael`: sì; per ora **muto**.
+Partiti con la prova del mare e degli ambienti: solo fotogrammi fermi, niente animazioni lunghe (risparmio).
