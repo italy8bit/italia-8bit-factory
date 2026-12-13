@@ -43,7 +43,7 @@ Image.fromarray((m*255).astype('uint8')).save('/tmp/claude-0/s/932147603795/scra
 print("pizza bbox", xs.min(), xs.max(), ys.min(), ys.max())
 
 m = dil(~dil(~m, 5), 5)          # apertura: toglie le strisce sottili dell'ombra
-SH = -50
+SH = -48
 a = np.roll(a, SH, 0); m = np.roll(m, SH, 0)
 # ---- sfondo verde
 yy, xx = np.mgrid[0:H, 0:W]
@@ -85,10 +85,12 @@ def grad_text(fr, x, y, s, c1, c2, sc, extrude=4):
     lay[mk] = col[mk]
     fr[:] = lay
 
-grad_text(fr, W // 2, 98, "HOW TO MAKE", CR, (238, 232, 140), 2)
-grad_text(fr, W // 2, 404, "REAL", CR, (238, 232, 140), 2, 0) if False else None
-grad_text(fr, W // 2, 420, "REAL ITALIAN", RED_T, RED_B, 2, 3)
-grad_text(fr, W // 2, 462, "PIZZA", CR, (238, 232, 140), 5, 5)
+Y = (238, 226, 120)
+grad_text(fr, W // 2, 14, "HOW TO", CR, Y, 4, 5)
+grad_text(fr, W // 2, 76, "MAKE", CR, Y, 5, 5)
+grad_text(fr, W // 2, 414, "REAL", CR, Y, 4, 5)
+grad_text(fr, W // 2, 474, "ITALIAN", RED_T, RED_B, 3, 4)
+grad_text(fr, W // 2, 522, "PIZZA", CR, Y, 5, 5)
 D.text(fr, 8, H - 20, "@8bititaly", CR, "sans", 1)
 out = Image.fromarray(fr).resize((1080, 1920), Image.NEAREST)
 out.save(sys.argv[1]); print(out.size)
