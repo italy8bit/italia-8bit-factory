@@ -1,0 +1,16 @@
+ARCHIVIO: "WHO IS ALEX DONGHI?" (28 s, 9:16, inglese, con Alex, 2 IMPACT, loop perfetto)
+Approvato e archiviato da Giulio il 13/12/2026.
+- who_is_alex_final.mp4: video finale (copia leggera, H.264 CRF 23, stesso audio; QA CONSEGNABILE)
+- who_is_alex_thumbnail.png: copertina (IMPACT "WHO AM I?", senza sottotitoli, @8bititaly in basso)
+- who_is_alex_caption.txt: pacchetto pubblicazione (titolo, caption, descrizione, hashtag, piattaforme)
+- who_is_alex_qa.txt, contatto (un fotogramma ogni 0,5 s), storyboard (quello del 12/12, prima delle note di Giulio)
+Rigenerare l'originale (CRF 14, circa 30 minuti):
+  python3 -m tools.audio_who_is_alex          (mix voce > musica > effetti)
+  python3 -m tools.proof_who_is_alex          (fotogrammi + MP4)  poi  python3 -m tools.proof_who_is_alex finale
+  python3 -m tools.proof_who_is_alex copertina 2.5   (thumbnail)
+  (voce già pronta in audio/voice/who_is_alex/; per rifarla: /home/user/voci/.venv con kokoro-onnx,
+   /home/user/voci/.venv/bin/python tools/voce_who_is_alex.py am_michael)
+Codice: tools/proof_who_is_alex.py, tools/storyboard_who_is_alex.py, world/places/spiaggia.js,
+world/places/piazzetta.js (spec.tavolo), characters/alex_accessori.py, engine/gfx/sprite_etichette.py,
+engine/audio/song_who_is_alex.py, tools/voce_who_is_alex.py, tools/audio_who_is_alex.py.
+Storia e decisioni: videos/who_is_alex_storyboard.md. Eccezioni: docs/BIBBIA.md (v1.4, "Who is Alex Donghi?").
