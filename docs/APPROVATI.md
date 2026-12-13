@@ -20,7 +20,7 @@ Prima compilazione: 10/12/2026, ricostruita dalla storia dei commit e dalle sche
 | Disegno base del lupo (da cui nasce Alex) | `reference/lupo_base/lupo_base_v2_3viste.png` | APPROVATO | 03/12/2026 |
 | NPC v1: i 6 abitanti, misure (Alex k 1,45 m, adulto 1,45 m), `npc_base` | `characters/npc.py`, `characters/npc_base.py`, `docs/NPC_BIBBIA.md` | APPROVATO | 07/12/2026 |
 | NPC: prova nel vicolo con Alex | `tools/npc_prova_vicolo.py`, `output/npc/03_prova_vicolo.mp4` | PROVA | 07/12/2026 |
-| Alex: occhiali da sole (su/giù) e calice di spritz senza marchio (accessori sopra il disegno approvato) | `characters/alex_accessori.py`, `output/who_is_alex/accessori.png` | PROVA | 12/12/2026 |
+| Alex: occhiali da sole (su/giù) e calice di spritz senza marchio (accessori sopra il disegno approvato) | `characters/alex_accessori.py`, `output/who_is_alex/accessori.png` | APPROVATO | 13/12/2026 |
 | Alex 2.5D: come si integra nel 3D (con la regola della profondità) | `docs/ALEX_2_5D.md`, `output/alex/10_bozza_2_5d.png` | APPROVATO | 10/12/2026 |
 
 ## Stile
@@ -44,8 +44,8 @@ Prima compilazione: 10/12/2026, ricostruita dalla storia dei commit e dalle sche
 | Borgo dalle foto (collina, vicolo, vigneto, facciata) | `world/places/paesello.js`, `world/places/vicolo.js` | APPROVATO | 06/12/2026 |
 | Interni: cucina, salumeria, barberia, trattoria, soggiorno | `world/places/interni.js` | APPROVATO | 06/12/2026 |
 | Fogli orari (4 orari x 4 scenari) | `output/fogli_orari/` | APPROVATO (riferimento) | 06/12/2026 |
-| Spiaggia italiana dall'alto (ombrelloni, teli, battigia, mare) | `world/places/spiaggia.js` | PROVA | 12/12/2026 |
-| Piazzetta: tavolo del bar apparecchiato (solo con `spec.tavolo`; senza, la piazzetta approvata non cambia) | `world/places/piazzetta.js` | PROVA | 12/12/2026 |
+| Spiaggia italiana dall'alto (ombrelloni, teli, battigia, mare) | `world/places/spiaggia.js` | APPROVATO | 13/12/2026 |
+| Piazzetta: tavolo del bar apparecchiato (solo con `spec.tavolo`; senza, la piazzetta approvata non cambia) | `world/places/piazzetta.js` | APPROVATO | 13/12/2026 |
 | Santa Lucia (Italia in miniatura) | `world/places/santa_lucia.js` | PROVA | 06/12/2026 |
 | Mappa Italia "dal satellite" in codice (rilievo SRTM/ETOPO, terra che segue i confini ISTAT, paesi vicini scuriti) + 20 regioni con confini crema | `tools/italia_mappa_sheet.py`, `assets/geo/italia/`, `output/made_in_italy/mappa_sheet.png` | APPROVATO (look e versione 3D `world/places/italia_mappa.js`) | 11/12/2026 |
 
@@ -56,14 +56,14 @@ La data è quella dei fogli orari.
 | Cosa | File | Stato | Data |
 |---|---|---|---|
 | Who is Alex Donghi?: proposte 1, 2, 3, 5, 6 dello storyboard, niente freccia follow, musica chiptune in codice | `videos/who_is_alex_storyboard.md` | APPROVATO | 12/12/2026 |
-| Who is Alex Donghi?: sprite delle etichette (pasta, elmo, bandiera, grafico) | `engine/gfx/sprite_etichette.py`, `output/who_is_alex/etichette.png` | PROVA | 12/12/2026 |
+| Who is Alex Donghi?: sprite delle etichette (pasta, elmo, bandiera, grafico) | `engine/gfx/sprite_etichette.py`, `output/who_is_alex/etichette.png` | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi?: voce di Alex = Kokoro `am_michael` (scelta di Giulio) | `tools/voce_who_is_alex.py`, `audio/voice/who_is_alex/am_michael.wav` | APPROVATO | 12/12/2026 |
-| Who is Alex Donghi?: musica chiptune e audio di prova | `engine/audio/song_who_is_alex.py`, `tools/voce_who_is_alex.py`, `tools/audio_who_is_alex.py`, `output/who_is_alex/audio_prova.m4a` | PROVA | 12/12/2026 |
+| Who is Alex Donghi?: musica chiptune e audio di prova | `engine/audio/song_who_is_alex.py`, `tools/voce_who_is_alex.py`, `tools/audio_who_is_alex.py`, `output/who_is_alex/audio_prova.m4a` | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi?: durata 28 s, "Sooo..." a 0,5 s dopo lo zoom veloce, transizioni con camera veloce (Giulio, 13/12) | `videos/who_is_alex_storyboard.md` | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi?: note sul proof (niente NPC in spiaggia, 2 IMPACT, scritte grandi, primi piani, NPC seduti, niente uomo adulto) | `videos/who_is_alex_storyboard.md`, Bibbia v1.4 punti 5-6 | APPROVATO | 13/12/2026 |
-| Who is Alex Donghi?: thumbnail (IMPACT "WHO AM I?", senza sottotitoli, @8bititaly in basso) | `output/who_is_alex/who_is_alex_donghi_thumbnail.png` (`python3 -m tools.proof_who_is_alex copertina`) | IN REVISIONE | 13/12/2026 |
+| Who is Alex Donghi?: thumbnail (IMPACT "WHO AM I?", senza sottotitoli, @8bititaly in basso) | `output/who_is_alex/who_is_alex_donghi_thumbnail.png` (`python3 -m tools.proof_who_is_alex copertina`) | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi?: video finale (28 s, ok di Giulio al proof: "Render") | `tools/proof_who_is_alex.py`, `output/who_is_alex/who_is_alex_donghi.mp4`, `output/who_is_alex/pubblicazione.md` | APPROVATO | 13/12/2026 |
-| Who is Alex Donghi?: storyboard (10 riquadri veri, 30 s) | `videos/who_is_alex_storyboard.md`, `tools/storyboard_who_is_alex.py`, `output/who_is_alex/storyboard.png` | IN REVISIONE | 12/12/2026 |
+| Who is Alex Donghi?: storyboard (10 riquadri veri, 30 s) | `videos/who_is_alex_storyboard.md`, `tools/storyboard_who_is_alex.py`, `output/who_is_alex/storyboard.png` | APPROVATO | 13/12/2026 |
 | Made in Italy: storyboard v2 (25 scene, 30 s; loghi ancorati al 48% della regione, pop grande che si ancora, zoom per regione 2,2-4,5x) | `videos/made_in_italy_storyboard.md`, `tools/storyboard_made_in_italy.py`, `output/made_in_italy/storyboard.png` | APPROVATO | 11/12/2026 |
 | Made in Italy: i 20 loghi (15 di Giulio + 5 da Commons, Armani con aquila), max 100x44 px nativi, contorno scuro se il contrasto è basso | `assets/loghi/made_in_italy/`, `tools/loghi_sheet.py`, `output/made_in_italy/loghi_sheet.png` | APPROVATO | 11/12/2026 |
 | Made in Italy "one brand per region" (video n.2, 30 s, mappa 3D, voce af_heart, voce > musica > effetti) | `archive/made_in_italy/`, `tools/video_made_in_italy.py` | APPROVATO E ARCHIVIATO | 11/12/2026 |
