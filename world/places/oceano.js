@@ -4,7 +4,7 @@
 // spec.cam = {eye, target, mm} oppure spec.camFrames (una per fotogramma).
 // Unità in metri, y in alto; acqua ferma a y = 0.
 import * as THREE from '../vendor/three/three.module.js';
-import { hash } from '../lib/pixel.js';
+import { hash, pixelTexture } from '../lib/pixel.js';
 import { styleOf } from '../lib/style.js';
 import { aim } from '../lib/landscape.js';
 import { ship } from '../lib/nave.js';
@@ -28,7 +28,7 @@ export async function create(spec, { W, H }) {
 
   // ---------------------------------------------------------------- onde: somma di 5 sinusoidi, tutte periodiche in P
   // ogni onda: direzione, lunghezza, ampiezza, giri per periodo (intero = loop perfetto)
-  const A = 1 + 2.2 * storm;
+  const A = (1 + 2.2 * storm) * (spec.calm ?? 1);            // calm < 1: acqua di porto / fiume
   const WAVES = [[0.2, 23, 0.34, 1], [1.1, 13, 0.2, 2], [-0.7, 9, 0.12, 2], [2.4, 6.5, 0.07, 3], [-1.9, 4.1, 0.045, 4]]
     .map(([d, l, a, n]) => ({ dx: Math.cos(d), dz: Math.sin(d), k: TAU / l, a: a * A, w: TAU * n / P }));
   const height = (x, z, tau) => {
@@ -106,6 +106,7 @@ export async function create(spec, { W, H }) {
   far.rotation.x = -Math.PI / 2; far.position.y = -0.25; scene.add(far);
 
   if (isl) island(scene, surf, isl);
+  if (spec.porto) porto(scene, surf, spec.porto);
 
   // ---------------------------------------------------------------- navi
   const ships = (spec.ships ?? [{ tipo: 'nao', x: 0, z: 0, ry: 0 }]).map((d, i) => {
@@ -210,5 +211,90 @@ function island(scene, surf, isl) {
     const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6 + 0.9 * rnd(i, 13), 0), rock);
     r.position.set(b[0] + Math.cos(a) * 3, 0.1, b[2] + Math.sin(a) * 3); r.scale.y = 0.55; r.rotation.y = a;
     r.castShadow = true; scene.add(r);
+  }
+}
+
+// ---------------------------------------------------------------- il porto di Palos (1492), sul fiume
+// po = {z: riva}: la riva corre lungo x a z = po.z; terra verso +z. Molo di legno parallelo alla nave (che sta in z = 0),
+// passerella verso la riva, banchina di pietra, casse e barili, gru di legno, case bianche a tetti di coppi, chiesa col
+// campanile sulla collina, pini a ombrello e qualche palma. Niente scritte, stemmi o insegne.
+function porto(scene, surf, po) {
+  const Z = po.z ?? 14, rnd = (i, s) => Math.abs(Math.sin(i * 12.9898 + s * 78.233) * 43758.5453) % 1;
+  const add = (geo, mat, x, y, z, { ry = 0, cast = true } = {}) => {
+    const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = cast; m.receiveShadow = true; scene.add(m); return m; };
+  const tex = (size, fn, rep = [1, 1]) => { const t = pixelTexture(size, fn); t.repeat.set(rep[0], rep[1]); return t; };
+  const earth = surf({ map: tex(32, (x, y) => ['crema', 0.42 + 0.08 * (hash(x >> 2, y >> 2, 3) - 0.5) - (hash(x, y, 4) > 0.9 ? 0.08 : 0)], [40, 20]) });
+  const stone = surf({ map: tex(16, (x, y) => ['pietra', (y % 4 === 3 || (x + (y >> 2) * 3) % 8 === 7) ? 0.35 : 0.6 + 0.08 * (hash(x >> 3, y >> 2, 5) - 0.5)], [60, 1]) });
+  const plank = surf({ map: tex(16, (x, y) => ['legno', (x % 4 === 3 ? 0.3 : 0.52) + 0.08 * (hash(x >> 2, y >> 3, 6) - 0.5)], [6, 1]) });
+  const wood = surf({ color: new THREE.Color('#6a4024') }), dark = surf({ color: new THREE.Color('#2e1a10') });
+  const white = surf({ map: tex(16, (x, y) => ['bianco', 0.88 - (hash(x >> 1, y >> 1, 7) > 0.85 ? 0.06 : 0)]) });
+  const ochreWall = surf({ color: new THREE.Color('#f0d8a8') });
+  const roof = [surf({ color: new THREE.Color('#c0582e') }), surf({ color: new THREE.Color('#a8482a') }), surf({ color: new THREE.Color('#d06a3a') })];
+  const hole = surf({ color: new THREE.Color('#3a2a26') });
+  // terra e banchina
+  add(new THREE.BoxGeometry(400, 2.4, 200), earth, 0, 0.0, Z + 100, { cast: false });
+  add(new THREE.BoxGeometry(400, 3.2, 1.2), stone, 0, -0.4, Z + 0.4, { cast: false });
+  // collina dietro il paese (gobbe di terra)
+  for (let i = 0; i < 6; i++) {
+    const g = new THREE.SphereGeometry(30 + 14 * rnd(i, 1), 10, 6); g.scale(1, 0.32, 0.7);
+    add(g, earth, -90 + i * 38 + 10 * rnd(i, 2), 0.5, Z + 75 + 20 * rnd(i, 3), { cast: false });
+  }
+  // molo parallelo alla nave + passerella verso la riva
+  const deckY = 1.15;
+  add(new THREE.BoxGeometry(26, 0.22, 3.2), plank, 0, deckY, 6.0);
+  add(new THREE.BoxGeometry(3.4, 0.22, Z - 6.6), plank, 6, deckY, (Z + 6.6) / 2, { ry: 0 }).material = plank;
+  for (let x = -12; x <= 12; x += 2.6) for (const z of [4.5, 7.5]) add(new THREE.CylinderGeometry(0.16, 0.18, 3.4, 6), wood, x, deckY - 1.6, z);
+  for (let z = 8; z < Z; z += 2.4) for (const x of [4.4, 7.6]) add(new THREE.CylinderGeometry(0.16, 0.18, 3.4, 6), wood, x, deckY - 1.6, z);
+  for (let x = -12; x <= 12; x += 6) add(new THREE.CylinderGeometry(0.2, 0.2, 0.7, 6), dark, x, deckY + 0.45, 4.55);   // bitte
+  // casse, barili, sacchi sul molo e sulla banchina
+  const crate = surf({ color: new THREE.Color('#9a6a3a') }), barrel = surf({ color: new THREE.Color('#7a4a24') }), sack = surf({ color: new THREE.Color('#d8c49a') });
+  for (let i = 0; i < 26; i++) {
+    const onQuay = i > 9, x = onQuay ? -40 + 80 * rnd(i, 4) : -11 + 22 * rnd(i, 4), z = onQuay ? Z + 2 + 5 * rnd(i, 5) : 5.4 + 1.4 * rnd(i, 5);
+    const y = onQuay ? 1.2 : deckY + 0.11, k = rnd(i, 6);
+    if (k < 0.4) add(new THREE.BoxGeometry(0.9, 0.8, 0.9), crate, x, y + 0.4, z, { ry: k * 3 });
+    else if (k < 0.75) add(new THREE.CylinderGeometry(0.36, 0.36, 0.95, 8), barrel, x, y + 0.48, z);
+    else { const g = new THREE.SphereGeometry(0.45, 7, 5); g.scale(1, 0.6, 0.8); add(g, sack, x, y + 0.25, z, { ry: k * 4 }); }
+  }
+  // gru di legno sulla banchina (palo, braccio, corda)
+  add(new THREE.BoxGeometry(0.4, 7, 0.4), wood, -18, 4.6, Z + 2);
+  add(new THREE.BoxGeometry(6, 0.35, 0.35), wood, -16.2, 7.9, Z + 2, { ry: 0.3 });
+  add(new THREE.CylinderGeometry(0.04, 0.04, 4, 4), dark, -13.6, 5.9, Z + 1.2);
+  // barche a remi
+  for (let i = 0; i < 4; i++) {
+    const g = new THREE.SphereGeometry(1, 8, 4, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2); g.scale(2.2, 0.55, 0.8);
+    add(g, wood, -36 + i * 9 + 3 * rnd(i, 7), 0.35, Z - 2.5 - 2 * rnd(i, 8), { ry: 0.3 * (rnd(i, 9) - 0.5) });
+  }
+  // case: file sulla banchina e su per la collina; muri bianchi (qualcuno ocra), tetti a padiglione di coppi
+  function house(x, z, w, d, h, i) {
+    const wall = rnd(i, 10) > 0.8 ? ochreWall : white;
+    const base = 1.2 + Math.max(0, (z - Z - 20) * 0.12);
+    add(new THREE.BoxGeometry(w, h, d), wall, x, base + h / 2, z);
+    const r = new THREE.CylinderGeometry(0.0, Math.hypot(w, d) / 2 * 1.08, h * 0.32 + 0.6, 4); r.rotateY(Math.PI / 4); r.scale(w / Math.max(w, d), 1, d / Math.max(w, d));
+    add(r, roof[i % 3], x, base + h + h * 0.16 + 0.3, z);
+    add(new THREE.BoxGeometry(1.0, 1.9, 0.1), hole, x - w * 0.2, base + 0.95, z - d / 2 - 0.03, { cast: false });    // porta
+    for (let k = 0; k < Math.floor(w / 2.4); k++)                                                                  // finestrelle
+      add(new THREE.BoxGeometry(0.6, 0.7, 0.1), hole, x - w / 2 + 1.4 + k * 2.4, base + h - 1.1, z - d / 2 - 0.03, { cast: false });
+  }
+  let i = 0;
+  for (let row = 0; row < 5; row++) for (let c = -7; c <= 7; c++) {
+    if (row === 0 && Math.abs(c) < 2) continue;                           // spazio davanti alla passerella
+    const w = 5 + 3 * rnd(i, 11), d = 5 + 2 * rnd(i, 12), h = 4 + 3 * rnd(i, 13) - row * 0.2;
+    house(c * 9 + 2 * rnd(i, 14), Z + 9 + row * 10 + 2 * rnd(i, 15), w, d, h, i); i++;
+  }
+  // chiesa sulla collina: navata, abside, campanile con cuspide (niente croci né scritte)
+  const cz = Z + 62, cy = 1.2 + (cz - Z - 20) * 0.12;
+  add(new THREE.BoxGeometry(18, 9, 9), ochreWall, -8, cy + 4.5, cz);
+  const nr = new THREE.CylinderGeometry(0.1, 7, 4, 4, 1); nr.rotateY(Math.PI / 4); nr.scale(1.8, 1, 0.9); add(nr, roof[1], -8, cy + 11, cz);
+  add(new THREE.BoxGeometry(5, 16, 5), ochreWall, 4, cy + 8, cz - 1);
+  add(new THREE.BoxGeometry(5.4, 0.6, 5.4), white, 4, cy + 16.3, cz - 1);
+  for (const dx of [-1, 1]) add(new THREE.BoxGeometry(1.0, 2.2, 0.2), hole, 4 + dx * 1.2, cy + 13.5, cz - 3.55, { cast: false });   // celle campanarie
+  const sp = new THREE.CylinderGeometry(0, 3.4, 5, 4); sp.rotateY(Math.PI / 4); add(sp, roof[0], 4, cy + 19.1, cz - 1);
+  // pini a ombrello e qualche palma
+  const trunk = surf({ color: new THREE.Color('#6a4a30') }), pine = [surf({ color: new THREE.Color('#2e6a34') }), surf({ color: new THREE.Color('#4a8a3a') })];
+  for (let k = 0; k < 18; k++) {
+    const x = -80 + 160 * rnd(k, 20), z = Z + 50 + 40 * rnd(k, 21), y = 1.2 + (z - Z - 20) * 0.12, h = 9 + 4 * rnd(k, 22);
+    add(new THREE.CylinderGeometry(0.3, 0.45, h * 0.8, 5), trunk, x, y + h * 0.4, z);
+    const c1 = new THREE.SphereGeometry(h * 0.42, 9, 4); c1.scale(1, 0.38, 1); add(c1, pine[0], x, y + h * 0.86, z);
+    const c2 = new THREE.SphereGeometry(h * 0.28, 8, 4); c2.scale(1, 0.4, 1); add(c2, pine[1], x - h * 0.1, y + h * 0.97, z - h * 0.08);
   }
 }

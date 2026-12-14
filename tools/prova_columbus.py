@@ -33,6 +33,23 @@ SHOTS = {
                                                   "ships": [{"tipo": "caravella", "x": 0, "z": 0, "ry": 1.2}],
                                                   "cam": {"eye": [12, 6, 16], "target": [-6, 3, -60], "mm": 30}}),
     ],
+    "palos": [
+        ("3 PALOS DALL'ALTO, MATTINA", "giorno", 0, {"calm": 0.35, "porto": {"z": 14}, "ships": [{"tipo": "nao", "x": 0, "z": 0, "ry": 0}],
+                                                  "cam": {"eye": [-10, 48, -46], "target": [0, 2, 16], "mm": 26}}),
+        ("3 IL MOLO, BASSO", "giorno", 0, {"calm": 0.35, "porto": {"z": 14}, "ships": [{"tipo": "nao", "x": 0, "z": 0, "ry": 0}],
+                                                  "cam": {"eye": [22, 2.6, 9], "target": [0, 6, 6], "mm": 24}}),
+        ("3 LA NAVE LASCIA IL MOLO", "alba", 0, {"calm": 0.5, "porto": {"z": 14}, "ships": [{"tipo": "nao", "x": -6, "z": -14, "ry": 0.25},
+                                                  {"tipo": "caravella", "x": -34, "z": -24, "ry": 0.2, "phase": 0.4}],
+                                                  "cam": {"eye": [40, 14, -46], "target": [-4, 4, 0], "mm": 26}}),
+    ],
+    "mappa": [
+        ("2 MAPPA 1492: TUTTO", "giorno", 0, {"place": "mappa_1492", "route": 1.0,
+                                             "cam": {"eye": [-28, 112, 38], "target": [-28, 0, 6], "mm": 30}}),
+        ("2 DOLLY SULLA SPAGNA", "giorno", 0, {"place": "mappa_1492", "route": 0.12,
+                                             "cam": {"eye": [-6, 24, 10], "target": [-6, 0, 1], "mm": 30}}),
+        ("2 LA ROTTA VERSO OVEST", "giorno", 0, {"place": "mappa_1492", "route": 0.6,
+                                             "cam": {"eye": [-36, 46, 30], "target": [-40, 0, 10], "mm": 28}}),
+    ],
 }
 
 

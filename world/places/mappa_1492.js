@@ -1,0 +1,131 @@
+// IL MONDO COME LO IMMAGINAVA COLOMBO (PROVA, 14/12/2026, video "Columbus", scena 2).
+// Europa e Africa vere (Natural Earth 1:50m, dominio pubblico); niente Americhe; la costa est dell'Asia (98-150 E)
+// spostata di -200 gradi, dall'altra parte dell'Atlantico (assets/geo/mondo/mondo_1492.json, tools/prova_columbus.py).
+// Unità: 1 = 1 grado di latitudine; x verso est (longitudine x cos 35), z verso sud, y in alto.
+// Mare a pixel che si muove piano (periodo P), terra che sale appena dal mare con un bordo di sabbia, linee di rotta
+// "da portolano" che escono da due rose dei venti (niente scritte), la rotta di Colombo tratteggiata (spec.route 0..1),
+// tre navi piccole, segnaposto su Genova e Palos (le etichette le mette la grafica, spec.anchors).
+import * as THREE from '../vendor/three/three.module.js';
+import { hash, pixelTexture } from '../lib/pixel.js';
+import { styleOf } from '../lib/style.js';
+import { aim } from '../lib/landscape.js';
+import { ship } from '../lib/nave.js';
+
+const LAT0 = 35, KX = Math.cos(LAT0 * Math.PI / 180);
+export const xy = (lon, lat) => [lon * KX, -(lat - LAT0)];
+// rotta: Palos -> Canarie (La Gomera) -> verso ovest, all'"Asia" (dove poi c'è Guanahani)
+const ROUTE = [[-6.9, 37.2], [-9.5, 33.5], [-14.0, 29.5], [-17.2, 28.1], [-30, 27.4], [-45, 26.4], [-60, 25.4], [-74.5, 24.1]];
+export const CAM = { eye: [-28, 70, 30], target: [-28, 0, 4], mm: 30 };
+
+export async function create(spec, { W, H }) {
+  const ST = styleOf(spec), P = spec.loop_period || 8;
+  const surf = (o) => ST.surf(o);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 5000);
+  scene.add(camera);
+  scene.add(new THREE.HemisphereLight(0xdff2ff, 0x8a6a50, 1.2));
+  const sun = new THREE.DirectionalLight(0xfff0d8, 2.0); sun.position.set(-40, 80, -30); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 1, far: 300 });
+  scene.add(sun, sun.target);
+
+  // mare: blu profondo a pixel, con piccole increspature che scorrono (periodiche)
+  const seaTex = pixelTexture(32, (x, y) => ['mare', 0.34 + (hash(x, y, 9) > 0.985 ? 0.07 : 0)]);
+  seaTex.repeat.set(40, 26);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 260), surf({ map: seaTex }));
+  sea.rotation.x = -Math.PI / 2; sea.position.set(-30, 0, 0); sea.receiveShadow = true; scene.add(sea);
+
+  // terra
+  const data = await (await fetch('/assets/geo/mondo/mondo_1492.json')).json();
+  // colori della terra da una texture che copre tutta la mappa (lon -112..52, lat -14..74): verde con macchie più
+  // scure, deserto (Sahara e Arabia) ocra, nord più secco. Un colore per pixel della texture: niente strisce.
+  const X0 = -112 * KX, X1 = 52 * KX, Z0 = -(74 - LAT0), Z1 = -(-14 - LAT0), TW = 512, TH = 280;
+  const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
+  const cx2 = cv.getContext('2d'), im = cx2.createImageData(TW, TH);
+  const pal = { g: [78, 116, 64], g2: [72, 110, 60], d: [190, 160, 110], d2: [182, 152, 104], n: [112, 122, 88] };
+  for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) {
+    const x = X0 + (X1 - X0) * (i + 0.5) / TW, z = Z0 + (Z1 - Z0) * (j + 0.5) / TH, lat = LAT0 - z, lon = x / KX;
+    const n = hash(i, j, 6) * 0.8 + hash(i >> 3, j >> 3, 5) * 0.2;
+    const desert = lon > -18 && lon < 60 && lat > 14 && lat < 33 + 4 * (hash(i >> 4, j >> 4, 7) - 0.5);
+    const c = desert ? (n > 0.55 ? pal.d2 : pal.d) : lat > 56 ? pal.n : (n > 0.55 ? pal.g2 : pal.g);
+    const o = ((TH - 1 - j) * TW + i) * 4; im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = 255;
+  }
+  cx2.putImageData(im, 0, 0);
+  const landTex = new THREE.CanvasTexture(cv);
+  landTex.magFilter = THREE.NearestFilter; landTex.minFilter = THREE.NearestFilter; landTex.generateMipmaps = false;
+  landTex.colorSpace = THREE.NoColorSpace;
+  landTex.repeat.set(1 / (X1 - X0), 1 / (Z1 - Z0)); landTex.offset.set(-X0 / (X1 - X0), -Z0 / (Z1 - Z0));
+  const landMat = surf({ map: landTex }), sideMat = surf({ color: new THREE.Color('#8a6a40') }), sandMat = surf({ color: new THREE.Color('#e8d09a') });
+  for (const p of data.poligoni) {
+    const pts = p.r.map(([lo, la]) => new THREE.Vector2(...xy(lo, la)));
+    if (pts.length < 3) continue;
+    const shape = new THREE.Shape(pts);
+    // bordo di sabbia: la stessa forma appena sopra il mare (si vede solo sulla costa, dove la terra rientra)
+    const sg = new THREE.ShapeGeometry(shape); sg.rotateX(Math.PI / 2);
+    const sm = new THREE.Mesh(sg, sandMat); sm.position.y = 0.06; sm.receiveShadow = true; scene.add(sm);
+    const g = new THREE.ExtrudeGeometry(shape, { depth: 0.45, bevelEnabled: false });
+    g.rotateX(Math.PI / 2);                                   // la forma sta nel piano xz, lo spessore scende sotto y
+    const m = new THREE.Mesh(g, [landMat, sideMat]); m.position.y = 0.5; m.castShadow = true; m.receiveShadow = true; scene.add(m);
+  }
+
+  // linee di rotta da portolano: 16 raggi da due rose dei venti in mezzo al mare (sottili ma non da 1 pixel)
+  const lineMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#5a86b8') });
+  for (const [lo, la] of [[-25, 40], [-55, 18]]) {
+    const [cx, cz] = xy(lo, la);
+    for (let k = 0; k < 16; k++) {
+      const a = k / 16 * Math.PI * 2, L = 70;
+      const g = new THREE.PlaneGeometry(L, k % 2 ? 0.1 : 0.16); g.rotateX(-Math.PI / 2); g.translate(L / 2, 0, 0); g.rotateY(a);
+      const m = new THREE.Mesh(g, lineMat); m.position.set(cx, 0.03, cz); scene.add(m);
+    }
+    const rose = new THREE.Mesh(new THREE.CircleGeometry(1.4, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color('#f4e6c8') }));
+    rose.rotation.x = -Math.PI / 2; rose.position.set(cx, 0.05, cz); scene.add(rose);
+    for (let k = 0; k < 4; k++) {                               // stella a 4 punte (rossa e blu), senza lettere
+      const st = new THREE.Shape([new THREE.Vector2(0, 3.2), new THREE.Vector2(0.55, 0), new THREE.Vector2(0, -0.6), new THREE.Vector2(-0.55, 0)]);
+      const sg = new THREE.ShapeGeometry(st); sg.rotateZ(k * Math.PI / 2); sg.rotateX(-Math.PI / 2);
+      const sm = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: new THREE.Color(k % 2 ? '#2a4a8a' : '#c4261f') }));
+      sm.position.set(cx, 0.07, cz); scene.add(sm);
+    }
+  }
+
+  // rotta tratteggiata (si disegna fino a spec.route, 0..1; o routeFrames per fotogramma)
+  const dashMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#f4aa3c') });
+  const path = new THREE.CatmullRomCurve3(ROUTE.map(([lo, la]) => { const [x, z] = xy(lo, la); return new THREE.Vector3(x, 0.12, z); }));
+  const dashes = [], ND = 90;
+  for (let k = 0; k < ND; k++) {
+    const p0 = path.getPointAt(k / ND), p1 = path.getPointAt((k + 0.55) / ND);
+    const d = p1.clone().sub(p0), g = new THREE.BoxGeometry(d.length(), 0.08, 0.28);
+    const m = new THREE.Mesh(g, dashMat); m.position.copy(p0).add(p1).multiplyScalar(0.5); m.rotation.y = -Math.atan2(d.z, d.x);
+    scene.add(m); dashes.push(m);
+  }
+  // segnaposto (spilli rossi) su Genova, Palos e l'arrivo
+  const pinMat = surf({ color: new THREE.Color('#c4261f') }), pinTop = surf({ color: new THREE.Color('#fff6ec') });
+  const anchors = {};
+  for (const [name, lo, la] of [['genova', 8.93, 44.41], ['palos', -6.9, 37.2], ['arrivo', -74.5, 24.1]]) {
+    const [x, z] = xy(lo, la);
+    const pin = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.6, 8), pinMat); pin.rotation.x = Math.PI; pin.position.set(x, 1.6, z); pin.castShadow = true; scene.add(pin);
+    const top = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), pinMat); top.position.set(x, 2.5, z); top.castShadow = true; scene.add(top);
+    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 4), pinTop); hl.position.set(x - 0.18, 2.72, z - 0.18); scene.add(hl);
+    anchors[name] = new THREE.Vector3(x, 3.2, z);
+  }
+  // tre navi piccole (scala da plastico) vicino a Palos
+  const fleet = [['nao', 0, 0], ['caravella', -1.6, 1.2], ['caravella', -1.8, -1.3]].map(([tipo, dx, dz], i) => {
+    const s = ship(surf, { tipo, seed: i + 1 }); s.group.scale.setScalar(0.07);
+    scene.add(s.group); return { s, dx, dz, i };
+  });
+
+  const C = spec.cam || CAM;
+  function update(t, tau) {
+    if (spec.camFrames) { const F = spec.camFrames; aim(camera, F[Math.min(F.length - 1, Math.max(0, Math.round(t * 30)))]); }
+    else aim(camera, C);
+    seaTex.offset.set(((tau % P) + P) % P / P, 0);
+    const r = spec.routeFrames ? spec.routeFrames[Math.min(spec.routeFrames.length - 1, Math.max(0, Math.round(t * 30)))] : (spec.route ?? 1);
+    dashes.forEach((m, k) => { m.visible = k / ND < r; });
+    const fp = spec.fleetAt ?? Math.max(0.02, r * 0.97);              // le navi stanno sulla punta della rotta
+    const p = path.getPointAt(Math.min(0.999, fp)), q = path.getPointAt(Math.min(1, fp + 0.01)), dir = Math.atan2(q.z - p.z, q.x - p.x);
+    for (const { s, dx, dz, i } of fleet) {
+      s.group.position.set(p.x + dx * Math.cos(dir) - dz * Math.sin(dir), 0.02, p.z + dx * Math.sin(dir) + dz * Math.cos(dir));
+      s.group.rotation.y = -dir; s.update(tau, P, i / 3);
+    }
+  }
+  return { scene, camera, anchors,
+    post: { fogColor: [0.72, 0.87, 0.94], fogNear: 400, fogFar: 2000, fogSteps: 4, fogMax: 0.2, sat: 1.1, ditherBias: 0.55 }, update };
+}

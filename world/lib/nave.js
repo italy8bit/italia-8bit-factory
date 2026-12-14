@@ -65,6 +65,7 @@ function squareSail(w, h, belly) {
 // vela latina (triangolo) appesa a un'antenna inclinata
 function lateenSail(len, drop, belly) {
   const pos = [], n = 5;
+  const uv = [];
   const P = (u, v) => {                                           // u lungo l'antenna, v verso il basso
     const x = -len / 2 + u * len, y = (u - 0.5) * len * 0.55 - v * drop * (1 - u);
     return [x, y, belly * Math.sin(Math.PI * u) * Math.sin(Math.PI * Math.min(1, v)) * (1 - u * 0.5)];
@@ -72,8 +73,11 @@ function lateenSail(len, drop, belly) {
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
     const a = P(i / n, j / n), b = P((i + 1) / n, j / n), c = P((i + 1) / n, (j + 1) / n), d = P(i / n, (j + 1) / n);
     pos.push(...a, ...b, ...c, ...a, ...c, ...d);
+    const U = [[i / n, j / n], [(i + 1) / n, j / n], [(i + 1) / n, (j + 1) / n], [i / n, (j + 1) / n]];
+    for (const k of [0, 1, 2, 0, 2, 3]) uv.push(0.15 + 0.7 * U[k][0], 1 - U[k][1]);
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.computeVertexNormals();
   return g;
 }
@@ -101,8 +105,16 @@ export function ship(surf, { tipo = 'nao', seed = 1 } = {}) {
   const dark = surf({ color: new THREE.Color('#3a2214') });
   const wood = surf({ color: new THREE.Color('#7a4a26') });
   const band = surf({ color: new THREE.Color('#b0402a') });         // fascia di colore sotto il parapetto
-  const sailTex = pixelTexture(16, (x, y) => ['lino', (x % 8 === 7 ? 0.74 : 0.86) - (y % 8 === 7 ? 0.05 : 0)]);
+  // vela di lino a teli; con croce = croce rossa "patente" (bracci che si allargano), simbolo storico delle vele del 1492
+  const cloth = (x, y) => ['lino', (x % 8 === 7 ? 0.74 : 0.86) - (y % 8 === 7 ? 0.05 : 0)];
+  const sailTex = pixelTexture(32, cloth);
+  const crossTex = pixelTexture(32, (x, y) => {
+    const dx = Math.abs(x - 15.5), dy = Math.abs(y - 15.5);
+    const arm = (a, b) => a < 9.5 && b < 1.6 + a * 0.32;           // braccio lungo a, largo che cresce verso il bordo
+    return (arm(dx, dy) || arm(dy, dx)) ? ['pomodoro', 0.42] : cloth(x, y);
+  });
   const sailMat = surf({ map: sailTex, color: new THREE.Color('#fff4e0'), side: THREE.DoubleSide });
+  const crossMat = surf({ map: crossTex, color: new THREE.Color('#fff4e0'), side: THREE.DoubleSide });
 
   const H = hull(L, B, D, nao ? {} : { sheerStern: 1.1, sheerBow: 0.8 });
   add(new THREE.Mesh(H.geo, hullMat));
@@ -153,7 +165,7 @@ export function ship(surf, { tipo = 'nao', seed = 1 } = {}) {
     for (const [w, h, y] of m.sails || []) {
       const yard = stick([m.x + 0.3, deckY + y + h / 2 + 0.1, -w / 2 - 0.5], [m.x + 0.3, deckY + y + h / 2 + 0.1, w / 2 + 0.5], 0.11, wood);
       body.add(yard);
-      const s = new THREE.Mesh(squareSail(w, h, 1.0), sailMat);
+      const s = new THREE.Mesh(squareSail(w, h, 1.0), w > 4 ? crossMat : sailMat);   // croce sulle vele grandi
       s.position.set(m.x + 0.4, deckY + y, 0); add(s, true); sails.push(s);
       // due scotte spesse dagli angoli bassi al bordo
       for (const z of [-1, 1]) body.add(stick([m.x + 0.6, deckY + y - h / 2, z * w * 0.46], [m.x - 1.5, deckY + 0.6, z * B * 0.42], 0.04, dark));
@@ -162,7 +174,7 @@ export function ship(surf, { tipo = 'nao', seed = 1 } = {}) {
       const [len, drop] = m.lateen;
       const ant = new THREE.Group(); ant.position.set(m.x, deckY + m.h * 0.62, 0);
       ant.add(stick([-len / 2, -len * 0.27, 0], [len / 2, len * 0.27, 0], 0.09, wood));
-      const s = new THREE.Mesh(lateenSail(len, drop, 0.7), sailMat); s.castShadow = true; s.receiveShadow = true; ant.add(s);
+      const s = new THREE.Mesh(lateenSail(len, drop, 0.7), crossMat); s.castShadow = true; s.receiveShadow = true; ant.add(s);
       body.add(ant); sails.push(s);
     }
     // sartie: 2 per lato, spesse, dalla testa d'albero al bordo

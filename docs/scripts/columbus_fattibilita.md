@@ -114,3 +114,10 @@ Giulio: NPC 2D ok; Lucayan da lontano ok; mappa "come la vedeva Colombo" (senza 
 Fatto: luce del riflesso del sole corretta, sabbia chiara, palme nuove (tronco ad anelli, foglie larghe), cielo `tempesta`
 (nuvole fitte, lampo con fulmine una volta per periodo, luce `tempesta` in `styles/lights.json`), prova delle onde 3 s muta
 (`videos/columbus_prova_onde.json`). Tempo di render: circa 50 s di calcolo per 1 s di video (90 s = circa 75 minuti).
+
+## 14/12/2026 (2)
+Giulio: croci rosse sulle vele sì. Fatto: croce rossa "patente" sulle vele grandi e sulla latina (`world/lib/nave.js`);
+porto di Palos 1492 dentro l'oceano (`spec.porto`, acqua calma `spec.calm`): banchina di pietra, molo, casse, gru, barche,
+case bianche, chiesa col campanile, pini; mappa del 1492 `world/places/mappa_1492.js` (dati Natural Earth, dominio pubblico,
+`assets/geo/mondo/mondo_1492.json`): Europa e Africa vere, niente America, Asia spostata a ovest dell'Atlantico, rose dei
+venti da portolano, rotta tratteggiata, spilli su Genova, Palos e arrivo, tre navi in miniatura.
