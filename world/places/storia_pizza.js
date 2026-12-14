@@ -22,7 +22,8 @@
 //   ONTARIO (x = -400, z = +400): 1962, al tramonto. Diner "spaziale" sulla strada: banco rosso, sgabelli cromati,
 //         scacchi, divanetti; sul tavolo la prima pizza all'ananas e la lattina aperta senza marca. Fuori: insegna con lo
 //         Sputnik e la freccia al neon (forme), macchina anni '50, pompa di benzina, scudo stile Route 66.
-// (prossimo: il plastico)
+//   PLASTICO (x = +400, z = +400): l'Atlantico in miniatura su un tavolo, di notte: Italia con 29 luci, Islanda,
+//         Canada (bandierine), rotta del pomodoro con la nave (spec.plastico_rotta), luci che si spengono (spec.luci29).
 // Niente scritte nel mondo: barattoli, sacchi e lattine senza etichette, nessun marchio.
 // spec.shots = [{eye, target, mm}] (uno per secondo). spec.inside = true: luce di casa per il rig.
 import * as THREE from '../vendor/three/three.module.js';
@@ -38,6 +39,7 @@ export const VICOLO = [-400, 0];
 export const PLEBISCITO = [0, 400];
 export const BASSO = [0, -400];
 export const ONTARIO = [-400, 400];
+export const PLASTICO = [400, 400];
 
 export async function create(spec, { W: SW, H: SH }) {
   // lightTweak: ritocchi della scheda luce del cielo (come il video Columbus: alba più alta e più calda)
@@ -1012,6 +1014,135 @@ export async function create(spec, { W: SW, H: SH }) {
     scene.userData.neon = neon;
   }
 
+  // =================================================================================================================
+  // IL PLASTICO: l'Atlantico in miniatura su un grande tavolo di legno, di notte (1 m = 1 grado di longitudine,
+  // Mercatore). A destra l'Italia (verde acceso) con le 29 luci, a sinistra il Nordamerica col confine del Canada,
+  // in mezzo l'Islanda. Bandierine di Canada e Islanda su spillone (disegnate, niente scritte). Il resto del mondo
+  // è color sabbia, per non distrarre. Opzioni: spec.plastico_rotta (rotta a puntini dall'America a Napoli e la nave
+  // col pomodoro), spec.luci29 = {t0, dt} (le luci si spengono una a una da t0, ogni dt secondi).
+  // =================================================================================================================
+  {
+    const PX = PLASTICO[0], PZ = PLASTICO[1], LON0 = -35, K = 1;
+    const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * 180 / Math.PI, MY0 = merc(48.5);
+    const MX = (lon, lat) => [PX + (lon - LON0) * K, PZ - (merc(lat) - MY0) * K];
+    const X0p = MX(-100, 0)[0], X1p = MX(30, 0)[0], Z0p = MX(0, 70)[1], Z1p = MX(0, 25)[1];
+    const Wp = X1p - X0p, Dp = Z1p - Z0p, CXp = (X0p + X1p) / 2, CZp = (Z0p + Z1p) / 2;
+    // mare animato (le onde scorrono col periodo del video)
+    const mareP = await waterTex('mare', [1, 1], 1.25);
+    { const g = new THREE.PlaneGeometry(Wp, Dp); g.rotateX(-Math.PI / 2); g.translate(CXp, 0, CZp);
+      const m = new THREE.Mesh(worldUV(g, 3), surf({ map: mareP.tex, color: new THREE.Color('#9ab8ff') })); m.receiveShadow = true; scene.add(m); }
+    scene.userData.mareP = mareP;
+    // luci calde sopra il tavolo, come in un museo: il plastico si legge anche di notte
+    for (const [lo, la] of [[-80, 50], [-50, 55], [-20, 55], [10, 45]]) { const [x, z] = MX(lo, la);
+      const L = new THREE.PointLight(0xffe0b0, 0, 70, 1.0); L.position.set(x, 22, z + 8); L.userData = { practical: 'lamp', base: 30 }; scene.add(L); }
+    // il tavolo: cornice di legno rialzata, fianchi, pavimento di legno scuro tutto attorno
+    for (const [w, d, x, z] of [[Wp + 3, 1.5, CXp, Z0p - 0.75], [Wp + 3, 1.5, CXp, Z1p + 0.75], [1.5, Dp, X0p - 0.75, CZp], [1.5, Dp, X1p + 0.75, CZp]]) {
+      putW(new THREE.BoxGeometry(w, 0.6, d), Mt.parquet, x, 0.1, z, 1.5);
+      put(new THREE.BoxGeometry(w, 0.08, d), col('#e0a048'), x, 0.42, z, false);                   // filo dorato sulla cornice
+    }
+    putW(new THREE.BoxGeometry(Wp + 3, 9, Dp + 3), woodD, CXp, -4.7, CZp, 2);                 // il tavolo affonda nel mare di notte (quello di Gaeta, a -9)
+    // terre: forme vere semplificate (lon, lat), rialzate di 35 cm
+    const terra = ptex(16, (x, y) => ['prato', 0.5 + 0.12 * (hash(x >> 1, y >> 1, 61) - 0.5)]);
+    const terraIt = ptex(16, (x, y) => ['prato', 0.66 + 0.1 * (hash(x >> 1, y >> 1, 62) - 0.5)]);
+    const sabbia = ptex(16, (x, y) => ['ocra', 0.62 + 0.1 * (hash(x >> 1, y >> 1, 63) - 0.5)]);
+    const ghiaccio = ptex(16, (x, y) => ['bianco', 0.8 + 0.1 * (hash(x >> 1, y >> 1, 64) - 0.5)]);
+    const land = (pts, mat, holes = [], h = 0.35) => {
+      const sh = new THREE.Shape(pts.map(([lo, la]) => { const [x, z] = MX(lo, la); return new THREE.Vector2(x - PX, -(z - PZ)); }));
+      for (const hp of holes) sh.holes.push(new THREE.Path(hp.map(([lo, la]) => { const [x, z] = MX(lo, la); return new THREE.Vector2(x - PX, -(z - PZ)); })));
+      const g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.08, bevelSegments: 1 });
+      g.rotateX(-Math.PI / 2); g.translate(PX, 0, PZ);
+      const m = new THREE.Mesh(worldUV(g, 2), mat); m.castShadow = m.receiveShadow = true; scene.add(m); return m;
+    };
+    const ITA = [[7.53, 43.78], [8.45, 44.25], [8.93, 44.41], [9.85, 44.05], [10.3, 43.55], [10.55, 42.93], [11.2, 42.42], [12.25, 41.75],
+      [13.0, 41.25], [13.95, 40.95], [14.33, 40.62], [15.0, 40.4], [15.65, 40.0], [16.05, 39.1], [15.85, 38.62], [15.65, 38.0], [16.15, 38.05],
+      [16.6, 38.8], [17.15, 38.95], [16.55, 39.75], [16.95, 40.45], [18.0, 40.1], [18.37, 39.8], [18.52, 40.15], [17.45, 40.85], [16.2, 41.4],
+      [15.95, 41.95], [14.75, 42.1], [13.85, 42.9], [13.5, 43.62], [12.6, 44.1], [12.3, 44.5], [12.3, 45.25], [13.1, 45.7], [13.75, 45.65],
+      [13.5, 46.4], [12.2, 47.05], [10.45, 46.9], [9.3, 46.5], [8.15, 46.25], [7.0, 45.85], [6.8, 45.4], [6.65, 44.9], [7.5, 44.1]];
+    const SIC = [[12.42, 37.8], [12.75, 38.18], [13.55, 38.05], [15.55, 38.28], [15.1, 37.55], [15.3, 37.08], [15.1, 36.68], [14.35, 36.95], [12.6, 37.6]];
+    const SAR = [[8.4, 41.15], [9.2, 41.25], [9.75, 40.4], [9.6, 39.25], [8.85, 38.9], [8.4, 39.5], [8.15, 40.65]];
+    land(ITA, terraIt); land(SIC, terraIt); land(SAR, terraIt);
+    // l'Europa attorno all'Italia (sabbia): penisola iberica, Francia, Europa centrale, Balcani
+    land([[-5.6, 36.0], [-2, 36.7], [0, 38.7], [0.5, 40.5], [3.2, 42], [3, 43.3], [4.5, 43.4], [6.5, 43.1], [7.53, 43.78], [6.65, 44.9],
+      [6.8, 45.4], [7.0, 45.85], [8.15, 46.25], [9.3, 46.5], [10.45, 46.9], [12.2, 47.05], [13.5, 46.4], [13.75, 45.65], [14.5, 45.2],
+      [15.5, 44], [17.5, 43], [19.5, 41.8], [19.4, 40.3], [21, 38], [22.5, 36.5], [24, 38], [23, 40], [26, 40.8], [26, 41.5], [29, 41.2],
+      [28, 43], [29.7, 45.2], [30, 46], [30, 55], [21, 55], [19.5, 54.4], [14, 54], [11, 54], [9.5, 55], [8.5, 57], [8, 55], [8.6, 53.9],
+      [5, 53.4], [4, 51.5], [1.6, 50.9], [-1.5, 49.6], [-1.6, 48.6], [-4.7, 48.5], [-2, 47.2], [-1.2, 46], [-1.5, 43.4], [-8, 43.7],
+      [-9.3, 43], [-8.9, 38.5], [-9, 37], [-7.4, 37.2]], sabbia);
+    land([[5, 58], [5, 62], [10, 64], [14, 67], [17, 69.6], [23, 69.9], [30, 69.9], [30, 60], [23, 60], [21, 60.5], [17.5, 61], [19, 63.5],
+      [22, 65.5], [25, 65.5], [21, 63], [18.5, 60], [19, 59], [16.5, 56.2], [14, 55.5], [12.6, 56.4], [11, 58.8], [8, 58]], sabbia);
+    land([[-5.7, 50], [1.5, 51.2], [1.7, 52.7], [0, 53.5], [-1.6, 55.6], [-2, 57.7], [-3, 58.6], [-5, 58.6], [-6, 56.5], [-4.8, 55], [-3, 54],
+      [-3, 53.3], [-4.5, 52], [-5, 51.7]], sabbia);
+    land([[-10, 51.6], [-6, 52.2], [-6, 54], [-8.2, 55.2], [-10, 54.2]], sabbia);
+    land([[-17, 25.1], [-15, 28], [-13, 27.7], [-9.8, 29.5], [-9.5, 32.5], [-6.8, 34], [-5.9, 35.8], [-2, 35.1], [3, 36.8], [10, 37.3],
+      [11, 35], [10, 33.5], [15, 32], [20, 30.5], [24, 32], [30, 31.3], [30, 25.1]], sabbia);
+    land([[-55, 69.9], [-52, 68], [-52, 64], [-48, 61], [-44, 59.8], [-42, 61], [-40, 65], [-35, 66], [-25, 69.9]], ghiaccio);
+    land([[-24, 65.5], [-22, 66.4], [-16, 66.5], [-13.6, 65.5], [-14.5, 64.4], [-18, 63.4], [-22.5, 63.8]], terra);       // Islanda
+    // Nordamerica (verde): Canada e costa est degli Stati Uniti, con la baia di Hudson e i Grandi Laghi
+    land([[-100, 25.1], [-97.5, 25.1], [-97.5, 27.8], [-94, 29.6], [-90, 29.2], [-88, 30.3], [-84, 30], [-82.7, 27.5], [-81.2, 25.2],
+      [-80, 25.3], [-80.5, 28], [-81, 30.5], [-80.5, 32], [-76, 35], [-75.5, 38.5], [-74, 40.5], [-70, 41.5], [-70, 43.8], [-66, 44.5],
+      [-64, 45.3], [-61, 45.5], [-60, 47], [-64, 48.5], [-66.5, 49.2], [-60, 50.3], [-56, 51.6], [-58, 54], [-61.5, 56], [-64.5, 60],
+      [-70, 59], [-77, 60.5], [-78, 62.5], [-74, 62.5], [-68, 63], [-64, 66], [-62, 67], [-66, 69.9], [-100, 69.9]], terra,
+      [[[-94, 61], [-86, 64], [-82, 62.8], [-78, 60.5], [-78, 58], [-79, 54], [-82, 55], [-88, 55.5], [-92, 57]],
+       [[-92, 46.7], [-89, 48.5], [-85, 48], [-84.5, 46.5]], [[-88, 42], [-87.5, 45.9], [-85, 45.8], [-86.5, 42]],
+       [[-84, 43.2], [-84.5, 46], [-81.5, 46], [-80, 44.8], [-82.5, 43]], [[-83.5, 41.6], [-83, 42.2], [-80, 43], [-79, 42.6]],
+       [[-80, 43.2], [-79, 43.8], [-76.5, 44.2], [-76, 43.3]]]);
+    land([[-59, 47.6], [-57.5, 50.5], [-55.5, 51.6], [-53, 49.5], [-52.7, 46.7]], terra);
+    // il confine del Canada: puntini bianchi luminosi
+    { const BR = [[-100, 49], [-95, 49], [-89.5, 48], [-84.5, 46.5], [-82.4, 45], [-82.5, 43], [-79, 43], [-76.5, 44.2], [-74.8, 45], [-71.5, 45],
+        [-69.2, 47.4], [-67.8, 47], [-67.2, 45.2]];
+      for (let i = 0; i < BR.length - 1; i++) { const [ax, az] = MX(...BR[i]), [bx, bz] = MX(...BR[i + 1]), n = Math.max(1, Math.round(Math.hypot(bx - ax, bz - az) / 0.7));
+        for (let k = 0; k < n; k++) put(new THREE.BoxGeometry(0.3, 0.05, 0.3), glow('#fff4e0'), ax + (bx - ax) * k / n, 0.44, az + (bz - az) * k / n, false); } }
+    // Alpi innevate: qualche cono basso sopra l'Italia del nord
+    for (let i = 0; i < 7; i++) { const [x, z] = MX(7.3 + i * 0.95, 46.15 + 0.3 * Math.sin(i * 1.7)), r = 0.5 + 0.25 * hash(i, 1, 66);
+      B.add(placed(new THREE.IcosahedronGeometry(r, 0), x, 0.4, z, { s: [1.3, 0.55, 1], ry: i }), col(i % 2 ? '#f4f0e8' : '#e4e0ec')); }
+    // il Vesuvio vicino a Napoli (piccolo cono marrone col pennacchio)
+    { const [x, z] = MX(14.43, 40.82); put(new THREE.ConeGeometry(0.4, 0.55, 7), col('#7a5040'), x, 0.7, z); }
+    // bandierine su spillone: Canada (Ontario) e Islanda. Bandiere disegnate a pixel (forme, niente scritte)
+    const FOGLIA = ['................', '.......##.......', '......####......', '..#...####...#..', '..##..####..##..', '...##########...',
+      '#..##########..#', '##.##########.##', '.##############.', '..############..', '...##########...', '....########....',
+      '...##########...', '.......##.......', '.......##.......', '................'];                  // foglia d'acero a pixel
+    const flagTex = (kind) => kind === 'ca'
+      ? ptex(32, (x, y) => { if (x < 8 || x >= 24) return ['pomodoro', 0.5];
+          const r = FOGLIA[Math.floor(y / 2)] || '', c = r[x - 8];
+          return c === '#' ? ['pomodoro', 0.5] : ['bianco', 0.95]; })
+      : ptex(32, (x, y) => { const cx = Math.abs(x - 11.5), cy = Math.abs(y - 15.5);
+          if (cx < 2 || cy < 2) return ['pomodoro', 0.45]; if (cx < 4 || cy < 4) return ['bianco', 0.92]; return ['maiolica', 0.35]; });
+    const flags = [];
+    if (spec.bandiere !== false) for (const [kind, lo, la] of [['ca', -79.4, 43.7], ['is', -19, 64.9]]) {
+      const [x, z] = MX(lo, la);
+      put(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 6), col('#e8e0d4'), x, 1.6, z);
+      put(new THREE.SphereGeometry(0.12, 8, 6), col('#e0a048'), x, 2.95, z);
+      const fg = new THREE.Group(); fg.position.set(x + 0.05, 2.45, z); scene.add(fg);
+      const f = put(new THREE.PlaneGeometry(1.4, kind === 'ca' ? 0.7 : 1.0, 8, 1), flagTex(kind), 0.7, 0, 0, true, fg);
+      f.material = new THREE.MeshBasicMaterial({ map: f.material.map, color: new THREE.Color('#e8e0e0'), side: THREE.DoubleSide });   // si legge anche di notte
+      f.userData.base = f.geometry.attributes.position.array.slice();
+      flags.push(f); }
+    scene.userData.flagsP = flags;
+    // le 29 luci: le città d'Italia (lon, lat), lucine calde che si spengono una a una
+    const CITTA = [[9.19, 45.46], [12.5, 41.9], [7.69, 45.07], [14.27, 40.85], [11.34, 44.49], [11.25, 43.77], [8.93, 44.41], [10.99, 45.44],
+      [11.88, 45.41], [12.33, 45.44], [16.87, 41.12], [13.36, 38.12], [15.09, 37.5], [10.21, 45.54], [9.67, 45.7], [10.33, 44.8], [10.93, 44.65],
+      [13.78, 45.65], [12.39, 43.11], [14.21, 42.46], [13.52, 43.62], [9.11, 39.22], [15.65, 38.11], [18.17, 40.35], [17.24, 40.47],
+      [14.77, 40.68], [12.57, 44.06], [11.12, 46.07], [13.23, 46.06]];
+    const luci = CITTA.map(([lo, la], i) => { const [x, z] = MX(lo, la);
+      const on = put(new THREE.SphereGeometry(0.11, 8, 6), glow('#ffd060'), x, 0.55, z, false);
+      const off = put(new THREE.SphereGeometry(0.08, 8, 6), col('#3a2a24'), x, 0.5, z, false); off.visible = false; return { on, off }; });
+    const itL = new THREE.PointLight(0xffc060, 0, 14, 1.2); { const [x, z] = MX(12.5, 42.5); itL.position.set(x, 3, z); } itL.userData = { practical: 'lamp', base: 12 }; scene.add(itL);
+    scene.userData.luci29 = { luci, itL };
+    // la rotta del pomodoro (dall'America a Napoli) e la nave: solo con spec.plastico_rotta
+    if (spec.plastico_rotta) {
+      const R = [[-80, 26.5], [-65, 31], [-45, 35], [-25, 37], [-9.5, 36.2], [-5.6, 35.95], [0, 37.5], [8, 38.6], [12, 39.8], [14.2, 40.7]];
+      for (let i = 0; i < R.length - 1; i++) { const [ax, az] = MX(...R[i]), [bx, bz] = MX(...R[i + 1]), n = Math.max(1, Math.round(Math.hypot(bx - ax, bz - az) / 1.2));
+        for (let k = 0; k < n; k++) put(new THREE.BoxGeometry(0.32, 0.04, 0.1), glow('#ff5a3a'), ax + (bx - ax) * k / n, 0.06, az + (bz - az) * k / n, false).rotation.y = -Math.atan2(bz - az, bx - ax); }
+      const [sx, sz] = MX(-30, 36.6), sg = new THREE.Group(); sg.position.set(sx, 0, sz); sg.rotation.y = -0.1; scene.add(sg);
+      const sp = (geo, m, x, y, z, s = true) => put(geo, m, x, y, z, s, sg);
+      sp(new THREE.BoxGeometry(2.4, 0.5, 0.8), wood, 0, 0.25, 0); sp(new THREE.BoxGeometry(0.7, 0.4, 0.82), wood, -0.9, 0.65, 0);
+      sp(new THREE.BoxGeometry(2.42, 0.08, 0.82), col('#e0a048'), 0, 0.46, 0, false);
+      for (const [x, h] of [[-0.6, 1.6], [0.2, 2.0], [0.9, 1.4]]) { sp(new THREE.CylinderGeometry(0.04, 0.04, h, 5), woodD, x, 0.5 + h / 2, 0);
+        sp(new THREE.BoxGeometry(0.06, h * 0.45, h * 0.42), white, x + 0.06, 0.6 + h * 0.55, 0); }
+      for (let k = 0; k < 6; k++) sp(new THREE.SphereGeometry(0.09, 8, 6), col('#e23a26'), 0.3 + 0.18 * (k % 3), 0.58, -0.15 + 0.25 * (k >> 1) * 0.6, false);   // i pomodori sul ponte
+      scene.userData.naveP = sg; }
+  }
+
   B.build(scene);
 
   function update(t, tau) {
@@ -1020,6 +1151,12 @@ export async function create(spec, { W: SW, H: SH }) {
     const fk = 1 + 0.14 * Math.sin(w * 6 * tau) + 0.07 * Math.sin(w * 11 * tau + 1);           // le fiamme tremano
     for (const f of flick) { f.g.scale.set(1, fk, 1); f.L.intensity = f.base * fk; }
     scene.userData.mare.set(tau); scene.userData.gulls(tau);
+    if (scene.userData.mareP) scene.userData.mareP.set(tau);
+    for (const f of scene.userData.flagsP || []) { const a = f.geometry.attributes.position, b0 = f.userData.base;
+      for (let i = 0; i < a.count; i++) { const x = b0[i * 3] + 0.7; a.array[i * 3 + 2] = 0.08 * x * Math.sin(w * 4 * tau - x * 3); } a.needsUpdate = true; }
+    if (scene.userData.luci29 && spec.luci29) { const { luci, itL } = scene.userData.luci29, { t0, dt } = spec.luci29;
+      const n = Math.max(0, Math.min(luci.length, Math.floor((t - t0) / dt) + 1));
+      luci.forEach((l, i) => { l.on.visible = i >= n; l.off.visible = i < n; }); itL.userData.base = 12 * (1 - n / luci.length); }
     (scene.userData.neon || []).forEach((b, i) => b.visible = (Math.floor(tau * 4) + i) % 3 !== 0);   // lampadine che si rincorrono (periodo 0,75 s)
     for (const b of gulls) { b.position.y = SEA + 0.08 * Math.sin(w * 2 * tau + b.userData.ph); b.rotation.z = 0.04 * Math.sin(w * 2 * tau + b.userData.ph * 2); }
   }
