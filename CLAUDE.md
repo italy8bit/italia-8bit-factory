@@ -71,6 +71,7 @@ Claude Code lo controlla contro la Bibbia, segnala cosa manca, poi storyboard, p
 - `THREE.ColorManagement.enabled = false`. Animazioni d'ambiente periodiche (`loop_period`) per il loop.
 - Loghi reali: ammessi solo nel formato "Made in Italy" (Bibbia 13.2, v1.3), su livello grafico separato.
 - Vietati (regole invariate anche se il balcone ha ancora cipressi a cono da sistemare più avanti): cipressi a cono appuntito, alberi slavati, cielo pallido, marchi, scritte nelle scene.
+- **Mappe: sempre la mappa NASA in stile 8bit** (Giulio, 14/12/2026): `python3 -m tools.mappa_nasa <nome> <lon0> <lon1> <lat0> <lat1> <larghezza> [merc|equi] [z]` -> `assets/geo/nasa/<nome>_8bit.png`.
 - Prova veloce di un fotogramma: `python3 -m tests.still_world videos/<v>.json 0.5 output/x.png`.
 
 ## Pixel stabili (non cambiare senza rifare i test)

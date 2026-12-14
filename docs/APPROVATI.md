@@ -71,6 +71,8 @@ La data è quella dei fogli orari.
 | The history of pizza: voce di Spicchio = Kokoro `af_nicole` (scelta di Giulio) | `tools/spicchio_voci.py`, `output/spicchio/voce_af_nicole.m4a` | APPROVATO | 14/12/2026 |
 | The history of pizza: Alex vestito da pizzaiolo (giacca, grembiule, cappello col tricolore, baffoni; eccezione del solo video alla regola "niente caricatura") | `characters/alex_pizzaiolo.py`, `output/storia_pizza/alex_pizzaiolo.png` | APPROVATO | 15/12/2026 |
 | Metodo per costruire luoghi e palazzi (Giulio: "salva tutto") | `docs/COSTRUIRE_LUOGHI.md`, `world/lib/architettura.js` | APPROVATO | 15/12/2026 |
+| REGOLA MAPPE: ogni mappa usa la mappa NASA in stile 8bit (rilievi e fondali veri, metodo di Columbus/Made in Italy). Generatore per qualsiasi zona | `tools/mappa_nasa.py`, `assets/geo/nasa/` | APPROVATO | 14/12/2026 |
+| The history of pizza: inquadrature del plastico (camera bassa sulla mappa, orizzonte e cielo sopra) | `tools/prove_luoghi/plastico.json`, `output/storia_pizza/mondo/08_plastico.png` | APPROVATO | 14/12/2026 |
 | pizza30 "How to make real Italian pizza" (video ufficiale n.1) | `archive/pizza30/` | APPROVATO E CONSEGNATO | 09/12/2026 |
 
 ## Documenti
