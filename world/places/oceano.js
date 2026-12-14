@@ -292,7 +292,7 @@ function villaggio(scene, surf, isl, P, rings, rnd, height, LP) {
       const f = (ph * 4 + i / NP) % 1;                  // 4 giri di fumo per periodo
       s.position.set(fb[0] + 2.6 * f * f + 0.25 * Math.sin(6 * f + i), fb[1] + 0.8 + 8 * f, fb[2] - 1.2 * f * f);
       s.rotation.set(i, 2 * f, i * 0.5);                // opachi (lo stile V3 non vuole trasparenze): crescono e si sciolgono
-      s.scale.setScalar(Math.max(0.001, (0.9 + 2.2 * f) * Math.min(1, f * 10) * Math.sqrt(1 - f)));
+      s.scale.setScalar(Math.max(0.001, (0.7 + 1.6 * f) * Math.min(1, f * 10) * Math.sqrt(1 - f)));
     });
   };
 }
