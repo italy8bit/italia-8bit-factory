@@ -114,6 +114,54 @@ export async function create(spec, { W, H }) {
     cap.position.set(lx, ly + 0.24, lz); scene.add(cap);
     const pl = new THREE.PointLight(0xffa850, 6, 9, 1.6); pl.position.set(lx, ly, lz); scene.add(pl);
   }
+  // ---------------------------------------------------------------- segni di terra (scena 7): uccelli marini e un ramo
+  // uccelli = {x, y, z, r, n}: stormo che gira in tondo (1 giro per periodo), ali che battono (giri interi in P)
+  const birds = [];
+  if (spec.uccelli) {
+    const U = spec.uccelli, wht = surf({ color: new THREE.Color('#f4f0e8') }), gry = surf({ color: new THREE.Color('#7a7c88'), side: THREE.DoubleSide });
+    for (let i = 0; i < (U.n || 5); i++) {
+      const g = new THREE.Group();
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 4), wht); b.scale.set(2.2, 1, 1); g.add(b);
+      const hd = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 4), wht); hd.position.set(0.36, 0.05, 0); g.add(hd);
+      const wings = [-1, 1].map(sd => {
+        const wg = new THREE.BufferGeometry();
+        wg.setAttribute('position', new THREE.Float32BufferAttribute([0.15, 0, 0, -0.2, 0, 0, -0.05, 0, sd * 0.9], 3));
+        wg.computeVertexNormals();
+        const w = new THREE.Mesh(wg, gry); g.add(w); return w;
+      });
+      scene.add(g); birds.push({ g, wings, i });
+    }
+  }
+  let ramo = null;
+  if (spec.ramo) {
+    const br = surf({ color: new THREE.Color('#5a3a20') }), lf = surf({ color: new THREE.Color('#2e7a30'), side: THREE.DoubleSide });
+    ramo = new THREE.Group();
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 1.8, 5), br); st.rotation.z = Math.PI / 2; ramo.add(st);
+    const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.7, 4), br); tw.position.set(0.3, 0, 0.2); tw.rotation.set(Math.PI / 2, 0, 0.8); ramo.add(tw);
+    for (let q = 0; q < 7; q++) {
+      const l = new THREE.Mesh(new THREE.CircleGeometry(0.16, 5), lf); l.scale.set(1.8, 1, 1);
+      l.position.set(-0.6 + q * 0.22, 0.06, (q % 2 ? 0.14 : -0.14)); l.rotation.set(-Math.PI / 2 + 0.3 * (q % 3 - 1), 0, q); ramo.add(l);
+    }
+    scene.add(ramo);
+  }
+  function segni(tau) {
+    const ph = tau / P;
+    if (spec.uccelli) {
+      const U = spec.uccelli, n = U.n || 5;
+      for (const { g, wings, i } of birds) {
+        const a = TAU * (ph + i / n), r = (U.r || 8) * (0.8 + 0.25 * ((i * 7) % 3));
+        g.position.set(U.x + Math.cos(a) * r, U.y + 0.8 * Math.sin(TAU * (ph * 2 + i / n)) + (i % 3) * 0.7, U.z + Math.sin(a) * r);
+        g.rotation.set(0.25, -a - Math.PI / 2, 0);
+        const fl = 0.7 * Math.sin(TAU * (ph * 10 + i * 0.37));
+        wings[0].rotation.x = -fl; wings[1].rotation.x = fl;
+      }
+    }
+    if (ramo) {
+      const [rx, rz] = spec.ramo;
+      ramo.position.set(rx, height(rx, rz, tau) + 0.02, rz);
+      ramo.rotation.set(0.08 * Math.sin(TAU * ph * 2), 0.4 + 0.15 * Math.sin(TAU * ph), 0.06 * Math.cos(TAU * ph * 2));
+    }
+  }
   const islU = isl ? island(scene, surf, isl, height, P) : null;
   if (spec.porto) porto(scene, surf, spec.porto);
 
@@ -133,6 +181,7 @@ export async function create(spec, { W, H }) {
     updateSea(tau);
     for (const { s, d } of ships) s.update(tau, P, d.phase || 0);
     if (islU) islU(tau);
+    segni(tau);
   }
   const anchors = {};
   if (ships.length) { const s0 = ships[0].s, d0 = ships[0].d; anchors.prua = new THREE.Vector3((d0.x || 0) + s0.length / 2 - 2.6, s0.deckY + 0.6, d0.z || 0); }

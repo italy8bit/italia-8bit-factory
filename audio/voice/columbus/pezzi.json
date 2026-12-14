@@ -1,0 +1,312 @@
+{
+ "pezzi": [
+  {
+   "testo": "Imagine leaving everything behind…",
+   "voce": "am_michael",
+   "inizio": 0.5,
+   "fine": 2.667,
+   "finestra": [
+    0.5,
+    3.4
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "to sail into an *ocean* you barely understand.",
+   "voce": "am_michael",
+   "inizio": 3.6,
+   "fine": 6.502,
+   "finestra": [
+    3.6,
+    6.8
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "In *1492*, Christopher Columbus, born in *Genoa*,",
+   "voce": "am_michael",
+   "inizio": 7.3,
+   "fine": 11.002,
+   "finestra": [
+    7.3,
+    10.6
+   ],
+   "sfora_s": 0.402
+  },
+  {
+   "testo": "set sail from Spain, hoping to reach *Asia* by sailing west.",
+   "voce": "am_michael",
+   "inizio": 11.042,
+   "fine": 14.908,
+   "finestra": [
+    10.7,
+    14.8
+   ],
+   "sfora_s": 0.108
+  },
+  {
+   "testo": "Three ships.",
+   "voce": "am_michael",
+   "inizio": 15.3,
+   "fine": 16.133,
+   "finestra": [
+    15.3,
+    16.6
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "The *Santa Maria*, the *Pinta* and the *Niña*.",
+   "voce": "am_michael",
+   "inizio": 16.8,
+   "fine": 19.253,
+   "finestra": [
+    16.8,
+    19.8
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "And a boss from Genoa.",
+   "voce": "am_michael",
+   "inizio": 20.3,
+   "fine": 21.643,
+   "finestra": [
+    20.3,
+    22.1
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "Capisci?",
+   "voce": "am_michael",
+   "inizio": 22.4,
+   "fine": 23.152,
+   "finestra": [
+    22.4,
+    23.7
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "The coast slowly disappeared.",
+   "voce": "am_michael",
+   "inizio": 24.6,
+   "fine": 26.19,
+   "finestra": [
+    24.6,
+    27.2
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "Ahead of them was the *Atlantic*.",
+   "voce": "am_michael",
+   "inizio": 27.6,
+   "fine": 29.286,
+   "finestra": [
+    27.6,
+    30.8
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "Relax, gentlemen.",
+   "voce": "am_michael",
+   "inizio": 36.4,
+   "fine": 37.583,
+   "finestra": [
+    36.4,
+    38.2
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "I know *exactly* where we're going.",
+   "voce": "am_michael",
+   "inizio": 38.4,
+   "fine": 40.02,
+   "finestra": [
+    38.4,
+    41.2
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "…Mostly.",
+   "voce": "am_michael",
+   "inizio": 42.0,
+   "fine": 42.691,
+   "finestra": [
+    42.0,
+    43.6
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "SAILOR: Admiral… how much longer?",
+   "voce": "am_onyx",
+   "inizio": 46.4,
+   "fine": 47.854,
+   "finestra": [
+    46.4,
+    49.2
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "Not much.",
+   "voce": "am_michael",
+   "inizio": 49.7,
+   "fine": 50.508,
+   "finestra": [
+    49.7,
+    50.8
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "I hope.",
+   "voce": "am_michael",
+   "inizio": 51.6,
+   "fine": 52.306,
+   "finestra": [
+    51.6,
+    52.7
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "Then, after weeks at sea…",
+   "voce": "am_michael",
+   "inizio": 56.4,
+   "fine": 57.899,
+   "finestra": [
+    56.4,
+    59.3
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "something *changed*.",
+   "voce": "am_michael",
+   "inizio": 59.8,
+   "fine": 60.845,
+   "finestra": [
+    59.8,
+    61.8
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "SAILOR: *LAND!* LAND AHEAD!",
+   "voce": "am_fenrir",
+   "inizio": 64.4,
+   "fine": 65.268,
+   "finestra": [
+    64.4,
+    66.4
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "Well…",
+   "voce": "am_michael",
+   "inizio": 68.0,
+   "fine": 68.506,
+   "finestra": [
+    68.0,
+    69.0
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "I told you.",
+   "voce": "am_michael",
+   "inizio": 69.3,
+   "fine": 70.14,
+   "finestra": [
+    69.3,
+    70.6
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "On October 12, 1492,",
+   "voce": "am_michael",
+   "inizio": 74.4,
+   "fine": 76.72,
+   "finestra": [
+    74.4,
+    76.7
+   ],
+   "sfora_s": 0.02
+  },
+  {
+   "testo": "they reached *Guanahani*,",
+   "voce": "am_michael",
+   "inizio": 76.8,
+   "fine": 78.059,
+   "finestra": [
+    76.8,
+    78.6
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "home of the *Lucayan* people.",
+   "voce": "am_michael",
+   "inizio": 78.7,
+   "fine": 80.404,
+   "finestra": [
+    78.7,
+    80.4
+   ],
+   "sfora_s": 0.004
+  },
+  {
+   "testo": "Columbus renamed it San Salvador.",
+   "voce": "am_michael",
+   "inizio": 80.5,
+   "fine": 82.558,
+   "finestra": [
+    80.5,
+    83.0
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "One voyage would change the course of history.",
+   "voce": "am_michael",
+   "inizio": 83.2,
+   "fine": 85.543,
+   "finestra": [
+    83.2,
+    85.8
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "But this was only the *beginning*.",
+   "voce": "am_michael",
+   "inizio": 85.9,
+   "fine": 87.488,
+   "finestra": [
+    85.9,
+    87.8
+   ],
+   "sfora_s": 0.0
+  },
+  {
+   "testo": "Capisci?",
+   "voce": "am_michael",
+   "inizio": 87.9,
+   "fine": 88.652,
+   "finestra": [
+    87.9,
+    89.0
+   ],
+   "sfora_s": 0.0
+  }
+ ]
+}

@@ -56,7 +56,7 @@ SCENE = [
      {"eye": [6.0, 2.2, 4.0], "target": [1.3, 1.6, -0.4], "mm": 30}, (PONTE, "davanti", "preoccupato"),
      [("marinaio", (-1.6, 0.61, -2.4), "davanti"), ("marinaio2", (-0.6, 0.61, -3.4), "davanti")],
      "SAILOR: Admiral… how much longer?  ALEX: Not much. I hope.", None),
-    (7, 55, 64, "SEGNI", 59.0, "giorno", 0, "giorno", {"calm": 0.4},
+    (7, 55, 64, "SEGNI", 59.0, "giorno", 0, "giorno", {"calm": 0.4, "uccelli": {"x": -3, "y": 7.5, "z": -5, "r": 5, "n": 5}, "ramo": [-6, -5]},
      {"eye": [5.2, 1.2, 2.6], "target": [1.3, 2.4, -0.4], "mm": 30}, (PONTE, "34", "sorpreso"), [],
      "Then, after weeks at sea… something *changed*.", None),
     (8, 64, 74, "TERRA!", 68.0, "notte", 0, "notte_lanterna", {"lanterna": [2.4, 1.4, -1.1]},

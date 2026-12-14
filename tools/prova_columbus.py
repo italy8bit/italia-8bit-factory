@@ -43,6 +43,11 @@ SHOTS = {
                                                   "ships": [{"tipo": "caravella", "x": 0, "z": 0, "ry": 1.2}],
                                                   "cam": {"eye": [12, 6, 16], "target": [-6, 3, -60], "mm": 30}}),
     ],
+    "segni": [
+        ("7 UCCELLI SUL MARE", "giorno", 0, {"calm": 0.4, "uccelli": {"x": 20, "y": 6, "z": 10, "r": 5, "n": 5},
+                                          "cam": {"eye": [34, 3, 22], "target": [20, 6, 10], "mm": 30}}),
+        ("7 IL RAMO", "giorno", 0, {"calm": 0.4, "ramo": [16, 8], "cam": {"eye": [19, 2.6, 11], "target": [16, 0, 8], "mm": 30}}),
+    ],
     "palos": [
         ("3 PALOS DALL'ALTO, MATTINA", "giorno", 0, {"calm": 0.35, "porto": {"z": 14}, "ships": [{"tipo": "nao", "x": 0, "z": 0, "ry": 0}],
                                                   "cam": {"eye": [-10, 48, -46], "target": [0, 2, 16], "mm": 26}}),
