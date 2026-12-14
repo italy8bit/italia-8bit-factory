@@ -453,141 +453,239 @@ export async function create(spec, { W: SW, H: SH }) {
     const PX = PLEBISCITO[0], PZ = PLEBISCITO[1];
     const W_ = {};
     for (const n of ['finestra_vetro', 'finestra_tende_chiuse', 'finestra_tende_aperte', 'persiana', 'persiana_chiusa']) W_[n] = await matTex(n, [1, 1], { group: 'windows', soft: ST.soft * 0.5 });
-    const marmo = tint('#f2ece2', 0.2), marmoS = tint('#d8d0c6', 0.1), grigio = tint('#c4beb8', 0.1), piomboM = col('#8a8c9e');
-    const bronzo = col('#4a5446'), buio = col('#2a2226');
+    // ---- materiali: pietra vera (travertino, intonaci della libreria) e texture in pixel per i dettagli
+    const trav = await matTex('travertino', [1, 1], { soft: ST.soft });
+    const stone = (h) => surf({ map: trav, color: new THREE.Color(h) });
+    const marmo = stone('#fbf6ee'), marmoS = stone('#e2dad0'), pietraG = stone('#d4ccc4');
+    const into = {};
+    for (const n of ['intonaco_giallo', 'intonaco_ocra', 'intonaco_rosa', 'intonaco_bianco']) into[n] = await matTex(n, [1, 1], { soft: ST.soft });
+    const intonaco = (n, h = '#ffffff') => surf({ map: into[n], color: new THREE.Color(h) });
+    const pt = (size, fn, rep = [1, 1]) => surf({ map: pixelTexture(size, fn, rep) });
+    // colonne scanalate: righe verticali (la scanalatura in ombra, lo spigolo chiaro)
+    const fluted = (n) => pt(16, (x, y) => [x % 4 === 0 ? 'bianco' : 'bianco', x % 4 === 0 ? 0.48 : x % 4 === 1 ? 0.95 : 0.8 + 0.04 * (hash(x, y >> 2, 71) - 0.5)], [n, 1]);
+    const colM = fluted(6), colMd = fluted(5);
+    // cupola di piombo: costoloni (righe verticali) e anelli
+    const piombo = pt(32, (x, y) => (x % 8 === 0) ? ['acciaio', 0.7] : (x % 8 === 7) ? ['acciaio', 0.4] : ['acciaio', 0.55], [5, 1]);
+    // bugnato (piano terra dei palazzi): blocchi di pietra con le fughe incise
+    const bugnato = (ramp, v0) => pt(32, (x, y) => (y % 8 === 0 || ((x + (Math.floor(y / 8) % 2) * 8) % 16 === 0)) ? [ramp, v0 - 0.25] : [ramp, v0 + 0.08 * (hash(x >> 2, y >> 2, 73) - 0.5) + (y % 8 === 1 ? 0.07 : 0)]);
+    const bugG = bugnato('pietra', 0.62), bugR = bugnato('intonaco', 0.42);
+    // fregio dorico del colonnato: triglifi (tre righe scure) e metope lisce
+    const fregio = pt(16, (x, y) => (x < 6 && x % 2 === 1) ? ['pietra', 0.55] : ['pietra', y < 2 ? 0.72 : 0.84], [1, 1]);
+    // balaustra dell'attico: colonnine chiare su fondo d'ombra
+    const balaustra = pt(16, (x, y) => (y < 3 || y > 13) ? ['pietra', 0.85] : ((x % 4 === 1 || x % 4 === 2) ? ['pietra', 0.8 - (y > 6 && y < 10 ? 0.12 : 0)] : ['pietra', 0.25]), [1, 1]);
+    const bronzo = col('#4a5446'), buio = col('#2a2226'), portaM = col('#4a2a1e'), lead = col('#8a8c9e');
     // basoli a ventaglio ("coda di pavone"): archi di cubetti che si aprono verso l'alto, file sfalsate
-    const ventaglio = ptex(32, (x, y) => {
-      const off = (Math.floor(y / 16) % 2) * 8, u = ((x + off) % 16) - 8 + 0.5, v = (y % 16) - 16 + 0.5;
-      const r = Math.hypot(u, v), ring = Math.floor(r / 3.2), a = Math.atan2(u, -v);
-      const seg = Math.floor((a + Math.PI) * (ring + 1) * 1.1);
-      const jr = (r % 3.2) < 0.75, ja = ((a + Math.PI) * (ring + 1) * 1.1) % 1 < 0.16;
-      if (jr || ja) return ['grigi', 0.5];
-      return ['grigi', 0.74 + 0.1 * (hash(ring, seg + Math.floor(x / 16) * 7, Math.floor(y / 16) + 51) - 0.5)];
+    const ventaglio = ptex(64, (x, y) => {                                           // celle di 32 px, archi di 4 px
+      const off = (Math.floor(y / 32) % 2) * 16, u = ((x + off) % 32) - 16 + 0.5, v = (y % 32) - 32 + 0.5;
+      const r = Math.hypot(u, v), ring = Math.floor(r / 4), a = Math.atan2(u, -v);
+      const f = (a + Math.PI) * (ring + 1) * 0.9, seg = Math.floor(f);
+      if ((r % 4) < 1 || (f % 1) < 0.14) return ['grigi', 0.5];
+      return ['grigi', 0.78 + 0.08 * (hash(ring, seg + Math.floor(x / 32) * 7, Math.floor(y / 32) + 51) - 0.5)];
     });
-    putW(new THREE.BoxGeometry(240, 0.1, 200), ventaglio, PX, -0.05, PZ - 30, 3.5);
-    // ---- la basilica di San Francesco di Paola
-    const BZ = PZ - 52;                                                              // fronte del pronao
-    putW(new THREE.BoxGeometry(38, 0.4, 9), marmoS, PX, 0.2, BZ + 2.5);                 // scalinata (tre gradini)
-    putW(new THREE.BoxGeometry(36, 0.4, 8), marmoS, PX, 0.6, BZ + 2);
-    putW(new THREE.BoxGeometry(34, 0.4, 7), marmo, PX, 1.0, BZ + 1.5);
-    const CH = 11.5, CY = 1.2;
-    for (let i = 0; i < 6; i++) {                                                   // sei colonne ioniche
-      const cx = PX - 12.5 + i * 5;
-      B.add(placed(new THREE.CylinderGeometry(0.72, 0.82, CH, 14), cx, CY + CH / 2, BZ), marmo);
-      B.add(placed(new THREE.BoxGeometry(2.0, 0.5, 1.9), cx, CY + CH + 0.25, BZ), marmo);
-      B.add(placed(new THREE.BoxGeometry(1.9, 0.4, 1.9), cx, CY + 0.2, BZ), marmo);
-    }
-    for (const sx of [-1, 1]) B.add(placed(new THREE.CylinderGeometry(0.72, 0.82, CH, 14), PX + sx * 12.5, CY + CH / 2, BZ - 5), marmo);   // colonne di lato
-    putW(new THREE.BoxGeometry(31, 2.0, 8), marmo, PX, CY + CH + 1.5, BZ - 3);                       // trabeazione
-    putW(new THREE.BoxGeometry(29, CH, 0.6), grigio, PX, CY + CH / 2, BZ - 6.5);                     // muro in fondo al portico
-    put(new THREE.PlaneGeometry(4, 7), buio, PX, CY + 3.5, BZ - 6.15, false);                       // portone
-    { const sh = new THREE.Shape(); sh.moveTo(-15.8, 0); sh.lineTo(15.8, 0); sh.lineTo(0, 5.2); sh.lineTo(-15.8, 0);
-      const fr = put(new THREE.ExtrudeGeometry(sh, { depth: 8, bevelEnabled: false }), marmo, PX, CY + CH + 2.5, BZ - 7);
-      const tim = new THREE.Shape(); tim.moveTo(-13.8, 0.5); tim.lineTo(13.8, 0.5); tim.lineTo(0, 4.3); tim.lineTo(-13.8, 0.5);
-      put(new THREE.ShapeGeometry(tim), marmoS, PX, CY + CH + 2.5, BZ + 1.02, false); }              // timpano (liscio: niente scritte)
-    // rotonda con la cupola grande, lanterna e croce
-    const RZ = BZ - 24, RR = 19;
-    putW(new THREE.CylinderGeometry(RR, RR, 22, 32), grigio, PX, 11, RZ, 3);
-    B.add(placed(new THREE.CylinderGeometry(RR + 0.8, RR + 0.8, 1.4, 32), PX, 22.5, RZ), marmo);           // cornicione
-    B.add(placed(new THREE.CylinderGeometry(RR - 0.5, RR, 3, 32), PX, 24.6, RZ), grigio);                  // gradoni alla base della cupola
-    B.add(placed(new THREE.SphereGeometry(RR - 1.5, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), PX, 26, RZ, { s: [1, 0.78, 1] }), piomboM);
-    B.add(placed(new THREE.CylinderGeometry(2.4, 2.6, 4, 12), PX, 26 + (RR - 1.5) * 0.78 + 1.6, RZ), marmo);
-    B.add(placed(new THREE.SphereGeometry(2.5, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), PX, 26 + (RR - 1.5) * 0.78 + 3.6, RZ), piomboM);
-    { const cy = 26 + (RR - 1.5) * 0.78 + 7.2;
-      B.add(placed(new THREE.BoxGeometry(0.3, 3.4, 0.3), PX, cy, RZ), iron); B.add(placed(new THREE.BoxGeometry(1.6, 0.3, 0.3), PX, cy + 0.6, RZ), iron); }
-    for (const sx of [-1, 1]) {                                                     // le due cupolette ai lati
-      const dx = PX + sx * 26, dz = BZ - 8;
-      putW(new THREE.CylinderGeometry(6.5, 6.5, 15, 20), grigio, dx, 7.5, dz, 3);
-      B.add(placed(new THREE.CylinderGeometry(7.1, 7.1, 1, 20), dx, 15.2, dz), marmo);
-      B.add(placed(new THREE.SphereGeometry(6.2, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), dx, 15.6, dz, { s: [1, 0.85, 1] }), piomboM);
-      B.add(placed(new THREE.CylinderGeometry(0.8, 0.9, 1.8, 8), dx, 21.6, dz), marmo);
-    }
-    // ---- il colonnato a emiciclo (dorico, doppia fila) e i due bracci dritti
-    const CC = [PX, PZ - 14], CR = 40, CHd = 8.5;
-    const colonna = (x, z) => { B.add(placed(new THREE.CylinderGeometry(0.5, 0.58, CHd, 10), x, CHd / 2, z), marmo);
-                                B.add(placed(new THREE.BoxGeometry(1.3, 0.35, 1.3), x, CHd + 0.18, z), marmo); };
-    const tratto = (x0, z0, x1, z1, wDepth) => {                                    // trabeazione, tetto e muro di fondo tra due punti
-      const len = Math.hypot(x1 - x0, z1 - z0) + 0.05, ry = Math.atan2(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
-      const nx = (z1 - z0) / len, nz = -(x1 - x0) / len;                         // normale (verso l'esterno dell'emiciclo)
-      B.add(placed(new THREE.BoxGeometry(wDepth + 1.2, 1.6, len), mx + nx * wDepth / 2, CHd + 1.15, mz + nz * wDepth / 2, { ry }), marmo);
-      B.add(placed(new THREE.BoxGeometry(wDepth + 1.2, 1.1, len), mx + nx * wDepth / 2, CHd + 2.5, mz + nz * wDepth / 2, { ry }), marmoS);   // attico
-      B.add(placed(new THREE.BoxGeometry(0.5, CHd, len), mx + nx * (wDepth + 2.5), CHd / 2, mz + nz * (wDepth + 2.5), { ry }), buio);      // fondo scuro del portico
-      B.add(placed(new THREE.BoxGeometry(wDepth + 2.6, 0.12, len), mx + nx * (wDepth / 2 + 0.6), 0.06, mz + nz * (wDepth / 2 + 0.6), { ry }), col('#6a6266'));
+    putW(new THREE.BoxGeometry(240, 0.1, 200), ventaglio, PX, -0.05, PZ - 30, 6);
+    // fascia di lastre chiare davanti alla basilica e al colonnato (come nella foto)
+    putW(new THREE.BoxGeometry(120, 0.11, 7), Mt.lastricato, PX, -0.04, PZ - 44, 1.6);
+
+    const statua = (x, y, z, s = 1, mat = marmo) => {                               // statua stilizzata: piedistallo, tunica, testa
+      B.add(placed(new THREE.BoxGeometry(0.9 * s, 0.5 * s, 0.9 * s), x, y + 0.25 * s, z), mat);
+      B.add(placed(new THREE.CylinderGeometry(0.28 * s, 0.42 * s, 1.7 * s, 8), x, y + 1.35 * s, z), mat);
+      B.add(placed(new THREE.SphereGeometry(0.2 * s, 8, 6), x, y + 2.4 * s, z), mat);
+      B.add(placed(new THREE.CylinderGeometry(0.07 * s, 0.07 * s, 0.8 * s, 5), x + 0.3 * s, y + 1.9 * s, z + 0.1 * s, { rz: -0.6 }), mat);
     };
-    const arcPts = [];
-    for (let a = Math.PI + 0.02; a <= 2 * Math.PI - 0.02; a += 3.4 / CR) {
-      if (Math.abs(a - 1.5 * Math.PI) < 0.42) continue;                             // qui c'è il pronao
-      arcPts.push(a);
+    // ================= la basilica di San Francesco di Paola =================
+    const BZ = PZ - 52;                                                              // fronte del pronao
+    for (let k = 0; k < 4; k++) putW(new THREE.BoxGeometry(38 - k * 1.4, 0.3, 9.6 - k * 0.8), k % 2 ? marmo : marmoS, PX, 0.15 + k * 0.3, BZ + 2.6 - k * 0.4, 2);   // scalinata
+    const CH = 11.5, CY = 1.2;
+    const ionica = (cx, cz) => {                                                     // colonna ionica scanalata, base, capitello a volute
+      B.add(placed(new THREE.CylinderGeometry(0.7, 0.8, CH - 0.9, 24), cx, CY + 0.5 + (CH - 0.9) / 2, cz), colM);
+      B.add(placed(new THREE.TorusGeometry(0.82, 0.13, 6, 20), cx, CY + 0.42, cz, { rx: Math.PI / 2 }), marmo);
+      B.add(placed(new THREE.BoxGeometry(1.9, 0.3, 1.9), cx, CY + 0.15, cz), marmoS);
+      B.add(placed(new THREE.CylinderGeometry(0.8, 0.72, 0.25, 20), cx, CY + CH - 0.32, cz), marmo);
+      for (const sd of [-1, 1]) B.add(placed(new THREE.CylinderGeometry(0.3, 0.3, 1.7, 12), cx + sd * 0.82, CY + CH - 0.3, cz, { rx: Math.PI / 2 }), marmo);   // volute
+      B.add(placed(new THREE.BoxGeometry(2.1, 0.22, 1.9), cx, CY + CH - 0.05, cz), marmo);                // abaco
+    };
+    for (let i = 0; i < 6; i++) ionica(PX - 12.5 + i * 5, BZ);
+    for (const sx of [-1, 1]) { ionica(PX + sx * 12.5, BZ - 4); ionica(PX + sx * 7.5, BZ - 4); }
+    // trabeazione: architrave a tre fasce, fregio, cornice con i dentelli
+    const TY = CY + CH;
+    for (let k = 0; k < 3; k++) putW(new THREE.BoxGeometry(30.6 + k * 0.25, 0.42, 8 + k * 0.15), k % 2 ? marmoS : marmo, PX, TY + 0.21 + k * 0.42, BZ - 3, 2);
+    putW(new THREE.BoxGeometry(30.4, 1.4, 7.9), marmo, PX, TY + 1.97, BZ - 3, 2);                       // fregio (liscio: niente scritte)
+    for (let i = 0; i < 64; i++) B.add(placed(new THREE.BoxGeometry(0.24, 0.3, 0.3), PX - 15.6 + i * 0.5, TY + 2.82, BZ + 1.05), marmo);   // dentelli
+    putW(new THREE.BoxGeometry(32.2, 0.5, 8.9), marmo, PX, TY + 3.22, BZ - 3, 2);                         // gocciolatoio
+    // frontone: timpano incassato e due cornici inclinate che sporgono
+    const FY = TY + 3.47, FH = 5.4, FW = 16.1;
+    { const tim = new THREE.Shape(); tim.moveTo(-FW, 0); tim.lineTo(FW, 0); tim.lineTo(0, FH); tim.lineTo(-FW, 0);
+      put(new THREE.ExtrudeGeometry(tim, { depth: 8.2, bevelEnabled: false }), marmoS, PX, FY, BZ - 7.3);
+      const sl = Math.atan2(FH, FW), L = Math.hypot(FH, FW);
+      for (const sd of [-1, 1]) {
+        const g = new THREE.BoxGeometry(L + 0.6, 0.6, 9.0); g.rotateZ(sd * -sl);
+        B.add(placed(g, PX + sd * FW / 2, FY + FH / 2 + 0.25, BZ - 3), marmo);
+        const g2 = new THREE.BoxGeometry(L + 0.2, 0.25, 0.5); g2.rotateZ(sd * -sl);
+        B.add(placed(g2, PX + sd * FW / 2, FY + FH / 2 - 0.25, BZ + 1.2), marmoS);                       // seconda modanatura
+      }
+      // figura appena accennata nel timpano: uno scudo ovale con due festoni (niente lettere)
+      B.add(placed(new THREE.CylinderGeometry(1.0, 1.0, 0.3, 16), PX, FY + 1.9, BZ + 0.95, { rx: Math.PI / 2, s: [1, 1, 1.25] }), marmo);
+      for (const sd of [-1, 1]) B.add(placed(new THREE.TorusGeometry(1.4, 0.16, 5, 10, Math.PI), PX + sd * 2.6, FY + 1.6, BZ + 0.95, { rx: Math.PI }), marmo);
     }
+    statua(PX, FY + FH + 0.4, BZ - 1, 1.3); statua(PX - FW + 0.4, FY + 0.3, BZ - 1, 1.1); statua(PX + FW - 0.4, FY + 0.3, BZ - 1, 1.1);   // acroteri
+    // fondo del portico: parete di travertino, portone di bronzo incorniciato, due nicchie con le statue
+    putW(new THREE.BoxGeometry(29, CH, 0.6), pietraG, PX, CY + CH / 2, BZ - 6.6, 2.5);
+    putW(new THREE.BoxGeometry(5.4, 8.4, 0.3), marmo, PX, CY + 4.2, BZ - 6.2, 2);
+    put(new THREE.PlaneGeometry(4.2, 7.4), portaM, PX, CY + 3.7, BZ - 6.04, false);
+    for (let r = 0; r < 4; r++) for (const sd of [-1, 1]) put(new THREE.PlaneGeometry(1.6, 1.4), col('#6a3e28'), PX + sd * 1.0, CY + 1.2 + r * 1.75, BZ - 6.02, false);  // formelle
+    for (const sd of [-1, 1]) {
+      put(new THREE.PlaneGeometry(2.2, 5.2), buio, PX + sd * 8, CY + 4.2, BZ - 6.28, false);
+      const a = put(new THREE.CircleGeometry(1.1, 12, 0, Math.PI), buio, PX + sd * 8, CY + 6.8, BZ - 6.28, false);
+      statua(PX + sd * 8, CY + 1.6, BZ - 6.0, 1.1);
+    }
+    // rotonda: tamburo con lesene, cornicione, attico con finestre, cupola di piombo a gradoni, lanterna
+    const RZ = BZ - 24, RR = 19;
+    putW(new THREE.CylinderGeometry(RR, RR, 22, 48), pietraG, PX, 11, RZ, 3);
+    for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2; B.add(placed(new THREE.BoxGeometry(1.0, 20, 0.5), PX + Math.sin(a) * (RR + 0.2), 11, RZ + Math.cos(a) * (RR + 0.2), { ry: a }), marmoS); }
+    B.add(placed(new THREE.CylinderGeometry(RR + 0.9, RR + 0.9, 1.2, 48), PX, 21.6, RZ), marmo);
+    B.add(placed(new THREE.CylinderGeometry(RR + 0.5, RR + 0.5, 0.5, 48), PX, 22.4, RZ), marmoS);
+    putW(new THREE.CylinderGeometry(RR - 0.3, RR - 0.3, 3.2, 48), pietraG, PX, 24.2, RZ, 3);
+    for (let i = 0; i < 16; i++) { const a = (i + 0.5) / 16 * Math.PI * 2; const w = put(new THREE.PlaneGeometry(1.4, 1.6), buio, PX + Math.sin(a) * (RR - 0.25), 24.2, RZ + Math.cos(a) * (RR - 0.25), false); w.rotation.y = a; }
+    for (let k = 0; k < 3; k++) B.add(placed(new THREE.CylinderGeometry(RR - 1.2 - k * 1.1, RR - 0.6 - k * 1.1, 0.7, 48), PX, 26.1 + k * 0.7, RZ), marmoS);   // gradoni
+    B.add(placed(new THREE.SphereGeometry(RR - 2.5, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2), PX, 27.5, RZ, { s: [1, 0.8, 1] }), piombo);
+    const LY = 27.5 + (RR - 2.5) * 0.8;
+    B.add(placed(new THREE.CylinderGeometry(3.2, 3.2, 0.5, 16), LY > 0 ? PX : PX, LY - 0.1, RZ), marmo);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; B.add(placed(new THREE.CylinderGeometry(0.22, 0.22, 3.2, 6), PX + Math.sin(a) * 2.6, LY + 1.7, RZ + Math.cos(a) * 2.6), marmo); }
+    B.add(placed(new THREE.CylinderGeometry(2.1, 2.1, 3.2, 12), PX, LY + 1.7, RZ), buio);
+    B.add(placed(new THREE.CylinderGeometry(3.1, 3.1, 0.5, 16), PX, LY + 3.5, RZ), marmo);
+    B.add(placed(new THREE.SphereGeometry(2.8, 16, 6, 0, Math.PI * 2, 0, Math.PI / 2), PX, LY + 3.7, RZ, { s: [1, 0.8, 1] }), piombo);
+    B.add(placed(new THREE.SphereGeometry(0.4, 8, 6), PX, LY + 6.1, RZ), marmo);
+    B.add(placed(new THREE.BoxGeometry(0.3, 3.0, 0.3), PX, LY + 7.6, RZ), iron); B.add(placed(new THREE.BoxGeometry(1.5, 0.3, 0.3), PX, LY + 8.2, RZ), iron);
+    for (const sx of [-1, 1]) {                                                     // le due cupolette ai lati, con lanterna
+      const dx = PX + sx * 26, dz = BZ - 8;
+      putW(new THREE.CylinderGeometry(6.5, 6.5, 15, 32), pietraG, dx, 7.5, dz, 3);
+      for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; B.add(placed(new THREE.BoxGeometry(0.6, 13.5, 0.3), dx + Math.sin(a) * 6.6, 7, dz + Math.cos(a) * 6.6, { ry: a }), marmoS); }
+      B.add(placed(new THREE.CylinderGeometry(7.1, 7.1, 0.9, 32), dx, 14.8, dz), marmo);
+      B.add(placed(new THREE.SphereGeometry(6.2, 32, 10, 0, Math.PI * 2, 0, Math.PI / 2), dx, 15.3, dz, { s: [1, 0.85, 1] }), piombo);
+      B.add(placed(new THREE.CylinderGeometry(0.9, 1.0, 1.8, 8), dx, 21.4, dz), marmo);
+      B.add(placed(new THREE.SphereGeometry(0.9, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2), dx, 22.3, dz), lead);
+      // corpo basso che lega cupoletta e pronao, con una finestra a lunetta
+      putW(new THREE.BoxGeometry(8, 12, 10), pietraG, PX + sx * 17.5, 6, BZ - 7, 2.5);
+      put(new THREE.BoxGeometry(8.4, 0.8, 10.4), marmo, PX + sx * 17.5, 12.2, BZ - 7);
+    }
+    // ================= il colonnato a emiciclo (dorico, doppia fila) e i due bracci dritti =================
+    const CC = [PX, PZ - 14], CR = 40, CHd = 8.5;
+    const colonna = (x, z) => { B.add(placed(new THREE.CylinderGeometry(0.5, 0.6, CHd - 0.6, 16), x, (CHd - 0.6) / 2 + 0.25, z), colMd);
+                                B.add(placed(new THREE.BoxGeometry(1.3, 0.25, 1.3), x, 0.12, z), marmoS);
+                                B.add(placed(new THREE.CylinderGeometry(0.72, 0.55, 0.3, 16), x, CHd - 0.25, z), marmo);
+                                B.add(placed(new THREE.BoxGeometry(1.4, 0.25, 1.4), x, CHd - 0.02, z), marmo); };
+    const tratto = (x0, z0, x1, z1, wD) => {                                        // trabeazione, attico, fondo, tetto tra due punti
+      const len = Math.hypot(x1 - x0, z1 - z0) + 0.05, ry = Math.atan2(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+      const nx = (z1 - z0) / len, nz = -(x1 - x0) / len;
+      const at = (d) => [mx + nx * d, mz + nz * d];
+      let q = at(wD / 2);
+      B.add(placed(new THREE.BoxGeometry(wD + 1.4, 0.9, len), q[0], CHd + 0.55, q[1], { ry }), marmoS);                 // architrave
+      q = at(-0.68); { const g = new THREE.BoxGeometry(0.12, 1.0, len); B.add(placed(worldUV(g, 1.2), q[0], CHd + 1.5, q[1], { ry }), fregio); }   // fregio dorico (fronte)
+      q = at(wD / 2); B.add(placed(new THREE.BoxGeometry(wD + 1.3, 1.0, len), q[0], CHd + 1.5, q[1], { ry }), marmo);
+      q = at(wD / 2 - 0.15); B.add(placed(new THREE.BoxGeometry(wD + 2.0, 0.35, len), q[0], CHd + 2.15, q[1], { ry }), marmo);  // cornice
+      q = at(-0.55); { const g = new THREE.BoxGeometry(0.15, 1.2, len); B.add(placed(worldUV(g, 1.0), q[0], CHd + 2.95, q[1], { ry }), balaustra); }  // balaustra
+      q = at(wD / 2 + 0.3); B.add(placed(new THREE.BoxGeometry(wD + 0.6, 1.2, len), q[0], CHd + 2.95, q[1], { ry }), marmoS);
+      q = at(wD + 2.6); { const g = new THREE.BoxGeometry(0.5, CHd, len); B.add(placed(worldUV(g, 2.5), q[0], CHd / 2, q[1], { ry }), pietraG); }  // fondo del portico
+      q = at(wD + 2.3); B.add(placed(new THREE.BoxGeometry(0.1, 4.2, Math.min(2.2, len * 0.5)), q[0], 2.1, q[1], { ry }), buio);      // porta nel fondo
+      q = at(wD / 2 + 1.2); B.add(placed(new THREE.BoxGeometry(wD + 3.0, 0.12, len), q[0], 0.06, q[1], { ry }), Mt.lastricato);
+      q = at(wD / 2 + 1.2); B.add(placed(new THREE.BoxGeometry(wD + 3.0, 0.3, len), q[0], CHd + 0.08, q[1], { ry }), pietraG);   // soffitto
+    };
     let prev = null;
-    for (const a of arcPts) {
+    for (let a = Math.PI + 0.02; a <= 2 * Math.PI - 0.02; a += 3.4 / CR) {
+      if (Math.abs(a - 1.5 * Math.PI) < 0.42) { prev = null; continue; }                // qui c'è il pronao
       const x = CC[0] + CR * Math.cos(a), z = CC[1] + CR * Math.sin(a);
-      const xo = CC[0] + (CR + 3.4) * Math.cos(a), zo = CC[1] + (CR + 3.4) * Math.sin(a);
-      colonna(x, z); colonna(xo, zo);
-      if (prev && Math.abs(a - prev.a) < 0.2) tratto(prev.x, prev.z, x, z, 3.4);
-      prev = { a, x, z };
+      colonna(x, z); colonna(CC[0] + (CR + 3.4) * Math.cos(a), CC[1] + (CR + 3.4) * Math.sin(a));
+      if (prev) tratto(prev.x, prev.z, x, z, 3.4);
+      prev = { x, z };
     }
     for (const sx of [-1, 1]) {                                                     // bracci dritti verso il palazzo reale
       const x = CC[0] + sx * CR, xo = x + sx * 3.4;
       for (let z = CC[1] + 3.4; z < CC[1] + 30; z += 3.4) { colonna(x, z); colonna(xo, z); }
-      const z0 = CC[1], z1 = CC[1] + 30;
-      sx < 0 ? tratto(x, z1, x, z0, 3.4) : tratto(x, z0, x, z1, 3.4);
+      for (let z = CC[1]; z < CC[1] + 30; z += 3.4) sx < 0 ? tratto(x, z + 3.4, x, z, 3.4) : tratto(x, z, x, z + 3.4, 3.4);
     }
-    // ---- le due statue equestri (piedistallo di marmo, cavallo e cavaliere di bronzo, senza volti né scritte)
+    // ================= le due statue equestri =================
     for (const sx of [-1, 1]) {
       const qx = PX + sx * 19, qz = PZ - 24;
-      putW(new THREE.BoxGeometry(3.2, 0.6, 6.4), marmoS, qx, 0.3, qz);
-      putW(new THREE.BoxGeometry(2.6, 3.8, 5.6), marmoS, qx, 2.5, qz);
-      putW(new THREE.BoxGeometry(3.0, 0.5, 6.0), marmoS, qx, 4.65, qz);
-      const g = new THREE.Group(); g.position.set(qx, 4.9, qz); scene.add(g);
+      putW(new THREE.BoxGeometry(3.4, 0.5, 6.6), marmoS, qx, 0.25, qz, 1.5);
+      putW(new THREE.BoxGeometry(2.6, 3.8, 5.6), marmo, qx, 2.4, qz, 1.5);
+      for (const [w, y] of [[3.0, 4.45], [3.2, 0.62]]) putW(new THREE.BoxGeometry(w, 0.3, w * 2.05), marmoS, qx, y, qz, 1.5);   // cornici del piedistallo
+      for (const sd of [-1, 1]) put(new THREE.PlaneGeometry(3.6, 2.2), marmoS, qx + sd * 1.31, 2.4, qz, false).rotation.y = sd * Math.PI / 2;   // specchiature
+      const g = new THREE.Group(); g.position.set(qx, 4.6, qz); scene.add(g);
       const pz = (geo, x, y, z, o = {}) => { const m = new THREE.Mesh(placed(geo, x, y, z, o), bronzo); m.castShadow = true; g.add(m); };
-      pz(new THREE.SphereGeometry(0.75, 12, 8), 0, 2.0, 0, { s: [0.85, 0.95, 2.0] });                  // corpo del cavallo
-      pz(new THREE.CylinderGeometry(0.3, 0.42, 1.1, 8), 0, 2.75, 1.2, { rx: 0.6 });                     // collo
-      pz(new THREE.BoxGeometry(0.4, 0.45, 0.9), 0, 3.2, 1.65, { rx: 0.9 });                              // testa
-      for (const [lx, lz] of [[-0.35, 1.0], [0.35, 1.0], [-0.35, -1.0], [0.35, -1.0]])                   // zampe
-        pz(new THREE.CylinderGeometry(0.16, 0.12, 1.5, 6), lx, 0.75, lz);
-      pz(new THREE.CylinderGeometry(0.08, 0.22, 1.2, 6), 0, 1.7, -1.55, { rx: -0.4 });                   // coda
-      pz(new THREE.CylinderGeometry(0.3, 0.38, 1.3, 8), 0, 3.25, -0.1);                                 // cavaliere
+      pz(new THREE.SphereGeometry(0.75, 12, 8), 0, 2.0, 0, { s: [0.85, 0.95, 2.0] });
+      pz(new THREE.CylinderGeometry(0.3, 0.42, 1.1, 8), 0, 2.75, 1.2, { rx: 0.6 });
+      pz(new THREE.BoxGeometry(0.4, 0.45, 0.9), 0, 3.2, 1.65, { rx: 0.9 });
+      for (const [lx, lz] of [[-0.35, 1.0], [0.35, 1.0], [-0.35, -1.0], [0.35, -1.0]]) pz(new THREE.CylinderGeometry(0.16, 0.12, 1.5, 6), lx, 0.75, lz);
+      pz(new THREE.CylinderGeometry(0.08, 0.22, 1.2, 6), 0, 1.7, -1.55, { rx: -0.4 });
+      pz(new THREE.CylinderGeometry(0.3, 0.38, 1.3, 8), 0, 3.25, -0.1);
       pz(new THREE.SphereGeometry(0.26, 8, 6), 0, 4.1, -0.05);
-          }
-    // ---- lampioni a gas (accesi al tramonto)
+    }
+    // ================= lampioni a gas a tre bracci (accesi al tramonto) =================
     for (const [lx, lz] of [[-12, -6], [12, -6], [-26, 6], [26, 6], [-8, 14], [8, 14]]) {
       const x = PX + lx, z = PZ + lz;
-      B.add(placed(new THREE.CylinderGeometry(0.12, 0.2, 4.2, 8), x, 2.1, z), iron);
-      B.add(placed(new THREE.CylinderGeometry(0.35, 0.35, 0.3, 8), x, 0.15, z), iron);
-      put(new THREE.CylinderGeometry(0.28, 0.18, 0.6, 6), glow('#ffd88a'), x, 4.5, z, false);
-      put(new THREE.ConeGeometry(0.36, 0.35, 6), iron, x, 4.97, z, false);
-      lampLight(x, 4.5, z, 10, 10);
+      B.add(placed(new THREE.CylinderGeometry(0.5, 0.6, 0.6, 8), x, 0.3, z), iron);
+      B.add(placed(new THREE.CylinderGeometry(0.12, 0.22, 4.4, 8), x, 2.6, z), iron);
+      B.add(placed(new THREE.SphereGeometry(0.18, 8, 6), x, 1.2, z), iron);
+      for (const a of [0, 2.1, 4.2]) {
+        const ax = x + Math.sin(a) * 0.7, az = z + Math.cos(a) * 0.7;
+        B.add(placed(new THREE.BoxGeometry(0.06, 0.06, 0.8), x + Math.sin(a) * 0.35, 4.6, z + Math.cos(a) * 0.35, { ry: a }), iron);
+        put(new THREE.CylinderGeometry(0.22, 0.14, 0.5, 6), glow('#ffd88a'), ax, 4.55, az, false);
+        B.add(placed(new THREE.ConeGeometry(0.3, 0.3, 6), ax, 4.95, az), iron);
+      }
+      lampLight(x, 4.5, z, 12, 12);
     }
-    // ---- i palazzi dietro il colonnato (tinte calde, finestre con le persiane)
-    const TP = ['#f2e2c0', '#c8543a', '#ecc87e', '#f4d8a8', '#e09a6a', '#f6ecd8'];
+    // ================= i palazzi dietro il colonnato =================
+    const TP = [['intonaco_giallo', '#fff4e0'], ['intonaco_rosa', '#e88a70'], ['intonaco_ocra', '#ffe0b0'], ['intonaco_bianco', '#f6e6cc'], ['intonaco_ocra', '#f0a070'], ['intonaco_giallo', '#ffffff']];
+    const palazzo = (x, z, ry, w, h, i) => {
+      const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+      const add = (geo, mat, px, py, pz, uv = 0) => { const m = new THREE.Mesh(uv ? worldUV(geo.translate(px, py, pz), uv) : geo.translate(px, py, pz), mat); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+      const [tn, tc] = TP[i % TP.length];
+      add(new THREE.BoxGeometry(w, h, 10), intonaco(tn, tc), 0, h / 2, 0, 3);
+      add(new THREE.BoxGeometry(w + 0.1, 5, 0.3), i % 2 ? bugR : bugG, 0, 2.5, 5.05, 2.4);                     // piano terra a bugnato
+      for (let f = 0; f * 3.6 + 8.6 < h; f++) add(new THREE.BoxGeometry(w + 0.3, 0.3, 0.5), marmo, 0, 5.2 + f * 3.6, 5.15);   // marcapiani
+      add(new THREE.BoxGeometry(w + 0.8, 0.9, 1.2), marmo, 0, h - 0.2, 5.2);                                     // cornicione
+      const cols = Math.max(3, Math.round(w / 3.4));
+      for (let c = 0; c < cols; c++) {
+        const off = -w / 2 + (c + 0.5) * w / cols;
+        add(new THREE.BoxGeometry(1.6, 3.4, 0.2), buio, off, 1.7, 5.25);                                         // botteghe
+        for (let f = 0; f * 3.6 + 8.6 < h; f++) {
+          const wy = 7.0 + f * 3.6;
+          add(new THREE.BoxGeometry(1.5, 2.3, 0.18), marmo, off, wy, 5.06);                                       // cornice della finestra
+          add(new THREE.BoxGeometry(1.8, 0.22, 0.4), marmo, off, wy + 1.3, 5.12);                                 // timpanetto
+          const wg = new THREE.Group(); wg.position.set(off, wy, 5.17); g.add(wg);
+          windowAt(wg, surf, W_, 0, 0, 0, 0, i * 41 + f * 5 + c + 900, { w: 1.1, h: 1.9, glowBias: 0.3 });
+          if (f === 0 && c % 2 === 0) { add(new THREE.BoxGeometry(1.9, 0.15, 0.8), marmo, off, wy - 1.05, 5.5);   // balconcino del piano nobile
+            for (let b = 0; b < 7; b++) add(new THREE.BoxGeometry(0.04, 0.8, 0.04), iron, off - 0.8 + b * 0.27, wy - 0.6, 5.85); }
+        }
+      }
+    };
     for (let i = 0; i < 9; i++) {
       const a = Math.PI + 0.25 + i * (Math.PI - 0.5) / 8, rr = CR + 22 + 6 * hash(i, 2, 61);
       if (Math.abs(a - 1.5 * Math.PI) < 0.5) continue;
-      const x = CC[0] + rr * Math.cos(a), z = CC[1] + rr * Math.sin(a), h = 18 + 8 * hash(i, 3, 61), w = 18;
-      const ry = Math.atan2(CC[0] - x, CC[1] - z);
-      const m = putW(new THREE.BoxGeometry(w, h, 10), tint(TP[i % TP.length], 0.06), 0, 0, 0);
-      m.geometry.translate(0, h / 2, 0); m.position.set(x, 0, z); m.rotation.y = ry;
-      const fx = Math.sin(ry), fz = Math.cos(ry), rxv = Math.cos(ry), rzv = -Math.sin(ry);
-      for (let f = 0; f < Math.floor((h - 9) / 3.4); f++) for (let c = 0; c < 5; c++) {
-        const off = -w / 2 + (c + 0.5) * w / 5;
-        windowAt(scene, surf, W_, x + fx * 5.02 + rxv * off, 11 + f * 3.4, z + fz * 5.02 + rzv * off, ry, i * 41 + f * 5 + c + 900, { w: 1.1, h: 1.9, glowBias: 0.3 });
-      }
+      const x = CC[0] + rr * Math.cos(a), z = CC[1] + rr * Math.sin(a), h = 18 + 8 * hash(i, 3, 61);
+      palazzo(x, z, Math.atan2(CC[0] - x, CC[1] - z), 18, h, i);
     }
-    // ---- alle spalle: il Palazzo Reale (rosso pompeiano, lesene e finestre chiare, arcate al piano terra)
+    for (const sx of [-1, 1]) palazzo(PX + sx * 62, PZ + 10, -sx * Math.PI / 2, 26, 22, sx > 0 ? 1 : 2);      // ai lati dei bracci
+    // ================= alle spalle: il Palazzo Reale =================
     {
       const RZp = PZ + 48;
-      putW(new THREE.BoxGeometry(150, 22, 12), tint('#b8503e', 0.04), PX, 11, RZp + 6).castShadow = false;   // niente ombra: la piazza resta nel sole
-      put(new THREE.BoxGeometry(150, 1.2, 1), marmo, PX, 22.4, RZp - 0.2, false);
+      const rosso = intonaco('intonaco_rosa', '#d06a50');
+      putW(new THREE.BoxGeometry(150, 22, 12), rosso, PX, 11, RZp + 6, 3).castShadow = false;           // niente ombra: la piazza resta nel sole
+      putW(new THREE.BoxGeometry(150, 6, 0.4), bugG, PX, 3, RZp - 0.1, 2.4).castShadow = false;
+      for (const y of [6.2, 13.2]) put(new THREE.BoxGeometry(150, 0.4, 0.8), marmo, PX, y, RZp - 0.3, false);
+      put(new THREE.BoxGeometry(151, 1.2, 1.4), marmo, PX, 22.2, RZp - 0.4, false);
       for (let i = -12; i <= 12; i++) {
         const x = PX + i * 5.6;
-        put(new THREE.BoxGeometry(0.9, 21, 0.4), marmoS, x - 2.8, 10.5, RZp - 0.1, false);                     // lesene
-        const a = put(new THREE.PlaneGeometry(3.2, 5.5), buio, x, 2.75, RZp - 0.02, false); a.rotation.y = Math.PI;   // arcate
-        for (const wy of [10, 16.5]) windowAt(scene, surf, W_, x, wy, RZp - 0.03, Math.PI, i * 13 + wy + 1300, { w: 1.3, h: 2.3, glowBias: 0.35, shutters: false });
+        put(new THREE.BoxGeometry(0.9, 15.5, 0.4), marmoS, x - 2.8, 14.0, RZp - 0.25, false);                     // lesene
+        const a = put(new THREE.PlaneGeometry(3.4, 4.6), buio, x, 2.3, RZp - 0.32, false); a.rotation.y = Math.PI;   // arcate
+        const ac = put(new THREE.CircleGeometry(1.7, 12, 0, Math.PI), buio, x, 4.6, RZp - 0.32, false); ac.rotation.y = Math.PI;
+        for (const wy of [9.6, 16.6]) {
+          put(new THREE.BoxGeometry(1.8, 2.8, 0.2), marmo, x, wy, RZp - 0.15, false);
+          windowAt(scene, surf, W_, x, wy, RZp - 0.27, Math.PI, i * 13 + wy + 1300, { w: 1.3, h: 2.3, glowBias: 0.35, shutters: false });
+        }
       }
     }
   }
-
   B.build(scene);
 
   function update(t, tau) {
