@@ -3,11 +3,11 @@
 Personaggio nuovo, NON ancora nella Bibbia (decisione di Giulio, 14/12). Richiesta di Giulio:
 - uno spicchio di Margherita: punta in basso, cornicione in alto, faccia sulla mozzarella, basilico come ciuffo;
 - braccia e gambe a bastoncino, stilizzate al massimo, con GUANTI BIANCHI come mani;
-- alto circa 1 m: mai più grande di Alex, mai sul suo muso.
+- alta circa 1,3 m (era 1 m nella prima prova): mai più grande di Alex, mai sul suo muso.
 Pittura identica ad Alex e agli NPC (primitive di `characters/npc_base.py`: forme gonfie, Bayer 4x4, luce da
 alto-sinistra, contorno scuro). Tutto in codice, ridisegnato a ogni fotogramma.
 
-Unità: a k = 1 Spicchio è alto 50 px (dal cornicione ai piedi) = 1 m.
+Unità: a k = 1 Spicchio è alto 50 px (dal cornicione ai piedi) = 1,3 m (Giulio, 14/12: ok alla proposta 1,3 m).
 Foglio: python3 -m characters.spicchio -> output/spicchio/01_foglio_spicchio.png
 """
 from __future__ import annotations
@@ -34,7 +34,8 @@ BRUCIATO = hx("#3a1a0a")
 # ---------------------------------------------------------------------------
 # MISURE (k = 1). top = cima del cornicione, tip = punta dello spicchio.
 # ---------------------------------------------------------------------------
-H_TOT = 50.0          # 1 m
+H_TOT = 50.0          # 1,3 m
+METRI = 1.3
 GAMBA = 11.0          # dalla punta ai piedi
 LARGO = 18.0          # mezza larghezza in alto
 ALTO = 38.0           # cornicione -> punta
@@ -141,30 +142,40 @@ def _gamba(F, s, side, passo=0.0):
 
 
 def _guanto(F, s, hx_, hy_, side, kind, ang):
-    """Guanto bianco da cartone: pugno gonfio + pollice + polsino. ang = direzione del braccio (gradi)."""
+    """Guanto bianco da cartone animato: polsino arrotolato, palmo gonfio, dita a salsicciotto separate da una
+    linea morbida, pollice. ang = direzione dell'avambraccio (gradi)."""
     k = s.k
     r = math.radians(ang)
-    ux, uy = math.cos(r), math.sin(r)
-    cx, cy = hx_ + ux * 2.4 * k, hy_ + uy * 2.4 * k
-    m = oval(F, cx, cy, 3.3 * k, 2.9 * k, ang)
+    ux, uy = math.cos(r), math.sin(r)          # lungo il braccio
+    nx, ny = -uy, ux                           # di traverso
+    # pollice dal lato "alto" dello schermo
+    tside = -1.0 if ny > 0 else 1.0
+    cx, cy = hx_ + ux * 3.2 * k, hy_ + uy * 3.2 * k
+    palmo = oval(F, cx, cy, 3.3 * k, 3.0 * k, ang)
+    layer(F, palmo, [(None, "guanto", 0.1)], blur=1.8 * k)
     if kind in ("aperta", "su"):
-        for t in (-0.55, 0.0, 0.55):                      # tre dita
+        for t in (-0.62, 0.0, 0.62):                       # tre dita aperte, una per strato
             fa = r + t
-            m |= oval(F, cx + math.cos(fa) * 3.2 * k, cy + math.sin(fa) * 3.2 * k, 1.8 * k, 1.2 * k, math.degrees(fa))
-    if kind == "indice":
-        m |= seg(F, [(cx, cy), (cx + ux * 4.6 * k, cy + uy * 4.6 * k)], 1.9 * k)
-    # pollice: sopra il pugno (verso l'alto dello schermo)
-    px_, py_ = cx - uy * side * 0 + (-uy if ux * side >= 0 else uy) * 2.2 * k, cy - abs(ux) * 1.6 * k
-    m |= oval(F, px_, py_, 1.4 * k, 1.6 * k)
-    layer(F, m, [(None, "guanto", 0.1)], blur=1.6 * k)
-    # polsino (anello più largo al polso)
-    pol = oval(F, hx_ + ux * 0.4 * k, hy_ + uy * 0.4 * k, 1.3 * k, 2.9 * k, ang)
-    layer(F, pol, [(None, "guanto", -0.05)], blur=1.0 * k)
-    if kind != "indice":                                   # le tre linee delle dita sul dorso
-        for t in (-0.5, 0.5):
-            a2 = r + t * 0.6
-            line(F, [(cx + math.cos(a2) * 0.6 * k, cy + math.sin(a2) * 0.6 * k),
-                     (cx + math.cos(a2) * 2.2 * k, cy + math.sin(a2) * 2.2 * k)], 1.0, P["guanto"][1])
+            a0 = (cx + math.cos(fa) * 1.8 * k, cy + math.sin(fa) * 1.8 * k)
+            a1 = (cx + math.cos(fa) * 5.0 * k, cy + math.sin(fa) * 5.0 * k)
+            layer(F, seg(F, [a0, a1], 2.5 * k), [(None, "guanto", 0.12)], blur=1.0 * k)
+    elif kind == "indice":
+        a0 = (cx + ux * 1.5 * k, cy + uy * 1.5 * k)
+        a1 = (cx + ux * 6.2 * k, cy + uy * 6.2 * k)
+        layer(F, seg(F, [a0, a1], 2.4 * k), [(None, "guanto", 0.12)], blur=1.0 * k)
+    else:                                                  # pugno: due solchi tra le dita
+        for t in (-0.9, 0.9):
+            p0 = (cx + ux * 1.2 * k + nx * t * k, cy + uy * 1.2 * k + ny * t * k)
+            p1 = (cx + ux * 3.0 * k + nx * t * k, cy + uy * 3.0 * k + ny * t * k)
+            line(F, [p0, p1], 1.0, P["guanto"][1])
+    th = (cx + nx * tside * 2.9 * k - ux * 0.4 * k, cy + ny * tside * 2.9 * k - uy * 0.4 * k)
+    layer(F, oval(F, th[0], th[1], 1.5 * k, 1.9 * k, ang), [(None, "guanto", 0.12)], blur=1.0 * k)
+    # polsino arrotolato: più largo del polso, con il solco del risvolto
+    pc = (hx_ + ux * 0.6 * k, hy_ + uy * 0.6 * k)
+    pol = oval(F, pc[0], pc[1], 1.5 * k, 3.3 * k, ang)
+    layer(F, pol, [(None, "guanto", -0.02)], blur=1.0 * k)
+    line(F, [(pc[0] + nx * 2.6 * k, pc[1] + ny * 2.6 * k), (pc[0] - nx * 2.6 * k, pc[1] - ny * 2.6 * k)], 1.0,
+         P["guanto"][1])
 
 
 def _braccio(F, s, side, pose):
@@ -308,7 +319,7 @@ def sheet(path="output/spicchio/01_foglio_spicchio.png", S_=3, k=2.0):
         rows_img.append(F.rgb.copy())
     # scala accanto ad Alex: Alex alla misura standard è alto 160 px x k = 2,04 m; Spicchio 1 m = 50 px a k=1
     kA = 1.0
-    kS = 160 * kA / 2.04 / H_TOT
+    kS = 160 * kA / 2.04 * METRI / H_TOT
     SC_H = 190
     PAL = B.palette("notte", eyes="verde")
     FA = B.Fig(W, SC_H, PAL, bg=NB.BG)
@@ -316,7 +327,7 @@ def sheet(path="output/spicchio/01_foglio_spicchio.png", S_=3, k=2.0):
     A.draw(FA, W * 0.40, gA, kA, "34", posa=AA.posa("34", 0, kA), expr=AA.espressione(0))
     FS = Fig(W, SC_H)
     FS.rgb[:] = FA.rgb
-    draw(FS, W * 0.62, gA, kS, expr="furba", pose="provoca", vista="34specchio", ananas=True)
+    draw(FS, W * 0.63, gA, kS, expr="furba", pose="provoca", vista="34specchio", ananas=True)
     img = np.concatenate([np.full((TOP, W, 3), hx(NB.BG), np.uint8)] + rows_img + [FS.rgb], axis=0)
     big = np.array(Image.fromarray(img).resize((img.shape[1] * S_, img.shape[0] * S_), Image.NEAREST))
     br, cr = hx("#4a2414"), hx("#fbf2dc")
@@ -324,7 +335,7 @@ def sheet(path="output/spicchio/01_foglio_spicchio.png", S_=3, k=2.0):
     for r, riga in enumerate(righe):
         for i, (nome, _) in enumerate(riga):
             D.text(big, (i * CW + CW // 2) * S_, (TOP + r * CH + CH - 13) * S_, nome, cr, scale=2, align="center", outline=br)
-    D.text(big, big.shape[1] // 2, (TOP + 2 * CH + 6) * S_, "SCALA: ALEX 2,04 M - SPICCHIO 1 M", cr, scale=2, align="center",
+    D.text(big, big.shape[1] // 2, (TOP + 2 * CH + 6) * S_, "SCALA: ALEX 2,04 M - SPICCHIO 1,3 M", cr, scale=2, align="center",
            outline=br)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(big).save(path)
