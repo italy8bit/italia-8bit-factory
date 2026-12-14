@@ -121,3 +121,5 @@ porto di Palos 1492 dentro l'oceano (`spec.porto`, acqua calma `spec.calm`): ban
 case bianche, chiesa col campanile, pini; mappa del 1492 `world/places/mappa_1492.js` (dati Natural Earth, dominio pubblico,
 `assets/geo/mondo/mondo_1492.json`): Europa e Africa vere, niente America, Asia spostata a ovest dell'Atlantico, rose dei
 venti da portolano, rotta tratteggiata, spilli su Genova, Palos e arrivo, tre navi in miniatura.
+Mappa sistemata (mare piatto con archetti d'onda, niente quadretti; confine del deserto mosso). Costume di Colombo in
+`characters/alex_costumi.py` (strati tra i pezzi di Alex, forme ricavate dalle sagome vere): foglio `output/columbus/02_costume_colombo.png`.
