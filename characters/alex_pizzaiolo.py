@@ -6,6 +6,8 @@ dipingono sopra, ognuno nel sistema del pezzo giusto del rig, così seguono pose
 - giacca da cuoco bianca a doppio petto (pezzo "busto"): bottoni rossi; il foulard rosso di Alex resta sopra
   (è già il fazzoletto da pizzaiolo delle reference). Maniche: niente, le braccia restano col pelo (come le maniche
   arrotolate della reference): semplice e leggibile anche a 360x640.
+- grembiule bianco legato in vita, fino a metà coscia; baffoni castani all'insù (Giulio 15/12: "un baffo esagerato
+  all'italiana"), sotto naso e bocca: il sorrisetto e la bocca che parla restano visibili.
 - cappello da pizzaiolo (pezzo "testa"): fascia bianca con la bandiera italiana (verde, bianco, rosso) e la parte
   morbida sopra a tre sbuffi. Le orecchie spuntano ai lati del cappello.
 
@@ -61,6 +63,69 @@ def giacca(F, c):
         F.rgb[fin] = F.P["tela"][1]
 
 
+GREMBIULE = {   # (mezza larghezza in alto, in basso, centro x) nel sistema del busto
+    "davanti": (17, 21, 0), "34": (15, 18, 4), "profilo": (8, 9.5, 12),
+}
+
+
+def grembiule(F, c):
+    """Grembiule bianco legato in vita: scende fino a metà coscia (copre un po' le gambe)."""
+    _ramps(F)
+    x, g, k = c.x, c.g, c.k
+    wt, wb, cx = GREMBIULE[c.view]
+    cx = x + cx * k
+    with c.under("busto"):
+        yt, yb = g - 44 * k, g - 15 * k
+        m = B.poly(F, [(cx - wt * k, yt), (cx + wt * k, yt), (cx + wb * k, yb - 2 * k), (cx - wb * k, yb - 2 * k)])
+        m |= B.oval(F, cx, yb - 2.5 * k, wb * k, 2.5 * k)
+        v = np.clip(0.9 - (F.X - (cx - wb * k)) / (3 * wb * k), 0.25, 1)
+        B.layer(F, m, [(None, "tela")], blur=3 * k, fur=False, v=v)
+        for dx in (-0.4, 0.35):                                   # due pieghe morbide
+            B.line(F, [(cx + dx * wb * k, yt + 6 * k), (cx + dx * wb * k * 1.1, yb - 3 * k)], max(1, 0.8 * k), F.P["tela"][2])
+        laccio = B.poly(F, [(cx - (wt + 4) * k, yt - 2 * k), (cx + (wt + 4) * k, yt - 2 * k),
+                            (cx + (wt + 4) * k, yt + 1.5 * k), (cx - (wt + 4) * k, yt + 1.5 * k)])
+        laccio &= B.oval(F, cx, yt, (wt + 6) * k, 8 * k)
+        B.layer(F, laccio, [(None, "tela")], blur=1 * k, fur=False, v=np.full(F.X.shape, 0.55, np.float32))
+
+
+# ---------------------------------------------------------------------------
+# BAFFI (nel sistema del muso: seguono la testa). Si disegnano PRIMA del naso e della bocca: naso e bocca restano
+# sempre sopra, così il sorrisetto di "Capisci?" e la bocca che parla si vedono.
+# ---------------------------------------------------------------------------
+BAFFO = B._r("#2a1814", "#4a2e26", "#6e4636", "#92644c")      # castano scuro: la bocca nera ci si legge sopra
+BAFFI = {   # centro sotto il naso (unità testa), lunghezza dei due lati (vicino/sinistro, lontano/destro), schiacciamento
+    "davanti": dict(c=(0, 7.4), L=(23, 23), sq=(1.0, 1.0)),
+    "34":      dict(c=(28, 6.6), L=(22, 15), sq=(1.0, 0.75)),
+    "profilo": dict(c=(31, 5.6), L=(22, 9), sq=(1.0, 0.6)),
+}
+
+
+def _baffo(F, x, y, k, s, L, sq):
+    """Un lato del baffo: parte spesso sotto il naso, si allarga e finisce con un ricciolo all'insù."""
+    pts = B.bez([(x, y), (x + s * 0.4 * L * k, y + 3.4 * k), (x + s * 0.85 * L * k, y + 2.2 * k), (x + s * L * k, y - 4.5 * k)], 12)
+    w = np.interp(np.linspace(0, 1, len(pts)), [0, 0.35, 1], [3.2, 3.6, 1.0]) * k * (0.65 + 0.35 * sq)
+    m = B.tube(F, pts, w)[0]
+    m |= B.oval(F, x + s * L * k - s * 1.6 * k, y - 4.8 * k, 1.9 * k * sq, 1.9 * k)          # il ricciolo
+    return m
+
+
+def baffi(F, c):
+    F.P.setdefault("baffo", BAFFO)
+    x, y, k = A._head_xy(c)
+    d = BAFFI[c.view]
+    bx, by = x + d["c"][0] * k, y + d["c"][1] * k
+    with c.under("muso"):
+        m = np.zeros(F.X.shape, bool)
+        sides = (-1, 1)
+        for i, s in enumerate(sides):
+            L, sq = d["L"][i], d["sq"][i]
+            if c.view != "davanti":
+                s = -1 if i == 0 else 1
+            m |= _baffo(F, bx, by, k, s, L, sq)
+        m |= B.oval(F, bx, by, 4.5 * k, 2.8 * k)
+        B.layer(F, m, [(None, "baffo")], blur=2.5 * k, fur=False)
+
+
 # ---------------------------------------------------------------------------
 # CAPPELLO (nel sistema della testa)
 # ---------------------------------------------------------------------------
@@ -108,7 +173,7 @@ PRIMA_CAPPELLO = "naso"              # il cappello va subito dopo la pelle della
                                      # (le sopracciglia sono metà delle espressioni di Alex: non si coprono mai)
 
 
-def draw(F, x, g, k, view="davanti", posa=None, expr="sicuro", opzioni=None, specchio=False, divisa=True):
+def draw(F, x, g, k, view="davanti", posa=None, expr="sicuro", opzioni=None, specchio=False, divisa=True, baffi_=True):
     """Come alex.draw, con giacca e cappello da pizzaiolo (divisa=False: Alex normale)."""
     if not divisa or view not in GIACCA:
         return A.draw(F, x, g, k, view, posa=posa, expr=expr, opzioni=opzioni, specchio=specchio)
@@ -119,9 +184,12 @@ def draw(F, x, g, k, view="davanti", posa=None, expr="sicuro", opzioni=None, spe
         for nome, _, fn in A.STRATI[view]:
             if nome == PRIMA_CAPPELLO:
                 cappello(F, c)
+            if nome == "naso" and baffi_:
+                baffi(F, c)
             fn(c, F, e, o)
             if nome == DOPO_GIACCA[view]:
                 giacca(F, c)
+                grembiule(F, c)
     finally:
         F.X, F.Y = c.X0, c.Y0
     return c
@@ -133,15 +201,17 @@ def foglio(out="output/storia_pizza/alex_pizzaiolo.png"):
     from PIL import Image
 
     PAL = B.palette("notte", eyes="verde")
-    W, H = 1000, 300
+    W, H = 1420, 300
     F = B.Fig(W, H, PAL)
     F.rgb[:] = (238, 214, 160)
     F.alpha[:] = 0
     k = 1.6
-    casi = [("davanti", "sicuro", False, False), ("davanti", "capisci", True, False), ("34", "sorriso vero", True, False),
-            ("profilo", "sicuro", True, False), ("34", "capisci", True, True)]
-    for i, (v, ex, div, sp) in enumerate(casi):
-        draw(F, 100 + i * 200, 285, k, v, expr=ex, specchio=sp, divisa=div)
+    casi = [("davanti", "sicuro", False, False, {}), ("davanti", "capisci", True, False, {}),
+            ("davanti", "sicuro", True, False, {"talk": 2}), ("34", "sorriso vero", True, False, {}),
+            ("34", "capisci", True, False, {"talk": 2}), ("profilo", "sicuro", True, False, {}),
+            ("profilo", "sicuro", True, False, {"talk": 2}), ("34", "capisci", True, True, {})]
+    for i, (v, ex, div, sp, op) in enumerate(casi):
+        draw(F, 90 + i * 175, 285, k, v, expr=ex, specchio=sp, divisa=div, opzioni=op)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(F.rgb).resize((W * 2, H * 2), Image.NEAREST).save(out)
     print("  scritto", out)

@@ -106,3 +106,18 @@ La trattoria e la cucina di `interni.js` non servono più: la pizzeria napoletan
   "SLICE!", "CRUNCH!", "FRESH!", "SFORNATA" no (il video è in inglese).
 - Se un oggetto difficile non si capisce, **semplificare**: toglierlo e riempire con qualcosa di chiaro (es. la pianta
   della pizzeria sostituita da un quadro col Vesuvio).
+
+## 13. ALEX PIZZAIOLO E BATTUTE (Giulio 15/12/2026)
+- Divisa: `characters/alex_pizzaiolo.py` (giacca, grembiule, cappello col tricolore, baffoni all'insù), PROVA.
+  Nota: la Bibbia dice "niente caricatura dell'italiano"; i baffoni li ha chiesti Giulio per questo video, quindi
+  vanno segnati come eccezione del solo video (come "Who is Alex Donghi?" in v1.4).
+- Vocabolario di Alex (Giulio): parole che nel mondo ricordano l'Italia: "Follia!", "Crazy!", "Bo" (con l'alzata di
+  spalle). Come "Capisci?", sono singole parole italiane dentro un video in inglese: [PROPOSTA] ammetterle come
+  intercalari fissi di Alex (serve l'ok di Giulio perché la Bibbia vieta di mescolare le lingue).
+- [PROPOSTA] Chicche:
+  - 997, Gaeta: "First pizza delivery in history. No tip."
+  - 1889, la carrozza della regina: Alex parcheggiatore abusivo, accento napoletano: "Nice carriage. Parking? Two
+    euros… *a piacere*." (anacronismo voluto).
+  - 1962, IMPACT "CANADA?!": i baffi di Alex si drizzano per lo shock, poi tornano giù.
+  - 29 pizzerie: Alex saluta le luci che si spengono: "Bo." + alzata di spalle; oppure "Follia."
+  - Chiusura: "Pineapple on pizza? Follia. Capisci?" + occhiolino.
