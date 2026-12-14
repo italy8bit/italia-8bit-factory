@@ -9,6 +9,7 @@ Scritto da Claude Code il 14/12/2026 con le scelte di Giulio (modello: Bibbia, s
 - Spicchio ha **braccia e gambe stilizzate al massimo**, come un omino a bastoncino, con **guanti bianchi** come mani.
 - Scena 7: sceglie Claude Code -> **la catena americana che chiude in Italia** (motivo sotto).
 - **IMPACT MODE: sì** (uno solo).
+- Spicchio: foglio approvato (1,3 m, guanti da cartone); **voce Kokoro `af_nicole`** (Giulio, 14/12).
 
 ## 1. DATI
 - Titolo di lavoro: The history of pizza (Spicchio vs Alex)
@@ -16,7 +17,7 @@ Scritto da Claude Code il 14/12/2026 con le scelte di Giulio (modello: Bibbia, s
 - Lingua: inglese. Sottotitoli in inglese.
 - Alex: sì. Spicchio: sì.
 - IMPACT MODE: sì, 1 ("CANADA?!", scena 6).
-- Musica: chiptune in codice. Voci: Kokoro (Alex = `am_michael`, approvata; Spicchio = da scegliere, 3 campioni).
+- Musica: chiptune in codice. Voci: Kokoro (Alex = `am_michael`, approvata; Spicchio = `af_nicole`, approvata).
 
 ## 2. CONCEPT
 Spicchio, una fetta di pizza provocatrice, entra e chiede ad Alex: "Italians love pineapple on pizza too, right?".
@@ -53,7 +54,7 @@ l'orgoglio (e i commenti) degli italiani, si capisce in 6 s ed è ancora poco co
 - Uno spicchio di Margherita: punta in basso, cornicione in alto come "fronte", faccia sulla mozzarella, foglia di
   basilico come ciuffo. Occhi e bocca nello stile di Alex e degli NPC (ciglia, punto luce, bocca a stati).
 - Braccia e gambe a bastoncino (linea scura sottile), mani con **guanti bianchi**, piedi semplici.
-- Alto circa 1 m (come un bambino NPC): **mai più grande di Alex**, mai sul suo muso.
+- Alta circa 1,3 m: **mai più grande di Alex**, mai sul suo muso.
 - Carattere: provocatrice e furbetta, fa le domande dei commenti. Quando provoca le spuntano i pezzi d'ananas.
 - Pittura identica al resto (luce da alto-sinistra, Bayer 4x4, contorno scuro), 2.5D come Alex, in codice.
 - Primo passo: foglio del personaggio (PNG) da approvare prima dello storyboard.
