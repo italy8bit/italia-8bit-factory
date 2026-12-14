@@ -19,7 +19,10 @@
 //         stanza al piano terra, aperta sulla strada): dentro letto, credenza coi piatti, lampadina; fuori la nonna
 //         frigge le pizze fritte "a ogge a otto" (mangi oggi, paghi tra otto giorni): fornacella, padella d'olio,
 //         pizze a mezzaluna sulla carta, sedia impagliata, cesta di panetti sotto il panno.
-// (prossimi: il BASSO del dopoguerra, il RISTORANTE del 1962 in Ontario, il plastico)
+//   ONTARIO (x = -400, z = +400): 1962, al tramonto. Diner "spaziale" sulla strada: banco rosso, sgabelli cromati,
+//         scacchi, divanetti; sul tavolo la prima pizza all'ananas e la lattina aperta senza marca. Fuori: insegna con lo
+//         Sputnik e la freccia al neon (forme), macchina anni '50, pompa di benzina, scudo stile Route 66.
+// (prossimo: il plastico)
 // Niente scritte nel mondo: barattoli, sacchi e lattine senza etichette, nessun marchio.
 // spec.shots = [{eye, target, mm}] (uno per secondo). spec.inside = true: luce di casa per il rig.
 import * as THREE from '../vendor/three/three.module.js';
@@ -34,6 +37,7 @@ export const GAETA = [400, 0];
 export const VICOLO = [-400, 0];
 export const PLEBISCITO = [0, 400];
 export const BASSO = [0, -400];
+export const ONTARIO = [-400, 400];
 
 export async function create(spec, { W: SW, H: SH }) {
   // lightTweak: ritocchi della scheda luce del cielo (come il video Columbus: alba più alta e più calda)
@@ -798,6 +802,178 @@ export async function create(spec, { W: SW, H: SH }) {
     }
   }
 
+  // =================================================================================================================
+  // ONTARIO 1962: il diner "spaziale" sulla strada, al tramonto. Dentro: banco rosso con gli sgabelli cromati,
+  // pavimento a scacchi, divanetti rossi lungo le vetrate, lampade a cono; sul tavolo la PRIMA pizza all'ananas e la
+  // lattina aperta (senza marca). Fuori: insegna su palo con lo Sputnik e la freccia al neon (forme, niente lettere),
+  // macchina anni '50, pompa di benzina, scudo da strada stile Route 66 (i numeri solo con spec.route66_numeri).
+  // Poche cose grandi e leggibili (regola di Giulio: se confonde, si toglie).
+  // =================================================================================================================
+  {
+    const OX = ONTARIO[0], OZ = ONTARIO[1], H = 3.6;
+    const red = col('#d42a2a'), redD = col('#9a1c22'), teal = col('#2ab0a8'), chrome = col('#c8c4d0');
+    const asfalto = ptex(16, (x, y) => ['grigi', 0.36 + 0.08 * (hash(x, y, 91) - 0.5)]);
+    putW(new THREE.BoxGeometry(500, 0.1, 500), ptex(16, (x, y) => ['prato', 0.5 + 0.1 * (hash(x >> 1, y >> 1, 92) - 0.5)]), OX, -0.09, OZ, 3);
+    putW(new THREE.BoxGeometry(40, 0.1, 18), asfalto, OX, -0.06, OZ + 10, 2);                        // piazzale
+    putW(new THREE.BoxGeometry(500, 0.1, 8), ptex(16, (x, y) => ['grigi', 0.24 + 0.05 * (hash(x, y, 93) - 0.5)]), OX, -0.05, OZ + 23, 2);   // la strada
+    for (let i = -30; i <= 30; i++) put(new THREE.BoxGeometry(2.2, 0.01, 0.16), col('#f4c63c'), OX + i * 5, 0.0, OZ + 23, false);
+    // ---- l'edificio: 18 x 9 m, facciata verso +z a OZ+2, tetto sporgente col bordo rosso
+    const X0 = OX - 9, X1 = OX + 9, ZB = OZ - 7, ZF = OZ + 2;
+    const scacchi = ptex(16, (x, y) => (((x >> 3) + (y >> 3)) % 2) ? ['bianco', 0.92] : ['grigi', 0.1]);
+    putW(new THREE.BoxGeometry(18, 0.06, 9), scacchi, OX, 0.03, (ZB + ZF) / 2, 0.8);
+    const crema = tint('#fff2dc', 0.15);
+    putW(new THREE.BoxGeometry(18, H, 0.2), crema, OX, H / 2, ZB, 2);
+    for (const x of [X0, X1]) putW(new THREE.BoxGeometry(0.2, H, 9), crema, x, H / 2, (ZB + ZF) / 2, 2);
+    put(new THREE.BoxGeometry(18, 0.3, 0.05), red, OX, 1.6, ZB + 0.12, false);                        // fascia rossa e turchese
+    put(new THREE.BoxGeometry(18, 0.12, 0.05), teal, OX, 1.85, ZB + 0.12, false);
+    put(new THREE.BoxGeometry(19.6, 0.3, 10.6), white, OX, H + 0.15, (ZB + ZF) / 2 + 0.5);              // tetto
+    put(new THREE.BoxGeometry(19.6, 0.55, 0.12), red, OX, H + 0.1, ZF + 0.86);                         // bordo rosso del tetto
+    put(new THREE.BoxGeometry(19.6, 0.08, 0.14), chrome, OX, H - 0.2, ZF + 0.87, false);
+    put(new THREE.BoxGeometry(18, 0.04, 9), glow('#f4e4cc'), OX, H - 0.02, (ZB + ZF) / 2, false);       // soffitto chiaro (luce diffusa)
+    for (let i = 0; i < 3; i++) put(new THREE.BoxGeometry(14, 0.06, 0.35), glow('#fffaf0'), OX, H - 0.06, ZB + 1.5 + i * 2.6, false);   // tubi al neon bianchi
+    { const L = new THREE.PointLight(0xfff0dc, 0, 16, 1.2); L.position.set(OX, H - 0.5, OZ - 2.5); L.userData = { practical: 'lamp', base: 14 }; scene.add(L); }
+    // facciata: zoccolo d'acciaio con le righe rosse, vetrate (senza vetro: si vede dentro), fascia alta bianca
+    for (const [a, b] of [[X0, OX - 0.8], [OX + 0.8, X1]]) {
+      const w = b - a, c = (a + b) / 2;
+      put(new THREE.BoxGeometry(w, 0.9, 0.15), chrome, c, 0.45, ZF);
+      for (const y of [0.25, 0.55]) put(new THREE.BoxGeometry(w, 0.07, 0.17), red, c, y, ZF, false);
+      for (let x = a; x <= b + 0.01; x += w / Math.round(w / 1.6)) put(new THREE.BoxGeometry(0.08, 1.75, 0.1), chrome, x, 1.78, ZF, false);
+    }
+    put(new THREE.BoxGeometry(18, H - 2.65, 0.15), white, OX, (H + 2.65) / 2, ZF);
+    put(new THREE.BoxGeometry(18, 0.1, 0.17), red, OX, 2.7, ZF, false);
+    for (const x of [OX - 0.8, OX + 0.8]) put(new THREE.BoxGeometry(0.12, 2.65, 0.18), chrome, x, 1.33, ZF);   // telaio della porta
+    // pensilina "a boomerang" sopra la porta, turchese, su due paletti
+    { const p = put(new THREE.BoxGeometry(3.6, 0.12, 3.0), teal, OX, H + 0.45, ZF + 1.5); p.rotation.x = -0.22; p.rotation.z = 0.08;
+      for (const x of [OX - 1.5, OX + 1.5]) put(new THREE.CylinderGeometry(0.05, 0.05, H + 0.3, 6), chrome, x, (H + 0.3) / 2, ZF + 2.8); }
+    // ---- dentro: il banco rosso lungo con gli sgabelli
+    const CZ = ZB + 2.0;
+    put(new THREE.BoxGeometry(11, 1.0, 0.7), red, OX - 0.5, 0.5, CZ);
+    for (const y of [0.15, 0.88]) put(new THREE.BoxGeometry(11.04, 0.07, 0.72), chrome, OX - 0.5, y, CZ, false);
+    put(new THREE.BoxGeometry(11.2, 0.05, 0.9), col('#f4f0e8'), OX - 0.5, 1.03, CZ);
+    for (let x = OX - 5.5; x <= OX + 4.6; x += 0.92) {
+      put(new THREE.CylinderGeometry(0.035, 0.035, 0.7, 6), chrome, x, 0.35, CZ + 0.75);
+      put(new THREE.CylinderGeometry(0.16, 0.18, 0.03, 10), chrome, x, 0.02, CZ + 0.75, false);
+      put(new THREE.CylinderGeometry(0.21, 0.2, 0.1, 12), red, x, 0.74, CZ + 0.75);
+      put(new THREE.CylinderGeometry(0.215, 0.215, 0.03, 12), chrome, x, 0.69, CZ + 0.75, false);
+    }
+    // dietro il banco: mobile d'acciaio, caffettiera, torte sotto la campana, tazze sulla mensola, orologio a stella
+    put(new THREE.BoxGeometry(11, 0.95, 0.5), chrome, OX - 0.5, 0.47, ZB + 0.4);
+    put(new THREE.CylinderGeometry(0.2, 0.22, 0.6, 12), steel, OX - 4, 1.25, ZB + 0.4);
+    for (const x of [OX - 1.5, OX + 1.5]) { put(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 14), col('#e0a048'), x, 1.0, CZ, false);
+      put(new THREE.SphereGeometry(0.26, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), col('#cfe8f0', { transparent: true, opacity: 0.45 }), x, 1.05, CZ, false); }
+    put(new THREE.BoxGeometry(6, 0.05, 0.3), chrome, OX + 1, 2.2, ZB + 0.25, false);
+    for (let i = 0; i < 8; i++) put(new THREE.CylinderGeometry(0.06, 0.05, 0.12, 8), white, OX - 1.6 + i * 0.75, 2.29, ZB + 0.25, false);
+    put(new THREE.CylinderGeometry(0.35, 0.35, 0.05, 16), white, OX - 4, 2.6, ZB + 0.13, false).rotation.x = Math.PI / 2;
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, s = put(new THREE.BoxGeometry(0.04, 0.22, 0.03), redD, OX - 4 + Math.sin(a) * 0.5, 2.6 + Math.cos(a) * 0.5, ZB + 0.13, false); s.rotation.z = -a; }
+    // lampade a cono rosse sopra il banco
+    for (let x = OX - 4.5; x <= OX + 3.6; x += 2.7) {
+      put(new THREE.CylinderGeometry(0.006, 0.006, 0.8, 4), iron, x, H - 0.4, CZ + 0.2, false);
+      put(new THREE.ConeGeometry(0.24, 0.3, 14, 1, true), col('#e8302a', { side: THREE.DoubleSide }), x, H - 0.9, CZ + 0.2, false);
+      put(new THREE.SphereGeometry(0.08, 8, 6), glow('#fff0c0'), x, H - 1.02, CZ + 0.2, false);
+      lampLight(x, H - 1.1, CZ + 0.4, 7, 6);
+    }
+    // jukebox contro la parete destra: arco di luci colorate
+    { const jx = X1 - 0.45, jz = CZ + 2.2;
+      put(new THREE.BoxGeometry(0.6, 1.2, 0.9), woodD, jx, 0.6, jz);
+      const arc = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.07, 6, 16, Math.PI), glow('#ff9a3a')); arc.position.set(jx - 0.31, 1.2, jz); arc.rotation.y = Math.PI / 2; scene.add(arc);
+      const arc2 = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.05, 6, 16, Math.PI), glow('#e04ab0')); arc2.position.set(jx - 0.31, 1.2, jz); arc2.rotation.y = Math.PI / 2; scene.add(arc2);
+      put(new THREE.BoxGeometry(0.05, 0.4, 0.6), glow('#ffe8a0'), jx - 0.31, 0.9, jz, false); }
+    // divanetti rossi e bianchi lungo le vetrate, tavoli bianchi col bordo cromato
+    const TZ = ZF - 1.0;
+    for (const x of [-7.3, -4.8, -2.3, 2.3, 4.8, 7.3].map(v => OX + v)) {
+      put(new THREE.BoxGeometry(0.7, 0.05, 1.1), white, x, 0.75, TZ);
+      put(new THREE.BoxGeometry(0.72, 0.03, 1.12), chrome, x, 0.72, TZ, false);
+      put(new THREE.CylinderGeometry(0.05, 0.05, 0.72, 6), chrome, x, 0.36, TZ);
+      for (const e of [-1, 1]) {
+        put(new THREE.BoxGeometry(0.5, 0.45, 1.2), red, x + e * 0.68, 0.23, TZ);
+        put(new THREE.BoxGeometry(0.16, 0.75, 1.2), red, x + e * 0.98, 0.8, TZ);
+        put(new THREE.BoxGeometry(0.2, 0.07, 1.22), white, x + e * 0.98, 1.2, TZ, false);
+      }
+      put(new THREE.CylinderGeometry(0.006, 0.006, 1.2, 4), iron, x, H - 0.6, TZ, false);
+      put(new THREE.SphereGeometry(0.12, 10, 8), glow('#fff4d8'), x, H - 1.25, TZ, false);
+    }
+    lampLight(OX - 4.8, 2.2, TZ, 6, 7); lampLight(OX + 4.8, 2.2, TZ, 6, 7);
+    // IL TAVOLO DELLA STORIA (OX+2.3): pizza all'ananas e prosciutto sul piatto, la lattina aperta senza marca
+    { const hx = OX + 2.3;
+      put(new THREE.CylinderGeometry(0.22, 0.2, 0.015, 18), white, hx, 0.785, TZ - 0.15, false);
+      pizza(hx, 0.795, TZ - 0.15, { r: 0.18, seed: 4 });
+      for (let i = 0; i < 9; i++) { const a = i * 2.4, d = 0.04 + 0.1 * hash(i, 1, 95);
+        put(new THREE.BoxGeometry(0.04, 0.02, 0.03), col('#ffd23a'), hx + d * Math.cos(a), 0.825, TZ - 0.15 + d * Math.sin(a), false).rotation.y = a;
+        put(new THREE.BoxGeometry(0.035, 0.012, 0.035), col('#f08a8a'), hx + (d * 0.7 + 0.03) * Math.cos(a + 1.2), 0.822, TZ - 0.15 + (d * 0.7 + 0.03) * Math.sin(a + 1.2), false); }
+      const cz0 = TZ + 0.3;
+      put(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 14), chrome, hx + 0.12, 0.84, cz0);
+      put(new THREE.CylinderGeometry(0.061, 0.061, 0.07, 14), col('#ffd23a'), hx + 0.12, 0.84, cz0, false);   // fascia gialla, senza scritte
+      put(new THREE.CylinderGeometry(0.052, 0.052, 0.005, 14), col('#f6c830'), hx + 0.12, 0.895, cz0, false);   // gli anelli d'ananas dentro
+      const lid = put(new THREE.CylinderGeometry(0.058, 0.058, 0.004, 14), chrome, hx + 0.16, 0.93, cz0 + 0.04, false); lid.rotation.x = 1.1; }
+    // ---- fuori: insegna su palo con lo Sputnik e la freccia al neon (solo forme)
+    const neon = [];
+    { const sx = OX + 6.5, sz = ZF + 7;
+      put(new THREE.CylinderGeometry(0.16, 0.2, 9.5, 8), chrome, sx, 4.75, sz);
+      put(new THREE.BoxGeometry(4.2, 1.8, 0.3), teal, sx, 6.2, sz);                                 // pannello turchese
+      for (const [w, h, y, x] of [[4.4, 0.1, 7.15, 0], [4.4, 0.1, 5.25, 0], [0.1, 1.9, 6.2, -2.2], [0.1, 1.9, 6.2, 2.2]]) put(new THREE.BoxGeometry(w, h, 0.32), glow('#ff4a5a'), sx + x, y, sz, false);
+      // stella a otto punte al neon sul pannello
+      for (let i = 0; i < 4; i++) { const s = put(new THREE.BoxGeometry(1.4, 0.1, 0.34), glow('#fff2a0'), sx, 6.2, sz, false); s.rotation.z = i * Math.PI / 4; }
+      // lo Sputnik in cima: sfera con le antenne e le palline luminose
+      put(new THREE.SphereGeometry(0.75, 16, 12), chrome, sx, 10.1, sz);
+      for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, e = (i % 2 ? 0.5 : -0.4);
+        const d = new THREE.Vector3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e));
+        const r = put(new THREE.CylinderGeometry(0.03, 0.03, 1.6, 4), chrome, sx + d.x * 1.2, 10.1 + d.y * 1.2, sz + d.z * 1.2, false);
+        r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+        put(new THREE.SphereGeometry(0.13, 8, 6), glow('#ffe060'), sx + d.x * 2.0, 10.1 + d.y * 2.0, sz + d.z * 2.0, false); }
+      // freccia al neon sotto il pannello, punta verso la porta, con le lampadine che si rincorrono
+      const ag = new THREE.Group(); ag.position.set(sx - 0.3, 4.2, sz + 0.1); ag.rotation.z = -0.35; scene.add(ag);
+      const am = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.5, 0.2), red); ag.add(am);
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.9, 3), red); tip.rotation.z = Math.PI / 2; tip.position.x = -2.2; ag.add(tip);
+      for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 4), glow('#ffe080')); b.position.set(1.6 - i * 0.4, 0, 0.13); ag.add(b); neon.push(b); }
+      const nl = new THREE.PointLight(0x40e0d0, 0, 14, 1.4); nl.position.set(sx, 6.2, sz + 1.5); nl.userData = { practical: 'lamp', base: 10 }; scene.add(nl);
+      const nl2 = new THREE.PointLight(0xff5060, 0, 10, 1.4); nl2.position.set(sx - 0.5, 4.2, sz + 1.2); nl2.userData = { practical: 'lamp', base: 6 }; scene.add(nl2); }
+    // macchina anni '50 turchese chiaro, pinne posteriori, ruote a fascia bianca, parcheggiata davanti alla porta
+    { const g = new THREE.Group(); g.position.set(OX + 1.2, 0, ZF + 6.0); g.rotation.y = 0.25; scene.add(g);
+      const cp = (geo, m, x, y, z, sh = true) => put(geo, m, x, y, z, sh, g);
+      const body = col('#6ad0c8');
+      cp(new THREE.BoxGeometry(4.9, 0.6, 1.9), body, 0, 0.62, 0);
+      cp(new THREE.BoxGeometry(4.92, 0.06, 1.92), white, 0, 0.75, 0, false);                 // la "lancia" bianca sul fianco
+      cp(new THREE.BoxGeometry(2.3, 0.55, 1.7), col('#3a5a7a'), -0.25, 1.19, 0);               // abitacolo (vetri)
+      cp(new THREE.BoxGeometry(2.4, 0.07, 1.76), white, -0.25, 1.48, 0);                       // tetto bianco
+      for (const x of [-1.35, 0.85]) cp(new THREE.BoxGeometry(0.1, 0.55, 1.72), white, x, 1.19, 0, false);
+      for (const z of [-0.85, 0.85]) { const f = cp(new THREE.BoxGeometry(1.1, 0.28, 0.08), body, -2.0, 1.02, z); f.rotation.z = -0.25;
+        cp(new THREE.SphereGeometry(0.07, 6, 4), glow('#ff3a3a'), -2.47, 0.9, z, false);
+        cp(new THREE.SphereGeometry(0.11, 8, 6), glow('#fff4c8'), 2.46, 0.72, z * 0.85, false); }
+      for (const x of [-2.5, 2.5]) cp(new THREE.BoxGeometry(0.14, 0.16, 2.0), chrome, x, 0.42, 0, false);
+      for (const [x, z] of [[-1.5, -0.88], [-1.5, 0.88], [1.55, -0.88], [1.55, 0.88]]) {
+        cp(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 14), iron, x, 0.36, z).rotation.x = Math.PI / 2;
+        cp(new THREE.CylinderGeometry(0.22, 0.22, 0.26, 14), white, x, 0.36, z, false).rotation.x = Math.PI / 2;
+        cp(new THREE.CylinderGeometry(0.1, 0.1, 0.28, 10), chrome, x, 0.36, z, false).rotation.x = Math.PI / 2; } }
+    // pompa di benzina rossa col globo bianco, sull'isola di cemento
+    { const gx = OX - 6.5, gz = ZF + 6.5;
+      put(new THREE.BoxGeometry(1.6, 0.15, 0.9), tint('#e8e0d4'), gx, 0.07, gz);
+      put(new THREE.BoxGeometry(0.62, 1.6, 0.45), red, gx, 0.95, gz);
+      put(new THREE.BoxGeometry(0.4, 0.5, 0.02), white, gx, 1.25, gz + 0.235, false);
+      put(new THREE.SphereGeometry(0.24, 12, 8), glow('#fff6e0'), gx, 1.95, gz, false);
+      put(new THREE.TorusGeometry(0.2, 0.025, 4, 10, Math.PI), iron, gx + 0.33, 0.9, gz, false).rotation.y = Math.PI / 2; }
+    // scudo da strada (stile Route 66) sul suo palo, a bordo strada
+    { const sx = OX - 3.2, sz = OZ + 19.2, sy = 2.3;
+      const shp = new THREE.Shape(); shp.moveTo(-0.6, 0.45); shp.quadraticCurveTo(-0.3, 0.75, 0, 0.5); shp.quadraticCurveTo(0.3, 0.75, 0.6, 0.45);
+      shp.lineTo(0.6, 0.1); shp.quadraticCurveTo(0.55, -0.4, 0, -0.68); shp.quadraticCurveTo(-0.55, -0.4, -0.6, 0.1); shp.closePath();
+      const sh1 = put(new THREE.ExtrudeGeometry(shp, { depth: 0.04, bevelEnabled: false }), white, sx, sy, sz, true); sh1.rotation.y = 0.2;
+      const sh2 = put(new THREE.ExtrudeGeometry(shp, { depth: 0.03, bevelEnabled: false }), iron, sx, sy, sz, false); sh2.scale.set(1.12, 1.1, 1); sh2.position.z -= 0.02; sh2.rotation.y = 0.2;
+      put(new THREE.CylinderGeometry(0.05, 0.05, sy, 6), chrome, sx, sy / 2, sz - 0.05);
+      if (spec.route66_numeri) {                                                                        // "66" a blocchetti (scritta: serve l'ok)
+        const six = ['111', '100', '111', '101', '111'], px = 0.085;
+        const dg = new THREE.Group(); dg.position.set(sx, sy, sz + 0.045); dg.rotation.y = 0.2; scene.add(dg);
+        for (const ox of [-0.18, 0.18]) six.forEach((row, j) => [...row].forEach((c, i) => { if (c === '1') { const m = new THREE.Mesh(new THREE.BoxGeometry(px, px, 0.02), iron); m.position.set(ox + (i - 1) * px, -0.1 + (2 - j) * px, 0); dg.add(m); } }));
+      } }
+    // pali del telefono lungo la strada e qualche acero tondo dietro (niente cipressi)
+    for (let i = -6; i <= 6; i++) { const x = OX + i * 14 + 7, z = OZ + 18.6;
+      put(new THREE.CylinderGeometry(0.12, 0.15, 8, 6), woodD, x, 4, z);
+      put(new THREE.BoxGeometry(0.08, 0.12, 1.8), woodD, x, 7.4, z);
+      if (i < 6) for (const e of [-0.8, 0.8]) put(new THREE.CylinderGeometry(0.008, 0.008, 14, 3), iron, x + 7, 7.5, z + e, false).rotation.z = Math.PI / 2; }
+    for (let i = 0; i < 9; i++) { const x = OX - 26 + i * 6.5 + 2 * hash(i, 1, 96), z = OZ - 14 - 4 * hash(i, 2, 96), r = 2.2 + 1.2 * hash(i, 3, 96);
+      put(new THREE.CylinderGeometry(0.2, 0.28, 3, 6), woodD, x, 1.5, z);
+      B.add(placed(new THREE.IcosahedronGeometry(r, 1), x, 3 + r * 0.8, z), col(i % 3 ? '#4e9a34' : '#6aae3a')); }
+    scene.userData.neon = neon;
+  }
+
   B.build(scene);
 
   function update(t, tau) {
@@ -806,6 +982,7 @@ export async function create(spec, { W: SW, H: SH }) {
     const fk = 1 + 0.14 * Math.sin(w * 6 * tau) + 0.07 * Math.sin(w * 11 * tau + 1);           // le fiamme tremano
     for (const f of flick) { f.g.scale.set(1, fk, 1); f.L.intensity = f.base * fk; }
     scene.userData.mare.set(tau); scene.userData.gulls(tau);
+    (scene.userData.neon || []).forEach((b, i) => b.visible = (Math.floor(tau * 4) + i) % 3 !== 0);   // lampadine che si rincorrono (periodo 0,75 s)
     for (const b of gulls) { b.position.y = SEA + 0.08 * Math.sin(w * 2 * tau + b.userData.ph); b.rotation.z = 0.04 * Math.sin(w * 2 * tau + b.userData.ph * 2); }
   }
   const anchors = { forno: new THREE.Vector3(-0.2, 1.3, -1.5), banco: new THREE.Vector3(2.5, 0.95, -1.7) };
