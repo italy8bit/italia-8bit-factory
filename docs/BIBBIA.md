@@ -25,6 +25,7 @@ Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio
 | 1.1 | 10/12/2026 (mattina) | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
 | 1.2 | 10/12/2026 | Bibbia chiusa. Alex 2.5D approvato (2.12) con la regola della profondità: ciò che nel mondo 3D è più vicino alla camera passa davanti ad Alex, mai sul muso. Palette V3 fissa per tutto il video. Registro degli approvati confermato. Aggiunti il flusso chat -> prompt video -> Code e il modello del prompt video (sezione 18). |
 | 1.4 | 12/12/2026 | Eccezioni del solo video "Who is Alex Donghi?" (sotto, dopo Santa Lucia): "mamma mia" ammesso, battuta su "French" ammessa, parolaccia intera in audio e con asterischi veri nelle scritte. |
+| 1.5 | 14/12/2026 | Eccezioni del solo video "The history of pizza" (sotto): Alex pizzaiolo coi baffoni, parole italiane "Bo." e "Follia." in un video inglese, scudo "66" nel diner. |
 | 1.3 | 11/12/2026 | Eccezione "Made in Italy" (3.8 e 13.2): loghi reali dei marchi ammessi solo nel formato "Made in Italy", solo su un livello grafico separato sopra la scena, mai nell'ambiente 3D; non ridisegnati né deformati; fuori dalla palette fissa; fonte di ogni file in `docs/fonti/made_in_italy.md`; Giulio li controlla prima del proof. |
 
 ### Gerarchia dei documenti
@@ -53,6 +54,15 @@ Solo per questo video (storyboard: `videos/who_is_alex_storyboard.md`), in derog
 6. Scritte grandi sul video (livello grafico separato, font ARCADE con contorno): "ALEX DONGHI", "FOOD", "FOOTBALL",
    "MUM", sopra la testa di Alex, mai sul muso.
 Tutti gli altri video seguono le regole normali.
+
+### Eccezione: video "The history of pizza" (approvata da Giulio il 14-15/12/2026)
+Solo per questo video (storyboard: `videos/storia_pizza_storyboard.md`):
+1. Alex vestito da pizzaiolo con i baffoni all'insù (`characters/alex_pizzaiolo.py`), in deroga a "niente caricature";
+   i baffi si drizzano per lo shock (riquadro 3 e IMPACT).
+2. Parole italiane dentro il video inglese, come "Capisci?": "Bo." (alle 29 luci) e "Follia." (chiusura).
+3. Scritta nella scena: il "66" sullo scudo da strada stile Route 66 davanti al diner (Ontario 1962).
+4. Spicchio (la pizza) è un oggetto di scena: piccolo, più degli NPC, vola e sbuca (forno, alto, carrozza).
+5. Battute e gag approvate: "First delivery in history. No tip."; il parcheggiatore abusivo che fischia alla carrozza.
 
 ### Glossario
 | Termine | Significato |

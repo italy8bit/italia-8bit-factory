@@ -1,4 +1,4 @@
-# The history of pizza: storyboard v2, tabella dei movimenti (IN REVISIONE, 14/12/2026)
+# The history of pizza: storyboard v2, tabella dei movimenti (APPROVATO, 14/12/2026)
 
 Immagine: `output/storia_pizza/storyboard_v2.png` (34 riquadri veri, `python3 -m tools.storyboard_storia_pizza`).
 Mondo unico `world/places/storia_pizza.js`: pizzeria (casa base), Gaeta 997, vicolo del Settecento, Plebiscito 1889,
@@ -50,7 +50,7 @@ Sottotitoli sempre in basso. Audio: voce > musica > effetti.
 | 57,0-59,2 | pizzeria | ferma | primo piano | A: "Pineapple on pizza? Follia. Capisci?" ("Follia" [PROPOSTA]) | - | - | occhiolino su "Capisci?" | - |
 | 59,2-60,0 | pizzeria | dolly out 0,8 s | = riquadro 1 | - | - | - | torna a impastare | whoosh |
 
-## Da approvare ([PROPOSTA])
+## Approvato da Giulio il 14/12 (prima erano [PROPOSTA])
 1. Battute: "First delivery in history. No tip."; "Bo." alle 29 luci; "Follia." nella chiusura.
 2. Gag senza parole: il parcheggiatore abusivo che fischia vicino alla carrozza.
 3. Baffi che si drizzano per lo shock (riquadri 3 e IMPACT): da costruire nel disegno dei baffi.
