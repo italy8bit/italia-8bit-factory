@@ -170,7 +170,7 @@ SCENE = [
                    expr=[(0, "sicuro"), (pz(10, 1)[0], "capisci"), (pz(10, 2)[1] + 0.05, "occhiolino"), (DUR - 1.3, "capisci")],
                    arms=[(0, FIANCO, FIANCO), (pz(10, 1)[0] + 0.4, FIANCO, TA_DA_SU), (pz(10, 2)[0], FIANCO, FIANCO)])),
     # chiusura del loop: stesso mondo del fotogramma 0, la camera scende sull'acqua dove parte il video
-    dict(n=11, a=DUR - 1.0, b=DUR, sky="alba", luce=None, w={"lightTweak": LT_HOOK}, nave=True,
+    dict(n=11, a=DUR - 1.0, b=DUR, sky="alba", luce="alba_mare", w={"lightTweak": LT_HOOK}, nave=True,
          cam=[(DUR - 1.0, C((16, 9, 12), (3.0, 2.0, -0.2), 26), "io"), ((N - 1) / FPS, HOOK, "in")]),
 ]
 
