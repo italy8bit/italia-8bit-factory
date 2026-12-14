@@ -21,3 +21,27 @@ si prendono la composizione e gli oggetti, non lo stile.
 | `banco_pizze_illustrazione.jpg` | Banco con pizze in fila, ciotole, barattoli, forno di mattoni acceso con cappa, legnaia, lanterna | Banco del pizzaiolo (sera) |
 | `pizzeria_forno_giallo_piastrelle_blu.jpg` | Forno a mosaico giallo con righe blu, banco a piastrelle blu, tavolini tondi | Pizzeria: colori alternativi |
 | `sala_piastrelle_blu.jpg` | Sala con piastrelle blu a mezza parete, panca gialla, lampade a globo, piante | Sala della pizzeria |
+
+## Seconda serie (14/12/2026)
+Nelle foto dei diner ci sono insegne, targhe, marchi e volti famosi: **non si copia nessuno di questi**. Le insegne al
+neon diventano forme senza lettere (stelle, frecce, cerchi). La Route 66 è negli Stati Uniti: per il ristorante del
+1962 in Ontario (Canada) si prendono solo arredi e luci.
+
+| File | Cosa mostra | Per quale scena |
+|---|---|---|
+| `sala_piastrelle_blu_divanetto_giallo.jpg` | Piastrelle blu a mezza parete, panca gialla, sedie ocra, pavimento a cementine blu, lampade a globo, palme | Sala della pizzeria (il quadro col volto no) |
+| `golfo_napoli_notte_vesuvio.jpg` | Golfo di notte: lungomare illuminato, Castel dell'Ovo, Vesuvio scuro con le luci sotto | Plastico / Napoli notte |
+| `golfo_napoli_castel_ovo_alto.jpg` | Castel dell'Ovo dall'alto, porticciolo, cupola, Vesuvio a due cime | Napoli dall'alto (giorno) |
+| `golfo_napoli_giorno_vesuvio.jpg` | Golfo con cielo blu pieno, Castel dell'Ovo, Vesuvio | Napoli '700 (sfondo) |
+| `napoli_tramonto_vesuvio_terrazza.jpg` | Napoli al tramonto da una terrazza, cupola, Vesuvio, nuvole arancio | Napoli 1889 (tramonto) |
+| `gaeta_porto_statua_croce.jpg` | Gaeta: porto, case rosa e ocra, campanile, statua con croce sulla scalinata | Gaeta 997 (senza barche moderne) |
+| `gaeta_castello_promontorio.jpg` | Gaeta: castello sul promontorio, scogliera, macchia gialla | Gaeta 997 (panorama) |
+| `gaeta_castello_luna_tramonto.jpg` | Castello di Gaeta all'alba/tramonto con la luna | Gaeta 997 (alba) |
+| `castello_aragonese_isola.jpg` | Castello sull'isola (Ischia), pini, mare turchese | Solo ispirazione per rocce e castelli |
+| `costiera_palazzo_rosa_sera.jpg` | Palazzo rosa sulla scogliera, sera, tavolini illuminati, riflessi | Atmosfera sera sul mare |
+| `diner_anni60_banco_neon.jpg` | Diner: banco lungo, sgabelli rossi cromati, divanetti, pavimento a scacchi, lampade | Ristorante Ontario 1962 |
+| `diner_divanetti_rossi_scacchi.jpg` | Divanetti rossi e bianchi, tavolo cromato, scacchi bianco/nero | Ristorante Ontario 1962 |
+| `diner_luci_rosse_scacchi.jpg` | Sala lunga, divanetti rossi, lampade rosse, scacchi | Ristorante Ontario 1962 (sera) |
+| `diner_strada_sera.jpg` | Diner sulla strada al crepuscolo, auto anni '50, pompe di benzina | Esterno del ristorante (senza insegne) |
+| `pizza_fritta_tagliere.jpg` | Pizza fritta a mezzaluna, ripieno di ricotta, tagliere | Basso dopoguerra: "a ogge a otto" |
+| `pizza_fritta_carta.jpg` | Pizza fritta nella carta paglia | Basso dopoguerra |
