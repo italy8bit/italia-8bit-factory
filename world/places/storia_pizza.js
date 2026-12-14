@@ -8,6 +8,9 @@
 //   GAETA (x = 400): anno 997, all'alba. Terrazza di pietra sul promontorio, la casa del vescovo con il portone ad
 //         arco, il tavolo con le DODICI pizze dell'affitto (pizze bianche: il pomodoro non c'era ancora). Sotto: il
 //         porticciolo con le barche a vela latina, il borgo medievale, la chiesa col campanile, la rocca sul promontorio.
+//   VICOLO (x = -400): Napoli nel Settecento, di giorno. Vicolo lungo e stretto dei Quartieri (basoli, palazzi alti
+//         ocra e arancio, persiane verdi, balconi di ferro, panni stesi, portoni ad arco di piperno); il banco della
+//         pizza di strada con la stufa di rame, le ceste di pomodori; in fondo il mare e il Vesuvio.
 // (prossimi: NAPOLI del '700 e del 1889, il BASSO del dopoguerra, il RISTORANTE del 1962 in Ontario, il plastico)
 // Niente scritte nel mondo: barattoli, sacchi e lattine senza etichette, nessun marchio.
 // spec.shots = [{eye, target, mm}] (uno per secondo). spec.inside = true: luce di casa per il rig.
@@ -15,10 +18,11 @@ import * as THREE from '../vendor/three/three.module.js';
 import { pixelTexture, hash } from '../lib/pixel.js';
 import { matTex, waterTex } from '../lib/library.js';
 import { styleOf } from '../lib/style.js';
-import { Batch, placed, worldUV, aim, birds } from '../lib/landscape.js';
+import { Batch, placed, worldUV, aim, birds, windowAt } from '../lib/landscape.js';
 
 export const PIZZERIA = [0, 0];
 export const GAETA = [400, 0];
+export const VICOLO = [-400, 0];
 
 export async function create(spec, { W: SW, H: SH }) {
   // lightTweak: ritocchi della scheda luce del cielo (come il video Columbus: alba più alta e più calda)
@@ -28,7 +32,7 @@ export async function create(spec, { W: SW, H: SH }) {
   const col = (hex, o = {}) => surf({ color: new THREE.Color(hex), ...o });
   const glow = (hex, o = {}) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex), ...o });
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(40, SW / SH, 0.05, 3000);
+  const camera = new THREE.PerspectiveCamera(40, SW / SH, 0.05, 4000);
   scene.add(camera);
   scene.add(new THREE.HemisphereLight(0xfff0dc, 0x6a4a3a, 0.8));
   const sun = new THREE.DirectionalLight(0xfff0d8, 1.6);
@@ -356,6 +360,85 @@ export async function create(spec, { W: SW, H: SH }) {
     // le montagne lontane oltre il golfo, nella foschia dell'alba
     for (let i = 0; i < 9; i++) B.add(placed(new THREE.IcosahedronGeometry(70 + 40 * hash(i, 1, 94), 1), GX - 500 + 140 * i, SEA - 20, GZ - 620 - 60 * hash(i, 2, 94), { s: [2.2, 0.55, 1] }), col('#8a5a9a'));
     scene.userData.gulls = birds(scene, white, 6, { cx: GX + 4, cy: 2, cz: GZ - 25, r: 9, P, seed: 5, size: 0.45 });
+  }
+
+  // =================================================================================================================
+  // NAPOLI, il VICOLO del Settecento, di giorno
+  // =================================================================================================================
+  {
+    const VX = VICOLO[0], VZ = VICOLO[1], SW2 = 2.6;                                // metà larghezza della strada
+    const W_ = {};
+    for (const n of ['finestra_vetro', 'finestra_tende_chiuse', 'finestra_tende_aperte', 'persiana', 'persiana_chiusa']) W_[n] = await matTex(n, [1, 1], { group: 'windows', soft: ST.soft * 0.5 });
+    const basoli = ptex(32, (x, y) => {                                              // basoli di pietra lavica, posati di sbieco
+      const u = (x + y) % 16, v = (x - y + 64) % 16;
+      if (u === 0 || v === 0) return ['grigi', 0.5];
+      return ['grigi', 0.72 + 0.1 * (hash((x + y) >> 4, (x - y + 64) >> 4, 41) - 0.5) + (hash(x, y, 42) > 0.93 ? 0.12 : 0)];
+    });
+    const piperno = ptex(16, (x, y) => ['grigi', 0.3 + 0.15 * (hash(x >> 1, y >> 1, 43) - 0.5)]);
+    const TV = ['#e4b45a', '#ecac7e', '#f4d07c', '#d97a48', '#f6e8d2', '#e99a9d', '#d4b498', '#f2b984'];
+    putW(new THREE.BoxGeometry(2 * SW2, 0.1, 96), basoli, VX, -0.05, VZ - 38, 0.9);
+    const ironM = col('#202755'), cloth = ['#f6e8d2', '#c62a24', '#7bbbdc', '#fff6ec', '#f4d07c', '#e99a9d'].map(h => col(h, { side: THREE.DoubleSide }));
+    // i palazzi, due file (facciate verso la strada)
+    for (const sd of [-1, 1]) {
+      let z = VZ + 8;
+      for (let i = 0; z > VZ - 82; i++) {
+        const len = 7 + 3 * hash(i, sd + 3, 44), h = 13 + 7 * hash(i, sd + 5, 44), d = 9, x = VX + sd * (SW2 + d / 2), zc = z - len / 2;
+        putW(new THREE.BoxGeometry(d, h, len - 0.05), tint(TV[(i * 3 + (sd > 0 ? 1 : 0)) % 8], 0.08), x, h / 2, zc);
+        putW(new THREE.BoxGeometry(0.12, 1.1, len), piperno, VX + sd * (SW2 - 0.05), 0.55, zc);            // zoccolo di piperno
+        put(new THREE.BoxGeometry(0.4, 0.3, len), white, VX + sd * (SW2 - 0.15), h - 0.15, zc, false);   // cornicione
+        const fx = VX + sd * (SW2 - 0.03), ry = -sd * Math.PI / 2;
+        // piano terra: portone ad arco di piperno (scuro) e bassi
+        { const g = put(new THREE.PlaneGeometry(1.6, 2.4), col('#2e1414'), fx + sd * -0.01, 1.2, zc, false); g.rotation.y = ry;
+          const a = put(new THREE.TorusGeometry(0.95, 0.16, 4, 12, Math.PI), piperno, fx - sd * 0.05, 2.4, zc); a.rotation.y = ry;
+          const ac = put(new THREE.CircleGeometry(0.8, 12, 0, Math.PI), col('#2e1414'), fx - sd * 0.01, 2.4, zc, false); ac.rotation.y = ry; }
+        // piani: finestre con le persiane verdi, balconi di ferro, panni stesi
+        const floors = Math.floor((h - 3.5) / 3.2), cols = Math.max(1, Math.round(len / 2.6));
+        for (let f = 0; f < floors; f++) for (let c = 0; c < cols; c++) {
+          const wz = z - (c + 0.5) * len / cols, wy = 4.6 + f * 3.2;
+          windowAt(scene, surf, W_, fx - sd * 0.01, wy, wz, ry, i * 31 + f * 7 + c + (sd > 0 ? 500 : 0), { w: 0.95, h: 1.7, glowBias: 0.1 });
+          if (hash(i * 9 + c, f, 45 + sd) > 0.45) {
+            put(new THREE.BoxGeometry(0.75, 0.1, 1.4), piperno, fx - sd * 0.37, wy - 0.85, wz);
+            put(new THREE.BoxGeometry(0.05, 0.05, 1.4), ironM, fx - sd * 0.72, wy + 0.02, wz, false);               // corrimano
+            for (let b = 0; b < 8; b++) put(new THREE.BoxGeometry(0.025, 0.85, 0.025), ironM, fx - sd * 0.72, wy - 0.4, wz - 0.66 + b * 0.19, false);   // sbarre
+            for (const e of [-0.68, 0.68]) put(new THREE.BoxGeometry(0.7, 0.05, 0.05), ironM, fx - sd * 0.37, wy + 0.02, wz + e, false);
+            if (hash(i + c, f, 46) > 0.55) for (let k = 0; k < 2; k++) B.add(placed(new THREE.IcosahedronGeometry(0.18, 0), fx - sd * 0.55, wy - 0.6, wz - 0.35 + 0.7 * k), k ? col('#4e9a34') : col('#c62a24'));   // vasi di fiori
+          }
+        }
+        z -= len;
+      }
+    }
+    // panni stesi attraverso il vicolo (fili da un balcone all'altro)
+    for (let k = 0; k < 7; k++) {
+      const zz = VZ - 4 - 9.5 * k, yy = 7.2 + 3.2 * (k % 3);
+      put(new THREE.CylinderGeometry(0.01, 0.01, 2 * SW2, 3), iron, VX, yy, zz, false).rotation.z = Math.PI / 2;
+      for (let j = 0; j < 5; j++) { const pn = put(new THREE.PlaneGeometry(0.55 + 0.25 * hash(j, k, 47), 0.8 + 0.3 * hash(k, j, 47)), cloth[(j + k) % 6], VX - SW2 + 0.6 + j * 0.95, yy - 0.45, zz, false); pn.userData.cloth = 1; }
+    }
+    // il banco della PIZZA DI STRADA (Settecento): tavolaccio, pizze piegate, la stufa di rame; le ceste di pomodori
+    {
+      const bx = VX + 1.55, bz = VZ - 3.0;
+      put(new THREE.BoxGeometry(0.9, 0.08, 1.8), wood, bx, 0.85, bz);
+      for (const [a, b] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) put(new THREE.BoxGeometry(0.07, 0.85, 0.07), woodD, bx + a * 0.38, 0.42, bz + b * 0.82);
+      put(new THREE.BoxGeometry(0.85, 0.01, 1.7), col('#f4ece0'), bx, 0.895, bz, false);
+      for (let k = 0; k < 3; k++) pizza(bx - 0.05, 0.9 + 0.035 * k, bz - 0.45, { r: 0.17, seed: 20 + k });               // pila di pizze
+      for (let k = 0; k < 3; k++) { const pf = put(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 12, 1, false, 0, Math.PI), crust, bx - 0.1, 0.93, bz + 0.1 + 0.3 * k); pf.rotation.z = Math.PI / 2; pf.rotation.y = Math.PI / 2; }   // a portafoglio
+      put(new THREE.CylinderGeometry(0.15, 0.14, 0.24, 12), col('#c05828'), bx + 0.1, 1.02, bz + 0.62);          // la stufa di rame
+      put(new THREE.ConeGeometry(0.17, 0.13, 12), col('#dc7c3a'), bx + 0.1, 1.2, bz + 0.62);
+      put(new THREE.SphereGeometry(0.03, 6, 4), col('#f0a458'), bx + 0.1, 1.28, bz + 0.62);
+      // ceste di pomodori (arrivati dalle Americhe) dall'altra parte
+      for (let c = 0; c < 3; c++) {
+        const cx = VX - 1.9, cz = VZ - 1.5 - 1.0 * c;
+        put(new THREE.CylinderGeometry(0.33, 0.27, 0.32, 10), col('#c98446'), cx, 0.16, cz);
+        for (let k = 0; k < 9; k++) put(new THREE.SphereGeometry(0.075, 6, 4), col(k % 4 ? '#d83424' : '#f05a34'), cx + 0.18 * Math.cos(k * 2.4) * Math.sqrt(k / 9), 0.34 + 0.03 * (k % 2), cz + 0.18 * Math.sin(k * 2.4) * Math.sqrt(k / 9), false);
+      }
+      put(new THREE.BoxGeometry(0.5, 0.4, 0.4), woodL, VX - 1.95, 0.2, VZ - 4.6);
+    }
+    // in fondo: il vicolo scende verso il mare, il golfo e il VESUVIO a due gobbe
+    putW(new THREE.BoxGeometry(2 * SW2 + 1, 0.8, 0.4), piperno, VX, 0.4, VZ - 82);
+    { const seaV = put(new THREE.PlaneGeometry(6000, 3000), col('#2a74a0'), VX, -40, VZ - 1600, false); seaV.rotation.x = -Math.PI / 2; }
+    // (Vesuvio tolto dal vicolo: in fondo alla strada non si leggeva; arriva nella scena del 1889)
+
+
+    B.add(placed(new THREE.BoxGeometry(2600, 40, 300), VX, -40, VZ - 1500), col('#f4d07c'));                                    // la città sulla riva
   }
 
   B.build(scene);
