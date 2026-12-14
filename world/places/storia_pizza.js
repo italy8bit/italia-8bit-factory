@@ -11,7 +11,11 @@
 //   VICOLO (x = -400): Napoli nel Settecento, di giorno. Vicolo lungo e stretto dei Quartieri (basoli, palazzi alti
 //         ocra e arancio, persiane verdi, balconi di ferro, panni stesi, portoni ad arco di piperno); il banco della
 //         pizza di strada con la stufa di rame, le ceste di pomodori; in fondo il mare e il Vesuvio.
-// (prossimi: NAPOLI del '700 e del 1889, il BASSO del dopoguerra, il RISTORANTE del 1962 in Ontario, il plastico)
+//   PLEBISCITO (z = +400): Napoli 1889, al tramonto. Largo di Palazzo (oggi piazza del Plebiscito): la basilica di San
+//         Francesco di Paola (1816-1846: pronao a sei colonne col frontone, rotonda con la cupola, due cupolette), il
+//         colonnato a emiciclo dorico, le due statue equestri su piedistalli di marmo, il pavimento di basoli a
+//         ventaglio, i lampioni a gas, i palazzi dietro; alle spalle il Palazzo Reale rosso.
+// (prossimi: il BASSO del dopoguerra, il RISTORANTE del 1962 in Ontario, il plastico)
 // Niente scritte nel mondo: barattoli, sacchi e lattine senza etichette, nessun marchio.
 // spec.shots = [{eye, target, mm}] (uno per secondo). spec.inside = true: luce di casa per il rig.
 import * as THREE from '../vendor/three/three.module.js';
@@ -23,6 +27,7 @@ import { Batch, placed, worldUV, aim, birds, windowAt } from '../lib/landscape.j
 export const PIZZERIA = [0, 0];
 export const GAETA = [400, 0];
 export const VICOLO = [-400, 0];
+export const PLEBISCITO = [0, 400];
 
 export async function create(spec, { W: SW, H: SH }) {
   // lightTweak: ritocchi della scheda luce del cielo (come il video Columbus: alba più alta e più calda)
@@ -439,6 +444,148 @@ export async function create(spec, { W: SW, H: SH }) {
 
 
     B.add(placed(new THREE.BoxGeometry(2600, 40, 300), VX, -40, VZ - 1500), col('#f4d07c'));                                    // la città sulla riva
+  }
+
+  // =================================================================================================================
+  // NAPOLI 1889, LARGO DI PALAZZO (piazza del Plebiscito), al tramonto
+  // =================================================================================================================
+  {
+    const PX = PLEBISCITO[0], PZ = PLEBISCITO[1];
+    const W_ = {};
+    for (const n of ['finestra_vetro', 'finestra_tende_chiuse', 'finestra_tende_aperte', 'persiana', 'persiana_chiusa']) W_[n] = await matTex(n, [1, 1], { group: 'windows', soft: ST.soft * 0.5 });
+    const marmo = tint('#f2ece2', 0.2), marmoS = tint('#d8d0c6', 0.1), grigio = tint('#c4beb8', 0.1), piomboM = col('#8a8c9e');
+    const bronzo = col('#4a5446'), buio = col('#2a2226');
+    // basoli a ventaglio ("coda di pavone"): archi di cubetti che si aprono verso l'alto, file sfalsate
+    const ventaglio = ptex(32, (x, y) => {
+      const off = (Math.floor(y / 16) % 2) * 8, u = ((x + off) % 16) - 8 + 0.5, v = (y % 16) - 16 + 0.5;
+      const r = Math.hypot(u, v), ring = Math.floor(r / 3.2), a = Math.atan2(u, -v);
+      const seg = Math.floor((a + Math.PI) * (ring + 1) * 1.1);
+      const jr = (r % 3.2) < 0.75, ja = ((a + Math.PI) * (ring + 1) * 1.1) % 1 < 0.16;
+      if (jr || ja) return ['grigi', 0.5];
+      return ['grigi', 0.74 + 0.1 * (hash(ring, seg + Math.floor(x / 16) * 7, Math.floor(y / 16) + 51) - 0.5)];
+    });
+    putW(new THREE.BoxGeometry(240, 0.1, 200), ventaglio, PX, -0.05, PZ - 30, 3.5);
+    // ---- la basilica di San Francesco di Paola
+    const BZ = PZ - 52;                                                              // fronte del pronao
+    putW(new THREE.BoxGeometry(38, 0.4, 9), marmoS, PX, 0.2, BZ + 2.5);                 // scalinata (tre gradini)
+    putW(new THREE.BoxGeometry(36, 0.4, 8), marmoS, PX, 0.6, BZ + 2);
+    putW(new THREE.BoxGeometry(34, 0.4, 7), marmo, PX, 1.0, BZ + 1.5);
+    const CH = 11.5, CY = 1.2;
+    for (let i = 0; i < 6; i++) {                                                   // sei colonne ioniche
+      const cx = PX - 12.5 + i * 5;
+      B.add(placed(new THREE.CylinderGeometry(0.72, 0.82, CH, 14), cx, CY + CH / 2, BZ), marmo);
+      B.add(placed(new THREE.BoxGeometry(2.0, 0.5, 1.9), cx, CY + CH + 0.25, BZ), marmo);
+      B.add(placed(new THREE.BoxGeometry(1.9, 0.4, 1.9), cx, CY + 0.2, BZ), marmo);
+    }
+    for (const sx of [-1, 1]) B.add(placed(new THREE.CylinderGeometry(0.72, 0.82, CH, 14), PX + sx * 12.5, CY + CH / 2, BZ - 5), marmo);   // colonne di lato
+    putW(new THREE.BoxGeometry(31, 2.0, 8), marmo, PX, CY + CH + 1.5, BZ - 3);                       // trabeazione
+    putW(new THREE.BoxGeometry(29, CH, 0.6), grigio, PX, CY + CH / 2, BZ - 6.5);                     // muro in fondo al portico
+    put(new THREE.PlaneGeometry(4, 7), buio, PX, CY + 3.5, BZ - 6.15, false);                       // portone
+    { const sh = new THREE.Shape(); sh.moveTo(-15.8, 0); sh.lineTo(15.8, 0); sh.lineTo(0, 5.2); sh.lineTo(-15.8, 0);
+      const fr = put(new THREE.ExtrudeGeometry(sh, { depth: 8, bevelEnabled: false }), marmo, PX, CY + CH + 2.5, BZ - 7);
+      const tim = new THREE.Shape(); tim.moveTo(-13.8, 0.5); tim.lineTo(13.8, 0.5); tim.lineTo(0, 4.3); tim.lineTo(-13.8, 0.5);
+      put(new THREE.ShapeGeometry(tim), marmoS, PX, CY + CH + 2.5, BZ + 1.02, false); }              // timpano (liscio: niente scritte)
+    // rotonda con la cupola grande, lanterna e croce
+    const RZ = BZ - 24, RR = 19;
+    putW(new THREE.CylinderGeometry(RR, RR, 22, 32), grigio, PX, 11, RZ, 3);
+    B.add(placed(new THREE.CylinderGeometry(RR + 0.8, RR + 0.8, 1.4, 32), PX, 22.5, RZ), marmo);           // cornicione
+    B.add(placed(new THREE.CylinderGeometry(RR - 0.5, RR, 3, 32), PX, 24.6, RZ), grigio);                  // gradoni alla base della cupola
+    B.add(placed(new THREE.SphereGeometry(RR - 1.5, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), PX, 26, RZ, { s: [1, 0.78, 1] }), piomboM);
+    B.add(placed(new THREE.CylinderGeometry(2.4, 2.6, 4, 12), PX, 26 + (RR - 1.5) * 0.78 + 1.6, RZ), marmo);
+    B.add(placed(new THREE.SphereGeometry(2.5, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), PX, 26 + (RR - 1.5) * 0.78 + 3.6, RZ), piomboM);
+    { const cy = 26 + (RR - 1.5) * 0.78 + 7.2;
+      B.add(placed(new THREE.BoxGeometry(0.3, 3.4, 0.3), PX, cy, RZ), iron); B.add(placed(new THREE.BoxGeometry(1.6, 0.3, 0.3), PX, cy + 0.6, RZ), iron); }
+    for (const sx of [-1, 1]) {                                                     // le due cupolette ai lati
+      const dx = PX + sx * 26, dz = BZ - 8;
+      putW(new THREE.CylinderGeometry(6.5, 6.5, 15, 20), grigio, dx, 7.5, dz, 3);
+      B.add(placed(new THREE.CylinderGeometry(7.1, 7.1, 1, 20), dx, 15.2, dz), marmo);
+      B.add(placed(new THREE.SphereGeometry(6.2, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), dx, 15.6, dz, { s: [1, 0.85, 1] }), piomboM);
+      B.add(placed(new THREE.CylinderGeometry(0.8, 0.9, 1.8, 8), dx, 21.6, dz), marmo);
+    }
+    // ---- il colonnato a emiciclo (dorico, doppia fila) e i due bracci dritti
+    const CC = [PX, PZ - 14], CR = 40, CHd = 8.5;
+    const colonna = (x, z) => { B.add(placed(new THREE.CylinderGeometry(0.5, 0.58, CHd, 10), x, CHd / 2, z), marmo);
+                                B.add(placed(new THREE.BoxGeometry(1.3, 0.35, 1.3), x, CHd + 0.18, z), marmo); };
+    const tratto = (x0, z0, x1, z1, wDepth) => {                                    // trabeazione, tetto e muro di fondo tra due punti
+      const len = Math.hypot(x1 - x0, z1 - z0) + 0.05, ry = Math.atan2(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+      const nx = (z1 - z0) / len, nz = -(x1 - x0) / len;                         // normale (verso l'esterno dell'emiciclo)
+      B.add(placed(new THREE.BoxGeometry(wDepth + 1.2, 1.6, len), mx + nx * wDepth / 2, CHd + 1.15, mz + nz * wDepth / 2, { ry }), marmo);
+      B.add(placed(new THREE.BoxGeometry(wDepth + 1.2, 1.1, len), mx + nx * wDepth / 2, CHd + 2.5, mz + nz * wDepth / 2, { ry }), marmoS);   // attico
+      B.add(placed(new THREE.BoxGeometry(0.5, CHd, len), mx + nx * (wDepth + 2.5), CHd / 2, mz + nz * (wDepth + 2.5), { ry }), buio);      // fondo scuro del portico
+      B.add(placed(new THREE.BoxGeometry(wDepth + 2.6, 0.12, len), mx + nx * (wDepth / 2 + 0.6), 0.06, mz + nz * (wDepth / 2 + 0.6), { ry }), col('#6a6266'));
+    };
+    const arcPts = [];
+    for (let a = Math.PI + 0.02; a <= 2 * Math.PI - 0.02; a += 3.4 / CR) {
+      if (Math.abs(a - 1.5 * Math.PI) < 0.42) continue;                             // qui c'è il pronao
+      arcPts.push(a);
+    }
+    let prev = null;
+    for (const a of arcPts) {
+      const x = CC[0] + CR * Math.cos(a), z = CC[1] + CR * Math.sin(a);
+      const xo = CC[0] + (CR + 3.4) * Math.cos(a), zo = CC[1] + (CR + 3.4) * Math.sin(a);
+      colonna(x, z); colonna(xo, zo);
+      if (prev && Math.abs(a - prev.a) < 0.2) tratto(prev.x, prev.z, x, z, 3.4);
+      prev = { a, x, z };
+    }
+    for (const sx of [-1, 1]) {                                                     // bracci dritti verso il palazzo reale
+      const x = CC[0] + sx * CR, xo = x + sx * 3.4;
+      for (let z = CC[1] + 3.4; z < CC[1] + 30; z += 3.4) { colonna(x, z); colonna(xo, z); }
+      const z0 = CC[1], z1 = CC[1] + 30;
+      sx < 0 ? tratto(x, z1, x, z0, 3.4) : tratto(x, z0, x, z1, 3.4);
+    }
+    // ---- le due statue equestri (piedistallo di marmo, cavallo e cavaliere di bronzo, senza volti né scritte)
+    for (const sx of [-1, 1]) {
+      const qx = PX + sx * 19, qz = PZ - 24;
+      putW(new THREE.BoxGeometry(3.2, 0.6, 6.4), marmoS, qx, 0.3, qz);
+      putW(new THREE.BoxGeometry(2.6, 3.8, 5.6), marmoS, qx, 2.5, qz);
+      putW(new THREE.BoxGeometry(3.0, 0.5, 6.0), marmoS, qx, 4.65, qz);
+      const g = new THREE.Group(); g.position.set(qx, 4.9, qz); scene.add(g);
+      const pz = (geo, x, y, z, o = {}) => { const m = new THREE.Mesh(placed(geo, x, y, z, o), bronzo); m.castShadow = true; g.add(m); };
+      pz(new THREE.SphereGeometry(0.75, 12, 8), 0, 2.0, 0, { s: [0.85, 0.95, 2.0] });                  // corpo del cavallo
+      pz(new THREE.CylinderGeometry(0.3, 0.42, 1.1, 8), 0, 2.75, 1.2, { rx: 0.6 });                     // collo
+      pz(new THREE.BoxGeometry(0.4, 0.45, 0.9), 0, 3.2, 1.65, { rx: 0.9 });                              // testa
+      for (const [lx, lz] of [[-0.35, 1.0], [0.35, 1.0], [-0.35, -1.0], [0.35, -1.0]])                   // zampe
+        pz(new THREE.CylinderGeometry(0.16, 0.12, 1.5, 6), lx, 0.75, lz);
+      pz(new THREE.CylinderGeometry(0.08, 0.22, 1.2, 6), 0, 1.7, -1.55, { rx: -0.4 });                   // coda
+      pz(new THREE.CylinderGeometry(0.3, 0.38, 1.3, 8), 0, 3.25, -0.1);                                 // cavaliere
+      pz(new THREE.SphereGeometry(0.26, 8, 6), 0, 4.1, -0.05);
+          }
+    // ---- lampioni a gas (accesi al tramonto)
+    for (const [lx, lz] of [[-12, -6], [12, -6], [-26, 6], [26, 6], [-8, 14], [8, 14]]) {
+      const x = PX + lx, z = PZ + lz;
+      B.add(placed(new THREE.CylinderGeometry(0.12, 0.2, 4.2, 8), x, 2.1, z), iron);
+      B.add(placed(new THREE.CylinderGeometry(0.35, 0.35, 0.3, 8), x, 0.15, z), iron);
+      put(new THREE.CylinderGeometry(0.28, 0.18, 0.6, 6), glow('#ffd88a'), x, 4.5, z, false);
+      put(new THREE.ConeGeometry(0.36, 0.35, 6), iron, x, 4.97, z, false);
+      lampLight(x, 4.5, z, 10, 10);
+    }
+    // ---- i palazzi dietro il colonnato (tinte calde, finestre con le persiane)
+    const TP = ['#f2e2c0', '#c8543a', '#ecc87e', '#f4d8a8', '#e09a6a', '#f6ecd8'];
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI + 0.25 + i * (Math.PI - 0.5) / 8, rr = CR + 22 + 6 * hash(i, 2, 61);
+      if (Math.abs(a - 1.5 * Math.PI) < 0.5) continue;
+      const x = CC[0] + rr * Math.cos(a), z = CC[1] + rr * Math.sin(a), h = 18 + 8 * hash(i, 3, 61), w = 18;
+      const ry = Math.atan2(CC[0] - x, CC[1] - z);
+      const m = putW(new THREE.BoxGeometry(w, h, 10), tint(TP[i % TP.length], 0.06), 0, 0, 0);
+      m.geometry.translate(0, h / 2, 0); m.position.set(x, 0, z); m.rotation.y = ry;
+      const fx = Math.sin(ry), fz = Math.cos(ry), rxv = Math.cos(ry), rzv = -Math.sin(ry);
+      for (let f = 0; f < Math.floor((h - 9) / 3.4); f++) for (let c = 0; c < 5; c++) {
+        const off = -w / 2 + (c + 0.5) * w / 5;
+        windowAt(scene, surf, W_, x + fx * 5.02 + rxv * off, 11 + f * 3.4, z + fz * 5.02 + rzv * off, ry, i * 41 + f * 5 + c + 900, { w: 1.1, h: 1.9, glowBias: 0.3 });
+      }
+    }
+    // ---- alle spalle: il Palazzo Reale (rosso pompeiano, lesene e finestre chiare, arcate al piano terra)
+    {
+      const RZp = PZ + 48;
+      putW(new THREE.BoxGeometry(150, 22, 12), tint('#b8503e', 0.04), PX, 11, RZp + 6).castShadow = false;   // niente ombra: la piazza resta nel sole
+      put(new THREE.BoxGeometry(150, 1.2, 1), marmo, PX, 22.4, RZp - 0.2, false);
+      for (let i = -12; i <= 12; i++) {
+        const x = PX + i * 5.6;
+        put(new THREE.BoxGeometry(0.9, 21, 0.4), marmoS, x - 2.8, 10.5, RZp - 0.1, false);                     // lesene
+        const a = put(new THREE.PlaneGeometry(3.2, 5.5), buio, x, 2.75, RZp - 0.02, false); a.rotation.y = Math.PI;   // arcate
+        for (const wy of [10, 16.5]) windowAt(scene, surf, W_, x, wy, RZp - 0.03, Math.PI, i * 13 + wy + 1300, { w: 1.3, h: 2.3, glowBias: 0.35, shutters: false });
+      }
+    }
   }
 
   B.build(scene);
