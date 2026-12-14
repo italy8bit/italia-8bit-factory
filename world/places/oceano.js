@@ -55,7 +55,7 @@ export async function create(spec, { W, H }) {
   function sunDirAt(t) {
     if (!spec.light) return new THREE.Vector3(-0.5, 0.7, -0.4).normalize();
     const L = scheduleAt(spec.light, t);
-    if (!f0) { f0 = new THREE.Vector3(); camera.getWorldDirection(f0); f0.y = 0; f0.normalize(); }
+    if (!f0) { f0 = new THREE.Vector3(); if (spec.sunFwd) f0.set(spec.sunFwd[0], 0, spec.sunFwd[1]); else camera.getWorldDirection(f0); f0.y = 0; f0.normalize(); }
     const right = new THREE.Vector3().crossVectors(f0, new THREE.Vector3(0, 1, 0)).normalize(), e = L.elev * Math.PI / 180;
     return right.multiplyScalar(L.side * Math.cos(e)).add(new THREE.Vector3(0, Math.sin(e), 0))
       .add(f0.clone().multiplyScalar(-(L.front ?? -1) * Math.cos(e))).normalize();

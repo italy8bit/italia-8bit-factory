@@ -84,6 +84,8 @@ def lift(s):
 
 
 HOOK = C((2.5, 11.0, 11.0), (1.3, 1.6, -0.4), 22)  # primo e ultimo fotogramma: dall'alto sulla nave (foglio montaggio dinamico)
+# sole fisso per prima e ultima scena (loop): stessa direzione di riferimento della camera iniziale
+SOLE_HOOK = [HOOK["target"][0] - HOOK["eye"][0], HOOK["target"][2] - HOOK["eye"][2]]
 MEDIO1 = C((5.4, 3.0, 1.4), (1.3, 1.9, -0.4), 30)
 CU5 = C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 34)
 CU6 = C((6.0, 2.5, 4.0), (1.3, 1.8, -0.4), 30)
@@ -102,7 +104,7 @@ a2, b2 = pz(2, 0), pz(2, 1)
 a3 = [pz(3, k) for k in range(4)]
 a8 = [pz(8, k) for k in range(3)]
 SCENE = [
-    dict(n=1, a=0, b=T0(2), sky="alba", luce="alba_mare", w={"lightTweak": LT_HOOK}, nave=True,
+    dict(n=1, a=0, b=T0(2), sky="alba", luce="alba_mare", w={"lightTweak": LT_HOOK, "sunFwd": SOLE_HOOK}, nave=True,
          cam=[(0, HOOK, "io"), (0.5, MEDIO1, "io"), (pz(1, 1)[0], dict(MEDIO1, mm=33), "io"),
               (pz(1, 1)[0] + 0.7, orbita(dict(MEDIO1, mm=36), 16, PONTE), "io"), (T0(2), orbita(dict(MEDIO1, mm=38), 20, PONTE), "io")],
          alex=dict(p="ponte", vis=[(0.3, 99)], vista=[(0, "34")], expr=[(0, "sicuro"), (pz(1, 1)[0] + 0.8, "capisci")])),
@@ -170,7 +172,7 @@ SCENE = [
                    expr=[(0, "sicuro"), (pz(10, 1)[0], "capisci"), (pz(10, 2)[1] + 0.05, "occhiolino"), (DUR - 1.3, "capisci")],
                    arms=[(0, FIANCO, FIANCO), (pz(10, 1)[0] + 0.4, FIANCO, TA_DA_SU), (pz(10, 2)[0], FIANCO, FIANCO)])),
     # chiusura del loop: stesso mondo del fotogramma 0, la camera scende sull'acqua dove parte il video
-    dict(n=11, a=DUR - 1.0, b=DUR, sky="alba", luce="alba_mare", w={"lightTweak": LT_HOOK}, nave=True,
+    dict(n=11, a=DUR - 1.0, b=DUR, sky="alba", luce="alba_mare", w={"lightTweak": LT_HOOK, "sunFwd": SOLE_HOOK}, nave=True,
          cam=[(DUR - 1.0, C((16, 9, 12), (3.0, 2.0, -0.2), 26), "io"), ((N - 1) / FPS, HOOK, "in")]),
 ]
 
