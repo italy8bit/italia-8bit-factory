@@ -21,7 +21,7 @@ Prima compilazione: 10/12/2026, ricostruita dalla storia dei commit e dalle sche
 | NPC v1: i 6 abitanti, misure (Alex k 1,45 m, adulto 1,45 m), `npc_base` | `characters/npc.py`, `characters/npc_base.py`, `docs/NPC_BIBBIA.md` | APPROVATO | 07/12/2026 |
 | NPC: prova nel vicolo con Alex | `tools/npc_prova_vicolo.py`, `output/npc/03_prova_vicolo.mp4` | PROVA | 07/12/2026 |
 | Alex: occhiali da sole (su/giù) e calice di spritz senza marchio (accessori sopra il disegno approvato) | `characters/alex_accessori.py`, `output/who_is_alex/accessori.png` | APPROVATO | 13/12/2026 |
-| Alex: costume di Colombo (mantello, tunica con cintura, berretto tra le orecchie; foulard e disegno invariati) | `characters/alex_costumi.py`, `output/columbus/02_costume_colombo.png` | IN REVISIONE | 14/12/2026 |
+| Alex: costume di Colombo SENZA mantello (tunica verde con bottoni e cintura, berretto nero tra le orecchie; foulard e disegno invariati) | `characters/alex_costumi.py`, `output/columbus/02_costume_colombo.png` | APPROVATO | 14/12/2026 |
 | Alex 2.5D: come si integra nel 3D (con la regola della profondità) | `docs/ALEX_2_5D.md`, `output/alex/10_bozza_2_5d.png` | APPROVATO | 10/12/2026 |
 
 ## Stile

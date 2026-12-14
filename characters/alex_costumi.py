@@ -1,4 +1,4 @@
-"""ALEX DONGHI: costume di Colombo (PROVA, 14/12/2026, video "Columbus"). Costume MINIMO approvato come idea da Giulio.
+"""ALEX DONGHI: costume di Colombo (APPROVATO da Giulio il 14/12/2026, senza mantello; video "Columbus").
 
 Il disegno approvato di Alex (`characters/alex.py`) NON cambia: testa, muso, occhi, orecchie, proporzioni, foulard e
 coda restano quelli. Il costume si dipinge a strati tra i pezzi di Alex, nell'ordine giusto per ogni vista:
@@ -118,8 +118,9 @@ def berretto(F, x, g, k, view, testa):
     B.layer(F, rim, [(None, "berretto")], blur=1 * k, fur=False, v=np.full(F.X.shape, 0.5, np.float32))
 
 
-def draw(F, x, g, k, view, specchio=False, **kw):
-    """Alex vestito da Colombo: stesso alex.draw, con mantello, tunica e berretto nell'ordine giusto."""
+def draw(F, x, g, k, view, specchio=False, mantello_on=False, **kw):
+    """Alex vestito da Colombo: stesso alex.draw, con tunica e berretto nell'ordine giusto.
+    Il mantello è stato tolto da Giulio (14/12/2026): resta solo come opzione (mantello_on=True)."""
     _ramps(F)
     nomi = [n for n, _, _ in A.STRATI[view]]
     body = BODY[view]
@@ -132,7 +133,8 @@ def draw(F, x, g, k, view, specchio=False, **kw):
         if view == "profilo":     # nel profilo la gamba vicina copre il fondo della tunica: la tunica va dopo
             dopo_m += ["gamba vicina"]
         A.draw(F, x, g, k, view, solo=set(prima), specchio=specchio, **kw)
-        mantello(F, x, g, k, view, busto, specchio)
+        if mantello_on:
+            mantello(F, x, g, k, view, busto, specchio)
         A.draw(F, x, g, k, view, solo=set(dopo_m), specchio=specchio, **kw)
         tunica(F, x, g, k, view, busto)
         c = A.draw(F, x, g, k, view, solo=set(nomi) - set(prima) - set(dopo_m), specchio=specchio, **kw)
@@ -141,7 +143,8 @@ def draw(F, x, g, k, view, specchio=False, **kw):
         primi = [n for n in nomi[:i_coda]]
         A.draw(F, x, g, k, view, solo=set(primi), specchio=specchio, **kw)
         tunica(F, x, g, k, view, busto)
-        mantello(F, x, g, k, view, busto, specchio)
+        if mantello_on:
+            mantello(F, x, g, k, view, busto, specchio)
         c = A.draw(F, x, g, k, view, solo=set(nomi) - set(primi), specchio=specchio, **kw)
     with c.under("testa"):
         berretto(F, x, g, k, view, testa)
