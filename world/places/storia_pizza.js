@@ -971,6 +971,44 @@ export async function create(spec, { W: SW, H: SH }) {
     for (let i = 0; i < 9; i++) { const x = OX - 26 + i * 6.5 + 2 * hash(i, 1, 96), z = OZ - 14 - 4 * hash(i, 2, 96), r = 2.2 + 1.2 * hash(i, 3, 96);
       put(new THREE.CylinderGeometry(0.2, 0.28, 3, 6), woodD, x, 1.5, z);
       B.add(placed(new THREE.IcosahedronGeometry(r, 1), x, 3 + r * 0.8, z), col(i % 3 ? '#4e9a34' : '#6aae3a')); }
+    // ---- dettagli per riempire i vuoti (Giulio: niente scene vuote, ma leggibili)
+    // piazzale: strisce bianche dei posti auto e una seconda macchina rossa e crema
+    for (let i = -6; i <= 6; i++) if (Math.abs(i) > 1) put(new THREE.BoxGeometry(0.1, 0.01, 4.2), col('#f4f0e8'), OX + i * 2.8, -0.0, ZF + 6.2, false);
+    { const g = new THREE.Group(); g.position.set(OX - 8.6, 0, ZF + 10.5); g.rotation.y = 0.15; scene.add(g);
+      const cp = (geo, m, x, y, z, sh = true) => put(geo, m, x, y, z, sh, g);
+      cp(new THREE.BoxGeometry(4.6, 0.6, 1.85), red, 0, 0.6, 0);
+      cp(new THREE.BoxGeometry(4.62, 0.3, 1.87), col('#f4ead0'), 0, 0.45, 0, false);
+      cp(new THREE.BoxGeometry(2.1, 0.5, 1.65), col('#3a5a7a'), 0.2, 1.15, 0);
+      cp(new THREE.BoxGeometry(2.2, 0.07, 1.7), col('#f4ead0'), 0.2, 1.42, 0);
+      for (const x of [-2.35, 2.35]) cp(new THREE.BoxGeometry(0.12, 0.15, 1.95), chrome, x, 0.38, 0, false);
+      for (const [x, z] of [[-1.4, -0.86], [-1.4, 0.86], [1.45, -0.86], [1.45, 0.86]]) {
+        cp(new THREE.CylinderGeometry(0.34, 0.34, 0.22, 14), iron, x, 0.34, z).rotation.x = Math.PI / 2;
+        cp(new THREE.CylinderGeometry(0.2, 0.2, 0.24, 14), white, x, 0.34, z, false).rotation.x = Math.PI / 2; } }
+    // fioriere rosse sotto le vetrate, con cespugli tondi e fiori gialli
+    for (const x of [-7.5, -5, -2.5, 2.5, 5, 7.5].map(v => OX + v)) {
+      put(new THREE.BoxGeometry(1.6, 0.4, 0.5), red, x, 0.2, ZF + 0.45);
+      B.add(placed(new THREE.IcosahedronGeometry(0.32, 1), x - 0.4, 0.55, ZF + 0.45), col('#4e9a34'));
+      B.add(placed(new THREE.IcosahedronGeometry(0.32, 1), x + 0.4, 0.55, ZF + 0.45), col('#5aa83a'));
+      for (let k = 0; k < 4; k++) put(new THREE.SphereGeometry(0.06, 6, 4), col(k % 2 ? '#ffd23a' : '#ff8a3a'), x - 0.5 + k * 0.33, 0.78, ZF + 0.62, false); }
+    // muro di fondo: dischi in vinile appesi e una riga al neon a zig-zag rosa e turchese
+    for (let i = 0; i < 6; i++) { const x = OX + 4.2 + (i % 3) * 1.1, y = 2.55 + Math.floor(i / 3) * 0.55;
+      put(new THREE.CylinderGeometry(0.24, 0.24, 0.02, 16), col('#1a1620'), x, y, ZB + 0.12, false).rotation.x = Math.PI / 2;
+      put(new THREE.CylinderGeometry(0.08, 0.08, 0.025, 10), col(['#e8302a', '#ffd23a', '#2ab0a8'][i % 3]), x, y, ZB + 0.12, false).rotation.x = Math.PI / 2; }
+    for (const [yy, c] of [[3.15, '#ff5ab0'], [3.32, '#40e0d0']]) for (let i = 0; i < 24; i++) {
+      const s = put(new THREE.BoxGeometry(0.8, 0.05, 0.04), glow(c), X0 + 0.4 + i * 0.72, yy, ZB + 0.14, false); s.rotation.z = (i % 2 ? 0.25 : -0.25); }
+    for (const x of [X0, X1]) for (let i = 0; i < 12; i++) {
+      const s = put(new THREE.BoxGeometry(0.04, 0.05, 0.8), glow('#ff5ab0'), x + (x < OX ? 0.14 : -0.14), 3.15, ZB + 0.4 + i * 0.72, false); s.rotation.x = (i % 2 ? 0.25 : -0.25); }
+    // sul tavolo della storia: frappè alla fragola con la cannuccia, ketchup e senape, porta-tovaglioli cromato
+    { const hx = OX + 2.3;
+      put(new THREE.CylinderGeometry(0.06, 0.035, 0.2, 12), col('#cfe8f0', { transparent: true, opacity: 0.5 }), hx - 0.2, 0.875, TZ + 0.25, false);
+      put(new THREE.CylinderGeometry(0.055, 0.035, 0.17, 12), col('#ff9ab8'), hx - 0.2, 0.865, TZ + 0.25, false);
+      put(new THREE.SphereGeometry(0.06, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), white, hx - 0.2, 0.97, TZ + 0.25, false);
+      put(new THREE.SphereGeometry(0.02, 6, 4), col('#d42a2a'), hx - 0.2, 1.03, TZ + 0.25, false);
+      const st = put(new THREE.CylinderGeometry(0.006, 0.006, 0.22, 4), col('#ff4a5a'), hx - 0.17, 1.05, TZ + 0.25, false); st.rotation.z = -0.3;
+      for (const [dx, c] of [[0.05, '#e8302a'], [0.12, '#ffd23a']]) { put(new THREE.CylinderGeometry(0.025, 0.03, 0.16, 8), col(c), hx + dx - 0.3, 0.86, TZ + 0.42, false);
+        put(new THREE.ConeGeometry(0.02, 0.04, 6), col(c), hx + dx - 0.3, 0.96, TZ + 0.42, false); }
+      put(new THREE.BoxGeometry(0.12, 0.1, 0.07), chrome, hx - 0.05, 0.82, TZ + 0.45, false);
+      put(new THREE.BoxGeometry(0.1, 0.03, 0.06), white, hx - 0.05, 0.88, TZ + 0.45, false); }
     scene.userData.neon = neon;
   }
 
