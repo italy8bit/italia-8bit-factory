@@ -21,6 +21,15 @@ LUCI = {
     "tramonto": dict(palette="giorno", sole=(-1, 0), mul=(0.92, 0.70, 0.62), rim=(255, 160, 80), rim_a=0.85),
     "notte":    dict(palette="notte", sole=(1, -1), mul=(0.80, 0.86, 1.05), rim=(150, 190, 255), rim_a=0.35),
 }
+# luci del video "Columbus" (PROVA 14/12/2026): si aggiungono, le tre sopra non cambiano.
+# bagliore = (colore, forza, lato): luce calda di una lanterna che sale da un lato del corpo (si somma, non scurisce)
+LUCI.update({
+    "alba_mare":      dict(palette="giorno", sole=(-1, 0), mul=(1.03, 0.9, 0.86), rim=(255, 200, 150), rim_a=0.75),
+    "tempesta":       dict(palette="notte", sole=(-1, -1), mul=(0.64, 0.7, 0.84), rim=(170, 190, 230), rim_a=0.3),
+    "lampo":          dict(palette="notte", sole=(1, -1), mul=(1.18, 1.22, 1.35), rim=(255, 255, 255), rim_a=0.95),
+    "notte_lanterna": dict(palette="notte", sole=(1, 0), mul=(0.66, 0.72, 0.94), rim=(255, 186, 104), rim_a=0.85,
+                           bagliore=((255, 150, 60), 0.42, 1)),
+})
 
 
 def grade(rgb, alpha, luce):
@@ -39,6 +48,13 @@ def grade(rgb, alpha, luce):
     ink = np.all(rgb == np.array(B.COMMON["ink"]), axis=-1)
     rim = alpha & ~ink & _grow(nb & alpha, dx, dy)
     out[rim] = out[rim] * (1 - L["rim_a"]) + np.array(L["rim"], np.float32) * L["rim_a"]
+    if "bagliore" in L and alpha.any():
+        col, forza, lato = L["bagliore"]
+        xs = np.nonzero(alpha.any(0))[0]
+        u = np.clip((np.arange(w) - xs[0]) / max(1, xs[-1] - xs[0]), 0, 1)
+        u = (u if lato > 0 else 1 - u) ** 2
+        add = (alpha & ~ink)
+        out[add] += (np.array(col, np.float32) * forza)[None, :] * u[np.nonzero(add)[1], None]
     return np.clip(out, 0, 255).astype(np.uint8)
 
 

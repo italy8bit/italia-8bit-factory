@@ -105,6 +105,15 @@ export async function create(spec, { W, H }) {
   const far = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: DEEP.clone().lerp(CREST, 0.35) }));
   far.rotation.x = -Math.PI / 2; far.position.y = -0.25; scene.add(far);
 
+  if (spec.lanterna) {                                     // lanterna sul ponte (notte): fiamma calda + luce puntuale
+    const [lx, ly, lz] = spec.lanterna;
+    const lm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.32, 0.22),
+      surf({ color: new THREE.Color('#ffc060'), emissive: new THREE.Color('#ff9a30'), emissiveIntensity: 1.6 }));
+    lm.position.set(lx, ly, lz); scene.add(lm);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.16, 4), surf({ color: new THREE.Color('#2a1a10') }));
+    cap.position.set(lx, ly + 0.24, lz); scene.add(cap);
+    const pl = new THREE.PointLight(0xffa850, 6, 9, 1.6); pl.position.set(lx, ly, lz); scene.add(pl);
+  }
   const islU = isl ? island(scene, surf, isl, height, P) : null;
   if (spec.porto) porto(scene, surf, spec.porto);
 

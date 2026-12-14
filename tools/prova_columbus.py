@@ -74,7 +74,62 @@ def still(label, sky, storm, extra, t=1.0):
     return finish_frame(raw, spec, sky_backdrop(spec), t)
 
 
+# ---------------------------------------------------------------- Alex (costume approvato) con la luce di ogni scena
+PIEDI = (1.3, 0.61, -0.4)                                # sul ponte della nao, a centro nave
+CAM_PONTE = {"eye": [6.0, 2.2, 4.0], "target": [1.3, 1.5, -0.4], "mm": 28}
+ALEX = [  # titolo, cielo, tempesta, luce di Alex, vista, espressione, t, extra
+    ("ALBA (HOOK, ARRIVO)", "alba", 0, "alba_mare", "davanti", "sicuro", 1.0, {}),
+    ("GIORNO (TRAVERSATA)", "giorno", 0, "giorno", "34", "sorriso vero", 1.0, {}),
+    ("TEMPESTA", "tempesta", 1, "tempesta", "davanti", "sicuro", 2.0, {}),
+    ("TEMPESTA: LAMPO", "tempesta", 1, "lampo", "davanti", "sicuro", 4.97, {}),
+    ("NOTTE (TERRA!), LANTERNA", "notte", 0, "notte_lanterna", "davanti", "capisci", 1.0, {"lanterna": [2.4, 1.4, -1.1]}),
+]
+
+
+def alex_sheet():
+    import numpy as np
+    from characters import alex_costumi as AC
+    from characters import lupo_luce as LU
+    from characters.base import lupo_base_v2 as B
+    from tools.storyboard_who_is_alex import ALTEZZA_M, PX_K1, proietta
+    W, H = 360, 640
+    PAL = B.palette("notte", eyes="verde")
+    OUT.mkdir(parents=True, exist_ok=True)
+    tiles = []
+    for label, sky, storm, luce, vista, expr, t, extra in ALEX:
+        print("...", label, flush=True)
+        spec = {"name": "prova_columbus", "style": "v3", "sky": sky, "loop": False,
+                "world3d": dict({"place": "oceano", "loop_period": 8, "ships": FLOTTA, "storm": storm, "cam": CAM_PONTE}, **extra),
+                "scenes": [{"name": "X", "duration": 2.0}]}
+        if sky == "tempesta":
+            spec["world3d"]["calm"] = 0.6               # sul ponte: onde più basse per la prova
+        raw = next(iter(frames(world_spec(spec), [(t, t)])))
+        fr = finish_frame(raw, spec, sky_backdrop(spec), t).copy()
+        sx, sy, pxm = proietta(CAM_PONTE, PIEDI)
+        k = ALTEZZA_M * pxm / PX_K1
+        x, g = int(round(sx)), int(round(sy))
+        yy, xx = np.ogrid[:H, :W]
+        m = ((xx - x) / (30 * k)) ** 2 + ((yy - sy - 1) / (4.5 * k)) ** 2 <= 1
+        fr[m] = (fr[m].astype(np.float32) * 0.62).astype(np.uint8)
+        F = B.Fig(W, H, PAL)
+        F.rgb[:] = fr
+        F.alpha[:] = False
+        AC.draw(F, x, g, k, vista, expr=expr)
+        tiles.append((label, Image.fromarray(LU.grade(F.rgb, F.alpha, luce))))
+    w, h = tiles[0][1].size
+    sh = Image.new("RGB", (w * len(tiles) + 8 * (len(tiles) - 1), h + 20), (20, 16, 24))
+    d = ImageDraw.Draw(sh)
+    for i, (label, im) in enumerate(tiles):
+        sh.paste(im, (i * (w + 8), 20))
+        d.text((i * (w + 8) + 4, 4), label, fill=(240, 230, 210))
+    out = OUT / "04_luci_alex.png"
+    sh.save(out)
+    print(out)
+
+
 def sheet(name):
+    if name == "alex":
+        return alex_sheet()
     OUT.mkdir(parents=True, exist_ok=True)
     tiles = []
     for label, sky, storm, extra in SHOTS[name]:
