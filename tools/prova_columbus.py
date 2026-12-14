@@ -15,6 +15,7 @@ FLOTTA = [{"tipo": "nao", "x": 0, "z": 0, "ry": 0},
           {"tipo": "caravella", "x": -48, "z": 14, "ry": -0.04, "phase": 0.66}]
 
 ISOLA = {"x": 0, "z": 0, "r": 36}
+LT_ISOLA = {"elev": 26, "front": 0.8, "sun": "#ffdcb8", "sun_i": 4.4, "hemi_sky": "#c4c8ec", "hemi_i": 1.4}
 SHOTS = {
     "mare": [
         # hook: camera bassa sull'acqua, verso il sole (scia di luce), nave lontana a sinistra
@@ -30,6 +31,15 @@ SHOTS = {
         ("9 RASOTERRA SULLA SPIAGGIA", "alba", 0, {"ships": [], "island": ISOLA, "lightTweak": {"elev": 26, "front": 0.8, "sun": "#ffdcb8", "sun_i": 4.4, "hemi_sky": "#c4c8ec", "hemi_i": 1.4},
                                                   "cam": {"eye": [36, 1.6, 26], "target": [12, 3, 4], "mm": 24}}),
         ("8 LA COSTA DALLA NAVE, GIORNO", "giorno", 0, {"island": {"x": -10, "z": -120, "r": 36},
+                                                  "ships": [{"tipo": "caravella", "x": 0, "z": 0, "ry": 1.2}],
+                                                  "cam": {"eye": [12, 6, 16], "target": [-6, 3, -60], "mm": 30}}),
+    ],
+    "lucayan": [
+        ("9 IL VILLAGGIO DALLA NAVE, ALBA", "alba", 0, {"ships": [], "island": dict(ISOLA, villaggio={"a": 0.6}), "lightTweak": LT_ISOLA,
+                                                  "cam": {"eye": [78, 7, 56], "target": [18, 3, 13], "mm": 34}}),
+        ("9 VILLAGGIO, GIORNO (PIU' VICINO)", "giorno", 0, {"ships": [], "island": dict(ISOLA, villaggio={"a": 0.6}),
+                                                  "cam": {"eye": [52, 9, 40], "target": [18, 2.5, 13], "mm": 30}}),
+        ("8 LA COSTA DALLA NAVE", "giorno", 0, {"island": {"x": -10, "z": -120, "r": 36, "villaggio": {"a": 1.4}},
                                                   "ships": [{"tipo": "caravella", "x": 0, "z": 0, "ry": 1.2}],
                                                   "cam": {"eye": [12, 6, 16], "target": [-6, 3, -60], "mm": 30}}),
     ],

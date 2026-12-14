@@ -1,4 +1,4 @@
-"""MARINAI DEL 1492 (PROVA, 14/12/2026, video "Columbus"): 4 NPC 2D nati da `characters/npc_base.py`.
+"""MARINAI DEL 1492 (APPROVATO da Giulio il 14/12/2026, video "Columbus"): 4 NPC 2D nati da `characters/npc_base.py`.
 
 Stesse regole dei 6 abitanti (docs/NPC_BIBBIA.md): niente braccia e gambe, busto a uovo che fluttua 3 px,
 sempre dietro Alex e mai più grandi di lui. Qui ci sono solo DATI, VESTITI e COPRICAPI.

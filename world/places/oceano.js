@@ -105,7 +105,7 @@ export async function create(spec, { W, H }) {
   const far = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: DEEP.clone().lerp(CREST, 0.35) }));
   far.rotation.x = -Math.PI / 2; far.position.y = -0.25; scene.add(far);
 
-  if (isl) island(scene, surf, isl);
+  const islU = isl ? island(scene, surf, isl, height, P) : null;
   if (spec.porto) porto(scene, surf, spec.porto);
 
   // ---------------------------------------------------------------- navi
@@ -123,6 +123,7 @@ export async function create(spec, { W, H }) {
     camera.updateMatrixWorld(); curT = t;
     updateSea(tau);
     for (const { s, d } of ships) s.update(tau, P, d.phase || 0);
+    if (islU) islU(tau);
   }
   const anchors = {};
   if (ships.length) { const s0 = ships[0].s, d0 = ships[0].d; anchors.prua = new THREE.Vector3((d0.x || 0) + s0.length / 2 - 2.6, s0.deckY + 0.6, d0.z || 0); }
@@ -133,7 +134,7 @@ export async function create(spec, { W, H }) {
 
 // ---------------------------------------------------------------- l'isola (Guanahani): sabbia, prato, palme, rocce
 // isl = {x, z, r}: disco di sabbia che sale piano dal mare, interno verde, palme in codice (tronco curvo + foglie).
-function island(scene, surf, isl) {
+function island(scene, surf, isl, height, LP) {
   const { x: X, z: Z, r: R } = isl;
   const n = 64, rings = 14, pos = [], col = [];
   const sand = new THREE.Color('#fff8e4'), wet = new THREE.Color('#ecdcb0'), green = new THREE.Color('#4a8a32'), dk = new THREE.Color('#2f6a2a');
@@ -212,6 +213,79 @@ function island(scene, surf, isl) {
     r.position.set(b[0] + Math.cos(a) * 3, 0.1, b[2] + Math.sin(a) * 3); r.scale.y = 0.55; r.rotation.y = a;
     r.castShadow = true; scene.add(r);
   }
+  return isl.villaggio ? villaggio(scene, surf, isl, P, rings, rnd, height, LP) : null;
+}
+
+// ---------------------------------------------------------------- i Lucayan, SOLO DA LONTANO (scelta di Giulio, 13/12)
+// Villaggio sul bordo del prato: capanne tonde col tetto di paglia, un fuoco col fumo, canoe tirate in secca e una in
+// acqua con due rematori minuscoli. Niente primi piani, niente volti: gente e vita viste dalla nave.
+function villaggio(scene, surf, isl, P, rings, rnd, height, LP) {
+  const a0 = isl.villaggio.a ?? 0.6;                     // angolo del villaggio sull'isola (verso la spiaggia)
+  const wall = surf({ color: new THREE.Color('#a8804c') }), wall2 = surf({ color: new THREE.Color('#7a5630') });
+  const thatch = surf({ color: new THREE.Color('#d4aa5c') }), thatch2 = surf({ color: new THREE.Color('#a87e3a') });
+  const dark = surf({ color: new THREE.Color('#2a1a10') });
+  const at = (a, u) => P(a, Math.min(rings, Math.max(0, Math.round(u * rings))));
+  const huts = [[0, 0.56, 1.25], [-0.16, 0.5, 1], [0.15, 0.5, 1.05], [-0.08, 0.42, 0.9], [0.1, 0.4, 0.85], [0.24, 0.6, 0.95], [-0.25, 0.6, 0.9]];
+  huts.forEach(([da, u, sc], i) => {
+    const b = at(a0 + da, u), a = a0 + da, g = new THREE.Group();
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.6, 1.7, 12), i % 2 ? wall : wall2); w.position.y = 0.85;
+    const r = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.2, 12), thatch); r.position.y = 2.7;   // tetto basso e largo
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.32, 0.35, 12), thatch2); band.position.y = 1.78;
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.12, 0.5, 5), wall2); top.position.y = 3.95;
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 1.2), dark); door.position.set(1.62, 0.6, 0); door.rotation.y = Math.PI / 2;
+    for (const m of [w, r, band, top]) { m.castShadow = true; m.receiveShadow = true; g.add(m); }
+    g.add(door);
+    g.position.set(b[0], b[1] - 0.15, b[2]); g.rotation.y = -a; g.scale.setScalar(sc); scene.add(g);
+  });
+  // fuoco: anello di pietre, fiamma arancio, fumo a sbuffi periodici (giri interi in LP)
+  const fb = at(a0, 0.68);
+  const flame = surf({ color: new THREE.Color('#ff9a2a'), emissive: new THREE.Color('#ff6a10'), emissiveIntensity: 1.2 });
+  const fl = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.9, 6), flame); fl.position.set(fb[0], fb[1] + 0.45, fb[2]); scene.add(fl);
+  const stone = surf({ color: new THREE.Color('#7a7a80') });
+  for (let i = 0; i < 7; i++) { const st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22, 0), stone);
+    st.position.set(fb[0] + 0.6 * Math.cos(i), fb[1] + 0.05, fb[2] + 0.6 * Math.sin(i)); scene.add(st); }
+  const NP = 18, puffs = [];
+  for (let i = 0; i < NP; i++) {
+    const m = surf({ color: new THREE.Color(i % 2 ? '#e4e0dc' : '#c8c4c4'), emissive: new THREE.Color('#5a5658') });
+    const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 0), m); scene.add(s); puffs.push(s);
+  }
+  // canoe scavate nel tronco: tre in secca sulla sabbia bagnata, una in acqua con due rematori
+  const wood = surf({ color: new THREE.Color('#6e4626') }), inside = surf({ color: new THREE.Color('#3a2414') });
+  const skin = surf({ color: new THREE.Color('#8a5232') }), hair = surf({ color: new THREE.Color('#1a1010') });
+  const canoe = (rowers) => {
+    const g = new THREE.Group();
+    const h = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), wood);
+    h.scale.set(3.0, 0.5, 0.5); h.position.y = 0.45; h.castShadow = true; g.add(h);
+    const ins = new THREE.Mesh(new THREE.CircleGeometry(1, 14), inside); ins.rotation.x = -Math.PI / 2;
+    ins.scale.set(2.8, 0.38, 1); ins.position.y = 0.42; g.add(ins);
+    for (let q = 0; q < rowers; q++) {                  // rematore: busto e testa, sagome minuscole
+      const x = q ? -1.2 : 1.1;
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.7, 6), skin); b.position.set(x, 0.75, 0); g.add(b);
+      const hd = new THREE.Mesh(new THREE.SphereGeometry(0.17, 6, 4), skin); hd.position.set(x, 1.25, 0); g.add(hd);
+      const hr = new THREE.Mesh(new THREE.SphereGeometry(0.18, 6, 3, 0, Math.PI * 2, 0, Math.PI / 2), hair); hr.position.set(x, 1.28, 0); g.add(hr);
+      const pd = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.6, 4), wall2);
+      pd.position.set(x + 0.2, 0.7, 0.45); pd.rotation.x = 0.5; pd.rotation.z = 0.6; g.add(pd);
+    }
+    scene.add(g); return g;
+  };
+  [[-0.1, 0.4], [0.02, -0.2], [0.14, 0.3]].forEach(([da, ry]) => {
+    const b = at(a0 + da, 0.92); const c = canoe(0); c.position.set(b[0], b[1] - 0.3, b[2]); c.rotation.y = -(a0 + da) + Math.PI / 2 + ry;
+  });
+  const wa = a0 - 0.15, wr = isl.r * 1.2;
+  const cw = canoe(2), wx = isl.x + Math.cos(wa) * wr, wz = isl.z + Math.sin(wa) * wr;
+  cw.rotation.y = -wa;                                    // scivola parallela alla costa
+  return (tau) => {
+    const ph = tau / LP;
+    cw.position.set(wx, height(wx, wz, tau) - 0.25, wz);
+    cw.rotation.z = 0.06 * Math.sin(Math.PI * 2 * ph * 2);
+    fl.scale.set(1, 0.85 + 0.25 * Math.abs(Math.sin(Math.PI * 2 * ph * 8)), 1);
+    puffs.forEach((s, i) => {
+      const f = (ph * 4 + i / NP) % 1;                  // 4 giri di fumo per periodo
+      s.position.set(fb[0] + 2.6 * f * f + 0.25 * Math.sin(6 * f + i), fb[1] + 0.8 + 8 * f, fb[2] - 1.2 * f * f);
+      s.rotation.set(i, 2 * f, i * 0.5);                // opachi (lo stile V3 non vuole trasparenze): crescono e si sciolgono
+      s.scale.setScalar(Math.max(0.001, (0.9 + 2.2 * f) * Math.min(1, f * 10) * Math.sqrt(1 - f)));
+    });
+  };
 }
 
 // ---------------------------------------------------------------- il porto di Palos (1492), sul fiume
