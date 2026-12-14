@@ -1,5 +1,8 @@
 # The history of pizza: storyboard v2, tabella dei movimenti (APPROVATO, 14/12/2026)
 
+**Durata: 90 s** (Giulio, 14/12: "90 s, testo intero"). La tabella sotto ha i tempi della versione da 60 s: i tempi veri
+del proof vengono dalle voci (`audio/voice/storia_pizza/pezzi.json`, stampati da `python3 -m tools.proof_storia_pizza piano`).
+
 Immagine: `output/storia_pizza/storyboard_v2.png` (34 riquadri veri, `python3 -m tools.storyboard_storia_pizza`).
 Mondo unico `world/places/storia_pizza.js`: pizzeria (casa base), Gaeta 997, vicolo del Settecento, Plebiscito 1889,
 basso del dopoguerra, diner Ontario 1962, plastico con la mappa NASA.
