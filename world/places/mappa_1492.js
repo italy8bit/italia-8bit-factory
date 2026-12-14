@@ -29,9 +29,18 @@ export async function create(spec, { W, H }) {
   scene.add(sun, sun.target);
 
   // mare: blu profondo a pixel, con piccole increspature che scorrono (periodiche)
-  const seaTex = pixelTexture(32, (x, y) => ['mare', 0.34 + (hash(x, y, 9) > 0.985 ? 0.07 : 0)]);
-  seaTex.repeat.set(40, 26);
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 260), surf({ map: seaTex }));
+  // mare piatto e senza luce (MeshBasic): un solo blu esatto + onde "da carta antica" in un secondo blu. Così la
+  // palette del video prende proprio questi due colori e il mare non si riempie di quadretti di dithering.
+  const seaCv = document.createElement('canvas'); seaCv.width = seaCv.height = 32;
+  const sctx = seaCv.getContext('2d'); sctx.fillStyle = '#1d5a8c'; sctx.fillRect(0, 0, 32, 32);
+  sctx.fillStyle = '#3a7eb0';
+  for (const [ox, oy] of [[3, 8], [19, 24]]) for (const [dx, dy] of [[0, 1], [1, 0], [2, 0], [3, 1], [4, 1], [5, 0], [6, 0], [7, 1]])
+    sctx.fillRect(ox + dx, oy + dy, 1, 1);                                                    // archetti d'onda
+  const seaTex = new THREE.CanvasTexture(seaCv);
+  seaTex.magFilter = THREE.NearestFilter; seaTex.minFilter = THREE.NearestMipmapNearestFilter;
+  seaTex.wrapS = seaTex.wrapT = THREE.RepeatWrapping; seaTex.colorSpace = THREE.NoColorSpace;
+  seaTex.repeat.set(36, 24);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 260), new THREE.MeshBasicMaterial({ map: seaTex }));
   sea.rotation.x = -Math.PI / 2; sea.position.set(-30, 0, 0); sea.receiveShadow = true; scene.add(sea);
 
   // terra
@@ -45,8 +54,13 @@ export async function create(spec, { W, H }) {
   for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) {
     const x = X0 + (X1 - X0) * (i + 0.5) / TW, z = Z0 + (Z1 - Z0) * (j + 0.5) / TH, lat = LAT0 - z, lon = x / KX;
     const n = hash(i, j, 6) * 0.8 + hash(i >> 3, j >> 3, 5) * 0.2;
-    const desert = lon > -18 && lon < 60 && lat > 14 && lat < 33 + 4 * (hash(i >> 4, j >> 4, 7) - 0.5);
-    const c = desert ? (n > 0.55 ? pal.d2 : pal.d) : lat > 56 ? pal.n : (n > 0.55 ? pal.g2 : pal.g);
+    // bordi del deserto mossi (onde di lunghezza diversa), con una fascia di transizione a puntini (Sahel, Atlante)
+    const top = 31 + 2.2 * Math.sin(lon * 0.21 + 1.3) + 1.4 * Math.sin(lon * 0.57) + 0.8 * Math.sin(lon * 1.3 + 2);
+    const bot = 15 + 1.8 * Math.sin(lon * 0.18 + 0.4) + 1.2 * Math.sin(lon * 0.63 + 3);
+    const inD = lon > -18 && lon < 60 ? Math.min(top - lat, lat - bot) : -9;
+    const b4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][(j % 4) * 4 + (i % 4)] / 16;
+    const desert = inD > 1.2 || (inD > -1.2 && (inD + 1.2) / 2.4 > b4);
+    const c = desert ? (n > 0.6 ? pal.d2 : pal.d) : lat > 56 ? pal.n : (n > 0.6 ? pal.g2 : pal.g);
     const o = ((TH - 1 - j) * TW + i) * 4; im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = 255;
   }
   cx2.putImageData(im, 0, 0);
