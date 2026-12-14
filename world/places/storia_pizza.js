@@ -21,6 +21,8 @@ export const PIZZERIA = [0, 0];
 export const GAETA = [400, 0];
 
 export async function create(spec, { W: SW, H: SH }) {
+  // lightTweak: ritocchi della scheda luce del cielo (come il video Columbus: alba più alta e più calda)
+  if (spec.light && spec.lightTweak && !spec.light.timeline) Object.assign(spec.light, spec.lightTweak);
   const ST = styleOf(spec), P = spec.loop_period || 8;
   const surf = (o) => ST.surf(o);
   const col = (hex, o = {}) => surf({ color: new THREE.Color(hex), ...o });
@@ -261,9 +263,9 @@ export async function create(spec, { W: SW, H: SH }) {
     const sea = put(new THREE.PlaneGeometry(2400, 2400), surf({ map: mare.tex }), GX, SEA, GZ - 600, false); sea.rotation.x = -Math.PI / 2;
     sea.geometry.attributes.uv.array.forEach((v, i, a) => { a[i] = v * 1200; });
     scene.userData.mare = mare;
-    const stone = Mt.pietra_a_vista, rockM = ptex(16, (x, y) => ['roccia', 0.42 + 0.3 * (hash(x >> 1, y >> 1, 1) - 0.5) + ((x + 2 * y) % 9 === 0 ? -0.2 : 0)]);
-    const macchia = ptex(16, (x, y) => ['prato', 0.35 + 0.25 * (hash(x >> 1, y >> 1, 6) - 0.5)]);
-    const roof = ptex(16, (x, y) => ['muro', (y % 4 === 0) ? 0.25 : 0.5 + 0.15 * (hash(x >> 2, y >> 2, 33) - 0.5)]);
+    const stone = Mt.pietra_a_vista, rockM = ptex(16, (x, y) => ['grigi', 0.62 + 0.3 * (hash(x >> 1, y >> 1, 1) - 0.5) + ((x + 2 * y) % 9 === 0 ? -0.22 : 0)]);   // calcare grigio chiaro
+    const macchia = ptex(16, (x, y) => ['prato', 0.55 + 0.3 * (hash(x >> 1, y >> 1, 6) - 0.5)]), verde = col('#4e9a34'), verdeS = col('#2e7c30'), giallo = col('#d0c050');
+    const roof = ptex(16, (x, y) => ['muro', (y % 4 === 0) ? 0.45 : 0.72 + 0.12 * (hash(x >> 2, y >> 2, 33) - 0.5)]);
     const hole = col('#2e1414'), terra = col('#ae5835');
     // la TERRAZZA di pietra sul promontorio (si sta qui), il parapetto verso il mare
     putW(new THREE.BoxGeometry(18, 0.2, 14), tint('#f6e8d2', 0.3), GX, -0.1, GZ + 2, 0.8);
@@ -296,7 +298,7 @@ export async function create(spec, { W: SW, H: SH }) {
     // il BORGO medievale sulla riva a destra: case strette di pietra e intonaco, tetti di coppi, finestrelle
     putW(new THREE.BoxGeometry(64, 1.0, 30), stone, GX + 20, SEA + 0.5, GZ - 18);                         // la riva sotto la terrazza
     putW(new THREE.BoxGeometry(4, 0.6, 22), stone, GX + 14, SEA + 0.6, GZ - 43);                          // il molo
-    const TG = ['#ecac7e', '#e99a9d', '#f4d07c', '#e4b45a', '#d4b498', '#c78577', '#f6e8d2'];
+    const TG = ['#f4c89a', '#f4bcae', '#fde6a8', '#f4d07c', '#f6e8d2', '#ecac7e', '#fff6ec'];
     for (let i = 0; i < 30; i++) {
       const row = i % 3, x = GX - 6 + 4.3 * Math.floor(i / 3) + 1.5 * row, z = GZ - 13 - 6.5 * row - 2 * hash(i, 5, 91);
       if (Math.abs(x - GX - 20) < 5 && row > 0) continue;                                            // posto per la chiesa
@@ -324,6 +326,21 @@ export async function create(spec, { W: SW, H: SH }) {
       for (const [dx, dz] of [[-11, -7], [-11, 7], [13, -7], [13, 7]]) putW(new THREE.CylinderGeometry(2.6, 3.0, 11, 12), Mt.travertino, rx + dx, SEA + 19, rz + dz);
       putW(new THREE.BoxGeometry(6, 9, 6), Mt.travertino, rx - 2, SEA + 26, rz - 2);
       for (let k = 0; k < 10; k++) put(new THREE.BoxGeometry(0.9, 0.9, 0.9), Mt.travertino, rx - 9 + 2.2 * k, SEA + 23, rz + 7);
+    }
+    // tanta vegetazione (Giulio 15/12): macchia sui fianchi della rupe, pini a ombrello, ginestre gialle
+    const pino = (x, y, z, h) => { put(new THREE.CylinderGeometry(0.18, 0.28, h, 5), woodD, x, y + h / 2, z);
+      B.add(placed(new THREE.IcosahedronGeometry(h * 0.45, 0), x, y + h, z, { s: [1.5, 0.45, 1.3] }), verdeS); B.add(placed(new THREE.IcosahedronGeometry(h * 0.3, 0), x + 0.6, y + h + 0.5, z, { s: [1.4, 0.4, 1.2] }), verde); };
+    {
+      const rx = GX - 30, rz = GZ - 75;
+      for (let i = 0; i < 70; i++) {
+        const a = hash(i, 1, 95) * Math.PI * 2, r = 12 + 20 * hash(i, 2, 95), x = rx + r * Math.cos(a) * 1.4, z = rz + r * Math.sin(a);
+        const y = SEA + 2 + Math.max(0, 15 * (1 - r / 33));
+        B.add(placed(new THREE.IcosahedronGeometry(1.4 + 1.6 * hash(i, 3, 95), 0), x, y, z, { s: [1.4, 0.7, 1.2], ry: i }), i % 5 === 0 ? giallo : i % 2 ? verde : verdeS);
+      }
+      for (let i = 0; i < 9; i++) pino(rx - 18 + 5 * i, SEA + 6 + 4 * hash(i, 4, 95), rz + 14 + 4 * hash(i, 5, 95), 6 + 3 * hash(i, 6, 95));
+      // pini e cespugli tra le case e sotto la terrazza
+      for (let i = 0; i < 4; i++) pino(GX + 8 + 9 * i, SEA + 1, GZ - 33 - 2 * hash(i, 7, 95), 4 + 2 * hash(i, 8, 95));   // pini lungo la riva, lontani
+      for (let i = 0; i < 16; i++) B.add(placed(new THREE.IcosahedronGeometry(0.8 + 0.6 * hash(i, 9, 95), 0), GX - 9 + 1.2 * i, -3 - 4 * hash(i, 10, 95), GZ - 5.4, { s: [1.3, 0.8, 1] }), i % 4 === 0 ? giallo : verde);
     }
     // le BARCHE a vela latina nel porticciolo
     for (let i = 0; i < 5; i++) {
