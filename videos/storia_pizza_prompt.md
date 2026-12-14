@@ -116,7 +116,8 @@ La trattoria e la cucina di `interni.js` non servono più: la pizzeria napoletan
   intercalari fissi di Alex (serve l'ok di Giulio perché la Bibbia vieta di mescolare le lingue).
 - [PROPOSTA] Chicche:
   - 997, Gaeta: "First pizza delivery in history. No tip."
-  - 1889, la carrozza della regina: Alex parcheggiatore abusivo, accento napoletano: "Nice carriage. Parking? Two
+  - 1889, la carrozza della regina: il parcheggiatore abusivo è un NPC classico (senza braccia e gambe, molto
+    semplice, Giulio 15/12); Alex reagisce. Oppure Alex stesso, accento napoletano: "Nice carriage. Parking? Two
     euros… *a piacere*." (anacronismo voluto).
   - 1962, IMPACT "CANADA?!": i baffi di Alex si drizzano per lo shock, poi tornano giù.
   - 29 pizzerie: Alex saluta le luci che si spengono: "Bo." + alzata di spalle; oppure "Follia."

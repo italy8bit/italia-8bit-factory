@@ -60,6 +60,8 @@ Claude Code lo controlla contro la Bibbia, segnala cosa manca, poi storyboard, p
   `renderFrame([t, tau])`; `engine3d/runner.cjs` -> `engine/web3d.py`. Render deterministico.
 - Ambienti: `world/places/<nome>.js` con `create(spec, ctx)` -> `{scene, camera, anchors, update(t, tau), post}`.
   Elenco e stato in `docs/APPROVATI.md`.
+- **Costruire luoghi, palazzi, strutture e colori: seguire `docs/COSTRUIRE_LUOGHI.md`** (protagonisti dettagliati,
+  muri sempre con texture e rilievo, toni caldi e accesi, `lightTweak` provati). Ricette riusabili: `world/lib/architettura.js`.
 - Video 3D come dati: `videos/*.json` col blocco `"world3d"` e `"style": "v3"` (`engine/world_video.py`).
 - V3: render 540x960 -> grade "estate mediterranea" + glow + palette di 56 colori **fissa per tutto il video**
   (`video_palette`) -> 360x640 -> 3x nearest = 1080x1920.

@@ -30,6 +30,8 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | NPC | `output/npc/01_npc_sheet.png`, `03_prova_vicolo.mp4`, `04_scala_alex.png` |
 | Ambienti per orario | `output/fogli_orari/foglio_1_alba.png` ... `foglio_4_sera.png`, `panoramica_16.png` |
 | IMPACT MODE | `output/impact_mode_frame.png` |
+| Metodo per costruire luoghi e palazzi | `docs/COSTRUIRE_LUOGHI.md`, ricette `world/lib/architettura.js` |
+| The history of pizza: luoghi e Alex pizzaiolo | `output/storia_pizza/mondo/01..04_*.png`, `output/storia_pizza/alex_pizzaiolo.png`, prompt `videos/storia_pizza_prompt.md` |
 | Who is Alex Donghi? (ARCHIVIATO) | video, thumbnail, caption: `archive/who_is_alex/`; storyboard e accessori `output/who_is_alex/`; testo `videos/who_is_alex_storyboard.md` |
 | Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
 

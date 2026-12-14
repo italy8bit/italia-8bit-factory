@@ -23,6 +23,7 @@ import { pixelTexture, hash } from '../lib/pixel.js';
 import { matTex, waterTex } from '../lib/library.js';
 import { styleOf } from '../lib/style.js';
 import { Batch, placed, worldUV, aim, birds, windowAt } from '../lib/landscape.js';
+import { TX, statua as statuaA, colonnaIonica, colonnaDorica, lampioneGas, palazzo as palazzoA } from '../lib/architettura.js';
 
 export const PIZZERIA = [0, 0];
 export const GAETA = [400, 0];
@@ -460,50 +461,21 @@ export async function create(spec, { W: SW, H: SH }) {
     const into = {};
     for (const n of ['intonaco_giallo', 'intonaco_ocra', 'intonaco_rosa', 'intonaco_bianco']) into[n] = await matTex(n, [1, 1], { soft: ST.soft });
     const intonaco = (n, h = '#ffffff') => surf({ map: into[n], color: new THREE.Color(h) });
-    const pt = (size, fn, rep = [1, 1]) => surf({ map: pixelTexture(size, fn, rep) });
-    // colonne scanalate: righe verticali (la scanalatura in ombra, lo spigolo chiaro)
-    const fluted = (n) => pt(16, (x, y) => [x % 4 === 0 ? 'bianco' : 'bianco', x % 4 === 0 ? 0.48 : x % 4 === 1 ? 0.95 : 0.8 + 0.04 * (hash(x, y >> 2, 71) - 0.5)], [n, 1]);
-    const colM = fluted(6), colMd = fluted(5);
-    // cupola di piombo: costoloni (righe verticali) e anelli
-    const piombo = pt(32, (x, y) => (x % 8 === 0) ? ['acciaio', 0.7] : (x % 8 === 7) ? ['acciaio', 0.4] : ['acciaio', 0.55], [5, 1]);
-    // bugnato (piano terra dei palazzi): blocchi di pietra con le fughe incise
-    const bugnato = (ramp, v0) => pt(32, (x, y) => (y % 8 === 0 || ((x + (Math.floor(y / 8) % 2) * 8) % 16 === 0)) ? [ramp, v0 - 0.25] : [ramp, v0 + 0.08 * (hash(x >> 2, y >> 2, 73) - 0.5) + (y % 8 === 1 ? 0.07 : 0)]);
-    const bugG = bugnato('pietra', 0.62), bugR = bugnato('intonaco', 0.42);
-    // fregio dorico del colonnato: triglifi (tre righe scure) e metope lisce
-    const fregio = pt(16, (x, y) => (x < 6 && x % 2 === 1) ? ['pietra', 0.55] : ['pietra', y < 2 ? 0.72 : 0.84], [1, 1]);
-    // balaustra dell'attico: colonnine chiare su fondo d'ombra
-    const balaustra = pt(16, (x, y) => (y < 3 || y > 13) ? ['pietra', 0.85] : ((x % 4 === 1 || x % 4 === 2) ? ['pietra', 0.8 - (y > 6 && y < 10 ? 0.12 : 0)] : ['pietra', 0.25]), [1, 1]);
+    const colM = surf({ map: TX.scanalature(6) }), colMd = surf({ map: TX.scanalature(5) }), piombo = surf({ map: TX.piombo(5) });
+    const bugG = surf({ map: TX.bugnato('pietra', 0.62) }), bugR = surf({ map: TX.bugnato('intonaco', 0.42) });
+    const fregio = surf({ map: TX.fregioDorico() }), balaustra = surf({ map: TX.balaustra() }), ventaglio = surf({ map: TX.ventaglio() });
     const bronzo = col('#4a5446'), buio = col('#2a2226'), portaM = col('#4a2a1e'), lead = col('#8a8c9e');
-    // basoli a ventaglio ("coda di pavone"): archi di cubetti che si aprono verso l'alto, file sfalsate
-    const ventaglio = ptex(64, (x, y) => {                                           // celle di 32 px, archi di 4 px
-      const off = (Math.floor(y / 32) % 2) * 16, u = ((x + off) % 32) - 16 + 0.5, v = (y % 32) - 32 + 0.5;
-      const r = Math.hypot(u, v), ring = Math.floor(r / 4), a = Math.atan2(u, -v);
-      const f = (a + Math.PI) * (ring + 1) * 0.9, seg = Math.floor(f);
-      if ((r % 4) < 1 || (f % 1) < 0.14) return ['grigi', 0.5];
-      return ['grigi', 0.78 + 0.08 * (hash(ring, seg + Math.floor(x / 32) * 7, Math.floor(y / 32) + 51) - 0.5)];
-    });
+    const K = { B, surf, scene, W_, worldUV, placed, windowAt, M: { marmo, marmoS, buio, ferro: iron, scanalata: colM, scanalataD: colMd } };
     putW(new THREE.BoxGeometry(240, 0.1, 200), ventaglio, PX, -0.05, PZ - 30, 6);
     // fascia di lastre chiare davanti alla basilica e al colonnato (come nella foto)
     putW(new THREE.BoxGeometry(120, 0.11, 7), Mt.lastricato, PX, -0.04, PZ - 44, 1.6);
 
-    const statua = (x, y, z, s = 1, mat = marmo) => {                               // statua stilizzata: piedistallo, tunica, testa
-      B.add(placed(new THREE.BoxGeometry(0.9 * s, 0.5 * s, 0.9 * s), x, y + 0.25 * s, z), mat);
-      B.add(placed(new THREE.CylinderGeometry(0.28 * s, 0.42 * s, 1.7 * s, 8), x, y + 1.35 * s, z), mat);
-      B.add(placed(new THREE.SphereGeometry(0.2 * s, 8, 6), x, y + 2.4 * s, z), mat);
-      B.add(placed(new THREE.CylinderGeometry(0.07 * s, 0.07 * s, 0.8 * s, 5), x + 0.3 * s, y + 1.9 * s, z + 0.1 * s, { rz: -0.6 }), mat);
-    };
+    const statua = (x, y, z, sc = 1) => statuaA(K, x, y, z, sc);
     // ================= la basilica di San Francesco di Paola =================
     const BZ = PZ - 52;                                                              // fronte del pronao
     for (let k = 0; k < 4; k++) putW(new THREE.BoxGeometry(38 - k * 1.4, 0.3, 9.6 - k * 0.8), k % 2 ? marmo : marmoS, PX, 0.15 + k * 0.3, BZ + 2.6 - k * 0.4, 2);   // scalinata
     const CH = 11.5, CY = 1.2;
-    const ionica = (cx, cz) => {                                                     // colonna ionica scanalata, base, capitello a volute
-      B.add(placed(new THREE.CylinderGeometry(0.7, 0.8, CH - 0.9, 24), cx, CY + 0.5 + (CH - 0.9) / 2, cz), colM);
-      B.add(placed(new THREE.TorusGeometry(0.82, 0.13, 6, 20), cx, CY + 0.42, cz, { rx: Math.PI / 2 }), marmo);
-      B.add(placed(new THREE.BoxGeometry(1.9, 0.3, 1.9), cx, CY + 0.15, cz), marmoS);
-      B.add(placed(new THREE.CylinderGeometry(0.8, 0.72, 0.25, 20), cx, CY + CH - 0.32, cz), marmo);
-      for (const sd of [-1, 1]) B.add(placed(new THREE.CylinderGeometry(0.3, 0.3, 1.7, 12), cx + sd * 0.82, CY + CH - 0.3, cz, { rx: Math.PI / 2 }), marmo);   // volute
-      B.add(placed(new THREE.BoxGeometry(2.1, 0.22, 1.9), cx, CY + CH - 0.05, cz), marmo);                // abaco
-    };
+    const ionica = (cx, cz) => colonnaIonica(K, cx, CY, cz, CH, 0.75);
     for (let i = 0; i < 6; i++) ionica(PX - 12.5 + i * 5, BZ);
     for (const sx of [-1, 1]) { ionica(PX + sx * 12.5, BZ - 4); ionica(PX + sx * 7.5, BZ - 4); }
     // trabeazione: architrave a tre fasce, fregio, cornice con i dentelli
@@ -570,10 +542,7 @@ export async function create(spec, { W: SW, H: SH }) {
     }
     // ================= il colonnato a emiciclo (dorico, doppia fila) e i due bracci dritti =================
     const CC = [PX, PZ - 14], CR = 40, CHd = 8.5;
-    const colonna = (x, z) => { B.add(placed(new THREE.CylinderGeometry(0.5, 0.6, CHd - 0.6, 16), x, (CHd - 0.6) / 2 + 0.25, z), colMd);
-                                B.add(placed(new THREE.BoxGeometry(1.3, 0.25, 1.3), x, 0.12, z), marmoS);
-                                B.add(placed(new THREE.CylinderGeometry(0.72, 0.55, 0.3, 16), x, CHd - 0.25, z), marmo);
-                                B.add(placed(new THREE.BoxGeometry(1.4, 0.25, 1.4), x, CHd - 0.02, z), marmo); };
+    const colonna = (x, z) => colonnaDorica(K, x, z, CHd, 0.55);
     const tratto = (x0, z0, x1, z1, wD) => {                                        // trabeazione, attico, fondo, tetto tra due punti
       const len = Math.hypot(x1 - x0, z1 - z0) + 0.05, ry = Math.atan2(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
       const nx = (z1 - z0) / len, nz = -(x1 - x0) / len;
@@ -621,44 +590,11 @@ export async function create(spec, { W: SW, H: SH }) {
       pz(new THREE.SphereGeometry(0.26, 8, 6), 0, 4.1, -0.05);
     }
     // ================= lampioni a gas a tre bracci (accesi al tramonto) =================
-    for (const [lx, lz] of [[-12, -6], [12, -6], [-26, 6], [26, 6], [-8, 14], [8, 14]]) {
-      const x = PX + lx, z = PZ + lz;
-      B.add(placed(new THREE.CylinderGeometry(0.5, 0.6, 0.6, 8), x, 0.3, z), iron);
-      B.add(placed(new THREE.CylinderGeometry(0.12, 0.22, 4.4, 8), x, 2.6, z), iron);
-      B.add(placed(new THREE.SphereGeometry(0.18, 8, 6), x, 1.2, z), iron);
-      for (const a of [0, 2.1, 4.2]) {
-        const ax = x + Math.sin(a) * 0.7, az = z + Math.cos(a) * 0.7;
-        B.add(placed(new THREE.BoxGeometry(0.06, 0.06, 0.8), x + Math.sin(a) * 0.35, 4.6, z + Math.cos(a) * 0.35, { ry: a }), iron);
-        put(new THREE.CylinderGeometry(0.22, 0.14, 0.5, 6), glow('#ffd88a'), ax, 4.55, az, false);
-        B.add(placed(new THREE.ConeGeometry(0.3, 0.3, 6), ax, 4.95, az), iron);
-      }
-      lampLight(x, 4.5, z, 12, 12);
-    }
+    const lampGlow = glow('#ffd88a');
+    for (const [lx, lz] of [[-12, -6], [12, -6], [-26, 6], [26, 6], [-8, 14], [8, 14]]) lampioneGas(K, PX + lx, PZ + lz, { glow: lampGlow, iron, lampLight });
     // ================= i palazzi dietro il colonnato =================
     const TP = [['intonaco_giallo', '#fff4e0'], ['intonaco_rosa', '#e88a70'], ['intonaco_ocra', '#ffe0b0'], ['intonaco_bianco', '#f6e6cc'], ['intonaco_ocra', '#f0a070'], ['intonaco_giallo', '#ffffff']];
-    const palazzo = (x, z, ry, w, h, i) => {
-      const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
-      const add = (geo, mat, px, py, pz, uv = 0) => { const m = new THREE.Mesh(uv ? worldUV(geo.translate(px, py, pz), uv) : geo.translate(px, py, pz), mat); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
-      const [tn, tc] = TP[i % TP.length];
-      add(new THREE.BoxGeometry(w, h, 10), intonaco(tn, tc), 0, h / 2, 0, 3);
-      add(new THREE.BoxGeometry(w + 0.1, 5, 0.3), i % 2 ? bugR : bugG, 0, 2.5, 5.05, 2.4);                     // piano terra a bugnato
-      for (let f = 0; f * 3.6 + 8.6 < h; f++) add(new THREE.BoxGeometry(w + 0.3, 0.3, 0.5), marmo, 0, 5.2 + f * 3.6, 5.15);   // marcapiani
-      add(new THREE.BoxGeometry(w + 0.8, 0.9, 1.2), marmo, 0, h - 0.2, 5.2);                                     // cornicione
-      const cols = Math.max(3, Math.round(w / 3.4));
-      for (let c = 0; c < cols; c++) {
-        const off = -w / 2 + (c + 0.5) * w / cols;
-        add(new THREE.BoxGeometry(1.6, 3.4, 0.2), buio, off, 1.7, 5.25);                                         // botteghe
-        for (let f = 0; f * 3.6 + 8.6 < h; f++) {
-          const wy = 7.0 + f * 3.6;
-          add(new THREE.BoxGeometry(1.5, 2.3, 0.18), marmo, off, wy, 5.06);                                       // cornice della finestra
-          add(new THREE.BoxGeometry(1.8, 0.22, 0.4), marmo, off, wy + 1.3, 5.12);                                 // timpanetto
-          const wg = new THREE.Group(); wg.position.set(off, wy, 5.17); g.add(wg);
-          windowAt(wg, surf, W_, 0, 0, 0, 0, i * 41 + f * 5 + c + 900, { w: 1.1, h: 1.9, glowBias: 0.3 });
-          if (f === 0 && c % 2 === 0) { add(new THREE.BoxGeometry(1.9, 0.15, 0.8), marmo, off, wy - 1.05, 5.5);   // balconcino del piano nobile
-            for (let b = 0; b < 7; b++) add(new THREE.BoxGeometry(0.04, 0.8, 0.04), iron, off - 0.8 + b * 0.27, wy - 0.6, 5.85); }
-        }
-      }
-    };
+    const palazzo = (x, z, ry, w, h, i) => palazzoA(K, x, z, ry, w, h, { muro: intonaco(TP[i % TP.length][0], TP[i % TP.length][1]), bug: i % 2 ? bugR : bugG, seed: i });
     for (let i = 0; i < 9; i++) {
       const a = Math.PI + 0.25 + i * (Math.PI - 0.5) / 8, rr = CR + 22 + 6 * hash(i, 2, 61);
       if (Math.abs(a - 1.5 * Math.PI) < 0.5) continue;

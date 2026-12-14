@@ -69,6 +69,8 @@ La data è quella dei fogli orari.
 | Made in Italy "one brand per region" (video n.2, 30 s, mappa 3D, voce af_heart, voce > musica > effetti) | `archive/made_in_italy/`, `tools/video_made_in_italy.py` | APPROVATO E ARCHIVIATO | 11/12/2026 |
 | The history of pizza: Spicchio, foglio del personaggio (1,3 m, guanti da cartone, braccia e gambe a bastoncino; NON nella Bibbia per ora) | `characters/spicchio.py`, `output/spicchio/01_foglio_spicchio.png` | APPROVATO | 14/12/2026 |
 | The history of pizza: voce di Spicchio = Kokoro `af_nicole` (scelta di Giulio) | `tools/spicchio_voci.py`, `output/spicchio/voce_af_nicole.m4a` | APPROVATO | 14/12/2026 |
+| The history of pizza: Alex vestito da pizzaiolo (giacca, grembiule, cappello col tricolore, baffoni; eccezione del solo video alla regola "niente caricatura") | `characters/alex_pizzaiolo.py`, `output/storia_pizza/alex_pizzaiolo.png` | APPROVATO | 15/12/2026 |
+| Metodo per costruire luoghi e palazzi (Giulio: "salva tutto") | `docs/COSTRUIRE_LUOGHI.md`, `world/lib/architettura.js` | APPROVATO | 15/12/2026 |
 | pizza30 "How to make real Italian pizza" (video ufficiale n.1) | `archive/pizza30/` | APPROVATO E CONSEGNATO | 09/12/2026 |
 
 ## Documenti
