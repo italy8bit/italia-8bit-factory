@@ -8,11 +8,13 @@ import { hash } from '../lib/pixel.js';
 import { styleOf } from '../lib/style.js';
 import { aim } from '../lib/landscape.js';
 import { ship } from '../lib/nave.js';
+import { scheduleAt } from '../lib/lighting.js';
 
 export const CAM = { eye: [-26, 7, 22], target: [0, 5, 0], mm: 30 };
 const TAU = Math.PI * 2;
 
 export async function create(spec, { W, H }) {
+  if (spec.light && spec.lightTweak && !spec.light.timeline) Object.assign(spec.light, spec.lightTweak);   // es. alba più alta sull'isola
   const ST = styleOf(spec), P = spec.loop_period || 8, storm = spec.storm || 0;
   const surf = (o) => ST.surf(o);
   const scene = new THREE.Scene();
@@ -48,12 +50,22 @@ export async function create(spec, { W, H }) {
   const isl = spec.island || null;
   const SHALLOW = new THREE.Color('#22a6b8'), SHALLOW2 = new THREE.Color('#7ee6d2');
   const hv = new Float32Array((N + 1) * (N + 1));
+  // direzione del sole come in lighting.js (asse fissato alla camera del primo fotogramma): serve al riflesso
+  let f0 = null, curT = 0;
+  function sunDirAt(t) {
+    if (!spec.light) return new THREE.Vector3(-0.5, 0.7, -0.4).normalize();
+    const L = scheduleAt(spec.light, t);
+    if (!f0) { f0 = new THREE.Vector3(); camera.getWorldDirection(f0); f0.y = 0; f0.normalize(); }
+    const right = new THREE.Vector3().crossVectors(f0, new THREE.Vector3(0, 1, 0)).normalize(), e = L.elev * Math.PI / 180;
+    return right.multiplyScalar(L.side * Math.cos(e)).add(new THREE.Vector3(0, Math.sin(e), 0))
+      .add(f0.clone().multiplyScalar(-(L.front ?? -1) * Math.cos(e))).normalize();
+  }
   const camPos = new THREE.Vector3(), sunDir = new THREE.Vector3(), glint = new THREE.Color();
   function updateSea(tau) {
     camera.getWorldPosition(camPos);
-    sunDir.copy(sun.position).sub(sun.target.position).normalize();
-    const gThr = 0.93 + 0.065 * Math.max(0, sunDir.y);
-    glint.copy(sun.color).lerp(new THREE.Color('#fff8e8'), 0.35);
+    sunDir.copy(sunDirAt(curT));
+    const gThr = 0.965 + 0.03 * Math.max(0, sunDir.y);
+    glint.copy(spec.light ? new THREE.Color(scheduleAt(spec.light, curT).sun) : sun.color).lerp(new THREE.Color('#fff8e8'), 0.35);
     for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++)
       hv[j * (N + 1) + i] = height(cx + X0 + i * S, cz + X0 + j * S, tau);
     let o = 0; const c = new THREE.Color();
@@ -82,7 +94,7 @@ export async function create(spec, { W, H }) {
           const vl = Math.hypot(vx, vy, vz); vx /= vl; vy /= vl; vz /= vl;
           const d2 = 2 * (nx * vx + ny * vy + nz * vz);
           const g = (d2 * nx - vx) * sunDir.x + (d2 * ny - vy) * sunDir.y + (d2 * nz - vz) * sunDir.z;
-          if (g > gThr) c.lerp(glint, Math.min(1, (g - gThr) / 0.04) * (1 - 0.4 * sunDir.y));
+          if (g > gThr) c.lerp(glint, Math.min(1, (g - gThr) / 0.025) * (1 - 0.4 * sunDir.y));
         }
         for (let v = 0; v < 3; v++) { colr[b + v * 3] = c.r; colr[b + v * 3 + 1] = c.g; colr[b + v * 3 + 2] = c.b; }
       }
@@ -107,6 +119,7 @@ export async function create(spec, { W, H }) {
   function update(t, tau) {
     if (spec.camFrames) { const F = spec.camFrames; aim(camera, F[Math.min(F.length - 1, Math.max(0, Math.round(t * 30)))]); }
     else aim(camera, C);
+    camera.updateMatrixWorld(); curT = t;
     updateSea(tau);
     for (const { s, d } of ships) s.update(tau, P, d.phase || 0);
   }
@@ -122,7 +135,7 @@ export async function create(spec, { W, H }) {
 function island(scene, surf, isl) {
   const { x: X, z: Z, r: R } = isl;
   const n = 64, rings = 14, pos = [], col = [];
-  const sand = new THREE.Color('#fff2cc'), wet = new THREE.Color('#e0c890'), green = new THREE.Color('#4a8a32'), dk = new THREE.Color('#2f6a2a');
+  const sand = new THREE.Color('#fff8e4'), wet = new THREE.Color('#ecdcb0'), green = new THREE.Color('#4a8a32'), dk = new THREE.Color('#2f6a2a');
   const P = (a, k) => {                                   // k = 0 centro ... rings = bordo
     const rr = R * k / rings * (1 + 0.12 * Math.sin(a * 3 + 1) + 0.06 * Math.sin(a * 7));
     const u = k / rings;
@@ -142,41 +155,47 @@ function island(scene, surf, isl) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.computeVertexNormals();
   const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide }));
-  m.receiveShadow = true; m.castShadow = true; scene.add(m);
+  m.receiveShadow = true; m.castShadow = false; scene.add(m);   // il terreno non fa ombra a sé stesso (acne a luce radente)
   // palme: tronco a segmenti curvo, ciuffo di 7 foglie piegate (triangoli), qualche cocco
-  const trunk = surf({ color: new THREE.Color('#7a5a3a') }), leaf = surf({ color: new THREE.Color('#3f9a3a'), side: THREE.DoubleSide });
-  const leaf2 = surf({ color: new THREE.Color('#6ab43e'), side: THREE.DoubleSide }), coco = surf({ color: new THREE.Color('#5a3a1a') });
+  const trunk = surf({ color: new THREE.Color('#b8874a') }), trunk2 = surf({ color: new THREE.Color('#8a6236') });
+  const leaf = surf({ color: new THREE.Color('#3c9a36'), side: THREE.DoubleSide });
+  const leaf2 = surf({ color: new THREE.Color('#78c448'), side: THREE.DoubleSide }), coco = surf({ color: new THREE.Color('#8aa030') });
   const rnd = (i, s) => Math.abs(Math.sin(i * 12.9898 + s * 78.233) * 43758.5453) % 1;
   for (let i = 0; i < 26; i++) {
     const a = rnd(i, 1) * Math.PI * 2, u = 0.25 + 0.5 * rnd(i, 2);
     const base = P(a, Math.round(u * rings));
     const h = 7 + 4 * rnd(i, 3), lean = 0.25 + 0.35 * rnd(i, 4), la = a + (rnd(i, 5) - 0.5);   // pende verso il mare
     let px = base[0], py = base[1] - 0.2, pz = base[2];
-    const seg = 7;
-    for (let j = 0; j < seg; j++) {
+    const seg = 8;
+    for (let j = 0; j < seg; j++) {                     // tronco ad anelli (due toni alternati), curvo verso il mare
       const f = (j + 1) / seg, dx = Math.cos(la) * lean * h / seg * f * 1.6, dz = Math.sin(la) * lean * h / seg * f * 1.6;
       const nx = px + dx, ny = py + h / seg, nz = pz + dz;
       const A = new THREE.Vector3(px, py, pz), B = new THREE.Vector3(nx, ny, nz);
-      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.2 - 0.012 * j, 0.24 - 0.012 * j, A.distanceTo(B), 6), trunk);
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.2 - 0.01 * j, 0.27 - 0.01 * j, A.distanceTo(B), 6), j % 2 ? trunk : trunk2);
       c.position.copy(A).add(B).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
       c.castShadow = true; scene.add(c); px = nx; py = ny; pz = nz;
     }
-    for (let f = 0; f < 11; f++) {                         // foglie: striscia piegata verso il basso, larga al centro
-      const fa = f / 11 * Math.PI * 2 + rnd(i, 6), len = 3.4 + rnd(i * 8 + f, 7);
-      const pts = [], K = 6;
+    const NF = 9;
+    for (let f = 0; f < NF; f++) {                      // foglie larghe con la nervatura rialzata, punta che ricade
+      const fa = f / NF * Math.PI * 2 + rnd(i, 6), len = 3.6 + 1.2 * rnd(i * 8 + f, 7), up = f % 3 === 0 ? 0.5 : 0;
+      const K = 7, rows = [];
       for (let q = 0; q <= K; q++) {
-        const t = q / K, rr = len * t, droop = -1.3 * t * t + 0.6 * t, w = 0.95 * Math.sin(Math.PI * Math.min(1, t * 1.15));
-        const cx = px + Math.cos(fa) * rr, cz = pz + Math.sin(fa) * rr, cy = py + droop;
-        pts.push([cx - Math.sin(fa) * w, cy, cz + Math.cos(fa) * w], [cx + Math.sin(fa) * w, cy - 0.12, cz - Math.cos(fa) * w]);
+        const t = q / K, rr = len * t * (1 - 0.15 * t);
+        const droop = (0.9 + up) * t - (2.6 + up) * t * t, w = 0.75 * Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.95));
+        const cx = px + Math.cos(fa) * rr, cz = pz + Math.sin(fa) * rr, cy = py + 0.2 + droop;
+        const ox = -Math.sin(fa) * w, oz = Math.cos(fa) * w;
+        rows.push([[cx + ox, cy - 0.28 * w, cz + oz], [cx, cy, cz], [cx - ox, cy - 0.28 * w, cz - oz]]);
       }
       const lp = [];
-      for (let q = 0; q < K; q++) { const [a1, b1] = [pts[2 * q], pts[2 * q + 1]], [a2, b2] = [pts[2 * q + 2], pts[2 * q + 3]];
-        lp.push(...a1, ...b1, ...b2, ...a1, ...b2, ...a2); }
+      for (let q = 0; q < K; q++) for (let side = 0; side < 2; side++) {
+        const a1 = rows[q][side], b1 = rows[q][side + 1], a2 = rows[q + 1][side], b2 = rows[q + 1][side + 1];
+        lp.push(...a1, ...b1, ...b2, ...a1, ...b2, ...a2);
+      }
       const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); lg.computeVertexNormals();
       const lm = new THREE.Mesh(lg, f % 2 ? leaf : leaf2); lm.castShadow = true; lm.receiveShadow = true; scene.add(lm);
     }
     for (let q = 0; q < 3; q++) { const cc = new THREE.Mesh(new THREE.SphereGeometry(0.22, 6, 4), coco);
-      cc.position.set(px + 0.25 * Math.cos(q * 2.1), py - 0.3, pz + 0.25 * Math.sin(q * 2.1)); scene.add(cc); }
+      cc.position.set(px + 0.28 * Math.cos(q * 2.1), py - 0.15, pz + 0.28 * Math.sin(q * 2.1)); scene.add(cc); }
   }
   // macchia: cespugli bassi (icosaedri) nell'interno, verdi diversi
   const bush = [surf({ color: new THREE.Color('#2e7a30') }), surf({ color: new THREE.Color('#4e9a34') }), surf({ color: new THREE.Color('#78b440') })];
@@ -185,7 +204,7 @@ function island(scene, surf, isl) {
     const r = new THREE.Mesh(new THREE.IcosahedronGeometry(1.2 + 1.6 * rnd(i, 23), 0), bush[i % 3]);
     r.position.set(b[0], b[1] + 0.4, b[2]); r.scale.y = 0.7; r.rotation.y = a; r.castShadow = true; r.receiveShadow = true; scene.add(r);
   }
-  const rock = surf({ color: new THREE.Color('#5a5660') });
+  const rock = surf({ color: new THREE.Color('#8a8a92') });
   for (let i = 0; i < 9; i++) {
     const a = rnd(i, 11) * Math.PI * 2, b = P(a, rings - 1 + Math.round(rnd(i, 12)));
     const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6 + 0.9 * rnd(i, 13), 0), rock);

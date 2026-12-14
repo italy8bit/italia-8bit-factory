@@ -65,6 +65,11 @@
    "strength": 1.0,
    "threshold": 0.62,
    "radius": 8
+  },
+  "tempesta": {
+   "strength": 0.6,
+   "threshold": 0.7,
+   "radius": 6
   }
  },
  "denoise": {
@@ -82,12 +87,14 @@
   "alba": 0.8,
   "giorno": 0.25,
   "tramonto": 0.8,
-  "notte": 0.0
+  "notte": 0.0,
+  "tempesta": 0.0
  },
  "estate_by_sky": {
   "alba": 0.45,
   "giorno": 1.0,
   "tramonto": 0.35,
-  "notte": 0.3
+  "notte": 0.3,
+  "tempesta": 0.15
  }
 }

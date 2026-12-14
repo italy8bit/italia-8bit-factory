@@ -108,3 +108,9 @@ città portuale dall'alto) vanno bene **come atmosfera**: colori, luce, composiz
 1. Alex racconta da Alex vestito da Colombo: sì. 2. NPC: 2D (in attesa di conferma esplicita). 3. Costume minimo: sì.
 4-5. Da spiegare meglio (Lucayan "da lontano", mappa "senza America"). 6. Voce `am_michael`: sì; per ora **muto**.
 Partiti con la prova del mare e degli ambienti: solo fotogrammi fermi, niente animazioni lunghe (risparmio).
+
+## 14/12/2026
+Giulio: NPC 2D ok; Lucayan da lontano ok; mappa "come la vedeva Colombo" (senza America) ok. Nuove reference in `reference/columbus/` (7-17).
+Fatto: luce del riflesso del sole corretta, sabbia chiara, palme nuove (tronco ad anelli, foglie larghe), cielo `tempesta`
+(nuvole fitte, lampo con fulmine una volta per periodo, luce `tempesta` in `styles/lights.json`), prova delle onde 3 s muta
+(`videos/columbus_prova_onde.json`). Tempo di render: circa 50 s di calcolo per 1 s di video (90 s = circa 75 minuti).

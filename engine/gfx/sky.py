@@ -36,13 +36,17 @@ SKIES = {
     "tramonto": [(0.00, "#202755"), (0.18, "#762c41"), (0.36, "#a34551"), (0.52, "#d0584c"), (0.65, "#e95631"),
                  (0.77, "#ee8049"), (0.87, "#eaa65a"), (0.95, "#f9d180"), (1.00, "#fceb7d")],
     "notte": [(0.00, "#120a0e"), (0.40, "#202755"), (0.78, "#254987"), (1.00, "#336ba3")],
+    # tempesta (14/12/2026, video Columbus): blu ardesia cupo, orizzonte grigio-azzurro; niente stelle
+    "tempesta": [(0.00, "#0e0e1a"), (0.30, "#1a2036"), (0.62, "#2a3450"), (0.86, "#3e4c6a"), (1.00, "#56647e")],
 }
+NIGHT = ("notte", "tempesta")
 # sole / luna: centro (x, y), raggio, colori [nucleo, bordo, alone]
 BODIES = {
     "alba": ((196, 448), 22, ["#fff6ec", "#fceb7d", "#f9d180"]),
     "giorno": ((62, 70), 13, ["#fff6ec", "#fff6ec", "#b8deef"]),
     "tramonto": ((92, 430), 30, ["#fceb7d", "#f4d13c", "#ee8049"]),
     "notte": ((206, 92), 12, ["#f4e1cd", "#d1c9cb", "#254987"]),
+    "tempesta": ((214, 300), 7, ["#e8ecf4", "#b8c0d0", "#3e4c6a"]),     # luna piccola, tra le nuvole basse
 }
 # nuvole: [luce, corpo, ombra, ombra fonda] per ora del giorno
 CLOUD_COLORS = {
@@ -50,6 +54,7 @@ CLOUD_COLORS = {
     "giorno": ["#fff6ec", "#f4e1cd", "#b8deef", "#7bbbdc"],
     "tramonto": ["#f9d180", "#ee8049", "#a34551", "#762c41"],
     "notte": ["#6a7fb4", "#336ba3", "#254987", "#202755"],
+    "tempesta": ["#6a7894", "#46526c", "#2c3450", "#1a2034"],
 }
 
 
@@ -95,7 +100,7 @@ def sky(name: str, t: float = 0.0, period: float = 8.0, w=W, h=H, soft=False) ->
     y, x = np.mgrid[0:h, 0:w]
     th = BAYER[y % 4, x % 4]
     d = np.hypot(x - cx, y - cy)
-    if name != "notte":
+    if name not in NIGHT:
         # alone: due anelli in dithering attorno al disco
         img[(d < r * 2.0) & ((1 - (d - r) / r) * 0.55 > th)] = hx(glow)
         img[(d < r * 1.35) & ((1 - (d - r) / (r * 0.35)) * 0.8 > th)] = hx(rim)
@@ -111,6 +116,8 @@ def sky(name: str, t: float = 0.0, period: float = 8.0, w=W, h=H, soft=False) ->
         img[np.hypot(x - cx + 2, y - cy + 2) <= r - 1] = hx(core)
         for ox, oy, rr in ((3, -2, 2.2), (-4, 3, 1.6), (4, 5, 1.2)):
             img[np.hypot(x - cx - ox, y - cy - oy) <= rr] = hx(rim)
+        if name != "notte":
+            return img
         # stelle: pixel sparsi, più fitte in alto, brillano in modo periodico; alcune a croce
         rnd = _hash(x, y, 11)
         dens = 0.012 * (1 - y / h) ** 1.5
@@ -154,7 +161,7 @@ def smooth_sky(name: str, t: float = 0.0, period: float = 8.0, w=W, h=H) -> np.n
     (cx, cy), r, (core, rim, glow) = BODIES[name]
     cx, cy, r = cx * w / W, cy * h / H, r * w / W
     d = np.hypot(x - cx, y - cy)
-    if name != "notte":                                   # alone del sole: luce morbida che si allarga e pulsa piano
+    if name not in NIGHT:                                 # alone del sole: luce morbida che si allarga e pulsa piano
         k = (1 + 0.06 * np.sin(ph)) * (2.2 if name == "giorno" else 4.5)
         a = np.exp(-((d / (r * k)) ** 2))[..., None] * (0.55 if name == "giorno" else 0.75)
         img = img * (1 - a) + hx(glow).astype(np.float32) * a
@@ -164,14 +171,62 @@ def smooth_sky(name: str, t: float = 0.0, period: float = 8.0, w=W, h=H) -> np.n
     else:                                                 # luna con alone freddo
         a = np.exp(-((d / (r * 3.0)) ** 2))[..., None] * 0.45
         img = img * (1 - a) + hx("#4994c6").astype(np.float32) * a
+    if name == "tempesta":
+        img = _storm(img, x, y, t, period, w, h)
     img = img + (BAYER[y.astype(int) % 4, x.astype(int) % 4] - 0.5)[..., None] * 3.0   # anti-gradini, invisibile
     img = np.clip(img, 0, 255).astype(np.uint8)
-    if name == "notte":                                   # luna, crateri e stelle come nel cielo originale
+    if name in NIGHT:                                     # luna, crateri e stelle come nel cielo originale
         st = sky(name, t, period, w, h, soft=True)
         m = (np.hypot(x - cx, y - cy) <= r) | np.isin(st.reshape(-1, 3).view([("", np.uint8)] * 3).ravel(),
             np.array([tuple(hx(c)) for c in ("#fff6ec", "#b8deef", "#7bbbdc")], dtype=[("", np.uint8)] * 3)).reshape(h, w)
         m &= (y < h * 0.95)
         img[m] = st[m]
+    return img
+
+
+def _vnoise(x, y, cell, seed):
+    """Rumore a valori morbido (deterministico) su una griglia di `cell` pixel."""
+    gx, gy = x / cell, y / cell
+    x0, y0 = np.floor(gx).astype(np.int64), np.floor(gy).astype(np.int64)
+    fx, fy = gx - x0, gy - y0
+    fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    a, b = _hash(x0, y0, seed), _hash(x0 + 1, y0, seed)
+    c, d = _hash(x0, y0 + 1, seed), _hash(x0 + 1, y0 + 1, seed)
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+
+
+def _storm(img, x, y, t, period, w, h):
+    """Tempesta: banchi di nuvole scure a strati (scorrono piano, periodici) e un lampo per periodo, con fulmine."""
+    sc = w / W
+    drift = 6 * sc * np.sin(2 * np.pi * t / period)                  # avanti e indietro: loop esatto
+    n = 0.55 * _vnoise(x + drift, y * 1.8, 46 * sc, 31) + 0.3 * _vnoise(x - drift * 1.5, y * 2.2, 20 * sc, 32) \
+        + 0.15 * _vnoise(x + drift * 2, y * 2.5, 9 * sc, 33)
+    v = y / (h - 1)
+    band = np.clip(1 - np.abs(v - 0.42) / 0.42, 0, 1) ** 0.7                     # più fitte a metà cielo
+    cover = np.clip((n - 0.42) / 0.18, 0, 1) * band
+    lit = np.clip((n - 0.62) / 0.15, 0, 1) * band                                  # bordi alti illuminati dalla luna
+    dark = np.array(hx("#141a2c"), np.float32); rim = np.array(hx("#56647e"), np.float32)
+    img = img * (1 - cover[..., None] * 0.85) + dark * cover[..., None] * 0.85
+    img = img * (1 - lit[..., None] * 0.35) + rim * lit[..., None] * 0.35
+    # lampo: un solo colpo per periodo, a 62% del giro, lungo 4 fotogrammi (2 accesi, 1 spento, 1 acceso)
+    ph = ((t / period) % 1.0) * period - 0.62 * period
+    on = (0 <= ph < 2 / 30) or (3 / 30 <= ph < 4 / 30)
+    if on:
+        img = img + np.clip(1.0 - cover, 0.25, 1.0)[..., None] * np.array([34, 38, 54], np.float32)
+        rng = np.random.default_rng(7)
+        px, py = 70 * sc, 150 * sc
+        pts = [(px, py)]
+        while py < h * 0.86:
+            py += rng.uniform(8, 16) * sc; px += rng.uniform(-9, 9) * sc; pts.append((px, py))
+        bolt = np.zeros((h, w), bool)
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            for k in np.linspace(0, 1, int(max(abs(bx - ax), abs(by - ay))) + 2):
+                xi, yi = int(round(ax + (bx - ax) * k)), int(round(ay + (by - ay) * k))
+                if 0 <= yi < h and 0 <= xi < w:
+                    bolt[yi, max(0, xi - int(sc)):xi + 1] = True
+        glow = np.zeros((h, w), bool)
+        glow[:, 1:] |= bolt[:, :-1]; glow[:, :-1] |= bolt[:, 1:]
+        img[glow & ~bolt] = hx("#9ab0e0"); img[bolt] = hx("#f4f8ff")
     return img
 
 
@@ -297,7 +352,7 @@ class Clouds:
 def base(name: str, t: float = 0.0, period: float = 8.0) -> np.ndarray:
     """Cielo dalla libreria (`assets/sky/<nome>.png`, texture fissa); la notte ridisegna solo lo scintillio."""
     f = ASSETS / f"{name}.png"
-    if name != "notte" and f.exists():
+    if name not in NIGHT and f.exists():
         from PIL import Image
         return np.asarray(Image.open(f).convert("RGB")).copy()
     return sky(name, t, period)
@@ -334,7 +389,8 @@ def resolve(cfg, spec: dict | None = None) -> dict:
         text = " ".join(str(spec.get(k, "")) for k in ("title", "caption", "prompt", "name"))
         name = pick(cfg.get("hour", spec.get("hour")), text)
     return {"name": name, "clouds": cfg.get("clouds", True), "seed": int(cfg.get("seed", 3)),
-            "speed": float(cfg.get("speed", 1.0)), "count": tuple(cfg.get("count", (4, 3, 2)))}
+            "speed": float(cfg.get("speed", 1.0)),
+            "count": tuple(cfg.get("count", (5, 5, 4) if name == "tempesta" else (4, 3, 2)))}
 
 
 class Backdrop:

@@ -115,5 +115,34 @@
   "fill": 0.6,
   "fill_col": "#8aa4e8",
   "shadow_soft": 0.8
+ },
+ "tempesta": {
+  "side": 1,
+  "elev": 30,
+  "sun": "#8aa0d0",
+  "sun_i": 0.8,
+  "hemi_sky": "#3a4866",
+  "hemi_ground": "#10121c",
+  "hemi_i": 1.0,
+  "fog": [
+   0.17,
+   0.2,
+   0.28
+  ],
+  "fog_near": 20,
+  "fog_far": 110,
+  "fog_max": 0.6,
+  "rim": [
+   0.6,
+   0.7,
+   0.85
+  ],
+  "lamps": 20,
+  "windows": 0.4,
+  "fountain": 18,
+  "front": 0.0,
+  "fill": 0.7,
+  "fill_col": "#7a8cb8",
+  "shadow_soft": 0.8
  }
 }

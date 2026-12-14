@@ -14,17 +14,20 @@ FLOTTA = [{"tipo": "nao", "x": 0, "z": 0, "ry": 0},
           {"tipo": "caravella", "x": -30, "z": -26, "ry": 0.05, "phase": 0.33},
           {"tipo": "caravella", "x": -48, "z": 14, "ry": -0.04, "phase": 0.66}]
 
+ISOLA = {"x": 0, "z": 0, "r": 36}
 SHOTS = {
     "mare": [
-        ("1 HOOK: ACQUA, ALBA", "alba", 0, {"cam": {"eye": [30, 1.5, 19], "target": [14, 0.1, 9], "mm": 26}}),
+        # hook: camera bassa sull'acqua, verso il sole (scia di luce), nave lontana a sinistra
+        ("1 HOOK: ACQUA, ALBA", "alba", 0, {"lightTweak": {"front": -0.8, "side": 0.25, "elev": 7},
+                                         "cam": {"eye": [40, 1.2, 60], "target": [30, 0.0, 30], "mm": 24}}),
         ("1 NAVE A PRUA, ALBA", "alba", 0, {"cam": {"eye": [24, 9, 15], "target": [4, 6, 0], "mm": 26}}),
         ("5 TRAVERSATA, GIORNO", "giorno", 0, {"cam": {"eye": [30, 46, 60], "target": [-18, 0, -2], "mm": 28}}),
-        ("6 TEMPESTA, NOTTE", "notte", 1, {"cam": {"eye": [-22, 5, 20], "target": [2, 6, 0], "mm": 26}}),
+        ("6 TEMPESTA", "tempesta", 1, {"cam": {"eye": [-22, 5, 20], "target": [2, 6, 0], "mm": 26}}),
     ],
     "isola": [
-        ("9 GUANAHANI, ALBA (TOTALE)", "alba", 0, {"ships": [], "island": {"x": 0, "z": 0, "r": 36},
+        ("9 GUANAHANI, ALBA (TOTALE)", "alba", 0, {"ships": [], "island": ISOLA, "lightTweak": {"elev": 26, "front": 0.8, "sun": "#ffdcb8", "sun_i": 4.4, "hemi_sky": "#c4c8ec", "hemi_i": 1.4},
                                                   "cam": {"eye": [66, 9, 50], "target": [14, 1, 10], "mm": 26}}),
-        ("9 RASOTERRA SULLA SPIAGGIA", "alba", 0, {"ships": [], "island": {"x": 0, "z": 0, "r": 36},
+        ("9 RASOTERRA SULLA SPIAGGIA", "alba", 0, {"ships": [], "island": ISOLA, "lightTweak": {"elev": 26, "front": 0.8, "sun": "#ffdcb8", "sun_i": 4.4, "hemi_sky": "#c4c8ec", "hemi_i": 1.4},
                                                   "cam": {"eye": [36, 1.6, 26], "target": [12, 3, 4], "mm": 24}}),
         ("8 LA COSTA DALLA NAVE, GIORNO", "giorno", 0, {"island": {"x": -10, "z": -120, "r": 36},
                                                   "ships": [{"tipo": "caravella", "x": 0, "z": 0, "ry": 1.2}],
@@ -34,6 +37,8 @@ SHOTS = {
 
 
 def still(label, sky, storm, extra, t=1.0):
+    if sky == "tempesta":
+        t = 4.97                                       # dentro il lampo (62% del periodo di 8 s)
     spec = {"name": "prova_columbus", "style": "v3", "sky": sky, "loop": False,
             "world3d": dict({"place": "oceano", "loop_period": 8, "ships": FLOTTA, "storm": storm}, **extra),
             "scenes": [{"name": "X", "duration": 2.0}]}
