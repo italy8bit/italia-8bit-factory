@@ -692,7 +692,7 @@ export async function create(spec, { W: SW, H: SH }) {
         // i palazzi del vicolo (dal kit: intonaco, bugnato, cornici, persiane, balconcini), tinte popolari
     const TB = [['intonaco_rosa', '#f0a080'], ['intonaco_giallo', '#fff0d0'], ['intonaco_ocra', '#ffd8a0'], ['tufo', '#f0d8b0'], ['intonaco_bianco', '#f8e4c8'], ['intonaco_ocra', '#f4b078']];
     const bugT = surf({ map: TX.bugnato('pietra', 0.55) });
-    putW(new THREE.BoxGeometry(60, 0.1, 110), surf({ map: TX.basoliSbieco() }), QX, -0.07, QZ - 25, 0.9);    // terra sotto tutto
+    putW(new THREE.BoxGeometry(60, 0.1, 110), surf({ map: TX.basoliSbieco() }), QX, -0.07, QZ - 25, 2.0);   // basoli grandi: meno rumore    // terra sotto tutto
     const dz0 = QZ - 0.2, dz1 = QZ - 2.6, DH = 3.0;                         // vano della porta del basso (z da dz1 a dz0)
     let slot = null;                                                         // il palazzo del basso prende il posto di uno della fila
     for (const sd of [-1, 1]) {
@@ -711,7 +711,7 @@ export async function create(spec, { W: SW, H: SH }) {
     // ---- IL BASSO (a sinistra, il primo palazzo): facciata con il vano della porta, stanza vera dietro
     const FX = QX - SW, BZc = slot.top, BW = slot.top - slot.bot, BH = slot.h, RD = 4.2;   // FX = filo della facciata; la stanza è un vano dentro il palazzo
     {
-      const muro = intonaco('intonaco_rosa', '#ffd8b4');
+      const muro = intonaco('intonaco_giallo', '#fff4dc');                 // chiaro: il basso è il protagonista e si legge anche in ombra
       putW(new THREE.BoxGeometry(10, BH - DH, BW), muro, FX - 5, DH + (BH - DH) / 2, BZc - BW / 2, 3);
       putW(new THREE.BoxGeometry(10, DH, BZc - dz0), muro, FX - 5, DH / 2, (BZc + dz0) / 2, 3);
       putW(new THREE.BoxGeometry(10, DH, dz1 - (BZc - BW)), muro, FX - 5, DH / 2, (dz1 + BZc - BW) / 2, 3);
@@ -726,22 +726,15 @@ export async function create(spec, { W: SW, H: SH }) {
       put(new THREE.BoxGeometry(10.4, 0.5, BW + 0.4), marmoV, FX - 5, BH + 0.1, BZc - BW / 2);
       // LA STANZA: pavimento di maioliche, pareti a calce con lo zoccolo dipinto, soffitto a travi
       const RX = FX - RD / 2, RZ = (dz0 + dz1) / 2, RW = 4.6;
-      const maioliche = ptex(32, (x, y) => { const u = x % 8, v = y % 8; if (u === 0 || v === 0) return ['bianco', 0.75];
-        const r = Math.abs(u - 4) + Math.abs(v - 4); return r < 2 ? ['pomodoro', 0.5] : r < 4 ? ['oro', 0.62] : ['maiolica', 0.5]; });
-      putW(new THREE.BoxGeometry(RD, 0.06, RW), maioliche, RX, 0.03, RZ, 1.0);
+      const maioliche = ptex(16, (x, y) => (((x >> 3) + (y >> 3)) % 2) ? ['bianco', 0.85] : ['maiolica', 0.62]);   // scacchi bianco-azzurri, calmi
+      putW(new THREE.BoxGeometry(RD, 0.06, RW), maioliche, RX, 0.03, RZ, 0.7);
       putW(new THREE.BoxGeometry(0.2, DH + 0.4, RW), tint('#f6ecdc', 0.2), FX - RD, DH / 2, RZ, 2);
       for (const e of [-1, 1]) putW(new THREE.BoxGeometry(RD, DH + 0.4, 0.2), tint('#f6ecdc', 0.2), RX, DH / 2, RZ + e * RW / 2, 2);
       for (const e of [-1, 1]) put(new THREE.BoxGeometry(RD, 1.0, 0.05), col('#7bbbdc'), RX, 0.5, RZ + e * (RW / 2 - 0.12), false);   // zoccolo azzurro
       put(new THREE.BoxGeometry(0.05, 1.0, RW), col('#7bbbdc'), FX - RD + 0.12, 0.5, RZ, false);
-      for (let i = 0; i < 4; i++) put(new THREE.BoxGeometry(RD, 0.16, 0.16), woodD, RX, DH - 0.1, RZ - 1.8 + i * 1.2, false);
-      put(new THREE.BoxGeometry(RD, 0.06, RW), wood, RX, DH + 0.02, RZ, false);
-      // letto in fondo a destra (testiera di ferro, coperta bianca, cuscino), credenza a sinistra con i piatti
-      const lz = RZ - 1.3;
-      put(new THREE.BoxGeometry(1.9, 0.45, 1.3), white, FX - RD + 1.05, 0.45, lz);
-      put(new THREE.BoxGeometry(1.95, 0.08, 1.35), col('#e8d8c0'), FX - RD + 1.05, 0.7, lz);
-      put(new THREE.BoxGeometry(0.4, 0.15, 1.0), col('#fff6ec'), FX - RD + 0.35, 0.8, lz);
-      for (let b = 0; b < 6; b++) put(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 5), iron, FX - RD + 0.12, 0.55, lz - 0.55 + b * 0.22, false);
-      put(new THREE.CylinderGeometry(0.03, 0.03, 1.3, 5), iron, FX - RD + 0.12, 1.1, lz, false).rotation.x = Math.PI / 2;
+      for (let i = 0; i < 3; i++) put(new THREE.BoxGeometry(RD, 0.16, 0.16), wood, RX, DH - 0.1, RZ - 1.5 + i * 1.5, false);
+      put(new THREE.BoxGeometry(RD, 0.06, RW), tint('#f6ecdc', 0.2), RX, DH + 0.02, RZ, false);   // soffitto a calce
+      // (letto tolto: non si leggeva) credenza con i piatti
       const cz = RZ + 1.5;
       put(new THREE.BoxGeometry(0.5, 0.9, 1.4), wood, FX - RD + 0.35, 0.45, cz);
       put(new THREE.BoxGeometry(0.25, 1.0, 1.4), woodL, FX - RD + 0.22, 1.5, cz);
@@ -756,15 +749,12 @@ export async function create(spec, { W: SW, H: SH }) {
       put(new THREE.CylinderGeometry(0.006, 0.006, 0.8, 4), iron, RX + 0.3, DH - 0.4, RZ, false);
       put(new THREE.SphereGeometry(0.07, 8, 6), glow('#fff0b0'), RX + 0.3, DH - 0.85, RZ, false);
       lampLight(RX + 0.3, DH - 0.9, RZ, 6, 5);
-      put(new THREE.BoxGeometry(0.6, 0.5, 0.05), woodL, FX - RD + 0.12, 2.0, RZ - 0.1, false).rotation.y = Math.PI / 2;      // quadretto (paesaggio)
-      put(new THREE.PlaneGeometry(0.5, 0.4), ptex(8, (x, y) => y < 4 ? ['azzurro', 0.6] : ['prato', 0.5]), FX - RD + 0.15, 2.0, RZ - 0.1, false).rotation.y = Math.PI / 2;
       // porta a due ante di legno spalancate (vetri in alto) e la tenda bianca mezza tirata
-      for (const [ez, ry] of [[dz0, 1.2], [dz1, Math.PI - 1.2]]) {               // ante aperte verso l'interno
+      for (const [ez, ry] of [[dz0, Math.PI / 2 - 0.05], [dz1, Math.PI / 2 + 0.05]]) {               // ante aperte verso l'interno
         const g = new THREE.Group(); g.position.set(FX - 0.3, 0, ez); g.rotation.y = ry; scene.add(g);
         const a = new THREE.Mesh(new THREE.BoxGeometry(0.06, DH - 0.1, 1.15), col('#3a6a4a')); a.position.set(0, (DH - 0.1) / 2, -0.58); a.castShadow = true; g.add(a);
-        const v = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.9, 0.8), col('#9ab8c8')); v.position.set(0, DH - 0.9, -0.58); g.add(v);
       }
-      { const t = put(new THREE.PlaneGeometry(0.55, DH - 0.5), col('#fff6ec', { side: THREE.DoubleSide }), FX - 0.4, (DH - 0.5) / 2 + 0.4, dz0 - 0.3, false); t.rotation.y = Math.PI / 2; }   // tenda raccolta di lato
+      // (tenda tolta: macchia bianca troppo forte)
       // ---- FUORI: la postazione della nonna. Tavolino, fornacella col carbone, padella d'olio, pizze fritte
       const px0 = FX + 0.9, pz0 = dz0 + 0.9;
       put(new THREE.BoxGeometry(0.9, 0.05, 0.7), woodL, px0, 0.78, pz0);
@@ -772,11 +762,11 @@ export async function create(spec, { W: SW, H: SH }) {
       // carta paglia sul tavolo con le pizze fritte a mezzaluna, gonfie e dorate
       put(new THREE.BoxGeometry(0.6, 0.01, 0.5), col('#c89a62'), px0, 0.81, pz0, false);
       const fritta = (x, y, z, ry, s = 1) => {
-        const g = new THREE.Mesh(new THREE.SphereGeometry(0.16 * s, 14, 8, 0, Math.PI), col('#d8924a')); g.scale.set(1, 0.32, 0.65);
+        const g = new THREE.Mesh(new THREE.SphereGeometry(0.16 * s, 14, 8, 0, Math.PI), col('#f0b050')); g.scale.set(1, 0.42, 0.65);
         g.position.set(x, y, z); g.rotation.y = ry; g.castShadow = true; scene.add(g);
-        const r = new THREE.Mesh(new THREE.TorusGeometry(0.16 * s, 0.02 * s, 4, 14, Math.PI), col('#c8803a')); r.scale.set(1, 0.65, 1);
+        const r = new THREE.Mesh(new THREE.TorusGeometry(0.16 * s, 0.02 * s, 4, 14, Math.PI), col('#c87a30')); r.scale.set(1, 0.65, 1);
         r.rotation.set(Math.PI / 2, 0, 0); const rg = new THREE.Group(); rg.add(r); rg.position.set(x, y, z); rg.rotation.y = ry; scene.add(rg);
-        for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.018 * s, 5, 4), col('#f6d08a')); b.position.set(x + (hash(i, 3, ry * 9) - 0.5) * 0.18 * s, y + 0.045 * s, z + (hash(i, 4, ry * 9) - 0.3) * 0.08 * s); scene.add(b); }
+        for (let i = 0; i < 2; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.02 * s, 5, 4), col('#ffe0a0')); b.position.set(x + (hash(i, 3, ry * 9) - 0.5) * 0.18 * s, y + 0.045 * s, z + (hash(i, 4, ry * 9) - 0.3) * 0.08 * s); scene.add(b); }
       };
       fritta(px0 - 0.12, 0.82, pz0 - 0.08, 0.3); fritta(px0 + 0.14, 0.82, pz0 + 0.1, 2.9); fritta(px0 - 0.02, 0.86, pz0 + 0.02, 1.4, 0.95);
       // fornacella di ghisa col carbone acceso e la padella grande con l'olio (una pizza dentro che frigge)
@@ -788,24 +778,11 @@ export async function create(spec, { W: SW, H: SH }) {
       flick.push({ g: new THREE.Group(), L: brace, base: 3 });
       put(new THREE.CylinderGeometry(0.3, 0.24, 0.1, 20, 1, true), col('#3a3438', { side: THREE.DoubleSide }), fx0, 0.72, fz0);
       put(new THREE.CylinderGeometry(0.24, 0.24, 0.01, 20), col('#3a3438'), fx0, 0.67, fz0);
-      put(new THREE.CylinderGeometry(0.28, 0.28, 0.01, 20), col('#8a5a22'), fx0, 0.745, fz0, false);                     // olio
+      put(new THREE.CylinderGeometry(0.28, 0.28, 0.01, 20), col('#4a2e14'), fx0, 0.745, fz0, false);                     // olio scuro: la pizza dorata si stacca
       put(new THREE.BoxGeometry(0.4, 0.03, 0.04), iron, fx0 + 0.48, 0.76, fz0, false);                                    // manico
-      fritta(fx0 + 0.02, 0.75, fz0, 0.8, 1.1);
-      for (let i = 0; i < 6; i++) put(new THREE.SphereGeometry(0.012, 4, 3), col('#fff0c0'), fx0 + (hash(i, 7, 85) - 0.5) * 0.4, 0.752, fz0 + (hash(i, 8, 85) - 0.5) * 0.4, false);   // bollicine
-      // schiumarola appoggiata, sedia impagliata, cesta coi panetti sotto il panno, bottiglia d'olio
-      put(new THREE.CylinderGeometry(0.07, 0.07, 0.01, 10), steel, px0 + 0.3, 0.82, pz0 - 0.2, false);
-      put(new THREE.BoxGeometry(0.02, 0.01, 0.35), steel, px0 + 0.3, 0.82, pz0 - 0.4, false);
-      const sx0 = px0 + 0.6, sz0 = pz0 + 0.3;
-      put(new THREE.BoxGeometry(0.42, 0.05, 0.42), ptex(8, (x, y) => ['farina', ((x + y) % 2) ? 0.35 : 0.2]), sx0, 0.45, sz0);
-      for (const [a, b] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) put(new THREE.BoxGeometry(0.04, 0.45, 0.04), woodD, sx0 + a, 0.22, sz0 + b);
-      for (const a of [-0.18, 0.18]) put(new THREE.BoxGeometry(0.04, 0.5, 0.04), woodD, sx0 + 0.18, 0.72, sz0 + a);
-      put(new THREE.BoxGeometry(0.04, 0.08, 0.4), woodD, sx0 + 0.18, 0.92, sz0);
-      put(new THREE.CylinderGeometry(0.3, 0.24, 0.25, 12), col('#b07a3a'), px0 - 0.1, 0.13, pz0 - 0.9);
-      for (let i = 0; i < 4; i++) put(new THREE.SphereGeometry(0.08, 8, 6), col('#f6e6c8'), px0 - 0.2 + (i % 2) * 0.18, 0.27, pz0 - 0.98 + (i >> 1) * 0.16, false);
-      { const pn = put(new THREE.PlaneGeometry(0.45, 0.35), col('#fff6ec', { side: THREE.DoubleSide }), px0 - 0.02, 0.33, pz0 - 0.82, false); pn.rotation.x = -1.2; }
-      put(new THREE.CylinderGeometry(0.03, 0.035, 0.24, 8), col('#9aa040', { transparent: true, opacity: 0.85 }), px0 + 0.35, 0.95, pz0 + 0.2, false);
+      fritta(fx0 + 0.02, 0.75, fz0, 0.8, 0.9);
       // vasi di gerani sul gradino e un'immaginetta votiva senza volto (solo cornice e lumino)
-      for (const [vz, c] of [[dz1 - 0.5, '#c62a24'], [dz1 - 0.9, '#e99a9d']]) {
+      for (const [vz, c] of [[dz1 - 0.6, '#c62a24']]) {
         put(new THREE.CylinderGeometry(0.13, 0.1, 0.22, 10), col('#c05828'), FX + 0.2, 0.11, vz);
         B.add(placed(new THREE.IcosahedronGeometry(0.16, 0), FX + 0.2, 0.32, vz), col('#4e9a34'));
         for (let i = 0; i < 3; i++) B.add(placed(new THREE.SphereGeometry(0.05, 5, 4), FX + 0.2 + (hash(i, 1, vz) - 0.5) * 0.2, 0.42, vz + (hash(i, 2, vz) - 0.5) * 0.2), col(c));
@@ -813,8 +790,8 @@ export async function create(spec, { W: SW, H: SH }) {
     }
     // panni stesi, bandierine tra i palazzi
     const clothB = ['#f6e8d2', '#c62a24', '#7bbbdc', '#fff6ec', '#f4d07c', '#e99a9d'].map(h => col(h, { side: THREE.DoubleSide }));
-    for (let r = 0; r < 6; r++) {
-      const z = QZ - 2 - r * 7.5, y = 6.2 + 2.6 * (r % 3);
+    for (let r = 0; r < 3; r++) {
+      const z = QZ - 4 - r * 11, y = 6.2 + 2.6 * (r % 3);
       put(new THREE.CylinderGeometry(0.01, 0.01, 2 * SW, 4), iron, QX, y, z, false).rotation.z = Math.PI / 2;
       for (let i = 0; i < 6; i++) { const w = 0.35 + 0.3 * hash(i, r, 86), h = 0.5 + 0.4 * hash(i, r, 87);
         put(new THREE.PlaneGeometry(w, h), clothB[(i + r) % 6], QX - SW + 0.4 + i * (2 * SW - 0.8) / 5, y - h / 2, z + 0.01 * i, false); }
