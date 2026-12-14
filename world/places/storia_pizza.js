@@ -191,9 +191,9 @@ export async function create(spec, { W: SW, H: SH }) {
     // sacco di farina accanto al banco (senza scritte)
     put(new THREE.CapsuleGeometry(0.24, 0.35, 3, 8), col('#ece4d2'), 4.68, 0.42, BZ - 0.1).scale.set(1, 1, 0.75);
     // mensole sul muro di fondo: barattoli di pomodoro senza etichetta, bottiglie d'olio, piatti
-    for (const yy of [1.85, 2.35]) put(new THREE.BoxGeometry(2.8, 0.05, 0.3), woodL, 3.1, yy, ZB + 0.2);
-    for (let k = 0; k < 7; k++) put(new THREE.CylinderGeometry(0.07, 0.07, 0.18, 10), k % 2 ? col('#cc3424') : steel, 2.0 + 0.36 * k, 1.97, ZB + 0.2);
-    for (let k = 0; k < 6; k++) put(new THREE.CylinderGeometry(0.04, 0.05, 0.3, 8), col(k % 3 ? '#6e6418' : '#3e6e64'), 2.1 + 0.42 * k, 2.53, ZB + 0.2);
+    for (const yy of [1.85, 2.35]) put(new THREE.BoxGeometry(1.5, 0.05, 0.3), woodL, 2.45, yy, ZB + 0.2);
+    for (let k = 0; k < 4; k++) put(new THREE.CylinderGeometry(0.07, 0.07, 0.18, 10), k % 2 ? col('#cc3424') : steel, 1.95 + 0.33 * k, 1.97, ZB + 0.2);
+    for (let k = 0; k < 4; k++) put(new THREE.CylinderGeometry(0.04, 0.05, 0.3, 8), col(k % 3 ? '#6e6418' : '#3e6e64'), 2.0 + 0.3 * k, 2.53, ZB + 0.2);
   }
 
   // ---- la sala: panca gialla lungo la parete sinistra, tavoli e sedie ocra, lampade a globo, palma
@@ -222,13 +222,21 @@ export async function create(spec, { W: SW, H: SH }) {
       gb.userData.practical = 'window'; gb.userData.dark = '#d8cec8'; gb.userData.bias = 1;
       lampLight(lx, RH - 1.35, lz, 22, 9);
     }
-    // palma in vaso nell'angolo di fondo a destra
-    const px = 4.45, pz = -3.4;
-    put(new THREE.CylinderGeometry(0.28, 0.22, 0.5, 10), col('#ae5835'), px, 0.25, pz);
-    for (let k = 0; k < 3; k++) put(new THREE.CylinderGeometry(0.02, 0.025, 1.1 + 0.3 * k, 5), col('#6e8c30'), px + 0.08 * (k - 1), 0.5 + (1.1 + 0.3 * k) / 2, pz + 0.05 * (k % 2), false);
-    for (let k = 0; k < 46; k++) {                                                   // chioma folta a ciuffi (come la reference)
-      const a = k * 2.4, r = 0.1 + 0.42 * hash(k, 2, 70), h = 0.95 + 1.1 * hash(k, 1, 70);
-      B.add(placed(new THREE.IcosahedronGeometry(0.1 + 0.06 * hash(k, 3, 70), 0), px + r * Math.cos(a), 0.5 + h, pz + r * Math.sin(a) * 0.7, { s: [1.6, 0.5, 0.9], ry: a, rz: 0.5 * Math.cos(a) }), k % 3 ? col('#4e9a34') : col('#2e7c30'));
+    // QUADRO nell'angolo (al posto della pianta, Giulio 14/12): il golfo col Vesuvio, cornice di legno, niente scritte
+    {
+      const qx = 4.0, qy = 2.2, qw = 1.2, qh = 0.9;
+      const view = pixelTexture(32, (x, y) => {
+        const v = 31 - y, m1 = 15 - Math.abs(x - 12) * 0.9, m2 = 16 - Math.abs(x - 20) * 0.85;   // il Vesuvio a due gobbe
+        if (v < 6) return ['mare', 0.45 + ((x + y) % 5 === 0 ? 0.25 : 0)];
+        if (v < 8) return ['ocra', 0.55 + 0.3 * hash(x, y, 81)];                                 // la città sulla riva
+        if (v < Math.max(m1, m2)) return ['roccia', 0.3 + 0.12 * (v / 16)];
+        if (Math.hypot(x - 26, y - 6) < 3) return ['limone', 0.75];                             // il sole
+        return ['azzurro', 0.45 + v / 60];
+      });
+      view.repeat.set(1, 1);
+      put(new THREE.PlaneGeometry(qw, qh), surf({ map: view }), qx, qy, ZB + 0.08, false);
+      for (const [dx, dy, w, h] of [[0, qh / 2 + 0.04, qw + 0.16, 0.08], [0, -qh / 2 - 0.04, qw + 0.16, 0.08], [qw / 2 + 0.04, 0, 0.08, qh], [-qw / 2 - 0.04, 0, 0.08, qh]])
+        put(new THREE.BoxGeometry(w, h, 0.05), woodL, qx + dx, qy + dy, ZB + 0.09);
     }
     // finestra sulla strada nella parete destra (fuori è sera: si accende col cielo)
     const win = put(new THREE.PlaneGeometry(1.6, 1.5), glow('#2c4a86'), RW / 2 - 0.07, 1.9, 1.6, false); win.rotation.y = -Math.PI / 2;
@@ -248,7 +256,7 @@ export async function create(spec, { W: SW, H: SH }) {
   }
   const anchors = { forno: new THREE.Vector3(-0.2, 1.3, -1.5), banco: new THREE.Vector3(2.5, 0.95, -1.7) };
   return {
-    scene, camera, anchors, interior: () => spec.inside !== false,
+    scene, camera, anchors, interior: () => !!spec.inside,
     post: { fogColor: [0.72, 0.6, 0.5], fogNear: 30, fogFar: 160, fogSteps: 4, fogMax: 0.3, sat: 1.1, ditherBias: 0.55 },
     update,
   };

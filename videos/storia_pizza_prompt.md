@@ -15,7 +15,7 @@ Scritto da Claude Code il 14/12/2026 con le scelte di Giulio (modello: Bibbia, s
 - Titolo di lavoro: The history of pizza (Spicchio vs Alex)
 - Formato: verticale 9:16, 60 s (30 battute a 120 BPM)
 - Lingua: inglese. Sottotitoli in inglese.
-- Alex: sì. Spicchio: sì.
+- Alex: sì (Giulio 14/12: "va bene Alex teniamolo"). Spicchio: sì.
 - IMPACT MODE: sì, 1 ("CANADA?!", scena 6).
 - Musica: chiptune in codice. Voci: Kokoro (Alex = `am_michael`, approvata; Spicchio = `af_nicole`, approvata).
 
@@ -99,3 +99,10 @@ a grandezza vera, i luoghi del racconto. Tra un luogo e l'altro la camera si tuf
 | 12-13 LOOP | 55-60 | Pizzeria (come la 1) | sera | - |
 
 La trattoria e la cucina di `interni.js` non servono più: la pizzeria napoletana fa da casa base (hook, UNESCO, loop).
+
+## 12. NOTE DI GIULIO PER IL MONDO (14/12/2026)
+- Dal mondo di Santa Lucia si prende il metodo (un mondo unico, luoghi veri), non le cose: tutto deve essere a tema
+  del video. Le **parole-effetto** (in Santa Lucia "POP!", "WOW!") qui diventano a tema pizza: [PROPOSTA] "HOT!",
+  "SLICE!", "CRUNCH!", "FRESH!", "SFORNATA" no (il video è in inglese).
+- Se un oggetto difficile non si capisce, **semplificare**: toglierlo e riempire con qualcosa di chiaro (es. la pianta
+  della pizzeria sostituita da un quadro col Vesuvio).
