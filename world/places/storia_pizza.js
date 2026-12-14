@@ -592,6 +592,55 @@ export async function create(spec, { W: SW, H: SH }) {
     // ================= lampioni a gas a tre bracci (accesi al tramonto) =================
     const lampGlow = glow('#ffd88a');
     for (const [lx, lz] of [[-12, -6], [12, -6], [-26, 6], [26, 6], [-8, 14], [8, 14]]) lampioneGas(K, PX + lx, PZ + lz, { glow: lampGlow, iron, lampLight });
+    // ================= la carrozza della regina, PARCHEGGIATA (senza cavalli: le stanghe a terra) =================
+    // battuta del parcheggiatore abusivo. Berlina chiusa laccata blu notte con filetti d'oro, ruote a raggi rosse.
+    {
+      const cx = PX + 16, cz = PZ + 4, g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = -0.5; scene.add(g);
+      const lacca = col('#1c2448'), oro = col('#e0b040'), rossoR = col('#a8281e'), vetro = col('#3a4a6a'), cuoio = col('#3a2018');
+      const add = (geo, m, x, y, z, o = {}) => { const me = new THREE.Mesh(placed(geo, x, y, z, o), m); me.castShadow = me.receiveShadow = true; g.add(me); return me; };
+      add(new THREE.BoxGeometry(1.5, 0.9, 2.0), lacca, 0, 1.25, 0);                                   // cassa bassa
+      add(new THREE.CylinderGeometry(0.75, 0.75, 1.5, 16, 1, false, Math.PI, Math.PI), lacca, 0, 0.82, 0, { rz: Math.PI / 2 });   // fondo curvo
+      add(new THREE.BoxGeometry(1.4, 1.0, 1.7), lacca, 0, 2.2, 0);                                    // abitacolo
+      add(new THREE.BoxGeometry(1.6, 0.14, 1.9), lacca, 0, 2.77, 0);                                  // tetto
+      add(new THREE.BoxGeometry(1.2, 0.1, 1.5), oro, 0, 2.88, 0);                                     // bordo dorato del tetto
+      for (const [x, z] of [[-0.6, -0.75], [0.6, -0.75], [-0.6, 0.75], [0.6, 0.75]]) add(new THREE.SphereGeometry(0.08, 8, 6), oro, x, 3.0, z);   // pomoli
+      for (const sd of [-1, 1]) {
+        add(new THREE.PlaneGeometry(0.9, 0.6), vetro, sd * 0.71, 2.3, 0.35, { ry: sd * Math.PI / 2 });          // finestrino
+        add(new THREE.PlaneGeometry(0.5, 0.6), vetro, sd * 0.71, 2.3, -0.45, { ry: sd * Math.PI / 2 });
+        add(new THREE.BoxGeometry(0.03, 0.05, 1.7), oro, sd * 0.72, 1.72, 0);                                    // filetti d'oro
+        add(new THREE.BoxGeometry(0.03, 0.05, 1.9), oro, sd * 0.76, 0.85, 0);
+        add(new THREE.BoxGeometry(0.03, 0.9, 0.05), oro, sd * 0.72, 2.2, -0.05);                                  // stipite della porta
+        add(new THREE.CylinderGeometry(0.05, 0.05, 0.25, 6), oro, sd * 0.78, 1.6, -0.05, { rz: Math.PI / 2 });  // maniglia
+        add(new THREE.BoxGeometry(0.4, 0.06, 0.25), cuoio, sd * 0.85, 0.55, -0.05);                               // predellino
+        // ruote a raggi: dietro grandi, davanti piccole
+        for (const [wz, R] of [[-0.75, 0.72], [0.95, 0.5]]) {
+          const wx = sd * 0.95;
+          add(new THREE.TorusGeometry(R, 0.05, 6, 24), iron, wx, R, wz, { ry: Math.PI / 2 });
+          add(new THREE.TorusGeometry(R - 0.06, 0.04, 6, 24), rossoR, wx, R, wz, { ry: Math.PI / 2 });
+          add(new THREE.CylinderGeometry(0.1, 0.1, 0.22, 10), oro, wx, R, wz, { rz: Math.PI / 2 });
+          for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; add(new THREE.BoxGeometry(0.03, R - 0.08, 0.03), rossoR, wx, R + Math.cos(a) * (R - 0.08) / 2, wz + Math.sin(a) * (R - 0.08) / 2, { rx: a }); }
+        }
+        add(new THREE.CylinderGeometry(0.035, 0.035, 2.4, 6), wood, sd * 0.4, 0.45, 2.3, { rx: Math.PI / 2 - 0.32 });   // stanghe appoggiate a terra
+        add(new THREE.BoxGeometry(0.16, 0.26, 0.16), oro, sd * 0.62, 2.1, 1.0);                                 // lanterne
+        add(new THREE.BoxGeometry(0.11, 0.18, 0.11), glow('#ffe0a0'), sd * 0.62, 2.1, 1.0);
+      }
+      add(new THREE.CylinderGeometry(0.06, 0.06, 1.9, 6), iron, 0, 0.75, -0.75, { rz: Math.PI / 2 });           // assi
+      add(new THREE.CylinderGeometry(0.06, 0.06, 1.9, 6), iron, 0, 0.5, 0.95, { rz: Math.PI / 2 });
+      add(new THREE.BoxGeometry(1.2, 0.5, 0.6), lacca, 0, 1.9, 1.25);                                  // cassetta del cocchiere
+      add(new THREE.BoxGeometry(1.2, 0.12, 0.6), cuoio, 0, 2.2, 1.25);
+      add(new THREE.BoxGeometry(0.9, 0.06, 0.35), cuoio, 0, 1.2, 1.55);                                // pedana
+      add(new THREE.CylinderGeometry(0.22, 0.22, 0.04, 16), oro, 0, 2.2, 1.06 - 0.02, { rx: Math.PI / 2 });   // stemma tondo (senza lettere)
+    }
+    // ================= la pizza "tricolore": tavolino con tovaglia e la margherita su un vassoio d'argento =================
+    {
+      const tx = PX + 12.6, tz = PZ + 8.2;
+      put(new THREE.CylinderGeometry(0.42, 0.42, 0.04, 20), white, tx, 0.78, tz);
+      put(new THREE.CylinderGeometry(0.44, 0.48, 0.3, 20, 1, true), col('#fff6ec', { side: THREE.DoubleSide }), tx, 0.64, tz, false);   // tovaglia che scende
+      put(new THREE.CylinderGeometry(0.05, 0.07, 0.75, 8), woodD, tx, 0.38, tz);
+      put(new THREE.CylinderGeometry(0.28, 0.28, 0.03, 6), woodD, tx, 0.015, tz);
+      put(new THREE.CylinderGeometry(0.27, 0.25, 0.02, 24), steel, tx, 0.81, tz);
+      pizza(tx, 0.82, tz, { r: 0.21, seed: 18 });
+    }
     // ================= i palazzi dietro il colonnato =================
     const TP = [['intonaco_giallo', '#fff4e0'], ['intonaco_rosa', '#e88a70'], ['intonaco_ocra', '#ffe0b0'], ['intonaco_bianco', '#f6e6cc'], ['intonaco_ocra', '#f0a070'], ['intonaco_giallo', '#ffffff']];
     const palazzo = (x, z, ry, w, h, i) => palazzoA(K, x, z, ry, w, h, { muro: intonaco(TP[i % TP.length][0], TP[i % TP.length][1]), bug: i % 2 ? bugR : bugG, seed: i });
