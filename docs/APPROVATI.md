@@ -49,6 +49,7 @@ Prima compilazione: 10/12/2026, ricostruita dalla storia dei commit e dalle sche
 | Piazzetta: tavolo del bar apparecchiato (solo con `spec.tavolo`; senza, la piazzetta approvata non cambia) | `world/places/piazzetta.js` | APPROVATO | 13/12/2026 |
 | Santa Lucia (Italia in miniatura) | `world/places/santa_lucia.js` | PROVA | 06/12/2026 |
 | Columbus: porto di Palos 1492, mappa del 1492 (`world/places/mappa_1492.js`, `assets/geo/mondo/`), croci sulle vele; fogli `output/columbus/01_prova_palos.png`, `01_prova_mappa.png` | PROVA | 14/12/2026 |
+| Columbus: 4 marinai 2D (mozzo, marinaio col berretto rosso, marinaio col fazzoletto, nostromo con barba grigia) da `npc_base` | `characters/npc_marinai.py`, `output/columbus/03_marinai.png` | PROVA | 14/12/2026 |
 | Columbus: oceano low poly (onde periodiche, riflesso del sole, tempesta), navi 1492 (nao e caravella), isola con palme, cielo "tempesta" (`engine/gfx/sky.py`, `styles/lights.json`), prova onde `output/columbus/columbus_prova_onde.mp4` | `world/places/oceano.js`, `world/lib/nave.js`, `tools/prova_columbus.py`, `output/columbus/01_prova_mare.png`, `01_prova_isola.png` | PROVA | 13/12/2026 |
 | Mappa Italia "dal satellite" in codice (rilievo SRTM/ETOPO, terra che segue i confini ISTAT, paesi vicini scuriti) + 20 regioni con confini crema | `tools/italia_mappa_sheet.py`, `assets/geo/italia/`, `output/made_in_italy/mappa_sheet.png` | APPROVATO (look e versione 3D `world/places/italia_mappa.js`) | 11/12/2026 |
 
