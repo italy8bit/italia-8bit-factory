@@ -100,16 +100,18 @@ BAFFI = {   # centro sotto il naso (unità testa), lunghezza dei due lati (vicin
 }
 
 
-def _baffo(F, x, y, k, s, L, sq):
-    """Un lato del baffo: parte spesso sotto il naso, si allarga e finisce con un ricciolo all'insù."""
-    pts = B.bez([(x, y), (x + s * 0.4 * L * k, y + 3.4 * k), (x + s * 0.85 * L * k, y + 2.2 * k), (x + s * L * k, y - 4.5 * k)], 12)
+def _baffo(F, x, y, k, s, L, sq, su=0.0):
+    """Un lato del baffo: parte spesso sotto il naso, si allarga e finisce con un ricciolo all'insù.
+    su (0-1) = baffi che si drizzano per lo shock (le punte salgono)."""
+    pts = B.bez([(x, y), (x + s * 0.4 * L * k, y + (3.4 - 2.4 * su) * k), (x + s * 0.85 * L * k, y + (2.2 - 5 * su) * k),
+                 (x + s * L * (1 - 0.12 * su) * k, y - (4.5 + 9 * su) * k)], 12)
     w = np.interp(np.linspace(0, 1, len(pts)), [0, 0.35, 1], [3.2, 3.6, 1.0]) * k * (0.65 + 0.35 * sq)
     m = B.tube(F, pts, w)[0]
-    m |= B.oval(F, x + s * L * k - s * 1.6 * k, y - 4.8 * k, 1.9 * k * sq, 1.9 * k)          # il ricciolo
+    m |= B.oval(F, x + s * L * (1 - 0.12 * su) * k - s * 1.6 * k, y - (4.8 + 9 * su) * k, 1.9 * k * sq, 1.9 * k)   # il ricciolo
     return m
 
 
-def baffi(F, c):
+def baffi(F, c, su=0.0):
     F.P.setdefault("baffo", BAFFO)
     x, y, k = A._head_xy(c)
     d = BAFFI[c.view]
@@ -121,7 +123,7 @@ def baffi(F, c):
             L, sq = d["L"][i], d["sq"][i]
             if c.view != "davanti":
                 s = -1 if i == 0 else 1
-            m |= _baffo(F, bx, by, k, s, L, sq)
+            m |= _baffo(F, bx, by, k, s, L, sq, su)
         m |= B.oval(F, bx, by, 4.5 * k, 2.8 * k)
         B.layer(F, m, [(None, "baffo")], blur=2.5 * k, fur=False)
 
@@ -185,8 +187,8 @@ def draw(F, x, g, k, view="davanti", posa=None, expr="sicuro", opzioni=None, spe
             if nome == PRIMA_CAPPELLO:
                 cappello(F, c)
             if nome == "naso" and baffi_:
-                baffi(F, c)
-            fn(c, F, e, o)
+                baffi(F, c, o.get("baffi_su", 0.0))
+            fn(c, F, e, {kk: v for kk, v in o.items() if kk != "baffi_su"})
             if nome == DOPO_GIACCA[view]:
                 giacca(F, c)
                 grembiule(F, c)

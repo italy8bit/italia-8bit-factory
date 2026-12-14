@@ -1091,7 +1091,7 @@ export async function create(spec, { W: SW, H: SH }) {
       for (const [x, h] of [[-0.6, 1.6], [0.2, 2.0], [0.9, 1.4]]) { sp(new THREE.CylinderGeometry(0.04, 0.04, h, 5), woodD, x, 0.5 + h / 2, 0);
         sp(new THREE.BoxGeometry(0.06, h * 0.45, h * 0.42), white, x + 0.06, 0.6 + h * 0.55, 0); }
       for (let k = 0; k < 6; k++) sp(new THREE.SphereGeometry(0.09, 8, 6), col('#e23a26'), 0.3 + 0.18 * (k % 3), 0.58, -0.15 + 0.25 * (k >> 1) * 0.6, false);   // i pomodori sul ponte
-      scene.userData.naveP = sg; }
+      scene.userData.naveP = sg; scene.userData.rottaP = R.map(([lo, la]) => MX(lo, la)); }
   }
 
   B.build(scene);
@@ -1108,6 +1108,11 @@ export async function create(spec, { W: SW, H: SH }) {
     if (scene.userData.luci29 && spec.luci29) { const { luci, itL } = scene.userData.luci29, { t0, dt } = spec.luci29;
       const n = Math.max(0, Math.min(luci.length, Math.floor((t - t0) / dt) + 1));
       luci.forEach((l, i) => { l.on.visible = i >= n; l.off.visible = i < n; }); itL.userData.base = 12 * (1 - n / luci.length); }
+    if (scene.userData.naveP && spec.nave) {     // la nave avanza sulla rotta: spec.nave = {t0, t1, u0, u1} (u = 0 America, 1 Napoli)
+      const { t0, t1, u0, u1 } = spec.nave, R = scene.userData.rottaP, a = Math.min(1, Math.max(0, (t - t0) / (t1 - t0)));
+      const u = (u0 + (u1 - u0) * a) * (R.length - 1), i = Math.min(R.length - 2, Math.floor(u)), f = u - i;
+      const [ax, az] = R[i], [bx, bz] = R[i + 1]; const sg = scene.userData.naveP;
+      sg.position.set(ax + (bx - ax) * f, 0.03 * Math.sin(w * 8 * tau), az + (bz - az) * f); sg.rotation.y = -Math.atan2(bz - az, bx - ax); sg.rotation.z = 0.05 * Math.sin(w * 8 * tau + 1); }
     (scene.userData.neon || []).forEach((b, i) => b.visible = (Math.floor(tau * 4) + i) % 3 !== 0);   // lampadine che si rincorrono (periodo 0,75 s)
     for (const b of gulls) { b.position.y = SEA + 0.08 * Math.sin(w * 2 * tau + b.userData.ph); b.rotation.z = 0.04 * Math.sin(w * 2 * tau + b.userData.ph * 2); }
   }
