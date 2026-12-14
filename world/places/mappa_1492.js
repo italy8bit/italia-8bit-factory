@@ -100,6 +100,18 @@ export async function create(spec, { W, H }) {
     }
   }
 
+  // versione NASA (Giulio, 14/12): al posto della carta disegnata, la Terra vera vista dal satellite (NASA Blue Marble,
+  // pubblico dominio, assets/geo/nasa/NOTE.md), ritagliata su lon -45..45, lat 10..70, nella stessa proiezione xy().
+  if (spec.nasa) {
+    scene.children.forEach(o => { if (o.isMesh) o.visible = false; });
+    const tex = await new THREE.TextureLoader().loadAsync('/assets/geo/nasa/europa_atlantico_8bit.png');
+    tex.colorSpace = THREE.NoColorSpace; tex.magFilter = THREE.LinearFilter;
+    const [x0, z0] = xy(-45, 70), [x1, z1] = xy(45, 10);
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshBasicMaterial({ map: tex }));
+    pl.rotation.x = -Math.PI / 2; pl.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); scene.add(pl);
+    const fondo = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), new THREE.MeshBasicMaterial({ color: new THREE.Color('#0b3a78') }));
+    fondo.rotation.x = -Math.PI / 2; fondo.position.y = -0.05; scene.add(fondo);
+  }
   // rotta tratteggiata (si disegna fino a spec.route, 0..1; o routeFrames per fotogramma)
   const dashMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#f4aa3c') });
   const path = new THREE.CatmullRomCurve3(ROUTE.map(([lo, la]) => { const [x, z] = xy(lo, la); return new THREE.Vector3(x, 0.12, z); }));
@@ -112,13 +124,16 @@ export async function create(spec, { W, H }) {
   }
   // segnaposto (spilli rossi) su Genova, Palos e l'arrivo
   const pinMat = surf({ color: new THREE.Color('#c4261f') }), pinTop = surf({ color: new THREE.Color('#fff6ec') });
-  const anchors = {};
+  const anchors = {}, pins = {};
   for (const [name, lo, la] of [['genova', 8.93, 44.41], ['palos', -6.9, 37.2], ['arrivo', -74.5, 24.1]]) {
     const [x, z] = xy(lo, la);
     const pin = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.6, 8), pinMat); pin.rotation.x = Math.PI; pin.position.set(x, 1.6, z); pin.castShadow = true; scene.add(pin);
     const top = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), pinMat); top.position.set(x, 2.5, z); top.castShadow = true; scene.add(top);
     const hl = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 4), pinTop); hl.position.set(x - 0.18, 2.72, z - 0.18); scene.add(hl);
     anchors[name] = new THREE.Vector3(x, 3.2, z);
+    const g = new THREE.Group(); g.position.set(x, 0, z); [pin, top, hl].forEach(m => { m.position.x -= x; m.position.z -= z; g.add(m); });
+    scene.add(g); pins[name] = g;
+    if (spec.nasa) g.scale.setScalar(0.45);                // sulla Terra vera gli spilli sono più piccoli
   }
   // tre navi piccole (scala da plastico) vicino a Palos
   const fleet = [['nao', 0, 0], ['caravella', -1.6, 1.2], ['caravella', -1.8, -1.3]].map(([tipo, dx, dz], i) => {
@@ -133,6 +148,11 @@ export async function create(spec, { W, H }) {
     seaTex.offset.set(((tau % P) + P) % P / P, 0);
     const r = spec.routeFrames ? spec.routeFrames[Math.min(spec.routeFrames.length - 1, Math.max(0, Math.round(t * 30)))] : (spec.route ?? 1);
     dashes.forEach((m, k) => { m.visible = k / ND < r; });
+    if (spec.pinFrames) for (const [name, g] of Object.entries(pins)) {   // lo spillo spunta con un piccolo rimbalzo
+      const f0 = spec.pinFrames[name], u = f0 == null ? -1 : (t * 30 - f0) / 8, b = spec.nasa ? 0.45 : 1;
+      g.visible = u >= 0;
+      g.scale.setScalar(b * (u >= 1 ? 1 : 1.25 * Math.sin(Math.min(1, Math.max(0, u)) * Math.PI * 0.62) / Math.sin(Math.PI * 0.62)));
+    }
     const fp = spec.fleetAt ?? Math.max(0.02, r * 0.97);              // le navi stanno sulla punta della rotta
     const p = path.getPointAt(Math.min(0.999, fp)), q = path.getPointAt(Math.min(1, fp + 0.01)), dir = Math.atan2(q.z - p.z, q.x - p.x);
     for (const { s, dx, dz, i } of fleet) {

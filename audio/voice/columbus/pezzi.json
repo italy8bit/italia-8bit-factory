@@ -1,312 +1,201 @@
 {
+ "durata": 56.0,
  "pezzi": [
   {
    "testo": "Imagine leaving everything behind…",
    "voce": "am_michael",
-   "inizio": 0.5,
-   "fine": 2.667,
-   "finestra": [
-    0.5,
-    3.4
-   ],
-   "sfora_s": 0.0
+   "scena": 1,
+   "inizio": 0.35,
+   "fine": 2.477
   },
   {
    "testo": "to sail into an *ocean* you barely understand.",
    "voce": "am_michael",
-   "inizio": 3.6,
-   "fine": 6.502,
-   "finestra": [
-    3.6,
-    6.8
-   ],
-   "sfora_s": 0.0
+   "scena": 1,
+   "inizio": 2.627,
+   "fine": 5.475
   },
   {
    "testo": "In *1492*, Christopher Columbus, born in *Genoa*,",
    "voce": "am_michael",
-   "inizio": 7.3,
-   "fine": 11.002,
-   "finestra": [
-    7.3,
-    10.6
-   ],
-   "sfora_s": 0.402
+   "scena": 2,
+   "inizio": 5.875,
+   "fine": 9.569
   },
   {
-   "testo": "set sail from Spain, hoping to reach *Asia* by sailing west.",
+   "testo": "set sail from *Spain*, hoping to reach *Asia* by sailing west.",
    "voce": "am_michael",
-   "inizio": 11.042,
-   "fine": 14.908,
-   "finestra": [
-    10.7,
-    14.8
-   ],
-   "sfora_s": 0.108
+   "scena": 2,
+   "inizio": 9.669,
+   "fine": 13.451
   },
   {
    "testo": "Three ships.",
    "voce": "am_michael",
-   "inizio": 15.3,
-   "fine": 16.133,
-   "finestra": [
-    15.3,
-    16.6
-   ],
-   "sfora_s": 0.0
+   "scena": 3,
+   "inizio": 13.801,
+   "fine": 14.624
   },
   {
    "testo": "The *Santa Maria*, the *Pinta* and the *Niña*.",
    "voce": "am_michael",
-   "inizio": 16.8,
-   "fine": 19.253,
-   "finestra": [
-    16.8,
-    19.8
-   ],
-   "sfora_s": 0.0
+   "scena": 3,
+   "inizio": 14.774,
+   "fine": 17.201
   },
   {
    "testo": "And a boss from Genoa.",
    "voce": "am_michael",
-   "inizio": 20.3,
-   "fine": 21.643,
-   "finestra": [
-    20.3,
-    22.1
-   ],
-   "sfora_s": 0.0
+   "scena": 3,
+   "inizio": 17.551,
+   "fine": 18.894
   },
   {
    "testo": "Capisci?",
    "voce": "am_michael",
-   "inizio": 22.4,
-   "fine": 23.152,
-   "finestra": [
-    22.4,
-    23.7
-   ],
-   "sfora_s": 0.0
+   "scena": 3,
+   "inizio": 19.144,
+   "fine": 19.896
   },
   {
    "testo": "The coast slowly disappeared.",
    "voce": "am_michael",
-   "inizio": 24.6,
-   "fine": 26.19,
-   "finestra": [
-    24.6,
-    27.2
-   ],
-   "sfora_s": 0.0
+   "scena": 4,
+   "inizio": 20.296,
+   "fine": 21.887
   },
   {
    "testo": "Ahead of them was the *Atlantic*.",
    "voce": "am_michael",
-   "inizio": 27.6,
-   "fine": 29.286,
-   "finestra": [
-    27.6,
-    30.8
-   ],
-   "sfora_s": 0.0
+   "scena": 4,
+   "inizio": 22.087,
+   "fine": 23.722
   },
   {
    "testo": "Relax, gentlemen.",
    "voce": "am_michael",
-   "inizio": 36.4,
-   "fine": 37.583,
-   "finestra": [
-    36.4,
-    38.2
-   ],
-   "sfora_s": 0.0
+   "scena": 5,
+   "inizio": 24.122,
+   "fine": 25.294
   },
   {
    "testo": "I know *exactly* where we're going.",
    "voce": "am_michael",
-   "inizio": 38.4,
-   "fine": 40.02,
-   "finestra": [
-    38.4,
-    41.2
-   ],
-   "sfora_s": 0.0
+   "scena": 5,
+   "inizio": 25.444,
+   "fine": 27.063
   },
   {
    "testo": "…Mostly.",
    "voce": "am_michael",
-   "inizio": 42.0,
-   "fine": 42.691,
-   "finestra": [
-    42.0,
-    43.6
-   ],
-   "sfora_s": 0.0
+   "scena": 5,
+   "inizio": 27.663,
+   "fine": 28.353
   },
   {
    "testo": "SAILOR: Admiral… how much longer?",
    "voce": "am_onyx",
-   "inizio": 46.4,
-   "fine": 47.854,
-   "finestra": [
-    46.4,
-    49.2
-   ],
-   "sfora_s": 0.0
+   "scena": 6,
+   "inizio": 28.753,
+   "fine": 30.381
   },
   {
    "testo": "Not much.",
    "voce": "am_michael",
-   "inizio": 49.7,
-   "fine": 50.508,
-   "finestra": [
-    49.7,
-    50.8
-   ],
-   "sfora_s": 0.0
+   "scena": 6,
+   "inizio": 30.631,
+   "fine": 31.407
   },
   {
    "testo": "I hope.",
    "voce": "am_michael",
-   "inizio": 51.6,
-   "fine": 52.306,
-   "finestra": [
-    51.6,
-    52.7
-   ],
-   "sfora_s": 0.0
+   "scena": 6,
+   "inizio": 31.957,
+   "fine": 32.623
   },
   {
    "testo": "Then, after weeks at sea…",
    "voce": "am_michael",
-   "inizio": 56.4,
-   "fine": 57.899,
-   "finestra": [
-    56.4,
-    59.3
-   ],
-   "sfora_s": 0.0
+   "scena": 7,
+   "inizio": 33.923,
+   "fine": 35.399
   },
   {
    "testo": "something *changed*.",
    "voce": "am_michael",
-   "inizio": 59.8,
-   "fine": 60.845,
-   "finestra": [
-    59.8,
-    61.8
-   ],
-   "sfora_s": 0.0
+   "scena": 7,
+   "inizio": 35.649,
+   "fine": 36.674
   },
   {
    "testo": "SAILOR: *LAND!* LAND AHEAD!",
    "voce": "am_fenrir",
-   "inizio": 64.4,
-   "fine": 65.268,
-   "finestra": [
-    64.4,
-    66.4
-   ],
-   "sfora_s": 0.0
+   "scena": 8,
+   "inizio": 37.074,
+   "fine": 37.928
   },
   {
    "testo": "Well…",
    "voce": "am_michael",
-   "inizio": 68.0,
-   "fine": 68.506,
-   "finestra": [
-    68.0,
-    69.0
-   ],
-   "sfora_s": 0.0
+   "scena": 8,
+   "inizio": 39.028,
+   "fine": 39.533
   },
   {
    "testo": "I told you.",
    "voce": "am_michael",
-   "inizio": 69.3,
-   "fine": 70.14,
-   "finestra": [
-    69.3,
-    70.6
-   ],
-   "sfora_s": 0.0
+   "scena": 8,
+   "inizio": 39.683,
+   "fine": 40.484
   },
   {
    "testo": "On October 12, 1492,",
    "voce": "am_michael",
-   "inizio": 74.4,
-   "fine": 76.72,
-   "finestra": [
-    74.4,
-    76.7
-   ],
-   "sfora_s": 0.02
+   "scena": 9,
+   "inizio": 40.884,
+   "fine": 43.18
   },
   {
    "testo": "they reached *Guanahani*,",
    "voce": "am_michael",
-   "inizio": 76.8,
-   "fine": 78.059,
-   "finestra": [
-    76.8,
-    78.6
-   ],
-   "sfora_s": 0.0
+   "scena": 9,
+   "inizio": 43.28,
+   "fine": 44.537
   },
   {
    "testo": "home of the *Lucayan* people.",
    "voce": "am_michael",
-   "inizio": 78.7,
-   "fine": 80.404,
-   "finestra": [
-    78.7,
-    80.4
-   ],
-   "sfora_s": 0.004
+   "scena": 9,
+   "inizio": 44.637,
+   "fine": 46.277
   },
   {
    "testo": "Columbus renamed it San Salvador.",
    "voce": "am_michael",
-   "inizio": 80.5,
-   "fine": 82.558,
-   "finestra": [
-    80.5,
-    83.0
-   ],
-   "sfora_s": 0.0
+   "scena": 9,
+   "inizio": 46.477,
+   "fine": 48.509
   },
   {
    "testo": "One voyage would change the course of history.",
    "voce": "am_michael",
-   "inizio": 83.2,
-   "fine": 85.543,
-   "finestra": [
-    83.2,
-    85.8
-   ],
-   "sfora_s": 0.0
+   "scena": 10,
+   "inizio": 48.909,
+   "fine": 51.239
   },
   {
    "testo": "But this was only the *beginning*.",
    "voce": "am_michael",
-   "inizio": 85.9,
-   "fine": 87.488,
-   "finestra": [
-    85.9,
-    87.8
-   ],
-   "sfora_s": 0.0
+   "scena": 10,
+   "inizio": 51.439,
+   "fine": 52.988
   },
   {
    "testo": "Capisci?",
    "voce": "am_michael",
-   "inizio": 87.9,
-   "fine": 88.652,
-   "finestra": [
-    87.9,
-    89.0
-   ],
-   "sfora_s": 0.0
+   "scena": 10,
+   "inizio": 53.288,
+   "fine": 54.04
   }
  ]
 }

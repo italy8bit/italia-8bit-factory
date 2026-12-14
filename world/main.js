@@ -89,7 +89,18 @@ window.renderFrame = (tt) => {
     const u = pipe.post.uniforms[k];
     if (u) { if (Array.isArray(v)) u.value.set(...v); else u.value = v; }
   }
-  if (window.__spec && window.__spec.raw) renderer.render(place.scene, place.camera);   // colori della texture così come sono
+  if (window.__spec && window.__spec.depthPass) {        // profondità per Alex 2.5D: distanza dalla camera in R,G (16 bit, 0..300 m)
+    if (!window.__depthMat) window.__depthMat = new THREE.ShaderMaterial({ side: THREE.DoubleSide,
+      vertexShader: 'varying float vz; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vz = -mv.z; gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'varying float vz; void main(){ float v = floor(clamp(vz / 300.0, 0.0, 1.0) * 65535.0); float hi = floor(v / 256.0); gl_FragColor = vec4(hi / 255.0, (v - hi * 256.0) / 255.0, 0.0, 1.0); }' });
+    const sc = place.scene, bg = sc.background, fog = sc.fog, hidden = [];
+    sc.traverse(o => { if ((o.isPoints || o.isSprite || o.isLine) && o.visible) { o.visible = false; hidden.push(o); } });
+    sc.background = null; sc.fog = null; sc.overrideMaterial = window.__depthMat;
+    renderer.setRenderTarget(null); renderer.setClearColor(0xffffff, 1); renderer.clear();
+    renderer.render(sc, place.camera);
+    sc.overrideMaterial = null; sc.background = bg; sc.fog = fog; hidden.forEach(o => { o.visible = true; });
+  }
+  else if (window.__spec && window.__spec.raw) renderer.render(place.scene, place.camera);   // colori della texture così come sono
   else pipe.render(place.scene, place.camera);
   const gl = renderer.getContext();
   const buf = new Uint8Array(W * H * 4);

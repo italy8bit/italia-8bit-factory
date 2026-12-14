@@ -166,9 +166,12 @@ export async function create(spec, { W, H }) {
   if (spec.porto) porto(scene, surf, spec.porto);
 
   // ---------------------------------------------------------------- navi
+  // le navi stanno più alte del mare quanto basta perché le onde non entrino mai sul ponte (Giulio, 14/12).
+  // Stessa formula in tools/proof_columbus.py (piedi di Alex).
+  const LIFT = spec.shipLift ?? (0.25 + 0.8 * WAVES.reduce((q, v) => q + v.a, 0));
   const ships = (spec.ships ?? [{ tipo: 'nao', x: 0, z: 0, ry: 0 }]).map((d, i) => {
     const s = ship(surf, { tipo: d.tipo || 'nao', seed: i + 1 });
-    s.group.position.set(d.x || 0, 0, d.z || 0); s.group.rotation.y = d.ry || 0;
+    s.group.position.set(d.x || 0, LIFT, d.z || 0); s.group.rotation.y = d.ry || 0;
     scene.add(s.group); return { s, d };
   });
 

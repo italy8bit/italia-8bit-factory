@@ -1,4 +1,4 @@
-"""PROOF di "Columbus" (90 s, verticale, inglese): tutto il video fotogramma per fotogramma, come sarà nel render finale.
+"""PROOF di "Columbus" (verticale, inglese, durata dalla voce: circa 56 s): tutto il video fotogramma per fotogramma, come sarà nel render finale.
 Muto di musica (decisione di Giulio): c'è solo la voce (Alex am_michael, marinai am_onyx e am_fenrir).
 
     python3 -m tools.proof_columbus tutto          # palette, 4 pezzi in parallelo, audio, montaggio, foglio, QA
@@ -30,27 +30,39 @@ from characters import lupo_mani as M
 from characters import npc_base as NB
 from characters import npc_marinai as MA
 from characters.base import lupo_base_v2 as B
+from engine.gfx import arcade_font as AF
 from engine.world_video import anim_time, finish_frame, median56, noglow_mask, put_sky, sky_backdrop, style_glow, world_spec
 from tools.prova_columbus import FLOTTA, ISOLA, LT_ISOLA
 from tools.storyboard_columbus import grafica
 from tools.storyboard_who_is_alex import ALTEZZA_M, NPC_M, PX_K1, proietta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-W, H, FPS, DUR = 360, 640, 30, 90.0
-N = int(DUR * FPS)
-P = 9.0                                            # periodo delle animazioni d'ambiente: 90 / 9 = 10 giri esatti
+W, H, FPS = 360, 640, 30
 OUT = os.path.join(ROOT, "output", "columbus")
 TMP = os.path.join(OUT, "_proof")
 VOCE = os.path.join(ROOT, "audio", "voice", "columbus", "voce.wav")
-PEZZI = json.load(open(os.path.join(ROOT, "audio", "voice", "columbus", "pezzi.json")))["pezzi"]
+_VOX = json.load(open(os.path.join(ROOT, "audio", "voice", "columbus", "pezzi.json")))
+PEZZI = _VOX["pezzi"]
+DUR = float(_VOX["durata"])                        # montaggio dinamico: la durata nasce dalla voce (Giulio, 14/12)
+N = int(round(DUR * FPS))
+P = DUR / max(1, round(DUR / 9))                   # periodo d'ambiente: giri interi nella durata (loop esatto)
 PAL = B.palette("notte", eyes="verde")
 
-PONTE = (1.3, 0.61, -0.4)
+PONTE = (1.3, 0.61, -0.4)                          # sul ponte della nao (coordinate della nave, senza sollevamento)
 SPIAGGIA = (35.2, 0.05, 9.0)
 ISOLA_V = dict(ISOLA, villaggio={"a": 0.6})
 LT_HOOK = {"front": -0.5, "side": 0.3, "elev": 9}
-HOOK = {"eye": [40, 1.2, 60], "target": [30, 0.0, 30], "mm": 24}     # primo e ultimo fotogramma: acqua all'alba
-HOOK_ALTO = {"eye": [44, 16, 72], "target": [30, 0.0, 30], "mm": 24}
+GEN, PALOS = (7.31, -9.41), (-5.65, -2.2)          # Genova e Palos sulla mappa (xy() di mappa_1492.js)
+
+
+def pz(sc, k=0):
+    """(inizio, fine) del k-esimo pezzo di voce della scena sc."""
+    p = [x for x in PEZZI if x["scena"] == sc][k]
+    return p["inizio"], p["fine"]
+
+
+def T0(sc):
+    return 0.0 if sc == 1 else round(pz(sc)[0] - 0.3, 3)
 
 
 def C(eye, target, mm):
@@ -65,9 +77,16 @@ def orbita(c, gradi, centro):
              c["target"], c["mm"])
 
 
-CU1 = C((5.2, 1.6, -4.4), (1.3, 1.7, -0.4), 32)
-CU5 = C((5.6, 2.0, 2.4), (1.3, 1.75, -0.4), 36)
-CU6 = C((6.0, 2.2, 4.0), (1.3, 1.6, -0.4), 30)
+def lift(s):
+    """Quanto la nave sta sopra il mare (stessa formula di world/places/oceano.js)."""
+    w = s["w"]
+    return 0.25 + 0.8 * 0.775 * (1 + 2.2 * s.get("storm", 0)) * w.get("calm", 1)
+
+
+HOOK = C((2.5, 11.0, 11.0), (1.3, 1.6, -0.4), 22)  # primo e ultimo fotogramma: dall'alto sulla nave (foglio montaggio dinamico)
+MEDIO1 = C((5.4, 3.0, 1.4), (1.3, 1.9, -0.4), 30)
+CU5 = C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 34)
+CU6 = C((6.0, 2.5, 4.0), (1.3, 1.8, -0.4), 30)
 CU10 = C((30.5, 2.8, 8.2), (35.2, 1.55, 9.0), 34)
 
 # Braccia (vista davanti: sinistra e destra dello schermo)
@@ -76,64 +95,83 @@ STOP = M.Arm(-25, -50, "palmo", front=True)
 TA_DA = M.Arm(28, -20, "aperta", wrist=-40)
 TA_DA_SU = M.Arm(-15, -30, "aperta", wrist=-30)
 
-# Ogni scena: tempi, cielo, luce di Alex, mondo, chiavi della camera (t, camera, curva), Alex, NPC, didascalia.
-# curva del tratto che ARRIVA alla chiave: "io" morbida, "out" parte veloce, "in" arriva veloce.
+# Ogni scena: tempi (dalla voce), cielo, luce di Alex, mondo, camera (t, camera, curva del tratto che ARRIVA alla
+# chiave: "io" morbida, "out" parte veloce, "in" arriva veloce), Alex, NPC, didascalia. nave=True: camera e piedi
+# salgono con la nave. Regola: niente tempi morti, una mossa di camera nuova ogni 1-2 s.
+a2, b2 = pz(2, 0), pz(2, 1)
+a3 = [pz(3, k) for k in range(4)]
+a8 = [pz(8, k) for k in range(3)]
 SCENE = [
-    dict(n=1, a=0, b=7, sky="alba", luce="alba_mare", w={"lightTweak": LT_HOOK},
-         cam=[(0, HOOK, "io"), (1.5, C((13, 4.5, -14), (1.3, 2.0, -0.4), 28), "out"), (2.0, CU1, "io"),
-              (7.0, orbita(CU1, 20, PONTE), "io")],
-         alex=dict(p="ponte", vis=[(1.4, 7)], vista=[(0, "34")], expr=[(0, "sicuro"), (5.0, "capisci")])),
-    dict(n=2, a=7, b=15, sky="giorno", luce=None, w={"place": "mappa_1492"}, route=(8.5, 14.5),
-         cam=[(7, C((0, 60, 10), (0, 0, -4), 30), "io"), (15, C((-2, 26, 9), (-3, 0, -3), 30), "io")],
-         cap=("1492 · WESTWARD EXPEDITION", 7.4, 14.6)),
-    dict(n=3, a=15, b=24, sky="giorno", luce="giorno", w={"calm": 0.35, "porto": {"z": 14}, "ships": FLOTTA[:1]},
-         cam=[(15, C((-10, 40, -40), (0, 2, 10), 26), "io"), (18.5, C((9.5, 3.6, -9), (1.0, 1.6, 0.5), 28), "io"),
-              (24, C((4.0, 3.2, -10.5), (0.6, 1.6, 0.5), 28), "io")],
-         alex=dict(p="ponte", vis=[(17.2, 24)], vista=[(0, "34")], expr=[(0, "sorriso vero"), (20.2, "sicuro"), (22.3, "capisci")]),
-         npc=[("nostromo", (-2.2, 0.61, 1.4), [(15, 24)]), ("mozzo", (-0.6, 0.61, 1.9), [(15, 24)])],
-         cap=("PALOS, SPAIN", 15.4, 19.6)),
-    dict(n=4, a=24, b=34, sky="giorno", luce="giorno", w={"porto": {"z": 150}, "ships": FLOTTA[:1]},
-         cam=[(24, C((1.6, 2.5, -6.0), (1.3, 1.7, 8.0), 28), "io"), (30, C((-1.4, 2.6, -5.4), (5.5, 1.5, 8.0), 28), "io"),
-              (34, C((-2.5, 9, -9.5), (1.3, 0.6, 6), 26), "io")],
-         alex=dict(p="ponte", vis=[(24, 34)], vista=[(0, "dietro")], expr=[(0, "sicuro")])),
-    dict(n=5, a=34, b=45, sky="giorno", luce="giorno", w={},
-         cam=[(34, C((30, 46, 60), (-18, 0, -2), 28), "io"), (36.2, C((14, 6, 10), (1.3, 1.6, -0.4), 30), "io"),
-              (37.0, CU5, "io"), (45, dict(CU5, mm=40), "io")],
-         alex=dict(p="ponte", vis=[(35.6, 45)], vista=[(0, "davanti")], expr=[(0, "sicuro"), (41.4, "capisci")],
-                   arms=[(34, FIANCO, FIANCO), (36.4, STOP, FIANCO), (38.4, FIANCO, FIANCO), (41.9, FIANCO, TA_DA), (43.8, FIANCO, FIANCO)])),
-    dict(n=6, a=45, b=55, sky="tempesta", storm=1, luce="tempesta", w={"calm": 0.6},
-         cam=[(45, C((8.5, 3.0, 6.5), (1.3, 1.6, -0.4), 28), "io"), (55, C((5.4, 2.0, 3.2), (1.3, 1.65, -0.4), 32), "io")],
-         alex=dict(p="ponte", vis=[(45, 55)], vista=[(0, "davanti")],
-                   expr=[(0, "preoccupato"), (49.6, "sicuro"), (51.2, "capisci"), (53.2, "preoccupato")]),
-         npc=[("marinaio", (-1.5, 0.61, -0.2), [(45, 55)]), ("marinaio2", (-0.6, 0.61, -3.4), [(45, 55)])]),
-    dict(n=7, a=55, b=64, sky="giorno", luce="giorno",
+    dict(n=1, a=0, b=T0(2), sky="alba", luce="alba_mare", w={"lightTweak": LT_HOOK}, nave=True,
+         cam=[(0, HOOK, "io"), (0.5, MEDIO1, "io"), (pz(1, 1)[0], dict(MEDIO1, mm=33), "io"),
+              (pz(1, 1)[0] + 0.7, orbita(dict(MEDIO1, mm=36), 16, PONTE), "io"), (T0(2), orbita(dict(MEDIO1, mm=38), 20, PONTE), "io")],
+         alex=dict(p="ponte", vis=[(0.3, 99)], vista=[(0, "34")], expr=[(0, "sicuro"), (pz(1, 1)[0] + 0.8, "capisci")])),
+    dict(n=2, a=T0(2), b=T0(3), sky="giorno", luce=None, w={"place": "mappa_1492", "nasa": True},
+         cam=[(T0(2), C((0, 72, 14), (0, 0, -6), 30), "io"), (T0(2) + 0.6, C((1, 60, 10), (1, 0, -6), 30), "io"),
+              (a2[1] - 1.0, C((GEN[0], 15, GEN[1] + 4.2), (GEN[0], 0, GEN[1]), 30), "io"),
+              (b2[0] + 0.2, C((GEN[0] - 0.4, 13, GEN[1] + 3.8), (GEN[0], 0, GEN[1]), 30), "io"),
+              (b2[0] + 1.1, C((PALOS[0], 14, PALOS[1] + 4.0), (PALOS[0], 0, PALOS[1]), 30), "io"),
+              (b2[0] + 2.0, C((PALOS[0] - 1, 15, PALOS[1] + 4.2), (PALOS[0] - 1, 0, PALOS[1]), 30), "io"),
+              (T0(3), C((-17, 34, 8), (-19, 0, -2), 30), "io")],
+         pins={"genova": a2[1] - 1.0, "palos": b2[0] + 1.1}, route=(b2[0] + 1.4, T0(3)),
+         etichette=[("GENOA", (GEN[0], 1.4, GEN[1]), a2[1] - 0.9), ("PALOS", (PALOS[0], 1.4, PALOS[1]), b2[0] + 1.2)],
+         cap=("1492 · WESTWARD EXPEDITION", T0(2) + 0.1, a2[1] - 1.0)),
+    dict(n=3, a=T0(3), b=T0(4), sky="giorno", luce="giorno", w={"calm": 0.35, "porto": {"z": 14}, "ships": FLOTTA[:1]}, nave=True,
+         cam=[(T0(3), C((-10, 30, -30), (0, 2, 8), 26), "io"), (T0(3) + 0.9, C((9.0, 3.6, -8), (1.0, 1.7, 0.3), 28), "out"),
+              (a3[1][0] + 0.6, C((8.0, 3.3, -9.6), (0.6, 1.7, 0.3), 28), "io"),
+              (a3[2][0], C((7.6, 3.2, -7.0), (1.0, 1.7, 0.3), 29), "io"), (a3[2][0] + 0.45, C((5.0, 2.4, -3.8), (1.3, 1.9, -0.4), 32), "io"),
+              (T0(4), C((4.6, 2.4, -3.4), (1.3, 1.9, -0.4), 34), "io")],
+         alex=dict(p="ponte", vis=[(T0(3) + 0.5, 99)], vista=[(0, "34")],
+                   expr=[(0, "sorriso vero"), (a3[2][0], "sicuro"), (a3[3][0] - 0.1, "capisci")]),
+         npc=[("nostromo", (-2.2, 0.61, 1.4)), ("mozzo", (-0.6, 0.61, 1.9))],
+         cap=("PALOS, SPAIN", T0(3) + 0.1, a3[1][1])),
+    dict(n=4, a=T0(4), b=T0(5), sky="giorno", luce="giorno", w={"porto": {"z": 150}, "ships": FLOTTA[:1]}, nave=True,
+         cam=[(T0(4), C((1.6, 2.6, -5.6), (1.3, 1.8, 8.0), 28), "io"), (pz(4, 1)[0] - 0.2, C((-1.2, 2.8, -5.4), (4.5, 1.6, 8.0), 28), "io"),
+              (T0(5), C((-2.5, 9, -9.5), (1.3, 0.6, 6), 26), "io")],
+         alex=dict(p="ponte", vis=[(0, 99)], vista=[(0, "dietro")], expr=[(0, "sicuro")])),
+    dict(n=5, a=T0(5), b=T0(6), sky="giorno", luce="giorno", w={}, nave=True,
+         cam=[(T0(5), C((30, 40, 52), (-10, 0, -2), 28), "io"), (T0(5) + 0.9, C((14, 6, 10), (1.3, 1.7, -0.4), 30), "in"),
+              (T0(5) + 1.3, CU5, "out"), (pz(5, 2)[0] - 0.1, dict(CU5, mm=36), "io"), (pz(5, 2)[0] + 0.2, dict(CU5, mm=46), "out"),
+              (T0(6), dict(CU5, mm=47), "io")],
+         alex=dict(p="ponte", vis=[(T0(5) + 0.7, 99)], vista=[(0, "davanti")], expr=[(0, "sicuro"), (pz(5, 2)[0] - 0.3, "capisci")],
+                   arms=[(0, FIANCO, FIANCO), (pz(5)[0], STOP, FIANCO), (pz(5, 1)[0] + 0.3, FIANCO, FIANCO),
+                         (pz(5, 2)[0], FIANCO, TA_DA), (T0(6) - 0.2, FIANCO, FIANCO)])),
+    dict(n=6, a=T0(6), b=T0(7), sky="tempesta", storm=1, luce="tempesta", w={"calm": 0.6}, nave=True,
+         cam=[(T0(6), C((8.5, 3.0, 6.5), (1.3, 1.6, -0.4), 28), "io"), (T0(6) + 0.8, CU6, "out"),
+              (pz(6, 2)[0] - 0.1, dict(CU6, mm=32), "io"), (pz(6, 2)[0] + 0.25, dict(CU6, mm=40), "out"), (T0(7), dict(CU6, mm=41), "io")],
+         alex=dict(p="ponte", vis=[(0, 99)], vista=[(0, "davanti")],
+                   expr=[(0, "preoccupato"), (pz(6, 1)[0] - 0.1, "sicuro"), (pz(6, 2)[0] - 0.2, "capisci")]),
+         npc=[("marinaio", (-1.5, 0.61, -0.2)), ("marinaio2", (-0.6, 0.61, -3.4))]),
+    dict(n=7, a=T0(7), b=T0(8), sky="giorno", luce="giorno", nave=True,
          w={"calm": 0.4, "uccelli": {"x": 20, "y": 6, "z": 10, "r": 5, "n": 5}, "ramo": [16, 8]},
-         cam=[(55, C((34, 3, 22), (20, 6, 10), 30), "io"), (57.5, C((34, 3, 22), (20, 6.8, 10), 34), "io"),
-              (58.2, C((19, 2.6, 11), (16, 0, 8), 30), "io"), (60.2, C((18.4, 2.2, 10.4), (16, 0, 8), 32), "io"),
-              (60.3, C((6.2, 1.4, 3.4), (1.3, 2.2, -0.4), 27), "io"), (64, C((5.6, 1.4, 3.0), (1.3, 2.2, -0.4), 29), "io")],
-         alex=dict(p="ponte", vis=[(60.3, 64)], vista=[(0, "34")], expr=[(0, "sorpreso")])),
-    dict(n=8, a=64, b=74, sky="notte", luce="notte_lanterna",
+         cam=[(T0(7), C((34, 3, 22), (20, 5.4, 10), 30), "io"), (T0(7) + 1.0, C((33, 3, 21), (20, 6.6, 10), 33), "io"),
+              (T0(7) + 1.05, C((19, 2.6, 11), (16, 0, 8), 30), "io"), (pz(7, 1)[0] - 0.05, C((18.2, 2.1, 10.2), (16, 0, 8), 33), "io"),
+              (pz(7, 1)[0], C((6.2, 1.4, 3.4), (1.3, 2.2, -0.4), 27), "io"), (T0(8), C((5.4, 1.4, 2.9), (1.3, 2.2, -0.4), 30), "io")],
+         alex=dict(p="ponte", vis=[(pz(7, 1)[0], 99)], vista=[(0, "34")], expr=[(0, "sorpreso")])),
+    dict(n=8, a=T0(8), b=T0(9), sky="notte", luce="notte_lanterna", nave=True,
          w={"lanterna": [2.4, 1.4, -1.1], "island": {"x": 150, "z": -14, "r": 36, "villaggio": {"a": 3.1}}},
-         cam=[(64, CU6, "io"), (66.5, CU6, "io"), (67.0, C((6.0, 3.6, 3.0), (150, 3, -14), 30), "in"),
-              (68.0, C((6.0, 3.6, 3.0), (150, 3, -14), 80), "io"), (68.05, CU5, "io"), (74, dict(CU5, mm=38), "io")],
-         alex=dict(p="ponte", vis=[(64, 66.6), (68.05, 74)], vista=[(0, "davanti")],
-                   expr=[(0, "sorpreso"), (68.9, "sorriso vero"), (70.8, "capisci")],
-                   arms=[(64, FIANCO, FIANCO), (69.2, TA_DA, FIANCO), (71.0, FIANCO, FIANCO)]),
-         npc=[("marinaio2", (-1.5, 0.61, -0.2), [(64, 66.6)])]),
-    dict(n=9, a=74, b=83, sky="alba", luce="alba_mare", w={"ships": [], "island": ISOLA_V, "lightTweak": LT_ISOLA},
-         cam=[(74, C((66, 9, 50), (14, 1, 10), 26), "io"), (77, C((46, 1.4, 14), (30, 2.0, 9), 28), "io"),
-              (83, C((44.5, 2.0, 5.0), (32, 1.9, 9), 30), "io")],
-         alex=dict(p=SPIAGGIA, vis=[(76.8, 83)], vista=[(0, "34")], expr=[(0, "sicuro"), (80.4, "capisci")]),
-         cap=("GUANAHANI, 12 OCTOBER 1492", 74.4, 79.4)),
-    dict(n=10, a=83, b=89.2, sky="alba", luce="alba_mare", w={"ships": [], "island": ISOLA_V, "lightTweak": LT_ISOLA},
-         cam=[(83, CU10, "io"), (88.7, C((29.4, 3.0, 8.0), (35.2, 1.6, 9.0), 32), "io"),
-              (89.2, C((27, 9, 7.5), (35.2, 1.0, 9.0), 30), "in")],
-         alex=dict(p=SPIAGGIA, vis=[(83, 89.2)], vista=[(0, "davanti")],
-                   expr=[(0, "sicuro"), (85.8, "capisci"), (88.65, "occhiolino"), (89.0, "capisci")],
-                   arms=[(83, FIANCO, FIANCO), (86.4, FIANCO, TA_DA_SU), (87.7, FIANCO, FIANCO)])),
+         cam=[(T0(8), dict(CU6, mm=28), "io"), (a8[0][1], dict(CU6, mm=31), "io"),
+              (a8[0][1] + 0.3, C((6.0, 3.6, 3.0), (150, 3, -14), 30), "in"), (a8[1][0] - 0.1, C((6.0, 3.6, 3.0), (150, 3, -14), 80), "out"),
+              (a8[1][0] - 0.05, CU5, "io"), (a8[2][0], dict(CU5, mm=36), "io"), (T0(9), dict(CU5, mm=40), "out")],
+         alex=dict(p="ponte", vis=[(0, a8[0][1] + 0.1), (a8[1][0] - 0.05, 99)], vista=[(0, "davanti")],
+                   expr=[(0, "sorpreso"), (a8[1][0] + 0.3, "sorriso vero"), (a8[2][1], "capisci")],
+                   arms=[(0, FIANCO, FIANCO), (a8[2][0], TA_DA, FIANCO), (T0(9) - 0.2, FIANCO, FIANCO)]),
+         npc=[("marinaio2", (-1.5, 0.61, -0.2))]),
+    dict(n=9, a=T0(9), b=T0(10), sky="alba", luce="alba_mare", w={"ships": [], "island": ISOLA_V, "lightTweak": LT_ISOLA},
+         cam=[(T0(9), C((66, 9, 50), (14, 1, 10), 26), "io"), (T0(9) + 1.8, C((54, 5, 32), (16, 1.5, 10), 26), "io"),
+              (pz(9, 1)[0] + 0.3, C((46, 1.4, 14), (30, 2.0, 9), 28), "out"), (pz(9, 3)[0], C((45, 1.8, 8), (31, 1.9, 9), 30), "io"),
+              (T0(10), C((44, 2.0, 4.5), (32, 1.9, 9), 31), "io")],
+         alex=dict(p=SPIAGGIA, vis=[(pz(9, 1)[0] + 0.2, 99)], vista=[(0, "34")], expr=[(0, "sicuro"), (pz(9, 3)[0], "capisci")]),
+         cap=("GUANAHANI, 12 OCTOBER 1492", T0(9) + 0.1, pz(9, 2)[1])),
+    dict(n=10, a=T0(10), b=DUR - 1.0, sky="alba", luce="alba_mare", w={"ships": [], "island": ISOLA_V, "lightTweak": LT_ISOLA},
+         cam=[(T0(10), dict(CU10, mm=30), "io"), (pz(10, 1)[0], dict(CU10, mm=33), "io"), (pz(10, 1)[0] + 0.5, dict(CU10, mm=38), "out"),
+              (DUR - 1.0, orbita(dict(CU10, mm=40), -10, SPIAGGIA), "io")],
+         alex=dict(p=SPIAGGIA, vis=[(0, 99)], vista=[(0, "davanti")],
+                   expr=[(0, "sicuro"), (pz(10, 1)[0], "capisci"), (pz(10, 2)[1] + 0.05, "occhiolino"), (DUR - 1.3, "capisci")],
+                   arms=[(0, FIANCO, FIANCO), (pz(10, 1)[0] + 0.4, FIANCO, TA_DA_SU), (pz(10, 2)[0], FIANCO, FIANCO)])),
     # chiusura del loop: stesso mondo del fotogramma 0, la camera scende sull'acqua dove parte il video
-    dict(n=11, a=89.2, b=90, sky="alba", luce=None, w={"lightTweak": LT_HOOK},
-         cam=[(89.2, HOOK_ALTO, "io"), ((N - 1) / FPS, HOOK, "in")]),
+    dict(n=11, a=DUR - 1.0, b=DUR, sky="alba", luce=None, w={"lightTweak": LT_HOOK}, nave=True,
+         cam=[(DUR - 1.0, C((16, 9, 12), (3.0, 2.0, -0.2), 26), "io"), ((N - 1) / FPS, HOOK, "in")]),
 ]
 
 
@@ -154,7 +192,16 @@ def _curva(u, c):
 
 
 def camera(t):
-    keys = scena(t)["cam"]
+    s = scena(t)
+    c = _camera(s, t)
+    if s.get("nave"):
+        L = lift(s)
+        c = {"eye": [c["eye"][0], c["eye"][1] + L, c["eye"][2]], "target": [c["target"][0], c["target"][1] + L, c["target"][2]], "mm": c["mm"]}
+    return c
+
+
+def _camera(s, t):
+    keys = s["cam"]
     if t <= keys[0][0]:
         return keys[0][1]
     for (ta, ca, _), (tb, cb, cv) in zip(keys, keys[1:]):
@@ -177,14 +224,14 @@ def visibile(vis, t):
     return any(a <= t < b for a, b in vis)
 
 
-def ponte(tau):
+def ponte(tau, s):
     """Piedi di Alex sul ponte della nao che dondola (stessa formula di world/lib/nave.js)."""
     a = 2 * math.pi * (tau / P)
     rx, rz, hy = 0.035 * math.sin(a), 0.02 * math.sin(2 * a + 0.7), 0.18 * math.sin(2 * a + 1.3)
     x, y, z = PONTE
     x, y = x * math.cos(rz) - y * math.sin(rz), x * math.sin(rz) + y * math.cos(rz)        # Rz
     y, z = y * math.cos(rx) - z * math.sin(rx), y * math.sin(rx) + z * math.cos(rx)        # Rx
-    return (x, y + hy, z)
+    return (x, y + hy + lift(s), z)
 
 
 def lampo(t):
@@ -195,6 +242,11 @@ def lampo(t):
 # ---------------------------------------------------------------- spec del mondo per scena
 def spec_of(s):
     w3 = dict({"place": "oceano", "loop_period": P, "ships": FLOTTA, "storm": s.get("storm", 0)}, **s["w"])
+    if "lanterna" in w3:
+        x, y, z = w3["lanterna"]
+        w3["lanterna"] = [x, y + lift(s), z]
+    if "pins" in s:
+        w3["pinFrames"] = {k: int(v * FPS) for k, v in s["pins"].items()}
     w3["camFrames"] = [camera(i / FPS) if s["a"] <= i / FPS < s["b"] else s["cam"][0][1] for i in range(N)]
     if "route" in s:
         r0, r1 = s["route"]
@@ -257,17 +309,43 @@ def braccia(keys, t, dur=0.18):
     return out
 
 
-def disegna(i, fin, lv, chi):
+def profondita(raw):
+    """Profondità del mondo 3D (m dalla camera) alla risoluzione nativa 360x640: il più vicino dei pixel coperti."""
+    d = (raw[..., 0].astype(np.float32) * 256 + raw[..., 1]) / 65535 * 300
+    h, w = d.shape
+    ys = (np.arange(H) * h / H).astype(int)
+    xs = (np.arange(W) * w / W).astype(int)
+    y2, x2 = np.minimum(ys + 1, h - 1), np.minimum(xs + 1, w - 1)
+    return np.minimum.reduce([d[ys][:, xs], d[y2][:, xs], d[ys][:, x2], d[y2][:, x2]])
+
+
+def zcam(cam, p):
+    e = np.array(cam["eye"], float)
+    fw = np.array(cam["target"], float) - e
+    return float((np.asarray(p, float) - e) @ (fw / np.linalg.norm(fw)))
+
+
+def _davanti(out, prima, m, depth, z):
+    """Regola della profondità (Bibbia 2.12): dove il mondo è più vicino del personaggio, torna il mondo."""
+    if depth is None:
+        return out
+    cov = m & (depth < z - 0.35)
+    out[cov] = prima[cov]
+    return out
+
+
+def disegna(i, fin, lv, chi, depth=None):
     t = i / FPS
     s = scena(t)
     cam = camera(t)
     fr = fin.copy()
     tau = anim_time(spec_of_cache(s), t)
-    for nome, p, vis in s.get("npc", []):                    # NPC sempre dietro Alex: prima loro
-        if not visibile(vis, t):
-            continue
-        q = (p[0], ponte(tau)[1] - PONTE[1] + p[1], p[2])
+    yy, xx = np.ogrid[:H, :W]
+    for nome, p in s.get("npc", []):                         # NPC sempre dietro Alex: prima loro
+        q = (p[0], ponte(tau, s)[1] - PONTE[1] + p[1], p[2])
         sx, sy, pxm = proietta(cam, q)
+        if not (-60 < sx < W + 60):
+            continue
         k = NPC_M * pxm
         F = NB.Fig(W, H)
         F.rgb[:] = fr
@@ -275,27 +353,38 @@ def disegna(i, fin, lv, chi):
         talk = int(lv[i]) + 1 if lv[i] and chi.get(i) == voce else 0
         MA.draw(F, nome, int(round(sx)), int(round(sy)), k, "davanti", MA.palpebra(i, nome), min(3, talk),
                 round(MA.fluttua(i, nome) * k / 2.0) / k)
-        fr = F.rgb.copy()
+        m = np.any(F.rgb != fr, axis=-1)
+        fr = _davanti(F.rgb.copy(), fr, m, depth, zcam(cam, q))
     al = s.get("alex")
     if al and visibile(al["vis"], t):
-        p = ponte(tau) if al["p"] == "ponte" else al["p"]
+        p = ponte(tau, s) if al["p"] == "ponte" else al["p"]
         sx, sy, pxm = proietta(cam, p)
         k = ALTEZZA_M * pxm / PX_K1
         x, g = int(round(sx)), int(round(sy))
-        if not (-80 < x < W + 80 and 0 < g < H + 400):         # fuori quadro: niente Alex
-            al = None
-    if al and visibile(al["vis"], t):
-        vista, expr = chiave(al["vista"], t), chiave(al["expr"], t)
-        op = {"talk": int(lv[i])} if lv[i] and chi.get(i) == "am_michael" else {}
-        if "arms" in al and vista == "davanti":
-            op["braccio sinistro"], op["braccio destro"] = braccia(al["arms"], t)
-        ombra(fr, x, sy, k)
-        F = B.Fig(W, H, PAL)
-        F.rgb[:] = fr
-        F.alpha[:] = False
-        AC.draw(F, x, g, k, vista, expr=expr, posa=AA.posa(vista, i, k), opzioni=op or None)
-        luce = "lampo" if s["luce"] == "tempesta" and lampo(t) else s["luce"]
-        fr = LU.grade(F.rgb, F.alpha, luce)
+        if -80 < x < W + 80 and 0 < g < H + 400:              # fuori quadro: niente Alex
+            vista, expr = chiave(al["vista"], t), chiave(al["expr"], t)
+            op = {"talk": int(lv[i])} if lv[i] and chi.get(i) == "am_michael" else {}
+            if "arms" in al and vista == "davanti":
+                op["braccio sinistro"], op["braccio destro"] = braccia(al["arms"], t)
+            prima = fr.copy()
+            ombra(fr, x, sy, k)
+            F = B.Fig(W, H, PAL)
+            F.rgb[:] = fr
+            F.alpha[:] = False
+            AC.draw(F, x, g, k, vista, expr=expr, posa=AA.posa(vista, i, k), opzioni=op or None)
+            luce = "lampo" if s["luce"] == "tempesta" and lampo(t) else s["luce"]
+            sh = ((xx - x) / (30 * k)) ** 2 + ((yy - sy - 1) / (4.5 * k)) ** 2 <= 1
+            fr = _davanti(LU.grade(F.rgb, F.alpha, luce), prima, F.alpha | sh, depth, zcam(cam, p))
+    for testo, q, t0 in s.get("etichette", []):              # nomi sulla mappa (livello grafico): sopra lo spillo
+        if t >= t0:
+            ex, ey, _ = proietta(cam, q)
+            im = np.asarray(AF.render(testo, "cream", 1).convert("RGBA"))
+            hop = 3 if t - t0 < 2 / FPS else 0
+            x0, y0 = int(ex - im.shape[1] / 2), int(ey - im.shape[0] - 6 - hop)
+            if 0 <= x0 and x0 + im.shape[1] <= W and 0 <= y0 and y0 + im.shape[0] <= H:
+                a = im[..., 3:] / 255.0
+                reg = fr[y0:y0 + im.shape[0], x0:x0 + im.shape[1]]
+                reg[:] = (reg * (1 - a) + im[..., :3] * a).astype(np.uint8)
     cap = s.get("cap")
     grafica(fr, sottotitolo(t), cap[0] if cap and cap[1] <= t < cap[2] else None)
     return fr
@@ -338,6 +427,10 @@ def corse(idx):
     return out
 
 
+def con_alex(s):
+    return bool(s.get("alex") or s.get("npc"))
+
+
 def rendi(idx, salva):
     from engine.stabilize import Deflicker
     from engine.web3d import frames
@@ -348,6 +441,7 @@ def rendi(idx, salva):
         spec = dict(spec_of_cache(s), _palette_v3=pal)
         ws, bd = world_spec(spec), sky_backdrop(spec)
         times = [(i / FPS, anim_time(spec, i / FPS)) for i in run]
+        depths = [profondita(r) for r in frames(dict(ws, depthPass=True), times)] if con_alex(s) else [None] * len(run)
         stab, k = Deflicker(), 0
 
         def emit(raw):
@@ -355,7 +449,7 @@ def rendi(idx, salva):
             if raw is None:
                 return
             i = run[k]
-            salva(i, disegna(i, finish_frame(raw, spec, bd, i / FPS), lv, chi))
+            salva(i, disegna(i, finish_frame(raw, spec, bd, i / FPS), lv, chi, depths[k]))
             k += 1
 
         for raw, i in zip(frames(ws, times), run):
@@ -373,7 +467,7 @@ def salva_png(i, img):
 
 
 def audio():
-    """Solo voce (niente musica per ora): 90 s esatti, micro-dissolvenze di 20 ms, -14 LUFS, picco sotto -1,5 dBTP."""
+    """Solo voce (niente musica per ora): durata esatta, micro-dissolvenze di 20 ms, -14 LUFS, picco sotto -1,5 dBTP."""
     out = os.path.join(TMP, "audio.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VOCE, "-af",
                     f"apad,atrim=0:{DUR},afade=t=in:d=0.02,afade=t=out:st={DUR - 0.02}:d=0.02,"
@@ -394,7 +488,7 @@ def monta(nome="proof_columbus"):
             keys.append((i / FPS, img))
     wr.close()
     contact_sheet(keys, os.path.join(OUT, f"{nome}_contact.png"), cols=12,
-                  title="Columbus - proof (90 s, un fotogramma ogni 0,5 s)")
+                  title=f"Columbus - proof ({DUR:.0f} s, un fotogramma ogni 0,5 s)")
     print("  scritto", out)
     return out
 
@@ -411,8 +505,10 @@ def prova(tempi):
         i = int(round(t * FPS))
         s = scena(i / FPS)
         spec = dict(spec_of_cache(s), _palette_v3=pal)
-        raw = next(iter(frames(world_spec(spec), [(i / FPS, anim_time(spec, i / FPS))])))
-        tiles.append(disegna(i, finish_frame(raw, spec, sky_backdrop(spec), i / FPS), lv, chi))
+        tt = [(i / FPS, anim_time(spec, i / FPS))]
+        raw = next(iter(frames(world_spec(spec), tt)))
+        dp = profondita(next(iter(frames(dict(world_spec(spec), depthPass=True), tt)))) if con_alex(s) else None
+        tiles.append(disegna(i, finish_frame(raw, spec, sky_backdrop(spec), i / FPS), lv, chi, dp))
     sh = np.concatenate([np.pad(x, ((0, 0), (0, 6), (0, 0))) for x in tiles], axis=1)
     Image.fromarray(sh).save(os.path.join(OUT, "proof_prova.png"))
     print(os.path.join(OUT, "proof_prova.png"))
