@@ -32,7 +32,7 @@ export function scheduleAt(L, t) {
   return tl[tl.length - 1][1];
 }
 
-export function lightRig(place, L0) {
+export function lightRig(place, L0, fwd = null) {
   let L = scheduleAt(L0, 0);
   const sun = []; const hemi = []; const prac = [];
   place.scene.traverse(o => {
@@ -61,7 +61,7 @@ export function lightRig(place, L0) {
         fill: L.fill * 1.6 + 0.2, fill_col: '#' + new THREE.Color(L.fill_col).lerp(new THREE.Color('#ffffff'), 0.4).getHexString() });
     }
     dir = null;
-    if (!f0) { f0 = new THREE.Vector3(); place.camera.getWorldDirection(f0); f0.y = 0; f0.normalize(); }   // asse fissato al 1° fotogramma
+    if (!f0) { f0 = new THREE.Vector3(); if (fwd) f0.set(fwd[0], 0, fwd[1]); else place.camera.getWorldDirection(f0); f0.y = 0; f0.normalize(); }   // asse fissato al 1° fotogramma (o spec.sunFwd)
     if (!dir) {
       const f = f0.clone();
       const right = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize();

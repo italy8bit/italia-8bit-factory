@@ -54,7 +54,7 @@ window.setup = async (spec) => {
   window.__spec = spec;
   // stile v2: la scheda luce del cielo comanda sole, cielo, suolo e luci della città di QUALSIASI luogo
   // (la piazzetta la legge già da sola; per gli altri luoghi la applica qui, dopo ogni update)
-  if (spec.light && !place.ownsLight) rig = lightRig(place, spec.light);
+  if (spec.light && !place.ownsLight) rig = lightRig(place, spec.light, spec.sunFwd);
   if (spec.skyKey) pipe.post.uniforms.skyKey.value = 1.0;
   window.__dbg = !!spec.dbg;
   if (spec.noPalette) pipe.post.uniforms.noPal.value = 1.0;
