@@ -5,16 +5,20 @@
 //         bocca giallo, fuoco a sinistra, legna sotto; banco di marmo infarinato con le pizze in fila e le ciotole;
 //         piastrelle blu a mezza parete, pavimento a cementine, panca gialla, lampade a globo, palma.
 //         Scene: hook, UNESCO, loop.
-// (prossimi: GAETA 997, NAPOLI del '700 e del 1889, il BASSO del dopoguerra, il RISTORANTE del 1962 in Ontario, il plastico)
+//   GAETA (x = 400): anno 997, all'alba. Terrazza di pietra sul promontorio, la casa del vescovo con il portone ad
+//         arco, il tavolo con le DODICI pizze dell'affitto (pizze bianche: il pomodoro non c'era ancora). Sotto: il
+//         porticciolo con le barche a vela latina, il borgo medievale, la chiesa col campanile, la rocca sul promontorio.
+// (prossimi: NAPOLI del '700 e del 1889, il BASSO del dopoguerra, il RISTORANTE del 1962 in Ontario, il plastico)
 // Niente scritte nel mondo: barattoli, sacchi e lattine senza etichette, nessun marchio.
 // spec.shots = [{eye, target, mm}] (uno per secondo). spec.inside = true: luce di casa per il rig.
 import * as THREE from '../vendor/three/three.module.js';
 import { pixelTexture, hash } from '../lib/pixel.js';
-import { matTex } from '../lib/library.js';
+import { matTex, waterTex } from '../lib/library.js';
 import { styleOf } from '../lib/style.js';
-import { Batch, placed, worldUV, aim } from '../lib/landscape.js';
+import { Batch, placed, worldUV, aim, birds } from '../lib/landscape.js';
 
 export const PIZZERIA = [0, 0];
+export const GAETA = [400, 0];
 
 export async function create(spec, { W: SW, H: SH }) {
   const ST = styleOf(spec), P = spec.loop_period || 8;
@@ -28,17 +32,17 @@ export async function create(spec, { W: SW, H: SH }) {
   const sun = new THREE.DirectionalLight(0xfff0d8, 1.6);
   const shots = (spec.shots || [{ eye: [0.5, 1.5, 2.4], target: [0.3, 1.15, -3], mm: 18 }]).map(s => Object.assign({}, s));
   {
-    const t = shots[0].target, e = shots[0].eye, R = 12;
-    sun.target.position.set((t[0] + e[0]) / 2, 0, (t[2] + e[2]) / 2); sun.position.set(sun.target.position.x - 12, 22, sun.target.position.z + 14);
+    const t = shots[0].target, e = shots[0].eye, OUT = !spec.inside, R = OUT ? 45 : 12;
+    sun.target.position.set((t[0] + e[0]) / 2, 0, (t[2] + e[2]) / 2); sun.position.set(sun.target.position.x - 12 * (OUT ? 3 : 1), 22 * (OUT ? 3 : 1), sun.target.position.z + 14 * (OUT ? 3 : 1));
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006;
-    Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 80 });
+    Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: OUT ? 200 : 80 });
   }
   scene.add(sun, sun.target);
 
   // ---------------------------------------------------------------- materiali
   const tex = async (n, s = ST.soft, o = {}) => surf({ map: await matTex(n, [1, 1], { soft: s }), ...o });
   const Mt = {};
-  for (const n of ['cotto', 'marmo', 'mattoni', 'travertino', 'parquet', 'pietra_a_vista']) Mt[n] = await tex(n);
+  for (const n of ['cotto', 'marmo', 'mattoni', 'travertino', 'parquet', 'pietra_a_vista', 'lastricato']) Mt[n] = await tex(n);
   const plaster = await matTex('intonaco_bianco', [1, 1], { soft: ST.soft });
   const tint = (h, k = 0.1) => surf({ map: plaster, color: new THREE.Color(h).lerp(new THREE.Color('#ffffff'), k) });
   const ptex = (size, fn) => surf({ map: pixelTexture(size, fn) });
@@ -73,13 +77,14 @@ export async function create(spec, { W: SW, H: SH }) {
   // ---------------------------------------------------------------- oggetti di scena
   // PIZZA tonda (margherita): cornicione, pomodoro, mozzarella a chiazze, basilico. r in metri (0.15 = 30 cm)
   const mozz = col('#f8f2e2'), salsa = col('#cc3424'), bas = col('#2e7c30'), crust = col('#e0a048'), burnt = col('#7a3418');
-  function pizza(x, y, z, { r = 0.16, cooked = true, ry = 0, parent = scene, seed = 1 } = {}) {
+  function pizza(x, y, z, { r = 0.16, cooked = true, ry = 0, parent = scene, seed = 1, plain = false } = {}) {
     const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g);
     const add = (geo, m, px, py, pz, sh = false) => put(geo, m, px, py, pz, sh, g);
     add(new THREE.CylinderGeometry(r, r * 0.97, 0.012, 20), cooked ? crust : col('#f2dcb6'), 0, 0.006, 0, true);
     const rim = add(new THREE.TorusGeometry(r * 0.92, r * 0.11, 5, 20), cooked ? crust : col('#faecd2'), 0, 0.016, 0);
     rim.rotation.x = Math.PI / 2; rim.scale.set(1, 1, 0.8);
     if (cooked) for (let k = 0; k < 7; k++) { const a = k * 0.9 + seed; add(new THREE.SphereGeometry(r * 0.07, 5, 3), burnt, r * 0.93 * Math.cos(a), 0.026, r * 0.93 * Math.sin(a)).scale.set(1, 0.5, 1); }
+    if (plain) { g.children[0].material = g.children[1].material = col('#f0c26c'); for (let k = 0; k < 3; k++) { const a = k * 2.3 + seed, d = r * 0.6 * hash(k, seed, 77); add(new THREE.SphereGeometry(r * 0.08, 4, 3), burnt, d * Math.cos(a), 0.014, d * Math.sin(a)).scale.set(1, 0.3, 1); } return g; }
     add(new THREE.CylinderGeometry(r * 0.8, r * 0.8, 0.006, 18), salsa, 0, 0.015, 0);
     for (let k = 0; k < 5; k++) { const a = k * 1.3 + seed, d = r * (k ? 0.45 : 0); add(new THREE.CylinderGeometry(r * 0.17, r * 0.2, 0.008, 8), mozz, d * Math.cos(a), 0.02, d * Math.sin(a)); }
     for (let k = 0; k < 3; k++) { const a = k * 2.1 + seed + 0.6, l = add(new THREE.SphereGeometry(r * 0.09, 5, 3), bas, r * 0.3 * Math.cos(a), 0.026, r * 0.3 * Math.sin(a)); l.scale.set(1.6, 0.3, 0.8); l.rotation.y = a; }
@@ -246,6 +251,96 @@ export async function create(spec, { W: SW, H: SH }) {
     }
   }
 
+  // =================================================================================================================
+  // GAETA, anno 997, all'alba
+  // =================================================================================================================
+  const GX = GAETA[0], GZ = GAETA[1], SEA = -9;
+  const gulls = [];
+  {
+    const mare = await waterTex('mare', [1, 1], 1.25);
+    const sea = put(new THREE.PlaneGeometry(2400, 2400), surf({ map: mare.tex }), GX, SEA, GZ - 600, false); sea.rotation.x = -Math.PI / 2;
+    sea.geometry.attributes.uv.array.forEach((v, i, a) => { a[i] = v * 1200; });
+    scene.userData.mare = mare;
+    const stone = Mt.pietra_a_vista, rockM = ptex(16, (x, y) => ['roccia', 0.42 + 0.3 * (hash(x >> 1, y >> 1, 1) - 0.5) + ((x + 2 * y) % 9 === 0 ? -0.2 : 0)]);
+    const macchia = ptex(16, (x, y) => ['prato', 0.35 + 0.25 * (hash(x >> 1, y >> 1, 6) - 0.5)]);
+    const roof = ptex(16, (x, y) => ['muro', (y % 4 === 0) ? 0.25 : 0.5 + 0.15 * (hash(x >> 2, y >> 2, 33) - 0.5)]);
+    const hole = col('#2e1414'), terra = col('#ae5835');
+    // la TERRAZZA di pietra sul promontorio (si sta qui), il parapetto verso il mare
+    putW(new THREE.BoxGeometry(18, 0.2, 14), tint('#f6e8d2', 0.3), GX, -0.1, GZ + 2, 0.8);
+    putW(new THREE.BoxGeometry(18, 9, 14), stone, GX, -4.7, GZ + 2);
+    putW(new THREE.BoxGeometry(18, 0.6, 0.45), Mt.travertino, GX, 0.3, GZ - 4.8);
+    for (let i = 0; i < 9; i++) put(new THREE.BoxGeometry(0.5, 0.1, 0.55), Mt.travertino, GX - 8 + 2 * i, 0.65, GZ - 4.8);
+    // la scogliera sotto la terrazza, con la macchia
+    for (let i = 0; i < 14; i++) B.add(placed(new THREE.DodecahedronGeometry(2 + 1.6 * hash(i, 1, 90), 0), GX - 9 + 1.5 * i, SEA + 0.5, GZ - 6 - 1.5 * hash(i, 2, 90), { ry: i }), rockM);
+    for (let i = 0; i < 10; i++) B.add(placed(new THREE.IcosahedronGeometry(0.7 + 0.4 * hash(i, 3, 90), 0), GX - 8 + 1.8 * i, -2.0 - 4 * hash(i, 4, 90), GZ - 5.6, { s: [1.4, 0.8, 1] }), macchia);
+    // la CASA DEL VESCOVO a sinistra: muro di pietra, portone ad arco di legno, una finestrella
+    putW(new THREE.BoxGeometry(4, 7, 12), stone, GX - 9.5, 3.5, GZ + 2);
+    put(new THREE.BoxGeometry(0.1, 2.4, 1.5), woodD, GX - 7.48, 1.2, GZ + 1.5, false);
+    { const a = put(new THREE.CircleGeometry(0.75, 12, -Math.PI / 2, Math.PI), woodD, GX - 7.48, 2.4, GZ + 1.5, false); a.rotation.y = Math.PI / 2; }
+    { const r = put(new THREE.TorusGeometry(0.85, 0.12, 4, 12, Math.PI), Mt.travertino, GX - 7.45, 2.4, GZ + 1.5); r.rotation.y = Math.PI / 2; }
+    for (const s2 of [-1, 1]) put(new THREE.BoxGeometry(0.16, 2.4, 0.24), Mt.travertino, GX - 7.45, 1.2, GZ + 1.5 + s2 * 0.85);
+    put(new THREE.BoxGeometry(0.1, 0.8, 0.5), hole, GX - 7.48, 4.6, GZ + 3.6, false);
+    put(new THREE.BoxGeometry(4.6, 0.3, 12.6), roof, GX - 9.5, 7.15, GZ + 2);
+    // il TAVOLO con le DODICI pizze bianche (l'affitto pagato al vescovo), su una tovaglia di lino
+    const TX = GX + 2.3, TZ = GZ + 1.0;
+    put(new THREE.BoxGeometry(2.2, 0.08, 1.0), wood, TX, 0.8, TZ);
+    for (const [a, b] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) put(new THREE.BoxGeometry(0.08, 0.8, 0.08), woodD, TX + a * 1.0, 0.4, TZ + b * 0.42);
+    put(new THREE.BoxGeometry(2.0, 0.01, 0.9), col('#f4ece0'), TX, 0.845, TZ, false).receiveShadow = true;
+    for (let k = 0; k < 12; k++) pizza(TX - 0.72 + 0.48 * (k % 4), 0.85, TZ - 0.29 + 0.29 * Math.floor(k / 4), { r: 0.13, plain: true, seed: k + 5 });
+    put(new THREE.CylinderGeometry(0.25, 0.2, 0.25, 10), col('#c98446'), TX + 1.4, 0.13, TZ + 0.6);       // cesta vuota per terra
+    for (const [ax, az, h] of [[-3.5, -3.9, 0.9], [-2.9, -4.1, 0.75], [4.8, -4.0, 0.85]]) {                 // anfore di coccio
+      put(new THREE.SphereGeometry(0.28, 10, 8), terra, GX + ax, h * 0.45, GZ + az).scale.set(1, h / 0.5, 1);
+      put(new THREE.CylinderGeometry(0.08, 0.1, 0.18, 8), terra, GX + ax, h * 0.95, GZ + az);
+    }
+    for (let k = 0; k < 7; k++) B.add(placed(new THREE.IcosahedronGeometry(0.35, 0), GX - 6.6 + 0.4 * k, 0.25, GZ - 4.2, { s: [1, 0.8, 1] }), k % 2 ? col('#4e9a34') : col('#6e8c30'));   // ciuffi lungo il parapetto
+    // il BORGO medievale sulla riva a destra: case strette di pietra e intonaco, tetti di coppi, finestrelle
+    putW(new THREE.BoxGeometry(64, 1.0, 30), stone, GX + 20, SEA + 0.5, GZ - 18);                         // la riva sotto la terrazza
+    putW(new THREE.BoxGeometry(4, 0.6, 22), stone, GX + 14, SEA + 0.6, GZ - 43);                          // il molo
+    const TG = ['#ecac7e', '#e99a9d', '#f4d07c', '#e4b45a', '#d4b498', '#c78577', '#f6e8d2'];
+    for (let i = 0; i < 30; i++) {
+      const row = i % 3, x = GX - 6 + 4.3 * Math.floor(i / 3) + 1.5 * row, z = GZ - 13 - 6.5 * row - 2 * hash(i, 5, 91);
+      if (Math.abs(x - GX - 20) < 5 && row > 0) continue;                                            // posto per la chiesa
+      const w = 3.6, d = 5, h = 3.5 + 4 * hash(i, 6, 91) + row * 1.5, y0 = SEA + 1;
+      putW(new THREE.BoxGeometry(w, h, d), i % 4 === 1 ? stone : tint(TG[i % 7], 0.12), x, y0 + h / 2, z);
+      const rf = put(new THREE.CylinderGeometry(0.01, d * 0.72, 1.3, 4, 1), roof, x, y0 + h + 0.65, z); rf.rotation.y = Math.PI / 4; rf.scale.set(w / d, 1, 1);
+      for (let f = 0; f < Math.floor(h / 2.6); f++) for (const c of [-0.8, 0.8]) if (hash(i, f * 3 + c * 5, 92) > 0.35) put(new THREE.BoxGeometry(0.5, 0.75, 0.05), hole, x + c, y0 + 1.6 + f * 2.6, z + d / 2 + 0.02, false);
+    }
+    // la CHIESA col campanile
+    {
+      const cx = GX + 22, cz = GZ - 24, y0 = SEA + 1;
+      putW(new THREE.BoxGeometry(8, 9, 14), Mt.travertino, cx, y0 + 4.5, cz);
+      const rf = put(new THREE.CylinderGeometry(0.01, 6.2, 2.6, 4, 1), roof, cx, y0 + 10.3, cz); rf.rotation.y = Math.PI / 4; rf.scale.set(0.6, 1, 1.05);
+      putW(new THREE.BoxGeometry(3.4, 24, 3.4), Mt.travertino, cx - 6.5, y0 + 12, cz + 4);
+      for (const yy of [9, 15, 21]) put(new THREE.BoxGeometry(3.6, 0.3, 3.6), white, cx - 6.5, y0 + yy, cz + 4, false);
+      for (const yy of [17.5, 23]) put(new THREE.BoxGeometry(1.0, 2.2, 0.1), hole, cx - 6.5, y0 + yy - 4.5 + (yy > 20 ? 2 : 0), cz + 5.72, false);
+      put(new THREE.ConeGeometry(2.6, 4.5, 8), roof, cx - 6.5, y0 + 26.3, cz + 4);
+    }
+    // la ROCCA sul promontorio a sinistra: rupe con la macchia, mura e torri tonde di pietra
+    {
+      const rx = GX - 30, rz = GZ - 75;
+      B.add(placed(new THREE.IcosahedronGeometry(22, 1), rx, SEA + 2, rz, { s: [1.5, 0.75, 1.1] }), rockM);
+      B.add(placed(new THREE.IcosahedronGeometry(14, 1), rx + 14, SEA + 4, rz + 10, { s: [1.2, 0.7, 1] }), macchia);
+      putW(new THREE.BoxGeometry(22, 7, 14), Mt.travertino, rx + 2, SEA + 19, rz);
+      for (const [dx, dz] of [[-11, -7], [-11, 7], [13, -7], [13, 7]]) putW(new THREE.CylinderGeometry(2.6, 3.0, 11, 12), Mt.travertino, rx + dx, SEA + 19, rz + dz);
+      putW(new THREE.BoxGeometry(6, 9, 6), Mt.travertino, rx - 2, SEA + 26, rz - 2);
+      for (let k = 0; k < 10; k++) put(new THREE.BoxGeometry(0.9, 0.9, 0.9), Mt.travertino, rx - 9 + 2.2 * k, SEA + 23, rz + 7);
+    }
+    // le BARCHE a vela latina nel porticciolo
+    for (let i = 0; i < 5; i++) {
+      const b = new THREE.Group(); b.position.set(GX - 4 + 6 * i, SEA, GZ - 38 - 6 * hash(i, 1, 93)); b.rotation.y = 0.4 + 0.7 * hash(i, 2, 93); scene.add(b);
+      const hull = new THREE.CylinderGeometry(0.9, 0.5, 4.6, 8, 1, false, 0, Math.PI); hull.rotateZ(Math.PI / 2); hull.rotateX(Math.PI / 2); hull.scale(1, 0.7, 1);
+      put(hull, i % 2 ? wood : col('#6e3420'), 0, 0.5, 0, true, b).rotation.z = Math.PI;
+      put(new THREE.CylinderGeometry(0.05, 0.07, 4.2, 5), woodD, 0, 2.6, 0.2, true, b);
+      const sail = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.8, 1.8), new THREE.Vector3(0, 4.9, -1.2), new THREE.Vector3(0, 0.9, -1.6)]);
+      sail.computeVertexNormals();
+      put(sail, col(i % 3 ? '#f6e8d2' : '#ead2b6', { side: THREE.DoubleSide }), 0.05, 0.4, 0, true, b);
+      b.userData.ph = i; gulls.push(b);
+    }
+    // le montagne lontane oltre il golfo, nella foschia dell'alba
+    for (let i = 0; i < 9; i++) B.add(placed(new THREE.IcosahedronGeometry(70 + 40 * hash(i, 1, 94), 1), GX - 500 + 140 * i, SEA - 20, GZ - 620 - 60 * hash(i, 2, 94), { s: [2.2, 0.55, 1] }), col('#8a5a9a'));
+    scene.userData.gulls = birds(scene, white, 6, { cx: GX + 4, cy: 2, cz: GZ - 25, r: 9, P, seed: 5, size: 0.45 });
+  }
+
   B.build(scene);
 
   function update(t, tau) {
@@ -253,11 +348,14 @@ export async function create(spec, { W: SW, H: SH }) {
     const w = 2 * Math.PI / P;
     const fk = 1 + 0.14 * Math.sin(w * 6 * tau) + 0.07 * Math.sin(w * 11 * tau + 1);           // le fiamme tremano
     for (const f of flick) { f.g.scale.set(1, fk, 1); f.L.intensity = f.base * fk; }
+    scene.userData.mare.set(tau); scene.userData.gulls(tau);
+    for (const b of gulls) { b.position.y = SEA + 0.08 * Math.sin(w * 2 * tau + b.userData.ph); b.rotation.z = 0.04 * Math.sin(w * 2 * tau + b.userData.ph * 2); }
   }
   const anchors = { forno: new THREE.Vector3(-0.2, 1.3, -1.5), banco: new THREE.Vector3(2.5, 0.95, -1.7) };
   return {
     scene, camera, anchors, interior: () => !!spec.inside,
-    post: { fogColor: [0.72, 0.6, 0.5], fogNear: 30, fogFar: 160, fogSteps: 4, fogMax: 0.3, sat: 1.1, ditherBias: 0.55 },
+    post: spec.inside ? { fogColor: [0.72, 0.6, 0.5], fogNear: 30, fogFar: 160, fogSteps: 4, fogMax: 0.3, sat: 1.1, ditherBias: 0.55 }
+      : { fogColor: [0.93, 0.8, 0.78], fogNear: 60, fogFar: 700, fogSteps: 4, fogMax: 0.55, sat: 1.1, ditherBias: 0.55 },
     update,
   };
 }
