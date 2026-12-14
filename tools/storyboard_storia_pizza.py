@@ -124,9 +124,13 @@ GESTI = {
 }
 
 
-def alex(fr, piedi, cam, luce, vista="34", expr="capisci", gesto=None, talk=1, specchio=False, maschera=False):
+ALEX_SCALA = 0.55                # Giulio 14/12: Alex più piccolo; a grandezza vera solo dove serve (il forno)
+SPICCHIO_M = 0.45                # Spicchio è un oggetto di scena: piccolo (meno degli NPC), vola, sbuca dal forno o dall'alto
+
+
+def alex(fr, piedi, cam, luce, vista="34", expr="capisci", gesto=None, talk=1, specchio=False, maschera=False, scala=None):
     sx, sy, pxm = proietta(cam, piedi)
-    k = SB.ALTEZZA_M * pxm / SB.PX_K1
+    k = SB.ALTEZZA_M * pxm / SB.PX_K1 * (ALEX_SCALA if scala is None else scala)
     x, g = int(round(sx)), int(round(sy))
     fr = fr.copy()
     if not maschera:                                              # ombra morbida sotto i piedi
@@ -143,7 +147,7 @@ def alex(fr, piedi, cam, luce, vista="34", expr="capisci", gesto=None, talk=1, s
 
 def spicchio(fr, piedi, cam, luce, **kw):
     sx, sy, pxm = proietta(cam, piedi)
-    k = SP.METRI * pxm / SP.H_TOT
+    k = SPICCHIO_M * pxm / SP.H_TOT
     F = NB.Fig(W, H)
     F.rgb[:] = fr
     SP.draw(F, int(round(sx)), int(round(sy)), k, **kw)
@@ -180,13 +184,25 @@ def sopra(cam, luce, px, py, kind, kw):
         else:
             sx, sy, pxm = proietta(cam, suolo(cam, px, py))
             F = NB.Fig(W, H)
-            SP.draw(F, int(round(sx)), int(round(sy)), SP.METRI * pxm / SP.H_TOT, **kw)
+            SP.draw(F, int(round(sx)), int(round(sy)), SPICCHIO_M * pxm / SP.H_TOT, **kw)
             m = F.alpha
         ys = np.nonzero(m.any(1))[0]
         if not len(ys) or ys[0] >= TESTA_MIN:
             return py
         py -= 12
     return py
+
+
+def raggio(cam, x, y, dist):
+    """Punto a `dist` m dalla camera lungo il raggio del pixel (x, y): i piedi di Spicchio che vola."""
+    e = np.array(cam["eye"], float)
+    fw = np.array(cam["target"], float) - e
+    fw /= np.linalg.norm(fw)
+    rt = np.cross(fw, [0, 1, 0]); rt /= np.linalg.norm(rt)
+    up = np.cross(rt, fw)
+    foc = (H / 2) / (12 / cam["mm"])
+    d = fw + rt * (x - W / 2) / foc - up * (y - H / 2) / foc
+    return tuple(e + d / np.linalg.norm(d) * dist)
 
 
 def parola(img, s, y=128, stile="gold", scala=2):
@@ -208,10 +224,14 @@ def riquadri(P):
             kind, a = ch[0], ch[1:]
             if kind in "AS":
                 (px, py), kw = a[0], dict(a[1] if len(a) > 1 else {})
-                if scritta:                                   # la scritta sta SOPRA la testa: se serve, il
+                if kind == "A" and kw.get("scala") is None:
+                    py = min(py, 622)                     # Alex piccolo: i piedi restano dentro l'inquadratura
+                if scritta and kind == "A":                                   # la scritta sta SOPRA la testa: se serve, il
                     py = sopra(c, luce, px, py, kind, kw)    # personaggio arretra finché la testa è sotto
-                fn = alex if kind == "A" else spicchio
-                fr = fn(fr, suolo(c, px, py), c, luce, **kw)
+                if kind == "S":                            # Spicchio vola: punto a `dist` m lungo il raggio del pixel
+                    fr = spicchio(fr, raggio(c, px, py, kw.pop("dist")), c, luce, **kw)
+                    continue
+                fr = alex(fr, suolo(c, px, py), c, luce, **kw)
             else:
                 (px, py), kw = a[1], (a[2] if len(a) > 2 else {})
                 fr = npc(fr, a[0], suolo(c, px, py), c, **kw)
@@ -226,9 +246,9 @@ def riquadri(P):
         "zoom veloce 0,5 s dal totale al banco (ease)", "Alex impasta, tranquillo", "whoosh",
         nota="Primo e ultimo fotogramma uguali (loop).")
     add("0,5-2,2", "P_ZOOM", [("A", (84, 640), dict(expr="capisci", gesto="tiene34", talk=0)),
-                              ("S", (300, 640), dict(pose="provoca", expr="furba", ananas=True, vista="34specchio"))],
+                              ("S", (178, 300), dict(dist=3.6, pose="provoca", expr="furba", ananas=True, vista="davanti"))],
         "S: So... Italians love pineapple on pizza too, right?", "So... Italians love *pineapple* on pizza too, right?",
-        "Spicchio entra da destra, camera ferma", "Spicchio: posa 'provoca', spuntano i pezzi d'ananas", "pop",
+        "camera ferma", "Spicchio sbuca dal forno e vola fuori, con l'ananas", "pop",
         [("PINEAPPLE?", 128, "gold", 2)], "Scritta su 'pineapple' (1,6 s).")
     add("2,2-3,0", "P_CLOSE", [("A", (178, 640), dict(vista="davanti", expr="ma che fai", gesto="ta-da", talk=2))],
         "(silenzio, 0,4 s)", "", "punch-in 0,25 s sul muso di Alex", "occhi sgranati, baffi su per lo shock [PROPOSTA]",
@@ -243,7 +263,7 @@ def riquadri(P):
         "The first 'pizza' ever written? A rent... paid in *twelve pizzas*.", "punch-in 0,3 s sulle pizze",
         "-", "blip per ogni pizza (12)", [("12 PIZZAS", 128, "gold", 2)], "Contatore: le pizze si illuminano una a una.")
     add("8,0-10,0", "G_MED", [("A", (96, 640), dict(expr="capisci", gesto="palmo34", talk=1)),
-                              ("S", (300, 620), dict(pose="aperte", expr="sorpresa", vista="34specchio"))],
+                              ("S", (270, 330), dict(dist=3.0, pose="aperte", expr="sorpresa", vista="34specchio"))],
         "S: I was worth a rent?! / A: First delivery in history. No tip. [PROPOSTA]", "First delivery in history. *No tip.*",
         "carrello rapido 0,3 s su Alex e Spicchio", "Alex zampa aperta; Spicchio braccia su", "pop",
         nota="Battuta 'No tip' da approvare.")
@@ -252,7 +272,7 @@ def riquadri(P):
                                 ("A", (282, 700), dict(expr="capisci", gesto="ta-da34", talk=1))],
         "A: Then Naples: cheap street food.", "Then Naples: cheap *street food*.",
         "whip-pan, poi dolly avanti nel vicolo", "Alex ta-da verso il vicolo", "whoosh", [("NAPLES", 128, "cream", 2)])
-    add("12,0-13,5", "V_MED", [("S", (84, 690), dict(pose="indica", expr="sorpresa", vista="34"))],
+    add("12,0-13,5", "V_MED", [("S", (280, 330), dict(dist=2.6, pose="indica", expr="sorpresa", vista="34"))],
         "S: Wait... tomato is a foreigner?", "Wait... *tomato* is a foreigner?", "stacco di reazione su Spicchio e i pomodori",
         "Spicchio indica la cesta", "pop", [("TOMATO?", 128, "gold", 2)])
     add("13,5-15,0", "PL_NAVE", [], "(musica: la nave arriva dalle Americhe)", "",
@@ -276,7 +296,7 @@ def riquadri(P):
         "A: (scratch) Except... it existed decades before. And the royal letter? Probably fake.",
         "And the royal letter? Probably *fake*.", "stop secco (scratch), punch-in", "Alex 'ma che fai'",
         "scratch del disco", [("FAKE?", 128, "gold", 3)], "Leggenda smontata (fonti: Nat Geo, Wikipedia).")
-    add("23,0-25,0", "PB_CARR", [("S", (180, 610), dict(pose="saluto", expr="ride", vista="davanti"))],
+    add("23,0-25,0", "PB_CARR", [("S", (232, 300), dict(dist=4.2, pose="saluto", expr="ride", vista="davanti"))],
         "S: Fake news in 1889!", "*Fake news* in 1889!", "carrello rapido su Spicchio", "Spicchio ride", "pop")
     # ---- 5. il basso del dopoguerra: la pizza fritta
     add("25,0-27,0", "B_WIDE", [("N", "nonna", (118, 560))],
@@ -291,7 +311,7 @@ def riquadri(P):
     add("31,0-32,5", "PL_CA", [], "S: And me?", "And me?", "volo sul plastico dall'Italia al Canada (1,5 s, ease)",
         "-", "whoosh lungo", nota="La camera attraversa l'Atlantico e scende sulla bandierina.")
     add("32,5-34,5", "O_EXT", [("A", (92, 660), dict(expr="capisci", gesto="indica34", talk=1)),
-                               ("S", (300, 640), dict(pose="riposo", expr="neutro", vista="34specchio", ananas=True))],
+                               ("S", (288, 330), dict(dist=3.6, pose="riposo", expr="neutro", vista="34specchio", ananas=True))],
         "A: Pineapple pizza isn't Hawaiian. Isn't Italian. It's...", "Pineapple pizza isn't Hawaiian. Isn't Italian. It's...",
         "dolly avanti verso il diner", "Alex indica il diner", "-")
     S.append(None)                                                     # 21: IMPACT (fatto a parte)
@@ -314,7 +334,7 @@ def riquadri(P):
         "Alex in piedi sul plastico, l'Italia dietro", "alzata di spalle, zampe aperte", "-",
         nota="'Bo.' da approvare (parola italiana).")
     # ---- 8. UNESCO e loop
-    add("49,0-51,5", "P_FORNO", [("A", (290, 730), dict(expr="sorriso vero", gesto="pugno34", talk=1, specchio=True))],
+    add("49,0-51,5", "P_FORNO", [("A", (290, 730), dict(expr="sorriso vero", gesto="pugno34", talk=1, specchio=True, scala=1.0))],
         "A: 2017: UNESCO protected the art of the Neapolitan pizzaiuolo.", "2017: *UNESCO* protected the art of the Neapolitan pizzaiuolo.",
         "tuffo nel forno, poi carrello indietro", "pugno su, orgoglio", "whoosh, fuoco", [("UNESCO", 128, "gold", 3)])
     add("51,5-55,0", "P_BANCO", [("A", (84, 740), dict(expr="sorriso vero", gesto="tiene34", talk=1))],
@@ -322,8 +342,8 @@ def riquadri(P):
         "primo piano sulle zampe che stendono l'impasto", "impasta, l'impasto gira in aria", "-",
         [("THE HANDS", 128, "gold", 2)])
     add("55,0-57,0", "P_ZOOM", [("A", (64, 640), dict(expr="capisci", gesto="tiene34", talk=0)),
-                                ("S", (318, 600), dict(pose="provoca", expr="furba", ananas=True, vista="34specchio"))],
-        "S: So... pineapple?", "So... *pineapple*?", "stacco su Spicchio che rientra", "Spicchio provoca", "pop")
+                                ("S", (250, 150), dict(dist=2.6, pose="provoca", expr="furba", ananas=True, vista="34specchio"))],
+        "S: So... pineapple?", "So... *pineapple*?", "stacco: Spicchio scende dall'alto", "Spicchio provoca", "pop")
     add("57,0-59,2", "P_CLOSE", [("A", (178, 640), dict(vista="davanti", expr="occhiolino", gesto=None, talk=1))],
         "A: Pineapple on pizza? Follia. Capisci? [PROPOSTA 'Follia']", "Pineapple on pizza? Follia. *Capisci?*",
         "primo piano", "occhiolino su 'Capisci?'", "-")
@@ -333,7 +353,7 @@ def riquadri(P):
     g = PW.verde(P["O_EXT"])
     PW.parola_impact(g, [("CANADA", "crema"), ("?!", "rosso")], 4, 176)
     cam = {"eye": [0.0, 1.2, 4.4], "target": [0.0, 1.75, 0.0], "mm": 30}
-    fr, m = alex(g, (0.0, 0, 0.0), cam, "giorno", vista="davanti", expr="ma che fai", gesto="ta-da", talk=2, maschera=True)
+    fr, m = alex(g, (0.0, 0, 0.0), cam, "giorno", vista="davanti", expr="ma che fai", gesto="ta-da", talk=2, maschera=True, scala=1.0)
     PW.outline(fr, m, g)
     sottotitolo(fr, "...*CANADIAN.*"); firma(fr)
     i = S.index(None)
