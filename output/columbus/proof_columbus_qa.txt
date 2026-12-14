@@ -8,13 +8,13 @@ Controlli bloccanti:
   OK    loudness -13.5 LUFS (obiettivo -14 ±1; RMS -17.0 dB, solo informativo)
   OK    picco reale -3.5 dBTP (massimo -1.5)
   NO    tempo 110 BPM (obiettivo 120 ±3)
-  NO    loop: differenza primo/ultimo fotogramma 6.3 (obiettivo <= 3.0)
+  OK    loop: differenza primo/ultimo fotogramma 0.3 (obiettivo <= 3.0)
 
 Consigli (non bloccanti):
-  ok    movimento medio 6.05 (consigliato 5.5-10.0)
+  ok    movimento medio 6.06 (consigliato 5.5-10.0)
   ok    fotogrammi fermi 0.1% (consigliato < 1.0%)
   nota  tagli netti 20 in 56.0 s (consigliato al massimo 11)
   nota  movimento sul battito 1.01 (consigliato 1.03-1.8)
 
 ESITO: NON CONSEGNABILE
-Motivo: tempo 110 BPM (obiettivo 120 ±3); loop: differenza primo/ultimo fotogramma 6.3 (obiettivo <= 3.0)
+Motivo: tempo 110 BPM (obiettivo 120 ±3)

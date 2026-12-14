@@ -1,7 +1,7 @@
 {
  "video": {
   "durata_s": 56.0,
-  "movimento_medio": 6.05,
+  "movimento_medio": 6.06,
   "fermi_pct": 0.1,
   "tagli_netti": [
    5.57,
@@ -26,7 +26,7 @@
    54.97
   ],
   "rapporto_on_off_battito": 1.01,
-  "loop_diff": 6.3
+  "loop_diff": 0.3
  },
  "audio": {
   "rms_db": -17.0,
