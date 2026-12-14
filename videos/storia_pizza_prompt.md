@@ -78,3 +78,24 @@ frase "So... Italians love pineapple..." riparte come se rispondesse a "Capisci?
   (tricolore, fritta, all'ananas, impasto); forno a legna 3D; mappe V3 (Atlantico, mondo -> Canada, Italia con 29 luci);
   bandiere di Islanda e Canada (livello grafico).
 - Da confermare con Giulio: foglio di Spicchio, voce di Spicchio, testo inglese.
+
+## 11. MONDO UNICO, COME SANTA LUCIA (richiesta di Giulio, 14/12/2026) [PROPOSTA]
+Giulio: le scene devono stare nei posti di cui parla il testo, come nel video di Santa Lucia. Quindi un unico mondo 3D
+continuo `world/places/storia_pizza.js`: un **plastico** (Italia + Atlantico + costa del Canada, in miniatura) e dentro,
+a grandezza vera, i luoghi del racconto. Tra un luogo e l'altro la camera si tuffa o esce dal plastico, senza stacchi.
+
+| Scena | Tempo (s) | Luogo vero (a grandezza vera) | Orario | Oggetti di scena |
+|---|---|---|---|---|
+| 1-2 HOOK | 0-4 | **Pizzeria napoletana**: forno a legna a cupola acceso, banco di marmo, tavolini | sera | pale, pizze sul banco, tavolino di Alex |
+| 3 997 | 4-10 | **Gaeta**: borgo medievale sul mare, campanile, mulino | alba | 12 pizze consegnate al vescovo (NPC uomo con mitra) |
+| 4 Napoli | 10-16 | **Vicolo di Napoli nel Settecento**: panni stesi, venditore ambulante, il Vesuvio in fondo; poi il plastico: nave dalle Americhe col pomodoro | giorno | banchetto, cesta di pomodori, nave |
+| 5 1889 | 16-25 | **Napoli 1889**: piazza col palazzo reale e il colonnato (reference `napoli/piazza_plebiscito.jpg`), la regina stilizzata | tramonto | pizza tricolore, carrozza |
+| 6 a ogge a otto | 25-31 | **Basso napoletano del dopoguerra** (stesso quartiere, altra epoca) | giorno | banchetto, padella, pizza fritta, nonna |
+| 7 1962 | 31-37 | Plastico: zoom dall'Italia al **Canada**; **ristorante anni '60 in Ontario** (tema spaziale, niente insegne) | sera | lattina d'ananas aperta (senza marca), pizza all'ananas |
+| 8 IMPACT | 34,5-37 | Verde (sul ristorante canadese) | - | - |
+| 9 2017 | 37-43 | Plastico: **Islanda e Canada** con due bandierine, Alex sul plastico | notte | bandiere |
+| 10 29 pizzerie | 43-49 | Plastico: **l'Italia** con 29 luci che si spengono | notte | luci |
+| 11 UNESCO | 49-55 | **Pizzeria napoletana** (come la 1), primo piano al forno | sera | impasto che gira, pala |
+| 12-13 LOOP | 55-60 | Pizzeria (come la 1) | sera | - |
+
+La trattoria e la cucina di `interni.js` non servono più: la pizzeria napoletana fa da casa base (hook, UNESCO, loop).
