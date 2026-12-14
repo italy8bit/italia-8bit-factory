@@ -122,3 +122,5 @@ La trattoria e la cucina di `interni.js` non servono più: la pizzeria napoletan
   - 1962, IMPACT "CANADA?!": i baffi di Alex si drizzano per lo shock, poi tornano giù.
   - 29 pizzerie: Alex saluta le luci che si spengono: "Bo." + alzata di spalle; oppure "Follia."
   - Chiusura: "Pineapple on pizza? Follia. Capisci?" + occhiolino.
+- Luogo del 1889 (Giulio 15/12): si tiene piazza del Plebiscito come "Napoli 1889" anche se la leggenda dice che le
+  pizze andarono alla Reggia di Capodimonte; al massimo lo si dice nel video.
