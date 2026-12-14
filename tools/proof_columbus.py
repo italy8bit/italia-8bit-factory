@@ -110,12 +110,12 @@ SCENE = [
          w={"calm": 0.4, "uccelli": {"x": 20, "y": 6, "z": 10, "r": 5, "n": 5}, "ramo": [16, 8]},
          cam=[(55, C((34, 3, 22), (20, 6, 10), 30), "io"), (57.5, C((34, 3, 22), (20, 6.8, 10), 34), "io"),
               (58.2, C((19, 2.6, 11), (16, 0, 8), 30), "io"), (60.2, C((18.4, 2.2, 10.4), (16, 0, 8), 32), "io"),
-              (60.3, C((5.2, 1.2, 2.6), (1.3, 2.4, -0.4), 30), "io"), (64, C((4.6, 1.2, 2.2), (1.3, 2.4, -0.4), 33), "io")],
+              (60.3, C((6.2, 1.4, 3.4), (1.3, 2.2, -0.4), 27), "io"), (64, C((5.6, 1.4, 3.0), (1.3, 2.2, -0.4), 29), "io")],
          alex=dict(p="ponte", vis=[(60.3, 64)], vista=[(0, "34")], expr=[(0, "sorpreso")])),
     dict(n=8, a=64, b=74, sky="notte", luce="notte_lanterna",
-         w={"lanterna": [2.4, 1.4, -1.1], "island": {"x": -10, "z": -120, "r": 36, "villaggio": {"a": 1.4}}},
-         cam=[(64, CU6, "io"), (66.5, CU6, "io"), (67.0, C((6.0, 2.4, 4.0), (-10, 3, -120), 30), "in"),
-              (68.0, C((6.0, 2.4, 4.0), (-10, 3, -120), 80), "io"), (68.05, CU5, "io"), (74, orbita(CU5, -6, PONTE), "io")],
+         w={"lanterna": [2.4, 1.4, -1.1], "island": {"x": 150, "z": -14, "r": 36, "villaggio": {"a": 3.1}}},
+         cam=[(64, CU6, "io"), (66.5, CU6, "io"), (67.0, C((6.0, 3.6, 3.0), (150, 3, -14), 30), "in"),
+              (68.0, C((6.0, 3.6, 3.0), (150, 3, -14), 80), "io"), (68.05, CU5, "io"), (74, dict(CU5, mm=38), "io")],
          alex=dict(p="ponte", vis=[(64, 66.6), (68.05, 74)], vista=[(0, "davanti")],
                    expr=[(0, "sorpreso"), (68.9, "sorriso vero"), (70.8, "capisci")],
                    arms=[(64, FIANCO, FIANCO), (69.2, TA_DA, FIANCO), (71.0, FIANCO, FIANCO)]),
@@ -133,7 +133,7 @@ SCENE = [
                    arms=[(83, FIANCO, FIANCO), (86.4, FIANCO, TA_DA_SU), (87.7, FIANCO, FIANCO)])),
     # chiusura del loop: stesso mondo del fotogramma 0, la camera scende sull'acqua dove parte il video
     dict(n=11, a=89.2, b=90, sky="alba", luce=None, w={"lightTweak": LT_HOOK},
-         cam=[(89.2, HOOK_ALTO, "io"), (90.0, HOOK, "in")]),
+         cam=[(89.2, HOOK_ALTO, "io"), ((N - 1) / FPS, HOOK, "in")]),
 ]
 
 
@@ -377,7 +377,7 @@ def audio():
     out = os.path.join(TMP, "audio.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VOCE, "-af",
                     f"apad,atrim=0:{DUR},afade=t=in:d=0.02,afade=t=out:st={DUR - 0.02}:d=0.02,"
-                    "loudnorm=I=-14:TP=-2.2:LRA=9", "-ar", "48000", "-ac", "2", out], check=True)
+                    "loudnorm=I=-13.4:TP=-2.2:LRA=9", "-ar", "48000", "-ac", "2", out], check=True)
     return out
 
 
