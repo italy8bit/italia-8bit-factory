@@ -45,3 +45,19 @@ neon diventano forme senza lettere (stelle, frecce, cerchi). La Route 66 è negl
 | `diner_strada_sera.jpg` | Diner sulla strada al crepuscolo, auto anni '50, pompe di benzina | Esterno del ristorante (senza insegne) |
 | `pizza_fritta_tagliere.jpg` | Pizza fritta a mezzaluna, ripieno di ricotta, tagliere | Basso dopoguerra: "a ogge a otto" |
 | `pizza_fritta_carta.jpg` | Pizza fritta nella carta paglia | Basso dopoguerra |
+
+## Terza serie: Napoli vera, foto di Giulio (14/12/2026)
+Cosa sono (verificato dove indicato). **Non si copiano:** volti di persone reali (il murale di Maradona e le foto),
+marchi (maglie, ombrelloni, insegne, scommesse, squadre), scritte e striscioni. Si prendono vie, case, colori, luci.
+
+| File | Cosa mostra | Per quale scena |
+|---|---|---|
+| `quartieri_largo_maradona_*.jpg` (3) | Quartieri Spagnoli, Largo Maradona: palazzi alti color tufo, persiane verdi, fili di lampadine, bandierine, bancarelle | Vicolo di Napoli (solo case, persiane, fili di luci) |
+| `quartieri_vicolo_striscione.jpg` | Vicolo dei Quartieri: balconi di ferro, panni stesi, lampioni a globo, collina verde in fondo | Napoli '700 / dopoguerra (lo striscione no) |
+| `vicolo_fiori_nuvole.jpg` | Vicolo con banchi di fiori, nuvole di cartone appese, basoli bagnati | Atmosfera vicolo (scritte no) |
+| `vicolo_nennella_sera.jpg` | Trattoria Nennella (Quartieri Spagnoli) di sera: tendone, tavoli in strada, paletti tricolore | Napoli di sera (nessun logo) |
+| `cappella_pappacoda_portale_gotico.jpg` | Cappella Pappacoda (1415), portale gotico di marmo di Antonio Baboccio, San Michele in cima; facciata di tufo | Dettaglio di chiesa nei vicoli |
+| `quartieri_vicolo_basoli_bagnati.jpg` | Vicolo lungo e stretto: case ocra e arancio, portoni ad arco di piperno, basoli lucidi | Vicolo '700 (forma della strada) |
+| `quartieri_vicolo_cuori_bandierine.jpg` | Vicolo giallo con bandierine e fili di luci, palazzo di tufo in fondo | Vicolo (cuori con scritte no) |
+| `plebiscito_*.jpg` (4) | Piazza del Plebiscito: basilica di San Francesco di Paola (cupola, pronao a colonne), colonnato a emiciclo, due statue equestri, basoli a ventaglio | Napoli 1889: la piazza (esisteva già: basilica 1816-1846) |
+| `pizza_fritta_cartoccio.jpg` | Pizza fritta nel cartoccio di carta | Basso dopoguerra ("a ogge a otto") |
