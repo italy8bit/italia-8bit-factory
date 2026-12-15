@@ -62,6 +62,7 @@ Si lavora a pezzi: ogni pezzo si guarda e si corregge prima del successivo.
 | 87.9-89.1 | A | Pineapple on pizza? |
 | 89.3-90.0 | A | Follia. |
 | 90.3-94.0 | A | And you? Pineapple on pizza... yes or no? Tell me in the comments. |
+| 94.2-95.0 | A | Capisci? |
 
 Pezzi del proof: 1 = 0-24 s (pizzeria + Gaeta), 2 = 24-62,6 (Napoli + 1889), 3 = 62,6-96 (Canada + chiusura).
 Giulio, 15/12 sera: via libera sul testo; aggiunta la domanda ai commenti prima di "Capisci?", video a 96 s.
