@@ -26,7 +26,9 @@ Oggetti 3D vicini (tavola, corde) coprono Alex ma non il muso. Nessuna violenza 
 | 14 | 67,0-71,4 | mappa del 1492 | stessa inquadratura | dove credeva di essere: l'Asia | ASIA |
 | 15 | 71,4-77,9 | mappa vera | stessa inquadratura, cambio di mappa (payoff) | le Americhe al posto dell'Asia | CONTINENT / HISTORY |
 | 16 | 77,9-87,7 | isola | dolly out lento-veloce | villaggio Lucayan da lontano (fuoco, canoe) | EMPTY? / THOUSANDS OF YEARS |
-| 17 | 87,7-92,5 | mappa vera | vista larga sull'Atlantico | tante rotte dall'Europa alle Americhe, piccole navi | COLONIZATION / CONQUEST |
+| 17 | 87,7-90,8 | mappa vera | vista larga sull'Atlantico | tante rotte dall'Europa alle Americhe, piccole navi | COLONIZATION |
+| 17b | 90,8-91,6 | mappa vera | punch-in sui Caraibi | spilli rossi che spuntano uno dopo l'altro sulle coste | CONQUEST |
+| 17c | 91,6-92,5 | isola al tramonto | whip-pan | villaggio vuoto: fuoco spento, canoe abbandonate, nessuno | SUFFERING |
 | 18 | 92,5-97 | mare aperto | stesso punto dell'apertura; dolly out finale 0,7 s = primo fotogramma | Alex in acqua: "Capisci? History." + occhiolino | - |
 
 Nuovo nel mondo: mappa NASA allargata (lon -100..45, lat -10..70), Spagna che si accende (Natural Earth),

@@ -299,6 +299,8 @@ function island(scene, surf, isl, height, LP) {
 // acqua con due rematori minuscoli. Niente primi piani, niente volti: gente e vita viste dalla nave.
 function villaggio(scene, surf, isl, P, rings, rnd, height, LP) {
   const a0 = isl.villaggio.a ?? 0.6;                     // angolo del villaggio sull'isola (verso la spiaggia)
+  // vuoto (Columbus v2, "suffering"): nessuno, fuoco spento senza fumo, canoe abbandonate, un tetto ceduto
+  const vuoto = !!isl.villaggio.vuoto;
   const wall = surf({ color: new THREE.Color('#a8804c') }), wall2 = surf({ color: new THREE.Color('#7a5630') });
   const thatch = surf({ color: new THREE.Color('#d4aa5c') }), thatch2 = surf({ color: new THREE.Color('#a87e3a') });
   const dark = surf({ color: new THREE.Color('#2a1a10') });
@@ -314,18 +316,26 @@ function villaggio(scene, surf, isl, P, rings, rnd, height, LP) {
     for (const m of [w, r, band, top]) { m.castShadow = true; m.receiveShadow = true; g.add(m); }
     g.add(door);
     g.position.set(b[0], b[1] - 0.15, b[2]); g.rotation.y = -a; g.scale.setScalar(sc); scene.add(g);
+    if (vuoto && i === 3) { r.rotation.z = 0.45; r.position.set(0.5, 2.0, 0); band.visible = false; top.visible = false; }
   });
   // fuoco: anello di pietre, fiamma arancio, fumo a sbuffi periodici (giri interi in LP)
   const fb = at(a0, 0.68);
   const flame = surf({ color: new THREE.Color('#ff9a2a'), emissive: new THREE.Color('#ff6a10'), emissiveIntensity: 1.2 });
   const fl = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.9, 6), flame); fl.position.set(fb[0], fb[1] + 0.45, fb[2]); scene.add(fl);
+  fl.visible = !vuoto;
+  if (vuoto) {                                            // cenere e due tizzoni spenti
+    const ash = surf({ color: new THREE.Color('#3a3634') });
+    const c0 = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, 0.08, 8), ash); c0.position.set(fb[0], fb[1] + 0.04, fb[2]); scene.add(c0);
+    for (const r of [0.4, -0.7]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.9, 5), ash);
+      t.position.set(fb[0], fb[1] + 0.12, fb[2]); t.rotation.set(Math.PI / 2, r, 0); scene.add(t); }
+  }
   const stone = surf({ color: new THREE.Color('#7a7a80') });
   for (let i = 0; i < 7; i++) { const st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22, 0), stone);
     st.position.set(fb[0] + 0.6 * Math.cos(i), fb[1] + 0.05, fb[2] + 0.6 * Math.sin(i)); scene.add(st); }
   const NP = 18, puffs = [];
   for (let i = 0; i < NP; i++) {
     const m = surf({ color: new THREE.Color(i % 2 ? '#e4e0dc' : '#c8c4c4'), emissive: new THREE.Color('#5a5658') });
-    const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 0), m); scene.add(s); puffs.push(s);
+    const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 0), m); s.visible = !vuoto; scene.add(s); puffs.push(s);
   }
   // canoe scavate nel tronco: tre in secca sulla sabbia bagnata, una in acqua con due rematori
   const wood = surf({ color: new THREE.Color('#6e4626') }), inside = surf({ color: new THREE.Color('#3a2414') });
@@ -350,12 +360,12 @@ function villaggio(scene, surf, isl, P, rings, rnd, height, LP) {
     const b = at(a0 + da, 0.92); const c = canoe(0); c.position.set(b[0], b[1] - 0.3, b[2]); c.rotation.y = -(a0 + da) + Math.PI / 2 + ry;
   });
   const wa = a0 - 0.15, wr = isl.r * 1.2;
-  const cw = canoe(2), wx = isl.x + Math.cos(wa) * wr, wz = isl.z + Math.sin(wa) * wr;
+  const cw = canoe(vuoto ? 0 : 2), wx = isl.x + Math.cos(wa) * wr, wz = isl.z + Math.sin(wa) * wr;
   cw.rotation.y = -wa;                                    // scivola parallela alla costa
   return (tau) => {
     const ph = tau / LP;
     cw.position.set(wx, height(wx, wz, tau) - 0.25, wz);
-    cw.rotation.z = 0.06 * Math.sin(Math.PI * 2 * ph * 2);
+    cw.rotation.z = vuoto ? 0.5 : 0.06 * Math.sin(Math.PI * 2 * ph * 2);   // vuota: alla deriva, inclinata
     fl.scale.set(1, 0.85 + 0.25 * Math.abs(Math.sin(Math.PI * 2 * ph * 8)), 1);
     puffs.forEach((s, i) => {
       const f = (ph * 4 + i / NP) % 1;                  // 4 giri di fumo per periodo

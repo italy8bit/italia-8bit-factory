@@ -148,6 +148,19 @@ export async function create(spec, { W, H }) {
     const s = ship(surf, { tipo: j % 3 ? 'caravella' : 'nao', seed: 10 + j }); s.group.scale.setScalar(0.05); s.group.visible = false; scene.add(s.group);
     return { cv, ds, s, ritardo: (j % 4) * 0.07 };
   });
+  // conquista (scena 5, v2): spilli rossi che spuntano uno dopo l'altro sulle coste delle Americhe (spec.conquista 0..1
+  // o conquistaFrames). Solo segni sulla mappa, niente violenza mostrata.
+  const CONQ = [[-66, 18.4], [-70, 19], [-76, 20.5], [-82, 22.8], [-87, 21], [-96, 19.2], [-90, 15], [-83, 10], [-75, 10.5],
+    [-67, 10.5], [-61, 10.6], [-52, 4.9], [-48, -1.4], [-38.5, -3.7], [-35, -8], [-80, 26], [-77, 35], [-74, 40.6], [-71, 42.4],
+    [-66, 45], [-71, 46.8], [-60, 46], [-83, 9]];
+  const conq = CONQ.map(([lo, la], j) => {
+    const [x, z] = xy(lo, la), g = new THREE.Group();
+    const pin = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.6, 8), surf({ color: new THREE.Color('#c4261f') }));
+    pin.rotation.x = Math.PI; pin.position.y = 1.6; g.add(pin);
+    const top = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), surf({ color: new THREE.Color('#c4261f') })); top.position.y = 2.5; g.add(top);
+    g.position.set(x, 0, z); g.scale.setScalar(1.1); g.visible = false; scene.add(g);
+    return { g, at: (j * 0.61803) % 1 };
+  });
   // segnaposto (spilli rossi) su Genova, Palos e l'arrivo
   const pinMat = surf({ color: new THREE.Color('#c4261f') }), pinTop = surf({ color: new THREE.Color('#fff6ec') });
   const anchors = {}, pins = {};
@@ -182,6 +195,9 @@ export async function create(spec, { W, H }) {
     const fr = (a, d) => a ? a[Math.min(a.length - 1, Math.max(0, Math.round(t * 30)))] : d;
     if (spagnaMat) spagnaMat.opacity = fr(spec.spagnaFrames, spec.spagna ?? 0);
     const cr = fr(spec.colonieFrames, spec.colonie ?? 0);
+    const kq = fr(spec.conquistaFrames, spec.conquista ?? 0);
+    for (const { g, at } of conq) { const u = (kq - at * 0.85) / 0.15; g.visible = u > 0;
+      g.scale.setScalar(1.1 * (u >= 1 ? 1 : 1.25 * Math.sin(Math.min(1, Math.max(0, u)) * Math.PI * 0.62) / Math.sin(Math.PI * 0.62))); }
     for (const { cv, ds, s, ritardo } of colonie) {
       const u = Math.min(1, Math.max(0, (cr - ritardo) / (1 - 0.21)));
       ds.forEach((m, k) => { m.visible = u > 0 && k / ds.length < u; });
