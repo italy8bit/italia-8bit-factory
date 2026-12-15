@@ -77,15 +77,19 @@ PEZZI = [
     (0.15, 6, "*History.*", "History.", ALEX, "en"),
 ]
 CODA = 1.0
-VEL = {ALEX: 1.24, SPI: 1.26}   # parlato svelto (montaggio dinamico)
-K_PAUSA = 0.6                    # pause accorciate                       # occhiolino e ritorno sulla prima inquadratura (loop)
+VEL = {ALEX: 1.17, SPI: 1.19}   # parlato svelto (montaggio dinamico)
+K_PAUSA = 0.6                    # pause accorciate
+PAUSA_SCENA = 0.3                # pausa extra tra una scena e l'altra (Giulio, 15/12)                       # occhiolino e ritorno sulla prima inquadratura (loop)
 
 
 def genera():
     from kokoro_onnx import Kokoro
     K = Kokoro(str(MOD / "kokoro-v1.0.onnx"), str(MOD / "voices-v1.0.bin"))
-    pezzi, t = [], 0.0
+    pezzi, t, prima = [], 0.0, 1
     for pausa, sc, sub, detto, voce, lang in PEZZI:
+        if sc != prima:
+            t += PAUSA_SCENA
+            prima = sc
         if lang == "it":
             s, _ = K.create(detto, voice=voce, speed=1.0, lang="it")
         else:
