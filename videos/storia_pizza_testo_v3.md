@@ -70,8 +70,9 @@ Fatti: tutti da `docs/fonti/storia_pizza.md` (2 fonti ciascuno). A = Alex, S = S
 | 89,0-90,0 | - | dolly out = primo fotogramma (loop) | - |
 
 ## Capitolo pizza fritta (solo se Giulio lo vuole tenere: tra 1889 e Canada, circa 10 s)
-| A | After the war, Naples is poor. | - |
+| Chi | Battuta | Scritta grande |
 |---|---|---|
+| A | After the war, Naples is poor. | - |
 | A | Fried pizza is sold 'a ogge a otto': | A OGGE A OTTO |
 | A | eat today, pay in eight days. | PAY IN 8 DAYS |
 | A | Buy now, pay later? Naples did it first. | - |
