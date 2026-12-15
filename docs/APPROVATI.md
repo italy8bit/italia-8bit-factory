@@ -75,6 +75,7 @@ La data è quella dei fogli orari.
 | The history of pizza: durata 90 s col testo intero (le voci vere durano circa 70 s, non entrano in 60 s); tempi degli stacchi presi dalle voci | `tools/voce_storia_pizza.py`, `audio/voice/storia_pizza/pezzi.json` | APPROVATO | 14/12/2026 |
 | The history of pizza: testo v3 (5 storie per intero, niente mappa, senza pizza fritta, "Booooh"); si fa a pezzi | `videos/storia_pizza_testo_v3.md` | APPROVATO | 15/12/2026 |
 | The history of pizza: proof pezzo 1 (0-24 s, pizzeria + Gaeta) | `output/storia_pizza/pezzo_1_contact.png`, `tools/proof_storia_pizza.py` | APPROVATO | 15/12/2026 |
+| The history of pizza: durata 96 s con la domanda finale ai commenti; via libera sul testo finale ("12 pizzas", "oldest written 'pizza' we know of", UNESCO "world heritage") | `tools/voce_storia_pizza.py`, `videos/storia_pizza_testo_v3.md` | APPROVATO | 15/12/2026 |
 | REGOLA MAPPE: ogni mappa usa la mappa NASA in stile 8bit (rilievi e fondali veri, metodo di Columbus/Made in Italy). Generatore per qualsiasi zona | `tools/mappa_nasa.py`, `assets/geo/nasa/` | APPROVATO | 14/12/2026 |
 | The history of pizza: inquadrature del plastico (camera bassa sulla mappa, orizzonte e cielo sopra) | `tools/prove_luoghi/plastico.json`, `output/storia_pizza/mondo/08_plastico.png` | APPROVATO | 14/12/2026 |
 | pizza30 "How to make real Italian pizza" (video ufficiale n.1) | `archive/pizza30/` | APPROVATO E CONSEGNATO | 09/12/2026 |

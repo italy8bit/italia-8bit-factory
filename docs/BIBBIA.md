@@ -59,10 +59,13 @@ Tutti gli altri video seguono le regole normali.
 Solo per questo video (storyboard: `videos/storia_pizza_storyboard.md`):
 1. Alex vestito da pizzaiolo con i baffoni all'insù (`characters/alex_pizzaiolo.py`), in deroga a "niente caricature";
    i baffi si drizzano per lo shock (riquadro 3 e IMPACT).
-2. Parole italiane dentro il video inglese, come "Capisci?": "Bo." (alle 29 luci) e "Follia." (chiusura).
+2. Parole italiane dentro il video inglese, come "Capisci?": "Booooh" (la lettera della regina) e "Follia." (chiusura).
 3. Scritta nella scena: il "66" sullo scudo da strada stile Route 66 davanti al diner (Ontario 1962).
 4. Spicchio (la pizza) è un oggetto di scena: piccolo, più degli NPC, vola e sbuca (forno, alto, carrozza).
 5. Battute e gag approvate: "First delivery in history. No tip."; il parcheggiatore abusivo che fischia alla carrozza.
+6. Durata 96 s invece di 90 (Giulio 15/12: "hai il permesso di allungare il video", "aggiungi la frase numero 1 alla fine
+   anche se viene più lungo"): domanda ai commenti prima di "Capisci?" ("And you? Pineapple on pizza... yes or no?
+   Tell me in the comments."). La chiusura resta "Capisci?" + occhiolino; il loop resta perfetto.
 
 ### Glossario
 | Termine | Significato |

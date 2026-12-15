@@ -9,7 +9,7 @@ Il video di **Santa Lucia** (Andrea) si finisce con le regole con cui è nato. I
 Eccezione del solo video **"Who is Alex Donghi?"** (Giulio, 12/12): "mamma mia", battuta su "French" e parolaccia
 ammessi (Bibbia v1.4).
 Eccezione del solo video **"The history of pizza"** (Giulio, 14/12): Alex pizzaiolo coi baffoni, "Bo." e "Follia.",
-lo scudo "66" (Bibbia v1.5).
+lo scudo "66", durata 96 s con domanda finale ai commenti (Bibbia v1.5).
 
 ## Il flusso
 Giulio chiede il video alla chat Claude -> la chat scrive il **prompt video** (modello: Bibbia, sezione 18) ->
