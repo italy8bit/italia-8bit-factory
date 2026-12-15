@@ -1,7 +1,7 @@
 # Pizza's story: pacchetto pubblicazione
 
 Video: `output/storia_pizza/proof_storia_pizza.mp4` (96 s, 1080x1920, inglese).
-Copertine (fotogramma di 1:08, titolo "PIZZA'S STORY"): `copertina_9x16.png` (Instagram, TikTok, YouTube Shorts) e `copertina_16x9.png` (YouTube classico).
+Copertina (fotogramma di 1:08, "PIZZA'S" rosso + "STORY" bianco, Spicchio piccolino): `copertina_9x16.png`, unica per Instagram, TikTok e YouTube Shorts.
 **Non pubblicato da noi: lo pubblica Giulio.** I fatti sono tutti verificati in `docs/fonti/storia_pizza.md`.
 
 ---
@@ -50,13 +50,6 @@ Bonus facts:
 Pineapple on pizza: yes or no? Tell me in the comments 👇
 
 #pizza #history #italy #pixelart #8bit
-```
-
-## YouTube (miniatura 16:9)
-
-Se lo carichi anche come video normale, usa `copertina_16x9.png`. Titolo:
-```
-Pizza's story (pineapple included) 🍍
 ```
 
 ---

@@ -118,15 +118,32 @@ def scala_per(parti, larga, smax=4):
                 if sum(AF.text_mask(x).shape[1] for x, _ in parti) * s + 6 * s * (len(parti) - 1) + 8 * s <= larga)
 
 
+def riga_bianca(fr, testo, sc, cy):
+    """Riga IMPACT con la faccia bianca (invece di crema): stessa estrusione verde scuro."""
+    prima = fr.copy()
+    PW.parola_impact(fr, [(testo, "crema")], sc, cy)
+    cambiato = np.any(fr != prima, 2)
+    for da, a in ((IF.PAL[4], (255, 255, 255)), ((0xEE, 0xE8, 0x8C), (0xDC, 0xDC, 0xD8))):
+        m = cambiato & np.all(fr == np.array(da, np.uint8), 2)
+        fr[m] = a
+
+
 def verticale():
-    """Il fotogramma di 1:08 così com'è nel video (senza sottotitolo) + titolo + Spicchio piccolino."""
+    """Giulio 15/12: il fotogramma di 1:08 senza "CANADA?!" e senza sottotitolo; titolo su due righe
+    "PIZZA'S" (rosso) e "STORY" (bianco); Spicchio piccolino."""
     fin = fondo_3d()
-    i = int(round(T_COP * PS.FPS))
-    fr = PS.impact(fin.copy(), T_COP, i, int(PS.bocca("alex")[i]))
-    PW.parola_impact(fr, TITOLO, scala_per(TITOLO, W - 16, 3), 118)
-    sp, msp = spicchio_fuori(cam_imp(), (0.72, 1.95, 0.25), 0.55)
-    _, ma = alex_fuori(cam_imp())
+    g = PW.verde(fin)
+    fr = g.copy()
+    cam = cam_imp()
+    sp, msp = spicchio_fuori(cam, (0.72, 1.95, 0.25), 0.55)
+    al, ma = alex_fuori(cam)
     metti(fr, sp, msp & ~IF.dilate(ma, 5))
+    metti(fr, al, ma)
+    r1 = [("PIZZA'S", "rosso")]
+    sc = scala_per(r1, W - 16, 6)
+    h = AF.text_mask("PIZZA'S").shape[0] * sc
+    PW.parola_impact(fr, r1, sc, 118 + h // 2)
+    riga_bianca(fr, "STORY", sc, 118 + h + 6 * sc // 2 + 8 + h // 2)
     SB.firma(fr)
     p = os.path.join(OUT, "copertina_9x16.png")
     Image.fromarray(fr).resize((W * 3, H * 3), Image.NEAREST).save(p)
@@ -174,5 +191,4 @@ def orizzontale():
 
 
 if __name__ == "__main__":
-    print(verticale())
-    print(orizzontale())
+    print(verticale())                     # Giulio 15/12: "solo 9:16" (orizzontale() resta, non si usa)
