@@ -3,8 +3,8 @@
   9:16  1080x1920  Instagram Reels, TikTok, YouTube Shorts  -> output/storia_pizza/copertina_9x16.png
   16:9  1280x720   YouTube (miniatura classica)              -> output/storia_pizza/copertina_16x9.png
 
-Fondo verde IMPACT, "PINEAPPLE PIZZA IS... CANADA?!", Alex coi baffi all'insù (scioccato) e Spicchio con l'ananas,
-contorno avorio. Ogni pezzo è disegnato sulla griglia nativa 360x640 e poi ingrandito nearest (pixel puliti).
+Giulio 15/12: il fotogramma IMPACT di 1:08 ("CANADA?!", Alex coi baffi su) + titolo "PIZZA'S STORY" ("PIZZA'S" in
+rosso); nel 9:16 anche Spicchio piccolino. Contorno avorio. Ogni pezzo è disegnato sulla griglia nativa 360x640 e poi ingrandito nearest (pixel puliti).
 Uso: python3 -m tools.copertina_storia_pizza
 """
 from __future__ import annotations
@@ -88,11 +88,45 @@ def personaggi(fr, cam, punto_sp, scala_sp):
     metti(fr, al, ma)
 
 
+T_COP = 68.0                     # Giulio 15/12: "utilizza questo frame al secondo 1:08" (IMPACT "CANADA?!")
+TITOLO = [("PIZZA'S", "rosso"), ("STORY", "crema")]     # titolo: "PIZZA'S" in rosso
+
+
+def fondo_3d():
+    """Il fotogramma 3D (diner, Ontario) di 1:08, prima di personaggi e scritte: rendi() con disegna() sostituito."""
+    cache = os.path.join(PS.TMP, f"copertina_{T_COP:.2f}.npy")
+    if os.path.exists(cache):
+        return np.load(cache)
+    preso = {}
+    vero = PS.disegna
+    PS.disegna = lambda i, fin, ta, ts: preso.setdefault("fin", fin.copy())
+    try:
+        PS.rendi([int(round(T_COP * PS.FPS))], lambda i, img: None)
+    finally:
+        PS.disegna = vero
+    np.save(cache, preso["fin"])
+    return preso["fin"]
+
+
+def cam_imp(t=T_COP):
+    u = (t - PS.T_IMP[0]) / (PS.T_IMP[1] - PS.T_IMP[0])
+    return SB.lerp_cam(*PS.IMPACT_CAM, PS.ease_out(u))
+
+
+def scala_per(parti, larga, smax=4):
+    return next(s for s in range(smax, 0, -1)
+                if sum(AF.text_mask(x).shape[1] for x, _ in parti) * s + 6 * s * (len(parti) - 1) + 8 * s <= larga)
+
+
 def verticale():
-    fr = fondo()
-    scritte(fr, 100, W - 16)
-    cam = {"eye": [0.0, 1.3, 3.9], "target": [0.0, 1.95, 0.0], "mm": 30}
-    personaggi(fr, cam, (0.52, 1.5, 0.5), 1.2)
+    """Il fotogramma di 1:08 così com'è nel video (senza sottotitolo) + titolo + Spicchio piccolino."""
+    fin = fondo_3d()
+    i = int(round(T_COP * PS.FPS))
+    fr = PS.impact(fin.copy(), T_COP, i, int(PS.bocca("alex")[i]))
+    PW.parola_impact(fr, TITOLO, scala_per(TITOLO, W - 16, 3), 118)
+    sp, msp = spicchio_fuori(cam_imp(), (0.72, 1.95, 0.25), 0.55)
+    _, ma = alex_fuori(cam_imp())
+    metti(fr, sp, msp & ~IF.dilate(ma, 5))
     SB.firma(fr)
     p = os.path.join(OUT, "copertina_9x16.png")
     Image.fromarray(fr).resize((W * 3, H * 3), Image.NEAREST).save(p)
@@ -100,23 +134,39 @@ def verticale():
 
 
 def orizzontale():
-    """640x360 nativi -> 1280x720: personaggi a sinistra, scritte a destra (tele 360x640 ritagliate)."""
-    g1 = fondo(150, 70)
-    fr = np.concatenate([g1, g1], 1)[140:500, :640].copy()               # Bayer periodico: nessuna cucitura
-    tela = fondo()
-    cam = {"eye": [0.0, 1.2, 4.2], "target": [0.0, 1.35, 0.0], "mm": 30}
-    personaggi(tela, cam, (0.62, 1.05, 0.5), 1.25)
-    diff = np.abs(tela.astype(int) - fondo().astype(int)).sum(2) > 0
-    pezzo = slice(140, 500)
-    sx = slice(10, 10 + W)
-    fr[:, sx][diff[pezzo]] = tela[pezzo][diff[pezzo]]
+    """640x360 nativi -> 1280x720. Fondo: lo stesso diner verde di 1:08 (ritaglio 320x180 ingrandito 2x);
+    Alex a sinistra, titolo e CANADA?! a destra (Spicchio solo nel 9:16)."""
+    g = PW.verde(fondo_3d())
+    r0 = 230
+    fr = np.repeat(np.repeat(g[r0:r0 + 180, 20:340], 2, 0), 2, 1).copy()
+    cam = cam_imp()
+    al, ma = alex_fuori(cam)
+    y0, x0 = 225, -85                                        # righe 225-585 della tela verticale, spostate a sinistra
+    tela = np.zeros((360, 640, 3), np.uint8)
+    m_al = np.zeros((360, 640), bool)
+    m_sp = np.zeros((360, 640), bool)
+    for img, m, dst in ((al, ma, m_al),):
+        a, b = max(0, -x0), W
+        tela_r = tela[:, a + x0:b + x0]
+        mm = m[y0:y0 + 360, a:b]
+        tela_r[mm] = img[y0:y0 + 360, a:b][mm]
+        dst[:, a + x0:b + x0] = mm
+    m_sp &= ~IF.dilate(m_al, 5)
+    for m in (m_sp, m_al):
+        ring = IF.dilate(m, 4) & ~m
+        edge = IF.dilate(m, 5) & ~IF.dilate(m, 4)
+        fr[edge] = IF.PAL[0]
+        fr[ring] = IF.IVORY
+        fr[m] = tela[m]
     t = fondo()
-    scritte(t, 40, 300)
+    canada = [("CANADA", "crema"), ("?!", "rosso")]
+    PW.parola_impact(t, TITOLO, scala_per(TITOLO, 352, 4), 112)
+    PW.parola_impact(t, canada, scala_per(canada, 352, 4), 172)
     dm = np.abs(t.astype(int) - fondo().astype(int)).sum(2) > 0
     ys, xs = np.nonzero(dm)
     blocco, bm = t[ys.min():ys.max() + 1, xs.min():xs.max() + 1], dm[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     bh, bw = bm.shape
-    cx, cy = 640 - bw - 18, (360 - bh) // 2
+    cx, cy = 640 - bw - 14, (360 - bh) // 2 - 20
     fr[cy:cy + bh, cx:cx + bw][bm] = blocco[bm]
     p = os.path.join(OUT, "copertina_16x9.png")
     Image.fromarray(fr).resize((1280, 720), Image.NEAREST).save(p)
