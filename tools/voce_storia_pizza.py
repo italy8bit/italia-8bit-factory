@@ -47,12 +47,12 @@ PEZZI = [                        # testo v3 (Giulio 15/12): 5 storie raccontate 
     ("earlier", "A", "And that pizza existed decades earlier.", "en", 0.4),
     ("who", "S", "So who wrote the letter?", "en", 0.45),
     ("bo", "A", "Booooh.", "it", 0.35),
-    ("andpine", "S", "And pineapple?", "en", 1.0),
-    ("hawaii", "A", "Pineapple pizza? Not from Hawaii. Not Italian. It's...", "en", 0.5),
+    ("andpine", "S", "And pineapple pizza?", "en", 1.0),
+    ("hawaii", "A", "Not from Hawaii. Not from Italy. It's...", "en", 0.5),
     ("canadian", "A", "CANADIAN.", "en", 0.4),                       # IMPACT
     ("impact", "-", "", "", 0.6),
-    ("y1962", "A", "Canada, nineteen sixty-two. A Greek-born cook adds canned pineapple.", "en", 0.3),
-    ("brand", "A", "The name 'Hawaiian'? Just the brand on the can.", "en", 0.5),
+    ("y1962", "A", "Canada, nineteen sixty-two. A Greek-born cook puts canned pineapple on a pizza.", "en", 0.3),
+    ("brand", "A", "Why 'Hawaiian'? That was the brand name on the can.", "en", 0.5),
     ("unesco", "A", "In twenty seventeen, UNESCO protected the art of the Neapolitan pizza maker.", "en", 1.2),
     ("hands", "A", "Not the pizza. The hands that make it.", "en", 0.6),
     ("pine", "S", "So... pineapple?", "en", 0.7),
@@ -91,8 +91,31 @@ def sintesi():
     return out
 
 
+BLOCCA_FINO_A = "bo"             # pezzi 1 e 2 già visti da Giulio (15/12): i loro tempi non si muovono più
+
+
 def impagina(suoni):
-    """Mette i pezzi in fila e allarga le pause finché l'ultimo finisce a FINE."""
+    """Mette i pezzi in fila e allarga le pause finché l'ultimo finisce a FINE. I pezzi fino a BLOCCA_FINO_A tengono
+    i tempi di pezzi.json; si stringono o allargano solo le pause dopo."""
+    vecchio = ROOT / "audio" / "voice" / "storia_pizza" / "pezzi.json"
+    if BLOCCA_FINO_A and vecchio.exists():
+        V = {p["id"]: p for p in json.loads(vecchio.read_text())["pezzi"]}
+        ids = [p[0] for p in PEZZI]
+        n = ids.index(BLOCCA_FINO_A) + 1
+        info = [dict(V[i]) for i in ids[:n]]
+        resto = PEZZI[n:]
+        dur = {p[0]: (len(suoni[p[0]]) / SR if p[1] != "-" else 0.0) for p in resto}
+        hold = sum(p[4] for p in resto if p[1] == "-")
+        el = sum(p[4] for p in resto if p[1] != "-")
+        t = info[-1]["fine"]
+        k = (FINE - t - sum(dur.values()) - hold) / el
+        if k < 0.75:
+            print(f"ATTENZIONE: pause strette (x{k:.2f})")
+        for pid, chi, testo, lang, g in resto:
+            t += g if chi == "-" else g * k
+            info.append({"id": pid, "chi": chi, "testo": testo, "inizio": round(t, 3), "fine": round(t + dur[pid], 3)})
+            t += dur[pid]
+        return info, k
     dur = {p[0]: (len(suoni[p[0]]) / SR if p[1] != "-" else 0.0) for p in PEZZI}
     base_d = {p[0]: (p[4] if p[1] != "-" else 0.0) for p in PEZZI}
     hold = {p[0]: (p[4] if p[1] == "-" else 0.0) for p in PEZZI}

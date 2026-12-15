@@ -99,7 +99,7 @@ export async function create(spec, { W: SW, H: SH }) {
 
   // ---------------------------------------------------------------- oggetti di scena
   // PIZZA tonda (margherita): cornicione, pomodoro, mozzarella a chiazze, basilico. r in metri (0.15 = 30 cm)
-  const mozz = col('#f8f2e2'), salsa = col('#cc3424'), bas = col('#2e7c30'), crust = col('#e0a048'), burnt = col('#7a3418');
+  const mozz = col('#f8f2e2'), salsa = col('#cc3424'), bas = glow('#3fae35'), crust = col('#e0a048'), burnt = col('#7a3418');
   function pizza(x, y, z, { r = 0.16, cooked = true, ry = 0, parent = scene, seed = 1, plain = false } = {}) {
     const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g);
     const add = (geo, m, px, py, pz, sh = false) => put(geo, m, px, py, pz, sh, g);
@@ -110,7 +110,7 @@ export async function create(spec, { W: SW, H: SH }) {
     if (plain) { g.children[0].material = g.children[1].material = col('#f0c26c'); for (let k = 0; k < 3; k++) { const a = k * 2.3 + seed, d = r * 0.6 * hash(k, seed, 77); add(new THREE.SphereGeometry(r * 0.08, 4, 3), burnt, d * Math.cos(a), 0.014, d * Math.sin(a)).scale.set(1, 0.3, 1); } return g; }
     add(new THREE.CylinderGeometry(r * 0.8, r * 0.8, 0.006, 18), salsa, 0, 0.015, 0);
     for (let k = 0; k < 5; k++) { const a = k * 1.3 + seed, d = r * (k ? 0.45 : 0); add(new THREE.CylinderGeometry(r * 0.17, r * 0.2, 0.008, 8), mozz, d * Math.cos(a), 0.02, d * Math.sin(a)); }
-    for (let k = 0; k < 3; k++) { const a = k * 2.1 + seed + 0.6, l = add(new THREE.SphereGeometry(r * 0.09, 5, 3), bas, r * 0.3 * Math.cos(a), 0.026, r * 0.3 * Math.sin(a)); l.scale.set(1.6, 0.3, 0.8); l.rotation.y = a; }
+    for (let k = 0; k < 3; k++) { const a = k * 2.1 + seed + 0.6, l = add(new THREE.SphereGeometry(r * 0.12, 5, 3), bas, r * 0.3 * Math.cos(a), 0.03, r * 0.3 * Math.sin(a)); l.scale.set(1.6, 0.3, 0.8); l.rotation.y = a; }
     return g;
   }
   // ciotola con dentro un colore (pomodoro, mozzarella, basilico)

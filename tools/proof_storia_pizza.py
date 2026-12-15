@@ -243,10 +243,10 @@ SUB = {
     "fake": "But historians say that letter is probably *fake*.",
     "earlier": "And that pizza existed *decades earlier*.",
     "who": "So who wrote the letter?", "bo": "Booooh.",
-    "andpine": "And *pineapple*?", "hawaii": "Pineapple pizza? Not from Hawaii. Not Italian. It's...",
+    "andpine": "And *pineapple pizza*?", "hawaii": "Not from *Hawaii*. Not from *Italy*. It's...",
     "canadian": "...*CANADIAN.*",
-    "y1962": "Canada, *1962*. A Greek-born cook adds *canned pineapple*.",
-    "brand": "The name 'Hawaiian'? Just the *brand on the can*.",
+    "y1962": "Canada, *1962*. A Greek-born cook puts *canned pineapple* on a pizza.",
+    "brand": "Why 'Hawaiian'? That was the *brand name on the can*.",
     "unesco": "In 2017, *UNESCO* protected the art of the Neapolitan pizza maker.",
     "hands": "Not the pizza. *The hands that make it.*", "pine": "So... *pineapple*?", "onpizza": "Pineapple on pizza?",
     "follia": "Pineapple on pizza? *Follia.*", "capisci": "Pineapple on pizza? Follia. *Capisci?*",
@@ -582,6 +582,23 @@ def piani():
     return _PIANI
 
 
+VERDI = ("#4f9e3a", "#2f6e2a")                     # basilico (Giulio 15/12: "schiariscile"): il verde nella palette
+
+
+def con_verde(pal):
+    """La palette mediana non ha verdi veri (il basilico è piccolo): li mettono al posto dei colori più doppioni."""
+    rgb = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)     # noqa: E731
+    pal = list(pal)
+    for v in VERDI:
+        if v in pal:
+            continue
+        P = np.array([rgb(c) for c in pal])
+        d = np.linalg.norm(P[:, None] - P[None], axis=-1) + np.eye(len(P)) * 1e9
+        i = int(np.unravel_index(d.argmin(), d.shape)[0])
+        pal[i] = v
+    return pal
+
+
 def palette():
     from engine.web3d import frames
     imgs = []
@@ -592,7 +609,7 @@ def palette():
         probe = dict(spec, _palette_probe=True)
         for i, raw in zip(idx, frames(ws, [(i / FPS, anim_time(spec, i / FPS)) for i in idx])):
             imgs.append(style_glow(put_sky(raw, bd, i / FPS), probe, noglow_mask(raw, spec)))
-    pal = median56(np.concatenate(imgs, axis=0))
+    pal = con_verde(median56(np.concatenate(imgs, axis=0)))
     os.makedirs(TMP, exist_ok=True)
     json.dump(pal, open(os.path.join(TMP, "palette.json"), "w"))
     return pal

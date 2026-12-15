@@ -1,5 +1,5 @@
 {
- "pause_x": 0.524,
+ "pause_x": 0.439,
  "pezzi": [
   {
    "id": "hook",
@@ -151,79 +151,79 @@
   {
    "id": "andpine",
    "chi": "S",
-   "testo": "And pineapple?",
-   "inizio": 62.958,
-   "fine": 63.944
+   "testo": "And pineapple pizza?",
+   "inizio": 62.873,
+   "fine": 64.276
   },
   {
    "id": "hawaii",
    "chi": "A",
-   "testo": "Pineapple pizza? Not from Hawaii. Not Italian. It's...",
-   "inizio": 64.206,
-   "fine": 67.395
+   "testo": "Not from Hawaii. Not from Italy. It's...",
+   "inizio": 64.496,
+   "fine": 66.856
   },
   {
    "id": "canadian",
    "chi": "A",
    "testo": "CANADIAN.",
-   "inizio": 67.605,
-   "fine": 68.282
+   "inizio": 67.032,
+   "fine": 67.709
   },
   {
    "id": "impact",
    "chi": "-",
    "testo": "",
-   "inizio": 68.882,
-   "fine": 68.882
+   "inizio": 68.309,
+   "fine": 68.309
   },
   {
    "id": "y1962",
    "chi": "A",
-   "testo": "Canada, nineteen sixty-two. A Greek-born cook adds canned pineapple.",
-   "inizio": 69.039,
-   "fine": 73.333
+   "testo": "Canada, nineteen sixty-two. A Greek-born cook puts canned pineapple on a pizza.",
+   "inizio": 68.441,
+   "fine": 73.479
   },
   {
    "id": "brand",
    "chi": "A",
-   "testo": "The name 'Hawaiian'? Just the brand on the can.",
-   "inizio": 73.594,
-   "fine": 76.181
+   "testo": "Why 'Hawaiian'? That was the brand name on the can.",
+   "inizio": 73.699,
+   "fine": 76.485
   },
   {
    "id": "unesco",
    "chi": "A",
    "testo": "In twenty seventeen, UNESCO protected the art of the Neapolitan pizza maker.",
-   "inizio": 76.81,
-   "fine": 81.852
+   "inizio": 77.012,
+   "fine": 82.054
   },
   {
    "id": "hands",
    "chi": "A",
    "testo": "Not the pizza. The hands that make it.",
-   "inizio": 82.166,
-   "fine": 84.187
+   "inizio": 82.318,
+   "fine": 84.338
   },
   {
    "id": "pine",
    "chi": "S",
    "testo": "So... pineapple?",
-   "inizio": 84.553,
-   "fine": 85.732
+   "inizio": 84.646,
+   "fine": 85.825
   },
   {
    "id": "onpizza",
    "chi": "A",
    "testo": "Pineapple on pizza?",
-   "inizio": 85.941,
-   "fine": 87.163
+   "inizio": 86.0,
+   "fine": 87.222
   },
   {
    "id": "follia",
    "chi": "A",
    "testo": "Follia.",
-   "inizio": 87.32,
-   "fine": 88.022
+   "inizio": 87.353,
+   "fine": 88.055
   },
   {
    "id": "capisci",
