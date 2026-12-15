@@ -669,7 +669,7 @@ def audio():
     out = os.path.join(TMP, "audio.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
                     f"apad,atrim=0:{DUR},afade=t=in:d=0.02,afade=t=out:st={DUR - 0.02}:d=0.02,"
-                    "loudnorm=I=-13.4:TP=-2.2:LRA=9,volume=1.6dB", "-ar", "48000", "-ac", "2", out], check=True)
+                    "lowpass=f=11000,alimiter=limit=0.45:attack=1:release=40,loudnorm=I=-14:TP=-3:LRA=11", "-ar", "48000", "-ac", "2", out], check=True)
     return out
 
 
