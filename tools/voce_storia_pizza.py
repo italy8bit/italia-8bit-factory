@@ -18,8 +18,8 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parents[1]
 MOD = Path("/home/user/voci")
 SR = 24000
-DUR = 90.0
-FINE = 88.95                     # l'ultima parola ("Capisci?") finisce qui; poi occhiolino e dolly out (loop)
+DUR = 96.0
+FINE = 94.95                     # l'ultima parola ("Capisci?") finisce qui; poi occhiolino e dolly out (loop)
 INIZIO = 0.55                    # la camera atterra, Spicchio parla
 VEL = {"A": 1.1, "S": 1.0}       # Alex un filo svelto (ritmo da short), Spicchio a 1,0 come nel campione approvato
 
@@ -30,8 +30,8 @@ PEZZI = [                        # testo v3 (Giulio 15/12): 5 storie raccontate 
     ("shock", "-", "", "", 0.7),                       # punch-in, baffi su, pausa comica
     ("sit", "A", "Sit down. Here's the real story.", "en", 0.0),
     ("y997", "A", "Year nine ninety-seven. Gaeta, a town near Naples.", "en", 1.2),    # whip-pan + discesa su Gaeta
-    ("word", "A", "In an old contract, the word 'pizza' is written for the first time.", "en", 0.6),
-    ("rent", "A", "Part of the rent? Pizzas! Twelve at Christmas, twelve at Easter.", "en", 0.6),
+    ("word", "A", "The oldest written 'pizza' we know of? It's in a rent contract.", "en", 0.6),
+    ("rent", "A", "Part of the rent? Twelve pizzas, at Christmas and at Easter.", "en", 0.6),
     ("worth", "S", "I was worth a rent?!", "en", 0.45),
     ("tip", "A", "First delivery in history. No tip.", "en", 0.35),
     ("naples", "A", "Centuries later, in Naples, pizza is cheap street food for the poor.", "en", 1.2),
@@ -53,11 +53,12 @@ PEZZI = [                        # testo v3 (Giulio 15/12): 5 storie raccontate 
     ("impact", "-", "", "", 0.6),
     ("y1962", "A", "Canada, nineteen sixty-two. A Greek-born cook puts canned pineapple on a pizza.", "en", 0.3),
     ("brand", "A", "Why 'Hawaiian'? That was the brand name on the can.", "en", 0.5),
-    ("unesco", "A", "In twenty seventeen, UNESCO protected the art of the Neapolitan pizza maker.", "en", 1.2),
+    ("unesco", "A", "In twenty seventeen, UNESCO made the art of the Neapolitan pizza maker world heritage.", "en", 1.2),
     ("hands", "A", "Not the pizza. The hands that make it.", "en", 0.6),
     ("pine", "S", "So... pineapple?", "en", 0.7),
     ("onpizza", "A", "Pineapple on pizza?", "en", 0.4),
     ("follia", "A", "Follia.", "it", 0.3),
+    ("cta", "A", "And you? Pineapple on pizza... yes or no? Tell me in the comments.", "en", 0.5),
     ("capisci", "A", "Capisci?", "it", 0.4),
 ]
 
@@ -91,7 +92,7 @@ def sintesi():
     return out
 
 
-BLOCCA_FINO_A = "bo"             # pezzi 1 e 2 già visti da Giulio (15/12): i loro tempi non si muovono più
+BLOCCA_FINO_A = None             # 15/12 sera: testo finale rivisto, si reimpagina tutto
 
 
 def impagina(suoni):

@@ -1,6 +1,6 @@
-"""Musica ed effetti di "The history of pizza" (90 s, 120 BPM, chiptune originale in codice). PROVA 14/12/2026.
+"""Musica ed effetti di "The history of pizza" (96 s, 120 BPM, chiptune originale in codice). PROVA 14/12/2026.
 
-La minore con sapore napoletano (mandolino a tremolo, basso saltellante). 45 battute da 2 s, un accordo per battuta;
+La minore con sapore napoletano (mandolino a tremolo, basso saltellante). 48 battute da 2 s, un accordo per battuta;
 ogni sezione segue un luogo (tempi dalle voci, tools/voce_storia_pizza.py):
   pizzeria (0-6,7)  leggera | Gaeta 997 (6,7-17)  misteriosa, senza rullante | vicolo (17-24)  piena col mandolino
   Plebiscito 1889 (24-38,5)  piena; lo "scratch" a 30,5 ferma il nastro e la musica riparte | basso (38,5-46,6) rada
@@ -14,12 +14,12 @@ import numpy as np
 from engine.audio import synth as S
 
 SR, BEAT = S.SR, S.BEAT
-DUR = 90.0
+DUR = 96.0
 
 Am, Dm, E7, F_, G_, C_ = (("A1", ["A4", "C5", "E5"]), ("D2", ["D4", "F4", "A4"]), ("E2", ["E4", "G#4", "B4"]),
                           ("F1", ["F4", "A4", "C5"]), ("G1", ["G4", "B4", "D5"]), ("C2", ["E4", "G4", "C5"]))
 GIRO = [Am, Am, Dm, E7, Am, F_, E7, Am, C_, G_, Am, E7, F_, G_, C_, E7]     # giro da 16, ripetuto
-BATTUTE = [GIRO[i % 16] for i in range(44)] + [E7]                          # l'ultima torna sul La dell'inizio
+BATTUTE = [GIRO[i % 16] for i in range(47)] + [E7]                          # l'ultima torna sul La dell'inizio
 
 
 def sezione(bar):
@@ -29,7 +29,7 @@ def sezione(bar):
         return "leggera"
     if t < 24.0:
         return "dolce"
-    if t >= 80.0:
+    if t >= 82.0:
         return "dolce"
     return "piena"
 

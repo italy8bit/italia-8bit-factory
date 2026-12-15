@@ -1,5 +1,5 @@
 {
- "pause_x": 0.439,
+ "pause_x": 0.59,
  "pezzi": [
   {
    "id": "hook",
@@ -26,211 +26,218 @@
    "id": "y997",
    "chi": "A",
    "testo": "Year nine ninety-seven. Gaeta, a town near Naples.",
-   "inizio": 8.246,
-   "fine": 11.697
+   "inizio": 8.325,
+   "fine": 11.776
   },
   {
    "id": "word",
    "chi": "A",
-   "testo": "In an old contract, the word 'pizza' is written for the first time.",
-   "inizio": 12.011,
-   "fine": 15.707
+   "testo": "The oldest written 'pizza' we know of? It's in a rent contract.",
+   "inizio": 12.13,
+   "fine": 15.708
   },
   {
    "id": "rent",
    "chi": "A",
-   "testo": "Part of the rent? Pizzas! Twelve at Christmas, twelve at Easter.",
-   "inizio": 16.022,
-   "fine": 19.624
+   "testo": "Part of the rent? Twelve pizzas, at Christmas and at Easter.",
+   "inizio": 16.062,
+   "fine": 19.486
   },
   {
    "id": "worth",
    "chi": "S",
    "testo": "I was worth a rent?!",
-   "inizio": 19.86,
-   "fine": 21.343
+   "inizio": 19.751,
+   "fine": 21.234
   },
   {
    "id": "tip",
    "chi": "A",
    "testo": "First delivery in history. No tip.",
-   "inizio": 21.526,
-   "fine": 23.737
+   "inizio": 21.44,
+   "fine": 23.652
   },
   {
    "id": "naples",
    "chi": "A",
    "testo": "Centuries later, in Naples, pizza is cheap street food for the poor.",
-   "inizio": 24.366,
-   "fine": 28.279
+   "inizio": 24.36,
+   "fine": 28.273
   },
   {
    "id": "tomato",
    "chi": "A",
    "testo": "And the tomato? It arrived from the Americas.",
-   "inizio": 28.593,
-   "fine": 31.335
+   "inizio": 28.627,
+   "fine": 31.369
   },
   {
    "id": "foreign",
    "chi": "S",
    "testo": "Wait... tomato is a foreigner?",
-   "inizio": 31.571,
-   "fine": 33.652
+   "inizio": 31.634,
+   "fine": 33.715
   },
   {
    "id": "moving",
    "chi": "A",
    "testo": "...Moving on.",
-   "inizio": 33.861,
-   "fine": 34.67
+   "inizio": 33.951,
+   "fine": 34.76
   },
   {
    "id": "y1889",
    "chi": "A",
    "testo": "Naples, eighteen eighty-nine. Queen Margherita visits the city.",
-   "inizio": 35.298,
-   "fine": 39.294
+   "inizio": 35.468,
+   "fine": 39.463
   },
   {
    "id": "esposito",
    "chi": "A",
    "testo": "Pizza maker Raffaele Esposito bakes her a pizza like the Italian flag:",
-   "inizio": 39.608,
-   "fine": 44.293
+   "inizio": 39.817,
+   "fine": 44.502
   },
   {
    "id": "colori",
    "chi": "A",
    "testo": "red tomato, white mozzarella, green basil.",
-   "inizio": 44.502,
-   "fine": 47.35
+   "inizio": 44.738,
+   "fine": 47.586
   },
   {
    "id": "marg",
    "chi": "A",
    "testo": "The queen loves it. So they call it... Margherita.",
-   "inizio": 47.664,
-   "fine": 50.444
+   "inizio": 47.94,
+   "fine": 50.719
   },
   {
    "id": "proof",
    "chi": "A",
    "testo": "The proof? A thank-you letter from the royal palace.",
-   "inizio": 50.758,
-   "fine": 53.657
+   "inizio": 51.073,
+   "fine": 53.971
   },
   {
    "id": "fake",
    "chi": "A",
    "testo": "But historians say that letter is probably fake.",
-   "inizio": 53.918,
-   "fine": 56.578
+   "inizio": 54.266,
+   "fine": 56.926
   },
   {
    "id": "earlier",
    "chi": "A",
    "testo": "And that pizza existed decades earlier.",
-   "inizio": 56.788,
-   "fine": 59.153
+   "inizio": 57.162,
+   "fine": 59.528
   },
   {
    "id": "who",
    "chi": "S",
    "testo": "So who wrote the letter?",
-   "inizio": 59.389,
-   "fine": 60.711
+   "inizio": 59.793,
+   "fine": 61.115
   },
   {
    "id": "bo",
    "chi": "A",
    "testo": "Booooh.",
-   "inizio": 60.895,
-   "fine": 62.434
+   "inizio": 61.322,
+   "fine": 62.861
   },
   {
    "id": "andpine",
    "chi": "S",
    "testo": "And pineapple pizza?",
-   "inizio": 62.873,
-   "fine": 64.276
+   "inizio": 63.451,
+   "fine": 64.854
   },
   {
    "id": "hawaii",
    "chi": "A",
    "testo": "Not from Hawaii. Not from Italy. It's...",
-   "inizio": 64.496,
-   "fine": 66.856
+   "inizio": 65.149,
+   "fine": 67.509
   },
   {
    "id": "canadian",
    "chi": "A",
    "testo": "CANADIAN.",
-   "inizio": 67.032,
-   "fine": 67.709
+   "inizio": 67.745,
+   "fine": 68.422
   },
   {
    "id": "impact",
    "chi": "-",
    "testo": "",
-   "inizio": 68.309,
-   "fine": 68.309
+   "inizio": 69.022,
+   "fine": 69.022
   },
   {
    "id": "y1962",
    "chi": "A",
    "testo": "Canada, nineteen sixty-two. A Greek-born cook puts canned pineapple on a pizza.",
-   "inizio": 68.441,
-   "fine": 73.479
+   "inizio": 69.199,
+   "fine": 74.238
   },
   {
    "id": "brand",
    "chi": "A",
    "testo": "Why 'Hawaiian'? That was the brand name on the can.",
-   "inizio": 73.699,
-   "fine": 76.485
+   "inizio": 74.533,
+   "fine": 77.318
   },
   {
    "id": "unesco",
    "chi": "A",
-   "testo": "In twenty seventeen, UNESCO protected the art of the Neapolitan pizza maker.",
-   "inizio": 77.012,
-   "fine": 82.054
+   "testo": "In twenty seventeen, UNESCO made the art of the Neapolitan pizza maker world heritage.",
+   "inizio": 78.026,
+   "fine": 83.661
   },
   {
    "id": "hands",
    "chi": "A",
    "testo": "Not the pizza. The hands that make it.",
-   "inizio": 82.318,
-   "fine": 84.338
+   "inizio": 84.014,
+   "fine": 86.035
   },
   {
    "id": "pine",
    "chi": "S",
    "testo": "So... pineapple?",
-   "inizio": 84.646,
-   "fine": 85.825
+   "inizio": 86.448,
+   "fine": 87.626
   },
   {
    "id": "onpizza",
    "chi": "A",
    "testo": "Pineapple on pizza?",
-   "inizio": 86.0,
-   "fine": 87.222
+   "inizio": 87.862,
+   "fine": 89.084
   },
   {
    "id": "follia",
    "chi": "A",
    "testo": "Follia.",
-   "inizio": 87.353,
-   "fine": 88.055
+   "inizio": 89.261,
+   "fine": 89.962
+  },
+  {
+   "id": "cta",
+   "chi": "A",
+   "testo": "And you? Pineapple on pizza... yes or no? Tell me in the comments.",
+   "inizio": 90.257,
+   "fine": 93.995
   },
   {
    "id": "capisci",
    "chi": "A",
    "testo": "Capisci?",
-   "inizio": 88.231,
-   "fine": 88.95
+   "inizio": 94.231,
+   "fine": 94.95
   }
  ]
 }

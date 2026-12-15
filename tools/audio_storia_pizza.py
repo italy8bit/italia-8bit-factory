@@ -23,7 +23,7 @@ from tools.audio_who_is_alex import LIV, _hp
 from tools.video_made_in_italy import limita, misura
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DUR = 90.0
+DUR = 96.0
 T, E = PS.T, PS.E
 
 
@@ -34,10 +34,9 @@ def cues():
     c += [(a, "pop") for a, _, _, _, _ in PS.SCRITTE]
     c += [(0.62, "pop"), (E("hook") + 0.12, "boom"), (PS.T_IMP[0], "boom")]
     c += [(PS.parola_t("rent", "Twelve") + 0.06 * k, "blip", k) for k in range(12)]
-    c += [(PS.parola_t("rent", "twelve at Easter") + 0.06 * k, "blip", k) for k in range(12)]
     c += [(sh["G_MED"], "pop"), (T("foreign") - 0.25, "pop"), (sh["PB_CARR_S"], "pop")]
     c += [(sh["PB_CARR"] - 0.05, "fischio"), (T("fake") - 0.12, "scratch")]
-    c += [(T("unesco") - 0.3, "fuoco", 2.4), (T("pine") - 0.15, "pop")]
+    c += [(T("unesco") - 0.3, "fuoco", 2.4), (T("pine") - 0.15, "pop"), (T("cta") - 0.1, "pop")]
     return c
 
 
