@@ -1,0 +1,74 @@
+[pagina] [.WebGL-0x39b40039ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+[pagina] [.WebGL-0x39b40039ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] [.WebGL-0x39b40039ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] [.WebGL-0x39b40039ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[pagina] [.WebGL-0x6bc003b6a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+[pagina] [.WebGL-0x6bc003b6a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] [.WebGL-0x6bc003b6a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] [.WebGL-0x6bc003b6a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+  fotogramma 780
+  fotogramma 840
+  fotogramma 900
+  fotogramma 960
+  fotogramma 1020
+[pagina] [.WebGL-0x1f74003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+[pagina] [.WebGL-0x1f74003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] [.WebGL-0x1f74003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] [.WebGL-0x1f74003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[pagina] [.WebGL-0x35b400382a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+[pagina] [.WebGL-0x35b400382a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] [.WebGL-0x35b400382a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pagina] [.WebGL-0x35b400382a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+  fotogramma 1080
+  fotogramma 1140
+node:events:497
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: write EPIPE
+    at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:87:19)
+    at WriteWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  errno: -32,
+  code: 'EPIPE',
+  syscall: 'write'
+}
+
+Node.js v22.23.5
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/italia-8bit-factory/tools/proof_columbus_v2.py", line 737, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/user/italia-8bit-factory/tools/proof_columbus_v2.py", line 719, in main
+    rendi(range(int(argv[1]), int(argv[2])), salva_png)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/italia-8bit-factory/tools/proof_columbus_v2.py", line 634, in rendi
+    emit(stab.push(raw, None, bool(lento)))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/italia-8bit-factory/tools/proof_columbus_v2.py", line 627, in emit
+    salva(i, disegna(i, finish_frame(raw, spec, bd, i / FPS), lv, chi, depths[k]))
+             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/italia-8bit-factory/tools/proof_columbus_v2.py", line 553, in disegna
+    AC.draw(F, x, g, k, vista, expr=expr, posa=AA.posa(vista, i, k), opzioni=op or None)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/italia-8bit-factory/characters/alex_costumi.py", line 139, in draw
+    tunica(F, x, g, k, view, busto)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/italia-8bit-factory/characters/alex_costumi.py", line 82, in tunica
+    x0, x1, y0, _ = _bbox(busto)
+                    ~~~~~^^^^^^^
+  File "/home/user/italia-8bit-factory/characters/alex_costumi.py", line 50, in _bbox
+    return xs.min(), xs.max(), ys.min(), ys.max()
+           ~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py", line 45, in _amin
+    return umr_minimum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation minimum which has no identity

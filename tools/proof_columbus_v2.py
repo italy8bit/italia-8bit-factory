@@ -550,7 +550,11 @@ def disegna(i, fin, lv, chi, depth=None):
             F = B.Fig(W, H, PAL)
             F.rgb[:] = fr
             F.alpha[:] = False
-            AC.draw(F, x, g, k, vista, expr=expr, posa=AA.posa(vista, i, k), opzioni=op or None)
+            try:
+                AC.draw(F, x, g, k, vista, expr=expr, posa=AA.posa(vista, i, k), opzioni=op or None)
+            except ValueError:                                # corpo tutto fuori quadro (costume senza pixel)
+                F.alpha[:] = False
+                F.rgb[:] = prima
             luce = "lampo" if s["luce"] == "tempesta" and lampo(t) else s["luce"]
             if acqua:
                 z = zcam(cam, (p[0], p[1] + 0.85, p[2]))
