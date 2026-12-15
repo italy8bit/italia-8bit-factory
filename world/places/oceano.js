@@ -144,8 +144,25 @@ export async function create(spec, { W, H }) {
     }
     scene.add(ramo);
   }
+  // tavola di legno alla deriva (Columbus v2, hook): spec.tavola = {x, z, ry}; Alex ci sta aggrappato dietro
+  let tavola = null;
+  if (spec.tavola) {
+    const legno = surf({ color: new THREE.Color('#8a5a2e') }), scuro = surf({ color: new THREE.Color('#5a3618') });
+    tavola = new THREE.Group();
+    [[-0.32, 2.6], [0, 2.9], [0.32, 2.4]].forEach(([z, l], q) => {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(l, 0.14, 0.3), q === 1 ? legno : surf({ color: new THREE.Color('#9a6a38') }));
+      b.position.set(q * 0.12 - 0.1, 0, z); b.castShadow = true; tavola.add(b);
+    });
+    for (const x of [-0.8, 0.9]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 1.0), scuro); c.position.set(x, 0.08, 0); tavola.add(c); }
+    tavola.rotation.y = spec.tavola.ry || 0; scene.add(tavola);
+  }
   function segni(tau) {
     const ph = tau / P;
+    if (tavola) {
+      const { x, z } = spec.tavola;
+      tavola.position.set(x, height(x, z, tau) + 0.03, z);
+      tavola.rotation.x = 0.05 * Math.sin(TAU * ph * 2); tavola.rotation.z = 0.06 * Math.cos(TAU * ph * 2 + 0.5);
+    }
     if (spec.uccelli) {
       const U = spec.uccelli, n = U.n || 5;
       for (const { g, wings, i } of birds) {

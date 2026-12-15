@@ -102,13 +102,20 @@ export async function create(spec, { W, H }) {
 
   // versione NASA (Giulio, 14/12): al posto della carta disegnata, la Terra vera vista dal satellite (NASA Blue Marble,
   // pubblico dominio, assets/geo/nasa/NOTE.md), ritagliata su lon -45..45, lat 10..70, nella stessa proiezione xy().
+  let spagnaMat = null;
   if (spec.nasa) {
     scene.children.forEach(o => { if (o.isMesh) o.visible = false; });
     const tex = await new THREE.TextureLoader().loadAsync('/assets/geo/nasa/europa_atlantico_8bit.png');
     tex.colorSpace = THREE.NoColorSpace; tex.magFilter = THREE.LinearFilter;
-    const [x0, z0] = xy(-45, 70), [x1, z1] = xy(45, 10);
+    const [x0, z0] = xy(-100, 70), [x1, z1] = xy(45, -10);          // v2 (15/12): fino ai Caraibi e al Brasile
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshBasicMaterial({ map: tex }));
     pl.rotation.x = -Math.PI / 2; pl.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); scene.add(pl);
+    // la Spagna che si accende (Natural Earth, assets/geo/nasa/spagna.png): opacità da spec.spagna o spagnaFrames
+    const stex = await new THREE.TextureLoader().loadAsync('/assets/geo/nasa/spagna.png');
+    stex.colorSpace = THREE.NoColorSpace;
+    spagnaMat = new THREE.MeshBasicMaterial({ map: stex, transparent: true, opacity: 0, depthWrite: false });
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), spagnaMat);
+    sp.rotation.x = -Math.PI / 2; sp.position.set((x0 + x1) / 2, 0.04, (z0 + z1) / 2); scene.add(sp);
     const fondo = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), new THREE.MeshBasicMaterial({ color: new THREE.Color('#0b3a78') }));
     fondo.rotation.x = -Math.PI / 2; fondo.position.y = -0.05; scene.add(fondo);
   }
@@ -122,6 +129,25 @@ export async function create(spec, { W, H }) {
     const m = new THREE.Mesh(g, dashMat); m.position.copy(p0).add(p1).multiplyScalar(0.5); m.rotation.y = -Math.atan2(d.z, d.x);
     scene.add(m); dashes.push(m);
   }
+  // dopo Colombo (scena 5, v2): tante rotte dall'Europa alle Americhe, tratteggiate, che si disegnano con
+  // spec.colonie (0..1) o colonieFrames; ognuna con una nave piccola sulla punta. Niente violenza mostrata.
+  const COLONIE = [
+    [[-6.3, 36.5], [-20, 30], [-45, 22], [-66, 18.4]], [[-6.3, 36.5], [-25, 25], [-55, 18], [-76, 20.5]],
+    [[-6.3, 36.5], [-30, 22], [-70, 18], [-90, 20.5]], [[-9.2, 38.7], [-25, 15], [-38, 2], [-38.5, -8]],
+    [[-9.2, 38.7], [-20, 20], [-40, 8], [-52, 4.5]], [[-1.5, 50.5], [-30, 47], [-55, 45], [-70, 42.5]],
+    [[-4.5, 48.4], [-30, 50], [-52, 48], [-71, 46.8]], [[4.3, 52], [-30, 45], [-60, 42], [-74, 40.6]],
+    [[-6.3, 36.5], [-35, 30], [-62, 25], [-80, 26]]];
+  const colonie = COLONIE.map((pts, j) => {
+    const cv = new THREE.CatmullRomCurve3(pts.map(([lo, la]) => { const [x, z] = xy(lo, la); return new THREE.Vector3(x, 0.1, z); }));
+    const ds = [], n = 40;
+    for (let k = 0; k < n; k++) {
+      const p0 = cv.getPointAt(k / n), p1 = cv.getPointAt((k + 0.5) / n), d = p1.clone().sub(p0);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(d.length(), 0.06, 0.2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff2d8') }));
+      m.position.copy(p0).add(p1).multiplyScalar(0.5); m.rotation.y = -Math.atan2(d.z, d.x); m.visible = false; scene.add(m); ds.push(m);
+    }
+    const s = ship(surf, { tipo: j % 3 ? 'caravella' : 'nao', seed: 10 + j }); s.group.scale.setScalar(0.05); s.group.visible = false; scene.add(s.group);
+    return { cv, ds, s, ritardo: (j % 4) * 0.07 };
+  });
   // segnaposto (spilli rossi) su Genova, Palos e l'arrivo
   const pinMat = surf({ color: new THREE.Color('#c4261f') }), pinTop = surf({ color: new THREE.Color('#fff6ec') });
   const anchors = {}, pins = {};
@@ -152,6 +178,18 @@ export async function create(spec, { W, H }) {
       const f0 = spec.pinFrames[name], u = f0 == null ? -1 : (t * 30 - f0) / 8, b = spec.nasa ? 0.45 : 1;
       g.visible = u >= 0;
       g.scale.setScalar(b * (u >= 1 ? 1 : 1.25 * Math.sin(Math.min(1, Math.max(0, u)) * Math.PI * 0.62) / Math.sin(Math.PI * 0.62)));
+    }
+    const fr = (a, d) => a ? a[Math.min(a.length - 1, Math.max(0, Math.round(t * 30)))] : d;
+    if (spagnaMat) spagnaMat.opacity = fr(spec.spagnaFrames, spec.spagna ?? 0);
+    const cr = fr(spec.colonieFrames, spec.colonie ?? 0);
+    for (const { cv, ds, s, ritardo } of colonie) {
+      const u = Math.min(1, Math.max(0, (cr - ritardo) / (1 - 0.21)));
+      ds.forEach((m, k) => { m.visible = u > 0 && k / ds.length < u; });
+      s.group.visible = u > 0;
+      if (u > 0) {
+        const a = cv.getPointAt(Math.min(0.999, u)), b = cv.getPointAt(Math.min(1, u + 0.01));
+        s.group.position.set(a.x, 0.02, a.z); s.group.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x); s.update(tau, P, ritardo);
+      }
     }
     const fp = spec.fleetAt ?? Math.max(0.02, r * 0.97);              // le navi stanno sulla punta della rotta
     const p = path.getPointAt(Math.min(0.999, fp)), q = path.getPointAt(Math.min(1, fp + 0.01)), dir = Math.atan2(q.z - p.z, q.x - p.x);

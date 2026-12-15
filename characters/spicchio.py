@@ -243,14 +243,16 @@ def _ananas(F, s):
         layer(F, m, [(None, "ananas", 0.1)], blur=1.4 * k)
 
 
-def draw(F, x, g, k=1.0, expr="neutro", pose="riposo", vista="davanti", ananas=False, hover=0.0, talk=None):
-    """Disegna Spicchio. vista: "davanti", "34", "34specchio", "dietro". Restituisce la geometria (S)."""
+def draw(F, x, g, k=1.0, expr="neutro", pose="riposo", vista="davanti", ananas=False, hover=0.0, talk=None, ombra=True):
+    """Disegna Spicchio. vista: "davanti", "34", "34specchio", "dietro". Restituisce la geometria (S).
+    ombra=False: niente ombra sotto i piedi (Spicchio che vola: l'ombra la mette chi lo disegna, a terra)."""
     e = EXPR[expr] if isinstance(expr, str) else expr
     sx = {"davanti": 1.0, "dietro": 1.0, "34": 0.74, "34specchio": -0.74}[vista]
     s = S(x, g, k, hover, sx)
     # ombra a terra
-    sh = oval(F, x, g, 9.0 * k, 2.0 * k)
-    F.rgb[sh] = (F.rgb[sh].astype(np.float32) * 0.82).astype(np.uint8)
+    if ombra:
+        sh = oval(F, x, g, 9.0 * k, 2.0 * k)
+        F.rgb[sh] = (F.rgb[sh].astype(np.float32) * 0.82).astype(np.uint8)
     # gambe (dietro alla fetta)
     for side in (-1, 1):
         _gamba(F, s, side)
