@@ -23,14 +23,13 @@ BATTUTE = [GIRO[i % 16] for i in range(44)] + [E7]                          # l'
 
 
 def sezione(bar):
+    """Testo v3 (15/12): pizzeria leggera, Gaeta misteriosa, Napoli-1889-Canada piena, chiusura dolce."""
     t = bar * 2.0
-    if t < 6.0:
+    if t < 8.0:
         return "leggera"
-    if t < 16.0:
+    if t < 24.0:
         return "dolce"
-    if 38.0 <= t < 46.0:
-        return "rada"
-    if t >= 82.0:
+    if t >= 80.0:
         return "dolce"
     return "piena"
 

@@ -112,76 +112,61 @@ IMPACT_CAM = ({"eye": [0.0, 1.2, 4.4], "target": [0.0, 1.75, 0.0], "mm": 30},
 # ---------------------------------------------------------------- il piano delle inquadrature
 # (inizio, luogo, nome, camera(t)); i whip-pan stanno fra due luoghi diversi
 def _shots():
+    """Testo v3 (Giulio 15/12): un luogo per capitolo, 2-4 inquadrature lunghe con la camera che scivola piano;
+    stacchi veloci solo all'hook, alla battuta "probably fake", all'IMPACT e alla chiusura."""
     c = CAM
-    t_sit = E("hook") + 0.1
-    t_gaeta = T("y997") - 0.3
-    t_tav = T("rent") - 0.05
-    t_med = T("worth") - 0.1
-    t_vic = T("naples") - 0.3
-    t_tom = T("tomato") - 0.1
-    t_nave = E("tomato") + 0.3
-    t_mov = T("moving") - 0.25
-    t_pb = T("y1889") - 0.3
-    t_marg = T("marg") - 0.15
-    t_carr = E("marg") + 0.05
-    t_exc = T("except") - 0.12
-    t_fake = E("letter") + 0.1
-    t_ba = E("fake") + 0.2
-    t_pad = T("eat") - 0.1
-    t_bmed = T("bnpl") - 0.05
-    t_volo = E("bnpl") + 0.2
-    t_on = T("hawaii") - 0.25
+    t_cu = E("hook") + 0.1
+    t_ga = T("y997") - 0.35
+    t_gmed = T("word") - 0.15
+    t_tav = T("rent") - 0.15
+    t_due = T("worth") - 0.12
+    t_vi = T("naples") - 0.35
+    t_vmed = T("tomato") - 0.15
+    t_vcu = T("moving") - 0.1
+    t_pb = T("y1889") - 0.35
+    t_pbt = T("esposito") - 0.15
+    t_carr = T("marg") - 0.15
+    t_cl = T("proof") - 0.15
+    t_who = T("who") - 0.1
+    t_bo = T("bo") - 0.1
+    t_on = T("andpine") - 0.35
     t_imp = T("canadian") - 0.05
     t_tab = T("y1962") - 0.1
-    t_can = T("brand") - 0.1
-    t_is = T("iceland") - 0.15
-    t_ca = T("canada") - 0.15
-    t_it = T("giant") - 0.25
-    t_off = T("closed") - 0.15
-    t_alex = T("know") - 0.2
-    t_forno = T("unesco") - 0.3
+    t_can = T("brand") - 0.12
+    t_forno = T("unesco") - 0.35
     t_banco = T("hands") - 0.15
     t_zoom2 = T("pine") - 0.15
-    t_cu = T("onpizza") - 0.1
+    t_cu2 = T("onpizza") - 0.1
     t_out = 89.1
     G_ALTO = sposta(c["G_WIDE"], -6, 0, 14)
     PB_ALTO = dict(c["PB_WIDE"], target=[0, 26, 340])
-    PL_ALTO_IT = sposta(c["PL_IT"], -6, 0, 9)
     FORNO_DENTRO = sposta(c["P_FORNO"], 1.3, 0, -0.05)
+    lin = lambda u: u                                                   # noqa: E731
     S = [
         (0.0, "pz", "P_ZOOM", lambda t: da_a(c["P_TOT"], c["P_ZOOM"], t, 0.0, 0.55, ease_out)),
         (0.55, "pz", "P_ZOOM", lambda t: c["P_ZOOM"]),
-        (t_sit, "pz", "CU_A1", lambda t: da_a(CU_A1, CU_A1_IN, t, t_sit, 0.25)),
-        (t_gaeta, "ga", "G_WIDE", lambda t: da_a(G_ALTO, c["G_WIDE"], t, t_gaeta, t_tav - t_gaeta, ease_out)),
-        (t_tav, "ga", "G_TAV", lambda t: da_a(sposta(c["G_TAV"], -1.2), sposta(c["G_TAV"], 0.25), t, t_tav, t_med - t_tav,
-                                            lambda u: 0.8 * ease_out(u / 0.08) + 0.2 * u)),
-        (t_med, "ga", "G_MED", lambda t: da_a(sposta(c["G_MED"], 0, -0.9), c["G_MED"], t, t_med, 0.3)),
-        (t_vic, "vi", "V_WIDE", lambda t: da_a(sposta(c["V_WIDE"], -1.0), sposta(c["V_WIDE"], 0.6), t, t_vic, t_tom - t_vic, lambda u: u)),
-        (t_tom, "vi", "V_MED", lambda t: c["V_MED"]),
-        (t_nave, "pl", "PL_NAVE", lambda t: da_a(c["PL_WIDE"], c["PL_NAVE"], t, t_nave, 0.55)),
-        (t_mov, "vi", "V_CLOSE", lambda t: c["V_CLOSE"]),
-        (t_pb, "pb", "PB_WIDE", lambda t: da_a(PB_ALTO, c["PB_WIDE"], t, t_pb, 1.4, ease_out)),
-        (t_marg, "pb", "PB_TAV", lambda t: da_a(sposta(c["PB_TAV"], -1.0), c["PB_TAV"], t, t_marg, 0.25)),
-        (t_carr, "pb", "PB_CARR", lambda t: c["PB_CARR"]),
-        (t_exc, "pb", "PB_CLOSE", lambda t: da_a(sposta(c["PB_CLOSE"], -0.9), c["PB_CLOSE"], t, T("except") + 0.3, 0.25)),
-        (t_fake, "pb", "PB_CARR", lambda t: da_a(sposta(c["PB_CARR"], 0, 0.8), c["PB_CARR"], t, t_fake, 0.3)),
-        (t_ba, "ba", "B_WIDE", lambda t: da_a(c["B_WIDE"], sposta(c["B_WIDE"], 1.2), t, t_ba, t_pad - t_ba, lambda u: u)),
-        (t_pad, "ba", "B_PAD", lambda t: da_a(sposta(c["B_PAD"], -0.8), c["B_PAD"], t, t_pad, 0.3)),
-        (t_bmed, "ba", "B_MED", lambda t: da_a(sposta(c["B_MED"], 0.5), c["B_MED"], t, t_bmed, 0.5, ease_out)),
-        (t_volo, "pl", "PL_CA", lambda t: da_a(c["PL_IT"], c["PL_CA"], t, t_volo, t_on - t_volo - 0.1)),
-        (t_on, "on", "O_EXT", lambda t: da_a(c["O_EXT"], sposta(c["O_EXT"], 0.7), t, t_on, t_imp - t_on, lambda u: u)),
+        (t_cu, "pz", "CU_A1", lambda t: da_a(CU_A1, CU_A1_IN, t, t_cu, 0.25)),
+        (t_ga, "ga", "G_WIDE", lambda t: da_a(G_ALTO, c["G_WIDE"], t, t_ga, t_gmed - t_ga, ease_out)),
+        (t_gmed, "ga", "G_MED_A", lambda t: da_a(sposta(c["G_MED"], -0.3), sposta(c["G_MED"], 0.5), t, t_gmed, t_tav - t_gmed, lin)),
+        (t_tav, "ga", "G_TAV", lambda t: da_a(sposta(c["G_TAV"], -0.9), sposta(c["G_TAV"], 0.25), t, t_tav, t_due - t_tav, lin)),
+        (t_due, "ga", "G_MED", lambda t: da_a(sposta(c["G_MED"], 0, -0.6), c["G_MED"], t, t_due, 0.4)),
+        (t_vi, "vi", "V_WIDE", lambda t: da_a(sposta(c["V_WIDE"], -1.0), sposta(c["V_WIDE"], 0.6), t, t_vi, t_vmed - t_vi, lin)),
+        (t_vmed, "vi", "V_MED", lambda t: da_a(sposta(c["V_MED"], -0.5), c["V_MED"], t, t_vmed, t_vcu - t_vmed, lin)),
+        (t_vcu, "vi", "V_CLOSE", lambda t: c["V_CLOSE"]),
+        (t_pb, "pb", "PB_WIDE", lambda t: da_a(PB_ALTO, c["PB_WIDE"], t, t_pb, 2.0, ease_out)),
+        (t_pbt, "pb", "PB_TAV", lambda t: da_a(sposta(c["PB_TAV"], -1.2), sposta(c["PB_TAV"], 0.3), t, t_pbt, t_carr - t_pbt, lin)),
+        (t_carr, "pb", "PB_CARR", lambda t: da_a(sposta(c["PB_CARR"], -0.5), c["PB_CARR"], t, t_carr, t_cl - t_carr, lin)),
+        (t_cl, "pb", "PB_CLOSE", lambda t: da_a(sposta(c["PB_CLOSE"], -1.0), c["PB_CLOSE"], t, T("fake") + 0.6, 0.25)),
+        (t_who, "pb", "PB_CARR_S", lambda t: c["PB_CARR"]),
+        (t_bo, "pb", "PB_CLOSE", lambda t: c["PB_CLOSE"]),
+        (t_on, "on", "O_EXT", lambda t: da_a(c["O_EXT"], sposta(c["O_EXT"], 0.7), t, t_on, t_imp - t_on, lin)),
         (t_imp, "on", "IMPACT", lambda t: sposta(c["O_EXT"], 0.7 + 0.8 * (t - t_imp))),
-        (t_tab, "on", "O_TAB", lambda t: da_a(sposta(c["O_TAB"], -1.0), c["O_TAB"], t, t_tab, 0.25)),
-        (t_can, "on", "O_CAN", lambda t: da_a(sposta(c["O_CAN"], -0.4), c["O_CAN"], t, t_can, 0.25)),
-        (t_is, "pl", "PL_IS", lambda t: da_a(sposta(c["PL_IS"], -2), c["PL_IS"], t, t_is, 0.6, ease_out)),
-        (t_ca, "pl", "PL_CA", lambda t: da_a(sposta(c["PL_CA"], 0, 3), c["PL_CA"], t, t_ca, 0.3)),
-        (t_it, "pl", "PL_IT", lambda t: da_a(PL_ALTO_IT, c["PL_IT"], t, t_it, 1.2, ease_out)),
-        (t_off, "pl", "PL_IT_OFF", lambda t: c["PL_IT_OFF"]),
-        (t_alex, "pl", "PL_ALEX", lambda t: da_a(sposta(c["PL_ALEX"], -0.6), c["PL_ALEX"], t, t_alex, 0.4, ease_out)),
-        (t_forno, "pz", "P_FORNO", lambda t: da_a(FORNO_DENTRO, c["P_FORNO"], t, t_forno, 0.7)),
-        (t_banco, "pz", "P_BANCO", lambda t: da_a(c["P_BANCO"], sposta(c["P_BANCO"], 0.35), t, t_banco, t_zoom2 - t_banco, lambda u: u)),
+        (t_tab, "on", "O_TAB", lambda t: da_a(sposta(c["O_TAB"], -1.0), c["O_TAB"], t, t_tab, t_can - t_tab, lambda u: ease_out(u / 0.1) * 0.85 + 0.15 * u)),
+        (t_can, "on", "O_CAN", lambda t: da_a(sposta(c["O_CAN"], -0.4), c["O_CAN"], t, t_can, t_forno - t_can, lin)),
+        (t_forno, "pz", "P_FORNO", lambda t: da_a(FORNO_DENTRO, c["P_FORNO"], t, t_forno, 0.9)),
+        (t_banco, "pz", "P_BANCO", lambda t: da_a(c["P_BANCO"], sposta(c["P_BANCO"], 0.35), t, t_banco, t_zoom2 - t_banco, lin)),
         (t_zoom2, "pz", "P_ZOOM", lambda t: c["P_ZOOM"]),
-        (t_cu, "pz", "CU_A1", lambda t: da_a(CU_A1, CU_A1_IN, t, t_cu, 2.5, lambda u: u)),
+        (t_cu2, "pz", "CU_A1", lambda t: da_a(CU_A1, CU_A1_IN, t, t_cu2, 3.0, lin)),
         (t_out, "pz", "P_TOT", lambda t: da_a(CU_A1_IN, c["P_TOT"], t, t_out, DUR - t_out, ease)),
     ]
     return S
@@ -239,20 +224,27 @@ def bocca(nome):
 
 # ---------------------------------------------------------------- sottotitoli e scritte grandi
 SUB = {
-    "hook": "So... Italians love *pineapple* on pizza too, right?", "sit": "Sit down.",
-    "y997": "Year *997*. Gaeta.", "rent": "The first 'pizza' ever written? A rent... paid in *twelve pizzas*.",
+    "hook": "So... Italians love *pineapple* on pizza too, right?", "sit": "Sit down. Here's the *real story*.",
+    "y997": "Year *997*. Gaeta, a town near Naples.",
+    "word": "In an old contract, the word *'pizza'* is written for the first time.",
+    "rent": "Part of the rent? *Pizzas!* Twelve at Christmas, twelve at Easter.",
     "worth": "I was worth a *rent*?!", "tip": "First delivery in history. *No tip.*",
-    "naples": "Then Naples: cheap *street food*.", "tomato": "Wait... *tomato* is a foreigner?", "moving": "...Moving on.",
-    "y1889": "*1889*: the queen tastes *red, white and green*.", "marg": "The *Margherita* is born!",
-    "except": "Except... it existed *decades before*.", "letter": "And the royal letter? Probably *fake*.",
-    "fake": "*Fake news*, in 1889!", "war": "After the war: *fried pizza*,", "ogge": "After the war: fried pizza, *'a ogge a otto'*.",
-    "eat": "Eat today, *pay in eight days*.", "bnpl": "Buy now, pay later? *Naples did it first.*", "andme": "And me?",
-    "hawaii": "Pineapple pizza isn't Hawaiian. Isn't Italian. It's...", "canadian": "...*CANADIAN.*",
-    "y1962": "*1962*. A Greek-born cook. *Canned pineapple.*", "brand": "'Hawaiian'? The brand on the *can*.",
-    "iceland": "*2017*: Iceland's president wanted to *ban* it.", "canada": "Canada's prime minister *defended* it.",
-    "crisis": "A diplomatic crisis... over a *fruit*.", "giant": "An American pizza giant opened *29 shops* in Italy.",
-    "closed": "Seven years later? *All closed.*", "ouch": "Ouch.", "know": "Nothing personal. We just... *know pizza.*",
-    "bo": "Bo.", "unesco": "2017: *UNESCO* protected the art of the Neapolitan pizzaiuolo.",
+    "naples": "Centuries later, in *Naples*, pizza is cheap street food for the poor.",
+    "tomato": "And the *tomato*? It arrived from the *Americas*.", "foreign": "Wait... tomato is a *foreigner*?",
+    "moving": "...Moving on.",
+    "y1889": "Naples, *1889*. Queen Margherita visits the city.",
+    "esposito": "Pizza maker Raffaele Esposito bakes her a pizza like the *Italian flag*:",
+    "colori": "red *tomato*, white *mozzarella*, green *basil*.",
+    "marg": "The queen loves it. So they call it... *Margherita*.",
+    "proof": "The proof? A *thank-you letter* from the royal palace.",
+    "fake": "But historians say that letter is probably *fake*.",
+    "earlier": "And that pizza existed *decades earlier*.",
+    "who": "So who wrote the letter?", "bo": "Booooh.",
+    "andpine": "And *pineapple*?", "hawaii": "Pineapple pizza? Not from Hawaii. Not Italian. It's...",
+    "canadian": "...*CANADIAN.*",
+    "y1962": "Canada, *1962*. A Greek-born cook adds *canned pineapple*.",
+    "brand": "The name 'Hawaiian'? Just the *brand on the can*.",
+    "unesco": "In 2017, *UNESCO* protected the art of the Neapolitan pizza maker.",
     "hands": "Not the pizza. *The hands that make it.*", "pine": "So... *pineapple*?", "onpizza": "Pineapple on pizza?",
     "follia": "Pineapple on pizza? *Follia.*", "capisci": "Pineapple on pizza? Follia. *Capisci?*",
 }
@@ -270,25 +262,19 @@ def sottotitolo(t):
 
 
 def _scritte():
-    s = [(parola_t("hook", "pineapple"), E("hook") + 0.1, "PINEAPPLE?", "gold", 2),
-         (T("y997") + 0.15, T("rent") - 0.05, "997", "cream", 3),
-         (parola_t("rent", "twelve"), T("worth") - 0.1, "12 PIZZAS", "gold", 2),
-         (parola_t("naples", "Naples"), T("tomato") - 0.1, "NAPLES", "cream", 2),
-         (parola_t("tomato", "tomato"), E("tomato") + 0.3, "TOMATO?", "gold", 2),
-         (T("y1889") + 0.1, T("marg") - 0.15, "1889", "cream", 3),
-         (parola_t("marg", "Margherita"), E("marg") + 0.05, "MARGHERITA", "gold", 2),
-         (parola_t("letter", "fake"), E("letter") + 0.1, "FAKE?", "gold", 3),
-         (T("ogge"), T("eat") - 0.1, "A OGGE A OTTO", "gold", 2),
-         (parola_t("eat", "pay"), T("bnpl") - 0.05, "PAY IN 8 DAYS", "cream", 2),
-         (T("y1962") + 0.05, T("brand") - 0.1, "1962", "cream", 3),
-         (T("brand"), T("iceland") - 0.15, "HAWAIIAN?", "gold", 2),
-         (T("iceland") + 0.05, T("canada") - 0.15, "2017", "cream", 3),
-         (parola_t("crisis", "fruit"), T("giant") - 0.25, "A FRUIT", "gold", 2),
-         (parola_t("giant", "twenty"), T("closed") - 0.15, "29", "gold", 3),
-         (T("closed"), T("know") - 0.2, "7 YEARS", "cream", 2),
-         (parola_t("unesco", "UNESCO"), T("hands") - 0.15, "UNESCO", "gold", 3),
-         (parola_t("hands", "hands"), T("pine") - 0.15, "THE HANDS", "gold", 2)]
-    return s
+    return [(parola_t("hook", "pineapple"), E("hook") + 0.1, "PINEAPPLE?", "gold", 2),
+            (T("y997") + 0.15, T("word") - 0.15, "997", "cream", 3),
+            (parola_t("word", "pizza"), T("rent") - 0.15, "'PIZZA'", "gold", 3),
+            (parola_t("rent", "Twelve"), T("worth") - 0.12, "12 + 12", "gold", 3),
+            (parola_t("naples", "Naples"), T("tomato") - 0.15, "NAPLES", "cream", 2),
+            (parola_t("tomato", "tomato"), T("moving") - 0.1, "TOMATO", "gold", 2),
+            (T("y1889") + 0.1, T("esposito") - 0.15, "1889", "cream", 3),
+            (parola_t("marg", "Margherita"), T("proof") - 0.15, "MARGHERITA", "gold", 2),
+            (parola_t("fake", "fake"), T("who") - 0.1, "FAKE?", "gold", 3),
+            (T("y1962") + 0.05, T("brand") - 0.12, "1962", "cream", 3),
+            (parola_t("brand", "brand"), T("unesco") - 0.35, "HAWAIIAN?", "gold", 2),
+            (parola_t("unesco", "UNESCO"), T("hands") - 0.15, "UNESCO", "gold", 3),
+            (parola_t("hands", "hands"), T("pine") - 0.15, "THE HANDS", "gold", 2)]
 
 
 SCRITTE = _scritte()
@@ -410,22 +396,22 @@ def _vola(plate, px, py, dist):
 # posti fissi nel mondo (dai riquadri approvati dello storyboard)
 P_SP_FORNO = _vola("P_ZOOM", 178, 300, 3.6)
 P_SP_BOCCA = SBP.suolo(CAM["P_ZOOM"], 150, 330, 1.0)                     # dentro la bocca del forno (stima)
-P_G_A = _piedi("G_MED", 96, 640)
+P_G_A = _piedi("G_MED", 110, 600, True)
 P_G_S = _vola("G_MED", 270, 330, 3.0)
+P_G_S_ALTO = _vola("G_MED", 300, -80, 3.0)
 P_V_A = _piedi("V_WIDE", 282, 700, True, vista="34")
 P_V_N = [("nonna", SBP.suolo(CAM["V_WIDE"], 52, 500)), ("uomo", SBP.suolo(CAM["V_WIDE"], 305, 490))]
 P_V_S = _vola("V_MED", 280, 330, 2.6)
+P_V_S_GIU = _vola("V_MED", 270, 470, 2.6)
 P_V_CU = SBP.suolo(CAM["V_CLOSE"], 180, 640)
 P_PB_Q = SBP.suolo(CAM["PB_WIDE"], 180, 470)
 P_PB_A = _piedi("PB_TAV", 78, 720, True)
 P_PB_P = SBP.suolo(CAM["PB_CARR"], 92, 470)
 P_PB_CU = _piedi("PB_CLOSE", 150, 740, True, vista="davanti")
 P_PB_S = _vola("PB_CARR", 232, 300, 4.2)
-P_B_N = SBP.suolo(CAM["B_WIDE"], 150, 440)
-P_B_A = _piedi("B_MED", 250, 640)
+P_PB_S_GIU = _vola("PB_CARR", 232, 380, 4.2)
 P_O_A = _piedi("O_EXT", 104, 575)
 P_O_S = _vola("O_EXT", 288, 330, 3.6)
-P_PL_A = _piedi("PL_ALEX", 170, 600, vista="davanti")
 P_F_A = _piedi("P_FORNO", 290, 730, True, scala=1.0)
 P_BANCO_A = _piedi("P_BANCO", 150, 610, True)
 P_SP_ALTO = (_vola("P_ZOOM", 250, -60, 2.6), _vola("P_ZOOM", 250, 150, 2.6))
@@ -454,39 +440,52 @@ def tra(t, a, b):
     return a <= t < b
 
 
+def entra(da, a, t, t0, dur=0.4):
+    """Spicchio che sbuca: punto da `da` ad `a` (mondo) e scala che cresce, in `dur` secondi da t0."""
+    u = ease_out((t - t0) / dur)
+    return tuple(np.array(da) + (np.array(a) - np.array(da)) * u), 0.3 + 0.7 * u
+
+
 def personaggi(fr, t, f, k, cam, ta, ts, luce):
     nome = SHOTS[k][2]
     t0 = SHOTS[k][0]
-    if nome in ("P_ZOOM", "CU_A1", "P_TOT") and t < 7:                     # pizzeria, l'inizio
+    if nome in ("P_ZOOM", "CU_A1", "P_TOT") and t < 9:                     # pizzeria, l'inizio
         shock = tra(t, E("hook") + 0.1, T("sit"))
         baffi = ease((t - (E("hook") + 0.12)) / 0.12) * (1 - ease((t - (T("sit") + 0.1)) / 0.2))
         if nome == "CU_A1":
             expr = "ma che fai" if shock else "odio amo"
-            opz = braccia([(t0, {"braccio lontano": FAR}), (T("sit") + 0.05, {"braccio lontano": TA34_L})], t)
-            fr = alex(fr, A1, cam, "giorno", t, f, "34", expr, opz, ta, impasta=not shock and t < T("sit"), baffi_su=baffi)
-        else:
-            fr = alex(fr, A1, cam, "giorno", t, f, "34", "capisci", {}, 0, impasta=True)
+            opz = braccia([(t0, {"braccio lontano": FAR}), (T("sit") + 0.05, {"braccio lontano": TA34_L}),
+                           (T("sit") + 1.0, {"braccio lontano": FAR})], t)
+            return alex(fr, A1, cam, "giorno", t, f, "34", expr, opz, ta, impasta=not shock and t < T("sit"), baffi_su=baffi)
+        fr = alex(fr, A1, cam, "giorno", t, f, "34", "capisci", {}, 0, impasta=True)
         if t >= 0.6:                                                      # Spicchio sbuca dal forno e vola fuori
-            u = ease_out((t - 0.6) / 0.45)
-            p = tuple(np.array(P_SP_BOCCA) + (np.array(P_SP_FORNO) - np.array(P_SP_BOCCA)) * u)
-            if nome == "P_ZOOM":
-                fr = spicchio(fr, p, cam, "giorno", t, scala=0.3 + 0.7 * u, talk=ts, pose="provoca", expr="furba",
-                              ananas=True, vista="davanti")
+            p, sc = entra(P_SP_BOCCA, P_SP_FORNO, t, 0.6, 0.45)
+            fr = spicchio(fr, p, cam, "giorno", t, scala=sc, talk=ts, pose="provoca", expr="furba", ananas=True,
+                          vista="davanti")
         return fr
-    if nome == "G_MED":
+    if nome == "G_MED_A":                                                 # Alex racconta il contratto
+        opz = braccia([(t0, {"braccio vicino": NEAR}), (parola_t("word", "pizza") - 0.2, {"braccio vicino": PALMO34}),
+                       (E("word") - 0.1, {"braccio vicino": NEAR})], t)
+        return alex(fr, P_G_A, cam, "giorno", t, f, "34", "sorriso vero", opz, ta)
+    if nome == "G_MED":                                                   # Spicchio arriva volando dall'alto
         opz = braccia([(t0, {"braccio vicino": NEAR}), (T("tip"), {"braccio vicino": PALMO34}),
                        (E("tip") - 0.2, {"braccio vicino": NEAR})], t)
         fr = alex(fr, P_G_A, cam, "giorno", t, f, "34", "capisci" if t > T("tip") else "sorriso vero", opz, ta)
-        return spicchio(fr, P_G_S, cam, "giorno", t, talk=ts, pose="aperte" if t < E("worth") + 0.3 else "fianchi",
+        p, sc = entra(P_G_S_ALTO, P_G_S, t, t0, 0.4)
+        return spicchio(fr, p, cam, "giorno", t, scala=sc, talk=ts, pose="aperte" if t < E("worth") + 0.3 else "fianchi",
                         expr="sorpresa" if t < E("worth") + 0.3 else "offesa", vista="34specchio")
     if nome == "V_WIDE":
         for n, p in P_V_N:
             fr = npc(fr, n, p, cam, f)
         opz = braccia([(t0, {"braccio vicino": NEAR, "braccio lontano": FAR}),
-                       (T("naples") + 0.2, {"braccio vicino": TA34, "braccio lontano": TA34_L})], t)
+                       (parola_t("naples", "Naples"), {"braccio vicino": TA34, "braccio lontano": TA34_L}),
+                       (E("naples") - 0.2, {"braccio vicino": NEAR, "braccio lontano": FAR})], t)
         return alex(fr, P_V_A, cam, "giorno", t, f, "34", "sorriso vero", opz, ta)
-    if nome == "V_MED":
-        return spicchio(fr, P_V_S, cam, "giorno", t, talk=ts, pose="indica", expr="sorpresa", vista="34")
+    if nome == "V_MED":                                                   # Spicchio sbuca da dietro i pomodori
+        if t < T("foreign") - 0.25:
+            return fr
+        p, sc = entra(P_V_S_GIU, P_V_S, t, T("foreign") - 0.25, 0.35)
+        return spicchio(fr, p, cam, "giorno", t, scala=sc, talk=ts, pose="indica", expr="sorpresa", vista="34")
     if nome == "V_CLOSE":
         opz = braccia([(t0, {"braccio sinistro": RIPOSO, "braccio destro": RIPOSO}),
                        (t0 + 0.15, {"braccio destro": PUGNO34}), (E("moving"), {"braccio destro": RIPOSO})], t)
@@ -495,37 +494,30 @@ def personaggi(fr, t, f, k, cam, ta, ts, luce):
         return npc(fr, "donna", P_PB_Q, cam, f, corona=True)
     if nome == "PB_TAV":
         opz = braccia([(t0, {"braccio vicino": NEAR, "braccio lontano": FAR}),
-                       (parola_t("marg", "Margherita"), {"braccio vicino": TA34, "braccio lontano": TA34_L})], t)
+                       (T("colori"), {"braccio vicino": TA34, "braccio lontano": TA34_L}),
+                       (E("colori"), {"braccio vicino": NEAR, "braccio lontano": FAR})], t)
         return alex(fr, P_PB_A, cam, "tramonto", t, f, "34", "sorriso vero", opz, ta)
-    if nome == "PB_CARR" and t < T("except"):
-        fis = 2 if tra(t, E("marg") + 0.15, E("marg") + 1.0) else 0
-        return npc(fr, "parcheggiatore", P_PB_P, cam, f, talk=fis)
-    if nome == "PB_CLOSE":
+    if nome == "PB_CARR":                                                 # il parcheggiatore fa "vieni, vieni"
+        return npc(fr, "parcheggiatore", P_PB_P, cam, f, talk=2 if tra(t, t0, t0 + 0.9) else 0)
+    if nome == "PB_CLOSE" and t < T("bo") - 0.1:
         opz = braccia([(t0, {"braccio sinistro": RIPOSO, "braccio destro": RIPOSO}),
-                       (T("letter") + 0.3, {"braccio destro": INDICA}), (E("letter"), {"braccio destro": RIPOSO})], t)
-        return alex(fr, P_PB_CU, cam, "tramonto", t, f, "davanti", "ma che fai", opz, ta)
-    if nome == "PB_CARR":
+                       (T("proof") + 0.4, {"braccio destro": INDICA}), (E("proof"), {"braccio destro": RIPOSO}),
+                       (parola_t("fake", "fake"), {"braccio sinistro": TA, "braccio destro": TA}),
+                       (E("fake") + 0.1, {"braccio sinistro": RIPOSO, "braccio destro": RIPOSO})], t)
+        expr = "ma che fai" if tra(t, T("fake"), E("earlier")) else "capisci"
+        return alex(fr, P_PB_CU, cam, "tramonto", t, f, "davanti", expr, opz, ta)
+    if nome == "PB_CARR_S":
         fr = npc(fr, "parcheggiatore", P_PB_P, cam, f)
-        return spicchio(fr, P_PB_S, cam, "tramonto", t, talk=ts, pose="saluto", expr="ride", vista="davanti")
-    if nome == "B_WIDE":
-        return npc(fr, "nonna", P_B_N, cam, f)
-    if nome == "B_MED":
-        opz = braccia([(t0, {"braccio vicino": NEAR}), (T("bnpl") + 0.6, {"braccio vicino": PALMO34}),
-                       (T("bnpl") + 1.0, {"braccio vicino": NEAR}), (T("bnpl") + 1.3, {"braccio vicino": PALMO34}),
-                       (E("bnpl"), {"braccio vicino": NEAR})], t)
-        return alex(fr, P_B_A, cam, "giorno", t, f, "34", "capisci", opz, ta, specchio=True)
+        p, sc = entra(P_PB_S_GIU, P_PB_S, t, t0, 0.35)
+        return spicchio(fr, p, cam, "tramonto", t, scala=sc, talk=ts, pose="aperte", expr="sorpresa", vista="davanti")
+    if nome == "PB_CLOSE":                                                # "Booooh": alzata di spalle
+        opz = braccia([(t0, {"braccio sinistro": RIPOSO, "braccio destro": RIPOSO}),
+                       (T("bo"), {"braccio sinistro": TA, "braccio destro": TA})], t)
+        return alex(fr, P_PB_CU, cam, "tramonto", t, f, "davanti", "odio amo", opz, ta)
     if nome == "O_EXT":
         opz = braccia([(t0, {"braccio vicino": NEAR}), (T("hawaii") + 0.4, {"braccio vicino": INDICA34})], t)
         fr = alex(fr, P_O_A, cam, "tramonto", t, f, "34", "capisci", opz, ta)
-        return spicchio(fr, P_O_S, cam, "tramonto", t, talk=ts, pose="riposo", expr="neutro", vista="34specchio", ananas=True)
-    if nome == "PL_ALEX":
-        sp = tra(t, T("bo") - 0.1, T("bo") + 0.8)
-        opz = braccia([(t0, {"braccio sinistro": RIPOSO, "braccio destro": RIPOSO}),
-                       (T("know") + 1.2, {"braccio sinistro": TA, "braccio destro": TA}),
-                       (T("bo") + 0.6, {"braccio sinistro": RIPOSO, "braccio destro": RIPOSO})], t)
-        return alex(fr, P_PL_A, cam, "notte", t, f, "davanti", "capisci" if not sp else "odio amo", opz, ta)
-    if nome == "PL_IT_OFF" and t >= T("ouch") - 0.1:
-        return fr
+        return spicchio(fr, P_O_S, cam, "tramonto", t, talk=ts, pose="provoca", expr="furba", vista="34specchio", ananas=True)
     if nome == "P_FORNO":
         opz = braccia([(t0, {"braccio vicino": NEAR}), (parola_t("unesco", "UNESCO"), {"braccio vicino": PUGNO34})], t)
         return alex(fr, P_F_A, cam, "giorno", t, f, "34", "sorriso vero", opz, ta, scala=1.0, specchio=True)
@@ -534,8 +526,7 @@ def personaggi(fr, t, f, k, cam, ta, ts, luce):
     if nome in ("P_ZOOM", "CU_A1", "P_TOT"):                              # la chiusura (e il ritorno al loop)
         if nome == "P_ZOOM":
             fr = alex(fr, A1, cam, "giorno", t, f, "34", "capisci", {}, ta, impasta=True)
-            u = ease_out((t - t0) / 0.5)
-            p = tuple(np.array(P_SP_ALTO[0]) + (np.array(P_SP_ALTO[1]) - np.array(P_SP_ALTO[0])) * u)
+            p, sc = entra(*P_SP_ALTO, t, t0, 0.5)
             return spicchio(fr, p, cam, "giorno", t, talk=ts, pose="provoca", expr="furba", ananas=True, vista="34specchio")
         if nome == "CU_A1":
             wink = tra(t, T("capisci") - 0.05, 89.1)
@@ -566,15 +557,12 @@ def impact(fr, t, f, ta):
 
 
 # ---------------------------------------------------------------- mondo 3D
-ZONE = ("pz", "ga", "vi", "pb", "ba", "on", "pl")
+ZONE = ("pz", "ga", "vi", "pb", "on")
 
 
 def spec_of(z):
     sky, extra, _ = GRUPPI[z]
     extra = dict(extra)
-    if z == "pl":
-        extra["luci29"] = {"t0": T("closed") + 0.05, "dt": 0.06}
-        extra["nave"] = {"t0": SHOTS[8][0], "t1": SHOTS[9][0], "u0": 0.2, "u1": 0.42}
     w3 = {"place": "storia_pizza", "loop_period": 8, **extra, "shots": [CAM["P_TOT"]],
           "camFrames": [piano(i)[1] for i in range(N_F)]}
     return {"name": f"sp_{z}", "style": "v3", "lang": "en", "bpm": 120, "hud": False, "audio": False, "sky": sky,
@@ -685,12 +673,44 @@ def monta(nome="proof_storia_pizza"):
     return out
 
 
+def monta_pezzo(i0, i1, nome):
+    from engine.contact import contact_sheet
+    from engine.video import VideoWriter
+    out = os.path.join(OUT, f"{nome}.mp4")
+    wav = os.path.join(TMP, f"{nome}.wav")
+    dur = (i1 - i0) / FPS
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{i0 / FPS:.3f}", "-t", f"{dur:.3f}", "-i", MIX, "-ar", "48000",
+                    wav], check=True)
+    wr = VideoWriter(out, FPS, wav, dur, size=(W, H), scale=3)
+    keys = []
+    for i in range(i0, i1):
+        img = np.asarray(Image.open(os.path.join(TMP, f"{i:04d}.png")).convert("RGB"))
+        wr.write(img)
+        if (i - i0) % 15 == 0:
+            keys.append((i / FPS, img))
+    wr.close()
+    contact_sheet(keys, os.path.join(OUT, f"{nome}_contact.png"), cols=8,
+                  title=f"The history of pizza - {nome} ({i0 / FPS:.1f}-{i1 / FPS:.1f} s, un fotogramma ogni 0,5 s)")
+    print("  scritto", out)
+    return out
+
+
 def main(argv):
     os.makedirs(TMP, exist_ok=True)
     if argv and argv[0] == "palette":
         palette()
     elif argv and argv[0] == "parte":
         rendi(range(int(argv[1]), int(argv[2])), salva_png)
+    elif argv and argv[0] == "pezzo":                      # un pezzo alla volta (Giulio 15/12): pezzo <da s> <a s> <n>
+        a, b, n = float(argv[1]), float(argv[2]), argv[3]
+        if not os.path.exists(os.path.join(TMP, "palette.json")):
+            palette()
+        i0, i1 = int(round(a * FPS)), int(round(b * FPS))
+        parti = [(i0 + (i1 - i0) * j // 4, i0 + (i1 - i0) * (j + 1) // 4) for j in range(4)]
+        ps = [subprocess.Popen([sys.executable, "-m", "tools.proof_storia_pizza", "parte", str(x), str(y)]) for x, y in parti]
+        if any(p.wait() for p in ps):
+            raise SystemExit("un pezzo del render non è andato")
+        monta_pezzo(i0, i1, f"pezzo_{n}")
     elif argv and argv[0] == "monta":
         monta()
     elif argv and argv[0] == "piano":

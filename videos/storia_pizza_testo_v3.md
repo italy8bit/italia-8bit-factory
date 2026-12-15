@@ -1,82 +1,66 @@
-# The history of pizza: testo v3 (IN REVISIONE, 15/12/2026)
+# The history of pizza: testo v3 (APPROVATO il 15/12/2026, frasi riviste per la chiarezza)
 
-Giulio, 14/12: il proof non funziona, "non si capisce niente". Via il plastico/mappa (nave, voli, Islanda, 29 luci),
-meno storie raccontate meglio, frasi intere stile Santa Lucia (chi, dove, quando), meno tagli, "Bo" diventa "Booooh".
-Storie tenute (ok di Giulio, 15/12): Gaeta 997, Napoli e il pomodoro, 1889 Margherita, pizza fritta, Canada 1962, UNESCO.
+Giulio, 14/12: il proof non funzionava. Via il plastico/mappa, meno storie raccontate per intero (stile Santa Lucia),
+meno tagli, "Booooh" lungo. Giulio, 15/12: tolta la pizza fritta (pronta per un altro video); frasi riviste per
+essere capite al 100%. Tempi = voci vere (`audio/voice/storia_pizza/pezzi.json`). Fatti: `docs/fonti/storia_pizza.md`.
+Si lavora a pezzi: ogni pezzo si guarda e si corregge prima del successivo.
 
-Durate misurate con le voci vere (Kokoro, Alex `am_michael` 1,1, Spicchio `af_nicole` 1,0, "Booooh" lento).
-Fatti: tutti da `docs/fonti/storia_pizza.md` (2 fonti ciascuno). A = Alex, S = Spicchio.
 
-## Il nodo della durata
-- **Con la pizza fritta:** 78 s di voce su 90: pausa media fra le battute 0,25 s (come il proof, che era troppo veloce).
-- **Senza la pizza fritta:** 70 s di voce: pausa media 0,57 s, ritmo calmo come Santa Lucia. **[PROPOSTA]** consigliata:
-  la pizza fritta resta pronta per un altro video.
-
-## Testo (versione consigliata, senza pizza fritta; tempi in secondi)
-
-### 1. Pizzeria, l'hook (0-8)
-| Tempo | Chi | Battuta | Scritta grande |
-|---|---|---|---|
-| 0,6-4,9 | S | So... Italians love pineapple on pizza too, right? | PINEAPPLE? |
-| 4,9-6,2 | - | (baffi che si drizzano, pausa) | - |
-| 6,2-7,6 | A | Sit down. Story time. | - |
-
-### 2. Gaeta, 997 (8-23)
-| Tempo | Chi | Battuta | Scritta grande |
-|---|---|---|---|
-| 8,2-10,9 | A | Year 997. Gaeta, near Naples. | 997 |
-| 11,5-14,3 | A | In an old rent contract, a new word appears: pizza. | PIZZA |
-| 14,9-17,8 | A | The rent? Twelve pizzas. At Christmas and Easter. | 12 PIZZAS |
-| 18,4-19,9 | S | I was worth a rent?! | - |
-| 20,4-22,6 | A | First delivery in history. No tip. | - |
-
-### 3. Napoli, il vicolo (23-34)
-| Tempo | Chi | Battuta | Scritta grande |
-|---|---|---|---|
-| 23,2-26,8 | A | Centuries later, in Naples, pizza is street food for the poor. | NAPLES |
-| 27,3-29,8 | A | And the tomato? It came from the Americas. | TOMATO |
-| 30,4-32,4 | S | Wait... tomato is a foreigner? | - |
-| 33,0-33,7 | A | ...Moving on. | - |
-
-### 4. Plebiscito, 1889 (34-61)
-| Tempo | Chi | Battuta | Scritta grande |
-|---|---|---|---|
-| 34,3-37,7 | A | Naples, 1889. Queen Margherita visits. | 1889 |
-| 38,3-42,7 | A | Pizzaiolo Raffaele Esposito makes her a pizza with the colours of Italy: | - |
-| 43,3-45,0 | A | tomato, mozzarella, basil. | (tre parole a colori) |
-| 45,6-47,8 | A | She loves it. They call it... Margherita. | MARGHERITA |
-| 48,4-51,2 | A | The proof? A thank-you letter from the royal palace. | - |
-| 51,8-54,4 | A | But historians say that letter is probably fake. | FAKE? |
-| 55,0-57,5 | A | And that pizza existed decades before. | - |
-| 58,1-59,0 | S | So who wrote it? | - |
-| 59,6-61,1 | A | Booooh. | - |
-
-### 5. Canada, 1962 (61-76)
-| Tempo | Chi | Battuta | Scritta grande |
-|---|---|---|---|
-| 61,6-62,6 | S | And pineapple? | - |
-| 63,1-66,6 | A | Pineapple pizza isn't Hawaiian. Isn't Italian. It's... | - |
-| 67,1-68,4 | A | ...CANADIAN. (IMPACT) | CANADA?! |
-| 68,9-73,2 | A | Canada, 1962. A Greek-born cook adds canned pineapple. | 1962 |
-| 73,7-75,7 | A | 'Hawaiian'? Just the brand on the can. | HAWAIIAN? |
-
-### 6. Pizzeria, UNESCO e chiusura (76-90)
-| Tempo | Chi | Battuta | Scritta grande |
-|---|---|---|---|
-| 76,2-80,5 | A | In 2017, UNESCO protected the art of the pizzaiuolo. | UNESCO |
-| 81,0-83,0 | A | Not the pizza. The hands that make it. | THE HANDS |
-| 83,6-84,7 | S | So... pineapple? | - |
-| 85,3-89,0 | A | Pineapple on pizza? Follia. Capisci? (occhiolino) | - |
-| 89,0-90,0 | - | dolly out = primo fotogramma (loop) | - |
-
-## Capitolo pizza fritta (solo se Giulio lo vuole tenere: tra 1889 e Canada, circa 10 s)
-| Chi | Battuta | Scritta grande |
+### 1. Pizzeria, l'hook
+| Tempo | Chi | Battuta |
 |---|---|---|
-| A | After the war, Naples is poor. | - |
-| A | Fried pizza is sold 'a ogge a otto': | A OGGE A OTTO |
-| A | eat today, pay in eight days. | PAY IN 8 DAYS |
-| A | Buy now, pay later? Naples did it first. | - |
+| 0.6-5.0 | S | So... Italians love pineapple on pizza too, right? |
+| 5.7-5.7 | - | (baffi che si drizzano, pausa) |
+| 5.7-7.6 | A | Sit down. Here's the real story. |
 
-## Montaggio (da fare dopo l'ok al testo)
-Una o due inquadrature lunghe per capitolo, camera che scivola piano; stacchi veloci solo all'hook, alla battuta del
-1889 ("probably fake"), all'IMPACT e al finale. Circa 15-18 tagli in tutto (il proof ne aveva 42).
+### 2. Gaeta, 997
+| Tempo | Chi | Battuta |
+|---|---|---|
+| 8.2-11.7 | A | Year nine ninety-seven. Gaeta, a town near Naples. |
+| 12.0-15.7 | A | In an old contract, the word 'pizza' is written for the first time. |
+| 16.0-19.6 | A | Part of the rent? Pizzas! Twelve at Christmas, twelve at Easter. |
+| 19.9-21.3 | S | I was worth a rent?! |
+| 21.5-23.7 | A | First delivery in history. No tip. |
+
+### 3. Napoli, il vicolo
+| Tempo | Chi | Battuta |
+|---|---|---|
+| 24.4-28.3 | A | Centuries later, in Naples, pizza is cheap street food for the poor. |
+| 28.6-31.3 | A | And the tomato? It arrived from the Americas. |
+| 31.6-33.7 | S | Wait... tomato is a foreigner? |
+| 33.9-34.7 | A | ...Moving on. |
+
+### 4. Plebiscito, 1889
+| Tempo | Chi | Battuta |
+|---|---|---|
+| 35.3-39.3 | A | Naples, eighteen eighty-nine. Queen Margherita visits the city. |
+| 39.6-44.3 | A | Pizza maker Raffaele Esposito bakes her a pizza like the Italian flag: |
+| 44.5-47.4 | A | red tomato, white mozzarella, green basil. |
+| 47.7-50.4 | A | The queen loves it. So they call it... Margherita. |
+| 50.8-53.7 | A | The proof? A thank-you letter from the royal palace. |
+| 53.9-56.6 | A | But historians say that letter is probably fake. |
+| 56.8-59.2 | A | And that pizza existed decades earlier. |
+| 59.4-60.7 | S | So who wrote the letter? |
+| 60.9-62.4 | A | Booooh. |
+
+### 5. Canada, 1962
+| Tempo | Chi | Battuta |
+|---|---|---|
+| 63.0-63.9 | S | And pineapple? |
+| 64.2-67.4 | A | Pineapple pizza? Not from Hawaii. Not Italian. It's... |
+| 67.6-68.3 | A | CANADIAN. |
+| 68.9-68.9 | - | (IMPACT CANADA?!) |
+| 69.0-73.3 | A | Canada, nineteen sixty-two. A Greek-born cook adds canned pineapple. |
+| 73.6-76.2 | A | The name 'Hawaiian'? Just the brand on the can. |
+
+### 6. Pizzeria, UNESCO e chiusura
+| Tempo | Chi | Battuta |
+|---|---|---|
+| 76.8-81.9 | A | In twenty seventeen, UNESCO protected the art of the Neapolitan pizza maker. |
+| 82.2-84.2 | A | Not the pizza. The hands that make it. |
+| 84.6-85.7 | S | So... pineapple? |
+| 85.9-87.2 | A | Pineapple on pizza? |
+| 87.3-88.0 | A | Follia. |
+| 88.2-89.0 | A | Capisci? |
+
+Pezzi del proof: 1 = 0-24 s (pizzeria + Gaeta), 2 = 24-62,6 (Napoli + 1889), 3 = 62,6-90 (Canada + chiusura).

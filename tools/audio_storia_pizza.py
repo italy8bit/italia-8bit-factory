@@ -28,17 +28,16 @@ T, E = PS.T, PS.E
 
 
 def cues():
+    sh = {s[2]: s[0] for s in PS.SHOTS}
     c = [(0.0, "whoosh"), (PS.SHOTS[-1][0], "whoosh")]
     c += [(t - 0.2, "whoosh") for t in PS.TAGLI_WHIP]
     c += [(a, "pop") for a, _, _, _, _ in PS.SCRITTE]
     c += [(0.62, "pop"), (E("hook") + 0.12, "boom"), (PS.T_IMP[0], "boom")]
-    c += [(PS.parola_t("rent", "twelve") + 0.05 * k, "blip", k) for k in range(12)]
-    c += [(E("marg") + 0.15, "fischio"), (T("except") - 0.15, "scratch")]
-    c += [(PS.SHOTS[15][0] + 0.1, "sfrigolio", 3.0), (T("eat") - 0.1, "sfrigolio", 1.9)]
-    c += [(PS.SHOTS[8][0] + 0.1, "onde")]
-    c += [(T("closed") + 0.05 + 0.06 * k, "click") for k in range(29)]
-    c += [(T("unesco") - 0.3, "fuoco", 2.4)]
-    c += [(T("pine") - 0.15, "pop"), (T("andme") - 0.3, "riser")]
+    c += [(PS.parola_t("rent", "Twelve") + 0.06 * k, "blip", k) for k in range(12)]
+    c += [(PS.parola_t("rent", "twelve at Easter") + 0.06 * k, "blip", k) for k in range(12)]
+    c += [(sh["G_MED"], "pop"), (T("foreign") - 0.25, "pop"), (sh["PB_CARR_S"], "pop")]
+    c += [(sh["PB_CARR"] - 0.05, "fischio"), (T("fake") - 0.12, "scratch")]
+    c += [(T("unesco") - 0.3, "fuoco", 2.4), (T("pine") - 0.15, "pop")]
     return c
 
 
@@ -57,7 +56,7 @@ def audio(path):
 
     voce = _hp(voce, 300)
     rv = rms(voce, parla)
-    mus = SONG.musica(DUR, scratch=T("except") - 0.15)
+    mus = SONG.musica(DUR, scratch=T("fake") - 0.12)
     fx = SONG.effetti(cues(), DUR)
     sotto = S.duck_env(DUR, spans, 10 ** ((LIV["musica_sotto"] - LIV["musica"]) / 20), 0.08)[:, None]
     mus = mus * (10 ** (LIV["musica"] / 20) * rv / rms(mus, ~parla))

@@ -25,48 +25,40 @@ VEL = {"A": 1.1, "S": 1.0}       # Alex un filo svelto (ritmo da short), Spicchi
 
 # (id, chi, testo, lingua, pausa prima in s). chi "-" = momento senza voce (solo durata).
 # I numeri sono scritti in lettere: Kokoro li legge meglio e più veloce.
-PEZZI = [
+PEZZI = [                        # testo v3 (Giulio 15/12): 5 storie raccontate per intero, niente mappa, "Booooh"
     ("hook", "S", "So... Italians love pineapple on pizza too, right?", "en", 0.0),
     ("shock", "-", "", "", 0.7),                       # punch-in, baffi su, pausa comica
-    ("sit", "A", "Sit down.", "en", 0.0),
-    ("y997", "A", "Year nine ninety-seven. Gaeta.", "en", 0.9),      # whip-pan + discesa su Gaeta
-    ("rent", "A", "The first 'pizza' ever written? A rent... paid in twelve pizzas.", "en", 0.45),
-    ("worth", "S", "I was worth a rent?!", "en", 0.35),
-    ("tip", "A", "First delivery in history. No tip.", "en", 0.3),
-    ("naples", "A", "Then Naples: cheap street food.", "en", 0.8),   # whip-pan al vicolo
-    ("tomato", "S", "Wait... tomato is a foreigner?", "en", 0.35),
-    ("nave", "-", "", "", 1.6),                        # tuffo nel plastico: la nave col pomodoro (musica)
-    ("moving", "A", "...Moving on.", "en", 0.2),
-    ("y1889", "A", "Eighteen eighty-nine: the queen tastes red, white and green.", "en", 0.8),
-    ("marg", "A", "The Margherita is born!", "en", 0.3),
-    ("fischio", "-", "", "", 1.0),                     # il parcheggiatore fischia alla carrozza
-    ("except", "A", "Except... it existed decades before.", "en", 0.35),   # scratch prima
-    ("letter", "A", "And the royal letter? Probably fake.", "en", 0.3),
-    ("fake", "S", "Fake news, in eighteen eighty-nine!", "en", 0.3),
-    ("war", "A", "After the war: fried pizza,", "en", 0.8),          # whip-pan al basso
-    ("ogge", "A", "a ogge a otto.", "it", 0.1),
-    ("eat", "A", "Eat today, pay in eight days.", "en", 0.35),
-    ("bnpl", "A", "Buy now, pay later? Naples did it first.", "en", 0.35),
-    ("andme", "S", "And me?", "en", 0.9),                            # volo sul plastico verso il Canada
-    ("hawaii", "A", "Pineapple pizza isn't Hawaiian. Isn't Italian. It's...", "en", 0.7),
-    ("canadian", "A", "CANADIAN.", "en", 0.35),                       # IMPACT
+    ("sit", "A", "Sit down. Here's the real story.", "en", 0.0),
+    ("y997", "A", "Year nine ninety-seven. Gaeta, a town near Naples.", "en", 1.2),    # whip-pan + discesa su Gaeta
+    ("word", "A", "In an old contract, the word 'pizza' is written for the first time.", "en", 0.6),
+    ("rent", "A", "Part of the rent? Pizzas! Twelve at Christmas, twelve at Easter.", "en", 0.6),
+    ("worth", "S", "I was worth a rent?!", "en", 0.45),
+    ("tip", "A", "First delivery in history. No tip.", "en", 0.35),
+    ("naples", "A", "Centuries later, in Naples, pizza is cheap street food for the poor.", "en", 1.2),
+    ("tomato", "A", "And the tomato? It arrived from the Americas.", "en", 0.6),
+    ("foreign", "S", "Wait... tomato is a foreigner?", "en", 0.45),
+    ("moving", "A", "...Moving on.", "en", 0.4),
+    ("y1889", "A", "Naples, eighteen eighty-nine. Queen Margherita visits the city.", "en", 1.2),
+    ("esposito", "A", "Pizza maker Raffaele Esposito bakes her a pizza like the Italian flag:", "en", 0.6),
+    ("colori", "A", "red tomato, white mozzarella, green basil.", "en", 0.4),
+    ("marg", "A", "The queen loves it. So they call it... Margherita.", "en", 0.6),
+    ("proof", "A", "The proof? A thank-you letter from the royal palace.", "en", 0.6),
+    ("fake", "A", "But historians say that letter is probably fake.", "en", 0.5),
+    ("earlier", "A", "And that pizza existed decades earlier.", "en", 0.4),
+    ("who", "S", "So who wrote the letter?", "en", 0.45),
+    ("bo", "A", "Booooh.", "it", 0.35),
+    ("andpine", "S", "And pineapple?", "en", 1.0),
+    ("hawaii", "A", "Pineapple pizza? Not from Hawaii. Not Italian. It's...", "en", 0.5),
+    ("canadian", "A", "CANADIAN.", "en", 0.4),                       # IMPACT
     ("impact", "-", "", "", 0.6),
-    ("y1962", "A", "Nineteen sixty-two. A Greek-born cook. Canned pineapple.", "en", 0.3),
-    ("brand", "A", "'Hawaiian'? The brand on the can.", "en", 0.3),
-    ("iceland", "A", "Twenty seventeen: Iceland's president wanted to ban it.", "en", 0.5),
-    ("canada", "A", "Canada's prime minister defended it.", "en", 0.3),
-    ("crisis", "A", "A diplomatic crisis... over a fruit.", "en", 0.25),
-    ("giant", "A", "An American pizza giant opened twenty-nine shops in Italy.", "en", 0.6),
-    ("closed", "A", "Seven years later? All closed.", "en", 0.4),
-    ("ouch", "S", "Ouch.", "en", 0.3),
-    ("know", "A", "Nothing personal. We just... know pizza.", "en", 0.35),
-    ("bo", "A", "Bo.", "it", 0.3),
-    ("unesco", "A", "Twenty seventeen: UNESCO protected the art of the Neapolitan pizzaiuolo.", "en", 0.8),
-    ("hands", "A", "Not the pizza. The hands that make it.", "en", 0.5),
-    ("pine", "S", "So... pineapple?", "en", 0.6),
-    ("onpizza", "A", "Pineapple on pizza?", "en", 0.3),
-    ("follia", "A", "Follia.", "it", 0.25),
-    ("capisci", "A", "Capisci?", "it", 0.35),
+    ("y1962", "A", "Canada, nineteen sixty-two. A Greek-born cook adds canned pineapple.", "en", 0.3),
+    ("brand", "A", "The name 'Hawaiian'? Just the brand on the can.", "en", 0.5),
+    ("unesco", "A", "In twenty seventeen, UNESCO protected the art of the Neapolitan pizza maker.", "en", 1.2),
+    ("hands", "A", "Not the pizza. The hands that make it.", "en", 0.6),
+    ("pine", "S", "So... pineapple?", "en", 0.7),
+    ("onpizza", "A", "Pineapple on pizza?", "en", 0.4),
+    ("follia", "A", "Follia.", "it", 0.3),
+    ("capisci", "A", "Capisci?", "it", 0.4),
 ]
 
 
@@ -86,7 +78,9 @@ def sintesi():
         if chi == "-":
             continue
         voce = "am_michael" if chi == "A" else "af_nicole"
-        if lang == "it":
+        if pid == "bo":                                # "Booooh" lungo e strascicato (Giulio 14/12)
+            s, _ = K.create(testo, voice=voce, speed=0.55, lang="it")
+        elif lang == "it":
             s, _ = K.create(testo, voice=voce, speed=VEL[chi] * 0.95, lang="it")
         else:
             s, _ = K.create(testo, voice=voce, speed=VEL[chi], lang="en-us")
