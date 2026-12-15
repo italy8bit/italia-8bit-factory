@@ -22,7 +22,7 @@ Dialogo nuovo di Giulio (Alex + Spicchio, 6 scene, circa 84 s). Stile: montaggio
 8. Voci nuove (Alex + Spicchio).
 
 ## Da decidere
-- Durata: circa 84 s -> 90 s esatti.
+- Durata: 90 s esatti (voce v2 a velocità 1,24 per Alex e 1,26 per Spicchio).
 - Logica dell'hook: Alex dice "Three ships" ma è da solo in mare: le 3 navi si vedono lontane?
 - Fatti: prima della Spagna Colombo chiese al Portogallo; "He asked the Italians? Nope. Spain!" va bene come
   semplificazione.
