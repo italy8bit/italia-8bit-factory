@@ -125,6 +125,7 @@ def _shots():
     t_vcu = T("moving") - 0.1
     t_pb = T("y1889") - 0.35
     t_pbt = T("esposito") - 0.15
+    t_piz = T("colori") - 0.12
     t_carr = T("marg") - 0.15
     t_cl = T("proof") - 0.15
     t_who = T("who") - 0.1
@@ -140,6 +141,7 @@ def _shots():
     t_out = 89.1
     G_ALTO = sposta(c["G_WIDE"], -6, 0, 14)
     PB_ALTO = dict(c["PB_WIDE"], target=[0, 26, 340])
+    PB_PIZZA = {"eye": [12.0, 1.45, 409.4], "target": [12.75, 0.8, 408.0], "mm": 30}     # la pizza tricolore da vicino
     FORNO_DENTRO = sposta(c["P_FORNO"], 1.3, 0, -0.05)
     lin = lambda u: u                                                   # noqa: E731
     S = [
@@ -154,7 +156,8 @@ def _shots():
         (t_vmed, "vi", "V_MED", lambda t: da_a(sposta(c["V_MED"], -0.5), c["V_MED"], t, t_vmed, t_vcu - t_vmed, lin)),
         (t_vcu, "vi", "V_CLOSE", lambda t: c["V_CLOSE"]),
         (t_pb, "pb", "PB_WIDE", lambda t: da_a(PB_ALTO, c["PB_WIDE"], t, t_pb, 2.0, ease_out)),
-        (t_pbt, "pb", "PB_TAV", lambda t: da_a(sposta(c["PB_TAV"], -1.2), sposta(c["PB_TAV"], 0.3), t, t_pbt, t_carr - t_pbt, lin)),
+        (t_pbt, "pb", "PB_TAV", lambda t: da_a(sposta(c["PB_TAV"], -1.2), sposta(c["PB_TAV"], 0.3), t, t_pbt, t_piz - t_pbt, lin)),
+        (t_piz, "pb", "PB_PIZZA", lambda t: da_a(PB_PIZZA, sposta(PB_PIZZA, 0.15), t, t_piz, t_carr - t_piz, lin)),
         (t_carr, "pb", "PB_CARR", lambda t: da_a(sposta(c["PB_CARR"], -0.5), c["PB_CARR"], t, t_carr, t_cl - t_carr, lin)),
         (t_cl, "pb", "PB_CLOSE", lambda t: da_a(sposta(c["PB_CLOSE"], -1.0), c["PB_CLOSE"], t, T("fake") + 0.6, 0.25)),
         (t_who, "pb", "PB_CARR_S", lambda t: c["PB_CARR"]),
@@ -405,7 +408,7 @@ P_V_S = _vola("V_MED", 280, 330, 2.6)
 P_V_S_GIU = _vola("V_MED", 270, 470, 2.6)
 P_V_CU = SBP.suolo(CAM["V_CLOSE"], 180, 640)
 P_PB_Q = SBP.suolo(CAM["PB_WIDE"], 180, 470)
-P_PB_A = _piedi("PB_TAV", 78, 720, True)
+P_PB_A = _piedi("PB_TAV", 92, 640, True)
 P_PB_P = SBP.suolo(CAM["PB_CARR"], 92, 470)
 P_PB_CU = _piedi("PB_CLOSE", 150, 740, True, vista="davanti")
 P_PB_S = _vola("PB_CARR", 232, 300, 4.2)
