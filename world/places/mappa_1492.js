@@ -121,6 +121,9 @@ export async function create(spec, { W, H }) {
     if (spec.pergamena) {                                   // Spagna che si accende, sobria (Giulio, 17/12)
       const rt = await new THREE.TextureLoader().loadAsync('/assets/geo/nasa/tesoro_spagna.png');
       rt.colorSpace = THREE.NoColorSpace; spagnaMat.map = rt; spagnaMesh = sp;
+      const [a0, b0] = xy(-14, 52), [a1, b1] = xy(20, 30);  // stessa area della toppa "med"
+      sp.geometry = new THREE.PlaneGeometry(a1 - a0, b1 - b0); sp.position.set((a0 + a1) / 2, 0.04, (b0 + b1) / 2);
+      sp.renderOrder = 2;
     }
   }
   // STILE "CARTA DEL TESORO" (PROVA 3, 17/12, tools/mappa_1492_pergamena.py): niente rilievi, niente 3D. Una sola
@@ -138,6 +141,16 @@ export async function create(spec, { W, H }) {
     m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); scene.add(m);
     const fondo = new THREE.Mesh(new THREE.PlaneGeometry(800, 500), new THREE.MeshBasicMaterial({ color: new THREE.Color('#bd9a68') }));
     fondo.rotation.x = -Math.PI / 2; fondo.position.y = -0.05; scene.add(fondo);
+    // toppe più definite dove la camera va vicino (Genova e Spagna, Bahamas): l'inchiostro resta fine come
+    // nell'Asia; il bordo della toppa sfuma sulla mappa intera (tools/mappa_1492_pergamena.py, TOPPE)
+    if (spec.nasa) for (const [n, l0, l1, a0, a1] of [['med', -14, 20, 30, 52], ['caraibi', -90, -58, 8, 32]]) {
+      const tt = await new THREE.TextureLoader().loadAsync(`/assets/geo/nasa/tesoro_vera_${n}.png`);
+      tt.colorSpace = THREE.NoColorSpace; tt.magFilter = THREE.LinearFilter;
+      const [p0, q0] = xy(l0, a1), [p1, q1] = xy(l1, a0);
+      const tp = new THREE.Mesh(new THREE.PlaneGeometry(p1 - p0, q1 - q0),
+        new THREE.MeshBasicMaterial({ map: tt, transparent: true, depthWrite: false }));
+      tp.rotation.x = -Math.PI / 2; tp.position.set((p0 + p1) / 2, 0.01, (q0 + q1) / 2); tp.renderOrder = 1; scene.add(tp);
+    }
   }
   // disegni a pixel su canvas (croce rossa, nave a inchiostro): righe di caratteri -> colori
   function pixelArt(rows, pal) {

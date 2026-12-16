@@ -4,10 +4,12 @@ ref3_mappa_tesoro.jpg: solo ispirazione, niente copiato).
 Giulio: niente rilievi, niente 3D; terra e mare color carta; coste a inchiostro marrone con tratteggio; macchie e pieghe
 della carta vecchia; qualche disegno a inchiostro (teschio, rosa dei venti, serpente di mare, balena, nave).
 Tutto disegnato qui in codice. Proiezione equirettangolare come xy() di world/places/mappa_1492.js, 20 px per grado:
-- "vera": coste dal rilievo SRTM (solo dove la quota è sopra il mare), lon -100..45, lat -10..70;
+- "vera": coste vettoriali Natural Earth 1:50m (assets/geo/mondo/terre_ne50.json), lon -100..45, lat -10..70, più
+  due toppe più definite per le inquadrature vicine (TOPPE: Mediterraneo occidentale e Caraibi);
 - "1492": il mondo come lo immaginava Colombo (assets/geo/mondo/mondo_1492.json, Asia spostata), lon -112..52,
   lat -14..74.
-Escono: assets/geo/nasa/tesoro_vera.png, tesoro_1492.png (RGB) e tesoro_spagna.png (la Spagna che si accende, sobria).
+Escono: assets/geo/nasa/tesoro_vera.png, tesoro_1492.png (RGB), tesoro_vera_med.png, tesoro_vera_caraibi.png
+(RGBA, toppe) e tesoro_spagna.png (la Spagna che si accende, sobria, sull'area della toppa med).
 
 Uso: python3 -m tools.mappa_1492_pergamena
 """
@@ -69,9 +71,17 @@ def _dist(mask, n):
     return d
 
 
-def maschera_vera(tile_dir):
-    E, _, _ = NASA.elevazione(tile_dir)
-    return E > 0
+def maschera_vera(est, pxg=PXG):
+    """Terre vere dalle coste vettoriali Natural Earth 1:50m (come l'Asia del 1492: stesse coste pulite, 17/12)."""
+    lo0, lo1, la0, la1 = est
+    im = Image.new("L", (int(round((lo1 - lo0) * pxg)), int(round((la1 - la0) * pxg))), 0)
+    d = ImageDraw.Draw(im)
+    px = lambda r: [((lo - lo0) * pxg, (la1 - la) * pxg) for lo, la in r]
+    for p in json.load(open(os.path.join(NASA.M.ROOT, "assets", "geo", "mondo", "terre_ne50.json")))["poligoni"]:
+        d.polygon(px(p[0]), fill=255)
+        for buco in p[1:]:
+            d.polygon(px(buco), fill=0)
+    return np.asarray(im) > 127
 
 
 def maschera_1492():
@@ -112,9 +122,13 @@ def carta(h, w, seme):
     return a
 
 
-def texture(land, nome):
+def texture(land, nome, col=None, disegni=True):
+    """Carta del tesoro sulla maschera `land`. col: carta già pronta (per le toppe: la carta della mappa intera,
+    ingrandita, così macchie e pieghe combaciano). Spessori in pixel della texture: più pixel per grado = più fine."""
     h, w = land.shape
-    col = carta(h, w, 7 if nome == "vera" else 9)
+    if col is None:
+        col = carta(h, w, 7 if nome == "vera" else 9)
+    col = col.copy()
     col[land] = col[land] * 1.03                                 # terra appena più chiara del mare
     # tratteggio lungo la costa, dentro la terra: righine perpendicolari alla costa che si accorciano
     dm = _dist(~land, 18)
@@ -156,7 +170,7 @@ def texture(land, nome):
                 d.arc((x + j * 20, y, x + j * 20 + 20, y + 14), 200, 340, fill=INCH_CHIARO, width=3)
     # disegni a inchiostro
     lo0, lo1, la0, la1 = ESTENSIONI[nome]
-    for cosa, lo, la in DISEGNI:
+    for cosa, lo, la in (DISEGNI if disegni else []):
         x, y = int((lo - lo0) * PXG), int((la1 - la) * PXG)
         if not (80 < x < w - 80 and 80 < y < h - 80) or dt[y - 60:y + 60, x - 70:x + 70].min() < 8:
             continue                                              # solo in mare aperto
@@ -240,21 +254,42 @@ DISEGNA = {"teschio": _teschio, "rosa": _rosa, "serpente": _serpente, "balena": 
 def spagna_sobria():
     """La Spagna che si accende: velatura appena più scura e contorno d'inchiostro spesso (Giulio: niente rosso)."""
     g = json.load(open(os.path.join(NASA.M.ROOT, "assets", "geo", "mondo", "spagna_ne50.json")))
-    lo0, lo1, la0, la1 = ESTENSIONI["vera"]
-    im = Image.new("RGBA", (int((lo1 - lo0) * PXG), int((la1 - la0) * PXG)), (0, 0, 0, 0))
+    lo0, lo1, la0, la1, pxg = TOPPE["med"]                          # stessa area e definizione della toppa "med"
+    im = Image.new("RGBA", (int((lo1 - lo0) * pxg), int((la1 - la0) * pxg)), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     for poly in g["coordinates"]:
-        d.polygon([((lo - lo0) * PXG, (la1 - la) * PXG) for lo, la in poly[0]], fill=(120, 78, 44, 70),
-                  outline=(60, 34, 18, 255), width=6)
+        d.polygon([((lo - lo0) * pxg, (la1 - la) * pxg) for lo, la in poly[0]], fill=(120, 78, 44, 70),
+                  outline=(60, 34, 18, 255), width=5)
     im.save(os.path.join(OUT, "tesoro_spagna.png"))
 
 
+# toppe più definite per le inquadrature vicine (Genova e Spagna, Bahamas): stesso inchiostro "fine" dell'Asia
+# (Giulio, 17/12). lon0, lon1, lat0, lat1, pixel per grado. Bordo che sfuma in 40 px sulla mappa intera.
+TOPPE = {"med": (-14.0, 20.0, 30.0, 52.0, 60), "caraibi": (-90.0, -58.0, 8.0, 32.0, 50)}
+
+
+def toppa(nome, carta_base):
+    lo0, lo1, la0, la1, pxg = TOPPE[nome]
+    blo0, _, _, bla1 = ESTENSIONI["vera"]
+    land = maschera_vera((lo0, lo1, la0, la1), pxg)
+    h, w = land.shape
+    crop = carta_base[int((bla1 - la1) * PXG):int((bla1 - la0) * PXG), int((lo0 - blo0) * PXG):int((lo1 - blo0) * PXG)]
+    col = np.asarray(Image.fromarray(np.clip(crop, 0, 255).astype(np.uint8)).resize((w, h), Image.BILINEAR), np.float32)
+    rgb = np.asarray(texture(land, "vera", col, disegni=False))
+    yy, xx = np.mgrid[:h, :w]
+    e = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+    a = (np.clip(e / 40.0, 0, 1) * 255).astype(np.uint8)
+    return Image.fromarray(np.dstack([rgb, a]), "RGBA")
+
+
 def main():
-    tile_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(NASA.M.ROOT, "output", "_tile_z5")
-    os.makedirs(tile_dir, exist_ok=True)
-    for nome, land in (("vera", maschera_vera(tile_dir)), ("1492", maschera_1492())):
-        texture(land, nome).save(os.path.join(OUT, f"tesoro_{nome}.png"))
-        print(nome, land.shape)
+    base = maschera_vera(ESTENSIONI["vera"])
+    cb = carta(*base.shape, 7)
+    texture(base, "vera", cb).save(os.path.join(OUT, "tesoro_vera.png"))
+    texture(maschera_1492(), "1492").save(os.path.join(OUT, "tesoro_1492.png"))
+    for nome in TOPPE:
+        toppa(nome, cb).save(os.path.join(OUT, f"tesoro_vera_{nome}.png"))
+        print(nome)
     spagna_sobria()
 
 

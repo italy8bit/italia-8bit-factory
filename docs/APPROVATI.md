@@ -107,3 +107,6 @@ La data è quella dei fogli orari.
   sobria (velatura scura + contorno); font TESORO per titoli e scritte pop (`engine/gfx/tesoro_font.py`).
   File: `tools/mappa_1492_pergamena.py`, `world/places/mappa_1492.js` (spec.pergamena), `tools/proof_columbus_v2.py`
   (`COLUMBUS_PERGAMENA=1`), `output/columbus/09_prova_mappa_tesoro.png`, `output/font_tesoro.png`.
+- PROVA (Giulio, 17/12): stesso trattamento dell'Asia su tutte le mappe: coste vettoriali Natural Earth 1:50m
+  (`assets/geo/mondo/terre_ne50.json`) al posto del rilievo, e toppe più definite dove la camera va vicino
+  (Mediterraneo occidentale 60 px/grado, Caraibi 50 px/grado), così l'inchiostro resta fine ovunque.
