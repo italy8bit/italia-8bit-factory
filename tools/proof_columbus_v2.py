@@ -777,7 +777,7 @@ def salva_png(i, img):
 
 
 def audio():
-    """Voce + effetti (whoosh a ogni whip-pan, pop a ogni scritta grande), effetti sotto la voce; niente musica.
+    """Voce + musica "ROTTA A OVEST" + effetti (whoosh a ogni whip-pan, pop a ogni scritta grande): VOCE > MUSICA > EFFETTI.
     Durata esatta, micro-dissolvenze di 20 ms, -14 LUFS, picco sotto -1,5 dBTP."""
     from engine.audio import song_who_is_alex as SONG
     from engine.audio import synth as S
@@ -794,7 +794,17 @@ def audio():
     att = np.abs(fx).max(1) > 1e-3
     rf = float(np.sqrt(np.mean(fx[att] ** 2)) + 1e-12)
     fxd = S.duck_env(DUR, spans, 10 ** (-6 / 20), 0.05)[:, None][: len(voce)]
-    mix = voce + fx * (10 ** (-14 / 20) * rv / rf) * fxd
+    # musica "ROTTA A OVEST" (Giulio, 17/12). Gerarchia fissa VOCE > MUSICA > EFFETTI: mentre parla la voce,
+    # musica 17 dB sotto e effetti 20 dB sotto; nelle pause musica -11 dB, effetti -14 dB.
+    from engine.audio import song_columbus as MUS
+    tsc = {sc["n"]: sc["a"] for sc in SCENE}
+    livelli = [(0, 0), (tsc[2], 1), (tsc[4], 2), (tsc[10], 1), (tsc[13], 2), (tsc[14], 1), (tsc[16], 0)]
+    mus = MUS.musica_C(DUR, livelli)[: len(voce)].astype(np.float64)
+    if mus.shape[0] < len(voce):
+        mus = np.pad(mus, ((0, len(voce) - mus.shape[0]), (0, 0)))
+    rm = float(np.sqrt(np.mean(mus ** 2)) + 1e-12)
+    mud = S.duck_env(DUR, spans, 10 ** (-6 / 20), 0.12)[:, None][: len(voce)]
+    mix = voce + mus * (10 ** (-11 / 20) * rv / rm) * mud + fx * (10 ** (-14 / 20) * rv / rf) * fxd
     raw = os.path.join(TMP, "audio_raw.wav")
     S.write_wav(raw, mix)
     out = os.path.join(TMP, "audio.wav")

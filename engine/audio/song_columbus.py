@@ -300,6 +300,55 @@ def proposta_C():
     return m.fine(0.24)
 
 
+def musica_C(dur, livelli):
+    """"ROTTA A OVEST" (scelta da Giulio il 17/12) per tutto il video. livelli: [(t, 0|1|2), ...] in ordine di tempo:
+    0 = pizzicato + tamburi leggeri, 1 = + arpeggio di synth, 2 = + archi lunghi e melodia. Un rullo di rullante
+    annuncia ogni salita di livello. Gli archi stanno nei medi bassi e la musica ha un incavo tra 1,5 e 4 kHz: la
+    voce resta sempre davanti (VOCE > MUSICA > EFFETTI)."""
+    def liv(t):
+        v = livelli[0][1]
+        for t0, l in livelli:
+            if t >= t0:
+                v = l
+        return v
+    m = Mix(dur)
+    giro = [["D3", "A3", "D4", "F4"], ["C3", "G3", "C4", "E4"], ["Bb2", "F3", "Bb3", "D4"], ["A2", "E3", "A3", "C#4"]]
+    nb = int(np.ceil(dur / BAR))
+    for bar in range(nb):
+        t0 = bar * BAR
+        L = liv(t0 + 0.01)
+        Lnext = liv(t0 + BAR + 0.01)
+        ch = giro[bar % 4]
+        seq = [ch[1], ch[2], ch[3], ch[2]] * 3
+        for k in range(12):
+            m.add(pizz(hz(seq[k]), bar * 12 + k), t0 + k * BAR / 12, 0.16 if k % 3 == 0 else 0.10, -0.3 if k % 2 else 0.3)
+        m.add(sub(hz(ch[0]) / 2, BAR), t0, 0.2)
+        m.add(taiko(0.8, 75, bar), t0, 0.45 if L else 0.32)
+        m.add(taiko(0.6, 85, bar + 40), t0 + 2 * BEAT, 0.35 if L else 0.25)
+        for k in (2, 5, 8, 11):
+            m.add(tom(140, bar * 12 + k), t0 + k * BAR / 12, 0.12 if L else 0.07)
+        for k in range(12):
+            m.add(shaker(bar * 12 + k), t0 + k * BAR / 12, 0.07 if k % 3 else 0.10, 0.5)
+        if L >= 1:
+            for k in range(8):
+                m.add(arpa_syn(hz(ch[(k % 3) + 1]) * 2, 0.2, bar * 8 + k), t0 + k * BEAT / 2, 0.05, 0.4)
+        if L >= 2:
+            for j, n in enumerate(ch[1:]):
+                m.add(archi(hz(n), BAR, seed=bar * 9 + j), t0, 0.13, (-0.5, 0.0, 0.5)[j])
+            mel = [["A4", "D5", "F5"], ["G4", "C5", "E5"], ["F4", "Bb4", "D5"], ["E4", "A4", "C#5"]][bar % 4]
+            for k, n in enumerate(mel):
+                m.add(archi(hz(n) * 2, BAR / 3 * 0.95, a=0.08, r=0.3, brill=3800, n=3, seed=bar * 30 + k),
+                      t0 + k * BAR / 3, 0.09, 0.2)
+        if Lnext > L:
+            for k in range(12):
+                m.add(rullante(bar * 12 + k + 80), t0 + k * BAR / 12, 0.06 + 0.18 * k / 11, 0.0)
+    st = m.fine(0.24)
+    for c in range(2):                                    # incavo 1,5-4 kHz: spazio per la voce
+        x = st[:, c].astype(np.float64)
+        st[:, c] = (x - 0.45 * (lowpass(x, 4000, 2) - lowpass(x, 1500, 2))).astype(np.float32)
+    return st
+
+
 def salva(nome, st):
     import wave
     os.makedirs(OUT, exist_ok=True)
