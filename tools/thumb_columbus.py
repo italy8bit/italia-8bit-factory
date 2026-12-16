@@ -80,8 +80,10 @@ def main(t=2.5):
     alex = np.any(fr != fin, axis=-1)
     m = IF.fill_holes(alex | tav)
     out = IF.to_green(fin.astype(float)).astype(np.uint8)
-    parola(out, "CRISTOFORO", "bianco", 2, 190, ingr=1.15)
-    parola(out, "COLOMBO", "rosso", 3, 250)
+    # stesso stile della scritta IMPACT "WHO AM I?" (Giulio, 16/12): faccia crema o rossa, bordo ed estrusione verdi
+    from tools.proof_who_is_alex import parola_impact
+    parola_impact(out, [("CRISTOFORO", "crema")], 2, 150, ingrandisci=1.2)
+    parola_impact(out, [("COLOMBO", "rosso")], 3, 222, ingrandisci=1.15)
     out[m] = fr[m]
     ring = IF.dilate(m, 4) & ~m
     edge = IF.dilate(m, 5) & ~IF.dilate(m, 4)
