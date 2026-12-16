@@ -37,6 +37,7 @@ from engine.scene import hblur
 from engine.world_video import anim_time, finish_frame, median56, noglow_mask, put_sky, sky_backdrop, style_glow, world_spec
 from tools.proof_columbus import _davanti, braccia, profondita, zcam
 from tools.prova_columbus import ISOLA, LT_ISOLA
+from tools import alex_cerchio as CER
 from tools.storyboard_columbus import grafica
 from tools.storyboard_who_is_alex import ALTEZZA_M, NPC_M, PX_K1, proietta
 
@@ -143,17 +144,14 @@ SCENE = [
               (a(9) + 0.3, C((-3, 30, 2), (-2, 0, -6), 30), "io"), (a(11), C((-3, 28, 1.6), (-2.5, 0, -6), 30), "io"),
               (a(11) + 0.3, C((-3, 22, 0.2), (-3, 0, -5.4), 30), "out"), (T(12), C((-3, 21, 0.0), (-3, 0, -5.4), 30), "io")],
          pins={"genova": T(6) + 0.6}, spagna=(parola(9, "spain"), parola(9, "spain") + 0.3),
-         etichette=[("GENOA", (GEN[0], 1.4, GEN[1]), T(6) + 0.65)],
-         spi2d=[(a(8) - 0.1, b(8) + 0.4, 250, 440, 2.0, "34specchio", "furba", "provoca"),
-                (a(10) - 0.1, b(10) + 0.5, 286, 452, 1.7, "davanti", "offesa", "fianchi")]),
+         etichette=[("GENOA", (GEN[0], 1.4, GEN[1]), T(6) + 0.65)]),
     dict(n=3, a=T(12), b=T(16), sky="giorno", luce=None, entra="whip",
          w={"place": "mappa_1492"},
          cam=[(T(12), C((-52, 95, 36), (-48, 0, 2), 30), "io"), (b(13), C((-56, 88, 33), (-52, 0, 2), 30), "io"),
               (b(13) + 0.3, C((-70, 40, 30), (-70, 0, 14), 30), "out"), (a(15) - 0.05, C((-70, 38, 29), (-70, 0, 14), 30), "io"),
               (a(15) + 0.3, C((-38, 135, 48), (-34, 0, 4), 30), "out"), (T(16), C((-38, 140, 50), (-34, 0, 4), 30), "io")],
          route=(a(12) + 0.2, b(13)),
-         etichette=[("ASIA?", (xy(-74.5, 24.1)[0], 1.4, xy(-74.5, 24.1)[1]), parola(12, "asia"))],
-         spi2d=[(a(14) - 0.1, b(14) + 0.4, 270, 452, 1.8, "34specchio", "furba", "indica")]),
+         etichette=[("ASIA?", (xy(-74.5, 24.1)[0], 1.4, xy(-74.5, 24.1)[1]), parola(12, "asia"))]),
     dict(n=4, a=T(16), b=T(17) + 0.15, sky="giorno", luce="giorno", entra="whip", nave=True,
          w={"calm": 0.35, "porto": {"z": 14}, "ships": NAVI[:1]},
          cam=[(T(16), C((-10, 30, -30), (0, 2, 8), 26), "io"), (T(16) + 0.5, C((9.0, 3.6, -8), (1.0, 1.7, 0.3), 28), "out"),
@@ -170,8 +168,7 @@ SCENE = [
          w={"calm": 0.6, "ships": NAVI},
          cam=[(T(18), C((40, 14, 30), (-12, 2, -4), 26), "io"), (b(18) - 0.6, C((36, 12, 27), (-12, 2, -4), 28), "io"),
               (a(19) - 0.05, C((10, 4.4, 7.4), (1.3, 2.3, -0.4), 28), "out"), (a(19) + 0.25, TEMP, "out"), (T(20), dict(TEMP, mm=33), "io")],
-         alex=dict(p="ponte", vista=[(0, "davanti")], expr=[(0, "preoccupato")]),
-         spi=dict(p=(-0.6, 0.61, -3.2), volo=1.1, vista="34", expr=[(0, "ride")], pose=[(0, "aperte")])),
+         alex=dict(p="ponte", vista=[(0, "davanti")], expr=[(0, "preoccupato")])),
     dict(n=7, a=T(20), b=T(22), sky="notte", luce="notte_lanterna", entra="whip", nave=True,
          w={"lanterna": [2.4, 1.4, -1.1]},
          cam=[(T(20), C((6.2, 2.6, 4.2), (0.2, 1.8, -0.8), 26), "io"), (parola(20, "hope") + 0.25, C((5.2, 2.4, 3.6), (0.2, 1.7, -0.8), 30), "out"),
@@ -183,15 +180,13 @@ SCENE = [
          cam=[(T(22), C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 28), "io"), (parola(22, "brave") + 0.25, C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 32), "out"),
               (parola(23, "turning") - 0.05, C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 32), "io"),
               (parola(23, "turning") + 0.25, C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 38), "out"), (T(24), C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 39), "io")],
-         alex=dict(p="ponte", vista=[(0, "34")], expr=[(0, "determinato"), (a(23), "capisci")]),
-         spi=dict(p=(-0.4, 0.61, -3.0), volo=1.0, vista="34", expr=[(0, "furba")], pose=[(0, "indica")])),
+         alex=dict(p="ponte", vista=[(0, "34")], expr=[(0, "determinato"), (a(23), "capisci")])),
     dict(n=9, a=T(24), b=T(27), sky="alba", luce="alba_mare", entra="whip", nave=True,
          w={"island": {"x": 150, "z": -14, "r": 36, "villaggio": {"a": 3.1}}, "lightTweak": LT_ISOLA},
          cam=[(T(24), C((6.0, 3.6, 3.0), (150, 3, -14), 30), "io"), (a(25) - 0.05, C((6.0, 3.6, 3.0), (150, 3, -14), 34), "io"),
               (a(25) + 0.25, C((6.0, 3.6, 3.0), (150, 3, -14), 75), "out"), (a(26) - 0.05, C((6.0, 3.6, 3.0), (150, 3, -14), 78), "io"),
               (a(26) + 0.25, CU_PONTE, "out"), (T(27), dict(CU_PONTE, mm=36), "io")],
-         alex=dict(p="ponte", vis=[(a(26) + 0.1, 999)], vista=[(0, "davanti")], expr=[(0, "sorriso vero")]),
-         spi=dict(p=(-0.4, 0.61, -3.0), volo=1.0, vista="34", expr=[(0, "sorpresa")], pose=[(0, "aperte")], vis=[(a(26) + 0.1, 999)])),
+         alex=dict(p="ponte", vis=[(a(26) + 0.1, 999)], vista=[(0, "davanti")], expr=[(0, "sorriso vero")])),
     dict(n=10, a=T(27), b=T(31), sky="giorno", luce=None, entra="whip",
          w={"place": "mappa_1492", "nasa": True, "route": 1.0, "fleetAt": 0.97},
          cam=[(T(27), C((-40, 80, 30), (-38, 0, 6), 30), "io"), (parola(27, "caribbean") + 0.2, C((BAH[0] + 4, 34, BAH[1] + 9), (BAH[0] + 4, 0, BAH[1]), 30), "out"),
@@ -199,8 +194,7 @@ SCENE = [
               (parola(28, "bahamas") + 0.25, C((BAH[0] + 2, 22, BAH[1] + 6), (BAH[0] + 2, 0, BAH[1]), 30), "out"),
               (T(31), C((BAH[0] + 2, 19, BAH[1] + 5.4), (BAH[0] + 2, 0, BAH[1]), 30), "io")],
          pins={"palos": 0, "arrivo": parola(28, "bahamas")},
-         etichette=[("BAHAMAS", (BAH[0], 1.4, BAH[1]), parola(28, "bahamas") + 0.05)],
-         spi2d=[(a(30) - 0.1, b(30) + 0.4, 280, 452, 1.8, "34specchio", "sorpresa", "aperte")]),
+         etichette=[("BAHAMAS", (BAH[0], 1.4, BAH[1]), parola(28, "bahamas") + 0.05)]),
     dict(n=11, a=T(31), b=a(32) - 0.05, sky="giorno", luce=None, entra="whip",
          w={"place": "mappa_1492", "route": 1.0, "fleetAt": 0.97},
          cam=[(T(31), dict(MAPPA_PAYOFF, mm=28), "io"), (a(32) - 0.05, dict(MAPPA_PAYOFF, mm=31), "io")],
@@ -210,16 +204,13 @@ SCENE = [
          cam=[(a(32) - 0.05, dict(MAPPA_PAYOFF, mm=31), "io"), (b(33), dict(MAPPA_PAYOFF, mm=34), "io"),
               (T(35), dict(MAPPA_PAYOFF, mm=30), "io")],
          pins={"arrivo": 0},
-         etichette=[("AMERICA", (xy(-90, 35)[0], 1.4, xy(-90, 35)[1]), parola(32, "continent"))],
-         spi2d=[(a(34) - 0.1, b(34) + 0.4, 280, 452, 1.8, "34specchio", "furba", "indica")]),
+         etichette=[("AMERICA", (xy(-90, 35)[0], 1.4, xy(-90, 35)[1]), parola(32, "continent"))]),
     dict(n=13, a=T(35), b=T(39), sky="alba", luce="alba_mare", entra="whip",
          w={"ships": [], "island": ISOLA_V, "lightTweak": LT_ISOLA},
          cam=[(T(35), C((66, 9, 50), (14, 1, 10), 26), "io"), (a(36), C((60, 7, 42), (15, 1, 10), 26), "io"),
               (a(37) - 0.05, C((58, 6, 38), (16, 1.2, 10), 28), "io"), (a(37) + 0.25, CU_SPIAGGIA, "out"),
               (T(39), dict(CU_SPIAGGIA, mm=37), "io")],
-         alex=dict(p=SPIAGGIA, vis=[(a(37) + 0.05, 999)], vista=[(0, "davanti")], expr=[(0, "sicuro")]),
-         spi=dict(p=(37.6, 0.05, 7.6), volo=1.0, vista="34specchio", expr=[(0, "sorpresa")], pose=[(0, "aperte")],
-                  vis=[(a(37) + 0.05, 999)])),
+         alex=dict(p=SPIAGGIA, vis=[(a(37) + 0.05, 999)], vista=[(0, "davanti")], expr=[(0, "sicuro")])),
     dict(n=14, a=T(39), b=SUFF, sky="giorno", luce=None, entra="whip",
          w={"place": "mappa_1492", "nasa": True, "route": 1.0, "fleetAt": 0.97},
          cam=[(T(39), C((-36, 96, 20), (-36, 0, 7), 30), "io"), (CONQ - 0.05, C((-36, 92, 19), (-36, 0, 7), 30), "io"),
@@ -429,6 +420,24 @@ def sottotitolo(t):
     return ""
 
 
+def battuta(t):
+    """Indice della battuta che si legge all'istante t (stessa finestra del sottotitolo), o None."""
+    for k, p in enumerate(V):
+        fine = min(p["fine"] + 0.8, V[k + 1]["inizio"] - 0.05) if k + 1 < len(V) else p["fine"] + 0.8
+        if p["inizio"] - 0.1 <= t < fine:
+            return k
+    return None
+
+
+# faccia nel cerchio per battuta (chi parla e non si vede: Alex bordo blu, Spicchio bordo rosso)
+FACCE = {7: "sicuro", 9: "sorriso vero", 11: "sicuro", 12: "capisci", 13: "sicuro", 15: "capisci", 16: "sorriso vero",
+         17: "sicuro", 20: "preoccupato", 24: "sorpreso", 25: "sorriso vero", 27: "sicuro", 28: "sicuro", 29: "sicuro",
+         31: "capisci", 32: "sicuro", 33: "sicuro", 35: "determinato", 36: "determinato", 38: "preoccupato",
+         39: "preoccupato", 40: "preoccupato",
+         8: "furba", 10: "offesa", 14: "furba", 18: "furba", 19: "ride", 22: "furba", 23: "furba", 26: "sorpresa",
+         30: "sorpresa", 34: "furba", 37: "sorpresa"}
+
+
 # ---------------------------------------------------------------- personaggi e grafica
 def ombra(fr, x, sy, k):
     yy, xx = np.ogrid[:H, :W]
@@ -527,6 +536,10 @@ def disegna(i, fin, lv, chi, depth=None):
         fr = _davanti(F.rgb.copy(), fr, m, depth, zcam(cam, q))
     if s.get("spi"):                                          # Spicchio dietro Alex: prima di lui
         fr = spicchio3d(fr, s["spi"], s, cam, t, i, tau, lv, chi, depth)
+    alex_si_vede, alex_x = False, None
+    spi_si_vede = False
+    if s.get("spi") and visibile(s["spi"].get("vis", [(0, 999)]), t):
+        spi_si_vede = -20 < proietta(cam, s["spi"]["p"])[0] < W + 20
     al = s.get("alex")
     if al and visibile(al.get("vis", [(0, 999)]), t):
         if al["p"] == "ponte":
@@ -539,6 +552,7 @@ def disegna(i, fin, lv, chi, depth=None):
         k = ALTEZZA_M * pxm / PX_K1
         x, g = int(round(sx)), int(round(sy))
         if -80 < x < W + 80 and 0 < g < H + 600:
+            alex_si_vede, alex_x = -10 < x < W + 10, x
             vista, expr = chiave(al["vista"], t), chiave(al["expr"], t)
             op = {"talk": int(lv[i])} if lv[i] and chi.get(i) == ALEX else {}
             if "arms" in al and vista == "davanti":
@@ -573,8 +587,19 @@ def disegna(i, fin, lv, chi, depth=None):
             hop = 3 if t - t0 < 2 / FPS else 0
             incolla(fr, im, int(ex - im.shape[1] / 2), int(ey - im.shape[0] - 6 - hop))
     scritta(fr, t, s)
+    sub = sottotitolo(t)
+    k = battuta(t)
+    if k is not None:                                         # chi parla non si vede: cerchio + fumetto, niente sottotitoli
+        voce = V[k]["voce"]
+        nascosto = (voce == ALEX and not alex_si_vede) or (voce == SPI and not spi_si_vede)
+        if nascosto:
+            talk = int(lv[i]) + (1 if voce == SPI else 0) if lv[i] and chi.get(i) == voce else 0
+            CER.cerchio(fr, "spicchio" if voce == SPI else "alex", i, sub, talk=talk,
+                        expr=FACCE.get(k), pop=i - int(round((V[k]["inizio"] - 0.1) * FPS)),
+                        lato="destra" if alex_si_vede and alex_x < W * 0.55 else "sinistra")   # dal lato libero
+            sub = ""
     cap = s.get("cap")
-    grafica(fr, sottotitolo(t), cap[0] if cap and cap[1] <= t < cap[2] else None)
+    grafica(fr, sub, cap[0] if cap and cap[1] <= t < cap[2] else None)
     return fr
 
 

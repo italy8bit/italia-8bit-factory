@@ -88,3 +88,8 @@ La data è quella dei fogli orari.
 | Regola audio: voce > musica > effetti | `docs/BIBBIA.md` 5.5, `CLAUDE.md` | APPROVATO | 11/12/2026 |
 | Bibbia v1.3 (eccezione loghi "Made in Italy") | `docs/BIBBIA.md` | APPROVATO | 11/12/2026 |
 | Bibbia v1.2 (chiusa) | `docs/BIBBIA.md` | APPROVATO | 10/12/2026 |
+
+## Columbus v2: cerchio personaggio (16/12/2026)
+- APPROVATO (Giulio): cerchio variante A (r 52, in basso), bordo blu Alex, bordo rosso Spicchio, fumetto con la battuta.
+- APPROVATO: col fumetto niente sottotitoli; Spicchio intero solo in mare (scene 1 e 16), altrove solo cerchio.
+- PROVA: il cerchio va sul lato libero quando Alex è in scena.

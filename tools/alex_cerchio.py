@@ -33,17 +33,21 @@ BLU = (52, 104, 214)
 AZZURRO = (150, 196, 255)
 INCHIOSTRO = (22, 26, 44)
 OMBRA = (8, 12, 30)
+ROSSO_SCURO = (104, 18, 22)                                  # Spicchio: bordo rosso pomodoro a due toni
+ROSSO = (214, 52, 40)
+BORDI = {"alex": (BLU_SCURO, BLU), "spicchio": (ROSSO_SCURO, ROSSO)}
+POS = (70, 430, 52)                                          # variante A approvata (Giulio, 16/12)
 
 
-def anello(fr, cx, cy, r, stile="doppio"):
+def anello(fr, cx, cy, r, stile="doppio", bordo=(BLU_SCURO, BLU)):
     """Cerchio a pixel: ombra, bordo blu scuro, riga blu, interno bianco. Restituisce la maschera dell'interno."""
     yy, xx = np.ogrid[:H, :W]
     d2 = (xx - cx) ** 2 + (yy - cy) ** 2
     d2o = (xx - cx - 2) ** 2 + (yy - cy - 3) ** 2
     fr[d2o <= (r + 3) ** 2] = (fr[d2o <= (r + 3) ** 2] * 0.45 + np.array(OMBRA) * 0.55).astype(np.uint8)   # ombra
     if stile == "doppio":
-        fr[d2 <= (r + 3) ** 2] = BLU_SCURO
-        fr[d2 <= (r + 1) ** 2] = BLU
+        fr[d2 <= (r + 3) ** 2] = bordo[0]
+        fr[d2 <= (r + 1) ** 2] = bordo[1]
         fr[d2 <= (r - 1) ** 2] = BIANCO
     else:                                                   # bordo singolo, più semplice
         fr[d2 <= (r + 3) ** 2] = BLU
@@ -66,7 +70,7 @@ def alex_dentro(fr, cx, cy, r, i, talk=0, expr="sicuro", vista="davanti"):
     return fr
 
 
-def fumetto(fr, testo, cx, cy, r, lato="destra", y=None):
+def fumetto(fr, testo, cx, cy, r, lato="destra", y=None, bordo=BLU_SCURO):
     """Fumetto bianco con bordo blu, coda a gradini verso il cerchio, testo SANS scuro (parole chiave in arancio)."""
     righe = textwrap.wrap(testo.replace("*", "\x01"), 26)
     righe = [s.replace("\x01", "*") for s in righe]
@@ -88,21 +92,50 @@ def fumetto(fr, testo, cx, cy, r, lato="destra", y=None):
     for q in range(4):
         yy = y0 + bh - 6 + q * 2
         xa = tx + sg * (q * 3)
-        fr[yy:yy + 3, min(xa, xa - sg * 8):max(xa, xa - sg * 8)] = BLU_SCURO
+        fr[yy:yy + 3, min(xa, xa - sg * 8):max(xa, xa - sg * 8)] = bordo
     for q in range(3):
         yy = y0 + bh - 5 + q * 2
         xa = tx + sg * (q * 3)
         fr[yy:yy + 2, min(xa, xa - sg * 6) + 1:max(xa, xa - sg * 6) - 1] = BIANCO
     fr[y0 + 3:y0 + bh + 3, x0 + 2:x0 + bw + 2] = (fr[y0 + 3:y0 + bh + 3, x0 + 2:x0 + bw + 2] * 0.45 + np.array(OMBRA) * 0.55).astype(np.uint8)
-    fr[y0:y0 + bh, x0:x0 + bw] = BLU_SCURO
+    fr[y0:y0 + bh, x0:x0 + bw] = bordo
     fr[y0 + 2:y0 + bh - 2, x0 + 2:x0 + bw - 2] = BIANCO
-    fr[y0, x0], fr[y0, x0 + bw - 1], fr[y0 + bh - 1, x0], fr[y0 + bh - 1, x0 + bw - 1] = [fr[y0 + 5, x0 - 1]] * 4 if x0 else [BLU_SCURO] * 4
+    fr[y0, x0], fr[y0, x0 + bw - 1], fr[y0 + bh - 1, x0], fr[y0 + bh - 1, x0 + bw - 1] = [fr[y0 + 5, x0 - 1]] * 4 if x0 else [bordo] * 4
     for n, s in enumerate(righe):
         HV.text(fr, s, x0 + 7, y0 + 5 + 12 * n, col=INCHIOSTRO, shadow=False)
     return fr
 
 
 ANELLO = "doppio"
+
+
+def spicchio_dentro(fr, cx, cy, r, i, talk=None, expr="furba"):
+    """Spicchio nel cerchio (bordo rosso): cornicione in alto, faccia al centro, punta tagliata dal cerchio."""
+    from characters import npc_base as NB
+    from characters import spicchio as SP
+    dentro = anello(fr, cx, cy, r, "doppio", BORDI["spicchio"])
+    k = (2 * r) / 40.0
+    resp = 1 if (i // 15) % 2 else 0
+    top = cy - r + 8 - resp
+    F = NB.Fig(W, H)
+    F.rgb[:] = fr
+    SP.draw(F, cx, int(top + SP.H_TOT * k), k, expr=expr, pose="riposo", vista="davanti", ombra=False, talk=talk)
+    fr[dentro] = F.rgb[dentro]
+    return fr
+
+
+def cerchio(fr, chi, i, testo, talk=0, expr=None, pop=0, lato="sinistra"):
+    """Cerchio del personaggio che parla e non si vede (Alex blu, Spicchio rosso) + fumetto con la frase.
+    pop: fotogrammi dall'entrata (0, 1 = un poco più grande: piccolo rimbalzo)."""
+    cx, cy, r = POS if lato == "sinistra" else (W - POS[0], POS[1], POS[2])
+    r = r + (3 if pop == 0 else 1 if pop == 1 else 0)
+    if chi == "spicchio":
+        spicchio_dentro(fr, cx, cy, r, i, talk=talk or None, expr=expr or "furba")
+    else:
+        alex_dentro(fr, cx, cy, r, i, talk=talk, expr=expr or "sicuro")
+    if testo:
+        fumetto(fr, testo, cx, cy, POS[2], "destra" if lato == "sinistra" else "sinistra", bordo=BORDI[chi][0])
+    return fr
 
 
 def varianti():
