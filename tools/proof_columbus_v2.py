@@ -692,7 +692,7 @@ def disegna(i, fin, lv, chi, depth=None):
     if k is not None:                                         # chi parla non si vede: cerchio + fumetto, niente sottotitoli
         voce = V[k]["voce"]
         nascosto = (voce == ALEX and not alex_si_vede) or (voce == SPI and not spi_si_vede)
-        if nascosto:
+        if nascosto and s["n"] != 1:                          # scena 1: mai il cerchio (Giulio, 16/12), solo sottotitoli
             posto = CER.scegli(sub, sagoma(k))                # zona safe che non tocca mai Alex/Spicchio
     cap = s.get("cap")
     cap = cap[0] if cap and cap[1] <= t < cap[2] else None
