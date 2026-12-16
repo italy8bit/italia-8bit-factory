@@ -37,7 +37,7 @@ from engine.scene import hblur
 from engine.world_video import anim_time, finish_frame, median56, noglow_mask, put_sky, sky_backdrop, style_glow, world_spec
 from tools.proof_columbus import _davanti, braccia, profondita, zcam
 from tools.prova_columbus import ISOLA, LT_ISOLA
-from tools import alex_cerchio as CER
+from engine.gfx import cerchio_parlante as CER
 from tools.storyboard_columbus import grafica
 from tools.storyboard_who_is_alex import ALTEZZA_M, NPC_M, PX_K1, proietta
 
@@ -513,6 +513,62 @@ def spicchio2d(fr, s, t, i, lv, chi):
     return fr
 
 
+def alex_geo(s, cam, tau, t):
+    """Dove sta Alex sullo schermo all'istante t: (p, sx, sy, k, x, g) o None se non c'è."""
+    al = s.get("alex")
+    if not (al and visibile(al.get("vis", [(0, 999)]), t)):
+        return None
+    if al["p"] == "ponte":
+        p = ponte(tau, s)
+    elif al["p"] == "acqua":
+        p = (0.0, onda(0.0, 0.0, tau, s) - 0.85, 0.0)      # in acqua fino al petto, sale e scende con l'onda
+    else:
+        p = al["p"]
+    sx, sy, pxm = proietta(cam, p)
+    k = ALTEZZA_M * pxm / PX_K1
+    x, g = int(round(sx)), int(round(sy))
+    if -80 < x < W + 80 and 0 < g < H + 600:
+        return p, sx, sy, k, x, g
+    return None
+
+
+_SAGOME = {}
+
+
+def sagoma(k):
+    """Maschera di Alex e Spicchio su tutta la battuta k (un campione ogni 4 fotogrammi, +4 px di margine):
+    il cerchio col fumetto va dove questa maschera è vuota."""
+    if k in _SAGOME:
+        return _SAGOME[k]
+    fine = min(V[k]["fine"] + 0.8, V[k + 1]["inizio"] - 0.05) if k + 1 < len(V) else V[k]["fine"] + 0.8
+    m = np.zeros((H, W), bool)
+    for i in range(int((V[k]["inizio"] - 0.1) * FPS), int(fine * FPS) + 1, 4):
+        t = i / FPS
+        s = scena(t)
+        cam = camera(t)
+        tau = anim_time(spec_of_cache(s), t)
+        geo = alex_geo(s, cam, tau, t)
+        if geo:
+            p, sx, sy, kk, x, g = geo
+            F = B.Fig(W, H, PAL)
+            F.alpha[:] = False
+            try:
+                AC.draw(F, x, g, kk, chiave(s["alex"]["vista"], t), expr="sicuro", posa=AA.posa(chiave(s["alex"]["vista"], t), i, kk))
+                m |= F.alpha
+            except ValueError:
+                pass
+        if s.get("spi"):
+            vuoto = np.zeros((H, W, 3), np.uint8)
+            out = spicchio3d(vuoto.copy(), s["spi"], s, cam, t, i, tau, np.zeros(N, int), {}, None)
+            m |= np.any(out != vuoto, axis=-1)
+    d = m.copy()
+    for dy in (-4, 0, 4):
+        for dx in (-4, 0, 4):
+            d |= np.roll(np.roll(m, dy, 0), dx, 1)
+    _SAGOME[k] = d
+    return d
+
+
 def disegna(i, fin, lv, chi, depth=None):
     t = i / FPS
     s = scena(t)
@@ -541,17 +597,10 @@ def disegna(i, fin, lv, chi, depth=None):
     if s.get("spi") and visibile(s["spi"].get("vis", [(0, 999)]), t):
         spi_si_vede = -20 < proietta(cam, s["spi"]["p"])[0] < W + 20
     al = s.get("alex")
-    if al and visibile(al.get("vis", [(0, 999)]), t):
-        if al["p"] == "ponte":
-            p = ponte(tau, s)
-        elif al["p"] == "acqua":
-            p = (0.0, onda(0.0, 0.0, tau, s) - 0.85, 0.0)      # in acqua fino al petto, sale e scende con l'onda
-        else:
-            p = al["p"]
-        sx, sy, pxm = proietta(cam, p)
-        k = ALTEZZA_M * pxm / PX_K1
-        x, g = int(round(sx)), int(round(sy))
-        if -80 < x < W + 80 and 0 < g < H + 600:
+    geo = alex_geo(s, cam, tau, t)
+    if geo:
+        p, sx, sy, k, x, g = geo
+        if True:
             alex_si_vede, alex_x = -10 < x < W + 10, x
             vista, expr = chiave(al["vista"], t), chiave(al["expr"], t)
             op = {"talk": int(lv[i])} if lv[i] and chi.get(i) == ALEX else {}
@@ -586,20 +635,26 @@ def disegna(i, fin, lv, chi, depth=None):
             im = np.asarray(AF.render(testo, "cream", 1).convert("RGBA"))
             hop = 3 if t - t0 < 2 / FPS else 0
             incolla(fr, im, int(ex - im.shape[1] / 2), int(ey - im.shape[0] - 6 - hop))
-    scritta(fr, t, s)
     sub = sottotitolo(t)
     k = battuta(t)
+    posto = None
     if k is not None:                                         # chi parla non si vede: cerchio + fumetto, niente sottotitoli
         voce = V[k]["voce"]
         nascosto = (voce == ALEX and not alex_si_vede) or (voce == SPI and not spi_si_vede)
         if nascosto:
-            talk = int(lv[i]) + (1 if voce == SPI else 0) if lv[i] and chi.get(i) == voce else 0
-            CER.cerchio(fr, "spicchio" if voce == SPI else "alex", i, sub, talk=talk,
-                        expr=FACCE.get(k), pop=i - int(round((V[k]["inizio"] - 0.1) * FPS)),
-                        lato="destra" if alex_si_vede and alex_x < W * 0.55 else "sinistra")   # dal lato libero
-            sub = ""
+            posto = CER.scegli(sub, sagoma(k))                # zona safe che non tocca mai Alex/Spicchio
     cap = s.get("cap")
-    grafica(fr, sub, cap[0] if cap and cap[1] <= t < cap[2] else None)
+    cap = cap[0] if cap and cap[1] <= t < cap[2] else None
+    if posto and posto[0] == "alto":                          # il cerchio vince sul titoletto
+        cap = None
+    else:
+        scritta(fr, t, s)
+    if posto:
+        talk = int(lv[i]) + (1 if voce == SPI else 0) if lv[i] and chi.get(i) == voce else 0
+        CER.cerchio(fr, "spicchio" if voce == SPI else "alex", i, sub, talk=talk,
+                    expr=FACCE.get(k), pop=i - int(round((V[k]["inizio"] - 0.1) * FPS)), posto=posto)
+        sub = ""
+    grafica(fr, sub, cap)
     return fr
 
 

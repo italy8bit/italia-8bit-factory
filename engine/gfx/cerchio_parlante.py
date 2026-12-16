@@ -1,8 +1,9 @@
-"""ALEX NEL CERCHIO (PROVA, 16/12/2026, idea di Giulio per "Columbus" v2): overlay sul livello grafico per le scene in
-cui Alex non è nell'inquadratura (mappe, navi lontane...). Un cerchio bianco con bordo blu a pixel; dentro, Alex a
-mezzo busto che parla (bocca a tempo con la voce, piccolo respiro); accanto un fumetto con la frase che sta dicendo.
+"""CERCHIO PARLANTE (approvato da Giulio il 16/12/2026, Bibbia 5.4.1): livello grafico per ogni scena parlata in cui
+chi parla non si vede (mappe, navi lontane...). Cerchio bianco col bordo a pixel (blu Alex, rosso Spicchio); dentro,
+il personaggio a mezzo busto che parla (bocca a tempo con la voce, piccolo respiro); accanto un fumetto con la frase.
+Solo nelle zone safe (in basso o in alto, ancorato a sinistra o destra), mai sopra Alex: `scegli()` + `cerchio()`.
 
-    python3 -m tools.alex_cerchio        -> output/columbus/07_prova_cerchio.png (forme a confronto)
+    python3 -m engine.gfx.cerchio_parlante        -> output/columbus/07_prova_cerchio.png (forme a confronto)
                                             output/columbus/07_prova_cerchio.mp4 (4 s, Alex che parla nel cerchio)
 """
 from __future__ import annotations
@@ -70,7 +71,7 @@ def alex_dentro(fr, cx, cy, r, i, talk=0, expr="sicuro", vista="davanti"):
     return fr
 
 
-def fumetto(fr, testo, cx, cy, r, lato="destra", y=None, bordo=BLU_SCURO):
+def fumetto(fr, testo, cx, cy, r, lato="destra", y=None, bordo=BLU_SCURO, x=None):
     """Fumetto bianco con bordo blu, coda a gradini verso il cerchio, testo SANS scuro (parole chiave in arancio)."""
     righe = textwrap.wrap(testo.replace("*", "\x01"), 26)
     righe = [s.replace("\x01", "*") for s in righe]
@@ -85,6 +86,8 @@ def fumetto(fr, testo, cx, cy, r, lato="destra", y=None, bordo=BLU_SCURO):
         x0 = min(W - bw - 6, cx + r + 10)
     else:
         x0 = max(6, cx - r - 10 - bw)
+    if x is not None:
+        x0 = x
     y0 = (cy - r - 4) if y is None else y
     # coda: tre gradini dal fumetto verso il cerchio
     tx = x0 if lato == "destra" else x0 + bw
@@ -124,17 +127,68 @@ def spicchio_dentro(fr, cx, cy, r, i, talk=None, expr="furba"):
     return fr
 
 
-def cerchio(fr, chi, i, testo, talk=0, expr=None, pop=0, lato="sinistra"):
-    """Cerchio del personaggio che parla e non si vede (Alex blu, Spicchio rosso) + fumetto con la frase.
-    pop: fotogrammi dall'entrata (0, 1 = un poco più grande: piccolo rimbalzo)."""
-    cx, cy, r = POS if lato == "sinistra" else (W - POS[0], POS[1], POS[2])
-    r = r + (3 if pop == 0 else 1 if pop == 1 else 0)
+# posti del cerchio: solo nelle zone safe (y < 96 sopra, y > 512 sotto), ancorato a sinistra o a destra.
+R_SAFE = 48
+POSTI = {("basso", "sinistra"): (58, 562), ("basso", "destra"): (W - 58, 562),
+         ("alto", "sinistra"): (58, 50), ("alto", "destra"): (W - 58, 50)}
+ORDINE = [("basso", "sinistra"), ("basso", "destra"), ("alto", "sinistra"), ("alto", "destra")]
+
+
+def righe_fumetto(testo):
+    righe = textwrap.wrap(testo.replace("*", "\x01"), 26)
+    return [s.replace("\x01", "*") for s in righe]
+
+
+def ingombro(posto, testo):
+    """Maschera (H, W) di cerchio + fumetto nel posto dato: serve a scegliere un posto che non copre i personaggi."""
+    cx, cy = POSTI[posto]
+    r = R_SAFE + 3
+    yy, xx = np.ogrid[:H, :W]
+    m = (xx - cx) ** 2 + (yy - cy) ** 2 <= r * r
+    if testo:
+        x0, y0, bw, bh = box_fumetto(testo, cx, cy, R_SAFE, posto)
+        m = m.copy()
+        m[max(0, y0 - 2):y0 + bh + 5, max(0, x0 - 10):x0 + bw + 10] = True
+    return m
+
+
+def box_fumetto(testo, cx, cy, r, posto):
+    righe = righe_fumetto(testo)
+    bw, bh = max(HV.measure(s) for s in righe) + 14, 12 * len(righe) + 9
+    if posto[1] == "sinistra":
+        x0 = min(W - bw - 6, cx + r + 10)
+    else:
+        x0 = max(6, cx - r - 10 - bw)
+    y0 = cy - r + 6 if posto[0] == "basso" else 8
+    return x0, y0, bw, bh
+
+
+def scegli(testo, sagoma):
+    """Primo posto (basso sx, basso dx, alto sx, alto dx) che non tocca la sagoma dei personaggi; se tutti la toccano,
+    quello che la tocca meno. sagoma: maschera (H, W) di Alex/Spicchio/NPC durante tutta la battuta."""
+    best = None
+    for posto in ORDINE:
+        n = int(np.count_nonzero(ingombro(posto, testo) & sagoma)) if sagoma is not None else 0
+        if n == 0:
+            return posto
+        if best is None or n < best[0]:
+            best = (n, posto)
+    return best[1]
+
+
+def cerchio(fr, chi, i, testo, talk=0, expr=None, pop=0, posto=("basso", "sinistra")):
+    """Cerchio del personaggio che parla e non si vede (Alex blu, Spicchio rosso) + fumetto con la frase,
+    sempre in una zona safe (posto). pop: fotogrammi dall'entrata (0, 1 = un poco più grande: piccolo rimbalzo)."""
+    cx, cy = POSTI[posto]
+    r = R_SAFE + (3 if pop == 0 else 1 if pop == 1 else 0)
     if chi == "spicchio":
         spicchio_dentro(fr, cx, cy, r, i, talk=talk or None, expr=expr or "furba")
     else:
         alex_dentro(fr, cx, cy, r, i, talk=talk, expr=expr or "sicuro")
     if testo:
-        fumetto(fr, testo, cx, cy, POS[2], "destra" if lato == "sinistra" else "sinistra", bordo=BORDI[chi][0])
+        x0, y0, _, _ = box_fumetto(testo, cx, cy, R_SAFE, posto)
+        fumetto(fr, testo, cx, cy, R_SAFE, "destra" if posto[1] == "sinistra" else "sinistra", y=y0,
+                bordo=BORDI[chi][0], x=x0)
     return fr
 
 

@@ -92,4 +92,5 @@ La data è quella dei fogli orari.
 ## Columbus v2: cerchio personaggio (16/12/2026)
 - APPROVATO (Giulio): cerchio variante A (r 52, in basso), bordo blu Alex, bordo rosso Spicchio, fumetto con la battuta.
 - APPROVATO: col fumetto niente sottotitoli; Spicchio intero solo in mare (scene 1 e 16), altrove solo cerchio.
-- PROVA: il cerchio va sul lato libero quando Alex è in scena.
+- APPROVATO (Giulio, 16/12): si chiama **Cerchio parlante** (`engine/gfx/cerchio_parlante.py`), regola di tutti i video
+  (Bibbia 5.4.1): solo zone safe in alto/basso, ancorato a sx/dx, mai sopra Alex; in alto toglie il titoletto.
