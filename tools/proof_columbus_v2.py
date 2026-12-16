@@ -367,7 +367,7 @@ def spec_of(s):
     if "lanterna" in w3:
         x, y, z = w3["lanterna"]
         w3["lanterna"] = [x, y + lift(s), z]
-    if w3.get("nasa") and os.environ.get("COLUMBUS_PERGAMENA"):   # PROVA 16/12: mappa in stile carta del 1492
+    if w3.get("place") == "mappa_1492" and os.environ.get("COLUMBUS_PERGAMENA"):   # PROVA 16/12: mappa in stile carta del 1492
         w3["pergamena"] = True
     if "pins" in s:
         w3["pinFrames"] = {k: int(v * FPS) for k, v in s["pins"].items()}

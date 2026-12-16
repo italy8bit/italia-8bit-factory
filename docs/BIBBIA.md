@@ -24,7 +24,7 @@ Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio
 | 1.0 | dicembre 2026 | Bozza di Giulio. |
 | 1.1 | 10/12/2026 (mattina) | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
 | 1.2 | 10/12/2026 | Bibbia chiusa. Alex 2.5D approvato (2.12) con la regola della profondità: ciò che nel mondo 3D è più vicino alla camera passa davanti ad Alex, mai sul muso. Palette V3 fissa per tutto il video. Registro degli approvati confermato. Aggiunti il flusso chat -> prompt video -> Code e il modello del prompt video (sezione 18). |
-| 1.6 | 16/12/2026 | **Cerchio parlante** diventa regola di tutti i video (5.4.1): quando chi parla non si vede, cerchio col personaggio e fumetto, al posto dei sottotitoli, solo nelle zone safe, mai sopra Alex; se serve la zona in alto, il titoletto si toglie. |
+| 1.6 | 16/12/2026 | **Cerchio parlante** diventa regola di tutti i video (5.4.1): quando chi parla non si vede, cerchio col personaggio e fumetto, al posto dei sottotitoli, dentro il riquadro centrale staccato dai bordi, mai sopra Alex; se va in alto, il titoletto si toglie. |
 | 1.5 | 16/12/2026 | Eccezioni del solo video "Columbus" v2: 97 s, Spicchio solo in mare, cerchio del personaggio con fumetto al posto dei sottotitoli quando chi parla non si vede. |
 | 1.4 | 12/12/2026 | Eccezioni del solo video "Who is Alex Donghi?" (sotto, dopo Santa Lucia): "mamma mia" ammesso, battuta su "French" ammessa, parolaccia intera in audio e con asterischi veri nelle scritte. |
 | 1.3 | 11/12/2026 | Eccezione "Made in Italy" (3.8 e 13.2): loghi reali dei marchi ammessi solo nel formato "Made in Italy", solo su un livello grafico separato sopra la scena, mai nell'ambiente 3D; non ridisegnati né deformati; fuori dalla palette fissa; fonte di ogni file in `docs/fonti/made_in_italy.md`; Giulio li controlla prima del proof. |
@@ -96,10 +96,11 @@ vede** (mappe, dettagli, altri personaggi in primo piano).
 - **Fumetto:** bianco col bordo del colore del cerchio, coda a gradini verso il cerchio, testo SANS scuro con le
   parole chiave in arancio. Contiene la frase che si sta dicendo.
 - **Niente sottotitoli** mentre c'è il fumetto: il fumetto li sostituisce.
-- **Posto:** solo nelle zone safe (5.3), ancorato al bordo sinistro o destro: in basso (y > 512) oppure in alto
-  (y < 96). Ordine di scelta: basso sinistra, basso destra, alto sinistra, alto destra. Vince il primo che, per
-  tutta la battuta, **non tocca mai Alex** (né Spicchio o altri personaggi parlanti in scena); il posto resta fisso
-  per tutta la battuta.
+- **Posto:** dentro il riquadro indicato da Giulio (circa x 50-310, y 70-470 nativi), **staccato dai bordi**: i social
+  a volte tagliano i lati e la parte alta. Quattro posti: in basso a sinistra/destra (centro y 412) e in alto a
+  sinistra/destra (centro y 122), centro a 102 px dal bordo. Ordine di scelta: basso sinistra, basso destra, alto
+  sinistra, alto destra. Vince il primo che, per tutta la battuta, **non tocca mai Alex** (né Spicchio o altri
+  personaggi in scena); il posto resta fisso per tutta la battuta.
 - **Il cerchio vince sul titoletto:** se va in alto, la didascalia e la parola grande (es. "DISCOVER?") di quel
   momento si tolgono.
 

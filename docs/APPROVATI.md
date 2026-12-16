@@ -94,3 +94,7 @@ La data è quella dei fogli orari.
 - APPROVATO: col fumetto niente sottotitoli; Spicchio intero solo in mare (scene 1 e 16), altrove solo cerchio.
 - APPROVATO (Giulio, 16/12): si chiama **Cerchio parlante** (`engine/gfx/cerchio_parlante.py`), regola di tutti i video
   (Bibbia 5.4.1): solo zone safe in alto/basso, ancorato a sx/dx, mai sopra Alex; in alto toglie il titoletto.
+- APPROVATO (Giulio, 16/12): posti del cerchio dentro il riquadro x 50-310, y 70-470, staccati dai bordi (crop dei social).
+- PROVA: mappa stile carta del 1492 semplice (terra tutta ocra, mare azzurro tenue, costa rialzata in prospettiva,
+  righe lungo la costa, onde ogni tanto), anche l'Asia immaginata (`tools/mappa_1492_pergamena.py`,
+  `output/columbus/08_prova_mappa_pergamena.png`).

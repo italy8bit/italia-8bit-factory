@@ -88,15 +88,15 @@ export async function create(spec, { W, H }) {
     for (let k = 0; k < 16; k++) {
       const a = k / 16 * Math.PI * 2, L = 70;
       const g = new THREE.PlaneGeometry(L, k % 2 ? 0.1 : 0.16); g.rotateX(-Math.PI / 2); g.translate(L / 2, 0, 0); g.rotateY(a);
-      const m = new THREE.Mesh(g, lineMat); m.position.set(cx, 0.03, cz); scene.add(m);
+      const m = new THREE.Mesh(g, lineMat); m.position.set(cx, 0.03, cz); m.userData.portolano = true; scene.add(m);
     }
     const rose = new THREE.Mesh(new THREE.CircleGeometry(1.4, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color('#f4e6c8') }));
-    rose.rotation.x = -Math.PI / 2; rose.position.set(cx, 0.05, cz); scene.add(rose);
+    rose.rotation.x = -Math.PI / 2; rose.position.set(cx, 0.05, cz); rose.userData.portolano = true; scene.add(rose);
     for (let k = 0; k < 4; k++) {                               // stella a 4 punte (rossa e blu), senza lettere
       const st = new THREE.Shape([new THREE.Vector2(0, 3.2), new THREE.Vector2(0.55, 0), new THREE.Vector2(0, -0.6), new THREE.Vector2(-0.55, 0)]);
       const sg = new THREE.ShapeGeometry(st); sg.rotateZ(k * Math.PI / 2); sg.rotateX(-Math.PI / 2);
       const sm = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: new THREE.Color(k % 2 ? '#2a4a8a' : '#c4261f') }));
-      sm.position.set(cx, 0.07, cz); scene.add(sm);
+      sm.position.set(cx, 0.07, cz); sm.userData.portolano = true; scene.add(sm);
     }
   }
 
@@ -116,24 +116,31 @@ export async function create(spec, { W, H }) {
     spagnaMat = new THREE.MeshBasicMaterial({ map: stex, transparent: true, opacity: 0, depthWrite: false });
     const sp = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), spagnaMat);
     sp.rotation.x = -Math.PI / 2; sp.position.set((x0 + x1) / 2, 0.04, (z0 + z1) / 2); scene.add(sp);
-    const fondo = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), new THREE.MeshBasicMaterial({ color: new THREE.Color(spec.pergamena ? '#a8b8a8' : '#0b3a78') }));
+    const fondo = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), new THREE.MeshBasicMaterial({ color: new THREE.Color('#0b3a78') }));
     fondo.rotation.x = -Math.PI / 2; fondo.position.y = -0.05; scene.add(fondo);
-    // stile carta del 1492 (PROVA 16/12, tools/mappa_1492_pergamena.py): mare di carta più in basso, terra rialzata;
-    // fra i due, strati color scogliera che fanno vedere la costa in prospettiva (come nelle carte disegnate).
-    if (spec.pergamena) {
-      const ld = (f) => new THREE.TextureLoader().loadAsync(f).then(t => { t.colorSpace = THREE.NoColorSpace; t.magFilter = THREE.LinearFilter; return t; });
-      const [mt, tt] = await Promise.all([ld('/assets/geo/nasa/pergamena_mare.png'), ld('/assets/geo/nasa/pergamena_terra.png')]);
-      const HT = spec.pergamenaH ?? 0.45, NS = 9, plane = () => new THREE.PlaneGeometry(x1 - x0, z1 - z0);
-      pl.material.map = mt; pl.position.y = -HT; fondo.position.y = -HT - 0.05;
-      for (let k = 0; k < NS; k++) {                       // scogliera: marrone, più scura in basso
-        const c = new THREE.Color('#8a5e3a').multiplyScalar(0.62 + 0.38 * k / (NS - 1));
-        const m = new THREE.Mesh(plane(), new THREE.MeshBasicMaterial({ map: tt, color: c, alphaTest: 0.5 }));
-        m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, -HT + HT * k / NS, (z0 + z1) / 2); scene.add(m);
-      }
-      const top = new THREE.Mesh(plane(), new THREE.MeshBasicMaterial({ map: tt, alphaTest: 0.5 }));
-      top.rotation.x = -Math.PI / 2; top.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); scene.add(top);
-      sp.position.y = 0.02;
+    if (spec.pergamena) { pl.visible = false; fondo.visible = false; sp.position.y = 0.02; }
+  }
+  // STILE CARTA DEL 1492 (PROVA 2, 16/12, tools/mappa_1492_pergamena.py): tutta la mappa uguale, terra di un solo ocra,
+  // mare di un solo azzurro tenue. Mare più in basso, terra rialzata; fra i due, strati color scogliera che fanno
+  // vedere la costa in prospettiva. Vale sia per la Terra vera (spec.nasa) sia per il mondo immaginato da Colombo.
+  if (spec.pergamena) {
+    const nome = spec.nasa ? 'vera' : '1492';
+    const [lo0, lo1, la0, la1] = spec.nasa ? [-100, 45, -10, 70] : [-112, 52, -14, 74];
+    if (!spec.nasa) scene.children.forEach(o => { if (o.isMesh && !o.userData.portolano) o.visible = false; });
+    const ld = (f) => new THREE.TextureLoader().loadAsync(f).then(t => { t.colorSpace = THREE.NoColorSpace; t.magFilter = THREE.LinearFilter; return t; });
+    const [mt, tt] = await Promise.all([ld(`/assets/geo/nasa/pergamena_${nome}_mare.png`), ld(`/assets/geo/nasa/pergamena_${nome}_terra.png`)]);
+    const HT = spec.pergamenaH ?? 0.45, NS = 9, [x0, z0] = xy(lo0, la1), [x1, z1] = xy(lo1, la0);
+    const piano = (mat, y) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat);
+      m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); scene.add(m); return m; };
+    piano(new THREE.MeshBasicMaterial({ map: mt }), -HT);
+    const fondo = new THREE.Mesh(new THREE.PlaneGeometry(800, 500), new THREE.MeshBasicMaterial({ color: new THREE.Color('#aaccd6') }));
+    fondo.rotation.x = -Math.PI / 2; fondo.position.y = -HT - 0.05; scene.add(fondo);
+    scene.children.forEach(o => { if (o.userData.portolano) o.position.y += -HT; });   // linee da portolano sul mare
+    for (let k = 0; k < NS; k++) {                          // scogliera: marrone, più scura in basso
+      const c = new THREE.Color('#8a5e3a').multiplyScalar(0.62 + 0.38 * k / (NS - 1));
+      piano(new THREE.MeshBasicMaterial({ map: tt, color: c, alphaTest: 0.5 }), -HT + HT * k / NS);
     }
+    piano(new THREE.MeshBasicMaterial({ map: tt, alphaTest: 0.5 }), 0);
   }
   // rotta tratteggiata (si disegna fino a spec.route, 0..1; o routeFrames per fotogramma)
   const dashMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#f4aa3c') });

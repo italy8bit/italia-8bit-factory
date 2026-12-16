@@ -81,8 +81,8 @@ Claude Code lo controlla contro la Bibbia, segnala cosa manca, poi storyboard, p
 ## Grafica (livello separato, `engine/gfx/hud_v2.py` per la V3)
 - Safe area: verticale y < 96 e y > 512 (nativi 360x640); orizzontale y < 54 e y > 288 (nativi 640x360).
 - **Cerchio parlante** (Bibbia 5.4.1, `engine/gfx/cerchio_parlante.py`): in ogni scena parlata dove chi parla non si
-  vede, cerchio (bordo blu Alex, rosso Spicchio) + fumetto al posto dei sottotitoli; solo zone safe in alto o in
-  basso, ancorato a sinistra o destra, **mai sopra Alex**; se va in alto, il titoletto di quel momento si toglie.
+  vede, cerchio (bordo blu Alex, rosso Spicchio) + fumetto al posto dei sottotitoli; dentro x 50-310, y 70-470
+  (staccato dai bordi, i social tagliano), in alto o in basso, a sinistra o a destra, **mai sopra Alex**; se va in alto, il titoletto di quel momento si toglie.
 - Sottotitoli centrati a y circa 550, sempre presenti (tranne col cerchio parlante); firma `@8bititaly` a x 12, y circa 622.
 - Testo SANS 5x7 (`engine/gfx/font.py`), parole `*chiave*` in arancio `#F4AA3C`; asterisco vero = `∗`. Titoli: font ARCADE.
 

@@ -73,7 +73,7 @@ def alex_dentro(fr, cx, cy, r, i, talk=0, expr="sicuro", vista="davanti"):
 
 def fumetto(fr, testo, cx, cy, r, lato="destra", y=None, bordo=BLU_SCURO, x=None):
     """Fumetto bianco con bordo blu, coda a gradini verso il cerchio, testo SANS scuro (parole chiave in arancio)."""
-    righe = textwrap.wrap(testo.replace("*", "\x01"), 26)
+    righe = textwrap.wrap(testo.replace("*", "\x01"), 22)
     righe = [s.replace("\x01", "*") for s in righe]
     for n, s in enumerate(righe):                           # parola chiave spezzata a capo: chiudi e riapri
         if s.count("*") % 2:
@@ -127,15 +127,16 @@ def spicchio_dentro(fr, cx, cy, r, i, talk=None, expr="furba"):
     return fr
 
 
-# posti del cerchio: solo nelle zone safe (y < 96 sopra, y > 512 sotto), ancorato a sinistra o a destra.
+# posti del cerchio (Giulio, 16/12): dentro il riquadro x 50..310, y 70..470 nativi, staccati dai bordi (i social a
+# volte tagliano i lati e la parte alta); in basso o in alto, a sinistra o a destra. Mai sopra Alex: scegli().
 R_SAFE = 48
-POSTI = {("basso", "sinistra"): (58, 562), ("basso", "destra"): (W - 58, 562),
-         ("alto", "sinistra"): (58, 50), ("alto", "destra"): (W - 58, 50)}
+POSTI = {("basso", "sinistra"): (102, 412), ("basso", "destra"): (W - 102, 412),
+         ("alto", "sinistra"): (102, 122), ("alto", "destra"): (W - 102, 122)}
 ORDINE = [("basso", "sinistra"), ("basso", "destra"), ("alto", "sinistra"), ("alto", "destra")]
 
 
 def righe_fumetto(testo):
-    righe = textwrap.wrap(testo.replace("*", "\x01"), 26)
+    righe = textwrap.wrap(testo.replace("*", "\x01"), 22)
     return [s.replace("\x01", "*") for s in righe]
 
 
@@ -159,7 +160,7 @@ def box_fumetto(testo, cx, cy, r, posto):
         x0 = min(W - bw - 6, cx + r + 10)
     else:
         x0 = max(6, cx - r - 10 - bw)
-    y0 = cy - r + 6 if posto[0] == "basso" else 8
+    y0 = cy - r + 6
     return x0, y0, bw, bh
 
 
