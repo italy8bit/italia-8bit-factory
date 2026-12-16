@@ -98,3 +98,6 @@ La data è quella dei fogli orari.
 - PROVA: mappa stile carta del 1492 semplice (terra tutta ocra, mare azzurro tenue, costa rialzata in prospettiva,
   righe lungo la costa, onde ogni tanto), anche l'Asia immaginata (`tools/mappa_1492_pergamena.py`,
   `output/columbus/08_prova_mappa_pergamena.png`).
+- PROVA (Giulio, 16/12 sera): mappa piatta, niente rilievo né righe attorno ai continenti; segni leggeri color sabbia
+  sulla terra; Spagna rossa quando si accende; nel mondo del 1492 il pezzo di Groenlandia attaccato alla Russia
+  (ponte di terra in `assets/geo/mondo/mondo_1492.json`). Proof completo: da fare quando Giulio lo chiede.
