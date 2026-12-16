@@ -122,3 +122,8 @@ La data è quella dei fogli orari.
   video (VOCE > MUSICA > EFFETTI, voce pulita sotto i 120 Hz, cassa sub 50 Hz su ogni battito per tenere il polso a
   120 BPM sotto la voce). QA: CONSEGNABILE (-14,2 LUFS, -2,3 dBTP, 120 BPM, loop 0,61).
   File: `output/columbus/proof_columbus_v2_ipad.mp4` (non nel repo, troppo grande).
+- IN REVISIONE (16/12): render Columbus v2 dopo il proof, senza cerchio parlante nella scena 1 (Giulio: si vedeva
+  per un attimo). QA: CONSEGNABILE. File: `output/columbus/columbus_v2.mp4` (+ `_ipad.mp4`, non nel repo).
+- PROVA (16/12): thumbnail 9:16 IMPACT, scena 1 con Alex aggrappato alla tavola, senza Spicchio, fondo verde,
+  outline su Alex e tavola, dietro "CRISTOFORO" bianco e "COLOMBO" rosso (font IMPACT/ARCADE).
+  File: `output/columbus/columbus_v2_thumbnail.png` (`python3 -m tools.thumb_columbus`).
