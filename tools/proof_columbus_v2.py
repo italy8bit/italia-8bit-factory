@@ -44,7 +44,7 @@ from tools.storyboard_who_is_alex import ALTEZZA_M, NPC_M, PX_K1, proietta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 360, 640, 30
 OUT = os.path.join(ROOT, "output", "columbus")
-TMP = os.path.join(OUT, "_proof_v2")
+TMP = os.path.join(OUT, "_proof_v2_pergamena" if os.environ.get("COLUMBUS_PERGAMENA") else "_proof_v2")
 VOCE = os.path.join(ROOT, "audio", "voice", "columbus_v2", "voce.wav")
 _VOX = json.load(open(os.path.join(ROOT, "audio", "voice", "columbus_v2", "pezzi.json")))
 V = _VOX["pezzi"]
@@ -367,6 +367,8 @@ def spec_of(s):
     if "lanterna" in w3:
         x, y, z = w3["lanterna"]
         w3["lanterna"] = [x, y + lift(s), z]
+    if w3.get("nasa") and os.environ.get("COLUMBUS_PERGAMENA"):   # PROVA 16/12: mappa in stile carta del 1492
+        w3["pergamena"] = True
     if "pins" in s:
         w3["pinFrames"] = {k: int(v * FPS) for k, v in s["pins"].items()}
     w3["camFrames"] = [camera(i / FPS) if s["a"] <= i / FPS < s["b"] else s["cam"][0][1] for i in range(N)]
@@ -382,8 +384,11 @@ def spec_of(s):
     if "conquista" in s:
         w3["conquistaFrames"] = _fr(*s["conquista"])
         w3["colonie"] = 1.0
-    return {"name": f"columbus_v2_{s['n']}", "style": "v3", "lang": "en", "bpm": 120, "hud": False, "audio": False,
-            "sky": s["sky"], "world3d": w3, "scenes": [{"name": "s", "duration": DUR, "subtitle": [], "events": []}]}
+    sp = {"name": f"columbus_v2_{s['n']}", "style": "v3", "lang": "en", "bpm": 120, "hud": False, "audio": False,
+          "sky": s["sky"], "world3d": w3, "scenes": [{"name": "s", "duration": DUR, "subtitle": [], "events": []}]}
+    if w3.get("pergamena"):
+        sp["palette"] = "base"                                  # niente grade "estate": i toni restano da carta antica
+    return sp
 
 
 _SPEC = {}

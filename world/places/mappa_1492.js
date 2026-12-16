@@ -116,8 +116,24 @@ export async function create(spec, { W, H }) {
     spagnaMat = new THREE.MeshBasicMaterial({ map: stex, transparent: true, opacity: 0, depthWrite: false });
     const sp = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), spagnaMat);
     sp.rotation.x = -Math.PI / 2; sp.position.set((x0 + x1) / 2, 0.04, (z0 + z1) / 2); scene.add(sp);
-    const fondo = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), new THREE.MeshBasicMaterial({ color: new THREE.Color('#0b3a78') }));
+    const fondo = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), new THREE.MeshBasicMaterial({ color: new THREE.Color(spec.pergamena ? '#a8b8a8' : '#0b3a78') }));
     fondo.rotation.x = -Math.PI / 2; fondo.position.y = -0.05; scene.add(fondo);
+    // stile carta del 1492 (PROVA 16/12, tools/mappa_1492_pergamena.py): mare di carta più in basso, terra rialzata;
+    // fra i due, strati color scogliera che fanno vedere la costa in prospettiva (come nelle carte disegnate).
+    if (spec.pergamena) {
+      const ld = (f) => new THREE.TextureLoader().loadAsync(f).then(t => { t.colorSpace = THREE.NoColorSpace; t.magFilter = THREE.LinearFilter; return t; });
+      const [mt, tt] = await Promise.all([ld('/assets/geo/nasa/pergamena_mare.png'), ld('/assets/geo/nasa/pergamena_terra.png')]);
+      const HT = spec.pergamenaH ?? 0.45, NS = 9, plane = () => new THREE.PlaneGeometry(x1 - x0, z1 - z0);
+      pl.material.map = mt; pl.position.y = -HT; fondo.position.y = -HT - 0.05;
+      for (let k = 0; k < NS; k++) {                       // scogliera: marrone, più scura in basso
+        const c = new THREE.Color('#8a5e3a').multiplyScalar(0.62 + 0.38 * k / (NS - 1));
+        const m = new THREE.Mesh(plane(), new THREE.MeshBasicMaterial({ map: tt, color: c, alphaTest: 0.5 }));
+        m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, -HT + HT * k / NS, (z0 + z1) / 2); scene.add(m);
+      }
+      const top = new THREE.Mesh(plane(), new THREE.MeshBasicMaterial({ map: tt, alphaTest: 0.5 }));
+      top.rotation.x = -Math.PI / 2; top.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); scene.add(top);
+      sp.position.y = 0.02;
+    }
   }
   // rotta tratteggiata (si disegna fino a spec.route, 0..1; o routeFrames per fotogramma)
   const dashMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#f4aa3c') });
