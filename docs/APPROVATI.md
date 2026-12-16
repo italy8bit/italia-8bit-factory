@@ -115,3 +115,6 @@ La data è quella dei fogli orari.
   voce rifatta, video 95 s; "CHRISTOPHER / COLUMBUS" a schermo a tempo di voce; flotta con camera continua e
   grandangolo (ogni nave intera quando la nomina); tempesta con la nave al centro; terra 10% più scura del mare;
   font SANS con í á ó ú (prima "Santa María" usciva con "?"). Prova: `output/columbus/11_prova_scena1_flotta.png`.
+- PROVA (Giulio, 17/12): 3 proposte di musica per Columbus, 120 BPM, re minore, archi + tamburi + percussioni +
+  synth in codice (`engine/audio/song_columbus.py`), chiptune quasi assente: A "SALPARE" (epica), B "MARI IGNOTI"
+  (scura), C "ROTTA A OVEST" (avventura leggera). File: `output/columbus/musica/proposta_{A,B,C}.mp4`.
