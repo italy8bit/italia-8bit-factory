@@ -48,7 +48,7 @@ def parola(img, testo, col, sx, sy, cy, prof=3):
         img[full & ~IF.shift(full, 1, 0)] = [255, 255, 240]
 
 
-def main(t=2.5):
+def main(t=8.0):
     from engine.web3d import frames
     import json
     pal = json.load(open(os.path.join(P.TMP, "palette.json")))
@@ -79,9 +79,12 @@ def main(t=2.5):
     tav = IF.erode(IF.dilate(tav, 1), 1)
     alex = np.any(fr != fin, axis=-1)
     m = IF.fill_holes(alex | tav)
+    GIU = 28                                                  # Alex e tavola un po' più in basso: spazio per la scritta
+    fr = np.concatenate([np.zeros((GIU, W, 3), np.uint8), fr[:H - GIU]])
+    m = np.concatenate([np.zeros((GIU, W), bool), m[:H - GIU]])
     out = IF.to_green(fin.astype(float)).astype(np.uint8)
-    parola(out, "CRISTOFORO", "crema", 2, 7, 108)
-    parola(out, "COLOMBO", "rosso", 3, 8, 222)
+    parola(out, "CRISTOFORO", "crema", 2, 5, 50)
+    parola(out, "COLOMBO", "rosso", 3, 6, 132)
     out[m] = fr[m]
     ring = IF.dilate(m, 4) & ~m
     edge = IF.dilate(m, 5) & ~IF.dilate(m, 4)
@@ -98,4 +101,4 @@ def main(t=2.5):
 
 
 if __name__ == "__main__":
-    main(float(sys.argv[1]) if len(sys.argv) > 1 else 2.5)
+    main(float(sys.argv[1]) if len(sys.argv) > 1 else 8.0)
