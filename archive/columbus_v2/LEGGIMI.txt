@@ -1,7 +1,7 @@
 ARCHIVIO: "COLUMBUS" v2 (95 s, 9:16, inglese, con Alex e Spicchio, loop perfetto)
 Approvato da Giulio il 16/12/2026 (eccezione Bibbia v1.5: 95 s; Spicchio intero solo in mare).
 - columbus_v2_final.mp4: video finale (copia leggera, H.264 CRF 28, stesso audio; QA CONSEGNABILE)
-- columbus_v2_thumbnail.png: copertina 9:16 IMPACT stile "WHO AM I?" ("CRISTOFORO" crema, "COLOMBO" rosso, Alex sulla tavola)
+- columbus_v2_thumbnail.png: copertina 9:16 IMPACT stile "WHO AM I?" allungato ("CRISTOFORO" crema, "COLOMBO" rosso, Alex sulla tavola)
 - columbus_v2_caption.txt: pacchetto pubblicazione (titolo, caption, descrizione, hashtag, piattaforme)
 - columbus_v2_qa.txt (QA dell'originale), contatto (un fotogramma ogni 0,5 s), storyboard v2
 Rigenerare l'originale (circa 1 ora):

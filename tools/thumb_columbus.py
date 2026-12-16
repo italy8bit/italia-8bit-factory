@@ -21,18 +21,16 @@ BIANCO = (np.array([255, 255, 255]), np.array([226, 230, 236]))
 ROSSO = (np.array([0xE8, 0x43, 0x2C]), np.array([0xB0, 0x26, 0x1A]))
 
 
-def parola(img, testo, col, scala, cy, ingr=1.0):
-    """Scritta ARCADE in stile IMPACT (bordo ed estrusione verde scuro), faccia bianca o rossa con fondo dithered."""
-    m = np.repeat(np.repeat(AF.text_mask(testo), scala, 0), scala, 1)
-    if ingr != 1.0:
-        m = np.asarray(Image.fromarray(m.astype(np.uint8) * 255).resize(
-            (round(m.shape[1] * ingr), round(m.shape[0] * ingr)), Image.NEAREST)) > 127
+def parola(img, testo, col, sx, sy, cy, prof=3):
+    """Scritta ARCADE nello stile IMPACT di "WHO AM I?" (faccia crema o rossa con fondo dithered, bordo ed estrusione
+    verde scuro), ma allungata in verticale (sy > sx) come i font "stretched" (Giulio, 16/12)."""
+    m = np.repeat(np.repeat(AF.text_mask(testo, spacing=1), sy, 0), sx, 1)
     h, w = m.shape
     x0, y0 = (W - w) // 2, int(cy - h / 2)
     full = np.zeros((H, W), bool)
     full[y0:y0 + h, x0:x0 + w] = m
     ext = np.zeros_like(full)
-    for k in range(1, max(2, scala + 1) + 1):
+    for k in range(1, prof + 1):
         ext |= IF.shift(full, k, k // 2 + 1)
     ext &= ~full
     rim = IF.dilate(full | ext, 2) & ~(full | ext)
@@ -41,11 +39,13 @@ def parola(img, testo, col, scala, cy, ingr=1.0):
     yy = (np.arange(H)[:, None] - y0) / max(1, h)
     b = IF.BAYER4[np.arange(H)[:, None] % 4, np.arange(W)[None, :] % 4]
     basso = (yy > 0.45) & ((yy - 0.45) / 0.55 * 1.4 > b)
-    c = BIANCO if col == "bianco" else ROSSO
-    face = np.where(basso[..., None], c[1], c[0])
-    img[full] = face[full]
     if col == "rosso":
-        img[full & ~IF.shift(full, 1, 0)] = [255, 150, 120]
+        face = np.where(basso[..., None], ROSSO[1], ROSSO[0])
+    else:
+        face = np.where(basso[..., None], np.array([0xEE, 0xE8, 0x8C]), IF.PAL[4])
+    img[full] = face[full]
+    if col != "rosso":
+        img[full & ~IF.shift(full, 1, 0)] = [255, 255, 240]
 
 
 def main(t=2.5):
@@ -80,10 +80,8 @@ def main(t=2.5):
     alex = np.any(fr != fin, axis=-1)
     m = IF.fill_holes(alex | tav)
     out = IF.to_green(fin.astype(float)).astype(np.uint8)
-    # stesso stile della scritta IMPACT "WHO AM I?" (Giulio, 16/12): faccia crema o rossa, bordo ed estrusione verdi
-    from tools.proof_who_is_alex import parola_impact
-    parola_impact(out, [("CRISTOFORO", "crema")], 2, 150, ingrandisci=1.2)
-    parola_impact(out, [("COLOMBO", "rosso")], 3, 222, ingrandisci=1.15)
+    parola(out, "CRISTOFORO", "crema", 2, 7, 108)
+    parola(out, "COLOMBO", "rosso", 3, 8, 222)
     out[m] = fr[m]
     ring = IF.dilate(m, 4) & ~m
     edge = IF.dilate(m, 5) & ~IF.dilate(m, 4)
