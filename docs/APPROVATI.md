@@ -73,6 +73,8 @@ La data è quella dei fogli orari.
 | Who is Alex Donghi?: musica chiptune e audio di prova | `engine/audio/song_who_is_alex.py`, `tools/voce_who_is_alex.py`, `tools/audio_who_is_alex.py`, `output/who_is_alex/audio_prova.m4a` | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi?: durata 28 s, "Sooo..." a 0,5 s dopo lo zoom veloce, transizioni con camera veloce (Giulio, 13/12) | `videos/who_is_alex_storyboard.md` | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi?: note sul proof (niente NPC in spiaggia, 2 IMPACT, scritte grandi, primi piani, NPC seduti, niente uomo adulto) | `videos/who_is_alex_storyboard.md`, Bibbia v1.4 punti 5-6 | APPROVATO | 13/12/2026 |
+| Columbus v2 (95 s, con Alex e Spicchio, mappe stile tesoro, cerchio parlante, musica "ROTTA A OVEST", voce > musica > effetti) | `archive/columbus_v2/`, `tools/proof_columbus_v2.py` | APPROVATO E ARCHIVIATO | 16/12/2026 |
+| Columbus v2: thumbnail (IMPACT "CRISTOFORO" bianco + "COLOMBO" rosso, Alex sulla tavola, senza Spicchio, @8bititaly in basso) | `archive/columbus_v2/columbus_v2_thumbnail.png` (`python3 -m tools.thumb_columbus 2.5`) | APPROVATO | 16/12/2026 |
 | Who is Alex Donghi?: thumbnail (IMPACT "WHO AM I?", senza sottotitoli, @8bititaly in basso) | `archive/who_is_alex/who_is_alex_thumbnail.png` (`python3 -m tools.proof_who_is_alex copertina`) | APPROVATO | 13/12/2026 |
 | Who is Alex Donghi? (28 s, con Alex, 2 IMPACT, voce am_michael, voce > musica > effetti) | `archive/who_is_alex/`, `tools/proof_who_is_alex.py` | APPROVATO E ARCHIVIATO | 13/12/2026 |
 | Who is Alex Donghi?: storyboard (10 riquadri veri, 30 s) | `videos/who_is_alex_storyboard.md`, `tools/storyboard_who_is_alex.py`, `output/who_is_alex/storyboard.png` | APPROVATO | 13/12/2026 |
@@ -127,3 +129,5 @@ La data è quella dei fogli orari.
 - PROVA (16/12): thumbnail 9:16 IMPACT, scena 1 con Alex aggrappato alla tavola, senza Spicchio, fondo verde,
   outline su Alex e tavola, dietro "CRISTOFORO" bianco e "COLOMBO" rosso (font IMPACT/ARCADE).
   File: `output/columbus/columbus_v2_thumbnail.png` (`python3 -m tools.thumb_columbus`).
+- APPROVATO (Giulio, 16/12): render e thumbnail di Columbus v2 ("Ok, prepara il pacchetto pubblicazione"). Archivio e
+  pacchetto pubblicazione in `archive/columbus_v2/`.

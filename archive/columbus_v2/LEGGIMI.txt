@@ -1,0 +1,16 @@
+ARCHIVIO: "COLUMBUS" v2 (95 s, 9:16, inglese, con Alex e Spicchio, loop perfetto)
+Approvato da Giulio il 16/12/2026 (eccezione Bibbia v1.5: 95 s; Spicchio intero solo in mare).
+- columbus_v2_final.mp4: video finale (copia leggera, H.264 CRF 28, stesso audio; QA CONSEGNABILE)
+- columbus_v2_thumbnail.png: copertina 9:16 IMPACT ("CRISTOFORO" bianco, "COLOMBO" rosso, Alex sulla tavola)
+- columbus_v2_caption.txt: pacchetto pubblicazione (titolo, caption, descrizione, hashtag, piattaforme)
+- columbus_v2_qa.txt (QA dell'originale), contatto (un fotogramma ogni 0,5 s), storyboard v2
+Rigenerare l'originale (circa 1 ora):
+  COLUMBUS_PERGAMENA=1 python3 -m tools.proof_columbus_v2 tutto      (fotogrammi + MP4 + QA)
+  COLUMBUS_PERGAMENA=1 python3 -m tools.thumb_columbus 2.5           (thumbnail)
+  (voce già pronta in audio/voice/columbus_v2/; per rifarla: /home/user/voci/.venv con kokoro-onnx,
+   /home/user/voci/.venv/bin/python tools/voce_columbus_v2.py)
+  (texture della mappa: python3 tools/mappa_1492_pergamena.py)
+Codice: tools/proof_columbus_v2.py, tools/thumb_columbus.py, tools/voce_columbus_v2.py,
+tools/mappa_1492_pergamena.py, world/places/oceano.js, world/places/mappa_1492.js, engine/gfx/cerchio_parlante.py,
+engine/gfx/tesoro_font.py, engine/audio/song_columbus.py (musica C "ROTTA A OVEST").
+Eccezioni: docs/BIBBIA.md (v1.5 "Columbus" v2, v1.6 cerchio parlante).

@@ -1,0 +1,38 @@
+# Pacchetto pubblicazione: "Columbus" v2 (16/12/2026)
+
+Video: `archive/columbus_v2/columbus_v2_final.mp4` (95 s, 1080x1920, 30 fps, inglese, loop perfetto).
+Originale a piena qualità (non nel repo): `output/columbus/columbus_v2.mp4`.
+QA: CONSEGNABILE (-14,2 LUFS, -2,3 dBTP, 120 BPM, loop ok).
+**Non pubblicato: la pubblicazione la fa Giulio, o la autorizza lui.**
+
+## Titolo
+Columbus didn't discover America. 🌊
+
+## Caption
+Three ships. No land. No food. And absolutely no idea where he was. 🧭 Capisci?
+
+## Descrizione
+In 1492 a sailor from Genoa, paid by Spain, went looking for Asia... and found the Caribbean instead.
+He never knew he'd reached a new continent. And the people already living there had been there for
+thousands of years. 🇮🇹⛵🗺️
+
+## Hashtag
+#history #columbus #christophercolumbus #1492 #italy #italian #pixelart #8bit #8bititaly
+
+## Per piattaforma
+- **Instagram Reels:** caption + descrizione + hashtag. Copertina: `columbus_v2_thumbnail.png`
+  (IMPACT "CRISTOFORO COLOMBO", Alex sulla tavola, fondo verde, @8bititaly in basso).
+- **TikTok:** caption breve "He was looking for Asia. 🧭 #history #columbus #1492 #pixelart #8bititaly".
+- **YouTube Shorts:** titolo "Columbus didn't discover America 🌊 #shorts", descrizione + hashtag.
+  Nota: 95 s. YouTube Shorts accetta fino a 3 minuti, TikTok e Reels anche: nessun taglio necessario.
+
+## Varianti di caption
+1. "A very, very long shortcut. ⛵ Capisci?"
+2. "Born in Genoa. Paid by Spain. Lost in the Caribbean. 🇮🇹🇪🇸🌴"
+3. "Wrong destination. Right history. 🗺️"
+
+## Da sapere
+- La thumbnail è in italiano ("CRISTOFORO COLOMBO") e il video in inglese: scelta di Giulio. Se serve,
+  si rifà in inglese ("CHRISTOPHER COLUMBUS") con `python3 -m tools.thumb_columbus` cambiando le due parole.
+- Il finale parla di colonizzazione e sofferenza dei popoli indigeni: tono serio, niente battute lì.
+  Nei commenti possono arrivare discussioni accese: meglio non rispondere a caldo.
