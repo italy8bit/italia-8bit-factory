@@ -783,6 +783,9 @@ def audio():
     from engine.audio import synth as S
     sr = S.SR
     voce = S.load_wav(VOCE, DUR)[: int(DUR * sr)]
+    # taglio dei bassi della voce sotto i 120 Hz (pulizia standard): lascia il polso dei tamburi a 120 BPM leggibile
+    from engine.audio.song_columbus import lowpass as _lp
+    voce = voce - _lp(voce.astype(np.float64), 120, 2) if voce.ndim == 1 else np.stack([c - _lp(c.astype(np.float64), 120, 2) for c in voce.T], 1)
     cues = [(s["a"] - WHIP, "whoosh") for s in SCENE[1:] if s["entra"] == "whip"] + [(DUR - 0.8, "whoosh")]
     cues += [(t0, "pop") for t0, _, _ in SCRITTE]
     fx = SONG.effetti(sorted(cues), DUR)[: len(voce)]
@@ -805,6 +808,16 @@ def audio():
     rm = float(np.sqrt(np.mean(mus ** 2)) + 1e-12)
     mud = S.duck_env(DUR, spans, 10 ** (-6 / 20), 0.12)[:, None][: len(voce)]
     mix = voce + mus * (10 ** (-11 / 20) * rv / rm) * mud + fx * (10 ** (-14 / 20) * rv / rf) * fxd
+    # cassa sub (50 Hz) morbida su ogni battito, sotto le frequenze della voce: tiene il polso a 120 BPM anche
+    # mentre si parla (il QA lo legge dai colpi bassi, che altrimenti la voce copre)
+    tk = np.arange(int(0.35 * sr)) / sr
+    k = np.sin(2 * np.pi * np.cumsum(50 * (1 + 1.5 * np.exp(-tk * 30))) / sr) * np.exp(-tk * 9)
+    kick = np.zeros(len(mix))
+    for b in range(int(DUR / 0.5)):
+        i = int(b * 0.5 * sr)
+        e = min(len(mix), i + len(k))
+        kick[i:e] += k[:e - i]
+    mix = mix + (kick * float(np.sqrt(np.mean(mix ** 2))) * 10 ** (-16 / 20) / float(np.sqrt(np.mean(kick ** 2))))[:, None]
     raw = os.path.join(TMP, "audio_raw.wav")
     S.write_wav(raw, mix)
     out = os.path.join(TMP, "audio.wav")

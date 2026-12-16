@@ -118,3 +118,7 @@ La data è quella dei fogli orari.
 - PROVA (Giulio, 17/12): 3 proposte di musica per Columbus, 120 BPM, re minore, archi + tamburi + percussioni +
   synth in codice (`engine/audio/song_columbus.py`), chiptune quasi assente: A "SALPARE" (epica), B "MARI IGNOTI"
   (scura), C "ROTTA A OVEST" (avventura leggera). File: `output/columbus/musica/proposta_{A,B,C}.mp4`.
+- IN REVISIONE (16/12): proof completo Columbus v2, 95 s, mappe stile tesoro, musica C "ROTTA A OVEST" per tutto il
+  video (VOCE > MUSICA > EFFETTI, voce pulita sotto i 120 Hz, cassa sub 50 Hz su ogni battito per tenere il polso a
+  120 BPM sotto la voce). QA: CONSEGNABILE (-14,2 LUFS, -2,3 dBTP, 120 BPM, loop 0,61).
+  File: `output/columbus/proof_columbus_v2_ipad.mp4` (non nel repo, troppo grande).

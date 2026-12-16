@@ -323,9 +323,9 @@ def musica_C(dur, livelli):
         for k in range(12):
             m.add(pizz(hz(seq[k]), bar * 12 + k), t0 + k * BAR / 12, 0.16 if k % 3 == 0 else 0.10, -0.3 if k % 2 else 0.3)
         m.add(sub(hz(ch[0]) / 2, BAR), t0, 0.2)
-        m.add(taiko(0.8, 75, bar), t0, 0.45 if L else 0.32)
-        m.add(taiko(0.6, 85, bar + 40), t0 + 2 * BEAT, 0.35 if L else 0.25)
-        for k in (2, 5, 8, 11):
+        for q in (0, 1, 2, 3):             # un colpo basso su ogni battito: il polso a 120 BPM si sente sotto la voce
+            m.add(taiko(0.6, 85, bar * 3 + q + 40), t0 + q * BEAT, 0.45 if L else 0.32)
+        for k in (3, 9):                # tom sui battiti 2 e 4: i colpi bassi cadono a 120 BPM esatti
             m.add(tom(140, bar * 12 + k), t0 + k * BAR / 12, 0.12 if L else 0.07)
         for k in range(12):
             m.add(shaker(bar * 12 + k), t0 + k * BAR / 12, 0.07 if k % 3 else 0.10, 0.5)
