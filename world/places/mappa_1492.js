@@ -102,7 +102,7 @@ export async function create(spec, { W, H }) {
 
   // versione NASA (Giulio, 14/12): al posto della carta disegnata, la Terra vera vista dal satellite (NASA Blue Marble,
   // pubblico dominio, assets/geo/nasa/NOTE.md), ritagliata su lon -45..45, lat 10..70, nella stessa proiezione xy().
-  let spagnaMat = null;
+  let spagnaMat = null, spagnaMesh = null;
   if (spec.nasa) {
     scene.children.forEach(o => { if (o.isMesh) o.visible = false; });
     const tex = await new THREE.TextureLoader().loadAsync('/assets/geo/nasa/europa_atlantico_8bit.png');
@@ -118,42 +118,59 @@ export async function create(spec, { W, H }) {
     sp.rotation.x = -Math.PI / 2; sp.position.set((x0 + x1) / 2, 0.04, (z0 + z1) / 2); scene.add(sp);
     const fondo = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), new THREE.MeshBasicMaterial({ color: new THREE.Color('#0b3a78') }));
     fondo.rotation.x = -Math.PI / 2; fondo.position.y = -0.05; scene.add(fondo);
-    if (spec.pergamena) {                                   // Spagna in rosso quando si accende (Giulio, 16/12)
-      pl.visible = false; fondo.visible = false; sp.position.y = 0.02;
-      const rt = await new THREE.TextureLoader().loadAsync('/assets/geo/nasa/pergamena_spagna.png');
-      rt.colorSpace = THREE.NoColorSpace; spagnaMat.map = rt;
+    if (spec.pergamena) {                                   // Spagna che si accende, sobria (Giulio, 17/12)
+      const rt = await new THREE.TextureLoader().loadAsync('/assets/geo/nasa/tesoro_spagna.png');
+      rt.colorSpace = THREE.NoColorSpace; spagnaMat.map = rt; spagnaMesh = sp;
     }
   }
-  // STILE CARTA DEL 1492 (PROVA 2, 16/12, tools/mappa_1492_pergamena.py): tutta la mappa uguale, terra di un solo ocra,
-  // mare di un solo azzurro tenue. Mare più in basso, terra rialzata; fra i due, strati color scogliera che fanno
-  // vedere la costa in prospettiva. Vale sia per la Terra vera (spec.nasa) sia per il mondo immaginato da Colombo.
-  if (spec.pergamena) {
+  // STILE "CARTA DEL TESORO" (PROVA 3, 17/12, tools/mappa_1492_pergamena.py): niente rilievi, niente 3D. Una sola
+  // carta piatta (terra e mare color carta, coste a inchiostro, disegni), croci rosse al posto degli spilli, rotta a
+  // inchiostro, navi disegnate. Vale sia per la Terra vera (spec.nasa) sia per il mondo immaginato da Colombo.
+  const TES = !!spec.pergamena;
+  if (TES) {
     const nome = spec.nasa ? 'vera' : '1492';
     const [lo0, lo1, la0, la1] = spec.nasa ? [-100, 45, -10, 70] : [-112, 52, -14, 74];
-    if (!spec.nasa) scene.children.forEach(o => { if (o.isMesh && !o.userData.portolano) o.visible = false; });
-    const ld = (f) => new THREE.TextureLoader().loadAsync(f).then(t => { t.colorSpace = THREE.NoColorSpace; t.magFilter = THREE.LinearFilter; return t; });
-    const [mt, tt] = await Promise.all([ld(`/assets/geo/nasa/pergamena_${nome}_mare.png`), ld(`/assets/geo/nasa/pergamena_${nome}_terra.png`)]);
-    const HT = spec.pergamenaH ?? 0.03, NS = HT > 0.1 ? 9 : 0,   // 16/12: niente rilievo attorno ai continenti
-      [x0, z0] = xy(lo0, la1), [x1, z1] = xy(lo1, la0);
-    const piano = (mat, y) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat);
-      m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); scene.add(m); return m; };
-    piano(new THREE.MeshBasicMaterial({ map: mt }), -HT);
-    const fondo = new THREE.Mesh(new THREE.PlaneGeometry(800, 500), new THREE.MeshBasicMaterial({ color: new THREE.Color('#aaccd6') }));
-    fondo.rotation.x = -Math.PI / 2; fondo.position.y = -HT - 0.05; scene.add(fondo);
-    scene.children.forEach(o => { if (o.userData.portolano) o.position.y += -HT; });   // linee da portolano sul mare
-    for (let k = 0; k < NS; k++) {                          // scogliera (solo con spec.pergamenaH > 0.1)
-      const c = new THREE.Color('#8a5e3a').multiplyScalar(0.62 + 0.38 * k / (NS - 1));
-      piano(new THREE.MeshBasicMaterial({ map: tt, color: c, alphaTest: 0.5 }), -HT + HT * k / NS);
-    }
-    piano(new THREE.MeshBasicMaterial({ map: tt, alphaTest: 0.5 }), 0);
+    scene.children.forEach(o => { if (o.isMesh && o !== spagnaMesh) o.visible = false; });
+    const tex = await new THREE.TextureLoader().loadAsync(`/assets/geo/nasa/tesoro_${nome}.png`);
+    tex.colorSpace = THREE.NoColorSpace; tex.magFilter = THREE.LinearFilter;
+    const [x0, z0] = xy(lo0, la1), [x1, z1] = xy(lo1, la0);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshBasicMaterial({ map: tex }));
+    m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); scene.add(m);
+    const fondo = new THREE.Mesh(new THREE.PlaneGeometry(800, 500), new THREE.MeshBasicMaterial({ color: new THREE.Color('#bd9a68') }));
+    fondo.rotation.x = -Math.PI / 2; fondo.position.y = -0.05; scene.add(fondo);
+  }
+  // disegni a pixel su canvas (croce rossa, nave a inchiostro): righe di caratteri -> colori
+  function pixelArt(rows, pal) {
+    const cv = document.createElement('canvas'); cv.width = rows[0].length; cv.height = rows.length;
+    const c = cv.getContext('2d');
+    rows.forEach((r, j) => [...r].forEach((ch, i) => { if (pal[ch]) { c.fillStyle = pal[ch]; c.fillRect(i, j, 1, 1); } }));
+    const t = new THREE.CanvasTexture(cv); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
+    t.generateMipmaps = false; t.colorSpace = THREE.NoColorSpace; return t;
+  }
+  const CROCE = pixelArt([
+    '....kkkkkkk....', '....krrrrrk....', 'kk...krrrk...kk', 'krk..krrrk..krk', 'krrkkkrrrkkkrrk', 'krrrrrrrrrrrrrk',
+    'krrrrrrrrrrrrrk', 'krrrrrrrrrrrrrk', 'krrkkkrrrkkkrrk', 'krk..krrrk..krk', 'kk...krrrk...kk', '....krrrrrk....',
+    '....kkkkkkk....'], { k: '#46281a', r: '#c4261f' });
+  const NAVE = pixelArt([
+    '...........r............', '...........k............', '.....k.....k.....k......', '...kkkkk.kkkkkkk.kkkk...', '...kpppk.kpppppk.kppk...', '..kppppk.kpppppk.kpppk..', '..kpprpk.kpprppk.kpppk..', '..kprrrk.kprrrpk.kpppk..', '..kpprpk.kpprppk.kpppk..', '..kppppk.kpppppk.kpppk..', '...kkkkk.kkkkkkk.kkkk...', '.....k.....k.....k......', 'k....k.....k.....k.....k', 'kkkkkkkkkkkkkkkkkkkkkkkk', '.kmmmmmmmmmmmmmmmmmmmmk.', '..kmmmmmmmmmmmmmmmmmmk..', '...kkkkkkkkkkkkkkkkkk...', '.ww...ww....ww....ww....'], { k: '#46281a', p: '#ecdcba', m: '#8a5a32', r: '#c4261f', w: '#7c5434' });
+  function croce(S) {                                       // croce rossa piatta sulla carta (Giulio: come la reference)
+    const g = new THREE.Group();
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(S, S), new THREE.MeshBasicMaterial({ map: CROCE, alphaTest: 0.5 }));
+    pl.rotation.x = -Math.PI / 2; pl.position.y = 0.04; g.add(pl); return g;
+  }
+  function naveDisegnata(S) {                               // nave a inchiostro che sta dritta (sprite)
+    const g = new THREE.Group();
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: NAVE, alphaTest: 0.5 }));
+    sp.center.set(0.5, 0.1); sp.scale.set(S, S * 0.75, 1); g.add(sp);
+    return { group: g, update() {} };
   }
   // rotta tratteggiata (si disegna fino a spec.route, 0..1; o routeFrames per fotogramma)
-  const dashMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#f4aa3c') });
-  const path = new THREE.CatmullRomCurve3(ROUTE.map(([lo, la]) => { const [x, z] = xy(lo, la); return new THREE.Vector3(x, 0.12, z); }));
-  const dashes = [], ND = 90;
+  const dashMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(TES ? '#46281a' : '#f4aa3c') });
+  const path = new THREE.CatmullRomCurve3(ROUTE.map(([lo, la]) => { const [x, z] = xy(lo, la); return new THREE.Vector3(x, TES ? 0.03 : 0.12, z); }));
+  const dashes = [], ND = TES ? 150 : 90;    // a inchiostro: trattini fitti e sottili, piatti
   for (let k = 0; k < ND; k++) {
     const p0 = path.getPointAt(k / ND), p1 = path.getPointAt((k + 0.55) / ND);
-    const d = p1.clone().sub(p0), g = new THREE.BoxGeometry(d.length(), 0.08, 0.28);
+    const d = p1.clone().sub(p0), g = TES ? new THREE.BoxGeometry(d.length(), 0.01, 0.15) : new THREE.BoxGeometry(d.length(), 0.08, 0.28);
     const m = new THREE.Mesh(g, dashMat); m.position.copy(p0).add(p1).multiplyScalar(0.5); m.rotation.y = -Math.atan2(d.z, d.x);
     scene.add(m); dashes.push(m);
   }
@@ -166,14 +183,14 @@ export async function create(spec, { W, H }) {
     [[-4.5, 48.4], [-30, 50], [-52, 48], [-71, 46.8]], [[4.3, 52], [-30, 45], [-60, 42], [-74, 40.6]],
     [[-6.3, 36.5], [-35, 30], [-62, 25], [-80, 26]]];
   const colonie = COLONIE.map((pts, j) => {
-    const cv = new THREE.CatmullRomCurve3(pts.map(([lo, la]) => { const [x, z] = xy(lo, la); return new THREE.Vector3(x, 0.1, z); }));
-    const ds = [], n = 40;
+    const cv = new THREE.CatmullRomCurve3(pts.map(([lo, la]) => { const [x, z] = xy(lo, la); return new THREE.Vector3(x, TES ? 0.025 : 0.1, z); }));
+    const ds = [], n = TES ? 60 : 40;
     for (let k = 0; k < n; k++) {
       const p0 = cv.getPointAt(k / n), p1 = cv.getPointAt((k + 0.5) / n), d = p1.clone().sub(p0);
-      const m = new THREE.Mesh(new THREE.BoxGeometry(d.length(), 0.06, 0.2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff2d8') }));
+      const m = new THREE.Mesh(TES ? new THREE.BoxGeometry(d.length(), 0.01, 0.15) : new THREE.BoxGeometry(d.length(), 0.06, 0.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(TES ? '#7c5434' : '#fff2d8') }));
       m.position.copy(p0).add(p1).multiplyScalar(0.5); m.rotation.y = -Math.atan2(d.z, d.x); m.visible = false; scene.add(m); ds.push(m);
     }
-    const s = ship(surf, { tipo: j % 3 ? 'caravella' : 'nao', seed: 10 + j }); s.group.scale.setScalar(0.05); s.group.visible = false; scene.add(s.group);
+    const s = TES ? naveDisegnata(1.6) : ship(surf, { tipo: j % 3 ? 'caravella' : 'nao', seed: 10 + j }); if (!TES) s.group.scale.setScalar(0.05); s.group.visible = false; scene.add(s.group);
     return { cv, ds, s, ritardo: (j % 4) * 0.07 };
   });
   // conquista (scena 5, v2): spilli rossi che spuntano uno dopo l'altro sulle coste delle Americhe (spec.conquista 0..1
@@ -182,10 +199,12 @@ export async function create(spec, { W, H }) {
     [-67, 10.5], [-61, 10.6], [-52, 4.9], [-48, -1.4], [-38.5, -3.7], [-35, -8], [-80, 26], [-77, 35], [-74, 40.6], [-71, 42.4],
     [-66, 45], [-71, 46.8], [-60, 46], [-83, 9]];
   const conq = CONQ.map(([lo, la], j) => {
-    const [x, z] = xy(lo, la), g = new THREE.Group();
-    const pin = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.6, 8), surf({ color: new THREE.Color('#c4261f') }));
-    pin.rotation.x = Math.PI; pin.position.y = 1.6; g.add(pin);
-    const top = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), surf({ color: new THREE.Color('#c4261f') })); top.position.y = 2.5; g.add(top);
+    const [x, z] = xy(lo, la), g = TES ? croce(0.9) : new THREE.Group();
+    if (!TES) {
+      const pin = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.6, 8), surf({ color: new THREE.Color('#c4261f') }));
+      pin.rotation.x = Math.PI; pin.position.y = 1.6; g.add(pin);
+      const top = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), surf({ color: new THREE.Color('#c4261f') })); top.position.y = 2.5; g.add(top);
+    }
     g.position.set(x, 0, z); g.scale.setScalar(1.1); g.visible = false; scene.add(g);
     return { g, at: (j * 0.61803) % 1 };
   });
@@ -194,6 +213,12 @@ export async function create(spec, { W, H }) {
   const anchors = {}, pins = {};
   for (const [name, lo, la] of [['genova', 8.93, 44.41], ['palos', -6.9, 37.2], ['arrivo', -74.5, 24.1]]) {
     const [x, z] = xy(lo, la);
+    if (TES) {                                             // croce rossa piatta al posto dello spillo
+      anchors[name] = new THREE.Vector3(x, 3.2, z);
+      const g = croce(1.6); g.position.set(x, 0, z); scene.add(g); pins[name] = g;
+      if (spec.nasa) g.scale.setScalar(0.45);
+      continue;
+    }
     const pin = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.6, 8), pinMat); pin.rotation.x = Math.PI; pin.position.set(x, 1.6, z); pin.castShadow = true; scene.add(pin);
     const top = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), pinMat); top.position.set(x, 2.5, z); top.castShadow = true; scene.add(top);
     const hl = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 4), pinTop); hl.position.set(x - 0.18, 2.72, z - 0.18); scene.add(hl);
@@ -204,7 +229,7 @@ export async function create(spec, { W, H }) {
   }
   // tre navi piccole (scala da plastico) vicino a Palos
   const fleet = [['nao', 0, 0], ['caravella', -1.6, 1.2], ['caravella', -1.8, -1.3]].map(([tipo, dx, dz], i) => {
-    const s = ship(surf, { tipo, seed: i + 1 }); s.group.scale.setScalar(0.07);
+    const s = TES ? naveDisegnata(1.3) : ship(surf, { tipo, seed: i + 1 }); if (!TES) s.group.scale.setScalar(0.07);
     scene.add(s.group); return { s, dx, dz, i };
   });
 

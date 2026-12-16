@@ -101,3 +101,9 @@ La data è quella dei fogli orari.
 - PROVA (Giulio, 16/12 sera): mappa piatta, niente rilievo né righe attorno ai continenti; segni leggeri color sabbia
   sulla terra; Spagna rossa quando si accende; nel mondo del 1492 il pezzo di Groenlandia attaccato alla Russia
   (ponte di terra in `assets/geo/mondo/mondo_1492.json`). Proof completo: da fare quando Giulio lo chiede.
+- PROVA (Giulio, 17/12): mappe in stile "carta del tesoro" del 1400: niente rilievi né 3D, terra e mare color carta,
+  coste a inchiostro con tratteggio, macchie e pieghe, disegni (rosa dei venti, teschi, serpente, balena, nave),
+  margini bruciati sullo schermo; croce rossa al posto dello spillo; rotta a inchiostro; navi disegnate; Spagna
+  sobria (velatura scura + contorno); font TESORO per titoli e scritte pop (`engine/gfx/tesoro_font.py`).
+  File: `tools/mappa_1492_pergamena.py`, `world/places/mappa_1492.js` (spec.pergamena), `tools/proof_columbus_v2.py`
+  (`COLUMBUS_PERGAMENA=1`), `output/columbus/09_prova_mappa_tesoro.png`, `output/font_tesoro.png`.

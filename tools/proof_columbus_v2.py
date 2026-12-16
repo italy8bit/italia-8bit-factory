@@ -41,6 +41,10 @@ from engine.gfx import cerchio_parlante as CER
 from tools.storyboard_columbus import grafica
 from tools.storyboard_who_is_alex import ALTEZZA_M, NPC_M, PX_K1, proietta
 
+TESORO = bool(os.environ.get("COLUMBUS_PERGAMENA"))         # PROVA 17/12: tutto in stile "carta del tesoro" del 1400
+if TESORO:
+    from engine.gfx import tesoro_font as AF                 # titoli e scritte pop col font TESORO
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 360, 640, 30
 OUT = os.path.join(ROOT, "output", "columbus")
@@ -574,6 +578,36 @@ def sagoma(k):
     return d
 
 
+_BORDO = {}
+
+
+def bordo_carta(fr):
+    """Margini della carta del tesoro (solo sulle mappe, stile TESORO): bordo strappato scuro e bruciatura che sfuma
+    verso l'interno a scalini (dithering fisso sullo schermo, 8-bit). I colori nuovi vanno sulla palette del video."""
+    if not _BORDO:
+        yy, xx = np.mgrid[:H, :W]
+        e = np.minimum(np.minimum(xx, W - 1 - xx), np.minimum(yy, H - 1 - yy)).astype(np.float32)
+        lato = np.minimum(xx, W - 1 - xx) < np.minimum(yy, H - 1 - yy)
+        per = np.where(lato, yy + (xx > W / 2) * 1000, xx + 2000 + (yy > H / 2) * 1000).astype(np.float32)
+        n = 2.2 * np.sin(per * 0.09) + 1.4 * np.sin(per * 0.31 + 1.3) + 1.0 * np.sin(per * 0.83 + 0.5)
+        linea = 6 + n                                             # dove la carta è strappata
+        strappo = e < linea
+        burn = np.clip(1 - (e - linea) / 26.0, 0, 1) ** 1.4
+        bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
+        liv = np.clip((burn * 3 + bayer[yy % 4, xx % 4]).astype(int), 0, 3)
+        pal = np.array([[int(c[k:k + 2], 16) for k in (1, 3, 5)] if isinstance(c, str) else c
+                        for c in json.load(open(os.path.join(TMP, "palette.json")))], np.float32)
+        _BORDO.update(strappo=strappo, liv=liv, pal=pal)
+    strappo, liv, pal = _BORDO["strappo"], _BORDO["liv"], _BORDO["pal"]
+    tocca = strappo | (liv > 0)
+    f = np.array([1.0, 0.84, 0.68, 0.5], np.float32)[liv[tocca]][:, None] * np.array((1.0, 0.9, 0.76), np.float32)
+    px = fr[tocca].astype(np.float32) * f
+    px[strappo[tocca]] = (52, 30, 18)
+    d = ((px[:, None, :] - pal[None, :, :]) ** 2).sum(-1)
+    fr[tocca] = pal[d.argmin(1)].astype(np.uint8)
+    return fr
+
+
 def disegna(i, fin, lv, chi, depth=None):
     t = i / FPS
     s = scena(t)
@@ -634,6 +668,8 @@ def disegna(i, fin, lv, chi, depth=None):
     blur = int(round(whip(t)[1]))
     if blur:
         fr = hblur(fr, blur)
+    if TESORO and s["w"].get("place") == "mappa_1492":
+        fr = bordo_carta(fr)
     for testo, q, t0 in s.get("etichette", []):              # nomi sulla mappa (livello grafico): sopra lo spillo
         if t >= t0:
             ex, ey, _ = proietta(cam, q)
