@@ -58,7 +58,7 @@ Tutti gli altri video seguono le regole normali.
 
 ### Eccezione: video "Columbus" v2 (approvata da Giulio il 15-16/12/2026)
 Solo per questo video (storyboard: `docs/scripts/columbus_v2_storyboard.md`), in deroga a 5.4 e alla durata fissa:
-1. Durata 97 s (Giulio: "puoi sforare").
+1. Durata 97 s (Giulio: "puoi sforare"); 95 s dopo la riscrittura della scena 1 (17/12, da confermare col proof).
 2. Spicchio (la fetta di pizza del video della pizza, `characters/spicchio.py`) è in scena solo in mare (apertura e
    chiusura), sempre dietro Alex, più piccolo, mai sul suo muso.
 3. Il cerchio parlante è nato qui; dalla v1.6 è regola di tutti i video (5.4.1).

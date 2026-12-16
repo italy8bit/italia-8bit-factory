@@ -105,6 +105,7 @@ SOLE_HOOK = [ALTO["target"][0] - ALTO["eye"][0], ALTO["target"][2] - ALTO["eye"]
 CU_PONTE = C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 34)
 TEMP = C((6.4, 3.1, 4.2), (1.3, 2.3, -0.4), 30)
 CU_SPIAGGIA = C((30.5, 2.8, 8.2), (35.2, 1.55, 9.0), 34)
+VIA_HOOK = C((0.6, 3.4, 6.4), (0.0, 1.6, -60.0), 26)   # la camera lascia i due e guarda l'orizzonte
 MAPPA_PAYOFF = C((-60, 58, 26), (-55, 0, 2), 30)
 
 FIANCO = M.FIANCO
@@ -118,135 +119,136 @@ def T(i):
     return round(a(i) - 0.3, 3)
 
 
-SUFF = parola(40, "suffering") - 0.35
-CONQ = parola(40, "conquest") - 0.1
+SUFF = parola(38, "suffering") - 0.35
+CONQ = parola(38, "conquest") - 0.1
 
 # Ogni scena: tempi, luogo e mondo, cielo, luce di Alex, camera (t, camera, curva del tratto che ARRIVA alla chiave),
 # Alex, Spicchio, NPC, scritte grandi, nomi sulla mappa, didascalia, entrata ("whip" | "taglio").
 SCENE = [
-    dict(n=1, a=0.0, b=T(6), sky="alba", luce="alba_mare", entra="taglio",
+    dict(n=1, a=0.0, b=T(4), sky="alba", luce="alba_mare", entra="taglio",
          w={"ships": LONTANE, "tavola": TAVOLA, "calm": CALMA_HOOK, "lightTweak": LT_HOOK, "sunFwd": SOLE_HOOK},
+         # 17/12 (Giulio): Alex serio e spaventato, Spicchio spaventata, Alex tranquillo; poi la camera lascia i due e
+         # va verso l'orizzonte (le tre navi lontane), e da lì il whip sulla mappa.
          cam=[(0, ALTO, "io"), (0.5, HOOK, "io"), (parola(1, "no idea"), dict(HOOK, mm=30), "io"),
               (parola(1, "no idea") + 0.25, dict(HOOK, mm=34), "out"),
               (a(2) - 0.05, dict(HOOK, mm=34), "io"), (a(2) + 0.25, SU_SPI, "io"),
-              (a(3) - 0.05, SU_SPI, "io"), (a(3) + 0.2, CU_ACQUA, "out"), (parola(3, "history") + 0.25, dict(CU_ACQUA, mm=38), "out"),
-              (a(4) - 0.05, dict(CU_ACQUA, mm=38), "io"), (a(4) + 0.25, dict(SU_SPI, mm=32), "io"),
-              (a(5) + 0.2, dict(HOOK, mm=26), "io"), (T(6), dict(HOOK, mm=28), "io")],
+              (a(3) - 0.05, SU_SPI, "io"), (a(3) + 0.2, CU_ACQUA, "out"), (b(3) + 0.1, dict(CU_ACQUA, mm=36), "io"),
+              (T(4), VIA_HOOK, "io")],
          alex=dict(p="acqua", vista=[(0, "davanti")],
-                   expr=[(0, "preoccupato"), (a(3) - 0.05, "arrabbiato"), (b(3) + 0.3, "imbronciato"), (a(5), "preoccupato")],
-                   arms=[(0, FIANCO, FIANCO), (a(3), STOP, FIANCO), (b(3), FIANCO, FIANCO)]),
-         spi=dict(p=SPI_MARE, volo=0.8, vista="34", expr=[(0, "furba"), (a(5), "ride"), (b(5), "furba")],
-                  pose=[(0, "fianchi"), (a(4), "indica"), (a(5), "aperte"), (b(5), "fianchi")])),
-    dict(n=2, a=T(6), b=T(12), sky="giorno", luce=None, entra="whip",
+                   expr=[(0, "preoccupato"), (a(3) - 0.05, "sicuro")],
+                   arms=[(0, FIANCO, FIANCO)]),
+         spi=dict(p=SPI_MARE, volo=0.8, vista="34", expr=[(0, "furba"), (a(2) - 0.1, "sorpresa"), (b(2) + 0.3, "furba")],
+                  pose=[(0, "fianchi"), (a(2) - 0.1, "aperte"), (b(2) + 0.3, "fianchi")])),
+    dict(n=2, a=T(4), b=T(10), sky="giorno", luce=None, entra="whip",
          w={"place": "mappa_1492", "nasa": True, "fleetAt": 0.0, "route": 0.0},
-         cam=[(T(6), C((0, 72, 14), (0, 0, -6), 30), "io"), (T(6) + 0.6, C((GEN[0], 15, GEN[1] + 4.2), (GEN[0], 0, GEN[1]), 30), "io"),
-              (a(7), C((GEN[0] - 0.4, 13, GEN[1] + 3.8), (GEN[0], 0, GEN[1]), 30), "io"),
-              (a(7) + 0.3, C((GEN[0] - 0.4, 18, GEN[1] + 5), (GEN[0], 0, GEN[1]), 30), "out"),
-              (a(8) - 0.05, C((GEN[0] - 0.4, 19, GEN[1] + 5.2), (GEN[0], 0, GEN[1]), 30), "io"),
-              (a(8) + 0.3, C((GEN[0] - 1, 26, GEN[1] + 7), (GEN[0] - 1, 0, GEN[1] + 1), 30), "out"),
-              (a(9) - 0.05, C((GEN[0] - 1.2, 27, GEN[1] + 7.2), (GEN[0] - 1.2, 0, GEN[1] + 1), 30), "io"),
-              (a(9) + 0.3, C((-3, 30, 2), (-2, 0, -6), 30), "io"), (a(11), C((-3, 28, 1.6), (-2.5, 0, -6), 30), "io"),
-              (a(11) + 0.3, C((-3, 22, 0.2), (-3, 0, -5.4), 30), "out"), (T(12), C((-3, 21, 0.0), (-3, 0, -5.4), 30), "io")],
-         pins={"genova": T(6) + 0.6}, spagna=(parola(9, "spain"), parola(9, "spain") + 0.3),
-         etichette=[("GENOA", (GEN[0], 1.4, GEN[1]), T(6) + 0.65)]),
-    dict(n=3, a=T(12), b=T(16), sky="giorno", luce=None, entra="whip",
+         cam=[(T(4), C((0, 72, 14), (0, 0, -6), 30), "io"), (T(4) + 0.6, C((GEN[0], 15, GEN[1] + 4.2), (GEN[0], 0, GEN[1]), 30), "io"),
+              (a(5), C((GEN[0] - 0.4, 13, GEN[1] + 3.8), (GEN[0], 0, GEN[1]), 30), "io"),
+              (a(5) + 0.3, C((GEN[0] - 0.4, 18, GEN[1] + 5), (GEN[0], 0, GEN[1]), 30), "out"),
+              (a(6) - 0.05, C((GEN[0] - 0.4, 19, GEN[1] + 5.2), (GEN[0], 0, GEN[1]), 30), "io"),
+              (a(6) + 0.3, C((GEN[0] - 1, 26, GEN[1] + 7), (GEN[0] - 1, 0, GEN[1] + 1), 30), "out"),
+              (a(7) - 0.05, C((GEN[0] - 1.2, 27, GEN[1] + 7.2), (GEN[0] - 1.2, 0, GEN[1] + 1), 30), "io"),
+              (a(7) + 0.3, C((-3, 30, 2), (-2, 0, -6), 30), "io"), (a(9), C((-3, 28, 1.6), (-2.5, 0, -6), 30), "io"),
+              (a(9) + 0.3, C((-3, 22, 0.2), (-3, 0, -5.4), 30), "out"), (T(10), C((-3, 21, 0.0), (-3, 0, -5.4), 30), "io")],
+         pins={"genova": T(4) + 0.6}, spagna=(parola(7, "spain"), parola(7, "spain") + 0.3),
+         etichette=[("GENOA", (GEN[0], 1.4, GEN[1]), T(4) + 0.65)]),
+    dict(n=3, a=T(10), b=T(14), sky="giorno", luce=None, entra="whip",
          w={"place": "mappa_1492"},
-         cam=[(T(12), C((-52, 95, 36), (-48, 0, 2), 30), "io"), (b(13), C((-56, 88, 33), (-52, 0, 2), 30), "io"),
-              (b(13) + 0.3, C((-70, 40, 30), (-70, 0, 14), 30), "out"), (a(15) - 0.05, C((-70, 38, 29), (-70, 0, 14), 30), "io"),
-              (a(15) + 0.3, C((-38, 135, 48), (-34, 0, 4), 30), "out"), (T(16), C((-38, 140, 50), (-34, 0, 4), 30), "io")],
-         route=(a(12) + 0.2, b(13)),
-         etichette=[("ASIA?", (xy(-74.5, 24.1)[0], 1.4, xy(-74.5, 24.1)[1]), parola(12, "asia"))]),
-    dict(n=4, a=T(16), b=T(17) + 0.15, sky="giorno", luce="giorno", entra="whip", nave=True,
+         cam=[(T(10), C((-52, 95, 36), (-48, 0, 2), 30), "io"), (b(11), C((-56, 88, 33), (-52, 0, 2), 30), "io"),
+              (b(11) + 0.3, C((-70, 40, 30), (-70, 0, 14), 30), "out"), (a(13) - 0.05, C((-70, 38, 29), (-70, 0, 14), 30), "io"),
+              (a(13) + 0.3, C((-38, 135, 48), (-34, 0, 4), 30), "out"), (T(14), C((-38, 140, 50), (-34, 0, 4), 30), "io")],
+         route=(a(10) + 0.2, b(11)),
+         etichette=[("ASIA?", (xy(-74.5, 24.1)[0], 1.4, xy(-74.5, 24.1)[1]), parola(10, "asia"))]),
+    dict(n=4, a=T(14), b=T(15) + 0.15, sky="giorno", luce="giorno", entra="whip", nave=True,
          w={"calm": 0.35, "porto": {"z": 14}, "ships": NAVI[:1]},
-         cam=[(T(16), C((-10, 30, -30), (0, 2, 8), 26), "io"), (T(16) + 0.5, C((9.0, 3.6, -8), (1.0, 1.7, 0.3), 28), "out"),
-              (a(16) + 2.0, C((8.0, 3.3, -9.6), (0.6, 1.7, 0.3), 28), "io"), (T(17) + 0.15, C((7.0, 3.1, -7.0), (1.0, 1.8, 0.0), 30), "io")],
+         cam=[(T(14), C((-10, 30, -30), (0, 2, 8), 26), "io"), (T(14) + 0.5, C((9.0, 3.6, -8), (1.0, 1.7, 0.3), 28), "out"),
+              (a(14) + 2.0, C((8.0, 3.3, -9.6), (0.6, 1.7, 0.3), 28), "io"), (T(15) + 0.15, C((7.0, 3.1, -7.0), (1.0, 1.8, 0.0), 30), "io")],
          alex=dict(p="ponte", vista=[(0, "34")], expr=[(0, "sorriso vero")]),
          npc=[("nostromo", (-2.2, 0.61, 1.4)), ("mozzo", (-0.6, 0.61, 1.9))],
-         cap=("PALOS, SPAIN", T(16) + 0.1, b(16))),
-    dict(n=5, a=T(17) + 0.15, b=T(18), sky="giorno", luce=None, entra="whip", w={"ships": NAVI},
-         cam=[(T(17) + 0.15, C((-14, 3.5, 2), (-40, 3.0, 12), 30), "io"), (parola(17, "pinta") - 0.05, C((-13, 3.4, 2.4), (-40, 3.0, 12), 32), "io"),
-              (parola(17, "pinta") + 0.2, C((-6, 3.4, -6), (-26, 3.0, -22), 30), "out"),
-              (parola(17, "santa") - 0.05, C((-5.6, 3.3, -6.6), (-26, 3.0, -22), 32), "io"),
-              (parola(17, "santa") + 0.2, C((14, 4, 10), (0, 3.5, 0), 28), "out"), (T(18), C((13, 4, 9.5), (0, 3.6, 0), 30), "io")]),
-    dict(n=6, a=T(18), b=T(20), sky="tempesta", luce="tempesta", storm=1, entra="whip", nave=True,
+         cap=("PALOS, SPAIN", T(14) + 0.1, b(14))),
+    dict(n=5, a=T(15) + 0.15, b=T(16), sky="giorno", luce=None, entra="whip", w={"ships": NAVI},
+         # 17/12 (Giulio): camera continua, grandangolo; ogni nave intera quando la nomina (Niña, Pinta, Santa María)
+         cam=[(T(15) + 0.15, C((-30, 5.5, 44), (-40, 4.0, 12), 18), "io"), (parola(15, "niña") + 0.3, C((-29, 5.5, 42), (-40, 4.0, 12), 18), "io"),
+              (parola(15, "pinta") + 0.1, C((-17, 5.5, 10), (-26, 4.0, -22), 18), "io"),
+              (parola(15, "santa") + 0.1, C((10, 6.0, 34), (2.5, 4.5, 0), 18), "io"), (T(16), C((11, 6.0, 33), (2.5, 4.5, 0), 19), "io")]),
+    dict(n=6, a=T(16), b=T(18), sky="tempesta", luce="tempesta", storm=1, entra="whip", nave=True,
          w={"calm": 0.6, "ships": NAVI},
-         cam=[(T(18), C((40, 14, 30), (-12, 2, -4), 26), "io"), (b(18) - 0.6, C((36, 12, 27), (-12, 2, -4), 28), "io"),
-              (a(19) - 0.05, C((10, 4.4, 7.4), (1.3, 2.3, -0.4), 28), "out"), (a(19) + 0.25, TEMP, "out"), (T(20), dict(TEMP, mm=33), "io")],
+         cam=[(T(16), C((40, 14, 30), (0, 3, 0), 26), "io"), (b(16) - 0.6, C((36, 12, 27), (0, 3, 0), 28), "io"),   # nave al centro
+              (a(17) - 0.05, C((10, 4.4, 7.4), (1.3, 2.3, -0.4), 28), "out"), (a(17) + 0.25, TEMP, "out"), (T(18), dict(TEMP, mm=33), "io")],
          alex=dict(p="ponte", vista=[(0, "davanti")], expr=[(0, "preoccupato")])),
-    dict(n=7, a=T(20), b=T(22), sky="notte", luce="notte_lanterna", entra="whip", nave=True,
+    dict(n=7, a=T(18), b=T(20), sky="notte", luce="notte_lanterna", entra="whip", nave=True,
          w={"lanterna": [2.4, 1.4, -1.1]},
-         cam=[(T(20), C((6.2, 2.6, 4.2), (0.2, 1.8, -0.8), 26), "io"), (parola(20, "hope") + 0.25, C((5.2, 2.4, 3.6), (0.2, 1.7, -0.8), 30), "out"),
-              (a(21) - 0.05, C((5.0, 2.4, 3.4), (0.2, 1.7, -0.8), 30), "io"), (a(21) + 0.25, CU_PONTE, "out"), (T(22), dict(CU_PONTE, mm=37), "io")],
-         alex=dict(p="ponte", vis=[(a(21) + 0.05, 999)], vista=[(0, "davanti")], expr=[(0, "determinato")]),
+         cam=[(T(18), C((6.2, 2.6, 4.2), (0.2, 1.8, -0.8), 26), "io"), (parola(18, "hope") + 0.25, C((5.2, 2.4, 3.6), (0.2, 1.7, -0.8), 30), "out"),
+              (a(19) - 0.05, C((5.0, 2.4, 3.4), (0.2, 1.7, -0.8), 30), "io"), (a(19) + 0.25, CU_PONTE, "out"), (T(20), dict(CU_PONTE, mm=37), "io")],
+         alex=dict(p="ponte", vis=[(a(19) + 0.05, 999)], vista=[(0, "davanti")], expr=[(0, "determinato")]),
          npc=[("marinaio", (-0.4, 0.61, -1.4)), ("marinaio2", (1.6, 0.61, -2.4)), ("nostromo", (0.4, 0.61, 0.3))],
-         npc_fino=a(21) + 0.05),
-    dict(n=8, a=T(22), b=T(24), sky="giorno", luce="giorno", entra="whip", nave=True, w={},
-         cam=[(T(22), C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 28), "io"), (parola(22, "brave") + 0.25, C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 32), "out"),
-              (parola(23, "turning") - 0.05, C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 32), "io"),
-              (parola(23, "turning") + 0.25, C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 38), "out"), (T(24), C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 39), "io")],
-         alex=dict(p="ponte", vista=[(0, "34")], expr=[(0, "determinato"), (a(23), "capisci")])),
-    dict(n=9, a=T(24), b=T(27), sky="alba", luce="alba_mare", entra="whip", nave=True,
+         npc_fino=a(19) + 0.05),
+    dict(n=8, a=T(20), b=T(22), sky="giorno", luce="giorno", entra="whip", nave=True, w={},
+         cam=[(T(20), C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 28), "io"), (parola(20, "brave") + 0.25, C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 32), "out"),
+              (parola(21, "turning") - 0.05, C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 32), "io"),
+              (parola(21, "turning") + 0.25, C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 38), "out"), (T(22), C((5.6, 2.3, 2.4), (1.3, 1.95, -0.4), 39), "io")],
+         alex=dict(p="ponte", vista=[(0, "34")], expr=[(0, "determinato"), (a(21), "capisci")])),
+    dict(n=9, a=T(22), b=T(25), sky="alba", luce="alba_mare", entra="whip", nave=True,
          w={"island": {"x": 150, "z": -14, "r": 36, "villaggio": {"a": 3.1}}, "lightTweak": LT_ISOLA},
-         cam=[(T(24), C((6.0, 3.6, 3.0), (150, 3, -14), 30), "io"), (a(25) - 0.05, C((6.0, 3.6, 3.0), (150, 3, -14), 34), "io"),
-              (a(25) + 0.25, C((6.0, 3.6, 3.0), (150, 3, -14), 75), "out"), (a(26) - 0.05, C((6.0, 3.6, 3.0), (150, 3, -14), 78), "io"),
-              (a(26) + 0.25, CU_PONTE, "out"), (T(27), dict(CU_PONTE, mm=36), "io")],
-         alex=dict(p="ponte", vis=[(a(26) + 0.1, 999)], vista=[(0, "davanti")], expr=[(0, "sorriso vero")])),
-    dict(n=10, a=T(27), b=T(31), sky="giorno", luce=None, entra="whip",
+         cam=[(T(22), C((6.0, 3.6, 3.0), (150, 3, -14), 30), "io"), (a(23) - 0.05, C((6.0, 3.6, 3.0), (150, 3, -14), 34), "io"),
+              (a(23) + 0.25, C((6.0, 3.6, 3.0), (150, 3, -14), 75), "out"), (a(24) - 0.05, C((6.0, 3.6, 3.0), (150, 3, -14), 78), "io"),
+              (a(24) + 0.25, CU_PONTE, "out"), (T(25), dict(CU_PONTE, mm=36), "io")],
+         alex=dict(p="ponte", vis=[(a(24) + 0.1, 999)], vista=[(0, "davanti")], expr=[(0, "sorriso vero")])),
+    dict(n=10, a=T(25), b=T(29), sky="giorno", luce=None, entra="whip",
          w={"place": "mappa_1492", "nasa": True, "route": 1.0, "fleetAt": 0.97},
-         cam=[(T(27), C((-40, 80, 30), (-38, 0, 6), 30), "io"), (parola(27, "caribbean") + 0.2, C((BAH[0] + 4, 34, BAH[1] + 9), (BAH[0] + 4, 0, BAH[1]), 30), "out"),
-              (parola(28, "bahamas") - 0.05, C((BAH[0] + 3, 30, BAH[1] + 8), (BAH[0] + 3, 0, BAH[1]), 30), "io"),
-              (parola(28, "bahamas") + 0.25, C((BAH[0] + 2, 22, BAH[1] + 6), (BAH[0] + 2, 0, BAH[1]), 30), "out"),
-              (T(31), C((BAH[0] + 2, 19, BAH[1] + 5.4), (BAH[0] + 2, 0, BAH[1]), 30), "io")],
-         pins={"palos": 0, "arrivo": parola(28, "bahamas")},
-         etichette=[("BAHAMAS", (BAH[0], 1.4, BAH[1]), parola(28, "bahamas") + 0.05)]),
-    dict(n=11, a=T(31), b=a(32) - 0.05, sky="giorno", luce=None, entra="whip",
+         cam=[(T(25), C((-40, 80, 30), (-38, 0, 6), 30), "io"), (parola(25, "caribbean") + 0.2, C((BAH[0] + 4, 34, BAH[1] + 9), (BAH[0] + 4, 0, BAH[1]), 30), "out"),
+              (parola(26, "bahamas") - 0.05, C((BAH[0] + 3, 30, BAH[1] + 8), (BAH[0] + 3, 0, BAH[1]), 30), "io"),
+              (parola(26, "bahamas") + 0.25, C((BAH[0] + 2, 22, BAH[1] + 6), (BAH[0] + 2, 0, BAH[1]), 30), "out"),
+              (T(29), C((BAH[0] + 2, 19, BAH[1] + 5.4), (BAH[0] + 2, 0, BAH[1]), 30), "io")],
+         pins={"palos": 0, "arrivo": parola(26, "bahamas")},
+         etichette=[("BAHAMAS", (BAH[0], 1.4, BAH[1]), parola(26, "bahamas") + 0.05)]),
+    dict(n=11, a=T(29), b=a(30) - 0.05, sky="giorno", luce=None, entra="whip",
          w={"place": "mappa_1492", "route": 1.0, "fleetAt": 0.97},
-         cam=[(T(31), dict(MAPPA_PAYOFF, mm=28), "io"), (a(32) - 0.05, dict(MAPPA_PAYOFF, mm=31), "io")],
-         etichette=[("ASIA", (xy(-74.5, 24.1)[0], 1.4, xy(-74.5, 24.1)[1]), parola(31, "asia"))]),
-    dict(n=12, a=a(32) - 0.05, b=T(35), sky="giorno", luce=None, entra="taglio",
+         cam=[(T(29), dict(MAPPA_PAYOFF, mm=28), "io"), (a(30) - 0.05, dict(MAPPA_PAYOFF, mm=31), "io")],
+         etichette=[("ASIA", (xy(-74.5, 24.1)[0], 1.4, xy(-74.5, 24.1)[1]), parola(29, "asia"))]),
+    dict(n=12, a=a(30) - 0.05, b=T(33), sky="giorno", luce=None, entra="taglio",
          w={"place": "mappa_1492", "nasa": True, "route": 1.0, "fleetAt": 0.97},
-         cam=[(a(32) - 0.05, dict(MAPPA_PAYOFF, mm=31), "io"), (b(33), dict(MAPPA_PAYOFF, mm=34), "io"),
-              (T(35), dict(MAPPA_PAYOFF, mm=30), "io")],
+         cam=[(a(30) - 0.05, dict(MAPPA_PAYOFF, mm=31), "io"), (b(31), dict(MAPPA_PAYOFF, mm=34), "io"),
+              (T(33), dict(MAPPA_PAYOFF, mm=30), "io")],
          pins={"arrivo": 0},
-         etichette=[("AMERICA", (xy(-90, 35)[0], 1.4, xy(-90, 35)[1]), parola(32, "continent"))]),
-    dict(n=13, a=T(35), b=T(39), sky="alba", luce="alba_mare", entra="whip",
+         etichette=[("AMERICA", (xy(-90, 35)[0], 1.4, xy(-90, 35)[1]), parola(30, "continent"))]),
+    dict(n=13, a=T(33), b=T(37), sky="alba", luce="alba_mare", entra="whip",
          w={"ships": [], "island": ISOLA_V, "lightTweak": LT_ISOLA},
-         cam=[(T(35), C((66, 9, 50), (14, 1, 10), 26), "io"), (a(36), C((60, 7, 42), (15, 1, 10), 26), "io"),
-              (a(37) - 0.05, C((58, 6, 38), (16, 1.2, 10), 28), "io"), (a(37) + 0.25, CU_SPIAGGIA, "out"),
-              (T(39), dict(CU_SPIAGGIA, mm=37), "io")],
-         alex=dict(p=SPIAGGIA, vis=[(a(37) + 0.05, 999)], vista=[(0, "davanti")], expr=[(0, "sicuro")])),
-    dict(n=14, a=T(39), b=SUFF, sky="giorno", luce=None, entra="whip",
+         cam=[(T(33), C((66, 9, 50), (14, 1, 10), 26), "io"), (a(34), C((60, 7, 42), (15, 1, 10), 26), "io"),
+              (a(35) - 0.05, C((58, 6, 38), (16, 1.2, 10), 28), "io"), (a(35) + 0.25, CU_SPIAGGIA, "out"),
+              (T(37), dict(CU_SPIAGGIA, mm=37), "io")],
+         alex=dict(p=SPIAGGIA, vis=[(a(35) + 0.05, 999)], vista=[(0, "davanti")], expr=[(0, "sicuro")])),
+    dict(n=14, a=T(37), b=SUFF, sky="giorno", luce=None, entra="whip",
          w={"place": "mappa_1492", "nasa": True, "route": 1.0, "fleetAt": 0.97},
-         cam=[(T(39), C((-36, 96, 20), (-36, 0, 7), 30), "io"), (CONQ - 0.05, C((-36, 92, 19), (-36, 0, 7), 30), "io"),
+         cam=[(T(37), C((-36, 96, 20), (-36, 0, 7), 30), "io"), (CONQ - 0.05, C((-36, 92, 19), (-36, 0, 7), 30), "io"),
               (CONQ + 0.25, C((-62, 80, 22), (-62, 0, 12), 30), "out"), (SUFF, C((-62, 76, 21), (-62, 0, 12), 30), "io")],
-         colonie=(a(39), CONQ), conquista=(CONQ, SUFF - 0.1)),
-    dict(n=15, a=SUFF, b=T(41), sky="tramonto", luce=None, entra="whip",
+         colonie=(a(37), CONQ), conquista=(CONQ, SUFF - 0.1)),
+    dict(n=15, a=SUFF, b=T(39), sky="tramonto", luce=None, entra="whip",
          w={"ships": [], "island": dict(ISOLA_V, villaggio={"a": 0.6, "vuoto": True}), "lightTweak": LT_ISOLA},
-         cam=[(SUFF, C((58, 6, 34), (16, 1, 10), 28), "io"), (T(41), C((55, 5.6, 32), (16, 1, 10), 29), "io")]),
-    dict(n=16, a=T(41), b=DUR, sky="alba", luce="alba_mare", entra="whip",
+         cam=[(SUFF, C((58, 6, 34), (16, 1, 10), 28), "io"), (T(39), C((55, 5.6, 32), (16, 1, 10), 29), "io")]),
+    dict(n=16, a=T(39), b=DUR, sky="alba", luce="alba_mare", entra="whip",
          w={"ships": LONTANE, "tavola": TAVOLA, "calm": CALMA_HOOK, "lightTweak": LT_HOOK, "sunFwd": SOLE_HOOK},
-         cam=[(T(41), SU_SPI, "io"), (a(42) - 0.05, dict(SU_SPI, mm=32), "io"), (a(42) + 0.2, CU_ACQUA, "out"),
+         cam=[(T(39), SU_SPI, "io"), (a(40) - 0.05, dict(SU_SPI, mm=32), "io"), (a(40) + 0.2, CU_ACQUA, "out"),
               (DUR - 0.8, dict(CU_ACQUA, mm=36), "io"), ((N - 1) / FPS, ALTO, "in")],
          alex=dict(p="acqua", vista=[(0, "davanti")],
-                   expr=[(0, "preoccupato"), (a(42), "capisci"), (b(43) + 0.05, "occhiolino"), (b(43) + 0.6, "capisci")]),
+                   expr=[(0, "preoccupato"), (a(40), "capisci"), (b(41) + 0.05, "occhiolino"), (b(41) + 0.6, "capisci")]),
          spi=dict(p=SPI_MARE, volo=0.8, vista="34", expr=[(0, "furba")], pose=[(0, "fianchi")])),
 ]
 
 # scritte grandi: (testo, battuta, parola, stile). Oro = parola chiave, crema = nome.
-PAROLE = [("NO IDEA", 1, "no idea", "gold"), ("LOST?", 2, "lost", "gold"), ("HISTORY!", 3, "history", "gold"),
-          ("COLUMBUS", 4, "columbus", "cream"), ("1451", 6, "1451", "gold"), ("SPONSOR", 7, "sponsor", "gold"),
-          ("ITALIANS?", 8, "italians", "gold"), ("SPAIN!", 9, "spain", "gold"), ("TRAITOR", 10, "traitor", "gold"),
-          ("SPANISH CROWN", 11, "spanish", "gold"), ("WEST", 12, "west", "gold"), ("ASIA", 12, "asia", "gold"),
-          ("SHORTCUT", 14, "shortcut", "gold"), ("LONG", 15, "long", "gold"), ("AUGUST 3, 1492", 16, "august", "gold"),
-          ("NIÑA", 17, "niña", "cream"), ("PINTA", 17, "pinta", "cream"), ("SANTA MARÍA", 17, "santa", "cream"),
-          ("WRONG?", 19, "wrong", "gold"), ("HOPE", 20, "hope", "gold"), ("BRAVE", 22, "brave", "gold"),
-          ("TURNING BACK", 23, "turning", "gold"), ("OCTOBER 12, 1492", 24, "october", "gold"), ("LAND!", 25, "land", "gold"),
-          ("INDIA?", 26, "india", "gold"), ("CARIBBEAN", 27, "caribbean", "gold"), ("BAHAMAS", 28, "bahamas", "gold"),
-          ("LUCAYAN", 29, "lucayan", "cream"), ("WRONG?", 30, "wrong", "gold"), ("ASIA", 31, "asia", "gold"),
-          ("CONTINENT", 32, "continent", "gold"), ("HISTORY", 34, "history", "gold"), ("NOT EMPTY", 35, "empty", "gold"),
-          ("THOUSANDS OF YEARS", 36, "thousands", "gold"), ("DISCOVER?", 37, "discover", "gold"),
-          ("COLONIZATION", 39, "colonization", "gold"), ("CONQUEST", 40, "conquest", "gold"),
-          ("SUFFERING", 40, "suffering", "cream"), ("LOST?", 41, "lost", "gold")]
+PAROLE = [("NO IDEA", 1, "no idea", "gold"), ("HISTORY", 3, "history", "gold"),
+          ("CHRISTOPHER\nCOLUMBUS", 4, "christopher", "cream"), ("1451", 4, "1451", "gold"), ("SPONSOR", 5, "sponsor", "gold"),
+          ("ITALIANS?", 6, "italians", "gold"), ("SPAIN!", 7, "spain", "gold"), ("TRAITOR", 8, "traitor", "gold"),
+          ("SPANISH CROWN", 9, "spanish", "gold"), ("WEST", 10, "west", "gold"), ("ASIA", 10, "asia", "gold"),
+          ("SHORTCUT", 12, "shortcut", "gold"), ("LONG", 13, "long", "gold"), ("AUGUST 3, 1492", 14, "august", "gold"),
+          ("NIÑA", 15, "niña", "cream"), ("PINTA", 15, "pinta", "cream"), ("SANTA MARÍA", 15, "santa", "cream"),
+          ("WRONG?", 17, "wrong", "gold"), ("HOPE", 18, "hope", "gold"), ("BRAVE", 20, "brave", "gold"),
+          ("TURNING BACK", 21, "turning", "gold"), ("OCTOBER 12, 1492", 22, "october", "gold"), ("LAND!", 23, "land", "gold"),
+          ("INDIA?", 24, "india", "gold"), ("CARIBBEAN", 25, "caribbean", "gold"), ("BAHAMAS", 26, "bahamas", "gold"),
+          ("LUCAYAN", 27, "lucayan", "cream"), ("WRONG?", 28, "wrong", "gold"), ("ASIA", 29, "asia", "gold"),
+          ("CONTINENT", 30, "continent", "gold"), ("HISTORY", 32, "history", "gold"), ("NOT EMPTY", 33, "empty", "gold"),
+          ("THOUSANDS OF YEARS", 34, "thousands", "gold"), ("DISCOVER?", 35, "discover", "gold"),
+          ("COLONIZATION", 37, "colonization", "gold"), ("CONQUEST", 38, "conquest", "gold"),
+          ("SUFFERING", 38, "suffering", "cream"), ("LOST?", 39, "lost", "gold")]
 SCRITTE = sorted((parola(i, w), txt, st) for txt, i, w, st in PAROLE)
 WHIP, WHIP_ANG, WHIP_BLUR = 0.2, 1.0, 30
 
@@ -439,12 +441,12 @@ def battuta(t):
 
 
 # faccia nel cerchio per battuta (chi parla e non si vede: Alex bordo blu, Spicchio bordo rosso)
-FACCE = {7: "sicuro", 9: "sorriso vero", 11: "sicuro", 12: "capisci", 13: "sicuro", 15: "capisci", 16: "sorriso vero",
-         17: "sicuro", 20: "preoccupato", 24: "sorpreso", 25: "sorriso vero", 27: "sicuro", 28: "sicuro", 29: "sicuro",
-         31: "capisci", 32: "sicuro", 33: "sicuro", 35: "determinato", 36: "determinato", 38: "preoccupato",
-         39: "preoccupato", 40: "preoccupato",
-         8: "furba", 10: "offesa", 14: "furba", 18: "furba", 19: "ride", 22: "furba", 23: "furba", 26: "sorpresa",
-         30: "sorpresa", 34: "furba", 37: "sorpresa"}
+FACCE = {4: "sicuro", 5: "sicuro", 7: "sorriso vero", 9: "sicuro", 10: "capisci", 11: "sicuro", 13: "capisci", 14: "sorriso vero",
+         15: "sicuro", 18: "preoccupato", 22: "sorpreso", 23: "sorriso vero", 25: "sicuro", 26: "sicuro", 27: "sicuro",
+         29: "capisci", 30: "sicuro", 31: "sicuro", 33: "determinato", 34: "determinato", 36: "preoccupato",
+         37: "preoccupato", 38: "preoccupato",
+         6: "furba", 8: "offesa", 12: "furba", 16: "furba", 17: "ride", 20: "furba", 21: "furba", 24: "sorpresa",
+         28: "sorpresa", 32: "furba", 35: "sorpresa"}
 
 
 # ---------------------------------------------------------------- personaggi e grafica
@@ -477,9 +479,17 @@ def scritta(fr, t, s):
     if not cur:
         return
     t0, txt, st = cur
-    sc = 2 if len(txt) <= 10 else 1
+    righe = txt.split("\n")                                   # "\n": scritta su più righe (es. CHRISTOPHER / COLUMBUS)
+    sc = 2 if max(len(r) for r in righe) <= 11 else 1
     if (txt, st, sc) not in _AF:
-        _AF[(txt, st, sc)] = np.asarray(AF.render(txt, st, sc).convert("RGBA"))
+        ims = [np.asarray(AF.render(r, st, sc).convert("RGBA")) for r in righe]
+        w = max(x.shape[1] for x in ims)
+        im = np.zeros((sum(x.shape[0] for x in ims) + 2 * (len(ims) - 1), w, 4), np.uint8)
+        y = 0
+        for x in ims:
+            im[y:y + x.shape[0], (w - x.shape[1]) // 2:(w - x.shape[1]) // 2 + x.shape[1]] = x
+            y += x.shape[0] + 2
+        _AF[(txt, st, sc)] = im
     im = _AF[(txt, st, sc)]
     hop = 4 if t - t0 < 1 / FPS else 2 if t - t0 < 2 / FPS else 0
     incolla(fr, im, (W - im.shape[1]) // 2, 118 - hop)

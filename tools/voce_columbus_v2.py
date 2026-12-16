@@ -17,15 +17,14 @@ ROOT = Path(__file__).resolve().parents[1]
 ALEX, SPI = "am_michael", "af_nicole"
 # (pausa prima in s, scena, sottotitolo, come si dice, voce, lingua)
 PEZZI = [
-    # 1 LOST AT SEA
-    (0.50, 1, "Three ships. No land. No food.", "Three ships. No land. No food.", ALEX, "en"),
-    (0.15, 1, "And absolutely *no idea* where I am.", "And absolutely no idea where I am.", ALEX, "en"),
-    (0.30, 1, "SPICCHIO: So… you got *lost*?", "So... you got lost?", SPI, "en"),
-    (0.25, 1, "NO! I'm recreating *history*!", "No! I'm recreating history!", ALEX, "en"),
-    (0.30, 1, "SPICCHIO: Right. Like *Columbus*.", "Right. Like Columbus.", SPI, "en"),
-    (0.15, 1, "SPICCHIO: Except he had a plan. Apparently.", "Except he had a plan. Apparently.", SPI, "en"),
+    # 1 LOST AT SEA (riscritta da Giulio il 17/12: Alex serio e spaventato sulla tavola, Spicchio spaventata, Alex
+    # che risponde tranquillo). 7° campo facoltativo: velocità della battuta (più lenta = più seria).
+    (0.50, 1, "Three ships. No land. No food.", "Three ships... No land... No food...", ALEX, "en", 1.0),
+    (0.30, 1, "And absolutely *no idea* where I am.", "And absolutely no idea... where I am.", ALEX, "en", 1.0),
+    (0.35, 1, "SPICCHIO: How did we end up *here*?", "How did we end up here?!", SPI, "en", 1.22),
+    (0.45, 1, "I'm just recreating *history*.", "I'm just recreating history.", ALEX, "en", 1.08),
     # 2 THE MAP OF EUROPE
-    (0.40, 2, "Christopher Columbus was born in *Genoa*, Italy, in *1451*.",
+    (1.70, 2, "Christopher Columbus was born in *Genoa*, Italy, in *1451*.",   # pausa lunga: la camera si allontana
      "Christopher Columbus was born in Genoa, Italy, in fourteen fifty-one.", ALEX, "en"),
     (0.15, 2, "But he needed a *sponsor* for his big idea.", "But he needed a sponsor for his big idea.", ALEX, "en"),
     (0.30, 2, "SPICCHIO: Let me guess. He asked the *Italians*?", "Let me guess. He asked the Italians?", SPI, "en"),
@@ -86,14 +85,14 @@ def genera():
     from kokoro_onnx import Kokoro
     K = Kokoro(str(MOD / "kokoro-v1.0.onnx"), str(MOD / "voices-v1.0.bin"))
     pezzi, t, prima = [], 0.0, 1
-    for pausa, sc, sub, detto, voce, lang in PEZZI:
+    for pausa, sc, sub, detto, voce, lang, *vel in PEZZI:
         if sc != prima:
             t += PAUSA_SCENA
             prima = sc
         if lang == "it":
             s, _ = K.create(detto, voice=voce, speed=1.0, lang="it")
         else:
-            s, _ = K.create(detto, voice=voce, speed=VEL[voce], lang="en-us")
+            s, _ = K.create(detto, voice=voce, speed=vel[0] if vel else VEL[voce], lang="en-us")
         s = pulisci(np.asarray(s, np.float32))
         if sub == "Capisci?":
             s *= 0.75

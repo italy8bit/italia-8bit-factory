@@ -129,7 +129,7 @@ def texture(land, nome, col=None, disegni=True):
     if col is None:
         col = carta(h, w, 7 if nome == "vera" else 9)
     col = col.copy()
-    col[land] = col[land] * 1.03                                 # terra appena più chiara del mare
+    col[land] = col[land] * 0.9                                  # terra 10% più scura del mare (Giulio, 17/12)
     # tratteggio lungo la costa, dentro la terra: righine perpendicolari alla costa che si accorciano
     dm = _dist(~land, 18)
     sm = np.asarray(Image.fromarray((land * 255).astype(np.uint8)).resize((w // 4, h // 4), Image.BILINEAR)

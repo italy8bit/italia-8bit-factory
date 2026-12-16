@@ -1,313 +1,299 @@
 {
- "durata": 97.0,
+ "durata": 95.0,
  "pezzi": [
   {
    "testo": "Three ships. No land. No food.",
    "voce": "am_michael",
    "scena": 1,
    "inizio": 0.3,
-   "fine": 2.18
+   "fine": 2.586
   },
   {
    "testo": "And absolutely *no idea* where I am.",
    "voce": "am_michael",
    "scena": 1,
-   "inizio": 2.27,
-   "fine": 4.252
+   "inizio": 2.766,
+   "fine": 5.399
   },
   {
-   "testo": "SPICCHIO: So… you got *lost*?",
+   "testo": "SPICCHIO: How did we end up *here*?",
    "voce": "af_nicole",
    "scena": 1,
-   "inizio": 4.432,
-   "fine": 5.613
+   "inizio": 5.609,
+   "fine": 6.799
   },
   {
-   "testo": "NO! I'm recreating *history*!",
+   "testo": "I'm just recreating *history*.",
    "voce": "am_michael",
    "scena": 1,
-   "inizio": 5.763,
-   "fine": 7.388
-  },
-  {
-   "testo": "SPICCHIO: Right. Like *Columbus*.",
-   "voce": "af_nicole",
-   "scena": 1,
-   "inizio": 7.568,
-   "fine": 8.786
-  },
-  {
-   "testo": "SPICCHIO: Except he had a plan. Apparently.",
-   "voce": "af_nicole",
-   "scena": 1,
-   "inizio": 8.876,
-   "fine": 11.435
+   "inizio": 7.069,
+   "fine": 8.813
   },
   {
    "testo": "Christopher Columbus was born in *Genoa*, Italy, in *1451*.",
    "voce": "am_michael",
    "scena": 2,
-   "inizio": 11.975,
-   "fine": 16.108
+   "inizio": 10.133,
+   "fine": 14.266
   },
   {
    "testo": "But he needed a *sponsor* for his big idea.",
    "voce": "am_michael",
    "scena": 2,
-   "inizio": 16.198,
-   "fine": 18.338
+   "inizio": 14.356,
+   "fine": 16.495
   },
   {
    "testo": "SPICCHIO: Let me guess. He asked the *Italians*?",
    "voce": "af_nicole",
    "scena": 2,
-   "inizio": 18.518,
-   "fine": 21.132
+   "inizio": 16.675,
+   "fine": 19.29
   },
   {
    "testo": "Nope. *Spain*!",
    "voce": "am_michael",
    "scena": 2,
-   "inizio": 21.252,
-   "fine": 22.065
+   "inizio": 19.41,
+   "fine": 20.223
   },
   {
    "testo": "SPICCHIO: *Traitor.*",
    "voce": "af_nicole",
    "scena": 2,
-   "inizio": 22.215,
-   "fine": 22.794
+   "inizio": 20.373,
+   "fine": 20.951
   },
   {
    "testo": "He convinced the *Spanish Crown* to fund an expedition.",
    "voce": "am_michael",
    "scena": 2,
-   "inizio": 23.004,
-   "fine": 25.67
+   "inizio": 21.161,
+   "fine": 23.828
   },
   {
    "testo": "His plan? Sail *west* across the Atlantic to reach *Asia*,",
    "voce": "am_michael",
    "scena": 2,
-   "inizio": 25.76,
-   "fine": 29.054
+   "inizio": 23.918,
+   "fine": 27.211
   },
   {
    "testo": "the land of spices and riches.",
    "voce": "am_michael",
    "scena": 2,
-   "inizio": 29.084,
-   "fine": 30.731
+   "inizio": 27.241,
+   "fine": 28.888
   },
   {
    "testo": "SPICCHIO: Basically, take a *shortcut*.",
    "voce": "af_nicole",
    "scena": 2,
-   "inizio": 30.911,
-   "fine": 32.574
+   "inizio": 29.068,
+   "fine": 30.731
   },
   {
    "testo": "Exactly. A very, very *long* shortcut.",
    "voce": "am_michael",
    "scena": 2,
-   "inizio": 32.694,
-   "fine": 35.012
+   "inizio": 30.851,
+   "fine": 33.169
   },
   {
    "testo": "On *August 3rd, 1492*, Columbus set sail with three ships:",
    "voce": "am_michael",
    "scena": 3,
-   "inizio": 35.552,
-   "fine": 39.614
+   "inizio": 33.709,
+   "fine": 37.772
   },
   {
    "testo": "the *Niña*, the *Pinta* and the *Santa María*.",
    "voce": "am_michael",
    "scena": 3,
-   "inizio": 39.674,
-   "fine": 42.005
+   "inizio": 37.832,
+   "fine": 40.163
   },
   {
    "testo": "SPICCHIO: Three ships, endless ocean, questionable navigation.",
    "voce": "af_nicole",
    "scena": 3,
-   "inizio": 42.185,
-   "fine": 46.046
+   "inizio": 40.343,
+   "fine": 44.203
   },
   {
    "testo": "SPICCHIO: What could go wrong?",
    "voce": "af_nicole",
    "scena": 3,
-   "inizio": 46.106,
-   "fine": 47.125
+   "inizio": 44.263,
+   "fine": 45.282
   },
   {
    "testo": "After weeks at sea, the crew was losing *hope*.",
    "voce": "am_michael",
    "scena": 3,
-   "inizio": 47.335,
-   "fine": 49.852
+   "inizio": 45.492,
+   "fine": 48.01
   },
   {
    "testo": "But Columbus kept going.",
    "voce": "am_michael",
    "scena": 3,
-   "inizio": 49.942,
-   "fine": 51.305
+   "inizio": 48.1,
+   "fine": 49.462
   },
   {
    "testo": "SPICCHIO: Either he was incredibly *brave*…",
    "voce": "af_nicole",
    "scena": 3,
-   "inizio": 51.485,
-   "fine": 53.535
+   "inizio": 49.642,
+   "fine": 51.692
   },
   {
    "testo": "SPICCHIO: or terrible at *turning back*.",
    "voce": "af_nicole",
    "scena": 3,
-   "inizio": 53.655,
-   "fine": 55.431
+   "inizio": 51.812,
+   "fine": 53.589
   },
   {
    "testo": "Then, on *October 12th, 1492*…",
    "voce": "am_michael",
    "scena": 4,
-   "inizio": 55.971,
-   "fine": 58.521
+   "inizio": 54.129,
+   "fine": 56.679
   },
   {
    "testo": "*LAND!*",
    "voce": "am_michael",
    "scena": 4,
-   "inizio": 58.671,
-   "fine": 59.206
+   "inizio": 56.829,
+   "fine": 57.363
   },
   {
    "testo": "SPICCHIO: Finally! So he reached *India*?",
    "voce": "af_nicole",
    "scena": 4,
-   "inizio": 59.386,
-   "fine": 61.226
+   "inizio": 57.543,
+   "fine": 59.383
   },
   {
    "testo": "No! He landed in the *Caribbean*,",
    "voce": "am_michael",
    "scena": 4,
-   "inizio": 61.346,
-   "fine": 63.004
+   "inizio": 59.503,
+   "fine": 61.161
   },
   {
    "testo": "on an island in the *Bahamas*,",
    "voce": "am_michael",
    "scena": 4,
-   "inizio": 63.034,
-   "fine": 64.666
+   "inizio": 61.191,
+   "fine": 62.824
   },
   {
    "testo": "now known as part of the *Lucayan* Islands.",
    "voce": "am_michael",
    "scena": 4,
-   "inizio": 64.696,
-   "fine": 67.027
+   "inizio": 62.854,
+   "fine": 65.185
   },
   {
    "testo": "SPICCHIO: So he was *wrong*?",
    "voce": "af_nicole",
    "scena": 4,
-   "inizio": 67.207,
-   "fine": 68.129
+   "inizio": 65.365,
+   "fine": 66.286
   },
   {
    "testo": "Completely. He believed he'd reached the outskirts of *Asia*.",
    "voce": "am_michael",
    "scena": 4,
-   "inizio": 68.249,
-   "fine": 71.432
+   "inizio": 66.406,
+   "fine": 69.589
   },
   {
    "testo": "He never understood that he had reached a *continent*",
    "voce": "am_michael",
    "scena": 4,
-   "inizio": 71.522,
-   "fine": 73.734
+   "inizio": 69.679,
+   "fine": 71.892
   },
   {
    "testo": "unknown to Europeans.",
    "voce": "am_michael",
    "scena": 4,
-   "inizio": 73.764,
-   "fine": 75.012
+   "inizio": 71.922,
+   "fine": 73.169
   },
   {
    "testo": "SPICCHIO: Wrong destination. Right *history*.",
    "voce": "af_nicole",
    "scena": 4,
-   "inizio": 75.192,
-   "fine": 77.856
+   "inizio": 73.349,
+   "fine": 76.014
   },
   {
    "testo": "But here's the thing: America wasn't *empty*.",
    "voce": "am_michael",
    "scena": 5,
-   "inizio": 78.426,
-   "fine": 80.862
+   "inizio": 76.584,
+   "fine": 79.019
   },
   {
    "testo": "Indigenous peoples had lived there for *thousands of years*.",
    "voce": "am_michael",
    "scena": 5,
-   "inizio": 80.952,
-   "fine": 83.883
+   "inizio": 79.109,
+   "fine": 82.04
   },
   {
    "testo": "SPICCHIO: So he didn't really *discover* it?",
    "voce": "af_nicole",
    "scena": 5,
-   "inizio": 84.063,
-   "fine": 85.666
+   "inizio": 82.22,
+   "fine": 83.824
   },
   {
    "testo": "Not for the people already living there.",
    "voce": "am_michael",
    "scena": 5,
-   "inizio": 85.786,
-   "fine": 87.666
+   "inizio": 83.944,
+   "fine": 85.823
   },
   {
    "testo": "His voyage opened the way for European *colonization*,",
    "voce": "am_michael",
    "scena": 5,
-   "inizio": 87.756,
-   "fine": 90.801
+   "inizio": 85.913,
+   "fine": 88.959
   },
   {
    "testo": "*conquest* and enormous *suffering*.",
    "voce": "am_michael",
    "scena": 5,
-   "inizio": 90.831,
-   "fine": 92.422
+   "inizio": 88.989,
+   "fine": 90.579
   },
   {
    "testo": "SPICCHIO: So… are we *lost*?",
    "voce": "af_nicole",
    "scena": 6,
-   "inizio": 93.022,
-   "fine": 94.11
+   "inizio": 91.179,
+   "fine": 92.267
   },
   {
    "testo": "Capisci?",
    "voce": "am_michael",
    "scena": 6,
-   "inizio": 94.29,
-   "fine": 95.042
+   "inizio": 92.447,
+   "fine": 93.199
   },
   {
    "testo": "*History.*",
    "voce": "am_michael",
    "scena": 6,
-   "inizio": 95.132,
-   "fine": 95.739
+   "inizio": 93.289,
+   "fine": 93.897
   }
  ]
 }

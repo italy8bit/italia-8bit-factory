@@ -110,3 +110,8 @@ La data è quella dei fogli orari.
 - PROVA (Giulio, 17/12): stesso trattamento dell'Asia su tutte le mappe: coste vettoriali Natural Earth 1:50m
   (`assets/geo/mondo/terre_ne50.json`) al posto del rilievo, e toppe più definite dove la camera va vicino
   (Mediterraneo occidentale 60 px/grado, Caraibi 50 px/grado), così l'inchiostro resta fine ovunque.
+- PROVA (Giulio, 17/12): scena 1 riscritta (Alex serio e spaventato sulla tavola; Spicchio "How did we end up here?";
+  Alex tranquillo "I'm just recreating history."; la camera lascia i due verso l'orizzonte, poi whip sulla mappa);
+  voce rifatta, video 95 s; "CHRISTOPHER / COLUMBUS" a schermo a tempo di voce; flotta con camera continua e
+  grandangolo (ogni nave intera quando la nomina); tempesta con la nave al centro; terra 10% più scura del mare;
+  font SANS con í á ó ú (prima "Santa María" usciva con "?"). Prova: `output/columbus/11_prova_scena1_flotta.png`.

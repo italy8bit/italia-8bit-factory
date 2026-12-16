@@ -9,7 +9,7 @@ Il video di **Santa Lucia** (Andrea) si finisce con le regole con cui è nato. I
 Eccezione del solo video **"Who is Alex Donghi?"** (Giulio, 12/12): "mamma mia", battuta su "French" e parolaccia
 ammessi (Bibbia v1.4).
 
-Eccezione del solo video **"Columbus" v2** (Giulio, 16/12): 97 s; Spicchio solo in mare (Bibbia v1.5).
+Eccezione del solo video **"Columbus" v2** (Giulio, 16/12): 97 s (95 s dopo la nuova scena 1 del 17/12); Spicchio solo in mare (Bibbia v1.5).
 
 ## Il flusso
 Giulio chiede il video alla chat Claude -> la chat scrive il **prompt video** (modello: Bibbia, sezione 18) ->
