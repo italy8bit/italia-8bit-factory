@@ -1,0 +1,13 @@
+ARCHIVIO: "TOP 10 AUTO 2026" (60 s, 9:16, inglese, Alex solo nel cerchio parlante, loop perfetto)
+VIDEO TERMINATO. Approvato da Giulio il 17/12/2026 (eccezione Bibbia v1.7, punti 1-10).
+- top10_auto_2026_final.mp4: video finale (copia leggera, H.264 CRF 28, stesso audio; QA CONSEGNABILE)
+- top10_auto_2026_thumbnail.png: copertina 9:16 (scena 1 IMPACT coi titoli, sagoma blu "bloccata" con "?")
+- top10_auto_2026_caption.txt: pacchetto pubblicazione (titolo, caption, descrizione, hashtag, piattaforme)
+- top10_auto_2026_qa.txt (QA dell'originale), contatto (un fotogramma ogni 0,5 s), storyboard
+Rigenerare l'originale (circa 10 minuti):
+  python3 -m tools.proof_top10_auto tutto       (fotogrammi + MP4 + QA)
+  python3 -m tools.thumb_top10_auto             (thumbnail)
+  (voce già pronta in audio/voice/top10_auto/; per rifarla: pip install kokoro-onnx soundfile, modelli
+   kokoro-v1.0.onnx e voices-v1.0.bin in /home/user/voci, poi python3 -m tools.voce_top10_auto)
+Codice: tools/auto_modelli.py, tools/auto_sprite.py, tools/storyboard_top10_auto.py, tools/proof_top10_auto.py,
+tools/voce_top10_auto.py, tools/thumb_top10_auto.py. Copione: docs/scripts/top10_auto_2026.md.
