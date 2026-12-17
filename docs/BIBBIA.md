@@ -1,6 +1,6 @@
 # 8BIT ITALY: MASTER PROMPT / PROJECT BIBLE
 
-**Versione 1.6, 16 dicembre 2026 (1.2 chiusa il 10/12, più le eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e Cerchio parlante del 16/12, approvate da Giulio; sezioni 1-5.2 ripristinate il 17/12).** Base: bozza di Giulio (dicembre 2026) e sue
+**Versione 1.7, 17 dicembre 2026 (1.2 chiusa il 10/12, più le eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e Cerchio parlante del 16/12, "Top 10 auto 2026" del 17/12, approvate da Giulio; sezioni 1-5.2 ripristinate il 17/12).** Base: bozza di Giulio (dicembre 2026) e sue
 decisioni del 10/12/2026. Le modifiche future si fanno solo con il suo ok e aggiornano il numero di versione.
 
 Questo documento è la specifica operativa centrale del progetto 8BIT ITALY. La chat Claude e Claude Code lo trattano
@@ -24,6 +24,7 @@ Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio
 | 1.0 | dicembre 2026 | Bozza di Giulio. |
 | 1.1 | 10/12/2026 (mattina) | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
 | 1.2 | 10/12/2026 | Bibbia chiusa. Alex 2.5D approvato (2.12) con la regola della profondità: ciò che nel mondo 3D è più vicino alla camera passa davanti ad Alex, mai sul muso. Palette V3 fissa per tutto il video. Registro degli approvati confermato. Aggiunti il flusso chat -> prompt video -> Code e il modello del prompt video (sezione 18). |
+| 1.7 | 17/12/2026 | Eccezioni del solo video "Top 10 auto 2026": auto come sprite 2D in vista 3/4 frontale su blocchi 3D che salgono; design delle auto vicino al vero (senza marchi né scritte di modello); targa italiana "8BITITALY" su tutte le auto; Alex solo nel cerchio parlante; numero e nome come grafica agganciata al blocco. |
 | 1.6 | 16/12/2026 | **Cerchio parlante** diventa regola di tutti i video (5.4.1): quando chi parla non si vede, cerchio col personaggio e fumetto, al posto dei sottotitoli, dentro il riquadro centrale staccato dai bordi, mai sopra Alex; se va in alto, il titoletto si toglie. |
 | 1.5 | 16/12/2026 | Eccezioni del solo video "Columbus" v2: 97 s, Spicchio solo in mare, cerchio del personaggio con fumetto al posto dei sottotitoli quando chi parla non si vede. |
 | 1.4 | 12/12/2026 | Eccezioni del solo video "Who is Alex Donghi?" (sotto, dopo Santa Lucia): "mamma mia" ammesso, battuta su "French" ammessa, parolaccia intera in audio e con asterischi veri nelle scritte. |
@@ -62,6 +63,18 @@ Solo per questo video (storyboard: `docs/scripts/columbus_v2_storyboard.md`), in
 2. Spicchio (la fetta di pizza del video della pizza, `characters/spicchio.py`) è in scena solo in mare (apertura e
    chiusura), sempre dietro Alex, più piccolo, mai sul suo muso.
 3. Il cerchio parlante è nato qui; dalla v1.6 è regola di tutti i video (5.4.1).
+
+### Eccezione: video "Top 10 auto 2026" (approvata da Giulio il 17/12/2026)
+Solo per questo video (copione: `docs/scripts/top10_auto_2026.md`), in deroga a 2.14, 3.2, 3.8 e 13.2:
+1. Le auto sono **sprite 2D** disegnati in codice, in vista **3/4 frontale** con finta profondità, sopra
+   parallelepipedi 3D che salgono dal pavimento con altezza proporzionale alle vendite; la camera segue la salita.
+2. Il design delle auto è **il più vicino possibile al vero**, riconoscibile, ma **senza loghi, marchi o scritte di
+   modello**. Il brand si cita solo a voce e nella grafica (livello separato).
+3. Tutte le auto hanno la **targa italiana** (bande laterali blu, centro bianco) con scritto **8BITITALY**: è l'unica
+   scritta ammessa sulle auto. La targa può essere un po' più grande del vero, per leggerla.
+4. **Alex compare solo nel cerchio parlante** (5.4.1), con "Capisci?" e occhiolino nel cerchio.
+5. Numero di vendite e nome dell'auto sono grafica agganciata al blocco (come le etichette, 5.4), non scritti sul blocco.
+6. Dati UNRAE gennaio-novembre 2026, presentati come "2026" (scelta di Giulio).
 
 ### Glossario
 | Termine | Significato |
