@@ -178,3 +178,8 @@ La data è quella dei fogli orari.
   (F timbro Giulio enfasi 0,5, G timbro Giulio enfasi 0,9, H timbro am_michael enfasi 0,8, Spicchio timbro if_sara 0,8).
   Chatterbox gira in un ambiente a parte (`/home/user/venv_tts`, torch CPU, non nel motore). File:
   `tools/voce_chatterbox.py`, `tools/voce_la_freccia.py provini2`, `output/la_freccia/provini_voce_v2.mp4`.
+- APPROVATO (Giulio, 17/12): voci Kokoro mescolate: **Alex B** = 60% im_nicola + 40% am_michael, **Spicchio 2** =
+  60% if_sara + 40% af_nicole. "Optional" si dice all'italiana: "òpscional" /ˈɔpʃonal/ (sottotitolo resta "optional").
+  File: `tools/voce_la_freccia.py` (`VOCE_ALEX`, `VOCE_SPICCHIO`, `PRONUNCIA`).
+- PROVA (17/12): copione intero B2 a velocità 1,20/1,22 = 89,9 s (nessuno spazio per pause e azioni) e a 1,30 = 83,7 s
+  (circa 6 s di margine). File: `output/la_freccia/dialogo_B2.mp4`, `output/la_freccia/dialogo_B2_veloce.mp4`.

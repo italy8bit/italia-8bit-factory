@@ -86,9 +86,18 @@ def pulisci(s, soglia=0.01):
     return s if not len(idx) else s[max(0, idx[0] - int(0.01 * SR)):idx[-1] + int(0.03 * SR)]
 
 
+# come si dice (il sottotitolo resta scritto giusto). "optional" all'italiana, /ˈɔpʃonal/ (Giulio, 17/12)
+PRONUNCIA = {"optional": "òpscional"}
+# voci scelte da Giulio il 17/12: Alex B, Spicchio 2
+VOCE_ALEX, VOCE_SPICCHIO = "B", "2"
+
+
 def dici(testo, voce):
     _, mix, vel = voce
-    s, _ = kokoro().create(testo, voice=stile(mix), speed=vel, lang="it")
+    detto = testo
+    for k, v in PRONUNCIA.items():
+        detto = detto.replace(k, v)
+    s, _ = kokoro().create(detto, voice=stile(mix), speed=vel, lang="it")
     s = pulisci(np.asarray(s, np.float32))
     return s * (0.8 if testo == "Capisci?" else 1.0)   # "Capisci?" a voce bassa (Bibbia 2.1)
 
@@ -149,7 +158,7 @@ def provini():
     return mp4(seg, "provini_voce")
 
 
-def dialogo(a="A", s="1", pausa=0.3, pausa_scena=0.7):
+def dialogo(a=VOCE_ALEX, s=VOCE_SPICCHIO, pausa=0.3, pausa_scena=0.7):
     seg, scena, tot = [], 1, 0.0
     for sc, chi, t in COPIONE:
         voce = ALEX[a] if chi == "A" else SPICCHIO[s]
