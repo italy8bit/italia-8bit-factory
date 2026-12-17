@@ -142,3 +142,6 @@ La data è quella dei fogli orari.
   dettagli di ognuna (griglie, fari, plastiche, tetto nero, binari, cerchi), colori a caso con seme fisso, targa
   8BITITALY, posizione e nome in ARCADE sopra; Ë aggiunta ai font SANS e ARCADE. File: `tools/auto_modelli.py`,
   `tools/auto_sprite.py`, `output/top10_auto/02_dieci_auto.png`.
+- APPROVATO (Giulio, 17/12): le 10 auto (anche l'Aygo X al posto della vecchia Aygo della foto), colori a caso col
+  seme 2026, targa 8BITITALY, nome sopra l'auto su due righe centrate (MARCA / MODELLO, ARCADE).
+  File: `tools/auto_modelli.py`, `tools/auto_sprite.py` (`etichetta`), `output/top10_auto/02_dieci_auto.png`.

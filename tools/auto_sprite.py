@@ -512,12 +512,23 @@ def colori_casuali(seme=2026):
             return {k: c[i] for i, (_, k, _, _) in enumerate(CLASSIFICA)}
 
 
+def etichetta(a, gap=2):
+    """Nome sopra l'auto (livello grafico): MARCA sopra, MODELLO sotto, centrati, font ARCADE (Giulio, 17/12)."""
+    from engine.gfx import arcade_font as AF
+    marca, modello = AF.render(a["marca"], "cream"), AF.render(a["modello"], "cream")
+    W = max(marca.width, modello.width)
+    im = Image.new("RGBA", (W, marca.height + gap + modello.height), (0, 0, 0, 0))
+    im.paste(marca, ((W - marca.width) // 2, 0), marca)
+    im.paste(modello, ((W - modello.width) // 2, marca.height + gap), modello)
+    return im
+
+
 def foglio(path=None):
-    """Foglio unico: le 10 auto (nativo x2) con posizione e nome sopra (font ARCADE, non copre l'auto)."""
+    """Foglio unico: le 10 auto (nativo x2) con marca e modello sopra (font ARCADE, centrati, non coprono l'auto)."""
     from engine.gfx import arcade_font as AF
     os.makedirs(OUT, exist_ok=True)
     col = colori_casuali()
-    CW, CH, K = 300, 210, 2
+    CW, CH, K = 300, 220, 2
     sheet = Image.new("RGB", (CW * 2 * K, CH * 5 * K + 60), (24, 30, 46))
     for i, (pos, key, a, _) in enumerate(sorted(CLASSIFICA, key=lambda t: -t[0])):
         cx, cy = (i % 2) * CW, (i // 2) * CH
@@ -533,18 +544,11 @@ def foglio(path=None):
         x0 = (CW - spr.shape[1]) // 2
         y0 = CH - 20 - spr.shape[0] + (spr.shape[0] - foot[1]) - 6
         cell.paste(sp, (x0, y0), sp)
-        num = AF.render(str(pos), "gold")
-        nome = AF.render(a["nome"], "cream")
-        wtot = num.width + 6 + nome.width
-        ty = max(4, y0 - nome.height - 4)
-        if wtot > CW - 8:   # nome lungo: scala 1, va su due righe? qui resta su una riga, il numero a sinistra
-            pass
-        lx = max(4, (CW - wtot) // 2)
-        cell.paste(num, (lx, ty), num)
-        cell.paste(nome, (lx + num.width + 6, ty), nome)
+        et = etichetta(a)
+        cell.paste(et, ((CW - et.width) // 2, max(2, y0 - et.height - 2)), et)
         sheet.paste(cell.resize((CW * K, CH * K), Image.NEAREST), (cx * K, cy * K))
     from engine.gfx import font as F
-    m = F.render_mask("TOP 10 AUTO 2026 - SPRITE 3/4 - PROVA - COLORI A CASO (SEME 2026)", "sans", 2)[0]
+    m = F.render_mask("TOP 10 AUTO 2026 - SPRITE 3/4 - APPROVATE 17/12 - COLORI A CASO (SEME 2026)", "sans", 2)[0]
     sheet.paste(Image.new("RGB", (m.shape[1], m.shape[0]), (236, 244, 248)), (20, CH * 5 * K + 20),
                 Image.fromarray((m * 255).astype(np.uint8)))
     p = path or os.path.join(OUT, "02_dieci_auto.png")

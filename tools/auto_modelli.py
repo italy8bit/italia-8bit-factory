@@ -52,7 +52,8 @@ def auto(nome, L, W, H, naso, cofano, xa, xb, xc, coda, ruote, r, **kw):
     binari (None/'nero'/'argento'), specchio ('tinta'/'nero'), cerchio (stile), raggi, targa_y, lunotto."""
     corpo_kw = {k: kw.pop(k) for k in ("zb", "cint_f", "cint_r", "tumble", "muso") if k in kw}
     S = corpo(L, W, H, naso, cofano, xa, xb, xc, coda, **corpo_kw)
-    a = dict(nome=nome, L=L, W=W, H=H, sezioni=S, parabrezza=(xa, xb), lunotto=(xc, L), ruote=[(x, r) for x in ruote],
+    marca, modello = nome.split(" ", 1)
+    a = dict(nome=nome, marca=marca, modello=modello, L=L, W=W, H=H, sezioni=S, parabrezza=(xa, xb), lunotto=(xc, L), ruote=[(x, r) for x in ruote],
              carreggiata=W - 0.10, xa=xa, xb=xb, xc=xc, cofano=cofano, naso=naso, coda=coda,
              tetto="tinta", montanti="tinta", binari=None, specchio="tinta", cerchio="lega", raggi=5,
              targa_y=0.0, targa_z=None)

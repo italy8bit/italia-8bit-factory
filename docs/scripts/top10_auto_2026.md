@@ -14,6 +14,12 @@ Base: prompt della chat del 17/12 + decisioni di Giulio del 17/12 (sotto). Stato
   a voce e nella grafica.
 - Dati di Giulio così come sono; **non** si dice che sono gennaio-novembre.
 
+## Decisioni di Giulio (17/12, pomeriggio)
+- Auto approvate (`output/top10_auto/02_dieci_auto.png`), Alex solo nel cerchio parlante.
+- **Hook:** 5 auto che si scambiano di continuo al centro della scena, dietro un **bagliore di luce pop e pixelato
+  che ruota**. Titolo in alto "TOP 10" + "BEST SELLING CARS"; titolo in basso "OF 2026 IN ITALY".
+- **Nome sopra ogni auto:** due righe centrate, MARCA sopra e MODELLO sotto (es. FIAT / GRANDE PANDA).
+
 ## Dati (cumulato UNRAE gennaio-novembre 2026; altezze in proporzione, base 0)
 | Pos | Modello | Immatricolazioni | Altezza (Yaris = 1) | Fonti |
 |---|---|---|---|---|
