@@ -24,7 +24,7 @@ Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio
 | 1.0 | dicembre 2026 | Bozza di Giulio. |
 | 1.1 | 10/12/2026 (mattina) | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
 | 1.2 | 10/12/2026 | Bibbia chiusa. Alex 2.5D approvato (2.12) con la regola della profondità: ciò che nel mondo 3D è più vicino alla camera passa davanti ad Alex, mai sul muso. Palette V3 fissa per tutto il video. Registro degli approvati confermato. Aggiunti il flusso chat -> prompt video -> Code e il modello del prompt video (sezione 18). |
-| 1.7 | 17/12/2026 | Eccezioni del solo video "Top 10 auto 2026": auto come sprite 2D in vista 3/4 frontale su blocchi 3D che salgono; design delle auto vicino al vero (senza marchi né scritte di modello); targa italiana "8BITITALY" su tutte le auto; Alex solo nel cerchio parlante; numero e nome come grafica agganciata al blocco. |
+| 1.7 | 17/12/2026 | Eccezioni del solo video "Top 10 auto 2026": auto come sprite 2D in vista 3/4 frontale su blocchi 3D che salgono; design delle auto vicino al vero (senza marchi né scritte di modello); targa italiana "8BITITALY" su tutte le auto; Alex solo nel cerchio parlante; numero e nome come grafica agganciata al blocco. Poi (sera): IMPACT in apertura e chiusura con l'auto come soggetto, notte, blocchi a base quadrata tricolore. |
 | 1.6 | 16/12/2026 | **Cerchio parlante** diventa regola di tutti i video (5.4.1): quando chi parla non si vede, cerchio col personaggio e fumetto, al posto dei sottotitoli, dentro il riquadro centrale staccato dai bordi, mai sopra Alex; se va in alto, il titoletto si toglie. |
 | 1.5 | 16/12/2026 | Eccezioni del solo video "Columbus" v2: 97 s, Spicchio solo in mare, cerchio del personaggio con fumetto al posto dei sottotitoli quando chi parla non si vede. |
 | 1.4 | 12/12/2026 | Eccezioni del solo video "Who is Alex Donghi?" (sotto, dopo Santa Lucia): "mamma mia" ammesso, battuta su "French" ammessa, parolaccia intera in audio e con asterischi veri nelle scritte. |
@@ -75,6 +75,13 @@ Solo per questo video (copione: `docs/scripts/top10_auto_2026.md`), in deroga a 
 4. **Alex compare solo nel cerchio parlante** (5.4.1), con "Capisci?" e occhiolino nel cerchio.
 5. Numero di vendite e nome dell'auto sono grafica agganciata al blocco (come le etichette, 5.4), non scritti sul blocco.
 6. Dati UNRAE gennaio-novembre 2026, presentati come "2026" (scelta di Giulio).
+7. **IMPACT MODE due volte, in apertura e in chiusura** (Giulio, 17/12 sera), in deroga a 8.1: scena 1 (hook) e
+   scena finale. Il soggetto è l'auto (coi suoi colori e il contorno avorio) al posto di Alex; scritta gigante ARCADE
+   dietro l'auto ("TOP 10", "WHO BEATS THE PANDA IN 2027?"); fondo verde IMPACT col bagliore che gira. Primo e
+   ultimo fotogramma sono entrambi IMPACT, così il loop si chiude da verde a verde.
+8. Fuori dall'IMPACT: **cielo di notte**, paese in silhouette scura dietro, pavimento semplice e scuro.
+9. I blocchi hanno **base quadrata** (cubi, non parallelepipedi lunghi) e sono **tricolore** a rotazione:
+   n.10 verde, n.9 bianco, n.8 rosso, n.7 verde e così via (n.1 Panda verde).
 
 ### Glossario
 | Termine | Significato |

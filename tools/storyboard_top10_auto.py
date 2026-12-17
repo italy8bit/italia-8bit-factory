@@ -1,7 +1,7 @@
 """STORYBOARD "Top 10 auto 2026" (PROVA, 17/12/2026): fotogrammi chiave a 360x640 nativi, disegnati in 2D come
 anteprima del mondo 3D (blocchi che salgono, camera che li segue). Copione: docs/scripts/top10_auto_2026.md.
 
-Livelli: fondo (cielo giorno, tetti lontani, pavimento) -> blocchi e auto (tools/auto_sprite.py) -> grafica separata
+Livelli: fondo (cielo di notte, paese in silhouette, pavimento scuro; scena 1 e chiusura in IMPACT verde) -> blocchi e auto (tools/auto_sprite.py) -> grafica separata
 (nome MARCA/MODELLO, numero delle vendite, titoli ARCADE, cerchio parlante di Alex con fumetto, sottotitoli, firma).
 
     python3 -m tools.storyboard_top10_auto        -> output/top10_auto/03_storyboard.png
@@ -38,10 +38,14 @@ ORIZZ = 236                       # orizzonte (camera quasi orizzontale: resta f
 _cache = {}
 
 
+TRICOLORE = ["verde", "bianco", "rosso"]   # n.10 verde, n.9 bianco, n.8 rosso, n.7 verde... (Giulio 17/12)
+COL_BLOCCO = {k: TRICOLORE[i % 3] for i, k in enumerate(ORDINE)}
+
+
 def spr(key, s=S, blocco=0.0):
     k = (key, s, round(blocco, 2))
     if k not in _cache:
-        _cache[k] = AS.sprite(key, COL[key], s=s, blocco=blocco)
+        _cache[k] = AS.sprite(key, COL[key], s=s, blocco=blocco, blocco_col=COL_BLOCCO[key])
     return _cache[k]
 
 
@@ -56,38 +60,53 @@ def incolla(fr, im, x, y):
 
 
 # ----------------------------------------------------------------------------------------------- fondo
+# Notte (Giulio 17/12): cielo notturno, paese in silhouette scura dietro, pavimento semplice e scuro.
+NOTTE_ALTO, NOTTE_ORIZZ = np.array([8, 10, 30]), np.array([34, 40, 78])
+SILHOUETTE = (16, 17, 30)
+PAVIMENTO = (24, 25, 36)
+
+
 def cielo(fr):
     for y in range(H):
-        t = min(1.0, y / ORIZZ)
-        fr[y] = (np.array([40, 104, 196]) * (1 - t) + np.array([150, 206, 240]) * t).astype(np.uint8)
+        t = min(1.0, y / ORIZZ) ** 1.5
+        fr[y] = (NOTTE_ALTO * (1 - t) + NOTTE_ORIZZ * t).astype(np.uint8)
+    rnd = random.Random(11)
+    for _ in range(70):                                             # stelle fisse, piccole
+        x, y = rnd.randrange(W), rnd.randrange(int(ORIZZ * 0.85))
+        fr[y, x] = (200, 206, 230) if rnd.random() < 0.7 else (250, 240, 190)
+    cx, cy = 290, 70                                                # luna piccola, a pixel
+    yy, xx = np.mgrid[:H, :W]
+    fr[(np.hypot(xx - cx, yy - cy) < 9) & ~(np.hypot(xx - cx - 4, yy - cy + 2) < 8)] = (244, 236, 200)
 
 
-def tetti(fr, sale=0.0):
-    """Tetti italiani lontani (ocra, terracotta, un campanile): più la camera sale, più scendono sotto l'orizzonte."""
-    rnd = random.Random(7)
-    base = ORIZZ + 8 + int(sale * 1.2)
+def paese(fr, base, scuro=SILHOUETTE, rnd_seed=7):
+    """Silhouette del paesello: case con tetto a falde, un campanile e una cupola, tutto in un colore."""
+    rnd = random.Random(rnd_seed)
     x = -10
     while x < W + 10:
         w = rnd.randint(14, 30)
-        h = rnd.randint(10, 22)
-        muro = rnd.choice([(232, 196, 136), (222, 172, 112), (240, 214, 170), (212, 150, 100)])
-        fr[max(0, base - h):base, max(0, x):min(W, x + w)] = muro
-        for i in range(w // 2 + 2):   # tetto a due falde, terracotta
+        h = rnd.randint(10, 24)
+        fr[max(0, base - h):base, max(0, x):min(W, x + w)] = scuro
+        for i in range(w // 2 + 2):
             y = base - h - (w // 2 + 1 - i) // 2
             for xx in (x + i, x + w - 1 - i):
                 if 0 <= xx < W and 0 <= y < H:
-                    fr[max(0, y):base - h, xx] = (176, 72, 44)
-        for k in range(2):
-            fx = x + 3 + k * (w // 2)
-            if 0 <= fx < W - 2:
-                fr[base - h + 4:base - h + 7, fx:fx + 2] = (90, 60, 50)
-        if rnd.random() < 0.12:   # campanile
-            fr[max(0, base - h - 26):base - h, max(0, x + 2):min(W, x + 8)] = (226, 182, 120)
-            fr[max(0, base - h - 30):base - h - 26, max(0, x + 1):min(W, x + 9)] = (176, 72, 44)
+                    fr[max(0, y):max(0, base - h), xx] = scuro
+        if rnd.random() < 0.10:   # campanile
+            fr[max(0, base - h - 30):base - h, max(0, x + 2):min(W, x + 8)] = scuro
+            fr[max(0, base - h - 34):base - h - 30, max(0, x + 3):min(W, x + 7)] = scuro
         x += w + rnd.randint(0, 4)
-    fr[base:, :] = (204, 206, 214)                                 # pavimento chiaro
-    yy = np.arange(base, H)[:, None]
-    fr[base:, :][((yy - base) % 24 == 0).repeat(W, 1)] = (186, 190, 200)   # giunti del pavimento
+    cx = 96                                                          # cupola
+    yy, xx = np.mgrid[:H, :W]
+    fr[(np.hypot((xx - cx) * 1.0, (yy - (base - 34)) * 1.25) < 20) & (yy < base)] = scuro
+    fr[max(0, base - 64):base - 52, cx - 1:cx + 2] = scuro
+
+
+def tetti(fr, sale=0.0):
+    """Paese lontano in silhouette: più la camera sale, più scende sotto l'orizzonte; sotto, pavimento scuro."""
+    base = ORIZZ + 8 + int(sale * 1.2)
+    paese(fr, base)
+    fr[base:, :] = PAVIMENTO
 
 
 def fondo(fr, sale=0.0):
@@ -95,20 +114,71 @@ def fondo(fr, sale=0.0):
     tetti(fr, sale)
 
 
-def bagliore(fr, ang):
-    """Bagliore pop pixelato che ruota (hook): raggi gialli e arancio alternati, centro chiaro, bordo puntinato."""
+# ----------------------------------------------------------------------------------------------- IMPACT
+# Stile IMPACT (Bibbia 8) per la scena 1 e la chiusura (Giulio 17/12): fondo verde monocromo, soggetto coi suoi
+# colori e contorno avorio spesso, scritta gigante ARCADE dietro il soggetto.
+VERDI = np.array([[0x1E, 0x3E, 0x06], [0x42, 0x73, 0x08], [0x7E, 0x9B, 0x17], [0xB2, 0xC9, 0x46],
+                  [0xF9, 0xFA, 0xCD]], np.uint8)
+AVORIO = (0xFB, 0xF6, 0xE2)
+
+
+def fondo_impact(fr, ang):
+    """Bagliore pop pixelato che ruota, nei verdi IMPACT, con il paese in silhouette verde scuro in basso."""
     cx, cy = 180, 330
     yy, xx = np.mgrid[:H, :W]
     a = (np.degrees(np.arctan2(yy - cy, xx - cx)) - ang) % 360
     raggio = np.hypot(xx - cx, yy - cy)
     settore = (a // 22.5).astype(int) % 2
     by = AS.BAYER[yy % 4, xx % 4]
-    giallo, arancio, crema = np.array([252, 206, 64]), np.array([240, 128, 44]), np.array([255, 246, 210])
-    img = np.where(settore[..., None] == 0, giallo, arancio)
-    t = np.clip(raggio / 150.0, 0, 1)
-    centro = (1 - t) ** 2 + (by - 0.5) * 0.25 > 0.35
-    img[centro] = crema
+    img = np.where(settore[..., None] == 0, VERDI[2], VERDI[1])
+    t = np.clip(raggio / 170.0, 0, 1)
+    img[(1 - t) ** 2 + (by - 0.5) * 0.25 > 0.42] = VERDI[3]
+    img[(1 - t) ** 2 + (by - 0.5) * 0.25 > 0.62] = VERDI[4]
     fr[:] = img.astype(np.uint8)
+    paese(fr, 520, tuple(int(c) for c in VERDI[0]))
+    fr[520:] = VERDI[0]
+
+
+def _sposta(m, dy, dx):
+    o = np.zeros_like(m)
+    h, w = m.shape
+    o[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)] = m[max(0, -dy):h - max(0, dy), max(0, -dx):w - max(0, dx)]
+    return o
+
+
+def parola_impact(fr, testo, y0, scala):
+    """Scritta gigante IMPACT: faccia crema/giallo pallido, estrusione e bordo verde scuro (Bibbia 8.4)."""
+    m = AF.text_mask(testo)
+    scala = max(1, min(scala, 324 // m.shape[1]))                  # sempre dentro lo schermo, con margine
+    m = np.repeat(np.repeat(m, scala, 0), scala, 1)
+    h, w = m.shape
+    full = np.zeros((H, W), bool)
+    x0 = (W - w) // 2
+    full[y0:y0 + h, max(0, x0):max(0, x0) + min(w, W)] = m[:, max(0, -x0):max(0, -x0) + min(w, W)]
+    ext = np.zeros_like(full)
+    for k in range(1, scala + 2):
+        ext |= _sposta(full, k, k // 2 + 1)
+    ext &= ~full
+    rim = AF._dilate(full | ext, 2) & ~(full | ext)
+    fr[rim] = VERDI[0]
+    fr[ext] = VERDI[1]
+    yy = (np.arange(H)[:, None] - y0) / h
+    b = AS.BAYER[np.arange(H)[:, None] % 4, np.arange(W)[None, :] % 4]
+    basso = (yy > 0.45) & ((yy - 0.45) / 0.55 * 1.4 > b)
+    col = np.where(basso[..., None], np.array([0xEE, 0xE8, 0x8C]), VERDI[4])
+    fr[full] = col[full]
+    fr[full & ~_sposta(full, 1, 0)] = (255, 255, 240)
+    return y0 + h
+
+
+def contorno(im, r=3):
+    """Contorno avorio continuo di r pixel attorno alla sagoma (Bibbia 8.3), senza toccare i colori."""
+    a = im[..., 3] > 0
+    a = np.pad(a, r)
+    out = np.zeros((*a.shape, 4), np.uint8)
+    out[AF._dilate(a, r)] = (*AVORIO, 255)
+    out[r:-r, r:-r][im[..., 3] > 0] = im[im[..., 3] > 0]
+    return out
 
 
 # ----------------------------------------------------------------------------------------------- grafica
@@ -208,11 +278,19 @@ def scena_auto(key, prog=1.0, testo=None, mostra_num=True, prev=True, flash=Fals
 
 
 def scena_hook(key, ang, voce, titoli=True, i=0):
+    """Scena 1 in IMPACT: bagliore verde che gira, TOP 10 gigante dietro l'auto, l'auto col contorno avorio."""
     fr = np.zeros((H, W, 3), np.uint8)
-    bagliore(fr, ang)
+    fondo_impact(fr, ang)
+    if titoli:
+        im = np.asarray(AF.render("BEST SELLING CARS", "cream"))
+        incolla(fr, im, (W - im.shape[1]) // 2, 104)
+        parola_impact(fr, "TOP 10", 150, 7)
     im, foot = spr(key, 60.0, 0.0)
-    incolla(fr, im, 180 - im.shape[1] // 2, 390 - im.shape[0])
-    titolo(fr, titoli, titoli)
+    im = contorno(im)
+    incolla(fr, im, 180 - im.shape[1] // 2, 392 - im.shape[0])
+    if titoli:
+        im = np.asarray(AF.render("OF 2026 IN ITALY", "cream"))
+        incolla(fr, im, (W - im.shape[1]) // 2, 470)
     if voce:
         sottotitolo(fr, voce)
     firma(fr)
@@ -257,17 +335,28 @@ def scena_panda_larga(i=0):
     return fr
 
 
-def scena_finale(i=0):
-    fr = scena_auto("panda", mostra_num=False, prev=False, nome=False)
-    domanda(fr, [("WHO BEATS", "cream"), ("THE PANDA", "gold"), ("IN 2027?", "cream")])
-    cerchio(fr, "Who beats it? ... *Capisci?*", i, expr="capisci")
+def scena_finale(i=0, capisci=False):
+    """Chiusura in IMPACT: WHO BEATS / THE PANDA? gigante dietro la Panda col contorno avorio; Alex nel cerchio."""
+    fr = np.zeros((H, W, 3), np.uint8)
+    fondo_impact(fr, 0)
+    y = parola_impact(fr, "WHO BEATS", 104, 5)
+    y = parola_impact(fr, "THE PANDA", y + 8, 5)
+    parola_impact(fr, "IN 2027?", y + 8, 5)
+    im, foot = spr("panda", 60.0, 0.0)
+    im = contorno(im)
+    incolla(fr, im, 200 - im.shape[1] // 2, 360 - im.shape[0])
+    if capisci:
+        cerchio(fr, "*Capisci?*", i, expr="capisci", posto=("basso", "sinistra"))
+    else:
+        cerchio(fr, "Who beats the Panda in 2027?", i, posto=("basso", "sinistra"))
+    firma(fr)
     return fr
 
 
 # ----------------------------------------------------------------------------------------------- quadri
 VOCE_HOOK = "The 10 best-selling cars of 2026 in Italy... the first one will shock you!"
 QUADRI = [
-    (0.0, "HOOK: bagliore che gira, le 10 auto si scambiano", lambda: scena_hook("yaris", 0, VOCE_HOOK)),
+    (0.0, "HOOK IMPACT: bagliore che gira, le 10 auto si scambiano", lambda: scena_hook("yaris", 0, VOCE_HOOK)),
     (2.5, "HOOK: un'auto ogni battito (0,5 s)", lambda: scena_hook("c3", 50, VOCE_HOOK)),
     (5.5, "HOOK: l'ultima, i titoli escono", lambda: scena_hook("grande_panda", 110, None, titoli=False)),
     (6.6, "10 YARIS: il blocco sale, l'auto compare", lambda: scena_auto("yaris", 0.6, "Ten: *Toyota Yaris*.",
@@ -285,7 +374,8 @@ QUADRI = [
                                                                        "American badge, built in Poland, loved in *Italy*.")),
     (46.0, "1 PANDA: il blocco non si ferma, la camera sale", scena_panda_sale),
     (50.0, "1 PANDA: pull-back, 2.3X", scena_panda_larga),
-    (55.0, "CHIUSURA: domanda, Capisci? e occhiolino", scena_finale),
+    (55.0, "CHIUSURA IMPACT: la domanda", scena_finale),
+    (58.0, "CHIUSURA IMPACT: Capisci? e occhiolino", lambda: scena_finale(capisci=True)),
     (59.9, "LOOP: si torna all'hook (= primo fotogramma)", lambda: scena_hook("yaris", 0, VOCE_HOOK)),
 ]
 

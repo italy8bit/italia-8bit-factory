@@ -203,9 +203,18 @@ def targa_img(testo="8BIT ITALY", con_gruppi=False):
 
 
 # ----------------------------------------------------------------------------------------------- render
-def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True, blocco=0.0):
+BLOCCHI = {   # rampe scuro -> chiaro dei blocchi
+    "cartone": _ramp("#6e4e26", "#a07a44", "#c8a064", "#e2c088", "#f4dcac"),
+    "verde": _ramp("#003a1c", "#00602e", "#008c42", "#20aa58", "#58c47e"),
+    "bianco": _ramp("#8a8c94", "#b4b6bc", "#d6d8dc", "#eeeff0", "#fbfbf8"),
+    "rosso": _ramp("#5a0c14", "#8c1822", "#c42a36", "#de4a50", "#f07c78"),
+}
+
+
+def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True, blocco=0.0, blocco_col="cartone"):
     """Disegna l'auto. Ritorna (rgba, (x, y) del punto a terra sotto il centro dell'auto).
-    blocco > 0: disegna sotto l'auto anche un parallelepipedo di prova alto `blocco` metri (stessa camera)."""
+    blocco > 0: disegna sotto l'auto anche un blocco a base quadrata alto `blocco` metri (stessa camera),
+    colore `blocco_col`: cartone, verde, bianco, rosso (tricolore, Giulio 17/12)."""
     auto, decal = AUTO[nome]
     cam = Camera(s, yaw, elev)
     L = auto["L"]
@@ -238,7 +247,7 @@ def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True
 
     W0 = int(L * s * 1.25 + 60)
     oy = int(2.3 * s) + 30                      # terra dell'auto: sopra c'è l'auto, sotto l'eventuale blocco
-    H0 = oy + int(blocco * s * 1.15) + int(0.6 * s) + 30
+    H0 = oy + int(blocco * s * 1.15) + int(1.6 * s) + 30
     ox = W0 // 2
     mat_buf = np.full((H0, W0), -1, np.int32)
     val_buf = np.zeros((H0, W0), np.float32)
@@ -270,7 +279,8 @@ def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True
 
     names_ids = []
     if blocco > 0:   # parallelepipedo: solo le facce verso la camera
-        bx0, bx1, bw = -0.35, L + 0.35, 1.15
+        bx0, bx1 = -0.35, L + 0.35
+        bw = (bx1 - bx0) / 2                     # base quadrata (Giulio 17/12: cubi, non rettangoli)
         c = [(bx0, -bw, 0), (bx1, -bw, 0), (bx1, bw, 0), (bx0, bw, 0)]
         b_ = [(x, y, -blocco) for x, y, _ in c]
         for f in ([c[0], c[1], c[2], c[3]], [c[0], c[3], b_[3], b_[0]], [c[3], c[2], b_[2], b_[3]],
@@ -302,7 +312,7 @@ def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True
     # colori
     rampe = dict(MAT)
     rampe["carro"] = VERNICI[colore]
-    rampe["blocco"] = _ramp("#6e4e26", "#a07a44", "#c8a064", "#e2c088", "#f4dcac")
+    rampe["blocco"] = BLOCCHI[blocco_col]
     H, W = mat_buf.shape
     rgb = np.zeros((H, W, 3), np.uint8)
     by = BAYER[np.arange(H)[:, None] % 4, np.arange(W)[None, :] % 4]

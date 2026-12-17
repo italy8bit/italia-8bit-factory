@@ -149,4 +149,7 @@ La data è quella dei fogli orari.
   ruota (fatto da Claude), niente Alex né cerchio nell'hook (il cerchio arriva dalla scena 2), numero "27,665" in oro
   + "CARS SOLD" sul blocco, fondo cielo giorno + tetti lontani + pavimento chiaro, blocchi color cartone, finale che
   torna all'hook per il loop; Yaris 27,665 (numero di Giulio).
-- IN REVISIONE (17/12): storyboard 17 quadri. File: `tools/storyboard_top10_auto.py`, `output/top10_auto/03_storyboard.png`.
+- APPROVATO (Giulio, 17/12 sera, Bibbia v1.7 punti 7-9): scena 1 e chiusura in IMPACT (auto col contorno avorio,
+  scritta gigante dietro, fondo verde col bagliore); resto di notte col paese in silhouette e pavimento scuro;
+  blocchi a base quadrata tricolore (10 verde, 9 bianco, 8 rosso...). Sostituisce cielo giorno, tetti e blocchi cartone.
+- IN REVISIONE (17/12): storyboard 18 quadri (era 17). File: `tools/storyboard_top10_auto.py`, `output/top10_auto/03_storyboard.png`.

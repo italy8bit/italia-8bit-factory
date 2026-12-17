@@ -27,6 +27,11 @@ Base: prompt della chat del 17/12 + decisioni di Giulio del 17/12 (sotto). Stato
 - Numero "27,665" + "CARS SOLD", fondo con cielo e tetti lontani, loop che torna all'hook: ok.
 - Yaris: si usa 27,665.
 
+## Decisioni di Giulio (17/12, dopo lo storyboard)
+- Scena 1 in stile IMPACT; chiusura sempre in IMPACT ("WHO BEATS / THE PANDA / IN 2027?" gigante, Alex nel cerchio).
+- Cielo notturno, paese in silhouette scura, pavimento semplice e scuro.
+- Blocchi cubici (base quadrata), tricolore: 10 verde, 9 bianco, 8 rosso, 7 verde, ... 1 Panda verde.
+
 ## Dati (cumulato UNRAE gennaio-novembre 2026; altezze in proporzione, base 0)
 | Pos | Modello | Immatricolazioni | Altezza (Yaris = 1) | Fonti |
 |---|---|---|---|---|
