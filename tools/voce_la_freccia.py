@@ -23,10 +23,10 @@ SR = 24000
 
 # voci: lettera/numero -> (descrizione, voci da mescolare {nome: peso}, velocità)
 ALEX = {"A": ("im_nicola (italiano vero)", {"im_nicola": 1.0}, 1.20),
-        "B": ("mix 60% im_nicola + 40% am_michael", {"im_nicola": 0.6, "am_michael": 0.4}, 1.20),
+        "B": ("mix 60% im_nicola + 40% am_michael", {"im_nicola": 0.6, "am_michael": 0.4}, 1.30),
         "C": ("am_michael (voce di Alex) in italiano", {"am_michael": 1.0}, 1.20)}
 SPICCHIO = {"1": ("if_sara (italiano vero)", {"if_sara": 1.0}, 1.22),
-            "2": ("mix 60% if_sara + 40% af_nicole", {"if_sara": 0.6, "af_nicole": 0.4}, 1.22),
+            "2": ("mix 60% if_sara + 40% af_nicole", {"if_sara": 0.6, "af_nicole": 0.4}, 1.30),
             "3": ("af_nicole (voce di Spicchio) in italiano", {"af_nicole": 1.0}, 1.22)}
 
 # copione intero (scena, chi, testo detto). I 3 "Capisci?" sono le aggiunte decise da Giulio il 17/12:
@@ -88,7 +88,7 @@ def pulisci(s, soglia=0.01):
 
 # come si dice (il sottotitolo resta scritto giusto). "optional" all'italiana, /ˈɔpʃonal/ (Giulio, 17/12)
 PRONUNCIA = {"optional": "òpscional"}
-# voci scelte da Giulio il 17/12: Alex B, Spicchio 2
+# voci scelte da Giulio il 17/12: Alex B, Spicchio 2, velocità 1,30 (standard dei video in italiano, Bibbia 5.6)
 VOCE_ALEX, VOCE_SPICCHIO = "B", "2"
 
 

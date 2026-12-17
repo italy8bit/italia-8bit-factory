@@ -1,6 +1,6 @@
 # CLAUDE.md: regole operative di 8BIT ITALY
 
-**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.8: v1.2 chiusa il 10/12/2026 + eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e cerchio parlante del 16/12, "Top 10 auto 2026" e "La freccia" del 17/12).** Questo file ne è il riassunto operativo.
+**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.9: v1.2 chiusa il 10/12/2026 + eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e cerchio parlante del 16/12, "Top 10 auto 2026", "La freccia" e voci italiane del 17/12).** Questo file ne è il riassunto operativo.
 Se qualcosa qui contraddice la Bibbia, vince la Bibbia: correggi questo file.
 
 ## Eccezione
@@ -93,6 +93,9 @@ Claude Code lo controlla contro la Bibbia, segnala cosa manca, poi storyboard, p
 - Testo SANS 5x7 (`engine/gfx/font.py`), parole `*chiave*` in arancio `#F4AA3C`; asterisco vero = `∗`. Titoli: font ARCADE.
 
 ## Audio
+- **Voci dei video in italiano (standard, Bibbia 5.6):** Kokoro mescolato, velocità 1,30. Alex 60% `im_nicola` +
+  40% `am_michael`; Spicchio 60% `if_sara` + 40% `af_nicole`; parole straniere all'italiana (`PRONUNCIA` in
+  `tools/voce_la_freccia.py`). In inglese: Alex `am_michael`, Spicchio `af_nicole`.
 - 120 BPM. Chiptune in codice (`engine/audio/synth.py`) oppure traccia muta (`"audio": false`).
 - **Gerarchia fissa: VOCE > MUSICA > EFFETTI** (Giulio, 11/12): mentre parla la voce, musica ~17 dB sotto, effetti ancora più sotto.
 - Livelli: **-14 LUFS ±1** integrati e **picco reale <= -1,5 dBTP**, misurati sull'MP4.

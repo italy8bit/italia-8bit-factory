@@ -1,6 +1,6 @@
 # 8BIT ITALY: MASTER PROMPT / PROJECT BIBLE
 
-**Versione 1.8, 17 dicembre 2026 (1.2 chiusa il 10/12, più le eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e Cerchio parlante del 16/12, "Top 10 auto 2026" e "La freccia" del 17/12, approvate da Giulio; sezioni 1-5.2 ripristinate il 17/12).** Base: bozza di Giulio (dicembre 2026) e sue
+**Versione 1.9, 17 dicembre 2026 (1.2 chiusa il 10/12, più le eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e Cerchio parlante del 16/12, "Top 10 auto 2026", "La freccia" e voci italiane del 17/12, approvate da Giulio; sezioni 1-5.2 ripristinate il 17/12).** Base: bozza di Giulio (dicembre 2026) e sue
 decisioni del 10/12/2026. Le modifiche future si fanno solo con il suo ok e aggiornano il numero di versione.
 
 Questo documento è la specifica operativa centrale del progetto 8BIT ITALY. La chat Claude e Claude Code lo trattano
@@ -24,6 +24,7 @@ Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio
 | 1.0 | dicembre 2026 | Bozza di Giulio. |
 | 1.1 | 10/12/2026 (mattina) | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
 | 1.2 | 10/12/2026 | Bibbia chiusa. Alex 2.5D approvato (2.12) con la regola della profondità: ciò che nel mondo 3D è più vicino alla camera passa davanti ad Alex, mai sul muso. Palette V3 fissa per tutto il video. Registro degli approvati confermato. Aggiunti il flusso chat -> prompt video -> Code e il modello del prompt video (sezione 18). |
+| 1.9 | 17/12/2026 | Voci standard dei video in italiano (5.6): Kokoro mescolato, Alex 60% im_nicola + 40% am_michael, Spicchio 60% if_sara + 40% af_nicole, velocità 1,30; parole straniere dette all'italiana. |
 | 1.8 | 17/12/2026 | Eccezioni del solo video "La freccia, questa sconosciuta": parolaccia ("cazzo", 3 volte) intera in audio e con `∗` nelle scritte; Spicchio seduto in macchina accanto ad Alex; IMPACT MODE alla comparsa del SUV (momento preciso da decidere). |
 | 1.7 | 17/12/2026 | Eccezioni del solo video "Top 10 auto 2026": auto come sprite 2D in vista 3/4 frontale su blocchi 3D che salgono; design delle auto vicino al vero (senza marchi né scritte di modello); targa italiana "8BITITALY" su tutte le auto; Alex solo nel cerchio parlante; numero e nome come grafica agganciata al blocco. Poi (sera): IMPACT in apertura e chiusura con l'auto come soggetto, notte, blocchi a base quadrata tricolore. |
 | 1.6 | 16/12/2026 | **Cerchio parlante** diventa regola di tutti i video (5.4.1): quando chi parla non si vede, cerchio col personaggio e fumetto, al posto dei sottotitoli, dentro il riquadro centrale staccato dai bordi, mai sopra Alex; se va in alto, il titoletto si toglie. |
@@ -481,6 +482,17 @@ vede** (mappe, dettagli, altri personaggi in primo piano).
   `tools/video_made_in_italy.py`, `LIV`).
 
 ## 5.6 Voce
+**Standard dei video in italiano (Giulio, 17/12/2026, dal video "La freccia"):** Kokoro ONNX locale e gratuito,
+voci mescolate (stile = somma pesata delle voci), lingua `it`, **velocità 1,30** per entrambi:
+- **Alex:** 60% `im_nicola` + 40% `am_michael`.
+- **Spicchio:** 60% `if_sara` + 40% `af_nicole`.
+- Le parole straniere si dicono all'italiana con un dizionario di pronuncia (es. "optional" -> "òpscional"); il
+  sottotitolo resta scritto giusto. Ogni battuta si controlla con la trascrizione automatica.
+- Codice di riferimento: `tools/voce_la_freccia.py` (`ALEX["B"]`, `SPICCHIO["2"]`, `PRONUNCIA`).
+- Video in inglese: Alex `am_michael`, Spicchio `af_nicole` (come finora).
+- Alternativa provata (non standard): Chatterbox Multilingual, più enfasi ma lento e con parole inventate a volte
+  (`tools/voce_chatterbox.py`).
+
 - Voce di Alex: in definizione da parte di Giulio (consegna prevista questa settimana).
 - Strumenti di prova presenti: `tools/voice_kokoro.py`, `tools/wolf_voice.py`, `engine/tts.py`.
 - Se la voce viene clonata da una persona reale, serve il suo consenso scritto (vedi 13.4).

@@ -183,3 +183,6 @@ La data è quella dei fogli orari.
   File: `tools/voce_la_freccia.py` (`VOCE_ALEX`, `VOCE_SPICCHIO`, `PRONUNCIA`).
 - PROVA (17/12): copione intero B2 a velocità 1,20/1,22 = 89,9 s (nessuno spazio per pause e azioni) e a 1,30 = 83,7 s
   (circa 6 s di margine). File: `output/la_freccia/dialogo_B2.mp4`, `output/la_freccia/dialogo_B2_veloce.mp4`.
+- APPROVATO (Giulio, 17/12): **dialogo B2 veloce** (velocità 1,30, 83,7 s di voce, circa 6 s per pause e azioni).
+  Combinazione e velocità diventano lo **standard dei video in italiano** (Bibbia v1.9, 5.6).
+  File: `output/la_freccia/dialogo_B2_veloce.mp4`.
