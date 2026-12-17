@@ -32,6 +32,10 @@ Base: prompt della chat del 17/12 + decisioni di Giulio del 17/12 (sotto). Stato
 - Cielo notturno, paese in silhouette scura, pavimento semplice e scuro.
 - Blocchi cubici (base quadrata), tricolore: 10 verde, 9 bianco, 8 rosso, 7 verde, ... 1 Panda verde.
 
+## Decisioni di Giulio (17/12, dopo il primo proof)
+- Numero delle vendite che sale col blocco e si ferma in cima; cerchio di Alex sul pavimento; Yaris/C3 scambiate; virgola.
+- Posizione in grande (#10, #9...) sopra il nome; la camera si muove verso il blocco nuovo (non la grafica che scivola).
+
 ## Dati (cumulato UNRAE gennaio-novembre 2026; altezze in proporzione, base 0)
 | Pos | Modello | Immatricolazioni | Altezza (Yaris = 1) | Fonti |
 |---|---|---|---|---|

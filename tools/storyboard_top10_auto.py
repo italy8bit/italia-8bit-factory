@@ -25,9 +25,9 @@ from tools.auto_modelli import AUTO
 
 W, H = 360, 640
 OUT = os.path.join("output", "top10_auto")
-S = 36.0                          # pixel per metro nelle scene delle auto (camera fissa: tutti i blocchi entrano)
+S = 32.0                          # pixel per metro nelle scene delle auto (camera fissa: tutti i blocchi entrano)
 TERRA = 470                       # pavimento fisso: la base di tutti i blocchi, alla base del cerchio di Alex
-PASSO = 272                       # distanza tra un blocco e il precedente (pixel), senza sovrapporsi
+PASSO = 250                       # distanza tra un blocco e il precedente (pixel), senza sovrapporsi
 H_BASE = 4.0                      # altezza del blocco della n.10 (metri); gli altri in proporzione alle vendite
 VENDITE = {"yaris": 27665, "mg_zs": 27835, "aygo_x": 28596, "clio": 30680, "yaris_cross": 33585, "c3": 34028,
            "grande_panda": 35120, "sandero": 41140, "avenger": 43869, "panda": 99612}
@@ -68,21 +68,29 @@ SILHOUETTE = (16, 17, 30)
 PAVIMENTO = (24, 25, 36)
 
 
-def cielo(fr):
+def cielo(fr, con_luna=True):
+    W = fr.shape[1]                                                 # anche più largo dello schermo (camera che scorre)
     for y in range(H):
         t = min(1.0, y / ORIZZ) ** 1.5
         fr[y] = (NOTTE_ALTO * (1 - t) + NOTTE_ORIZZ * t).astype(np.uint8)
     rnd = random.Random(11)
-    for _ in range(70):                                             # stelle fisse, piccole
+    for _ in range(70 * W // 360):                                             # stelle fisse, piccole
         x, y = rnd.randrange(W), rnd.randrange(int(ORIZZ * 0.85))
         fr[y, x] = (200, 206, 230) if rnd.random() < 0.7 else (250, 240, 190)
-    cx, cy = 290, 70                                                # luna piccola, a pixel
-    yy, xx = np.mgrid[:H, :W]
+    if con_luna:
+        luna(fr)
+
+
+def luna(fr):
+    """Luna piccola a pixel, lontanissima: resta ferma anche quando la camera scorre."""
+    cx, cy = 300, 64
+    yy, xx = np.mgrid[:H, :fr.shape[1]]
     fr[(np.hypot(xx - cx, yy - cy) < 9) & ~(np.hypot(xx - cx - 4, yy - cy + 2) < 8)] = (244, 236, 200)
 
 
 def paese(fr, base, scuro=SILHOUETTE, rnd_seed=7):
     """Silhouette del paesello: case con tetto a falde, un campanile e una cupola, tutto in un colore."""
+    W = fr.shape[1]
     rnd = random.Random(rnd_seed)
     x = -10
     while x < W + 10:
@@ -98,8 +106,12 @@ def paese(fr, base, scuro=SILHOUETTE, rnd_seed=7):
             fr[max(0, base - h - 30):base - h, max(0, x + 2):min(W, x + 8)] = scuro
             fr[max(0, base - h - 34):base - h - 30, max(0, x + 3):min(W, x + 7)] = scuro
         x += w + rnd.randint(0, 4)
-    cx = 96                                                          # cupola
-    yy, xx = np.mgrid[:H, :W]
+    for cx in range(96, W, 720):                                     # cupola (una ogni 720 px)
+        cupola(fr, cx, base, scuro)
+
+
+def cupola(fr, cx, base, scuro):
+    yy, xx = np.mgrid[:H, :fr.shape[1]]
     fr[(np.hypot((xx - cx) * 1.0, (yy - (base - 34)) * 1.25) < 20) & (yy < base)] = scuro
     fr[max(0, base - 64):base - 52, cx - 1:cx + 2] = scuro
 

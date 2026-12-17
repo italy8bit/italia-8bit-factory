@@ -6,7 +6,7 @@ Voce: tools/voce_top10_auto.py (audio/voice/top10_auto/). Musica chiptune 120 BP
     python3 -m tools.proof_top10_auto prova 7 8.5  # solo alcuni istanti -> output/top10_auto/proof_prova.png
 
 Disegno a 360x640 nativi (stessi pezzi dello storyboard: auto in codice, blocchi a base quadrata, grafica separata)
--> 3x nearest = 1080x1920. Camera ferma sul pavimento; scivola di lato da un blocco al successivo; per la Panda sale.
+-> 3x nearest = 1080x1920. Blocchi in fila nel mondo: la camera scorre verso il blocco nuovo (parallasse di cielo e paese); per la Panda sale.
 Loop: l'ultimo mezzo secondo è il primo fotogramma dell'hook (stesso angolo del bagliore).
 """
 from __future__ import annotations
@@ -113,68 +113,98 @@ def blocco(fr, key, cx, prog, cam_y=0, flash=False):
     return y, y + foot[1]
 
 
-def scena_auto(i, t, key):
+# camera che si muove: i blocchi stanno in fila nel mondo (uno ogni PASSO px), la camera scorre verso il nuovo
+# blocco mentre sale; cielo e paese scorrono più lenti (parallasse), così si capisce che si muove la camera.
+PAN = 0.60              # durata del movimento di camera verso il blocco nuovo
+P_CIELO, P_PAESE = 0.06, 0.35
+_STRISCE = {}
+
+
+def strisce():
+    if not _STRISCE:
+        largo = SB.PASSO * len(ORD)
+        cielo = np.zeros((H, W + int(largo * P_CIELO) + 4, 3), np.uint8)
+        SB.cielo(cielo, con_luna=False)
+        sil = np.zeros((H, W + int(largo * P_PAESE) + 4, 3), np.uint8)
+        SB.paese(sil, 320, (255, 255, 255))
+        _STRISCE["cielo"], _STRISCE["paese"] = cielo, sil[..., 0] > 0
+    return _STRISCE["cielo"], _STRISCE["paese"]
+
+
+def fondo(fr, cam_x, cam_y=0):
+    cielo, sil = strisce()
+    x0 = int(round(cam_x * P_CIELO))
+    fr[:] = cielo[:, x0:x0 + W]
+    SB.luna(fr)
+    base = SB.ORIZZ + 8 + int(round(cam_y * 0.6))
+    xs = int(round(cam_x * P_PAESE))
+    m = sil[:, xs:xs + W]
+    dy = base - 320
+    if dy >= 0:
+        fr[dy:][m[:H - dy]] = SB.SILHOUETTE
+    else:
+        fr[:H + dy][m[-dy:]] = SB.SILHOUETTE
+    if base < H:
+        fr[base:] = SB.PAVIMENTO
+
+
+def camera_x(t, n):
+    a = T_AUTO[ORD[n]]
+    if n == 0:
+        return 0.0
+    return SB.PASSO * (n - 1 + ease_io((t - a) / PAN))
+
+
+def ease_io(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def numero_grande(fr, n, x, y_basso):
+    """#10, #9 ... in grande (ARCADE oro x2) sopra il nome dell'auto."""
+    im = np.asarray(AF.render(f"#{10 - n}", "gold", 2))
+    SB.incolla(fr, im, x - im.shape[1] // 2, y_basso - im.shape[0])
+
+
+def titolo(fr, key, n, x, top):
+    et = np.asarray(SB.AS.etichetta(SB.AUTO[key][0]))
+    y_et = top - et.shape[0] - 6
+    SB.incolla(fr, et, x - et.shape[1] // 2, y_et)
+    numero_grande(fr, n, x, y_et - 4)
+
+
+def scena_fila(i, t, key):
+    """Scene 10..1: la camera scorre verso il blocco nuovo, il blocco sale dal pavimento col numero che conta;
+    in cima: #N grande, MARCA/MODELLO. Per la Panda (n.1) la salita è lunga e la camera sale con lei."""
     n = ORD.index(key)
     a = T_AUTO[key]
     u = t - a
+    panda = key == "panda"
+    cam = camera_x(t, n)
+    r0 = 0.25 + RITARDO.get(key, 0.0)
+    dur = 3.0 if panda else SALITA
+    v = (u - r0) / dur
+    prog = (ease_back(v, 0.8) if panda else ease_back(v)) if v > 0 else 0.0
+    cam_y = 0
+    if panda:
+        cima0 = SB.TERRA - prog * SB.H_BLOCCO[key] * SB.S * 0.99
+        cam_y = int(round(max(0.0, 290 - cima0)))               # la camera sale e tiene la cima a y 290
     fr = np.zeros((H, W, 3), np.uint8)
-    SB.fondo(fr, 0)
-    sc = ease_out(u / SCIVOLA) if n > 0 else 1.0
-    off = int(round(SB.PASSO * (1 - sc)))
-    if n > 0:
-        pk = ORD[n - 1]
-        blocco(fr, pk, CX - SB.PASSO + off, 1.0)
-        if n > 1 and off > 0:
-            blocco(fr, ORD[n - 2], CX - 2 * SB.PASSO + off, 1.0)
-    r0 = SCIVOLA + RITARDO.get(key, 0.0)
-    v = (u - r0) / SALITA
-    prog = ease_back(v) if v > 0 else 0.0
-    if v <= 0:                                                  # prima che salga non c'è niente (né auto)
-        alex(fr, i, t)
-        SB.firma(fr)
-        return fr
-    top, cima = blocco(fr, key, CX + off, prog, flash=0 <= u - r0 < 0.1)
+    fondo(fr, cam, cam_y)
+    for k in range(max(0, n - 2), n):                            # i blocchi già saliti, in fila
+        blocco(fr, ORD[k], int(round(CX + k * SB.PASSO - cam)), 1.0, cam_y)
+    x = int(round(CX + n * SB.PASSO - cam))
     if v > 0:
+        top, cima = blocco(fr, key, x, prog, cam_y, flash=0 <= u - r0 < 0.1)
+        if panda and 0 < v < 1:                                  # linee di velocità sul blocco che sale
+            for k in range(5):
+                xx = x - 60 + k * 26
+                y0 = (int(t * 900) + k * 53) % 300 + 260
+                fr[y0:y0 + 40, xx:xx + 2] = (255, 246, 210)
         dx, _ = SB.faccia(key)
-        val = int(round(SB.VENDITE[key] * min(1.0, ease_out(v))))
-        SB.numero(fr, key, CX + off + dx, cima + 14, valore=val)
-    if v >= 1.0:
-        SB.etichetta(fr, key, CX + off, top)
-    alex(fr, i, t)
-    SB.firma(fr)
-    return fr
-
-
-def scena_panda(i, t):
-    """La n.1: scivola, il blocco sale per 3 s e la camera lo insegue verso l'alto; poi si ferma in cima."""
-    key = "panda"
-    a = T_AUTO[key]
-    u = t - a
-    fr = np.zeros((H, W, 3), np.uint8)
-    sc = ease_out(u / SCIVOLA)
-    off = int(round(SB.PASSO * (1 - sc)))
-    v = (u - SCIVOLA) / 3.0
-    prog = ease_back(v, 0.8) if v > 0 else 0.0
-    alto = SB.H_BLOCCO[key] * SB.S * 0.99
-    cima0 = SB.TERRA - prog * alto                              # dove sarebbe la cima con la camera ferma
-    cam_y = int(round(max(0.0, 210 - cima0)))                   # la camera sale e tiene la cima a y 210
-    SB.cielo(fr)
-    SB.tetti(fr, cam_y * 0.5)
-    pav = SB.TERRA + cam_y
-    if pav < H:
-        fr[pav:] = SB.PAVIMENTO
-    blocco(fr, "avenger", CX - SB.PASSO + off, 1.0, cam_y)
-    top, cima = blocco(fr, key, CX + off, prog, cam_y, flash=0 <= u - SCIVOLA < 0.1) if v > 0 else (0, 0)
-    if 0 < v < 1:                                               # linee di velocità sul blocco che sale
-        for k in range(5):
-            x = CX + off - 60 + k * 26
-            y0 = (int(t * 900) + k * 53) % 300 + 260
-            fr[y0:y0 + 40, x:x + 2] = (255, 246, 210)
-    if v > 0:
-        dx, _ = SB.faccia(key)
-        SB.numero(fr, key, CX + off + dx, cima + 14, valore=int(round(SB.VENDITE[key] * min(1.0, ease_out(v)))))
-    if v >= 1.0:
-        SB.etichetta(fr, key, CX + off, top)
+        SB.numero(fr, key, x + dx, cima + 14, valore=int(round(SB.VENDITE[key] * min(1.0, ease_out(v)))))
+        if v >= 1.0:
+            titolo(fr, key, n, x, top)
     alex(fr, i, t)
     SB.firma(fr)
     return fr
@@ -213,10 +243,8 @@ def disegna(i):
         return scena_finale(i, t)
     if t >= T_LARGA:
         return scena_larga(i, t)
-    if t >= T_AUTO["panda"]:
-        return scena_panda(i, t)
     key = [k for k in ORD if T_AUTO[k] <= t][-1]
-    return scena_auto(i, t, key)
+    return scena_fila(i, t, key)
 
 
 # ----------------------------------------------------------------------------------------------- render
@@ -276,12 +304,12 @@ def audio():
         metti("pop", b * 0.5, 0.8)
     metti("whoosh", 5.75)
     for k, a in T_AUTO.items():
-        r0 = SCIVOLA + RITARDO.get(k, 0.0)
+        r0 = 0.25 + RITARDO.get(k, 0.0)
         if k != "yaris":
             metti("whoosh", a, 0.7)
         metti("riser", a + r0, 0.5)
         metti("ping", a + r0 + (3.0 if k == "panda" else SALITA) * 0.8, 0.9)
-    metti("boom", T_AUTO["panda"] + SCIVOLA + 2.4, 0.4)
+    metti("boom", T_AUTO["panda"] + 0.25 + 2.4, 0.4)
     metti("whoosh", T_LARGA - 0.1)
     metti("pop", 49.0)
     metti("whoosh", T_FINALE - 0.15)

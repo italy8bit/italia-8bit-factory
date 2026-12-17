@@ -159,5 +159,8 @@ La data è quella dei fogli orari.
   colori di Yaris (ora gialla) e C3 (ora verde) scambiati; virgola ARCADE con la codina sotto la riga
   (`engine/gfx/arcade_font.py`, vale per tutti i video). Voce: `tools/voce_top10_auto.py` (am_michael).
 - IN REVISIONE (17/12): storyboard 18 quadri (era 17).
-- PROVA (17/12): proof 60 s con voce, musica ed effetti, `tools/proof_top10_auto.py` ->
+- APPROVATO (Giulio, 17/12): posizione in grande (#10, #9 ... #1, ARCADE oro x2) sopra MARCA/MODELLO; niente più
+  grafica che scivola: i blocchi stanno in fila e **la camera si muove** verso il blocco nuovo mentre sale (cielo e
+  paese in parallasse, luna ferma). Auto e blocchi un po' più piccoli (32 px/m) per far stare #N fuori dalla zona alta.
+- PROVA (17/12): proof v2 60 s con voce, musica ed effetti, `tools/proof_top10_auto.py` ->
   `output/top10_auto/proof_top10_auto.mp4` + `proof_top10_auto_contact.png`. File: `tools/storyboard_top10_auto.py`, `output/top10_auto/03_storyboard.png`.
