@@ -189,8 +189,8 @@ def etichetta(fr, key, x, y_top_auto):
     incolla(fr, et, x - et.shape[1] // 2, y_top_auto - et.shape[0] - 6)
 
 
-def numero(fr, key, x, y):
-    n = f"{VENDITE[key]:,}"
+def numero(fr, key, x, y, valore=None):
+    n = f"{VENDITE[key] if valore is None else valore:,}"
     im = np.asarray(AF.render(n, "gold"))
     incolla(fr, im, x - im.shape[1] // 2, y)
     HV.text(fr, "CARS SOLD", x - HV.measure("CARS SOLD") // 2, y + im.shape[0] + 3)
@@ -229,8 +229,13 @@ def firma(fr):
     HV.text(fr, "@8bititaly", 12, 622)
 
 
-def cerchio(fr, testo, i=0, expr=None, posto=("basso", "sinistra")):
-    CP.cerchio(fr, "alex", i, testo, talk=1, expr=expr, posto=posto)
+# Cerchio di Alex sul pavimento scuro, sotto la base dei blocchi (Giulio, 17/12; eccezione Bibbia v1.7 punto 10)
+CP.POSTI[("pavimento", "sinistra")] = (102, TERRA + 52)
+PAV = ("pavimento", "sinistra")
+
+
+def cerchio(fr, testo, i=0, expr=None, posto=PAV, talk=1, pop=0):
+    CP.cerchio(fr, "alex", i, testo, talk=talk, expr=expr, posto=posto, pop=pop)
 
 
 # ----------------------------------------------------------------------------------------------- scene
@@ -310,47 +315,50 @@ def scena_panda_sale(i=0):
     for k in range(5):                                              # linee di velocità sul blocco
         x = 120 + k * 22
         fr[200 + k * 37:260 + k * 37, x:x + 2] = (255, 246, 210)
-    cerchio(fr, "One: *Fiat Panda*.", i, posto=("basso", "sinistra"))
+    cerchio(fr, "One: *Fiat Panda*.", i)
     firma(fr)
     return fr
 
 
-def scena_panda_larga(i=0):
+def scena_panda_larga(i=0, testo="More than *double* the number two.", scritte=True, talk=1):
     """Pull-back: gli ultimi 4 blocchi a confronto, la Panda più del doppio dell'Avenger."""
     fr = np.zeros((H, W, 3), np.uint8)
     cielo(fr)
     tetti(fr, 0)
-    s = 12.0
+    s = 14.0
     terra = TERRA
-    xs = {"sandero": 182, "avenger": 252, "panda": 318}   # a destra del cerchio, che resta fisso
+    xs = {"grande_panda": 56, "sandero": 140, "avenger": 224, "panda": 308}   # il cerchio ora sta sotto, sul pavimento
     for k, x in xs.items():
         im, foot = spr(k, s, H_BLOCCO[k])
         y = terra - im.shape[0]
         incolla(fr, im, x - foot[0], y + 2)
     im = np.asarray(AF.render("99,612", "gold"))
     incolla(fr, im, W - 12 - im.shape[1], 104)
-    im = np.asarray(AF.render("2.3X", "gold", 2))
-    incolla(fr, im, 120 - im.shape[1] // 2, 150)
-    HV.text(fr, "MORE THAN DOUBLE", 120 - HV.measure("MORE THAN DOUBLE") // 2, 186)
-    cerchio(fr, "More than *double* the number two.", i, posto=("basso", "sinistra"))
+    if scritte:
+        im = np.asarray(AF.render("2.3X", "gold", 2))
+        incolla(fr, im, 120 - im.shape[1] // 2, 150)
+        HV.text(fr, "MORE THAN DOUBLE", 120 - HV.measure("MORE THAN DOUBLE") // 2, 186)
+    if testo:
+        cerchio(fr, testo, i, talk=talk)
     firma(fr)
     return fr
 
 
-def scena_finale(i=0, capisci=False):
-    """Chiusura in IMPACT: WHO BEATS / THE PANDA? gigante dietro la Panda col contorno avorio; Alex nel cerchio."""
+def scena_finale(i=0, capisci=False, ang=0, testo=None, talk=1, expr=None, scritta=3):
+    """Chiusura in IMPACT: WHO BEATS / THE PANDA / IN 2027? gigante dietro la Panda col contorno avorio; Alex nel
+    cerchio sul pavimento. scritta = quante righe della scritta gigante si vedono (entrano una per volta)."""
     fr = np.zeros((H, W, 3), np.uint8)
-    fondo_impact(fr, 0)
-    y = parola_impact(fr, "WHO BEATS", 104, 5)
-    y = parola_impact(fr, "THE PANDA", y + 8, 5)
-    parola_impact(fr, "IN 2027?", y + 8, 5)
-    im, foot = spr("panda", 60.0, 0.0)
-    im = contorno(im)
+    fondo_impact(fr, ang)
+    y = 104
+    for n, riga in enumerate(["WHO BEATS", "THE PANDA", "IN 2027?"]):
+        if n < scritta:
+            y = parola_impact(fr, riga, y, 5) + 8
+    im = contorno(spr("panda", 60.0, 0.0)[0])
     incolla(fr, im, 200 - im.shape[1] // 2, 360 - im.shape[0])
-    if capisci:
-        cerchio(fr, "*Capisci?*", i, expr="capisci", posto=("basso", "sinistra"))
-    else:
-        cerchio(fr, "Who beats the Panda in 2027?", i, posto=("basso", "sinistra"))
+    if testo is None:
+        testo, expr = ("*Capisci?*", "capisci") if capisci else ("Who beats the Panda in 2027?", expr)
+    if testo:
+        cerchio(fr, testo, i, expr=expr, talk=talk)
     firma(fr)
     return fr
 

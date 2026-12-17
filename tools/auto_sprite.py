@@ -522,7 +522,9 @@ def colori_casuali(seme=2026):
         c = list(COLORI) * 2
         rnd.shuffle(c)
         if all(a != b for a, b in zip(c, c[1:])):
-            return {k: c[i] for i, (_, k, _, _) in enumerate(CLASSIFICA)}
+            col = {k: c[i] for i, (_, k, _, _) in enumerate(CLASSIFICA)}
+            col["yaris"], col["c3"] = col["c3"], col["yaris"]   # scambio voluto da Giulio (17/12): Yaris sul blocco verde
+            return col
 
 
 def etichetta(a, gap=2):

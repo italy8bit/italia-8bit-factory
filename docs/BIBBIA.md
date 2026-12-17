@@ -82,6 +82,10 @@ Solo per questo video (copione: `docs/scripts/top10_auto_2026.md`), in deroga a 
 8. Fuori dall'IMPACT: **cielo di notte**, paese in silhouette scura dietro, pavimento semplice e scuro.
 9. I blocchi hanno **base quadrata** (cubi, non parallelepipedi lunghi) e sono **tricolore** a rotazione:
    n.10 verde, n.9 bianco, n.8 rosso, n.7 verde e così via (n.1 Panda verde).
+10. Tutti i blocchi partono dallo stesso pavimento (camera ferma che scivola di lato da un blocco all'altro, sale solo
+    per la Panda); il **cerchio parlante sta fisso sul pavimento**, sotto la base dei blocchi (centro x 102, y 522
+    nativi), in deroga al riquadro y 70-470 di 5.4.1 (Giulio, 17/12). Il numero delle vendite **sale col blocco**
+    (conta da 0) e si ferma quando il blocco arriva in cima.
 
 ### Glossario
 | Termine | Significato |

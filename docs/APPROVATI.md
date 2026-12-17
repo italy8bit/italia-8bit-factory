@@ -155,4 +155,9 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 17/12): tutti i blocchi partono dallo stesso pavimento (camera fissa, base a y 470 nativi),
   stesso lato di base per tutti, blocchi distanziati (non si sovrappongono), cerchio di Alex fisso in basso a sinistra
   alla base del blocco. Vista 3/4 tenuta (la frontale era facoltativa).
-- IN REVISIONE (17/12): storyboard 18 quadri (era 17). File: `tools/storyboard_top10_auto.py`, `output/top10_auto/03_storyboard.png`.
+- APPROVATO (Giulio, 17/12): numero che sale col blocco; cerchio fisso sul pavimento (sotto la base dei blocchi);
+  colori di Yaris (ora gialla) e C3 (ora verde) scambiati; virgola ARCADE con la codina sotto la riga
+  (`engine/gfx/arcade_font.py`, vale per tutti i video). Voce: `tools/voce_top10_auto.py` (am_michael).
+- IN REVISIONE (17/12): storyboard 18 quadri (era 17).
+- PROVA (17/12): proof 60 s con voce, musica ed effetti, `tools/proof_top10_auto.py` ->
+  `output/top10_auto/proof_top10_auto.mp4` + `proof_top10_auto_contact.png`. File: `tools/storyboard_top10_auto.py`, `output/top10_auto/03_storyboard.png`.

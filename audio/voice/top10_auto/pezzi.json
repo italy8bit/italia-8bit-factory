@@ -1,0 +1,215 @@
+{
+ "durata": 60.0,
+ "pezzi": [
+  {
+   "testo": "The 10 best-selling cars of 2026 in Italy...",
+   "inizio": 0.3,
+   "fine": 2.823,
+   "max": 3.1,
+   "vel": 1.35
+  },
+  {
+   "testo": "the first one will *shock* you!",
+   "inizio": 2.943,
+   "fine": 4.253,
+   "max": 5.8,
+   "vel": 1.1
+  },
+  {
+   "testo": "Ten: *Toyota Yaris*.",
+   "inizio": 6.2,
+   "fine": 7.562,
+   "max": 7.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "Small, hybrid, sips fuel like *espresso*.",
+   "inizio": 7.682,
+   "fine": 9.611,
+   "max": 9.9,
+   "vel": 1.35
+  },
+  {
+   "testo": "Nine: *MG ZS*.",
+   "inizio": 10.2,
+   "fine": 11.634,
+   "max": 11.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "Chinese-owned, parked all over *Italy*.",
+   "inizio": 11.754,
+   "fine": 13.895,
+   "max": 13.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "Eight: *Toyota Aygo X*.",
+   "inizio": 14.2,
+   "fine": 15.724,
+   "max": 15.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "It parks where nobody should.",
+   "inizio": 15.844,
+   "fine": 16.988,
+   "max": 17.1,
+   "vel": 1.35
+  },
+  {
+   "testo": "*Capisci?*",
+   "inizio": 17.108,
+   "fine": 17.86,
+   "max": 17.95,
+   "vel": 1.0
+  },
+  {
+   "testo": "Seven: *Renault Clio*.",
+   "inizio": 18.2,
+   "fine": 19.557,
+   "max": 19.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "The *French classic* Italians keep choosing.",
+   "inizio": 19.677,
+   "fine": 21.835,
+   "max": 21.9,
+   "vel": 1.15
+  },
+  {
+   "testo": "Six: *Toyota Yaris Cross*.",
+   "inizio": 22.2,
+   "fine": 23.814,
+   "max": 23.9,
+   "vel": 1.2
+  },
+  {
+   "testo": "A Yaris that went to the *gym*.",
+   "inizio": 23.934,
+   "fine": 25.483,
+   "max": 25.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "Five: *Citroën C3*.",
+   "inizio": 26.2,
+   "fine": 27.627,
+   "max": 27.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "Comfort first. Italians love a *soft ride*.",
+   "inizio": 27.747,
+   "fine": 29.839,
+   "max": 29.9,
+   "vel": 1.35
+  },
+  {
+   "testo": "Four: *Fiat Grande Panda*.",
+   "inizio": 30.2,
+   "fine": 31.693,
+   "max": 31.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "The Panda's *big sister*. Already a hit.",
+   "inizio": 31.813,
+   "fine": 33.873,
+   "max": 33.9,
+   "vel": 1.2
+  },
+  {
+   "testo": "Three: *Dacia Sandero*.",
+   "inizio": 34.2,
+   "fine": 35.573,
+   "max": 35.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "Simple, honest, king of *LPG*. No frills.",
+   "inizio": 35.693,
+   "fine": 38.59,
+   "max": 38.7,
+   "vel": 1.15
+  },
+  {
+   "testo": "*Capisci?*",
+   "inizio": 38.71,
+   "fine": 39.462,
+   "max": 39.55,
+   "vel": 1.0
+  },
+  {
+   "testo": "Two: *Jeep Avenger*.",
+   "inizio": 39.7,
+   "fine": 40.894,
+   "max": 41.4,
+   "vel": 1.1
+  },
+  {
+   "testo": "American badge, built in Poland, loved in *Italy*.",
+   "inizio": 41.014,
+   "fine": 43.782,
+   "max": 43.9,
+   "vel": 1.15
+  },
+  {
+   "testo": "One: *Fiat Panda*.",
+   "inizio": 44.4,
+   "fine": 45.522,
+   "max": 46.2,
+   "vel": 1.1
+  },
+  {
+   "testo": "*99,612*.",
+   "inizio": 46.4,
+   "fine": 48.868,
+   "max": 48.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "More than *double* the number two.",
+   "inizio": 48.988,
+   "fine": 50.528,
+   "max": 50.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "Every street, every parking spot.",
+   "inizio": 50.648,
+   "fine": 52.574,
+   "max": 52.7,
+   "vel": 1.1
+  },
+  {
+   "testo": "I love it. Don't tell anyone.",
+   "inizio": 52.694,
+   "fine": 53.927,
+   "max": 54.1,
+   "vel": 1.35
+  },
+  {
+   "testo": "Next year? The Panda isn't going anywhere.",
+   "inizio": 54.3,
+   "fine": 56.597,
+   "max": 56.6,
+   "vel": 1.15
+  },
+  {
+   "testo": "Who beats it?",
+   "inizio": 56.717,
+   "fine": 57.545,
+   "max": 57.9,
+   "vel": 1.1
+  },
+  {
+   "testo": "*Capisci?*",
+   "inizio": 58.2,
+   "fine": 58.952,
+   "max": 59.2,
+   "vel": 1.0
+  }
+ ]
+}

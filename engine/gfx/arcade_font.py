@@ -66,7 +66,7 @@ _g("!", "##", "##", "##", "##", "##", "  ", "##")
 _g("?", " #### ", "##  ##", "    ##", "   ## ", "  ##  ", "      ", "  ##  ")
 _g("/", "    ##", "    ##", "   ## ", "  ##  ", " ##   ", "##    ", "##    ")
 _g(".", "  ", "  ", "  ", "  ", "  ", "  ", "##")
-_g(",", "  ", "  ", "  ", "  ", "  ", "##", " #")
+_g(",", "  ", "  ", "  ", "  ", "  ", "##", "##", " #", " #")   # virgola con la codina sotto la riga (Giulio, 17/12)
 _g(":", "  ", "##", "##", "  ", "##", "##", "  ")
 _g(";", "  ", "##", "##", "  ", "##", "##", " #")
 _g("'", "##", "##", " #", "  ", "  ", "  ", "  ")
@@ -123,13 +123,19 @@ def _dilate(m: np.ndarray, r: int) -> np.ndarray:
     return out
 
 
+DISCENDE = {",": 2}           # righe (celle) sotto la linea di base
+
+
 def text_mask(text: str, spacing: int = 2) -> np.ndarray:
     gl = [glyph_mask(c) for c in text]
-    h = max(g.shape[0] for g in gl)
+    sotto = [DISCENDE.get(c, 0) * CELL for c in text]
+    d = max(sotto)
+    h = max(g.shape[0] - q for g, q in zip(gl, sotto)) + d
     w = sum(g.shape[1] for g in gl) + spacing * (len(gl) - 1)
     m = np.zeros((h, w), bool); x = 0
-    for g in gl:
-        m[h - g.shape[0]:, x:x + g.shape[1]] = g; x += g.shape[1] + spacing
+    for g, q in zip(gl, sotto):
+        b = h - d + q
+        m[b - g.shape[0]:b, x:x + g.shape[1]] = g; x += g.shape[1] + spacing
     return m
 
 
