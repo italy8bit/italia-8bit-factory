@@ -152,4 +152,7 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 17/12 sera, Bibbia v1.7 punti 7-9): scena 1 e chiusura in IMPACT (auto col contorno avorio,
   scritta gigante dietro, fondo verde col bagliore); resto di notte col paese in silhouette e pavimento scuro;
   blocchi a base quadrata tricolore (10 verde, 9 bianco, 8 rosso...). Sostituisce cielo giorno, tetti e blocchi cartone.
+- APPROVATO (Giulio, 17/12): tutti i blocchi partono dallo stesso pavimento (camera fissa, base a y 470 nativi),
+  stesso lato di base per tutti, blocchi distanziati (non si sovrappongono), cerchio di Alex fisso in basso a sinistra
+  alla base del blocco. Vista 3/4 tenuta (la frontale era facoltativa).
 - IN REVISIONE (17/12): storyboard 18 quadri (era 17). File: `tools/storyboard_top10_auto.py`, `output/top10_auto/03_storyboard.png`.

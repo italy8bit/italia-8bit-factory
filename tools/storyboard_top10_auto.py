@@ -25,27 +25,29 @@ from tools.auto_modelli import AUTO
 
 W, H = 360, 640
 OUT = os.path.join("output", "top10_auto")
-S = 52.0                          # pixel per metro nelle scene delle auto
+S = 36.0                          # pixel per metro nelle scene delle auto (camera fissa: tutti i blocchi entrano)
+TERRA = 470                       # pavimento fisso: la base di tutti i blocchi, alla base del cerchio di Alex
+PASSO = 272                       # distanza tra un blocco e il precedente (pixel), senza sovrapporsi
 H_BASE = 4.0                      # altezza del blocco della n.10 (metri); gli altri in proporzione alle vendite
 VENDITE = {"yaris": 27665, "mg_zs": 27835, "aygo_x": 28596, "clio": 30680, "yaris_cross": 33585, "c3": 34028,
            "grande_panda": 35120, "sandero": 41140, "avenger": 43869, "panda": 99612}
 ORDINE = ["yaris", "mg_zs", "aygo_x", "clio", "yaris_cross", "c3", "grande_panda", "sandero", "avenger", "panda"]
 COL = AS.colori_casuali()
 H_BLOCCO = {k: H_BASE * v / VENDITE["yaris"] for k, v in VENDITE.items()}
-FOOT = (184, 300)                 # dove sta il centro dell'auto (cima del blocco) nelle scene delle auto
 ORIZZ = 236                       # orizzonte (camera quasi orizzontale: resta fermo anche quando la camera sale)
 
 _cache = {}
 
 
 TRICOLORE = ["verde", "bianco", "rosso"]   # n.10 verde, n.9 bianco, n.8 rosso, n.7 verde... (Giulio 17/12)
+LATO = 4.6                        # lato della base dei blocchi (metri), uguale per tutti
 COL_BLOCCO = {k: TRICOLORE[i % 3] for i, k in enumerate(ORDINE)}
 
 
 def spr(key, s=S, blocco=0.0):
     k = (key, s, round(blocco, 2))
     if k not in _cache:
-        _cache[k] = AS.sprite(key, COL[key], s=s, blocco=blocco, blocco_col=COL_BLOCCO[key])
+        _cache[k] = AS.sprite(key, COL[key], s=s, blocco=blocco, blocco_col=COL_BLOCCO[key], blocco_lato=LATO)
     return _cache[k]
 
 
@@ -232,15 +234,17 @@ def cerchio(fr, testo, i=0, expr=None, posto=("basso", "sinistra")):
 
 
 # ----------------------------------------------------------------------------------------------- scene
-def auto_su_blocco(fr, key, cx, foot_y, h, s=S, flash=False):
+def auto_su_blocco(fr, key, cx, terra, h, s=S, flash=False):
+    """Blocco con l'auto sopra, appoggiato al pavimento `terra` (il punto più basso del blocco). Ritorna
+    (y in cima all'immagine, y del punto a terra dell'auto = cima del blocco)."""
     im, foot = spr(key, s, h)
-    if flash:   # l'auto compare: un fotogramma più chiaro con scintille
+    if flash:   # l'auto compare: un fotogramma più chiaro
         im = im.copy()
         m = im[..., 3] > 0
         im[..., :3][m] = (im[..., :3][m].astype(int) * 0.5 + 128).astype(np.uint8)
-    incolla(fr, im, cx - foot[0], foot_y - foot[1])
-    top = foot_y - foot[1]
-    return top
+    y = terra - im.shape[0]
+    incolla(fr, im, cx - foot[0], y)
+    return y, y + foot[1]
 
 
 def faccia(key, s=S):
@@ -248,29 +252,27 @@ def faccia(key, s=S):
     a = AUTO[key][0]
     cam = AS.Camera(s, 30.0, 8.0)
     c = np.array([a["L"] / 2, 0, 0])
-    p, _ = cam.p(np.array([(-0.35, 0.0, -0.55), (a["L"] / 2, 0.0, 0.0)]), c)
+    p, _ = cam.p(np.array([(a["L"] / 2 - LATO / 2, 0.0, -0.55), (a["L"] / 2, 0.0, 0.0)]), c)
     return int(round(p[0, 0] - p[1, 0])), int(round(p[0, 1] - p[1, 1]))
 
 
 def scena_auto(key, prog=1.0, testo=None, mostra_num=True, prev=True, flash=False, i=0, nome=True):
-    """Scena di un'auto: blocco (che sale fino a prog), auto sopra, a sinistra il blocco precedente più basso."""
+    """Scena di un'auto: camera fissa, pavimento fisso a TERRA; il blocco sale fino a prog; a sinistra, a PASSO
+    pixel, il blocco precedente (più basso). Il cerchio di Alex sta sempre in basso a sinistra, alla base."""
     fr = np.zeros((H, W, 3), np.uint8)
     n = ORDINE.index(key)
-    h = H_BLOCCO[key]
-    sale = (h - H_BASE) * S * 0.25
-    fondo(fr, sale)
-    terra = FOOT[1] + int(h * S * 0.98)            # dove sta il pavimento sotto i blocchi
+    fondo(fr, 0)
+    cx = 210
     if prev and n > 0:
         pk = ORDINE[n - 1]
-        ph = H_BLOCCO[pk]
-        auto_su_blocco(fr, pk, FOOT[0] - 190, terra - int(ph * S * 0.98), ph)
-    hh = max(0.05, h * prog)
-    top = auto_su_blocco(fr, key, FOOT[0], terra - int(hh * S * 0.98), hh, flash=flash)
+        auto_su_blocco(fr, pk, cx - PASSO, TERRA, H_BLOCCO[pk])
+    hh = max(0.05, H_BLOCCO[key] * prog)
+    top, cima = auto_su_blocco(fr, key, cx, TERRA, hh, flash=flash)
     if prog >= 1.0 and nome:
-        etichetta(fr, key, FOOT[0], top)
+        etichetta(fr, key, cx, top)
         if mostra_num:
             dx, _ = faccia(key)
-            numero(fr, key, FOOT[0] + dx, FOOT[1] + 16)
+            numero(fr, key, cx + dx, cima + 14)
     if testo:
         cerchio(fr, testo, i)
     firma(fr)
@@ -302,9 +304,9 @@ def scena_panda_sale(i=0):
     fr = np.zeros((H, W, 3), np.uint8)
     fondo(fr, 220)
     pk = "avenger"
-    auto_su_blocco(fr, pk, FOOT[0] - 190, 560, H_BLOCCO[pk])
+    auto_su_blocco(fr, pk, 210 - PASSO, 640 + 150, H_BLOCCO[pk])   # la camera è salita: l'Avenger resta sotto
     im, foot = spr("panda", S, H_BLOCCO["panda"])
-    incolla(fr, im, FOOT[0] - foot[0], 120 - foot[1])               # la cima è ancora sopra, la camera la insegue
+    incolla(fr, im, 210 - foot[0], 150 - foot[1])               # la cima è ancora sopra, la camera la insegue
     for k in range(5):                                              # linee di velocità sul blocco
         x = 120 + k * 22
         fr[200 + k * 37:260 + k * 37, x:x + 2] = (255, 246, 210)
@@ -318,18 +320,18 @@ def scena_panda_larga(i=0):
     fr = np.zeros((H, W, 3), np.uint8)
     cielo(fr)
     tetti(fr, 0)
-    s = 16.0
-    terra = 520
-    xs = {"grande_panda": 52, "sandero": 124, "avenger": 196, "panda": 284}
+    s = 12.0
+    terra = TERRA
+    xs = {"sandero": 182, "avenger": 252, "panda": 318}   # a destra del cerchio, che resta fisso
     for k, x in xs.items():
         im, foot = spr(k, s, H_BLOCCO[k])
         y = terra - im.shape[0]
         incolla(fr, im, x - foot[0], y + 2)
     im = np.asarray(AF.render("99,612", "gold"))
-    incolla(fr, im, 284 - im.shape[1] // 2, 104)
+    incolla(fr, im, W - 12 - im.shape[1], 104)
     im = np.asarray(AF.render("2.3X", "gold", 2))
-    incolla(fr, im, 150 - im.shape[1] // 2, 150)
-    HV.text(fr, "MORE THAN DOUBLE", 150 - HV.measure("MORE THAN DOUBLE") // 2, 186)
+    incolla(fr, im, 120 - im.shape[1] // 2, 150)
+    HV.text(fr, "MORE THAN DOUBLE", 120 - HV.measure("MORE THAN DOUBLE") // 2, 186)
     cerchio(fr, "More than *double* the number two.", i, posto=("basso", "sinistra"))
     firma(fr)
     return fr

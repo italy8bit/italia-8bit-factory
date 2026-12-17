@@ -211,7 +211,7 @@ BLOCCHI = {   # rampe scuro -> chiaro dei blocchi
 }
 
 
-def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True, blocco=0.0, blocco_col="cartone"):
+def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True, blocco=0.0, blocco_col="cartone", blocco_lato=None):
     """Disegna l'auto. Ritorna (rgba, (x, y) del punto a terra sotto il centro dell'auto).
     blocco > 0: disegna sotto l'auto anche un blocco a base quadrata alto `blocco` metri (stessa camera),
     colore `blocco_col`: cartone, verde, bianco, rosso (tricolore, Giulio 17/12)."""
@@ -279,7 +279,8 @@ def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True
 
     names_ids = []
     if blocco > 0:   # parallelepipedo: solo le facce verso la camera
-        bx0, bx1 = -0.35, L + 0.35
+        lato = blocco_lato or (L + 0.7)          # lato fisso: tutti i blocchi uguali (Giulio 17/12)
+        bx0, bx1 = L / 2 - lato / 2, L / 2 + lato / 2
         bw = (bx1 - bx0) / 2                     # base quadrata (Giulio 17/12: cubi, non rettangoli)
         c = [(bx0, -bw, 0), (bx1, -bw, 0), (bx1, bw, 0), (bx0, bw, 0)]
         b_ = [(x, y, -blocco) for x, y, _ in c]
