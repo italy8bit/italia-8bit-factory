@@ -74,3 +74,12 @@ I tempi veri si fissano sulla voce registrata (come per Columbus).
   (SUV che entra, banconota): stretto. Se serve: velocità 1,25 o pause tagliate dove c'è azione.
 - Spicchio **in macchina**, sul sedile accanto (prova sulle dimensioni: è alto 1,3 m, Alex 1,45 m di corpo).
 - IMPACT **alla comparsa del SUV** (o sulla scena delle frecce): si sceglie nello storyboard.
+
+## 8. Voce v2 (17/12): più carattere
+- Kokoro "legge il copione" (Giulio). Provate: la voce di Giulio (registrata da iPad) e Chatterbox Multilingual
+  (Resemble AI, codice MIT, italiano, manopola dell'enfasi, copia il timbro da un campione).
+- Fatto verificato: con enfasi alta e frasi corte Chatterbox a volte aggiunge parole inventate in coda
+  ("A quanto pare, per qualcuno sì" + sillabe a caso): si rifà con un altro seme e si controlla ogni battuta con la
+  trascrizione automatica (faster-whisper).
+- Ogni battuta di Chatterbox ha una filigrana audio invisibile (Perth) messa dal programma.
+- Da verificare prima dell'uso definitivo: la licenza dei pesi del modello (Bibbia 13.4).

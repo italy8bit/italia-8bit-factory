@@ -163,7 +163,25 @@ def dialogo(a="A", s="1", pausa=0.3, pausa_scena=0.7):
     return mp4(seg, f"dialogo_{a}{s}")
 
 
+def provini2(d=Path("/home/user/voci")):
+    """Provini v2 (17/12): voce di Giulio (originale, più grave, trasformata) e Chatterbox con enfasi.
+    I WAV si fanno con tools/voce_chatterbox.py (ambiente a parte) e rubberband di ffmpeg."""
+    leggi = lambda f: sf.read(str(f), dtype="float32")[0]
+    battute = lambda sub, idx: np.concatenate([np.concatenate([leggi(d / sub / f"{i:02d}.wav"), zitto(0.4)]) for i in idx])
+    alex = [0, 2, 4, 5, 7]
+    seg = [(leggi(d / "giulio" / "giulio_alex.wav"), [("GIULIO", ARANCIO), ("registrazione originale", BIANCO)]),
+           (leggi(d / "E2_grave.wav"), [("PROVA E", ARANCIO), ("Giulio + voce più grave", BIANCO), ("(ffmpeg rubberband)", BLU)]),
+           (leggi(d / "vc_giulio_michael.wav"), [("PROVA D", ARANCIO), ("Giulio con timbro di Alex", BIANCO),
+                                                 ("(Chatterbox VC, am_michael)", BLU)]),
+           (battute("F", alex), [("PROVA F", ARANCIO), ("Chatterbox, timbro Giulio", BIANCO), ("enfasi media", BLU)]),
+           (battute("G", alex), [("PROVA G", ARANCIO), ("Chatterbox, timbro Giulio", BIANCO), ("enfasi alta", BLU)]),
+           (battute("H", alex), [("PROVA H", ARANCIO), ("Chatterbox, timbro am_michael", BIANCO), ("enfasi alta", BLU)]),
+           (battute("S", [1, 3, 6]), [("PROVA SPICCHIO", ROSSO), ("Chatterbox, timbro if_sara", BIANCO), ("enfasi alta", BLU)])]
+    seg = [(np.concatenate([zitto(0.6), a]), r) for a, r in seg]
+    return mp4(seg, "provini_voce_v2")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "provini"
-    dst, dur = provini() if cmd == "provini" else dialogo(*sys.argv[2:4])
+    dst, dur = provini() if cmd == "provini" else provini2() if cmd == "provini2" else dialogo(*sys.argv[2:4])
     print(dst, f"{dur:.1f} s")

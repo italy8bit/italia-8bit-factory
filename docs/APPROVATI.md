@@ -173,3 +173,8 @@ La data è quella dei fogli orari.
 - PROVA (17/12): provini voce italiana, 3 Alex (A im_nicola, B mix im_nicola+am_michael, C am_michael in italiano) e
   3 Spicchio (1 if_sara, 2 mix if_sara+af_nicole, 3 af_nicole in italiano), velocità 1,20 / 1,22; copione intero A1
   86,6 s. File: `tools/voce_la_freccia.py`, `output/la_freccia/provini_voce.mp4`, `output/la_freccia/dialogo_A1.mp4`.
+- PROVA (17/12): provini voce v2 dopo "mancano di carattere": voce registrata di Giulio (originale, E più grave con
+  rubberband, D trasformata col timbro am_michael da Chatterbox VC) e Chatterbox Multilingual in italiano con enfasi
+  (F timbro Giulio enfasi 0,5, G timbro Giulio enfasi 0,9, H timbro am_michael enfasi 0,8, Spicchio timbro if_sara 0,8).
+  Chatterbox gira in un ambiente a parte (`/home/user/venv_tts`, torch CPU, non nel motore). File:
+  `tools/voce_chatterbox.py`, `tools/voce_la_freccia.py provini2`, `output/la_freccia/provini_voce_v2.mp4`.
