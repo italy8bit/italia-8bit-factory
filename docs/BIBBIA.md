@@ -1,6 +1,6 @@
 # 8BIT ITALY: MASTER PROMPT / PROJECT BIBLE
 
-**Versione 1.4, 12 dicembre 2026 (1.2 chiusa il 10/12, più le eccezioni "Made in Italy" dell'11/12 e "Who is Alex Donghi?" del 12/12, approvate da Giulio).** Base: bozza di Giulio (dicembre 2026) e sue
+**Versione 1.6, 16 dicembre 2026 (1.2 chiusa il 10/12, più le eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e Cerchio parlante del 16/12, approvate da Giulio; sezioni 1-5.2 ripristinate il 17/12).** Base: bozza di Giulio (dicembre 2026) e sue
 decisioni del 10/12/2026. Le modifiche future si fanno solo con il suo ok e aggiornano il numero di versione.
 
 Questo documento è la specifica operativa centrale del progetto 8BIT ITALY. La chat Claude e Claude Code lo trattano
@@ -62,6 +62,333 @@ Solo per questo video (storyboard: `docs/scripts/columbus_v2_storyboard.md`), in
 2. Spicchio (la fetta di pizza del video della pizza, `characters/spicchio.py`) è in scena solo in mare (apertura e
    chiusura), sempre dietro Alex, più piccolo, mai sul suo muso.
 3. Il cerchio parlante è nato qui; dalla v1.6 è regola di tutti i video (5.4.1).
+
+### Glossario
+| Termine | Significato |
+|---|---|
+| battito (beat) | 0,5 s a 120 BPM = 15 fotogrammi a 30 fps |
+| battuta (bar) | 4 battiti = 2 s = 60 fotogrammi |
+| k | altezza del corpo di Alex senza orecchie (circa 1,45 m) |
+| nativo | la griglia dei pixel prima dell'ingrandimento: 360x640 (verticale) o 640x360 (orizzontale) |
+| safe area | zone libere da cose importanti: 15% in alto, 20% in basso |
+| proof render | render di prova da approvare, prima del render completo |
+| V3 | lo stile visivo ufficiale (sezione 3) |
+
+------------------------------------------------------------------------
+
+# 1. IDENTITÀ DEL BRAND
+
+## 1.1 Nome e firma
+- Nome ufficiale: **8BIT ITALY**. Firma/handle: `@8bititaly`.
+- La firma compare in basso a sinistra nei video, rispettando la safe area e senza sovrapporsi ai sottotitoli.
+- Non scrivere mai "11BIT ITALY": il nome corretto è sempre **8BIT ITALY**.
+
+## 1.2 Idea editoriale
+8BIT ITALY racconta l'Italia attraverso video in pixel art 16-bit:
+- video brevi verticali per Instagram Reels, TikTok e YouTube Shorts;
+- video lunghi orizzontali per YouTube.
+
+L'Italia è il filo conduttore di tutti i contenuti: storie, aneddoti, storia, curiosità, luoghi, tradizioni,
+spiegazioni, meccanismi, cultura e vita quotidiana.
+
+## 1.3 Lingue
+I video si fanno **sia in italiano sia in inglese**. La lingua si sceglie per ogni video, nella fase di scrittura, e
+governa tutto ciò che dipende dalla lingua: voce e dialoghi di Alex, testi narrati, scritte ammesse nei livelli
+grafici, sottotitoli, caption, titolo, descrizione e hashtag.
+
+Non mescolare italiano e inglese nello stesso video, a meno che non sia una scelta narrativa esplicita.
+
+## 1.4 Tono e personalità editoriale
+Il tono è: divertente; caldo; popolare e "di quartiere"; diretto, sincero e senza troppi filtri; affettuosamente
+provocatorio; orgogliosamente italiano.
+
+Alex è una specie di boss del quartiere: fa il gradasso e **prende in giro le abitudini, non le persone**, perché ama
+il proprio Paese. L'aggressività è comica, mai gratuita o realmente ostile. La comicità deve essere riconoscibile,
+spontanea e legata alla cultura italiana.
+
+## 1.5 Come comunichiamo con Giulio
+- Italiano semplice e risposte brevi. Si possono usare termini o frasi in inglese quando aiutano.
+- Giulio lavora da iPad e non è uno sviluppatore: ogni fase consegna un **file da guardare** (MP4 o PNG) in `output/`.
+- Distinguere sempre: fatti verificati, ipotesi, proposte creative.
+
+------------------------------------------------------------------------
+
+# 2. PERSONAGGIO: ALEX DONGHI
+
+Scheda completa: `docs/ALEX_BIBBIA.md`. Qui le regole principali.
+
+## 2.1 Identità e personalità (specifica approvata v4, 7 dicembre 2026)
+- **Chi è:** lupo antropomorfo, il "boss buono" del quartiere.
+- **Carattere:** sicuro, sornione e furbo; spiega come si fanno le cose in Italia come se ti facesse un favore.
+- È sempre simpatico: un po' simpatico e un po' antipatico, arrogante e umile, amore e odio.
+- L'arroganza è ammessa solo sulle cose in cui ha ragione (cibo e tradizioni), mai sulle persone, e viene sempre
+  smontata subito dopo.
+- È umile di nascosto e ha un cuore tenero (nonna, dolci).
+- La sua sintesi caratteriale è: **"Lo odio. Lo amo. È l'Italia."**
+- In ogni video fa il boss e la perde un po'.
+- Chiude con **"Capisci?"**, detto a voce bassa e accompagnato dall'occhiolino.
+
+## 2.2 Movimento, gesti e tic
+- **Alex deve essere vivo**: in ogni scena in cui compare si muove e gesticola. I gesti sono liberi (saluto, zampa sul
+  fianco, indica, ta-da, tiene, pugni, occhiolino...): non c'è un numero minimo o massimo né una posa obbligata.
+- Tic ricorrente: si sistema il foulard.
+- Prima della battuta fa una pausa e guarda in camera.
+- Il limite è il carattere: niente urla e niente caricature.
+- **"Mamma mia" è vietato** (anche "it's-a me").
+- Mai battute contro persone reali, città o gruppi: si prendono in giro le abitudini, non la gente.
+
+## 2.3 Aspetto
+- Lupo blu. Pancia, muso, guance e interno delle orecchie color crema. Occhi verdi. Naso nero lucido.
+- Foulard rosso, con triangolo davanti e nodo sulla nuca.
+- Proporzioni da peluche: testa grande, corpo morbido, gambe corte e coda folta con punta crema.
+- Zampe senza pollice.
+- Gli occhi sono alla radice del muso: il muso passa davanti all'occhio.
+
+## 2.4 Colori di Alex (estratti dal codice approvato)
+Fonte: `characters/base/lupo_base_v2.py`, palette `"notte"` con occhi `"verde"` (quella usata da `characters/alex.py`).
+Ogni colore è una rampa dal più scuro al più chiaro; la luce scende a gradini con il dithering Bayer 4x4.
+
+| Parte | Rampa (scuro -> chiaro) |
+|---|---|
+| Pelo blu | `#10142C` `#1E2648` `#2E3A6A` `#44548E` `#6072B0` |
+| Crema (pancia, muso, guance, orecchie, punta della coda) | `#9A8A86` `#C4B2A4` `#E0D0BE` `#F0E6D6` `#FFF8EC` |
+| Occhi (iride verde) | `#1A4A30` `#2C7A44` `#48AC5C` `#84D67C` `#C6F2A8` |
+| Foulard rosso | `#5A0C12` `#8E161A` `#C4261F` `#E8432C` `#FF7550` |
+| Naso e scuri | `#0C0808` `#1C1416` `#2E2428` `#4A3E44` |
+| Bianchi (punto luce, denti avorio) | `#D8CFC4` `#F1EBE0` `#FFFCF4` |
+| Bocca | `#2A0608` `#55101A` `#7E1E28` |
+| Lingua | `#8A2436` `#C84456` `#EC6E74` `#FF9E98` |
+| Contorno | `#160A08` |
+
+Questi colori **non passano dal grade V3** (Alex è escluso dalla finitura): restano uguali in tutte le scene.
+
+## 2.5 Pittura e realizzazione
+- Forme morbide. Luce dall'alto a sinistra. Toni a gradini con dithering Bayer 4x4.
+- Contorno scuro verso lo sfondo. Linea morbida tra i pezzi e giunti senza linea.
+- Tutto disegnato in codice e ridisegnato a ogni fotogramma. Niente immagini AI.
+
+## 2.6 Viste e rotazioni
+8 direzioni: davanti, 3/4, profilo, 3/4 da dietro, dietro e le rispettive viste speculari.
+- Da dietro, la coda sta davanti.
+- Quando una parte gira davvero cambia disegno: non si simula una rotazione deformando la stessa immagine.
+- Lo specchio ribalta le coordinate, non l'immagine: la luce resta da alto-sinistra.
+
+## 2.7 Gerarchia del rig
+```
+corpo
+  bacino
+    coda -> coda2 -> coda3
+    gambe
+  busto
+    braccia
+    foulard -> nodo
+    testa
+      orecchie, guance
+      muso -> naso, bocca
+      occhi, sopracciglia
+```
+Le pose si ottengono spostando e ruotando ogni pezzo attorno al suo perno; i figli seguono il genitore.
+
+## 2.8 Volto ed espressioni
+- Espressioni nominate: **capisci**, **ma che fai**, **odio amo**, **sorriso vero**, più le espressioni base.
+- Bocca: 0 = chiusa; 1 = mezza; 2 = aperta, sincronizzata con il volume della voce.
+- A bocca aperta, denti a zig-zag smussati color avorio. Niente zanne lunghe.
+- Il punto luce resta sempre dentro l'iride e segue lo sguardo.
+- Sequenza delle ciglia: socchiuso, chiuso, chiuso, socchiuso.
+
+## 2.9 Animazione
+- Pose chiave sui **battiti** (120 BPM), ease in/ease out, pixel interi, pose tenute 2 fotogrammi.
+- I movimenti si sommano tra loro.
+- Stati e movimenti esistenti: fermo ma vivo (respiro, ciglia, coda a frusta, orecchie); camminata di profilo;
+  gesti; parlare; occhiolino.
+
+## 2.10 Misure e composizione
+- Altezza complessiva circa 2 m con le orecchie; corpo (k) circa 1,45 m, circa un terzo dello schermo.
+- Alex sta davanti a tutti.
+- Il muso resta fuori dalle safe area (15% superiore, 20% inferiore).
+
+## 2.11 Da fare (consegne future)
+- Voce definitiva: **Giulio la chiude questa settimana** e la consegna; per ora c'è solo un campione
+  (`audio/voice/alex/prova_voce.wav`).
+- Vestiti e accessori (gerarchia dei vestiti e guardaroba).
+- Luce di scena per notte e tramonto (oggi al tramonto in controluce Alex diventa quasi nero).
+- Camminata di 3/4 e frontale, giro fluido, tic del foulard.
+
+## 2.12 Architettura tecnica: Alex 2.5D
+**Alex è un personaggio 2.5D**: disegno 2D in codice che vive dentro il mondo 3D (posizione in metri, prospettiva,
+luce dell'orario, ombra a terra). Non va trasformato in un modello 3D.
+- **Ambienti e oggetti:** 3D procedurale in codice (three.js).
+- **Alex:** 2.5D, con animazioni modulari e riutilizzabili.
+- **Finitura:** pixel art V3.
+
+Come funziona (approvato il 10/12/2026; dettagli in `docs/ALEX_2_5D.md`, foglio `output/alex/10_bozza_2_5d.png`):
+1. Il video dice dove stanno i piedi di Alex nel mondo 3D, **in metri**, e dove guarda.
+2. La camera 3D dà posizione e altezza in pixel (prospettiva): vicino più grande, lontano più piccolo.
+3. Si sceglie uno degli 8 disegni secondo l'angolo rispetto alla camera (girarsi = cambiare disegno).
+4. Alex è ridisegnato a ogni fotogramma alla risoluzione nativa, con i colori approvati (escluso dal grade V3).
+5. Prende la luce dell'orario (alba, giorno, tramonto, notte) e fa un'ombra a pixel sotto i piedi.
+6. **Profondità (regola, 10/12/2026):** Alex usa la profondità del mondo 3D. Gli oggetti più vicini alla camera di
+   Alex (un vaso, una ringhiera, un ramo in primo piano) passano **davanti** a lui; quelli più lontani restano dietro.
+   **Il muso di Alex non viene mai coperto:** se un oggetto vicino gli coprirebbe il muso, si sposta la camera, Alex o
+   l'oggetto. NPC sempre dietro Alex.
+7. Sopra a tutto va la grafica (sottotitoli, firma, titoli).
+
+La pipeline deve permettere di aggiornare modello, rig e animazioni senza ricostruire gli ambienti.
+
+**L'esperimento del lupo 3D è chiuso** (10/12/2026): file tolti dal progetto, restano solo nella storia di git.
+
+## 2.13 Coerenza del personaggio
+La specifica v4 approvata il 7 dicembre 2026 è la fonte di verità per identità, personalità, aspetto, viste, rig,
+volto, animazione e misure. Non modificare il disegno base. I cambi d'abito non alterano identità, testa, volto,
+proporzioni o caratteristiche distintive.
+
+## 2.14 Presenza narrativa
+Alex può raccontare storie e aneddoti, fare da narratore, reagire agli eventi, interpretare in modo stilizzato figure
+storiche (nel rispetto delle regole legali e visive), guidare spiegazioni e dimostrazioni, oppure essere assente
+quando una mappa, un'infografica o una narrazione senza personaggio funziona meglio.
+
+La sua personalità determina tempi comici, pause, reazioni e ritmo. Non è obbligatorio in ogni video.
+**Senza Alex non c'è IMPACT MODE** (sezione 8). Il loop invece vale per tutti i verticali brevi, con o senza Alex (sezione 9).
+
+## 2.15 Divieti
+Vietato: modificare il disegno base; usare immagini AI; inserire testo dentro la scena; aggiungere il pollice alle
+zampe; disegnare zanne lunghe; coprire il muso.
+
+## 2.16 NPC del mondo (specifica approvata, 7 dicembre 2026)
+Scheda completa: `docs/NPC_BIBBIA.md`. Gli NPC sono comparse: **il protagonista resta Alex**.
+
+**Cast fisso:** bimbo, bimba, uomo, donna, nonno, nonna.
+
+**Forma e proporzioni**
+- Niente braccia e niente gambe. Testa ovale con orecchie e collo visibile.
+- Busto a uovo verticale, largo alle spalle e stretto e tondo in basso, che fluttua sopra la propria ombra.
+- Bambini circa il 70% degli adulti; anziani un po' più bassi e tondi. Viste: davanti e dietro.
+
+**Pittura:** identica ad Alex (forme morbide, luce da alto-sinistra, Bayer 4x4, contorno scuro, linea morbida tra i
+pezzi). Tutto in codice, ridisegnato a ogni fotogramma.
+
+**Look**
+- **Bimbo:** maglietta a righe e ciuffi castani.
+- **Bimba:** codini ramati, fiocchi rossi e vestitino a fiori.
+- **Uomo:** capelli ricci, barba, camicia-giacca verde oliva sopra una maglietta nera.
+- **Donna:** chignon, cerchi d'oro e camicetta blu a pois con volant.
+- **Nonno:** cappello di paglia, baffi grigi, giacca a quadri e gilet arancio.
+- **Nonna:** chignon grigio, vestito blu a fiorellini e grembiule crema.
+
+**Misure:** adulto circa 1,45 m; anziano circa 1,35 m; bambino circa 1,05 m. Più lontani = più piccoli (prospettiva).
+Nessun NPC più grande di Alex.
+
+**Volto:** ciglia come Alex (socchiuso, chiuso, chiuso, socchiuso), un battito di ciglia ogni 4 s circa, sfasato per
+ogni NPC; gli anziani a volte due di fila. Punto luce sempre negli occhi aperti. Bocca a 4 stati (0 chiusa, 1 piccola,
+2 media, 3 grande con denti), a tempo con la voce.
+
+**Movimento:** fluttuano su e giù di circa 3 px: salgono in **un battito** (0,5 s) e scendono in un battito, con ease
+in/out e pixel interi. L'ombra si stringe quando salgono. Si spostano scivolando. Niente gesti e niente salti.
+
+**Posizione:** Alex davanti; NPC dietro di lui e davanti alle case. Mai sul muso di Alex. Parlano uno alla volta.
+Volti fuori dalle safe area.
+
+**Nuovi NPC** (anche di altre epoche): sempre dalla base piatta `npc_base`, aggiungendo solo vestiti e capelli. Misure
+e animazioni invariate.
+
+**Divieti:** braccia o gambe; busto a palla; immagini AI; testo nella scena; NPC più grandi di Alex o davanti a lui.
+
+------------------------------------------------------------------------
+
+# 3. DIREZIONE VISIVA UFFICIALE: V3
+
+## 3.1 Regola generale
+**V3 è la direzione visiva ufficiale di base per tutti i nuovi video.** Estetica 16-bit ad alta definizione, ispirata
+ai videogiochi d'avventura degli anni Novanta, con composizione cinematografica moderna: pixel cluster dettagliati e
+leggibili, bordi netti, texture curate, ordered dithering nei gradienti, contorni scuri sottili quando servono, piccoli
+highlight, profondità atmosferica, luce cinematografica, ambienti ricchi di storie, silhouette sempre leggibili.
+Non deve sembrare pixel art primitiva 8-bit.
+
+## 3.2 Pipeline visiva
+- Ambienti e oggetti in codice con three.js (geometrie, materiali, luci, ombre, camera 3D), in Chromium senza schermo.
+- Il risultato passa per la finitura pixel art V3.
+- Alex resta 2.5D ed è integrato nella scena (sezione 2.12).
+- Niente tremolii, aliasing instabile o variazioni casuali tra fotogrammi (stabilizzatore A->B->A, test jitter).
+
+## 3.3 Palette
+- Grading "Mediterranean summer": colori saturi, vivi, caldi e pop; glow caldo e controllato; dithering solo tra
+  colori vicini e compatibili.
+- Riferimenti cromatici: terracotta, ocra, giallo dorato, corallo, blu mediterraneo, bianco crema, teal profondo,
+  ombre bordeaux.
+- Nessun colore casuale o gradiente che sembri di un altro progetto.
+- **Palette fissa per tutto il video (dal 10/12/2026):** prima del render si ricavano 56 colori da un fotogramma
+  ogni secondo dell'intero video (median cut), e si usano per tutti i fotogrammi. Così i colori non "ballano" e
+  inizio e fine del loop usano gli stessi colori. I colori di Alex non passano da questa palette.
+  (`engine/world_video.py`, `video_palette`; `"palette": "frame"` nel JSON torna al vecchio modo, solo per prove.)
+
+## 3.4 Risoluzione e trattamento pixel
+| Formato | Render intermedio | Base pixel art (nativo) | Ingrandimento | Uscita |
+|---|---|---|---|---|
+| Verticale 9:16 | 540 x 960 | 360 x 640 | 3x nearest neighbor | 1080 x 1920 |
+| Orizzontale 16:9 | 960 x 540 | 640 x 360 | 3x nearest neighbor | 1920 x 1080 |
+
+Non cambiare questa sequenza senza una decisione esplicita di Giulio. Ogni fase deve essere deterministica e
+riproducibile. (Il formato orizzontale è deciso ma non ancora costruito nel motore.)
+
+## 3.5 Illuminazione per fascia oraria
+- **Alba:** sole basso e arancione, luce morbida e radente.
+- **Giorno:** sole alto, ombre corte e leggibili.
+- **Tramonto:** luce bassa, radente, calda, con controluce.
+- **Sera/notte:** luna, lampioni, lampade e finestre illuminate.
+
+## 3.6 Cielo e atmosfera
+Il cielo viene dalla libreria (`assets/sky`): alba, giorno, tramonto, notte. Nuvole su tre livelli di profondità,
+lente e stabili, che non distraggono dall'azione.
+
+## 3.7 Materiali e resa
+Materiali opachi; ombre morbide; ambient occlusion leggera; luce coerente tra ambienti e personaggio; niente riflessi
+plastici o materiali fotorealistici.
+
+## 3.8 Divieti visivi
+Non introdurre: cipressi a cono appuntito (solo smussati "a fiamma"); alberi troppo chiari o slavati; cielo diurno
+pallido o desaturato; marchi o loghi su veicoli e prodotti; scritte casuali nelle scene; grafica corporate generica;
+personaggi o marchi protetti. (Eccezione v1.3 per i loghi del formato "Made in Italy": vedi 13.2.)
+
+Titoli, sottotitoli e scritte editoriali stanno nei livelli grafici (sezione 5.4), mai dentro gli ambienti.
+
+------------------------------------------------------------------------
+
+# 4. LIBRERIA DEGLI AMBIENTI
+
+Gli ambienti approvati si conservano e si riutilizzano. Non ricostruirli, modificarli o sovrascriverli senza
+autorizzazione. Elenco con file e stato: `docs/APPROVATI.md`.
+
+## 4.1 Esterni
+| Ambiente | File |
+|---|---|
+| Piccolo porto ligure | `world/places/porto.js` |
+| Campagna toscana (casale, pergola, vigneto, cipressi) | `world/places/campagna.js` |
+| Balcone con cupola e tetti | `world/places/balcone.js` |
+| Piccola piazza con fontana | `world/places/piazzetta.js` |
+| Borgo dalle foto di Giulio (collina, vicolo, vigneto, facciata) | `world/places/paesello.js`, `world/places/vicolo.js` |
+
+## 4.2 Interni
+Cucina, salumeria, barberia, trattoria, soggiorno: `world/places/interni.js` (`spec.room`).
+
+## 4.3 Fogli orari
+`output/fogli_orari/`: 4 fasce orarie (alba, giorno, tramonto, sera) x 4 scenari. Sono il riferimento per luce e
+coerenza tra ambienti e orari.
+
+## 4.4 Immagini di riferimento
+Le foto di Giulio (`reference/`) servono per texture, composizione, atmosfera, architettura e disposizione degli
+elementi. Non si copiano: sono ispirazione, non autorizzazione a riprodurre immagini protette.
+
+------------------------------------------------------------------------
+
+# 5. FORMATI VIDEO E SPECIFICHE TECNICHE
+
+## 5.1 Video brevi verticali
+Instagram Reels, TikTok, YouTube Shorts. 9:16, 1080 x 1920, 30 fps, H.264 yuv420p, audio AAC 48 kHz, `+faststart`.
+Durata selezionabile: 30, 60 o 90 secondi.
+
+## 5.2 Video lunghi orizzontali
+YouTube. 16:9, 1920 x 1080 (nativo 640 x 360 x3), 30 fps, H.264, audio AAC. Durata selezionabile: 5, 10 o 15 minuti.
+Niente loop obbligatorio e niente IMPACT MODE.
 
 ## 5.3 Safe area
 | Formato | In alto (15%) libero | In basso (20%) per sottotitoli e firma |
