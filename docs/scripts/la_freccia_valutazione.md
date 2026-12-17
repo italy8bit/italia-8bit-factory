@@ -65,3 +65,12 @@ I tempi veri si fissano sulla voce registrata (come per Columbus).
 3. Fogli di prova degli asset nuovi: abitacolo + Alex seduto, rotonda, SUV, zampa sulla leva.
 4. Storyboard nostro (fotogrammi chiave V3) -> ok.
 5. Proof 90 s -> ok -> render -> QA -> pacchetto pubblicazione.
+
+## 7. Decisioni di Giulio (17/12)
+- Durata **90 s**. Parolaccia **resta** (Bibbia v1.8). "Capisci?" **in chiusura + 2 nel video**: **[PROPOSTA]** dopo
+  "...che affaticare un dito." (scena 2) e dopo "...dove vuole andare." (scena 4).
+- Voce: provini (`output/la_freccia/provini_voce.mp4`). Copione intero con A1 a velocità 1,20/1,22: **86,6 s** con
+  pause corte (0,3 s tra battute, 0,7 s tra scene). Restano circa 3,4 s per le pause comiche e le azioni senza voce
+  (SUV che entra, banconota): stretto. Se serve: velocità 1,25 o pause tagliate dove c'è azione.
+- Spicchio **in macchina**, sul sedile accanto (prova sulle dimensioni: è alto 1,3 m, Alex 1,45 m di corpo).
+- IMPACT **alla comparsa del SUV** (o sulla scena delle frecce): si sceglie nello storyboard.

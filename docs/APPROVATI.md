@@ -166,3 +166,10 @@ La data è quella dei fogli orari.
   Thumbnail: scena 1 IMPACT coi titoli, sagoma blu "bloccata" con "?" (`tools/thumb_top10_auto.py`).
 - (era PROVA) proof v2 60 s con voce, musica ed effetti, `tools/proof_top10_auto.py` ->
   `output/top10_auto/proof_top10_auto.mp4` + `proof_top10_auto_contact.png`. File: `tools/storyboard_top10_auto.py`, `output/top10_auto/03_storyboard.png`.
+
+## La freccia, questa sconosciuta (17/12/2026)
+- APPROVATO (Giulio, 17/12): 90 s in italiano col copione intero di GPT; "cazzo" resta; "Capisci?" in chiusura + 2 nel
+  video; Spicchio in macchina (prova); IMPACT alla comparsa del SUV (momento da decidere). Bibbia v1.8.
+- PROVA (17/12): provini voce italiana, 3 Alex (A im_nicola, B mix im_nicola+am_michael, C am_michael in italiano) e
+  3 Spicchio (1 if_sara, 2 mix if_sara+af_nicole, 3 af_nicole in italiano), velocità 1,20 / 1,22; copione intero A1
+  86,6 s. File: `tools/voce_la_freccia.py`, `output/la_freccia/provini_voce.mp4`, `output/la_freccia/dialogo_A1.mp4`.

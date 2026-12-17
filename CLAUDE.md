@@ -1,6 +1,6 @@
 # CLAUDE.md: regole operative di 8BIT ITALY
 
-**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.7: v1.2 chiusa il 10/12/2026 + eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e cerchio parlante del 16/12, "Top 10 auto 2026" del 17/12).** Questo file ne è il riassunto operativo.
+**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.8: v1.2 chiusa il 10/12/2026 + eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e cerchio parlante del 16/12, "Top 10 auto 2026" e "La freccia" del 17/12).** Questo file ne è il riassunto operativo.
 Se qualcosa qui contraddice la Bibbia, vince la Bibbia: correggi questo file.
 
 ## Eccezione
@@ -11,6 +11,9 @@ ammessi (Bibbia v1.4).
 
 Eccezione del solo video **"Top 10 auto 2026"** (Giulio, 17/12): auto sprite 2D 3/4 frontale su blocchi che salgono,
 design vicino al vero senza marchi, targa "8BITITALY", Alex solo nel cerchio parlante (Bibbia v1.7).
+
+Eccezione del solo video **"La freccia, questa sconosciuta"** (Giulio, 17/12): italiano, 90 s, "cazzo" ammesso (audio
+intero, `∗` nelle scritte), 3 "Capisci?", Spicchio in macchina, IMPACT alla comparsa del SUV (Bibbia v1.8).
 
 Eccezione del solo video **"Columbus" v2** (Giulio, 16/12): 97 s (95 s dopo la nuova scena 1 del 17/12); Spicchio solo in mare (Bibbia v1.5).
 
