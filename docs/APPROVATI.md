@@ -132,3 +132,9 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 16/12): render e thumbnail di Columbus v2 ("Ok, prepara il pacchetto pubblicazione"). Archivio e
   pacchetto pubblicazione in `archive/columbus_v2/`.
 - TERMINATO E ARCHIVIATO (Giulio, 16/12): Columbus v2 con la thumbnail a scritta allungata; ramo unito in main.
+
+## Top 10 auto 2026 (17/12/2026)
+- APPROVATO (Giulio, 17/12): eccezioni della Bibbia v1.7 (auto sprite 2D 3/4 su blocchi che salgono, design vicino al
+  vero senza marchi, targa "8BITITALY", Alex solo nel cerchio parlante, dati gen-nov presentati come "2026").
+- PROVA (17/12): sprite della Panda (Pandina) in codice, modello a sezioni proiettato in 3/4, targa 8BITITALY,
+  5 colori. File: `tools/auto_sprite.py`, `output/top10_auto/01_panda.png`.
