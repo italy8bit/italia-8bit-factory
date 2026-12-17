@@ -145,3 +145,8 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 17/12): le 10 auto (anche l'Aygo X al posto della vecchia Aygo della foto), colori a caso col
   seme 2026, targa 8BITITALY, nome sopra l'auto su due righe centrate (MARCA / MODELLO, ARCADE).
   File: `tools/auto_modelli.py`, `tools/auto_sprite.py` (`etichetta`), `output/top10_auto/02_dieci_auto.png`.
+- APPROVATO (Giulio, 17/12): hook con tutte e 10 le auto a rotazione (una per battito), bagliore pop pixelato che
+  ruota (fatto da Claude), niente Alex né cerchio nell'hook (il cerchio arriva dalla scena 2), numero "27,665" in oro
+  + "CARS SOLD" sul blocco, fondo cielo giorno + tetti lontani + pavimento chiaro, blocchi color cartone, finale che
+  torna all'hook per il loop; Yaris 27,665 (numero di Giulio).
+- IN REVISIONE (17/12): storyboard 17 quadri. File: `tools/storyboard_top10_auto.py`, `output/top10_auto/03_storyboard.png`.

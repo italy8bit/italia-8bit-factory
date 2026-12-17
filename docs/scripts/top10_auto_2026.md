@@ -20,6 +20,13 @@ Base: prompt della chat del 17/12 + decisioni di Giulio del 17/12 (sotto). Stato
   che ruota**. Titolo in alto "TOP 10" + "BEST SELLING CARS"; titolo in basso "OF 2026 IN ITALY".
 - **Nome sopra ogni auto:** due righe centrate, MARCA sopra e MODELLO sotto (es. FIAT / GRANDE PANDA).
 
+## Decisioni di Giulio (17/12, sera)
+- Hook: **tutte e 10** le auto a rotazione, una per battito (0,5 s): 10 auto in 5 s, poi i titoli escono.
+- Bagliore: lo decide Claude (raggi giallo/arancio pixelati che girano).
+- Hook senza Alex e senza cerchio: la voce dell'hook è fuori campo con i sottotitoli; il cerchio compare dalla scena 2.
+- Numero "27,665" + "CARS SOLD", fondo con cielo e tetti lontani, loop che torna all'hook: ok.
+- Yaris: si usa 27,665.
+
 ## Dati (cumulato UNRAE gennaio-novembre 2026; altezze in proporzione, base 0)
 | Pos | Modello | Immatricolazioni | Altezza (Yaris = 1) | Fonti |
 |---|---|---|---|---|

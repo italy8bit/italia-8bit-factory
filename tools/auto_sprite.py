@@ -236,14 +236,16 @@ def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True
     d = _Decal(auto)
     decal(d)
 
-    W0, H0 = int(L * s * 1.25 + 60), int((2.4 + blocco) * s + 50)
-    ox, oy = W0 // 2, int(H0 * 0.72)
+    W0 = int(L * s * 1.25 + 60)
+    oy = int(2.3 * s) + 30                      # terra dell'auto: sopra c'è l'auto, sotto l'eventuale blocco
+    H0 = oy + int(blocco * s * 1.15) + int(0.6 * s) + 30
+    ox = W0 // 2
     mat_buf = np.full((H0, W0), -1, np.int32)
     val_buf = np.zeros((H0, W0), np.float32)
     names = []
 
-    def paint(mat, pts3, normale, valore=None, liscio=False):
-        P, z = cam.p(np.array(pts3), centro)
+    def paint(mat, pts3, normale, valore=None, liscio=False, camera=None):
+        P, z = (camera or cam).p(np.array(pts3), centro)
         P = P + (ox, oy)
         n = np.array(normale, float) if normale is not None else _normale(pts3)
         if n @ cam.v > 0.02 and normale is None:
@@ -274,8 +276,8 @@ def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True
         for f in ([c[0], c[1], c[2], c[3]], [c[0], c[3], b_[3], b_[0]], [c[3], c[2], b_[2], b_[3]],
                   [c[1], c[0], b_[0], b_[1]], [c[2], c[1], b_[1], b_[2]]):
             n = _normale(f)
-            if n @ cam.v < 0:
-                paint("blocco", f, n)
+            if n @ cam.v < 0:   # il blocco senza fuga verso il basso (spigoli verticali dritti, come una colonna)
+                paint("blocco", f, n, camera=Camera(s, yaw, elev, dist=1e4))
     tr = auto["carreggiata"]
     for x0, r in auto["ruote"]:
         _ruota(paint, x0, r, -tr, auto)
