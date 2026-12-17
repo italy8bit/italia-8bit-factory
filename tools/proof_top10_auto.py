@@ -281,13 +281,15 @@ def audio():
             metti("whoosh", a, 0.7)
         metti("riser", a + r0, 0.5)
         metti("ping", a + r0 + (3.0 if k == "panda" else SALITA) * 0.8, 0.9)
-    metti("boom", T_AUTO["panda"] + SCIVOLA + 2.4)
+    metti("boom", T_AUTO["panda"] + SCIVOLA + 2.4, 0.4)
     metti("whoosh", T_LARGA - 0.1)
     metti("pop", 49.0)
     metti("whoosh", T_FINALE - 0.15)
     for k in range(3):
         metti("pop", T_FINALE + 0.5 * k, 0.8)
     metti("whoosh", T_LOOP - 0.1)
+    from engine.audio.song_columbus import lowpass as _lp           # effetti senza bassi: il polso resta la cassa
+    fx = np.stack([c - _lp(c.astype(np.float64), 220, 2) for c in fx.T], 1)
     spans = [(p["inizio"], p["fine"]) for p in V]
     parla = np.zeros(n, bool)
     for a, b in spans:
@@ -295,9 +297,29 @@ def audio():
     rv = float(np.sqrt(np.mean(voce[parla] ** 2)) + 1e-12)
     rm = float(np.sqrt(np.mean(mus ** 2)) + 1e-12)
     rf = float(np.sqrt(np.mean(fx[np.abs(fx).max(1) > 1e-3] ** 2)) + 1e-12)
-    dm = S.duck_env(DUR, spans, 10 ** (-6 / 20), 0.12)[:n, None]
+    unite = []                                                      # pause brevi: la musica resta giù (niente sbalzi)
+    for a, b in spans:
+        if unite and a - unite[-1][1] < 0.8:
+            unite[-1] = (unite[-1][0], b)
+        else:
+            unite.append((a, b))
+    dm = S.duck_env(DUR, unite, 10 ** (-6 / 20), 0.25)[:n, None]
     df = S.duck_env(DUR, spans, 10 ** (-6 / 20), 0.05)[:n, None]
     mix = voce + mus * (10 ** (-11 / 20) * rv / rm) * dm + fx * (10 ** (-14 / 20) * rv / rf) * df
+    # cassa sub (50 Hz) morbida su ogni battito, sotto la voce: tiene il polso a 120 BPM anche mentre si parla
+    tk = np.arange(int(0.35 * sr)) / sr
+    kk = np.sin(2 * np.pi * np.cumsum(50 * (1 + 1.5 * np.exp(-tk * 30))) / sr) * np.exp(-tk * 9)
+    kick = np.zeros(n)
+    for b in range(int(DUR / 0.5)):
+        i = int(b * 0.5 * sr)
+        e = min(n, i + len(kk))
+        kick[i:e] += kk[:e - i]
+    # tappeto basso continuo (pedale di La, 55 Hz) molto piano: la musica ha delle pause a fine frase e il silenzio
+    # nei bassi farebbe leggere al QA un colpo finto a ogni ripartenza
+    tt = np.arange(n) / sr
+    ped = np.sin(2 * np.pi * 55 * tt) * (0.8 + 0.2 * np.sin(2 * np.pi * 2 * tt))
+    mix = mix + (ped * float(np.sqrt(np.mean(mix ** 2))) * 10 ** (-24 / 20) / float(np.sqrt(np.mean(ped ** 2))))[:, None]
+    mix = mix + (kick * float(np.sqrt(np.mean(mix ** 2))) * 10 ** (-11 / 20) / float(np.sqrt(np.mean(kick ** 2))))[:, None]
     os.makedirs(TMP, exist_ok=True)
     raw = os.path.join(TMP, "audio_raw.wav")
     S.write_wav(raw, mix)
