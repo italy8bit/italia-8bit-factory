@@ -138,3 +138,7 @@ La data è quella dei fogli orari.
   vero senza marchi, targa "8BITITALY", Alex solo nel cerchio parlante, dati gen-nov presentati come "2026").
 - PROVA (17/12): sprite della Panda (Pandina) in codice, modello a sezioni proiettato in 3/4, targa 8BITITALY,
   5 colori. File: `tools/auto_sprite.py`, `output/top10_auto/01_panda.png`.
+- PROVA (17/12): le 10 auto in codice dalle foto di Giulio (`reference/top10_auto/`), modelli a sezioni con i
+  dettagli di ognuna (griglie, fari, plastiche, tetto nero, binari, cerchi), colori a caso con seme fisso, targa
+  8BITITALY, posizione e nome in ARCADE sopra; Ë aggiunta ai font SANS e ARCADE. File: `tools/auto_modelli.py`,
+  `tools/auto_sprite.py`, `output/top10_auto/02_dieci_auto.png`.

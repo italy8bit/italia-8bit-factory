@@ -53,6 +53,7 @@ MAT = {   # materiali fissi
     "cerchio": _ramp("#2a2c32", "#4e525a", "#7c8088", "#aeb2b8", "#dadcde"),
     "nero": _ramp("#050508", "#0c0c10", "#16161c"),
     "fendi": _ramp("#6a6a60", "#b0ae9c", "#e8e4cc", "#fffbe8"),
+    "tetto_nero": _ramp("#08080c", "#12121a", "#1e1e2a", "#30323f", "#4c5064"),
 }
 TARGA_BLU = _hx("#1c4ab0")
 TARGA_BIANCO = _hx("#f4f6f8")
@@ -63,84 +64,12 @@ TARGA_GIALLO = _hx("#f4d23c")
 LUCE = np.array([-0.62, 0.32, 0.72])
 LUCE = LUCE / np.linalg.norm(LUCE)
 
-# ----------------------------------------------------------------------------------------------- modelli
-# Sezione: (x, zb fondo, zl spigolo basso, zc cintura, zt tetto, wb, wl, wc, wt)  metri; x dal muso (0) alla coda,
-# w = mezza larghezza. Tra due sezioni: facce piane.
-# Decalcomanie sul fianco: poligoni in (x, z); sul frontale: poligoni in (y, z) (y = 0 al centro, + verso il fianco
-# visibile).
-
-PANDA = {
-    "nome": "Fiat Panda",
-    "L": 3.65,
-    "sezioni": [
-        # x     zb    zl    zc    zt    wb    wl    wc    wt
-        (0.00, 0.26, 0.36, 0.84, 0.88, 0.72, 0.76, 0.74, 0.66),
-        (0.10, 0.22, 0.34, 0.90, 0.94, 0.79, 0.81, 0.79, 0.72),
-        (0.78, 0.22, 0.34, 0.96, 0.99, 0.81, 0.82, 0.80, 0.74),
-        (1.50, 0.22, 0.34, 0.98, 1.54, 0.81, 0.82, 0.79, 0.62),
-        (3.30, 0.22, 0.34, 0.99, 1.55, 0.81, 0.82, 0.79, 0.62),
-        (3.52, 0.24, 0.36, 0.98, 1.50, 0.79, 0.81, 0.77, 0.60),
-        (3.65, 0.30, 0.40, 0.94, 1.40, 0.74, 0.77, 0.73, 0.56),
-    ],
-    "parabrezza": (0.78, 1.50),
-    "ruote": [(0.70, 0.30), (3.00, 0.30)],     # (x asse, raggio)
-    "carreggiata": 0.70,
-    "binari": (1.70, 3.35, 0.52),              # barre sul tetto: da x, a x, y
-    "specchio": 1.02,
-}
-
-
-def _panda_decal(d):
-    """Dettagli della Panda (terza serie, 2011, "Pandina" aggiornata 2024): forme "squircle", plastiche nere."""
-    sq = _squircle
-    # --- fianco
-    d.lato("plastica", [(0.05, 0.20), (3.62, 0.20), (3.62, 0.44), (3.05, 0.44), (2.94, 0.40), (0.86, 0.40),
-                        (0.75, 0.44), (0.05, 0.44)])                    # fascia bassa nera
-    d.lato("plastica", sq(1.05, 0.58, 3.20, 0.66, 0.04))                 # modanatura di protezione sulle porte
-    d.lato("vetro", [(1.06, 1.01), (1.52, 1.46), (2.12, 1.46), (2.12, 1.01)])     # finestrino anteriore
-    d.lato("plastica", [(2.12, 1.01), (2.12, 1.47), (2.22, 1.47), (2.22, 1.01)])  # montante centrale nero
-    d.lato("vetro", [(2.22, 1.01), (2.22, 1.46), (2.88, 1.46), (2.88, 1.01)])     # finestrino posteriore
-    d.lato("vetro", sq(3.00, 1.06, 3.40, 1.44, 0.07))                    # terzo finestrino (montante in tinta)
-    d.linea([(1.04, 0.46), (1.04, 0.99), (1.20, 1.18)])                  # porta anteriore
-    d.linea([(2.17, 0.46), (2.17, 0.99)])
-    d.linea([(2.92, 0.46), (2.92, 0.99), (2.98, 1.06)])                  # porta posteriore
-    d.lato("plastica", sq(1.78, 0.86, 1.92, 0.89, 0.01))                  # maniglie
-    d.lato("plastica", sq(2.70, 0.86, 2.84, 0.89, 0.01))
-    # passaruota squadrati (allargati in plastica nera)
-    for x0, r in PANDA["ruote"]:
-        d.arco("plastica", x0, r + 0.05, r + 0.11, 0.30)
-    # --- frontale
-    for s in (1, -1):
-        d.fronte("faro", sq(s * 0.36, 0.69, s * 0.73, 0.87, 0.06))       # fari "squircle" agli angoli
-        d.fronte("cromo", sq(s * 0.42, 0.73, s * 0.52, 0.82, 0.03))
-        d.fronte("fendi", sq(s * 0.52, 0.42, s * 0.62, 0.48, 0.02))      # fendinebbia nel paraurti
-    d.fronte("plastica", sq(-0.30, 0.73, 0.30, 0.81, 0.03))              # griglia stretta tra i fari
-    d.fronte("cromo", [(-0.27, 0.765), (0.27, 0.765), (0.27, 0.78), (-0.27, 0.78)])
-    d.fronte("plastica", [(-0.74, 0.26), (0.74, 0.26), (0.74, 0.52), (0.46, 0.52), (0.40, 0.58),
-                          (-0.40, 0.58), (-0.46, 0.52), (-0.74, 0.52)])  # paraurti basso nero
-    d.fronte("nero", sq(-0.38, 0.30, 0.38, 0.40, 0.03))                  # presa d'aria bassa
-    d.targa(0.0, 0.47)                                                  # centro della targa (y, z)
-
-
-AUTO = {"panda": (PANDA, _panda_decal)}
-
-
-def _squircle(x0, z0, x1, z1, r, n=4):
-    """Rettangolo con angoli arrotondati (lista di punti)."""
-    if x0 > x1:
-        x0, x1 = x1, x0
-    r = min(r, (x1 - x0) / 2, (z1 - z0) / 2)
-    pts = []
-    for cx, cz, a0 in ((x1 - r, z1 - r, 0), (x0 + r, z1 - r, 90), (x0 + r, z0 + r, 180), (x1 - r, z0 + r, 270)):
-        for i in range(n + 1):
-            a = math.radians(a0 + 90 * i / n)
-            pts.append((cx + r * math.cos(a), cz + r * math.sin(a)))
-    return pts
+from tools.auto_modelli import AUTO, CLASSIFICA, squircle as _squircle  # noqa: E402
 
 
 # ----------------------------------------------------------------------------------------------- proiezione
 class Camera:
-    def __init__(self, s=62.0, yaw=38.0, elev=11.0, dist=9.0):
+    def __init__(self, s=62.0, yaw=30.0, elev=8.0, dist=6.0):
         a, e = math.radians(yaw), math.radians(elev)
         # la camera sta davanti (x negativo), dal lato visibile (y positivo), in alto
         c = np.array([-math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)])
@@ -178,6 +107,22 @@ class _Decal:
             if z <= zz:
                 return wa + (wz - wa) * (z - za) / max(1e-6, zz - za)
         return wt
+
+    def prof(self, x):
+        """(zb, zl, zc, zt) della carrozzeria in x."""
+        S = self.a["sezioni"]
+        xs = [s[0] for s in S]
+        x = min(max(x, xs[0]), xs[-1])
+        i = max(0, min(len(S) - 2, int(np.searchsorted(xs, x, side="right")) - 1))
+        t = (x - S[i][0]) / max(1e-6, S[i + 1][0] - S[i][0])
+        return tuple(S[i][k] * (1 - t) + S[i + 1][k] * t for k in (1, 2, 3, 4))
+
+    def arco_quadro(self, mat, x0, r0, r1, zc):
+        """Passaruota squadrato (trapezio), come Avenger e Grande Panda."""
+        o = [(x0 + r1 + 0.04, zc - 0.10), (x0 + r1 - 0.02, zc + r1 * 0.80), (x0 - r1 + 0.02, zc + r1 * 0.80),
+             (x0 - r1 - 0.04, zc - 0.10)]
+        i = [(x0 - r0, zc - 0.10), (x0 - r0 + 0.04, zc + r0 * 0.75), (x0 + r0 - 0.04, zc + r0 * 0.75), (x0 + r0, zc - 0.10)]
+        self.lato(mat, o + i, off=0.012)
 
     def lato(self, mat, pts, off=0.006):
         self.items.append((mat, [(x, self._hw(x, z) + off, z) for x, z in _dens(pts)], (0, 1, 0)))
@@ -258,7 +203,7 @@ def targa_img(testo="8BIT ITALY", con_gruppi=False):
 
 
 # ----------------------------------------------------------------------------------------------- render
-def sprite(nome="panda", colore="giallo", s=62.0, yaw=38.0, elev=11.0, ombra=True, blocco=0.0):
+def sprite(nome="panda", colore="giallo", s=56.0, yaw=30.0, elev=8.0, ombra=True, blocco=0.0):
     """Disegna l'auto. Ritorna (rgba, (x, y) del punto a terra sotto il centro dell'auto).
     blocco > 0: disegna sotto l'auto anche un parallelepipedo di prova alto `blocco` metri (stessa camera)."""
     auto, decal = AUTO[nome]
@@ -273,8 +218,14 @@ def sprite(nome="panda", colore="giallo", s=62.0, yaw=38.0, elev=11.0, ombra=Tru
         for k in range(len(ra)):
             q = [ra[k], ra[(k + 1) % len(ra)], rb[(k + 1) % len(ra)], rb[k]]
             mat = "carro"
-            if k in (3, 4) and auto["parabrezza"][0] <= (a[0] + b[0]) / 2 <= auto["parabrezza"][1]:
-                mat = "vetro"
+            xm = (a[0] + b[0]) / 2
+            if k in (3, 4):
+                if auto["parabrezza"][0] <= xm <= auto["parabrezza"][1]:
+                    mat = "vetro"
+                elif xm > auto["parabrezza"][1] and auto.get("tetto") == "nero":
+                    mat = "tetto_nero"
+            if k in (2, 5) and xm > auto["parabrezza"][0] and auto.get("montanti") == "nero":
+                mat = "tetto_nero"
             if k == 8:
                 mat = "nero"
             polys.append((mat, q, None))
@@ -285,7 +236,7 @@ def sprite(nome="panda", colore="giallo", s=62.0, yaw=38.0, elev=11.0, ombra=Tru
     d = _Decal(auto)
     decal(d)
 
-    W0, H0 = int(L * s * 1.25 + 40), int((2.3 + blocco) * s + 40)
+    W0, H0 = int(L * s * 1.25 + 60), int((2.4 + blocco) * s + 50)
     ox, oy = W0 // 2, int(H0 * 0.72)
     mat_buf = np.full((H0, W0), -1, np.int32)
     val_buf = np.zeros((H0, W0), np.float32)
@@ -298,6 +249,8 @@ def sprite(nome="panda", colore="giallo", s=62.0, yaw=38.0, elev=11.0, ombra=Tru
         if n @ cam.v > 0.02 and normale is None:
             return
         v = valore if valore is not None else 0.30 + 0.70 * max(0.0, float(n @ LUCE))
+        if mat == "vetro":   # vetri scuri come nelle foto, il riflesso lo fa la banda diagonale
+            v = 0.18 + 0.30 * max(0.0, float(n @ LUCE))
         im = Image.new("L", (W0, H0), 0)
         ImageDraw.Draw(im).polygon([tuple(p) for p in np.round(P - 0.5).astype(int).tolist()], fill=255)
         m = np.asarray(im) > 0
@@ -325,7 +278,7 @@ def sprite(nome="panda", colore="giallo", s=62.0, yaw=38.0, elev=11.0, ombra=Tru
                 paint("blocco", f, n)
     tr = auto["carreggiata"]
     for x0, r in auto["ruote"]:
-        _ruota(paint, x0, r, -tr)
+        _ruota(paint, x0, r, -tr, auto)
     order = sorted(polys, key=lambda t: -float(np.mean(cam.p(np.array(t[1]), centro)[1])))
     for mat, q, nrm in order:
         paint(mat, q, nrm, liscio=(mat == "carro"))
@@ -333,14 +286,16 @@ def sprite(nome="panda", colore="giallo", s=62.0, yaw=38.0, elev=11.0, ombra=Tru
         nn = np.array(n, float)
         paint(mat, pts, n, valore=0.30 + 0.70 * max(0.0, float(nn @ LUCE)))
     for x0, r in auto["ruote"]:
-        _ruota(paint, x0, r, tr + 0.08)
-    if auto.get("specchio"):
-        xs = auto["specchio"]
-        y0 = d._hw(xs, 1.0)
-        paint("plastica", [(xs, y0, 0.98), (xs + 0.16, y0, 0.98), (xs + 0.16, y0 + 0.17, 1.04), (xs + 0.02, y0 + 0.17, 1.10),
-                           (xs, y0, 1.10)], (0, 1, 0))
-        paint("plastica", [(xs - 0.02, y0, 0.98), (xs - 0.02, y0 + 0.17, 1.02), (xs - 0.02, y0 + 0.17, 1.10),
-                           (xs - 0.02, y0, 1.10)], (-1, 0, 0))
+        _ruota(paint, x0, r, tr + 0.08, auto)
+    if auto.get("specchio"):   # specchietto alla base del montante A
+        xs = auto["xa"] + 0.24
+        zc = d.prof(xs)[2]
+        y0 = d._hw(xs, zc + 0.02)
+        m = "carro" if auto["specchio"] == "tinta" else "tetto_nero"
+        paint(m, [(xs, y0, zc - 0.01), (xs + 0.16, y0, zc - 0.01), (xs + 0.16, y0 + 0.18, zc + 0.04),
+                  (xs + 0.02, y0 + 0.18, zc + 0.11), (xs, y0, zc + 0.12)], (0, 1, 0))
+        paint(m, [(xs - 0.02, y0, zc - 0.01), (xs - 0.02, y0 + 0.18, zc + 0.03), (xs - 0.02, y0 + 0.18, zc + 0.11),
+                  (xs - 0.02, y0, zc + 0.12)], (-1, 0, 0))
 
     # colori
     rampe = dict(MAT)
@@ -384,8 +339,10 @@ def sprite(nome="panda", colore="giallo", s=62.0, yaw=38.0, elev=11.0, ombra=Tru
 
     # binari sul tetto (barre nere con due piedini)
     if auto.get("binari"):
-        x0, x1, yb = auto["binari"]
-        zt = max(s_[4] for s_ in S) + 0.05
+        x0, x1 = auto["xb"] + 0.20, auto["xc"] + 0.05
+        yb = auto["sezioni"][3][8] * 0.85
+        zt = auto["H"] + 0.06
+        rr = MAT["plastica"] if auto["binari"] == "nero" else MAT["cromo"]
         for yy_ in (yb, -yb):
             pts = [(x0, yy_, zt - 0.04), (x0 + 0.1, yy_, zt), (x1 - 0.1, yy_, zt), (x1, yy_, zt - 0.04)]
             P, _ = cam.p(np.array(pts), centro)
@@ -394,7 +351,7 @@ def sprite(nome="panda", colore="giallo", s=62.0, yaw=38.0, elev=11.0, ombra=Tru
                 for (x, y) in _bres(a0, b0, a1, b1):
                     for dy in (0, 1):
                         if 0 <= y + dy < H and 0 <= x < W:
-                            rgb[y + dy, x] = MAT["plastica"][2 if dy == 0 else 1]
+                            rgb[y + dy, x] = rr[3 if dy == 0 else 1]
                             alpha[y + dy, x] = True
 
     # targa (frontale): incollata in piano, con la stessa inclinazione del muso
@@ -442,7 +399,7 @@ def sprite(nome="panda", colore="giallo", s=62.0, yaw=38.0, elev=11.0, ombra=Tru
 
 def _ombra(out, cam, centro, auto, ox, oy, libero):
     """Ombra a pixel sotto l'auto (dither 50%), dietro a tutto."""
-    L, w = auto["L"], 0.86
+    L, w = auto["L"], auto["W"] + 0.04
     pts = [(-0.05, -w, 0), (L + 0.05, -w, 0), (L + 0.05, w + 0.12, 0), (-0.05, w + 0.12, 0)]
     P, _ = cam.p(np.array(pts), centro)
     im = Image.new("L", out.shape[1::-1], 0)
@@ -475,20 +432,34 @@ def _normale(pts):
     return n / nn if nn else np.array([0, 0, 1.0])
 
 
-def _ruota(paint, x0, r, y):
-    """Gomma, cerchio a 5 razze stilizzato, mozzo. Nel piano del fianco a y."""
+def _ruota(paint, x0, r, y, auto=None):
+    """Gomma + cerchio nel piano del fianco a y. Stili: 'lega' (argento a razze), 'scuro' (bicolore: razze lucide
+    su fondo scuro, come i cerchi diamantati), 'coperchio' (disco piatto con 4 grandi aperture, Grande Panda)."""
+    stile = (auto or {}).get("cerchio", "lega")
+    n_r = (auto or {}).get("raggi", 5)
     circ = lambda rr, n=28: [(x0 + rr * math.cos(2 * math.pi * i / n), y, r + rr * math.sin(2 * math.pi * i / n))
                              for i in range(n)]
     paint("gomma", circ(r), (0, 1, 0), valore=0.45)
-    paint("cerchio", circ(r * 0.66), (0, 1, 0), valore=0.55)
-    paint("gomma", circ(r * 0.56), (0, 1, 0), valore=0.2)
-    for k in range(5):
-        a = 2 * math.pi * k / 5 + 0.3
-        w = 0.16
-        pts = [(x0 + r * 0.12 * math.cos(a + s_), y, r + r * 0.12 * math.sin(a + s_)) for s_ in (-0.9, 0.9)]
-        pts += [(x0 + r * 0.58 * math.cos(a + s_), y, r + r * 0.58 * math.sin(a + s_)) for s_ in (w, -w)]
-        paint("cerchio", [pts[0], pts[1], pts[2], pts[3]], (0, 1, 0), valore=0.75)
-    paint("cerchio", circ(r * 0.16, 12), (0, 1, 0), valore=0.95)
+    rim = 0.70
+    if stile == "coperchio":
+        paint("cerchio", circ(r * rim), (0, 1, 0), valore=0.62)
+        for k in range(4):
+            a = math.pi / 2 * k + math.pi / 4
+            c = (x0 + r * 0.40 * math.cos(a), r + r * 0.40 * math.sin(a))
+            paint("gomma", [(c[0] + r * 0.17 * math.cos(2 * math.pi * i / 10), y, c[1] + r * 0.17 * math.sin(2 * math.pi * i / 10))
+                            for i in range(10)], (0, 1, 0), valore=0.25)
+        paint("cerchio", circ(r * 0.14, 12), (0, 1, 0), valore=0.95)
+        return
+    fondo = 0.55 if stile == "lega" else 0.15
+    paint("cerchio", circ(r * rim), (0, 1, 0), valore=fondo)
+    paint("gomma", circ(r * (rim - 0.10)), (0, 1, 0), valore=0.2)
+    w = 0.30 / max(1, n_r / 5)
+    for k in range(n_r):
+        a = 2 * math.pi * k / n_r + 0.3
+        pts = [(x0 + r * 0.12 * math.cos(a + s_), y, r + r * 0.12 * math.sin(a + s_)) for s_ in (-0.7, 0.7)]
+        pts += [(x0 + r * (rim - 0.04) * math.cos(a + s_), y, r + r * (rim - 0.04) * math.sin(a + s_)) for s_ in (w / 2, -w / 2)]
+        paint("cerchio", [pts[0], pts[1], pts[2], pts[3]], (0, 1, 0), valore=0.80 if stile == "lega" else 0.70)
+    paint("cerchio", circ(r * 0.15, 12), (0, 1, 0), valore=0.95 if stile == "lega" else 0.35)
 
 
 def _bres(x0, y0, x1, y1):
@@ -527,45 +498,56 @@ def _allunga(im, h):
     return out
 
 
-def foglio():
+COLORI = ("rosso", "giallo", "blu", "bianco", "verde")
+
+
+def colori_casuali(seme=2026):
+    """Un colore per auto, a caso ma ripetibile (seme fisso): ogni colore due volte, mai uguale alla vicina."""
+    import random
+    rnd = random.Random(seme)
+    while True:
+        c = list(COLORI) * 2
+        rnd.shuffle(c)
+        if all(a != b for a, b in zip(c, c[1:])):
+            return {k: c[i] for i, (_, k, _, _) in enumerate(CLASSIFICA)}
+
+
+def foglio(path=None):
+    """Foglio unico: le 10 auto (nativo x2) con posizione e nome sopra (font ARCADE, non copre l'auto)."""
+    from engine.gfx import arcade_font as AF
     os.makedirs(OUT, exist_ok=True)
-    W, H = 1080, 1500
-    sheet = Image.new("RGB", (W, H), (24, 30, 46))
+    col = colori_casuali()
+    CW, CH, K = 300, 210, 2
+    sheet = Image.new("RGB", (CW * 2 * K, CH * 5 * K + 60), (24, 30, 46))
+    for i, (pos, key, a, _) in enumerate(sorted(CLASSIFICA, key=lambda t: -t[0])):
+        cx, cy = (i % 2) * CW, (i // 2) * CH
+        cell = Image.new("RGB", (CW, CH), (0, 0, 0))
+        g = np.zeros((CH, CW, 3), np.uint8)
+        for y in range(CH):
+            t = y / (CH - 1)
+            g[y] = (np.array([52, 112, 192]) * (1 - t) + np.array([156, 204, 236]) * t).astype(np.uint8)
+        g[CH - 40:] = (214, 216, 222)
+        cell = Image.fromarray(g)
+        spr, foot = sprite(key, col[key])
+        sp = Image.fromarray(spr)
+        x0 = (CW - spr.shape[1]) // 2
+        y0 = CH - 20 - spr.shape[0] + (spr.shape[0] - foot[1]) - 6
+        cell.paste(sp, (x0, y0), sp)
+        num = AF.render(str(pos), "gold")
+        nome = AF.render(a["nome"], "cream")
+        wtot = num.width + 6 + nome.width
+        ty = max(4, y0 - nome.height - 4)
+        if wtot > CW - 8:   # nome lungo: scala 1, va su due righe? qui resta su una riga, il numero a sinistra
+            pass
+        lx = max(4, (CW - wtot) // 2)
+        cell.paste(num, (lx, ty), num)
+        cell.paste(nome, (lx + num.width + 6, ty), nome)
+        sheet.paste(cell.resize((CW * K, CH * K), Image.NEAREST), (cx * K, cy * K))
     from engine.gfx import font as F
-
-    def scritta(x, y, t, sc=3, col=(236, 244, 248)):
-        m = F.render_mask(t, "sans", sc)[0]
-        sheet.paste(Image.new("RGB", (m.shape[1], m.shape[0]), col), (x, y), Image.fromarray((m * 255).astype(np.uint8)))
-
-    # 1) in scena: cielo, blocco e Panda gialla, nativo 360x400 -> x3
-    sc = Image.new("RGB", (360, 300), (0, 0, 0))
-    a = np.zeros((300, 360, 3), np.uint8)
-    for y in range(300):
-        t = y / 299
-        a[y] = (np.array([46, 110, 196]) * (1 - t) + np.array([150, 200, 236]) * t).astype(np.uint8)
-    a[230:] = (206, 210, 220)
-    sc = Image.fromarray(a)
-    spr, foot = sprite("panda", "giallo", blocco=3.0)
-    sp = Image.fromarray(spr)
-    sc.paste(sp, (180 - foot[0], 150 - foot[1]), sp)
-    sheet.paste(sc.resize((1080, 900), Image.NEAREST), (0, 0))
-    scritta(24, 24, "PANDA (PANDINA)  -  SPRITE 3/4  -  PROVA", 3)
-    scritta(24, 870, "IN SCENA SUL BLOCCO, NATIVO X3", 2)
-
-    # 2) colori, nativo x2 (due righe)
-    sheet = _allunga(sheet, 1900)
-    dr = ImageDraw.Draw(sheet)
-    for i, col in enumerate(("rosso", "blu", "bianco", "verde")):
-        spr, _ = sprite("panda", col, ombra=False)
-        im = Image.fromarray(spr).resize((spr.shape[1] * 2, spr.shape[0] * 2), Image.NEAREST)
-        sheet.paste(im, (40 + (i % 2) * 520, 930 + (i // 2) * 300), im)
-    scritta(24, 1530, "ALTRI COLORI (X2)", 2)
-    # 3) targa x8
-    T = targa_img()
-    ti = Image.fromarray(T).resize((T.shape[1] * 8, T.shape[0] * 8), Image.NEAREST)
-    sheet.paste(ti, (24, 1600), ti)
-    scritta(24 + ti.width + 24, 1630, "TARGA 8BITITALY (X8)", 2)
-    p = os.path.join(OUT, "01_panda.png")
+    m = F.render_mask("TOP 10 AUTO 2026 - SPRITE 3/4 - PROVA - COLORI A CASO (SEME 2026)", "sans", 2)[0]
+    sheet.paste(Image.new("RGB", (m.shape[1], m.shape[0]), (236, 244, 248)), (20, CH * 5 * K + 20),
+                Image.fromarray((m * 255).astype(np.uint8)))
+    p = path or os.path.join(OUT, "02_dieci_auto.png")
     sheet.save(p)
     return p
 
