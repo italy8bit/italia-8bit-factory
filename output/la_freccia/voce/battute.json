@@ -1,0 +1,177 @@
+[
+ {
+  "i": 0,
+  "scena": 1,
+  "chi": "A",
+  "testo": "Io non ce la faccio più. Ma possibile che in questo Paese nessuno sappia più usare la freccia quando guida?",
+  "durata": 5.44
+ },
+ {
+  "i": 1,
+  "scena": 1,
+  "chi": "S",
+  "testo": "La freccia?",
+  "durata": 0.771
+ },
+ {
+  "i": 2,
+  "scena": 1,
+  "chi": "A",
+  "testo": "Sì, Spicchio. Quella levetta a sinistra del volante. Si chiama leva degli indicatori di direzione. Non serve una laurea in ingegneria!",
+  "durata": 6.954
+ },
+ {
+  "i": 3,
+  "scena": 1,
+  "chi": "S",
+  "testo": "Ah, pensavo fosse un optional.",
+  "durata": 1.432
+ },
+ {
+  "i": 4,
+  "scena": 1,
+  "chi": "A",
+  "testo": "A quanto pare, per qualcuno sì.",
+  "durata": 1.526
+ },
+ {
+  "i": 5,
+  "scena": 2,
+  "chi": "A",
+  "testo": "Devi semplicemente spostare la mano di cinque centimetri. Cinque! Un piccolo movimento del polso e hai risolto il problema.",
+  "durata": 6.717
+ },
+ {
+  "i": 6,
+  "scena": 2,
+  "chi": "S",
+  "testo": "Ma non rischi di stancarti?",
+  "durata": 1.318
+ },
+ {
+  "i": 7,
+  "scena": 2,
+  "chi": "A",
+  "testo": "Certo. Meglio provocare un incidente che affaticare un dito.",
+  "durata": 2.87
+ },
+ {
+  "i": 8,
+  "scena": 2,
+  "chi": "A",
+  "testo": "Capisci?",
+  "durata": 0.625
+ },
+ {
+  "i": 9,
+  "scena": 3,
+  "chi": "A",
+  "testo": "Ma il capolavoro assoluto lo raggiungiamo in rotonda.",
+  "durata": 2.564
+ },
+ {
+  "i": 10,
+  "scena": 3,
+  "chi": "S",
+  "testo": "Sentiamo.",
+  "durata": 0.736
+ },
+ {
+  "i": 11,
+  "scena": 3,
+  "chi": "A",
+  "testo": "Io sono dietro di te. Tu entri, giri, rallenti... e non metti una cazzo di freccia!",
+  "durata": 4.087
+ },
+ {
+  "i": 12,
+  "scena": 3,
+  "chi": "S",
+  "testo": "Magari sta decidendo.",
+  "durata": 1.286
+ },
+ {
+  "i": 13,
+  "scena": 3,
+  "chi": "A",
+  "testo": "E io cosa sono? Un concorrente di Chi vuol essere milionario? Devo indovinare dove cazzo vuoi andare?",
+  "durata": 5.406
+ },
+ {
+  "i": 14,
+  "scena": 4,
+  "chi": "A",
+  "testo": "E poi ho notato una cosa curiosa: più la macchina costa, meno vengono utilizzate le frecce.",
+  "durata": 4.776
+ },
+ {
+  "i": 15,
+  "scena": 4,
+  "chi": "S",
+  "testo": "Una coincidenza?",
+  "durata": 1.05
+ },
+ {
+  "i": 16,
+  "scena": 4,
+  "chi": "A",
+  "testo": "No, no. Parliamo proprio del suv da centomila euro. Cerchi enormi, vetri oscurati, pelle ovunque... ma gli indicatori di direzione non pervenuti.",
+  "durata": 7.515
+ },
+ {
+  "i": 17,
+  "scena": 4,
+  "chi": "S",
+  "testo": "Però ha il parcheggio automatico.",
+  "durata": 1.633
+ },
+ {
+  "i": 18,
+  "scena": 4,
+  "chi": "A",
+  "testo": "Certo. La macchina sa parcheggiare da sola, ma il proprietario non sa comunicare dove vuole andare.",
+  "durata": 5.177
+ },
+ {
+  "i": 19,
+  "scena": 4,
+  "chi": "A",
+  "testo": "Capisci?",
+  "durata": 0.625
+ },
+ {
+  "i": 20,
+  "scena": 5,
+  "chi": "A",
+  "testo": "Eh, dimmelo! Ti presto dieci euro io! Così magari riesci a comprare anche le frecce posteriori!",
+  "durata": 4.674
+ },
+ {
+  "i": 21,
+  "scena": 6,
+  "chi": "S",
+  "testo": "Alex, ma non è che sei un po' nervoso?",
+  "durata": 1.643
+ },
+ {
+  "i": 22,
+  "scena": 6,
+  "chi": "A",
+  "testo": "Io? No. Sono una persona tranquillissima.",
+  "durata": 1.86
+ },
+ {
+  "i": 23,
+  "scena": 6,
+  "chi": "A",
+  "testo": "Vorrei solo sapere dove cazzo state andando.",
+  "durata": 2.318
+ },
+ {
+  "i": 24,
+  "scena": 6,
+  "chi": "A",
+  "testo": "Capisci?",
+  "durata": 0.625
+ }
+]
