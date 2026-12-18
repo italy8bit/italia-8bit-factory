@@ -204,3 +204,5 @@ La data è quella dei fogli orari.
   profondità conta solo gli oggetti "davanti": niente glitch nei sedili); zampe SOPRA il volante (il volante resta
   davanti al corpo); copertura bombata del colore del cruscotto sulla parte bassa del volante, che nasconde il vano
   piedi; leva all'altezza del mozzo. Variante cammello tolta.
+- PROVA (18/12): abitacolo v3b, tutto verde (Giulio): cruscotto, copertura, piantone, volante e leva in verdi scuri
+  (luminosità dei vecchi grigi e neri), cielo dell'auto verde chiaro (luminosità del vecchio crema).

@@ -63,8 +63,8 @@ export async function create(spec, { W, H }) {
   const fianco = col('#6b6e73');                                     // fianchi e poggiatesta grigi
   // pannelli porta nel verde di contrasto delle righe (niente rosso)
   const stoffaR = ptex((x, y) => ['basilico', 0.42 + 0.04 * (hash(x, y, 9) - 0.5) - ((x % 6 === 0) ? 0.06 : 0)], 16, [2, 2]);
-  const plast = col('#3e434e');                                     // plastica del cruscotto, tinta unita
-  const plastS = col('#2b2f37');
+  const plast = col('#2f4a36');                                     // plastica del cruscotto verde (luminosità della vecchia grigia)
+  const plastS = col('#20352a');
   const carr = col('#86c091');                                        // carrozzeria verde pastello (luminosità del vecchio azzurro)
   const carrS = col('#5a9a68');
   const crom = col('#d8dde0');
@@ -74,7 +74,7 @@ export async function create(spec, { W, H }) {
   const car = new THREE.Group(); scene.add(car);
   const o = (extra = {}) => Object.assign({ parent: car }, extra);
   box(2 * XW, 0.12, 3.0, tappeto, 0, -0.12, 0.25, o({ cast: false }));                 // pavimento
-  box(2 * XW + 0.1, 0.1, 2.25, glow('#c9c0b0'), 0, ROOF, 0.68, o());                    // cielo dell'auto (crema)
+  box(2 * XW + 0.1, 0.1, 2.25, glow('#aecaa2'), 0, ROOF, 0.68, o());                    // cielo dell'auto (verde chiaro, luminosità del vecchio crema)
   box(2 * XW + 0.16, 0.06, 2.3, carr, 0, ROOF + 0.1, 0.68, o());                       // tetto fuori
   // porte (fino alla cintura) con pannello, maniglia e tasca: davanti ai personaggi solo nella parte bassa
   for (const s of [-1, 1]) {
@@ -126,10 +126,10 @@ export async function create(spec, { W, H }) {
   box(2 * XW - 0.2, 0.05, 0.1, col('#e9e2d2'), 0.1, 0.44, -0.72, D);                      // barra imbottita
   // cassetto, bocchette, radio (tasti e manopole, niente scritte)
   for (const x of [-0.85, -0.12, 0.12, 0.85]) {
-    box(0.14, 0.09, 0.03, col('#141414'), x, 0.6, -0.74, D);
+    box(0.14, 0.09, 0.03, col('#0f1d14'), x, 0.6, -0.74, D);
     for (let k = 0; k < 3; k++) box(0.12, 0.01, 0.035, plast, x, 0.615 + k * 0.025, -0.74, D);
   }
-  box(0.26, 0.16, 0.05, col('#1a1a1a'), -0.06, 0.52, -0.7, D);                          // consolle al centro
+  box(0.26, 0.16, 0.05, col('#13241a'), -0.06, 0.52, -0.7, D);                          // consolle al centro
   box(0.1, 0.035, 0.055, glow('#e85a2a'), -0.1, 0.6, -0.695, D);                          // spia arancio della consolle
   for (const x of [-0.12, 0.0]) cyl(0.022, 0.022, 0.04, crom, x, 0.55, -0.67, 10, Object.assign({}, D, { rx: Math.PI / 2 }));
   // copertura del colore del cruscotto davanti alla parte bassa del volante (Giulio, 18/12): nasconde il vano piedi e
@@ -159,7 +159,7 @@ export async function create(spec, { W, H }) {
   const WH = { x: ALEX[0] + 0.03, y: 0.85, z: -0.27, tilt: 0.3 };  // centro del volante: le zampe in alto sul cerchio ("10 e 10")
   const vol = new THREE.Group(); vol.position.set(WH.x, WH.y, WH.z); vol.rotation.x = WH.tilt; car.add(vol);
   const V = { parent: vol, davanti: true };
-  const cuoio = col('#1c1c1e'), cuoioS = col('#2a2a2e');                                 // volante nero come la leva (Giulio, 18/12)
+  const cuoio = col('#13241a'), cuoioS = col('#1c3324');                                 // volante verde scurissimo come la leva (Giulio, 18/12)
   put(new THREE.TorusGeometry(0.2, 0.026, 8, 32), cuoio, 0, 0, 0, V);
   box(0.15, 0.1, 0.05, cuoio, 0, -0.06, 0.012, V);                                        // centro rettangolare, senza stemma
   box(0.11, 0.06, 0.052, cuoioS, 0, -0.04, 0.014, V);
@@ -172,12 +172,12 @@ export async function create(spec, { W, H }) {
   put(new THREE.CylinderGeometry(0.055, 0.07, 0.42, 12), plastS, WH.x, WH.y - 0.1, pz, Object.assign({}, D, { rx: Math.PI / 2 + WH.tilt }));
   // leva delle frecce (all'altezza del mozzo: resta sopra la copertura): a SINISTRA del piantone (lato guidatore -x), sale/scende col movimento (spec.levaFrames)
   const leva = new THREE.Group(); leva.position.set(WH.x - 0.05, WH.y + 0.05, WH.z - 0.09); car.add(leva);
-  // leva nera con anelli zigrinati e cappuccio (reference 03), senza simboli
+  // leva verde scurissima con anelli zigrinati e cappuccio (reference 03), senza simboli
   const LV = { parent: leva, rz: Math.PI / 2, davanti: true };
-  put(new THREE.CylinderGeometry(0.014, 0.019, 0.2, 10), col('#1c1c1e'), -0.1, 0, 0, LV);
-  for (let k = 0; k < 4; k++) put(new THREE.CylinderGeometry(0.021, 0.021, 0.008, 10), col(k % 2 ? '#3a3a3e' : '#141416'), -0.205 - k * 0.009, 0, 0, LV);
-  put(new THREE.CylinderGeometry(0.02, 0.022, 0.05, 10), col('#232326'), -0.265, 0, 0, LV);
-  put(new THREE.SphereGeometry(0.02, 10, 8), col('#232326'), -0.29, 0, 0, { parent: leva, davanti: true });
+  put(new THREE.CylinderGeometry(0.014, 0.019, 0.2, 10), col('#13241a'), -0.1, 0, 0, LV);
+  for (let k = 0; k < 4; k++) put(new THREE.CylinderGeometry(0.021, 0.021, 0.008, 10), col(k % 2 ? '#2a4232' : '#0d1a12'), -0.205 - k * 0.009, 0, 0, LV);
+  put(new THREE.CylinderGeometry(0.02, 0.022, 0.05, 10), col('#182c20'), -0.265, 0, 0, LV);
+  put(new THREE.SphereGeometry(0.02, 10, 8), col('#182c20'), -0.29, 0, 0, { parent: leva, davanti: true });
   // specchietto interno (dorso verso la camera)
   box(0.34, 0.11, 0.05, plastS, 0, 2.04, -0.62, o());
   box(0.03, 0.2, 0.03, plastS, 0, 2.15, -0.6, o());
