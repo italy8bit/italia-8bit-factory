@@ -106,7 +106,8 @@ def fotogramma(cam, opt, t=0.25):
     # profondità dei soli oggetti "davanti": sedili e schienali non coprono mai i personaggi (niente glitch)
     depth = profondita(next(iter(frames(dict(ws, depthPass=True, soloDavanti=True), [(t, t)]))))
     fin = finish_frame(raw, spec, bd, t)
-    return personaggi(fin, cam, depth, spi_expr=opt.get("spi_expr", "neutro"))
+    return personaggi(fin, cam, depth, i=opt.get("i", 0), alex_expr=opt.get("alex_expr", "sicuro"),
+                      spi_expr=opt.get("spi_expr", "neutro"))
 
 
 # ---------------------------------------------------------------- 1b: primo piano della zampa sulla leva

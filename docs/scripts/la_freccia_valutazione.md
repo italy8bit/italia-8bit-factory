@@ -83,3 +83,17 @@ I tempi veri si fissano sulla voce registrata (come per Columbus).
   trascrizione automatica (faster-whisper).
 - Ogni battuta di Chatterbox ha una filigrana audio invisibile (Perth) messa dal programma.
 - Da verificare prima dell'uso definitivo: la licenza dei pesi del modello (Bibbia 13.4).
+
+## 9. Scaletta vera (18/12, PROVA)
+Voce B2 veloce, battuta per battuta (`output/la_freccia/voce/battute.json`): 73,6 s di parlato. Con le pause (0,3 s
+tra battute, 0,7 tra scene), 3 pause comiche, 1,5 s di drone sulla rotonda, 1,8 s di finestrino e 1,9 s di occhiolino
+finale: **90,0 s**, nel formato (non serve sforare, anche se Giulio lo permetteva).
+| Scena | Da-a (s) | Inquadrature |
+|---|---|---|
+| 1 L'esasperazione | 0-18,5 | Alex mezzobusto, due in macchina, Spicchio, Alex |
+| 2 Cinque centimetri | 18,5-31,7 | zampa sulla leva, spia + clic, Spicchio, Alex "Capisci?" |
+| 3 La rotonda | 31,7-49,8 | drone, dietro l'auto di Alex, la gialla, Alex con frecce + "?" |
+| 4 Il SUV | 49,8-73,6 | due in macchina, **IMPACT "SUV"** (57,3-58,5), cerchio, lato, dietro, Spicchio, Alex "Capisci?" |
+| 5 I dieci euro | 73,6-80,8 | zampa con i 10 euro dal finestrino, il SUV se ne va |
+| 6 La chiusura | 80,8-90 | due in macchina, Alex "Capisci?" + occhiolino -> stessa inquadratura dell'inizio (loop) |
+Tempi esatti: `python3 -m tools.scaletta_freccia`. Storyboard: `output/la_freccia/storyboard.png`.

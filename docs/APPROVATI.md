@@ -232,3 +232,9 @@ La data è quella dei fogli orari.
   niente bandiera, firma, scritte o disegni BCE. Griglia fissa 60x32 campionata nearest (pixel netti), si piega e
   ruota, va nella zampa "presa". **[PROPOSTA]** il "10" disegnato sulla banconota (variante senza pronta).
   `python3 -m characters.banconota` -> `output/la_freccia/05_banconota.png`.
+- **APPROVATO (18/12, Giulio: "Ok proposta"): banconota da 10 euro col "10" disegnato.**
+- PROVA (18/12): scaletta e storyboard (passi 2-3). Tempi veri dalla voce B2 veloce: 73,6 s di parlato + pause e
+  azioni = **90 s esatti**, senza sforare. 23 inquadrature, IMPACT "SUV" a 57,3-58,5 s (comparsa del SUV dal basso).
+  `python3 -m tools.voce_la_freccia battute` (una volta), `python3 -m tools.scaletta_freccia`,
+  `python3 -m tools.storyboard_la_freccia` -> `output/la_freccia/storyboard.png`. **[PROPOSTA]** dentro l'IMPACT
+  sottotitolo invece del cerchio (il cerchio coprirebbe il SUV); scritta IMPACT "SUV".

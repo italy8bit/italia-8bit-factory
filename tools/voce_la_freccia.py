@@ -190,7 +190,22 @@ def provini2(d=Path("/home/user/voci")):
     return mp4(seg, "provini_voce_v2")
 
 
+def battute(a=VOCE_ALEX, s=VOCE_SPICCHIO):
+    """Ogni battuta del copione in un WAV (voci approvate) + durate in JSON: servono per i tempi delle scene."""
+    import json
+    d = OUT / "voce"
+    d.mkdir(parents=True, exist_ok=True)
+    info = []
+    for i, (sc, chi, t) in enumerate(COPIONE):
+        x = dici(t, ALEX[a] if chi == "A" else SPICCHIO[s])
+        sf.write(d / f"{i:02d}.wav", x, SR)
+        info.append({"i": i, "scena": sc, "chi": chi, "testo": t, "durata": round(len(x) / SR, 3)})
+    (d / "battute.json").write_text(json.dumps(info, ensure_ascii=False, indent=1))
+    return d / "battute.json", sum(b["durata"] for b in info)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "provini"
-    dst, dur = provini() if cmd == "provini" else provini2() if cmd == "provini2" else dialogo(*sys.argv[2:4])
+    dst, dur = provini() if cmd == "provini" else provini2() if cmd == "provini2" else battute() if cmd == "battute" \
+        else dialogo(*sys.argv[2:4])
     print(dst, f"{dur:.1f} s")

@@ -179,6 +179,7 @@ export async function create(spec, { W, H }) {
   // il SUV nero (scena 4): stesso percorso della gialla, spec.suvS (metri) o spec.suvFrames; spec.suv = true per mostrarlo
   const nero = suv(col, glow);
   nero.g.visible = !!spec.suv; scene.add(nero.g);
+  nero.g.traverse(o => { o.userData.davanti = 'suv'; });          // maschera del SUV per IMPACT (soloDavanti: 'suv')
   const vz = spec.verdeZ ?? 21;
   verde.g.position.set(LANE, 0, vz); verde.g.rotation.y = 0;                                       // muso verso -z (la rotonda)
   // l'auto di Alex mette la freccia per bene (destra): spec.verdeFreccia = 'dx' | null
