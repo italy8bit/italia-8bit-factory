@@ -2,6 +2,7 @@
 
     python3 -m tools.prova_freccia abitacolo   -> output/la_freccia/01_abitacolo.png (foglio con più inquadrature)
     python3 -m tools.prova_freccia rotonda     -> output/la_freccia/03_rotonda.png (foglio: rotonda, gialla, auto di Alex)
+    python3 -m tools.prova_freccia suv         -> output/la_freccia/04_suv.png (foglio: il SUV nero esagerato)
     python3 -m tools.prova_freccia leva        -> output/la_freccia/02_leva.mp4 (+ 02_leva.png): primo piano della
                                                   zampa che sposta la leva, poi la spia verde che lampeggia col clic
 
@@ -267,11 +268,20 @@ INQ_ROT = [
 ]
 
 
-def rotonda():
+INQ_SUV = [
+    ("dal basso, di 3/4", {"eye": [5.2, 0.45, 26.5], "target": [2.2, 1.5, 33.0], "mm": 22}, {"suvS": 12}),
+    ("di lato mentre gira", {"eye": [16.5, 1.2, 2.5], "target": [8.0, 1.0, 1.0], "mm": 26}, {"suvS": 46}),
+    ("da dietro, frecce spente", {"eye": [1.5, 1.5, 22], "target": [4, 1.0, 9], "mm": 30}, {"suvS": 38}),
+    ("cerchio e griglia", {"eye": [5.6, 0.85, 29.2], "target": [2.6, 0.8, 32.3], "mm": 30}, {"suvS": 12}),
+]
+
+
+def _foglio_rotonda(inq, nome, extra):
     from engine.web3d import frames
     tiles = []
-    for _, cam, opt in INQ_ROT:
+    for _, cam, opt in inq:
         w3 = {"place": "rotonda", "loop_period": 8.0, "cam": cam, "verdeFreccia": "dx"}
+        w3.update(extra)
         w3.update(opt)
         spec = {"name": "la_freccia_rotonda", "style": "v3", "lang": "it", "bpm": 120, "hud": False, "audio": False,
                 "sky": "giorno", "world3d": w3, "scenes": [{"name": "s", "duration": 1.0, "subtitle": [], "events": []}]}
@@ -282,9 +292,17 @@ def rotonda():
         tiles.append(finish_frame(raw, spec, bd, 0.25))
     sh = np.concatenate([np.pad(x, ((0, 0), (0, 4), (0, 0)), constant_values=20) for x in tiles], axis=1)
     os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, "03_rotonda.png")
+    path = os.path.join(OUT, nome)
     Image.fromarray(sh).resize((sh.shape[1] * 2, sh.shape[0] * 2), Image.NEAREST).save(path)
     print(path)
+
+
+def rotonda():
+    _foglio_rotonda(INQ_ROT, "03_rotonda.png", {})
+
+
+def suv():
+    _foglio_rotonda(INQ_SUV, "04_suv.png", {"suv": True, "gialla": False, "verdeZ": 60})
 
 
 def abitacolo():
@@ -297,4 +315,4 @@ def abitacolo():
 
 
 if __name__ == "__main__":
-    {"abitacolo": abitacolo, "leva": leva, "rotonda": rotonda}[sys.argv[1] if len(sys.argv) > 1 else "abitacolo"]()
+    {"abitacolo": abitacolo, "leva": leva, "rotonda": rotonda, "suv": suv}[sys.argv[1] if len(sys.argv) > 1 else "abitacolo"]()

@@ -212,8 +212,13 @@ La data è quella dei fogli orari.
 - **APPROVATO (18/12, Giulio, "così come è")**: primo piano della zampa sulla leva (passo 1b), 4 s: zampa destra grande (disegnata alla profondità
   della leva) dal volante alla punta della leva, la spinge giù; stacco sul quadro visto da Alex: freccia sinistra verde
   che lampeggia, un clic per battito (120 BPM). `python3 -m tools.prova_freccia leva` -> `output/la_freccia/02_leva.mp4`.
-- PROVA (18/12): rotonda (passo 1c), nuovo ambiente `world/places/rotonda.js`: aiuola tonda con prato, siepe, alberi
+- **APPROVATO (18/12, Giulio; poi tetto dell'auto di Alex più scuro, `#4f8a5c`)**: rotonda (passo 1c), nuovo ambiente `world/places/rotonda.js`: aiuola tonda con prato, siepe, alberi
   tondi e fiori; anello e 4 bracci con strisce pedonali, denti di squalo e spartitraffico; case colorate con persiane
   verdi; utilitaria gialla (frecce sempre spente) che entra e gira in senso antiorario; auto di Alex verde (stesso
   verde dell'abitacolo) che aspetta con la freccia destra. Auto low poly senza marchi né scritte in
   `world/lib/auto_kit.js`. `python3 -m tools.prova_freccia rotonda` -> `output/la_freccia/03_rotonda.png`.
+- PROVA (18/12): SUV nero esagerato (passo 1d), `suv()` in `world/lib/auto_kit.js`: alto e largo, cerchi enormi
+  cromati a 5 razze, vetri oscurati, griglia gigante a barre cromate senza stemma, fari a striscia, barre sul tetto,
+  pedana, passaruota grossi; frecce presenti ma sempre spente; targhe con bande blu e centro bianco liscio (nessuna
+  scritta). Gira nella rotonda (`spec.suv`, `spec.suvS`). `python3 -m tools.prova_freccia suv` ->
+  `output/la_freccia/04_suv.png`.

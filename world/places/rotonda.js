@@ -13,7 +13,7 @@ import { pixelTexture, hash, smooth } from '../lib/pixel.js';
 import { matTex } from '../lib/library.js';
 import { styleOf } from '../lib/style.js';
 import { aim } from '../lib/landscape.js';
-import { utilitaria } from '../lib/auto_kit.js';
+import { utilitaria, suv } from '../lib/auto_kit.js';
 
 export const CAM = { eye: [26, 30, 34], target: [0, 0, 2], mm: 24 };
 const R_ISOLA = 5.5, R_ANELLO = 11.5, R_CORSIA = 8.4, BR = 4.5, LANE = 2.2;
@@ -173,8 +173,12 @@ export async function create(spec, { W, H }) {
 
   // ---------------------------------------------------------------- auto
   const gialla = utilitaria(col, glow, '#f4c63c');
-  const verde = utilitaria(col, glow, '#86c091');
+  const verde = utilitaria(col, glow, '#86c091', { tetto: '#4f8a5c' });              // tetto più scuro (Giulio, 18/12)
   scene.add(gialla.g, verde.g);
+  gialla.g.visible = spec.gialla !== false;
+  // il SUV nero (scena 4): stesso percorso della gialla, spec.suvS (metri) o spec.suvFrames; spec.suv = true per mostrarlo
+  const nero = suv(col, glow);
+  nero.g.visible = !!spec.suv; scene.add(nero.g);
   const vz = spec.verdeZ ?? 21;
   verde.g.position.set(LANE, 0, vz); verde.g.rotation.y = 0;                                       // muso verso -z (la rotonda)
   // l'auto di Alex mette la freccia per bene (destra): spec.verdeFreccia = 'dx' | null
@@ -186,9 +190,14 @@ export async function create(spec, { W, H }) {
     const { p, dir } = lungo(sv);
     gialla.g.position.set(p[0], 0, p[1]);
     gialla.g.rotation.y = dir + Math.PI;                                                           // il muso (-z) nel verso del moto
+    if (spec.suv) {
+      const s2 = spec.suvFrames ? spec.suvFrames[Math.min(spec.suvFrames.length - 1, f)] : (spec.suvS ?? 30);
+      const q = lungo(s2);
+      nero.g.position.set(q.p[0], 0, q.p[1]); nero.g.rotation.y = q.dir + Math.PI;
+    }
     const on = spec.verdeFreccia && (Math.floor(tau * 2) % 2 === 0);
     for (const n2 of ['sx', 'dx']) for (const m of verde.frecce[n2]) m.material.color.set(on && spec.verdeFreccia === n2 ? '#ffb030' : '#7a3c10');
   }
-  return { scene, camera, anchors: { gialla: gialla.g.position, verde: verde.g.position }, update,
+  return { scene, camera, anchors: { gialla: gialla.g.position, verde: verde.g.position, suv: nero.g.position }, update,
     post: { fogColor: [0.86, 0.9, 0.95], fogNear: 60, fogFar: 260, fogSteps: 4, fogMax: 0.3, sat: 1.05, ditherBias: 0.5 } };
 }
