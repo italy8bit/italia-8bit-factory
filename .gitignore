@@ -28,3 +28,6 @@ output/top10_auto/_proof/
 output/top10_auto/*.mp4
 output/top10_auto/*_prova.png
 output/top10_auto/proof_prova.png
+output/la_freccia/_proof/
+output/la_freccia/proof_prova.png
+output/la_freccia/musica_prova.wav

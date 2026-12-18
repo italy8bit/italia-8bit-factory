@@ -238,3 +238,7 @@ La data è quella dei fogli orari.
   `python3 -m tools.voce_la_freccia battute` (una volta), `python3 -m tools.scaletta_freccia`,
   `python3 -m tools.storyboard_la_freccia` -> `output/la_freccia/storyboard.png`. **[PROPOSTA]** dentro l'IMPACT
   sottotitolo invece del cerchio (il cerchio coprirebbe il SUV); scritta IMPACT "SUV".
+- **APPROVATO (18/12, Giulio: "Approvato, chiptune a 120 BPM, vai col proof"): storyboard e scaletta a 90 s,
+  con le due proposte (IMPACT "SUV" col sottotitolo; fumetti lunghi a pezzi). Musica: chiptune 120 BPM
+  (`engine/audio/song_la_freccia.py`, giro di 5 battute = 10 s, 9 giri in 90 s per il loop).**
+- PROVA (18/12): proof `python3 -m tools.proof_la_freccia tutto` -> `output/la_freccia/proof_la_freccia.mp4`.
