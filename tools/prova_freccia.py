@@ -270,7 +270,7 @@ INQ_ROT = [
 
 INQ_SUV = [
     ("dal basso, di 3/4", {"eye": [5.2, 0.45, 26.5], "target": [2.2, 1.5, 33.0], "mm": 22}, {"suvS": 12}),
-    ("di lato mentre gira", {"eye": [16.5, 1.2, 2.5], "target": [8.0, 1.0, 1.0], "mm": 26}, {"suvS": 46}),
+    ("di lato mentre gira", {"eye": [19, 1.3, 2.0], "target": [8.1, 1.0, 2.0], "mm": 28}, {"suvS": 46}),
     ("da dietro, frecce spente", {"eye": [1.5, 1.5, 22], "target": [4, 1.0, 9], "mm": 30}, {"suvS": 38}),
     ("cerchio e griglia", {"eye": [5.6, 0.85, 29.2], "target": [2.6, 0.8, 32.3], "mm": 30}, {"suvS": 12}),
 ]

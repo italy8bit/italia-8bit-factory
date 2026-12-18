@@ -222,3 +222,8 @@ La data è quella dei fogli orari.
   pedana, passaruota grossi; frecce presenti ma sempre spente; targhe con bande blu e centro bianco liscio (nessuna
   scritta). Gira nella rotonda (`spec.suv`, `spec.suvS`). `python3 -m tools.prova_freccia suv` ->
   `output/la_freccia/04_suv.png`.
+- PROVA (18/12): SUV v2 dalle reference di Giulio (`reference/suv/`, solo l'idea, nessun design copiato): SUV coupé
+  grosso (5,1 x 2,15 m), sagoma da profilo laterale estruso con spigoli arrotondati, tetto che scende verso dietro,
+  montante posteriore grosso, barra rossa per tutta la larghezza, scarichi doppi, cerchi da 0,64 m a 10 razze,
+  minigonne. **Targhe (Giulio)**: bianche con le bande blu come la targa 8BITITALY, senza scritta (`targa()`, anche
+  sull'utilitaria).
