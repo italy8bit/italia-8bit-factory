@@ -1,6 +1,7 @@
 """PROVA "La freccia": abitacolo 3D (world/places/auto.js) con Alex alla guida e Spicchio accanto (17/12/2026).
 
     python3 -m tools.prova_freccia abitacolo   -> output/la_freccia/01_abitacolo.png (foglio con più inquadrature)
+    python3 -m tools.prova_freccia rotonda     -> output/la_freccia/03_rotonda.png (foglio: rotonda, gialla, auto di Alex)
     python3 -m tools.prova_freccia leva        -> output/la_freccia/02_leva.mp4 (+ 02_leva.png): primo piano della
                                                   zampa che sposta la leva, poi la spia verde che lampeggia col clic
 
@@ -257,6 +258,35 @@ def leva():
     print(path)
 
 
+# ---------------------------------------------------------------- 1c: la rotonda con l'utilitaria gialla
+INQ_ROT = [
+    ("drone dall'alto", {"eye": [3, 24, 36], "target": [0, 0, 3], "mm": 22}, {"giallaS": 40}),
+    ("dietro l'auto di Alex", {"eye": [2.6, 2.6, 28.5], "target": [1.5, 0.8, 6], "mm": 30}, {"giallaS": 37}),
+    ("la gialla in rotonda", {"eye": [-6, 1.6, 18], "target": [6, 0.7, 2], "mm": 32}, {"giallaS": 44}),
+    ("zenit", {"eye": [0, 60, 16], "target": [0, 0, 5.5], "mm": 22}, {"giallaS": 48}),
+]
+
+
+def rotonda():
+    from engine.web3d import frames
+    tiles = []
+    for _, cam, opt in INQ_ROT:
+        w3 = {"place": "rotonda", "loop_period": 8.0, "cam": cam, "verdeFreccia": "dx"}
+        w3.update(opt)
+        spec = {"name": "la_freccia_rotonda", "style": "v3", "lang": "it", "bpm": 120, "hud": False, "audio": False,
+                "sky": "giorno", "world3d": w3, "scenes": [{"name": "s", "duration": 1.0, "subtitle": [], "events": []}]}
+        ws, bd = world_spec(spec), sky_backdrop(spec)
+        raw = next(iter(frames(ws, [(0.25, 0.25)])))
+        spec["_palette_v3"] = median56(style_glow(put_sky(raw, bd, 0.25), dict(spec, _palette_probe=True),
+                                                  noglow_mask(raw, spec)))
+        tiles.append(finish_frame(raw, spec, bd, 0.25))
+    sh = np.concatenate([np.pad(x, ((0, 0), (0, 4), (0, 0)), constant_values=20) for x in tiles], axis=1)
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, "03_rotonda.png")
+    Image.fromarray(sh).resize((sh.shape[1] * 2, sh.shape[0] * 2), Image.NEAREST).save(path)
+    print(path)
+
+
 def abitacolo():
     tiles = [fotogramma(cam, opt) for _, cam, opt in INQ]
     sh = np.concatenate([np.pad(x, ((0, 0), (0, 4), (0, 0)), constant_values=20) for x in tiles], axis=1)
@@ -267,4 +297,4 @@ def abitacolo():
 
 
 if __name__ == "__main__":
-    {"abitacolo": abitacolo, "leva": leva}[sys.argv[1] if len(sys.argv) > 1 else "abitacolo"]()
+    {"abitacolo": abitacolo, "leva": leva, "rotonda": rotonda}[sys.argv[1] if len(sys.argv) > 1 else "abitacolo"]()
