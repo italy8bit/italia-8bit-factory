@@ -34,18 +34,19 @@ SPICCHIO = (0.52, 0.62, 0.18)      # = world/places/auto.js SPICCHIO
 TIENE = M.Arm(25, 120, "pugno")                 # zampe in alto sul volante, gomiti in fuori (reference 04)
 
 SENZA_CODA = {n for n, _, _ in AL.STRATI["davanti"] if n != "coda"}   # seduto: la coda sta dietro, sullo schienale
+BRACCIA = {"braccio sinistro", "braccio destro"}
+VOLANTE = (ALEX[0] + 0.03, 0.85, -0.27)   # = WH in world/places/auto.js
 
 # inquadrature del foglio: (titolo, camera, opzioni)
 INQ = [
     ("1 due in macchina", {"eye": [0.0, 1.6, -3.1], "target": [0.0, 1.25, 0.4], "mm": 22}, {}),
     ("2 Alex mezzobusto", {"eye": [-0.42, 1.5, -2.05], "target": [-0.5, 1.3, 0.3], "mm": 27}, {}),
-    ("2b Alex, stoffa cammello", {"eye": [-0.42, 1.5, -2.05], "target": [-0.5, 1.3, 0.3], "mm": 27}, {"stoffa": "cammello"}),
     ("3 Spicchio", {"eye": [0.28, 1.45, -2.2], "target": [0.5, 1.28, 0.3], "mm": 27}, {"spi_expr": "furba"}),
 ]
 
 
-def spec_of(cam, freccia=None, stoffa="blu"):
-    w3 = {"place": "auto", "loop_period": 8.0, "cam": cam, "freccia": freccia, "stoffa": stoffa}
+def spec_of(cam, freccia=None):
+    w3 = {"place": "auto", "loop_period": 8.0, "cam": cam, "freccia": freccia}
     return {"name": "la_freccia_prova", "style": "v3", "lang": "it", "bpm": 120, "hud": False, "audio": False,
             "sky": "giorno", "world3d": w3, "scenes": [{"name": "s", "duration": 1.0, "subtitle": [], "events": []}]}
 
@@ -75,20 +76,30 @@ def personaggi(fr, cam, depth, i=0, alex_expr="sicuro", spi_expr="neutro", luce=
     F.rgb[:] = fr
     F.alpha[:] = False
     op = {"braccio sinistro": TIENE, "braccio destro": TIENE}
-    AL.draw(F, int(round(sx)), int(round(sy)), k, "davanti", posa=AA.posa("davanti", i, k), expr=alex_expr, opzioni=op,
-            solo=SENZA_CODA)
-    return _davanti(LU.grade(F.rgb, F.alpha, luce), prima, F.alpha, depth, zcam(cam, (ALEX[0], 1.3, ALEX[2])))
+    posa = AA.posa("davanti", i, k)
+    AL.draw(F, int(round(sx)), int(round(sy)), k, "davanti", posa=posa, expr=alex_expr, opzioni=op, solo=SENZA_CODA)
+    # le zampe stanno SOPRA il volante (Giulio, 18/12): sui pixel delle braccia conta solo ciò che è più vicino del
+    # volante (la copertura del cruscotto), non il volante stesso, che invece resta davanti al corpo
+    FB = B.Fig(W, H, PAL)
+    FB.alpha[:] = False
+    AL.draw(FB, int(round(sx)), int(round(sy)), k, "davanti", posa=posa, expr=alex_expr, opzioni=op, solo=BRACCIA)
+    out = LU.grade(F.rgb, F.alpha, luce)
+    soglia = np.where(FB.alpha, zcam(cam, VOLANTE) - 0.15, zcam(cam, (ALEX[0], 1.3, ALEX[2])) - 0.1)
+    cov = F.alpha & (depth < soglia)
+    out[cov] = prima[cov]
+    return out
 
 
 def fotogramma(cam, opt, t=0.25):
     from engine.web3d import frames
-    spec = spec_of(cam, opt.get("freccia"), opt.get("stoffa", "blu"))
+    spec = spec_of(cam, opt.get("freccia"))
     ws, bd = world_spec(spec), sky_backdrop(spec)
     raw = next(iter(frames(ws, [(t, t)])))
     probe = dict(spec, _palette_probe=True)
     pal = median56(style_glow(put_sky(raw, bd, t), probe, noglow_mask(raw, spec)))
     spec["_palette_v3"] = pal
-    depth = profondita(next(iter(frames(dict(ws, depthPass=True), [(t, t)]))))
+    # profondità dei soli oggetti "davanti": sedili e schienali non coprono mai i personaggi (niente glitch)
+    depth = profondita(next(iter(frames(dict(ws, depthPass=True, soloDavanti=True), [(t, t)]))))
     fin = finish_frame(raw, spec, bd, t)
     return personaggi(fin, cam, depth, spi_expr=opt.get("spi_expr", "neutro"))
 

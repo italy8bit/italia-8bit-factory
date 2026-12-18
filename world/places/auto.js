@@ -49,23 +49,24 @@ export async function create(spec, { W, H }) {
   // ---------------------------------------------------------------- materiali (pixel texture, niente scritte)
   const calm = 0.6;
   const ptex = (fn, size = 16, rep = [1, 1]) => { const t = pixelTexture(size, fn); t.repeat.set(...rep); return surf({ map: t }); };
-  // stoffa scozzese anni '80 (reference/auto_interni/01): blu notte con righe sottili rosse, verdi e azzurre
-  // spec.stoffa: 'blu' (come la foto) o 'cammello' (variante calda: Alex blu si stacca meglio dallo sfondo)
-  const BASE = spec.stoffa === 'cammello' ? ['ocra', 0.5, 0.42] : ['jeans', 0.2, 0.27];
+  // stoffa scozzese anni '80 (reference/auto_interni/01) in VERDE SCURO (Giulio, 18/12: Alex blu si stacca meglio),
+  // righe sottili in verdi un po' più chiari, vicini al fondo: dietro ai personaggi non devono disturbare
+  const BASE = ['basilico', 0.18, 0.26];
   const scozzese = (x, y) => {
     const r = y % 16, c = x % 16;
-    if (r === 3) return ['pomodoro', 0.34];                         // righe sottili e spente: dietro ai personaggi
-    if (r === 11) return ['basilico', 0.3];                         // non devono disturbare
+    if (r === 3) return ['prato', 0.4];
+    if (r === 11) return ['basilico', 0.4];
     if (c === 5 || c === 13) return [BASE[0], BASE[2]];
     return [BASE[0], BASE[1] + 0.03 * (hash(x, y, 7) - 0.5)];
   };
   const stoffa = ptex(scozzese, 16, [1.5, 1.5]);
   const fianco = col('#6b6e73');                                     // fianchi e poggiatesta grigi
-  const stoffaR = ptex((x, y) => ['pomodoro', 0.42 + 0.04 * (hash(x, y, 9) - 0.5) - ((x % 6 === 0) ? 0.06 : 0)], 16, [2, 2]);
+  // pannelli porta nel verde di contrasto delle righe (niente rosso)
+  const stoffaR = ptex((x, y) => ['basilico', 0.42 + 0.04 * (hash(x, y, 9) - 0.5) - ((x % 6 === 0) ? 0.06 : 0)], 16, [2, 2]);
   const plast = col('#3e434e');                                     // plastica del cruscotto, tinta unita
   const plastS = col('#2b2f37');
-  const carr = col('#7bbbdc');                                        // carrozzeria azzurro pastello
-  const carrS = col('#4994c6');
+  const carr = col('#86c091');                                        // carrozzeria verde pastello (luminosità del vecchio azzurro)
+  const carrS = col('#5a9a68');
   const crom = col('#d8dde0');
   const tappeto = ptex((x, y) => ['grigi', 0.14 + 0.03 * (hash(x, y, 5) - 0.5)], 16, [4, 4]);
 
@@ -78,7 +79,7 @@ export async function create(spec, { W, H }) {
   // porte (fino alla cintura) con pannello, maniglia e tasca: davanti ai personaggi solo nella parte bassa
   for (const s of [-1, 1]) {
     box(0.1, 1.05, 2.8, carr, s * XW, 0, 0.25, o());
-    box(0.04, 0.62, 2.2, stoffaR, s * (XW - 0.07), 0.3, 0.2, o());                     // pannello rosso
+    box(0.04, 0.62, 2.2, stoffaR, s * (XW - 0.07), 0.3, 0.2, o());                     // pannello verde
     box(0.05, 0.05, 0.45, plast, s * (XW - 0.08), 0.95, 0.05, o());                     // bracciolo
     box(0.03, 0.03, 0.1, crom, s * (XW - 0.1), 0.86, -0.3, o());                        // maniglia
     box(0.12, 0.05, 2.8, carrS, s * XW, 1.03, 0.25, o());                               // cintura (bordo del finestrino)
@@ -95,16 +96,16 @@ export async function create(spec, { W, H }) {
     box(0.66, 0.2, 0.6, mat, x, 0.36, z + 0.05, o());                                  // cuscino in stoffa
     for (const s of [-1, 1]) box(0.1, 0.26, 0.64, fianco, x + s * 0.38, 0.32, z + 0.05, o());   // fianchi grigi
     box(0.86, 0.34, 0.7, plastS, x, 0, z + 0.05, o());                                  // base
-    const sch = new THREE.Group(); sch.position.set(x, 0.56, z + 0.4); sch.rotation.x = 0.16;   // schienale inclinato indietro car.add(sch);
-    box(0.68, 1.0, 0.16, mat, 0, 0, 0, { parent: sch });                                // schienale in stoffa
-    for (const s of [-1, 1]) box(0.1, 1.04, 0.2, fianco, s * 0.39, 0, 0, { parent: sch });
-    box(0.86, 0.06, 0.2, fianco, 0, 1.0, 0, { parent: sch });
-    // poggiatesta grigio col buco (cornice di 4 pezzi) e due aste
-    const ph = { parent: sch };
-    box(0.44, 0.07, 0.12, fianco, 0, 1.14, 0.02, ph); box(0.44, 0.08, 0.12, fianco, 0, 1.4, 0.02, ph);
-    for (const s of [-1, 1]) box(0.09, 0.34, 0.12, fianco, s * 0.175, 1.14, 0.02, ph);
-    for (const s of [-0.1, 0.1]) box(0.03, 0.09, 0.03, crom, s, 1.06, 0.02, ph);
+    // schienale (Giulio, 18/12): un parallelepipedo dritto, smussato in cima, alto fin dietro la testa; sta DIETRO al
+    // personaggio (che ci si appoggia) e non passa mai davanti: niente userData.davanti
+    const w = 0.74, h = SCH_TOP - 0.56, r = 0.14, sh = new THREE.Shape();
+    sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, h - r); sh.quadraticCurveTo(w / 2, h, w / 2 - r, h);
+    sh.lineTo(-w / 2 + r, h); sh.quadraticCurveTo(-w / 2, h, -w / 2, h - r); sh.lineTo(-w / 2, 0);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2, curveSegments: 6 });
+    put(g, matSch, x, 0.56, z + 0.36, o());
   };
+  const SCH_TOP = 2.0;
+  const texSch = pixelTexture(16, scozzese); texSch.repeat.set(1.5, 1.5); const matSch = surf({ map: texSch });   // UV in metri
   sedile(ALEX[0], 0.0, stoffa);
   sedile(SPICCHIO[0], 0.0, stoffa);
   box(1.9, 0.3, 0.55, stoffa, 0, 0.32, 1.3, o());                                        // divano dietro
@@ -131,6 +132,11 @@ export async function create(spec, { W, H }) {
   box(0.26, 0.16, 0.05, col('#1a1a1a'), -0.06, 0.52, -0.7, D);                          // consolle al centro
   box(0.1, 0.035, 0.055, glow('#e85a2a'), -0.1, 0.6, -0.695, D);                          // spia arancio della consolle
   for (const x of [-0.12, 0.0]) cyl(0.022, 0.022, 0.04, crom, x, 0.55, -0.67, 10, Object.assign({}, D, { rx: Math.PI / 2 }));
+  // copertura del colore del cruscotto davanti alla parte bassa del volante (Giulio, 18/12): nasconde il vano piedi e
+  // le gambe di Alex, come il cruscotto per Spicchio. Bombata in cima (mezzo cilindro sdraiato).
+  box(0.92, 0.41, 0.22, plast, ALEX[0], 0.36, -0.47, D);
+  put(new THREE.CylinderGeometry(0.11, 0.11, 0.92, 20, 1, false, 0, Math.PI), plast, ALEX[0], 0.77, -0.47,
+    Object.assign({}, D, { rz: Math.PI / 2 }));
   // quadro strumenti davanti al volante, con la palpebra
   box(0.5, 0.06, 0.16, plastS, ALEX[0], 0.79, -0.86, D);
   for (const dx of [-0.13, 0.13]) {
@@ -153,7 +159,7 @@ export async function create(spec, { W, H }) {
   const WH = { x: ALEX[0] + 0.03, y: 0.85, z: -0.27, tilt: 0.3 };  // centro del volante: le zampe in alto sul cerchio ("10 e 10")
   const vol = new THREE.Group(); vol.position.set(WH.x, WH.y, WH.z); vol.rotation.x = WH.tilt; car.add(vol);
   const V = { parent: vol, davanti: true };
-  const cuoio = col('#b8743a'), cuoioS = col('#8e5426');                                 // volante color cuoio (reference 02)
+  const cuoio = col('#1c1c1e'), cuoioS = col('#2a2a2e');                                 // volante nero come la leva (Giulio, 18/12)
   put(new THREE.TorusGeometry(0.2, 0.026, 8, 32), cuoio, 0, 0, 0, V);
   box(0.15, 0.1, 0.05, cuoio, 0, -0.06, 0.012, V);                                        // centro rettangolare, senza stemma
   box(0.11, 0.06, 0.052, cuoioS, 0, -0.04, 0.014, V);
@@ -164,8 +170,8 @@ export async function create(spec, { W, H }) {
   // piantone dal cruscotto al volante
   const pz = WH.z - 0.25;
   put(new THREE.CylinderGeometry(0.055, 0.07, 0.42, 12), plastS, WH.x, WH.y - 0.1, pz, Object.assign({}, D, { rx: Math.PI / 2 + WH.tilt }));
-  // leva delle frecce: a SINISTRA del piantone (lato guidatore -x), sale/scende col movimento (spec.levaFrames)
-  const leva = new THREE.Group(); leva.position.set(WH.x - 0.05, WH.y - 0.05, WH.z - 0.09); car.add(leva);
+  // leva delle frecce (all'altezza del mozzo: resta sopra la copertura): a SINISTRA del piantone (lato guidatore -x), sale/scende col movimento (spec.levaFrames)
+  const leva = new THREE.Group(); leva.position.set(WH.x - 0.05, WH.y + 0.05, WH.z - 0.09); car.add(leva);
   // leva nera con anelli zigrinati e cappuccio (reference 03), senza simboli
   const LV = { parent: leva, rz: Math.PI / 2, davanti: true };
   put(new THREE.CylinderGeometry(0.014, 0.019, 0.2, 10), col('#1c1c1e'), -0.1, 0, 0, LV);

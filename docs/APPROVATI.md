@@ -198,3 +198,9 @@ La data è quella dei fogli orari.
   anelli zigrinati. Alex: gomiti in fuori, zampe in alto sul volante ("10 e 10", `Arm(25, 120, "pugno")`), volante
   davanti alle zampe (margine di profondità 0,1 m solo in macchina). File: `world/places/auto.js`,
   `tools/prova_freccia.py`, `output/la_freccia/01_abitacolo.png`.
+- PROVA (18/12): abitacolo v3 dalle note di Giulio sul foglio v2: scozzese verde scuro con righe in verdi poco più
+  chiari, pannelli porta nel verde di contrasto, carrozzeria verde pastello (luminosità del vecchio azzurro), volante
+  nero come la leva; schienali dritti smussati in cima, alti fin dietro la testa, sempre DIETRO ai personaggi (la
+  profondità conta solo gli oggetti "davanti": niente glitch nei sedili); zampe SOPRA il volante (il volante resta
+  davanti al corpo); copertura bombata del colore del cruscotto sulla parte bassa del volante, che nasconde il vano
+  piedi; leva all'altezza del mozzo. Variante cammello tolta.
