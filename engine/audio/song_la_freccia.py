@@ -44,17 +44,18 @@ def musica(dur, plan=((0, 1),)):
         for k, ff in enumerate((f, f * 2)):
             d = BEAT / 2 * 0.85
             bs = 0.7 * S.triangle(ff, d) + 0.3 * S.square(ff, d, 0.5)
-            S.add(buf, bs * S.env(len(bs), 0.002, 0.08, 0.5, 0.03), t0 + k * BEAT / 2, 0.45)
+            S.add(buf, bs * S.env(len(bs), 0.006 if k else 0.002, 0.08, 0.5, 0.03), t0 + k * BEAT / 2, 0.2 if k else 0.45)
         # cassa su ogni battito, rullante a rumore sui 2 e 4
         kk = S.sine(np.linspace(130, 45, int(0.15 * sr)), 0.15)
         S.add(buf, kk * S.env(len(kk), 0.001, 0.13, 0.0, 0.01), t0, 0.6)
         if b % 2 == 1 and lv >= 1:
-            sn = S.noise(0.1, b) * S.env(int(0.1 * sr), 0.001, 0.08, 0.0, 0.01)
+            sn = S.noise(0.1, b)
+            sn = (sn - S.onepole(sn, 400)) * S.env(int(0.1 * sr), 0.001, 0.08, 0.0, 0.01)   # niente bassi: il polso resta la cassa
             S.add(buf, sn, t0, 0.16)
         # charleston a ogni ottavo: il tic-tac della freccia
         for k in range(2):
             hh = np.diff(S.noise(0.03, b * 2 + k + 500), prepend=0) * S.env(int(0.03 * sr), 0.0005, 0.02, 0.0, 0.004)
-            S.add(buf, hh, t0 + k * BEAT / 2, 0.09 if k else 0.06, 0.3 if k else -0.3)
+            S.add(buf, hh, t0 + k * BEAT / 2, 0.06 if k else 0.03, 0.3 if k else -0.3)
         if lv == 0:
             continue
         # melodia quadra (ottavi)

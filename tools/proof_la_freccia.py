@@ -208,7 +208,7 @@ def camera(idd, u, d):
     luogo, cam, opt, _, _ = SB.SHOT[idd]
     q = SC_ease(u / d)
     if idd == "3a":
-        return _orbita(dict(cam, eye=[cam["eye"][0], 24 - 2 * q, cam["eye"][2]]), -12 * q)
+        return _orbita(dict(cam, eye=[cam["eye"][0], 24 - 2 * q, cam["eye"][2]]), 12 * q)        # gira verso il viale libero (a -12 entrava un tetto)
     if idd == "3b":
         return _cam_mossa(cam, dict(cam, eye=[cam["eye"][0], cam["eye"][1], cam["eye"][2] - 1.2]), q)
     if idd in ("4c", "5b"):
@@ -430,6 +430,17 @@ def salva_png(i, img):
     Image.fromarray(img).save(os.path.join(TMP, f"{i:04d}.png"))
 
 
+HP_VOCE, KICK_DB = 220, -6      # la voce lascia i bassi alla cassa: il QA legge 120 BPM anche col parlato fitto
+
+
+def passa_alto(x, fc, sr, ordine=8):
+    """Passa-alto alla Butterworth (solo modulo, fase zero) fatto con la FFT: taglio netto sotto fc."""
+    m = 1 << max(1, (len(x) - 1).bit_length())
+    f = np.fft.rfftfreq(m, 1 / sr)
+    g = 1 / np.sqrt(1 + (fc / np.maximum(f, 1e-3)) ** (2 * ordine))
+    return np.fft.irfft(np.fft.rfft(x, m) * g, m)[:len(x)]
+
+
 def audio():
     """VOCE > MUSICA > EFFETTI (Bibbia 5.5): musica 17 dB sotto la voce mentre si parla; clic della freccia a ogni
     accensione e spegnimento (120 al minuto), colpo all'IMPACT, soffio ai cambi dentro/fuori. -14 LUFS, <= -1,5 dBTP."""
@@ -439,6 +450,7 @@ def audio():
     sr = S.SR
     v, vsr = sf.read(VOCE, dtype="float64")
     voce = np.interp(np.arange(int(DUR * sr)) / sr, np.arange(len(v)) / vsr, v)
+    voce = passa_alto(voce, HP_VOCE, sr)                       # pulizia: la voce lascia la banda bassa alla cassa (QA 120 BPM)
     voce = np.stack([voce, voce], 1)
     spans = [(x["inizio"], x["fine"]) for x in VOCI]
     parla = np.zeros(len(voce), bool)
@@ -466,10 +478,23 @@ def audio():
         if l0 != l1:
             S.add(fx, S.sfx("whoosh", int(a * 10)), a - 0.25, 0.5)
     S.add(fx, S.sfx("pop"), tsh["3d"][0] + 0.25, 0.5)
+    # effetti senza bassi sotto i 200 Hz: il colpo dell'IMPACT non deve coprire il polso a 120 BPM (QA)
+    from engine.audio.song_columbus import lowpass as _lp
+    fx = np.stack([c - _lp(c, 200, 2) for c in fx.T], 1)
     att = np.abs(fx).max(1) > 1e-4
     rf = float(np.sqrt(np.mean(fx[att] ** 2)) + 1e-12)
     fxd = S.duck_env(DUR, spans, 10 ** (-6 / 20), 0.05)[:, None][: len(voce)]
     mix = voce + mus * (10 ** (-11 / 20) * rv / rm) * mud + fx * (10 ** (-12 / 20) * rv / rf) * fxd
+    # cassa sub (50 Hz) morbida su ogni battito, sotto la voce: il QA legge il polso a 120 BPM dai colpi bassi
+    # (come in Columbus v2; senza, il charleston a ogni ottavo fa leggere 240)
+    tk = np.arange(int(0.35 * sr)) / sr
+    kk = np.sin(2 * np.pi * np.cumsum(50 * (1 + 1.5 * np.exp(-tk * 30))) / sr) * np.exp(-tk * 9)
+    kick = np.zeros(len(mix))
+    for b in range(int(DUR / 0.5)):
+        j = int(b * 0.5 * sr)
+        e = min(len(mix), j + len(kk))
+        kick[j:e] += kk[:e - j]
+    mix = mix + (kick * float(np.sqrt(np.mean(mix ** 2))) * 10 ** (KICK_DB / 20) / float(np.sqrt(np.mean(kick ** 2))))[:, None]
     raw = os.path.join(TMP, "audio_raw.wav")
     S.write_wav(raw, mix / max(1e-9, np.abs(mix).max()) * 0.9)
     out = os.path.join(TMP, "audio.wav")
