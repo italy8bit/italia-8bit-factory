@@ -222,8 +222,13 @@ La data è quella dei fogli orari.
   pedana, passaruota grossi; frecce presenti ma sempre spente; targhe con bande blu e centro bianco liscio (nessuna
   scritta). Gira nella rotonda (`spec.suv`, `spec.suvS`). `python3 -m tools.prova_freccia suv` ->
   `output/la_freccia/04_suv.png`.
-- PROVA (18/12): SUV v2 dalle reference di Giulio (`reference/suv/`, solo l'idea, nessun design copiato): SUV coupé
+- **APPROVATO (18/12, Giulio)**: SUV v2 dalle reference di Giulio (`reference/suv/`, solo l'idea, nessun design copiato): SUV coupé
   grosso (5,1 x 2,15 m), sagoma da profilo laterale estruso con spigoli arrotondati, tetto che scende verso dietro,
   montante posteriore grosso, barra rossa per tutta la larghezza, scarichi doppi, cerchi da 0,64 m a 10 razze,
   minigonne. **Targhe (Giulio)**: bianche con le bande blu come la targa 8BITITALY, senza scritta (`targa()`, anche
   sull'utilitaria).
+- PROVA (18/12): banconota da 10 euro stilizzata (passo 1e), `characters/banconota.py`: solo l'idea della vera
+  (rosso-arancio, carta chiara a sinistra, cerchio caldo, arco in mattoni generico, striscia argentata, stelline);
+  niente bandiera, firma, scritte o disegni BCE. Griglia fissa 60x32 campionata nearest (pixel netti), si piega e
+  ruota, va nella zampa "presa". **[PROPOSTA]** il "10" disegnato sulla banconota (variante senza pronta).
+  `python3 -m characters.banconota` -> `output/la_freccia/05_banconota.png`.
