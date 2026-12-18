@@ -192,3 +192,9 @@ La data è quella dei fogli orari.
   zampe a pugno sul volante (`Arm(30, 80, "pugno")`), coda nascosta (seduto: sta dietro, sullo schienale);
   Spicchio in piedi sul sedile accanto. 3 inquadrature. File: `world/places/auto.js`, `tools/prova_freccia.py`,
   `output/la_freccia/01_abitacolo.png`.
+- PROVA (18/12): abitacolo v2 dalle reference di Giulio (`reference/auto_interni/`): sedili in stoffa scozzese con
+  fianchi grigi e poggiatesta col buco (variante blu notte come la foto e variante cammello), cruscotto piatto con la
+  tasca in stoffa e barra chiara, volante color cuoio a 4 razze col centro rettangolare (senza stemma), leva nera con
+  anelli zigrinati. Alex: gomiti in fuori, zampe in alto sul volante ("10 e 10", `Arm(25, 120, "pugno")`), volante
+  davanti alle zampe (margine di profondità 0,1 m solo in macchina). File: `world/places/auto.js`,
+  `tools/prova_freccia.py`, `output/la_freccia/01_abitacolo.png`.

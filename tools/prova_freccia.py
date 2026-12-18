@@ -21,7 +21,7 @@ from characters import npc_base as NB
 from characters import spicchio as SP
 from characters.base import lupo_base_v2 as B
 from engine.world_video import finish_frame, median56, noglow_mask, put_sky, sky_backdrop, style_glow, world_spec
-from tools.proof_columbus import _davanti, profondita, zcam
+from tools.proof_columbus import profondita, zcam
 from tools.storyboard_who_is_alex import ALTEZZA_M, PX_K1, proietta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,7 +31,7 @@ PAL = B.palette("notte", eyes="verde")
 
 ALEX = (-0.5, 0.22, 0.12)          # = world/places/auto.js ALEX
 SPICCHIO = (0.52, 0.62, 0.18)      # = world/places/auto.js SPICCHIO
-TIENE = M.Arm(30, 80, "pugno")                  # zampe sul volante, a "9 e 15" (pugni sul cerchio)
+TIENE = M.Arm(25, 120, "pugno")                 # zampe in alto sul volante, gomiti in fuori (reference 04)
 
 SENZA_CODA = {n for n, _, _ in AL.STRATI["davanti"] if n != "coda"}   # seduto: la coda sta dietro, sullo schienale
 
@@ -39,14 +39,22 @@ SENZA_CODA = {n for n, _, _ in AL.STRATI["davanti"] if n != "coda"}   # seduto: 
 INQ = [
     ("1 due in macchina", {"eye": [0.0, 1.6, -3.1], "target": [0.0, 1.25, 0.4], "mm": 22}, {}),
     ("2 Alex mezzobusto", {"eye": [-0.42, 1.5, -2.05], "target": [-0.5, 1.3, 0.3], "mm": 27}, {}),
+    ("2b Alex, stoffa cammello", {"eye": [-0.42, 1.5, -2.05], "target": [-0.5, 1.3, 0.3], "mm": 27}, {"stoffa": "cammello"}),
     ("3 Spicchio", {"eye": [0.28, 1.45, -2.2], "target": [0.5, 1.28, 0.3], "mm": 27}, {"spi_expr": "furba"}),
 ]
 
 
-def spec_of(cam, freccia=None):
-    w3 = {"place": "auto", "loop_period": 8.0, "cam": cam, "freccia": freccia}
+def spec_of(cam, freccia=None, stoffa="blu"):
+    w3 = {"place": "auto", "loop_period": 8.0, "cam": cam, "freccia": freccia, "stoffa": stoffa}
     return {"name": "la_freccia_prova", "style": "v3", "lang": "it", "bpm": 120, "hud": False, "audio": False,
             "sky": "giorno", "world3d": w3, "scenes": [{"name": "s", "duration": 1.0, "subtitle": [], "events": []}]}
+
+
+def _davanti(out, prima, m, depth, z, margine=0.1):
+    """Regola della profondità (Bibbia 2.12) con margine stretto: in macchina il volante sta a 30-40 cm da Alex."""
+    cov = m & (depth < z - margine)
+    out[cov] = prima[cov]
+    return out
 
 
 def personaggi(fr, cam, depth, i=0, alex_expr="sicuro", spi_expr="neutro", luce="giorno"):
@@ -74,7 +82,7 @@ def personaggi(fr, cam, depth, i=0, alex_expr="sicuro", spi_expr="neutro", luce=
 
 def fotogramma(cam, opt, t=0.25):
     from engine.web3d import frames
-    spec = spec_of(cam, opt.get("freccia"))
+    spec = spec_of(cam, opt.get("freccia"), opt.get("stoffa", "blu"))
     ws, bd = world_spec(spec), sky_backdrop(spec)
     raw = next(iter(frames(ws, [(t, t)])))
     probe = dict(spec, _palette_probe=True)
