@@ -186,3 +186,9 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 17/12): **dialogo B2 veloce** (velocità 1,30, 83,7 s di voce, circa 6 s per pause e azioni).
   Combinazione e velocità diventano lo **standard dei video in italiano** (Bibbia v1.9, 5.6).
   File: `output/la_freccia/dialogo_B2_veloce.mp4`.
+- PROVA (18/12): abitacolo 3D di un'utilitaria inventata (azzurro pastello, sedili sabbia, porte rosse, volante
+  avorio, leva delle frecce a sinistra del piantone, spie e frecce esterne che lampeggiano a 120 BPM, via con case,
+  persiane verdi, alberi tondi, auto parcheggiate). Alex in piedi nel vano piedi (il cruscotto basso copre le gambe),
+  zampe a pugno sul volante (`Arm(30, 80, "pugno")`), coda nascosta (seduto: sta dietro, sullo schienale);
+  Spicchio in piedi sul sedile accanto. 3 inquadrature. File: `world/places/auto.js`, `tools/prova_freccia.py`,
+  `output/la_freccia/01_abitacolo.png`.
