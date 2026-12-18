@@ -122,8 +122,8 @@ export async function create(spec, { W, H }) {
   box(2 * XW, 0.07, 0.6, plastS, 0, 0.72, -0.98, D);                                      // piano sopra
   box(2 * XW, 0.36, 0.25, plastS, 0, 0.0, -1.05, D);                                      // sotto
   // cruscotto "piatto" da utilitaria anni '80: tasca in stoffa a tutta larghezza e barra imbottita chiara sotto
-  box(2 * XW - 0.2, 0.17, 0.06, stoffa, 0.1, 0.5, -0.73, D);                              // tasca (amaca)
-  box(2 * XW - 0.2, 0.05, 0.1, col('#e9e2d2'), 0.1, 0.44, -0.72, D);                      // barra imbottita
+  box(1.0, 0.17, 0.06, stoffa, 0.5, 0.5, -0.73, D);                                       // tasca (amaca), lato Spicchio
+  box(1.0, 0.05, 0.1, col('#e9e2d2'), 0.5, 0.44, -0.72, D);                               // barra imbottita
   // cassetto, bocchette, radio (tasti e manopole, niente scritte)
   for (const x of [-0.85, -0.12, 0.12, 0.85]) {
     box(0.14, 0.09, 0.03, col('#0f1d14'), x, 0.6, -0.74, D);
@@ -137,22 +137,24 @@ export async function create(spec, { W, H }) {
   box(0.92, 0.41, 0.22, plast, ALEX[0], 0.36, -0.47, D);
   put(new THREE.CylinderGeometry(0.11, 0.11, 0.92, 20, 1, false, 0, Math.PI), plast, ALEX[0], 0.77, -0.47,
     Object.assign({}, D, { rz: Math.PI / 2 }));
-  // quadro strumenti davanti al volante, con la palpebra
-  box(0.5, 0.06, 0.16, plastS, ALEX[0], 0.79, -0.86, D);
+  // quadro strumenti SOPRA il cruscotto, dietro al volante (lo vede chi guida, sopra la copertura), con la palpebra
+  const QY = 0.9, QZ = -0.785;
+  box(0.52, 0.22, 0.14, plast, ALEX[0], 0.79, QZ - 0.075, D);
+  box(0.58, 0.04, 0.24, plastS, ALEX[0], 1.01, QZ - 0.05, D);
   for (const dx of [-0.13, 0.13]) {
-    put(new THREE.CircleGeometry(0.09, 16), col('#101418'), ALEX[0] + dx, 0.68, -0.765, D);
-    put(new THREE.CircleGeometry(0.075, 16), col('#e9e2d2'), ALEX[0] + dx, 0.68, -0.762, D);
-    put(new THREE.BoxGeometry(0.008, 0.06, 0.004), col('#d23424'), ALEX[0] + dx, 0.7, -0.758, Object.assign({}, D, { rz: dx > 0 ? -0.9 : 0.6 }));
+    put(new THREE.CircleGeometry(0.085, 18), col('#101418'), ALEX[0] + dx, QY, QZ, D);
+    put(new THREE.CircleGeometry(0.07, 18), col('#e9e2d2'), ALEX[0] + dx, QY, QZ + 0.003, D);
+    put(new THREE.BoxGeometry(0.008, 0.055, 0.004), col('#d23424'), ALEX[0] + dx, QY + 0.02, QZ + 0.006, Object.assign({}, D, { rz: dx > 0 ? -0.9 : 0.6 }));
   }
-  // spie delle frecce (due triangolini verdi tra i due strumenti)
+  // spie delle frecce (due frecce verdi tra i due strumenti)
   const spiaOff = new THREE.Color('#1e3a26'), spiaOn = new THREE.Color('#7cff6a');
   const spie = {};
   for (const [nome, s] of [['sx', -1], ['dx', 1]]) {
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute([s * 0.03, 0, 0, 0, 0.02, 0, 0, -0.02, 0], 3));
+    g.setAttribute('position', new THREE.Float32BufferAttribute([s * 0.05, 0, 0, 0, 0.034, 0, 0, -0.034, 0], 3));
     g.computeVertexNormals();
     const m = put(g, new THREE.MeshBasicMaterial({ color: spiaOff.clone(), side: THREE.DoubleSide }),
-      ALEX[0] + s * 0.012, 0.73, -0.758, D);
+      ALEX[0] + s * 0.012, QY, QZ + 0.004, D);
     m.castShadow = false; spie[nome] = m;
   }
   // ---------------------------------------------------------------- volante, piantone, leva delle frecce
@@ -172,6 +174,7 @@ export async function create(spec, { W, H }) {
   put(new THREE.CylinderGeometry(0.055, 0.07, 0.42, 12), plastS, WH.x, WH.y - 0.1, pz, Object.assign({}, D, { rx: Math.PI / 2 + WH.tilt }));
   // leva delle frecce (all'altezza del mozzo: resta sopra la copertura): a SINISTRA del piantone (lato guidatore -x), sale/scende col movimento (spec.levaFrames)
   const leva = new THREE.Group(); leva.position.set(WH.x - 0.05, WH.y + 0.05, WH.z - 0.09); car.add(leva);
+  leva.scale.setScalar(1.3);                                                              // leva da cartone: più lunga e grossa (zampe grandi)
   // leva verde scurissima con anelli zigrinati e cappuccio (reference 03), senza simboli
   const LV = { parent: leva, rz: Math.PI / 2, davanti: true };
   put(new THREE.CylinderGeometry(0.014, 0.019, 0.2, 10), col('#13241a'), -0.1, 0, 0, LV);
@@ -247,7 +250,11 @@ export async function create(spec, { W, H }) {
       spie[n].material.color.copy(on ? spiaOn : spiaOff);
       for (const m of frecceEst[n]) m.material.color.set(on ? '#ffb030' : '#7a3c10');
     }
-    leva.rotation.z = lato === 'sx' ? -0.22 : lato === 'dx' ? 0.22 : 0;    // giù = sinistra, su = destra
+    // la punta della leva scende per la sinistra e sale per la destra; spec.levaFrames = angolo per fotogramma (0..1 =
+    // da ferma a tutta corsa giù, valori negativi = su) per la zampa che la spinge
+    const corsa = spec.levaFrames ? spec.levaFrames[Math.min(spec.levaFrames.length - 1, f)]
+      : (lato === 'sx' ? 1 : lato === 'dx' ? -1 : 0);
+    leva.rotation.z = 0.22 * corsa;
     for (const fn of anim) fn(T(tau));
   }
   return { scene, camera, anchors: { alex: new THREE.Vector3(...ALEX), spicchio: new THREE.Vector3(...SPICCHIO) }, update,

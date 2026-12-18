@@ -206,3 +206,9 @@ La data è quella dei fogli orari.
   piedi; leva all'altezza del mozzo. Variante cammello tolta.
 - PROVA (18/12): abitacolo v3b, tutto verde (Giulio): cruscotto, copertura, piantone, volante e leva in verdi scuri
   (luminosità dei vecchi grigi e neri), cielo dell'auto verde chiaro (luminosità del vecchio crema).
+- **APPROVATO (18/12, Giulio)**: abitacolo v3b (`world/places/auto.js`, `output/la_freccia/01_abitacolo.png`).
+  Ritocchi successivi per il primo piano: quadro strumenti spostato SOPRA il cruscotto (prima era nascosto dentro),
+  spie delle frecce più grandi, tasca in stoffa solo dal lato di Spicchio, leva 1,3 volte più lunga e grossa.
+- PROVA (18/12): primo piano della zampa sulla leva (passo 1b), 4 s: zampa destra grande (disegnata alla profondità
+  della leva) dal volante alla punta della leva, la spinge giù; stacco sul quadro visto da Alex: freccia sinistra verde
+  che lampeggia, un clic per battito (120 BPM). `python3 -m tools.prova_freccia leva` -> `output/la_freccia/02_leva.mp4`.
