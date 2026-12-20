@@ -242,3 +242,9 @@ La data è quella dei fogli orari.
   con le due proposte (IMPACT "SUV" col sottotitolo; fumetti lunghi a pezzi). Musica: chiptune 120 BPM
   (`engine/audio/song_la_freccia.py`, giro di 5 battute = 10 s, 9 giri in 90 s per il loop).**
 - PROVA (18/12): proof `python3 -m tools.proof_la_freccia tutto` -> `output/la_freccia/proof_la_freccia.mp4`.
+- 20/12, Giulio sul proof: camere troppo ferme in macchina, SUV lento. Anteprima (`output/la_freccia/anteprima.mp4`):
+  zoom su chi parla nelle inquadrature a due, avvicinamento lento nelle singole, zoom secco sui "Capisci?", deriva
+  "a mano" di pochi cm (periodo 90 s, loop esatto), SUV 2-3 volte più veloce. **APPROVATO (20/12, "Genera render
+  definitivo")**, con la correzione: nessun cerchio parlante anticipato prima di un taglio (a 5,9 s lampeggiava
+  quello di Spicchio). Render definitivo: `FRECCIA_NOME=la_freccia python3 -m tools.proof_la_freccia tutto` ->
+  `output/la_freccia/la_freccia.mp4`.

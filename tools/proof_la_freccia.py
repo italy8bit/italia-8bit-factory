@@ -414,7 +414,14 @@ def disegna(i, fin, depth=None, suv_m=None):
         grafica(fr, "", None)
         return fr
     vis = SC.INQ[idd][3]
-    if v["chi"] in vis or idd == "4b":                      # dentro l'IMPACT sottotitolo, non il cerchio
+    # chi parla si vede nell'inquadratura subito dopo (taglio entro 0,3 s): niente cerchio di pochi fotogrammi
+    # (Giulio, 20/12: a 5,9 s il cerchio di Spicchio lampeggiava prima del taglio su di lui)
+    # in generale: la battuta che parte sul taglio non si anticipa nell'inquadratura prima
+    poi = next((x for x in SHOTS if x[0] > s0), None)
+    if poi is not None and t < v["inizio"] and poi[0] <= v["inizio"] + 0.02:
+        grafica(fr, "", None)
+        return fr
+    if v["chi"] in vis or idd == "4b":             # dentro l'IMPACT sottotitolo, non il cerchio
         grafica(fr, testo, None)
     else:
         chi = "alex" if v["chi"] == "A" else "spicchio"
@@ -670,7 +677,7 @@ def main(argv):
                  for p, q in zip(cuts, cuts[1:])]
         for pr in procs:
             pr.wait()
-        out = monta()
+        out = monta(os.environ.get("FRECCIA_NOME", "proof_la_freccia"))
         subprocess.run([sys.executable, "-m", "engine.qa", out], cwd=ROOT)
 
 
