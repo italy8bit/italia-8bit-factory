@@ -247,4 +247,4 @@ La data è quella dei fogli orari.
   "a mano" di pochi cm (periodo 90 s, loop esatto), SUV 2-3 volte più veloce. **APPROVATO (20/12, "Genera render
   definitivo")**, con la correzione: nessun cerchio parlante anticipato prima di un taglio (a 5,9 s lampeggiava
   quello di Spicchio). Render definitivo: `FRECCIA_NOME=la_freccia python3 -m tools.proof_la_freccia tutto` ->
-  `output/la_freccia/la_freccia.mp4`.
+  `output/la_freccia/la_freccia.mp4` (QA CONSEGNABILE, 20/12; copia leggera `la_freccia_ipad.mp4`).
