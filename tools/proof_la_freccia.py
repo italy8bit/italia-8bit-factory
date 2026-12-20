@@ -217,13 +217,74 @@ def camera(idd, u, d):
         return PF.CAM_LEVA
     if idd == "2b":
         return PF.CAM_SPIA
+    if luogo == "auto":
+        return dinamica(idd, SHOT_T[idd][0] + u, cam)
     return cam
 
 
+# ---------------------------------------------------------------- camere vive in macchina (Giulio, 20/12)
+SHOT_T = {idd: (a, b) for a, b, idd in SHOTS}
+DUE_SHOT = {"1b", "4a", "6a"}                      # inquadrature a due: la camera va su chi parla
+PUNCH = {8, 19, 24}                                # "Capisci?": zoom secco di mezzo secondo
+DERIVA_E, DERIVA_T = 0.018, 0.012                  # camera a mano: pochi cm, lentissima (periodo 90 s, loop esatto)
+
+
+def _deriva(t):
+    w = 2 * math.pi / DUR
+    e = [DERIVA_E * math.sin(7 * w * t + 0.4), 0.6 * DERIVA_E * math.sin(11 * w * t + 1.3), 0.0]
+    g = [DERIVA_T * math.sin(5 * w * t + 2.1), 0.7 * DERIVA_T * math.sin(9 * w * t + 0.2), 0.0]
+    return e, g
+
+
+def _fuoco(chi, cam):
+    """Inquadratura stretta su chi parla, ricavata dalla camera a due: centro sul personaggio, ottica più lunga."""
+    x = PF.ALEX[0] if chi == "A" else PF.SPICCHIO[0]
+    y = 1.38 if chi == "A" else 1.3
+    return {"eye": [cam["eye"][0] + 0.28 * x, cam["eye"][1], cam["eye"][2] + 0.25],
+            "target": [0.9 * x, y, cam["target"][2]], "mm": cam["mm"] + 13}
+
+
+def dinamica(idd, t, cam):
+    """Camera dell'abitacolo all'istante t: piccolo avvicinamento lento lungo l'inquadratura, deriva a mano, zoom su
+    chi parla nelle inquadrature a due, zoom secco sui "Capisci?". All'inizio del video e alla fine (dopo
+    l'occhiolino) è la camera base: il loop resta perfetto."""
+    s0, s1 = SHOT_T[idd]
+    q = SC_ease((t - s0) / max(0.1, s1 - s0))
+    c = {"eye": list(cam["eye"]), "target": list(cam["target"]), "mm": cam["mm"]}
+    if idd in DUE_SHOT:
+        w, prima = 0.0, None
+        for v in VOCI:
+            if s0 - 0.01 <= v["inizio"] < s1 and v["inizio"] - 0.15 <= t:
+                prima = v
+        if prima is not None:
+            # entra in 0,45 s dall'inizio della battuta; la battuta prima (se c'era) lascia il posto
+            w = SC_ease((t - prima["inizio"] + 0.15) / 0.45)
+            dopo = _fuoco(prima["chi"], cam)
+            prec = [v for v in VOCI if s0 - 0.01 <= v["inizio"] < prima["inizio"]]
+            da = _fuoco(prec[-1]["chi"], cam) if prec else c
+            c = _cam_mossa(da, dopo, w)
+    else:
+        c["mm"] += 3.0 * q                                     # avvicinamento lento lungo tutta l'inquadratura
+    for v in VOCI:
+        if v["i"] in PUNCH and s0 - 0.01 <= v["inizio"] < s1 and t >= v["inizio"] - 0.05:
+            c["mm"] += 5.0 * SC_ease((t - v["inizio"] + 0.05) / 0.25)
+    e, g = _deriva(t)
+    c["eye"] = [a + b for a, b in zip(c["eye"], e)]
+    c["target"] = [a + b for a, b in zip(c["target"], g)]
+    if idd == "6b":                                           # dopo l'occhiolino torna alla camera base (= primo fotogramma)
+        r = SC_ease((t - OCCHIOLINO[1]) / max(0.1, DUR - 0.15 - OCCHIOLINO[1]))
+        e0, g0 = _deriva(t)
+        base = {"eye": [a + b for a, b in zip(cam["eye"], e0)], "target": [a + b for a, b in zip(cam["target"], g0)],
+                "mm": cam["mm"]}
+        c = _cam_mossa(c, base, r)
+    return c
+
+
 # percorsi delle auto (metri lungo il percorso di rotonda.js) da-a nell'inquadratura
-CORSA = {"3a": ("giallaS", 30, 44), "3b": ("giallaS", 34, 40), "3c": ("giallaS", 42, 48), "4b": ("suvS", 7, 12),
-         "4c": ("suvS", 12, 13), "4d": ("suvS", 43, 49), "4e": ("suvS", 33, 41), "5a": ("suvS", 43.5, 44.5),
-         "5b": ("suvS", 50, 63)}
+# SUV più veloce (Giulio, 20/12): circa 2-3 volte la velocità del primo proof
+CORSA = {"3a": ("giallaS", 30, 44), "3b": ("giallaS", 34, 40), "3c": ("giallaS", 42, 48), "4b": ("suvS", 1, 13),
+         "4c": ("suvS", 11.5, 14), "4d": ("suvS", 41, 52), "4e": ("suvS", 30, 50), "5a": ("suvS", 43.5, 44.5),
+         "5b": ("suvS", 50, 82)}
 
 
 def _leva_corsa(t):
@@ -403,7 +464,9 @@ def rendi(idx, salva):
         ws, bd = world_spec(spec), sky_backdrop(spec)
         times = [(i / FPS, tau(i / FPS)) for i in run]
         luogo = SB.SHOT[s[2]][0]
-        depth = _profondita_fissa(ws, s) if luogo in ("auto", "clip") else None
+        depth = _profondita_fissa(ws, s) if luogo == "clip" else None
+        depths = [profondita(r) for r in frames(dict(ws, depthPass=True, soloDavanti=True), times)] \
+            if luogo == "auto" else [depth] * len(run)
         masks = [profondita(r) < 290 for r in frames(dict(ws, depthPass=True, soloDavanti="suv"), times)] \
             if s[2] == "4b" else [None] * len(run)
         stab, k = Deflicker(), 0
@@ -413,7 +476,7 @@ def rendi(idx, salva):
             if raw is None:
                 return
             i = run[k]
-            salva(i, disegna(i, finish_frame(raw, spec, bd, i / FPS), depth, masks[k]))
+            salva(i, disegna(i, finish_frame(raw, spec, bd, i / FPS), depths[k], masks[k]))
             k += 1
 
         d = s[1] - s[0]
@@ -537,13 +600,50 @@ def prova(tempi):
         tt = [(i / FPS, tau(i / FPS))]
         raw = next(iter(frames(ws, tt)))
         luogo = SB.SHOT[s[2]][0]
-        dp = _profondita_fissa(ws, s) if luogo in ("auto", "clip") else None
+        dp = _profondita_fissa(ws, s) if luogo == "clip" else \
+            profondita(next(iter(frames(dict(ws, depthPass=True, soloDavanti=True), tt)))) if luogo == "auto" else None
         m = profondita(next(iter(frames(dict(ws, depthPass=True, soloDavanti="suv"), tt)))) < 290 if s[2] == "4b" else None
         tiles.append(disegna(i, finish_frame(raw, spec, sky_backdrop(spec), i / FPS), dp, m))
     sh = np.concatenate([np.pad(x, ((0, 0), (0, 6), (0, 0))) for x in tiles], axis=1)
     path = os.path.join(OUT, "proof_prova.png")
     Image.fromarray(sh).save(path)
     print(path)
+
+
+def anteprima(*tt):
+    """Rende solo gli intervalli [a, b] (in parallelo) e li monta con l'audio del proof: output/la_freccia/anteprima.mp4."""
+    tt = [float(x) for x in tt]
+    idx = [i for a, b in zip(tt[::2], tt[1::2]) for i in range(int(round(a * FPS)), min(N, int(round(b * FPS))))]
+    q = [idx[j::4] for j in range(4)]
+    blocchi = [idx[round(len(idx) * j / 4):round(len(idx) * (j + 1) / 4)] for j in range(4)]
+    procs = [subprocess.Popen([sys.executable, "-m", "tools.proof_la_freccia", "parte", str(b[0]), str(b[-1] + 1)],
+                              cwd=ROOT, stdout=open(os.path.join(TMP, f"log_a{j}.txt"), "w"), stderr=subprocess.STDOUT)
+             for j, b in enumerate(blocchi) if b and b[-1] - b[0] + 1 == len(b)]
+    for j, b in enumerate(blocchi):                       # un blocco a cavallo di due intervalli: i suoi pezzi uno per uno
+        if b and b[-1] - b[0] + 1 != len(b):
+            for a, c in zip(tt[::2], tt[1::2]):
+                r = [i for i in b if a * FPS - 0.5 <= i < c * FPS]
+                if r:
+                    procs.append(subprocess.Popen([sys.executable, "-m", "tools.proof_la_freccia", "parte", str(r[0]),
+                                                   str(r[-1] + 1)], cwd=ROOT, stdout=open(os.path.join(
+                                                       TMP, f"log_a{j}_{r[0]}.txt"), "w"), stderr=subprocess.STDOUT))
+    for pr in procs:
+        pr.wait()
+    del q
+    lista = os.path.join(TMP, "anteprima.txt")
+    with open(lista, "w") as f:
+        for i in idx:
+            f.write(f"file '{i:04d}.png'\nduration {1 / FPS:.6f}\n")
+    aud = os.path.join(TMP, "audio.wav")
+    filt = "".join(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS[a{k}];" for k, (a, b) in enumerate(zip(tt[::2], tt[1::2])))
+    filt += "".join(f"[a{k}]" for k in range(len(tt) // 2)) + f"concat=n={len(tt) // 2}:v=0:a=1[a]"
+    out = os.path.join(OUT, "anteprima.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-i", aud,
+                    "-filter_complex", filt.replace("[0:a]", "[1:a]"), "-map", "0:v", "-map", "[a]",
+                    "-vf", "scale=1080:1920:flags=neighbor", "-r", "30", "-c:v", "libx264", "-crf", "24",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-shortest", "-movflags", "+faststart", out],
+                   check=True)
+    print(out)
 
 
 def main(argv):
@@ -558,6 +658,8 @@ def main(argv):
     elif cmd == "monta":
         out = monta()
         subprocess.run([sys.executable, "-m", "engine.qa", out], cwd=ROOT)
+    elif cmd == "anteprima":                              # pezzi scelti (camere vive + SUV veloce), poi un MP4 solo
+        anteprima(*(argv[1:] or ["0", "18.52", "49.83", "64.67", "79.2", "90"]))
     elif cmd == "tutto":
         if not os.path.exists(os.path.join(TMP, "palette.json")):
             palette()
