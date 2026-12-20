@@ -248,3 +248,9 @@ La data è quella dei fogli orari.
   definitivo")**, con la correzione: nessun cerchio parlante anticipato prima di un taglio (a 5,9 s lampeggiava
   quello di Spicchio). Render definitivo: `FRECCIA_NOME=la_freccia python3 -m tools.proof_la_freccia tutto` ->
   `output/la_freccia/la_freccia.mp4` (QA CONSEGNABILE, 20/12; copia leggera `la_freccia_ipad.mp4`).
+- **APPROVATO E ARCHIVIATO (Giulio, 20/12: "Approvato, procediamo e unisci al main"): video finito.** Archivio
+  `archive/la_freccia/` (MP4, caption, QA, contatto, storyboard); ramo unito in main.
+- PROVA (20/12): 5 thumbnail IMPACT "LA FRECCIA" (scritta stile Columbus: "LA" crema, "FRECCIA" rossa, allungata),
+  scene diverse: 1 Alex e Spicchio in macchina, 2 zampa sulla leva, 3 il SUV dal basso, 4 Alex con frecce e "?",
+  5 zampa coi 10 euro e il SUV. Nelle 1, 2, 4 la scritta è su una riga in basso (in alto la coprivano i
+  personaggi). `python3 -m tools.thumb_la_freccia` -> `archive/la_freccia/thumb_*.png`. Giulio sceglie la copertina.

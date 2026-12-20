@@ -1,0 +1,15 @@
+ARCHIVIO: "LA FRECCIA, QUESTA SCONOSCIUTA" (90 s, 9:16, italiano, Alex e Spicchio in macchina, loop perfetto)
+VIDEO TERMINATO. Approvato da Giulio il 20/12/2026 (eccezione Bibbia v1.8: "cazzo" ammesso, 3 "Capisci?",
+Spicchio in macchina, IMPACT alla comparsa del SUV).
+- la_freccia_final.mp4: video finale (copia leggera, H.264 CRF 26, stesso audio; QA dell'originale CONSEGNABILE)
+- thumb_1_macchina.png ... thumb_5_dieci_euro.png: 5 copertine 9:16 IMPACT "LA FRECCIA" (scene diverse)
+- la_freccia_caption.txt: pacchetto pubblicazione (titolo, caption, descrizione, hashtag, piattaforme)
+- la_freccia_qa.txt (QA dell'originale), contatto (un fotogramma ogni 0,5 s), storyboard
+Rigenerare l'originale (circa 1 ora, 4 processori):
+  python3 -m tools.voce_la_freccia battute                          (voce B2 veloce, Kokoro in /home/user/voci)
+  FRECCIA_NOME=la_freccia python3 -m tools.proof_la_freccia tutto   (fotogrammi + MP4 + QA)
+  python3 -m tools.thumb_la_freccia                                 (5 thumbnail)
+Codice: tools/proof_la_freccia.py, tools/scaletta_freccia.py, tools/storyboard_la_freccia.py,
+tools/prova_freccia.py, tools/thumb_la_freccia.py, tools/voce_la_freccia.py, characters/banconota.py,
+world/places/auto.js, world/places/rotonda.js, world/lib/auto_kit.js, engine/audio/song_la_freccia.py.
+Eccezioni: docs/BIBBIA.md (v1.8 "La freccia", v1.9 voci italiane).

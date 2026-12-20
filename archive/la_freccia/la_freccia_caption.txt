@@ -1,0 +1,40 @@
+# Pacchetto pubblicazione: "La freccia, questa sconosciuta" (20/12/2026)
+
+Video: `archive/la_freccia/la_freccia_final.mp4` (90 s, 1080x1920, 30 fps, italiano, loop perfetto).
+Originale a piena qualità (non nel repo): `output/la_freccia/la_freccia.mp4`.
+QA: CONSEGNABILE (-15,0 LUFS, -2,8 dBTP, 120 BPM, loop ok).
+**Non pubblicato: la pubblicazione la fa Giulio, o la autorizza lui.**
+
+## Titolo
+La freccia, questa sconosciuta 🚗⬅️
+
+## Caption
+Cinque centimetri. Tanto serve per spostare la mano sulla leva. Eppure… 🤷‍♂️ Capisci?
+
+## Descrizione
+In rotonda, al semaforo, in autostrada: la freccia in Italia è diventata un optional.
+Alex ha qualcosa da dire a chi gira senza avvisare. Spicchio, come sempre, lo prende in giro. 🍕🐺
+E tu, la metti sempre la freccia? Scrivilo nei commenti 👇
+
+## Hashtag
+#freccia #automobilisti #rotonda #guidare #italiani #comedy #pixelart #8bit #8bititaly
+
+## Per piattaforma
+- **Instagram Reels:** caption + descrizione + hashtag. Copertina: una delle 5 thumbnail
+  (`thumb_1_macchina.png` … `thumb_5_dieci_euro.png`), scelta di Giulio.
+- **TikTok:** caption breve "In rotonda la freccia è un optional. 🚗 Capisci? #freccia #rotonda #italiani #pixelart #8bititaly".
+- **YouTube Shorts:** titolo "La freccia, questa sconosciuta 🚗 #shorts", descrizione + hashtag.
+  90 s: Shorts, TikTok e Reels li accettano senza tagli.
+
+## Varianti di caption
+1. "Il SUV da centomila euro… senza frecce di serie. 💸 Capisci?"
+2. "Tu entri, giri, rallenti… e la freccia? 🔄"
+3. "Ti presto io dieci euro, così compri anche le frecce. 💶"
+
+## Da sapere
+- Nell'audio c'è "cazzo" (3 volte, eccezione Bibbia v1.8); nelle scritte è "c∗∗∗o". Le piattaforme possono
+  ridurre la diffusione dei video con parolacce: la caption e i titoli restano puliti apposta.
+- Si prende in giro un'abitudine (non mettere la freccia), non persone: nessun marchio d'auto riconoscibile,
+  il SUV è inventato, targhe senza scritte.
+- La voce è sintetica (Kokoro, locale): se una piattaforma chiede di dichiarare contenuti generati o modificati
+  con strumenti digitali, valutare l'etichetta.
