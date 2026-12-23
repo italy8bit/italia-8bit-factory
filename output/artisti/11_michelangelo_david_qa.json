@@ -1,0 +1,27 @@
+{
+ "video": {
+  "durata_s": 8.0,
+  "movimento_medio": 8.35,
+  "fermi_pct": 0.4,
+  "tagli_netti": [
+   0.03,
+   2.83,
+   7.87
+  ],
+  "rapporto_on_off_battito": 1.01,
+  "loop_diff": 59.44
+ },
+ "audio": {
+  "rms_db": -17.799999237060547,
+  "picco_db": -3.0,
+  "bpm_stimato": 120,
+  "n_colpi_bassi": 17,
+  "lufs": -14.9,
+  "true_peak_dbtp": -2.9
+ },
+ "consegnabile": true,
+ "consigli": [
+  "tagli netti 3 in 8.0 s (consigliato al massimo 1)",
+  "movimento sul battito 1.01 (consigliato 1.03-1.8)"
+ ]
+}

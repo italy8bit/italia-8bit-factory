@@ -113,6 +113,7 @@ COSTUMI = {
     "farsetto": dict(tunica=_r("#0a2630", "#123e4c", "#1e5a68", "#30788a", "#58a0aa"), berretto=_r("#2a1408", "#4e2810", "#7a421c", "#a0602c")),
     "contadino": dict(tunica=_r("#4a3a22", "#7a6238", "#a88a52", "#ceb074", "#ead6a0"), berretto=_r("#8a5a1a", "#c08a30", "#e4b850", "#f8dc88"), cap=_paglia),
     "pittore": dict(tunica=_r("#6a5a4a", "#a08c74", "#ccb898", "#e8dabc", "#fbf4e0"), berretto=_r("#1a1430", "#322a5a", "#4c4284", "#6e62a8")),
+    "scultore": dict(tunica=_r("#4a4a5c", "#74788c", "#a4aabc", "#ccd2dc", "#f0f2f4"), berretto=_r("#1c2a4a", "#2c4470", "#44649a", "#6a8cc0")),
     "garzone": dict(tunica=_r("#3a1c10", "#6a3418", "#9a5426", "#c47c40", "#e6aa6c"), berretto=_r("#22201e", "#403c38", "#625c54", "#8a8278")),
     "elegante": dict(tunica=_r("#1c0a18", "#3c1230", "#661e4a", "#923464", "#c06088"), berretto=_r("#100c14", "#241c2c", "#3c3048", "#5a4a68")),
     "viaggio": dict(tunica=_r("#1a2418", "#2e4228", "#48643a", "#688a50", "#90ae70"), berretto=_r("#2a1408", "#4e2810", "#7a421c", "#a0602c"), mantello=True),

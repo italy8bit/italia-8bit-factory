@@ -1,4 +1,4 @@
-# Italian Artists Explained, ep. 03: MICHELANGELO, copione v1 (testo APPROVATO da Giulio, 23/12/2026; voce in PROVA)
+# Italian Artists Explained, ep. 03: MICHELANGELO, copione v1 (testo APPROVATO da Giulio, 23/12/2026; voce APPROVATA)
 
 Verticale, inglese, **70 s**. Narratore voce C, Alex muto. Da ascoltare: `output/artisti/08_michelangelo_ascolto.mp4`
 (`python3 -m serie.artisti.ascolto michelangelo`). Fatti: `docs/fonti/michelangelo.md`. Origine: prompt di ChatGPT, accorciato (durava 122 s con l'intro).

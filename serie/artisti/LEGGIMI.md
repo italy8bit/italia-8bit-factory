@@ -43,3 +43,4 @@ fa ripartire la ruota: `posto(t)` con t negativo è la ruota già in corsa prima
 - **Copertina:** `python3 -m serie.artisti.copertina <artista>` (senza nome: tutte). Nome e opera da `artisti.json`; facoltativi `costume` ed `espressione` di Alex.
 - `luce.py`: pittura a rilievo e raggio di luce (Caravaggio). `python3 -m serie.artisti.clip <artista> <file.Scena> <nome>` fa una scena sola con voce e musica; `python3 -m serie.artisti.ascolto <artista>` il file da ascoltare.
 - Episodio di un altro artista: aggiungere il nome in `ARTISTI` e le scene in `scene()` di `episodio.py`, poi `... episodio scena 1 2 3 <artista>` e `... episodio monta <artista>`. `luce.Buia` = scena a lume di lampada con raggi.
+- `marmo.py`: statue di marmo a rilievo, blocco grezzo, crepe e `schegge()` per rompere una texture in pezzi (Michelangelo). `scene_michelangelo_a.Chiara` = scena alla luce del giorno.
