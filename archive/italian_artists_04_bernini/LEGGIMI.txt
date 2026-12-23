@@ -1,0 +1,9 @@
+ARCHIVIO: "ITALIAN ARTISTS EXPLAINED IN 1 MINUTE" 04, BERNINI (70 s, 9:16, inglese, Alex muto, loop perfetto)
+IN REVISIONE: aspetta l'ok finale di Giulio.
+- bernini_final.mp4: video finale (copia leggera, H.264 CRF 28, stesso audio)
+- bernini_thumbnail.png, bernini_caption.txt, bernini_qa.txt (QA dell'originale), bernini_contact.jpg
+Rigenerare l'originale:
+  python3 -m serie.artisti.episodio scena 1 2 3 4 5 6 7 8 9 bernini    (circa 6 minuti; si possono dividere in due gruppi)
+  python3 -m serie.artisti.episodio finale bernini                     (musica, sottotitoli, MP4, QA)
+  python3 -m serie.artisti.copertina bernini                           (copertina)
+Copione: docs/scripts/bernini_copione.md. Fonti: docs/fonti/bernini.md. Guida alla serie: serie/artisti/LEGGIMI.md.

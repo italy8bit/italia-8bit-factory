@@ -4,7 +4,7 @@
  "raffaello": {"nome": "RAFFAELLO", "cognome": "SANZIO", "opera": "angeli", "titolo": "Sistine Madonna, the cherubs", "voce": "Raffaello", "fonemi": "rafːaˈɛlːo"},
  "botticelli": {"nome": "SANDRO", "cognome": "BOTTICELLI", "opera": "venere", "titolo": "The Birth of Venus", "voce": "Botticelli", "fonemi": "botːitʃˈɛlːi"},
  "caravaggio": {"nome": "CARAVAGGIO", "cognome": "", "opera": "medusa", "titolo": "Medusa", "voce": "Caravaggio", "fonemi": "karavˈadʒːo"},
- "bernini": {"nome": "GIAN LORENZO", "cognome": "BERNINI", "opera": "apollo", "titolo": "Apollo and Daphne", "voce": "Bernini", "fonemi": "beɾnˈini"},
+ "bernini": {"nome": "GIAN LORENZO", "cognome": "BERNINI", "opera": "apollo", "titolo": "Apollo and Daphne", "voce": "Bernini", "fonemi": "beɾnˈini", "costume": "elegante"},
  "donatello": {"nome": "DONATELLO", "cognome": "BARDI", "opera": "david", "titolo": "David (bronze)", "voce": "Donatello", "fonemi": "donatˈɛlːo"},
  "canova": {"nome": "ANTONIO", "cognome": "CANOVA", "opera": "amore", "titolo": "Psyche Revived by Cupid's Kiss", "voce": "Canova", "fonemi": "kanˈoːva"},
  "modigliani": {"nome": "AMEDEO", "cognome": "MODIGLIANI", "opera": "modi", "titolo": "Woman with a long neck (style)", "voce": "Modigliani", "fonemi": "modiljˈani"},
