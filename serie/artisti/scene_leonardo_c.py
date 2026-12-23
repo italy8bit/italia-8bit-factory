@@ -278,8 +278,9 @@ class Saluto(Scena):
     n, T0, DUR = 9, 63., 7.
     EFFETTI = [("whoosh", 0, .8), ("pop", .35, .8), ("pop", .7, 1), ("pop", 1.7, .5), ("whoosh", 3.3, .7), ("tick", 4.0, .6), ("tick", 4.8, .6), ("tick", 5.4, .6),
                ("sparkle", 6.1, .9), ("riser", 6.0, .9), ("tick", 6.3, .6), ("tick", 6.5, .6), ("tick", 6.65, .6), ("tick", 6.8, .6), ("tick", 6.9, .6)]
-    LENTA, ACC = 1.35, 1.0
+    LENTA, ACC, CHI = 1.35, 1.0, "leonardo"
     INIZIO = 3.35
+    SPARSO = 0                                           # quanto le cose in volo escono dalle file
 
     def cose(self):
         R._piazza()
@@ -313,7 +314,7 @@ class Saluto(Scena):
         k = (i + 1 - int(self.DUR * FPS)) % int(R.PERIODO * FPS)
         g = P.liscio((t - 5.7) / .9)
         base = (R._piazza()[k].astype(np.float32) * (1 - g) + R.verde(k) * g).astype(np.uint8)
-        self._intro = R.Intro("leonardo")
+        self._intro = R.Intro(self.CHI)
         if t > self.INIZIO:
             passo = abs(self.giro(t + .5 / FPS) - self.giro(t - .5 / FPS)) * R.PASSO
             n = min(16, 2 + int(passo * .75 / 7)) if passo > 26 else 1
@@ -332,7 +333,7 @@ class Saluto(Scena):
             for q in range(46):
                 a, b = q * 2.399, (q % 7) * .035
                 v = max(0, t - b)
-                x, z = 12 * (q % 8) - 42 + 5 * math.sin(a + v * 6), 24 * (q // 8) - 88 + v * v * 420 + v * 40
+                x, z = 12 * (q % 8) - 42 + 5 * math.sin(a + v * 6) + self.SPARSO * math.sin(q * 7.3), self.SPARSO * math.cos(q * 4.1) + 24 * (q // 8) - 88 + v * v * 420 + v * 40
                 P.popup(f, cam, self.C[f"pag{q % 4}"], x, 60 + q % 5 * 4, 1, 1.0, piega=80 + 20 * math.sin(v * 7 + q), z=z, gira=24 * math.sin(v * 6 + q * 1.7), ombra=False)
             fr[:] = np.clip(f, 0, 255).astype(np.uint8)
         return fr

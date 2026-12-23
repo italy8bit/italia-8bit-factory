@@ -49,7 +49,8 @@ class Rilievo:
         if getta:                                          # l'ombra cade dalla parte opposta alla luce
             dx, dy = int(-self.L[0] * getta * self.s), int(-self.L[1] * getta * self.s)
             om = np.zeros_like(m)
-            om[max(0, dy):, max(0, dx):] = m[:m.shape[0] - max(0, dy), :m.shape[1] - max(0, dx)]
+            a, b = m.shape
+            om[max(0, dy):a + min(0, dy), max(0, dx):b + min(0, dx)] = m[max(0, -dy):a - max(0, dy), max(0, -dx):b - max(0, dx)]
             self.lit *= 1 - .86 * _sfoca(om, getta * self.s * .3)[..., None]
         h = _sfoca(q, g * .5) * g * forza * .5
         if pieghe is not None:
@@ -118,6 +119,9 @@ class Buia(Scena):
     def lampada(self, t):
         return .4, .74, 180, 262, 1.
 
+    def tinta(self, t):                                       # colore della luce
+        return np.array((1.08, .99, .84))
+
     def lama(self, t, cam):
         return None
 
@@ -142,7 +146,7 @@ class Buia(Scena):
         fr[:] = np.linspace(.5, 1.1, P.H)[:, None, None] * np.array((52, 28, 36))
         self.scenario(t, C, fr, cam)
         L, m = self.luce(t, cam)
-        fr *= L[..., None] * np.array((1.08, .99, .84))
+        fr *= L[..., None] * self.tinta(t)
         if m is not None:
             fr += (m * np.clip(1.05 - Y / 560, .1, 1))[..., None] * np.array((24, 17, 9))
         return fr, cam
@@ -173,6 +177,6 @@ class Buia(Scena):
             m = np.abs(g - f).max(-1) > .5
             if m.any():
                 L = self.luce(t, cam)[0] if L is None else L
-                g = g * L[..., None] * np.array((1.08, .99, .84))
+                g = g * L[..., None] * self.tinta(t)
                 fr[m] = P.quantizza(g, self.tab)[m]
         return fr

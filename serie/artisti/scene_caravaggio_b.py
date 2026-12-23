@@ -63,7 +63,7 @@ def corna():
 class Nascita(Buia):
     n, T0, DUR = "caravaggio2", 7., 10.
     CAMERA = [(0, -320, 0, 0, 89, 0), (.12, -320, 0, 0, 89, 0), (.95, 0, 116, 224, 40, 5), (2.3, 0, 116, 212, 38, 0), (3.1, 0, 116, 208, 38, -2),
-              (3.9, 4, -18, 214, 40, 6), (6.6, 4, -14, 196, 37, -3), (7.15, 330, 4, 216, 30, 5), (8.3, 330, 4, 206, 28, 0), (10, 330, 6, 184, 26, -4)]
+              (3.9, -6, -18, 224, 40, 5), (6.6, -6, -14, 208, 37, -3), (7.15, 330, 4, 216, 30, 5), (8.3, 330, 8, 212, 28, 0), (10, 330, 8, 200, 26, -4)]
     EFFETTI = [("whoosh", .15, .8), ("pop", .95, 1), ("scratch", 1.85, .5), ("boom", 2.45, .8), ("whoosh", 3.2, .6), ("pop", 3.95, 1), ("click", 4.25, 1),
                ("tick", 4.75, 1), ("tick", 4.9, 1), ("tick", 5.05, 1), ("ping", 5.25, .7), ("whoosh", 6.7, .7), ("pop", 7.2, .8), ("sparkle", 7.72, .7), ("pop", 7.75, .7),
                ("scratch", 8.4, .5), ("dundun", 8.75, .6), ("pop", 8.82, 1)]
@@ -87,8 +87,6 @@ class Nascita(Buia):
 
     def cose(self):
         c, geo = carta_geo(9.35, 45.15, 116, 160, 330, 420, evidenzia="Lombardia", seme=5)
-        for n, lon, lat in (("CARAVAGGIO", 9.64, 45.50),):
-            pass                                                              # il paese da cui viene il nome: non detto nel video, quindi non scritto
         self.V = geo(9.19, 45.464)
         b = foglio(220, 230, 12)
         b.linea([(12, 116), (208, 116)], "#a8804e", .6)
@@ -111,30 +109,30 @@ class Nascita(Buia):
         vx, vy = self.V
         if .7 < t < 3.9:                                                      # il nome vero, poi l'adesivo
             su = P.molla((t - .95) / .3)
-            P.popup(fr, cam, C["etichetta"], 0, 140, su, .98, piega=70)
-            for k, z in ((0, 27.5), (1, 14.5)):
+            P.popup(fr, cam, C["etichetta"], 0, 140, su, .8, piega=70)
+            for k, z in ((0, 22.6), (1, 12.2)):
                 u = min(1, max(0, (t - 1.85 - k * .14) / .16))
                 if u and su > .5:
                     a = math.radians(70)
-                    P.quad(fr, cam, C["riga"], (-46, 140.4 - z * math.cos(a), z * math.sin(a) + 2), (108, 0, 0), (0, 4 * math.cos(a), -4 * math.sin(a)), u1=u)
+                    P.quad(fr, cam, C["riga"], (-38, 140.4 - z * math.cos(a), z * math.sin(a) + 2), (86, 0, 0), (0, 4 * math.cos(a), -4 * math.sin(a)), u1=u)
             v = min(1, (t - 2.36) / .1)
             if v > 0:
-                P.popup(fr, cam, C["vero"], 2, 143, 1, 1.9 - .86 * v, piega=70, z=8, op=v, ombra=False, gira=0)
+                P.popup(fr, cam, C["vero"], 2, 143, 1, 1.7 - .82 * v, piega=70, z=6, op=v, ombra=False, gira=0)
         if t > 3.3:
-            stampa(fr, cam, C["nome"], vx - 30, vy + 38, t, 4.12, -7)
-            P.popup(fr, cam, C["milano"], vx - 26, vy - 4, P.molla((t - 3.9) / .35), .8)
+            stampa(fr, cam, C["nome"], vx - 6, vy + 30, t, 4.12, -7, .8)
+            P.popup(fr, cam, C["milano"], vx - 14, vy - 4, P.molla((t - 3.9) / .35), .62)
             if t > 4.1:
-                P.popup(fr, cam, C["spillo"], vx + 4, vy + 6, 1, .9, z=90 * max(0, 1 - (t - 4.1) / .2) ** 2 + .5)
+                P.popup(fr, cam, C["spillo"], vx + 14, vy + 6, 1, .8, z=90 * max(0, 1 - (t - 4.1) / .2) ** 2 + .5)
             if t > 4.7:
                 k = int(np.clip((t - 4.75) / .15, 0, 3))
-                P.popup(fr, cam, C[f"anno{k}"], 2, vy + 66, P.molla((t - 4.7) / .3), 1.06 + (.2 * math.exp(-(t - 5.2) * 8) if k == 3 else 0))
+                P.popup(fr, cam, C[f"anno{k}"], -6, vy + 68, P.molla((t - 4.7) / .3), 1.06 + (.2 * math.exp(-(t - 5.2) * 8) if k == 3 else 0))
         if 3.6 < t < 7:
-            P.piano(fr, cam, C["macchia"], 38, vy + 22, .9, z=.4)
+            P.piano(fr, cam, C["macchia"], 28, vy + 22, .9, z=.4)
         if t > 6.6:
-            P.popup(fr, cam, C["cavalletto"], 300, -4, P.molla((t - 7.0) / .3), 1.12)
+            P.popup(fr, cam, C["cavalletto"], 306, -4, P.molla((t - 7.0) / .3), 1.0)
             if t < 8.45:
                 P.popup(fr, cam, C["pittore"], 328, 56, P.molla((t - 7.65) / .3) * (1 - P.liscio((t - 8.3) / .15)), 1)
-            P.popup(fr, cam, C["guaio"], 328, 56, P.molla((t - 8.75) / .3), 1)
+            P.popup(fr, cam, C["guaio"], 330, 58, P.molla((t - 8.75) / .3), .88)
             P.piano(fr, cam, C["macchia"], 354, 22, .9, z=.4)
 
     def davanti(self, t, C, fr, cam):
@@ -150,7 +148,7 @@ class Nascita(Buia):
     def lupo(self, t):
         if 3.75 < t < 6.95:
             ex = "sicuro" if t < 5.2 else "sorriso vero"
-            return dict(px=38, py=self.V[1] + 22, alto=max(4, 44 * P.molla((t - 3.85) / .3)), ex=ex, br=braccia(RIPOSO, INDICA, (t - 4.2) / .25), costume="garzone")
+            return dict(px=28, py=self.V[1] + 22, alto=max(4, 44 * P.molla((t - 3.85) / .3)), ex=ex, br=braccia(RIPOSO, INDICA, (t - 4.2) / .25), costume="garzone")
         if t > 6.6:
             ex = "sorriso vero" if t < 8.45 else "sicuro" if t < 8.75 else "capisci"
             return dict(px=354, py=22, alto=50, ex=ex, br=braccia(RIPOSO, APERTA, (t - 7.4) / .3) if t < 8.6 else PALMO, costume="garzone")
@@ -245,8 +243,8 @@ def banco():
 
 class Guai(Buia):
     n, T0, DUR = "caravaggio3", 17., 6.
-    CAMERA = [(0, 0, -18, 236, 42, 6), (.7, 0, -14, 216, 42, 2), (1.9, 0, -8, 206, 42, -3), (2.35, 270, 4, 226, 24, 5), (3.6, 270, 4, 216, 22, 0), (4.3, 278, 4, 200, 22, -3),
-              (6, 272, 6, 208, 24, -5)]
+    CAMERA = [(0, 0, -4, 300, 46, 5), (.7, 0, 0, 284, 46, 2), (1.9, 0, 2, 272, 46, -3), (2.35, 270, 4, 226, 24, 5), (3.6, 270, 4, 216, 22, 0), (4.3, 274, 4, 206, 22, -2),
+              (6, 270, 6, 214, 24, -3)]
     TIRA, COLPO = 3.62, 4.06
     EFFETTI = [("whoosh", 0, .6), ("clang", .28, .8), ("click", .4, .8), ("pop", .74, .9), ("click", .9, .8), ("clink", 1.36, 1), ("click", 1.5, .8), ("whoosh", 2.0, .7),
                ("pop", 2.4, .8), ("pop", 2.9, .7), ("swish", TIRA, 1.2), ("splash", COLPO, .5), ("boom", COLPO, .9), ("clink", 4.2, .8), ("click", 4.78, 1.2), ("badum", 4.95, .8)]
@@ -277,7 +275,7 @@ class Guai(Buia):
         P.piano(fr, cam, C["osteria"], 270, 20)
         if t < 2.4:
             for k, (b, y) in enumerate(((.25, -32), (.72, 2), (1.34, 36))):
-                P.popup(fr, cam, C[f"i{k}"], 46, y + 6, P.molla((t - b) / .28), .72, z=.5)
+                P.popup(fr, cam, C[f"i{k}"], 52, y + 12, P.molla((t - b) / .28), .66, z=.5)
                 u = min(1, max(0, (t - b - .12) / .12))
                 P.piano(fr, cam, C["v"], -58, y - 1, 1, z=.4, u1=u) if u else None
         if t > 1.9:
@@ -288,7 +286,7 @@ class Guai(Buia):
             P.popup(fr, cam, C["c1" if colpito else "c0"], 306 + (5 * P.liscio((t - self.COLPO) / .15) if colpito else 0), 16, P.molla((t - 2.4) / .3), .86, piega=80 + rin)
             if colpito:                                                       # un carciofo resta in testa
                 P.popup(fr, cam, C["carciofo"], 311, 16.6, 1, .62, z=47 + 22 * math.exp(-(t - self.COLPO) * 9), ombra=False, gira=rin)
-            stampa(fr, cam, C["vero"], 268, 64, t, 4.76, -6, 1.05)
+            stampa(fr, cam, C["vero"], 270, 64, t, 4.76, -6, .84)
             P.piano(fr, cam, C["macchia"], 236, 30, .95, z=.4)
 
     def davanti(self, t, C, fr, cam):
@@ -302,7 +300,7 @@ class Guai(Buia):
         elif t < self.COLPO:
             v = (t - self.TIRA) / (self.COLPO - self.TIRA)
             for k in range(5):
-                q = min(1, max(0, v * 1.15 - k * .035))
+                q = min(1, max(0, v * 1.3 - k * .075))
                 P.popup(fr, cam, C["carciofo"], 250 + 56 * q, 31 - 12 * q, 1, .5, z=24 + 14 * q + (14 + k * 4) * math.sin(math.pi * q), ombra=False, gira=500 * q + k * 50)
             P.popup(fr, cam, C["piatto"], 252 + 50 * v, 31 - 12 * v, 1, .62, z=24 + 12 * v + 10 * math.sin(math.pi * v), ombra=False, gira=0)
         else:
@@ -317,7 +315,7 @@ class Guai(Buia):
         if t > 2.05:
             ex = "sicuro" if t < 2.9 else "odio amo" if t < 4.2 else "capisci" if t < 4.9 else "sorriso vero"
             br = braccia(RIPOSO, PALMO, (t - 2.7) / .2) if t < 3.45 else LANCIO if t < self.TIRA else APERTA if t < 4.5 else RIPOSO
-            return dict(px=236, py=30, alto=48, ex=ex, br=br, costume="garzone")
+            return dict(px=239, py=30, alto=46, ex=ex, br=br, costume="garzone")
 
 
 # =========================================================================================== scena 4
@@ -424,8 +422,8 @@ def livello(k):
 
 class Vere(Buia):
     n, T0, DUR = "caravaggio4", 23., 6.
-    CAMERA = [(0, 0, 0, 236, 24, 6), (1.2, 0, 0, 220, 24, 0), (2.2, 0, 2, 208, 24, -4), (2.75, 270, 0, 234, 24, 6), (3.7, 270, 0, 224, 24, 0), (4.1, 270, 22, 218, 24, 0),
-              (6, 270, 22, 204, 24, -4)]
+    CAMERA = [(0, 0, 0, 236, 24, 6), (1.2, 0, 4, 226, 24, 0), (2.2, 0, 10, 226, 24, -3), (2.75, 270, 0, 234, 24, 6), (3.7, 270, 0, 232, 24, 0), (4.1, 270, 12, 230, 24, 0),
+              (6, 270, 12, 216, 24, -4)]
     EFFETTI = [("whoosh", 0, .6), ("pop", .3, 1), ("sparkle", .6, .6), ("riser", 1.3, .4), ("tick", 1.7, .8), ("tick", 1.8, .8), ("tick", 1.9, .8), ("ping", 2.05, 1),
                ("whoosh", 2.4, .7), ("pop", 2.7, .8), ("click", 3.0, 1.2), ("pop", 3.1, 1), ("pop", 4.08, 1), ("swish", 4.72, .8), ("pop", 4.8, 1), ("sparkle", 5.3, .5)]
     PALETTE = (.6, 1.4, 2.1, 3.3, 4.4, 5.2)
@@ -445,20 +443,20 @@ class Vere(Buia):
         P.piano(fr, cam, C["f1"], 0, 16)
         P.piano(fr, cam, C["f2"], 270, 16)
         if t < 2.7:
-            P.popup(fr, cam, C["pennello"], -26, 4, P.molla((t - .28) / .35), .84 + .02 * math.sin(t * 6), piega=82)
+            P.popup(fr, cam, C["pennello"], -26, 4, P.molla((t - .28) / .35), .76 + .02 * math.sin(t * 6), piega=82)
             if t > 1.4:
-                P.popup(fr, cam, C[f"liv{int(np.clip((t - 1.62) / .05, 0, 8))}"], -2, 50, P.molla((t - 1.5) / .3), .98)
-            P.piano(fr, cam, C["macchia"], 26, 20, 1, z=.4)
+                P.popup(fr, cam, C[f"liv{int(np.clip((t - 1.62) / .05, 0, 8))}"], 0, 66, P.molla((t - 1.5) / .3), .8, piega=60)
+            P.piano(fr, cam, C["macchia"], 32, -8, 1, z=.4)
         if t > 2.3:
             via = P.liscio((t - 3.02) / .3)
             P.popup(fr, cam, C["ideale"], 238 - 4 * via, -8, P.molla((t - 2.65) / .3), .92 - .12 * via, piega=80)
-            P.popup(fr, cam, C["perfetto"], 238, 14, P.molla((t - 2.75) / .3), .86)
+            P.popup(fr, cam, C["perfetto"], 238, 14, P.molla((t - 2.75) / .3) * (1 - P.liscio((t - 3.9) / .15)), .86)
             v = min(1, (t - 2.98) / .1)
             if v > 0:
                 P.popup(fr, cam, C["no"], 236, -4, 1, 2 - 1. * v, piega=80, z=20, op=v, ombra=False)
             P.popup(fr, cam, C["reale"], 288, 0, P.molla((t - 3.08) / .3), .92, piega=80)
-            P.popup(fr, cam, C["vero"], 282, 20, P.molla((t - 3.25) / .3), .9)
-            P.piano(fr, cam, C["macchia"], 320 - 6, 34, .9, z=.4)
+            P.popup(fr, cam, C["vero"], 276, 20, P.molla((t - 3.25) / .3) * (1 - P.liscio((t - 3.95) / .15)), .9)
+            P.piano(fr, cam, C["macchia"], 309, 34, .9, z=.4)
 
     def davanti(self, t, C, fr, cam):
         if t < 4.0:
@@ -466,11 +464,11 @@ class Vere(Buia):
         k = 0 if t < 4.74 else 1
         b = 4.05 if k == 0 else 4.76
         s = P.molla((t - b) / .28)
-        P.popup(fr, cam, C[f"l{k}"], 258, 50, 1, .01 + .86 * (s if k == 0 else .8 + .2 * s), piega=84, z=6 + math.sin(t * 3), ombra=False)
+        P.popup(fr, cam, C[f"l{k}"], 254, 46, 1, .01 + .7 * (s if k == 0 else .8 + .2 * s), piega=84, z=6 + math.sin(t * 3), ombra=False)
 
     def lupo(self, t):
         if t < 2.55:
             ex = "sicuro" if t < 1.6 else "capisci" if t < 2.0 else "sorriso vero"
-            return dict(px=26, py=20, alto=48, ex=ex, br=braccia(RIPOSO, INDICA, (t - .5) / .25), costume="pittore")
+            return dict(px=32, py=-8, alto=50, ex=ex, br=braccia(RIPOSO, INDICA, (t - .5) / .25), costume="pittore")
         ex = "sicuro" if t < 3.1 else "sorriso vero" if t < 4.1 else "ma che fai" if t < 4.75 else "capisci"
-        return dict(px=314, py=34, alto=42, ex=ex, br=APERTA if t > 4.1 else PALMO if t > 3.0 else RIPOSO, costume="pittore")
+        return dict(px=309, py=34, alto=42, ex=ex, br=APERTA if t > 4.1 else PALMO if t > 3.0 else RIPOSO, costume="pittore")
