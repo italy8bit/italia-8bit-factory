@@ -5,7 +5,7 @@ suoni sono sempre gli stessi: cambia SOLO l'artista scelto.
 
     python3 -m serie.artisti.ruota leonardo            # -> output/artisti/intro_leonardo.mp4 + foglio di contatto + QA
     python3 -m serie.artisti.ruota leonardo prova 0 3.6 8.3   # solo alcuni istanti
-    python3 -m serie.artisti.ruota sfondo              # rifà la piazza (una volta sola, poi resta in cache)
+    python3 -m serie.artisti.ruota sfondo              # rifà la piazza (già salvata: serve solo se cambia)
 
 Serve la voce: serie/artisti/voce.py. Uso negli episodi: `Intro("leonardo").disegna(i)` dà il fotogramma i (360x640).
 """
@@ -35,47 +35,29 @@ ORD = list(ARTISTI)
 CX, CY = 180, 322                                    # centro del quadro
 OW, OH = 160, 240                                    # quadro (2:3)
 PASSO, RIMPICC = 330, 0.30
-T_SCELTO, I_SCELTO, VEL0 = 5.0, 17, 4.0              # posto nel mazzo; velocità iniziale (quadri al secondo)
+T_SCELTO, I_SCELTO, FRENO = 5.0, 33, 1.8             # si ferma a 5 s sul posto 33; FRENO: 1 = nessuna frenata, 2 = roulette pura
+VEL0 = I_SCELTO * FRENO / T_SCELTO                   # partenza: circa 12 quadri al secondo
 TRASPARENZA = 0.80                                   # quanto il verde copre la piazza
 PED, KICK = -24, -11                                 # dB sotto il mix: tappeto basso e cassa
+PIAZZA = "serie/artisti/piazza.mp4"                  # sfondo già reso e salvato nel progetto
 PERIODO = 5.0                                        # giro della piazza
 
 
 # ------------------------------------------------------------------------------------------- movimento
-def _pchip(xs, ys, v0):
-    x, y = np.array(xs, float), np.array(ys, float)
-    h, d = np.diff(x), np.diff(y) / np.diff(x)
-    m = np.zeros(len(x))
-    m[0] = v0
-    for k in range(1, len(x) - 1):
-        if d[k - 1] * d[k] > 0:
-            a, b = 2 * h[k] + h[k - 1], h[k] + 2 * h[k - 1]
-            m[k] = (a + b) / (a / d[k - 1] + b / d[k])
-
-    def f(t):
-        if t <= x[0]:
-            return y[0] + (t - x[0]) * v0             # prima dell'inizio gira già: serve al loop di fine episodio
-        if t >= x[-1]:
-            return y[-1]
-        k = int(np.searchsorted(x, t, "right") - 1)
-        u = (t - x[k]) / h[k]
-        return ((1 + 2 * u) * (1 - u) ** 2 * y[k] + u * (1 - u) ** 2 * h[k] * m[k]
-                + u * u * (3 - 2 * u) * y[k + 1] + u * u * (u - 1) * h[k] * m[k + 1])
-    return f
-
-
-# corre, poi rallenta sempre di più e si ferma sul battito
-_CH = [(0, 0), (1.5, 6.0), (3.0, 12.0), (3.5, 13.7), (4.0, 15.05), (4.5, 16.15), (T_SCELTO, I_SCELTO)]
-posto = _pchip([a for a, _ in _CH], [b for _, b in _CH], VEL0)
+def posto(t):
+    """Posto del mazzo al centro all'istante t. Come una roulette: parte velocissima e frena sempre, fino a fermarsi."""
+    if t <= 0:
+        return t * VEL0                               # prima dell'inizio gira già: serve al loop di fine episodio
+    return I_SCELTO * (1 - max(0.0, 1 - t / T_SCELTO) ** FRENO)
 
 
 def mazzo(scelto):
-    """Funzione posto -> artista. L'inizio (posti fino a 11) è identico in tutti gli episodi."""
+    """Funzione posto -> artista. L'inizio (tutti i posti tranne gli ultimi 6) è identico in tutti gli episodi."""
     fila = ORD[4:] + ORD[:4]
     posti = {}
-    altri = [a for a in ORD[::-1] if a not in (scelto, fila[11 % 10])]
-    n = I_SCELTO - 12
-    posti.update({12 + k: altri[k] for k in range(n)})
+    altri = [a for a in ORD[::-1] if a not in (scelto, fila[(I_SCELTO - 6) % 10])]
+    n = 5
+    posti.update({I_SCELTO - 5 + k: altri[k] for k in range(n)})
     posti[I_SCELTO] = scelto
     posti.update({I_SCELTO + 1 + k: altri[n + k] for k in range(3)})
     return lambda j: posti[j] if j in posti else fila[j % 10]
@@ -200,8 +182,9 @@ def sfondo():
     spec["_palette_v3"] = pal
     ts = [i / FPS for i in range(n)]
     out = [finish_frame(f, spec, bd, t) for f, t in zip(frames(ws, [(t, anim_time(spec, t)) for t in ts]), ts)]
-    os.makedirs(CACHE, exist_ok=True)
-    np.save(os.path.join(CACHE, "piazza.npy"), np.stack(out))
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+           "-c:v", "libx264rgb", "-qp", "0", "-preset", "veryslow", PIAZZA]            # senza perdita: pixel identici
+    subprocess.run(cmd, input=np.stack(out).tobytes(), check=True)
 
 
 @functools.lru_cache(64)
@@ -215,10 +198,10 @@ def verde(k):
 
 @functools.lru_cache(1)
 def _piazza():
-    p = os.path.join(CACHE, "piazza.npy")
-    if not os.path.exists(p):
+    if not os.path.exists(PIAZZA):
         sfondo()
-    return np.load(p, mmap_mode="r")
+    b = subprocess.run(["ffmpeg", "-v", "error", "-i", PIAZZA, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(b, np.uint8).reshape(-1, H, W, 3)
 
 
 # ------------------------------------------------------------------------------------------- intro
@@ -253,7 +236,7 @@ class Intro:
             if u < .1:                                  # lampo chiaro della scelta, solo dietro al quadro
                 base = (base * .45 + VERDI[4] * .55).astype(np.uint8)
         passo = abs(posto(t + .5 / FPS) - posto(t - .5 / FPS)) * PASSO if u < 0 else 0
-        n = 4 if passo > 18 else 1                      # scia di movimento quando corre
+        n = min(16, 2 + int(passo * .75 / 7)) if passo > 14 else 1                      # scia di movimento quando corre
         if n == 1:
             fr = base
             self._carosello(fr, t)
@@ -261,7 +244,7 @@ class Intro:
             acc = np.zeros((H, W, 3), np.float32)
             for q in range(n):
                 f = base.copy()
-                self._carosello(f, t + (q / (n - 1) - .5) * .55 / FPS)
+                self._carosello(f, t + (q / (n - 1) - .5) * .75 / FPS)
                 acc += f
             fr = (acc / n).astype(np.uint8)
         self.grafica(fr, t)
@@ -363,18 +346,37 @@ def video(scelto):
                 i += 1
     wr.close()
     contact_sheet(keys, os.path.join(OUT, f"intro_{scelto}_contact.png"), cols=5, title=f"Intro serie artisti: {scelto}")
+    ipad = out.replace(".mp4", "_ipad.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "scale=720:1280:flags=neighbor", "-c:v", "libx264", "-crf", "24",
+                    "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", ipad], check=True)
     subprocess.run([sys.executable, "-m", "engine.qa", out, "--no-loop"])
+
+
+def foglio():
+    """Il momento della scelta per tutti gli artisti, in un solo PNG."""
+    with ProcessPoolExecutor(4) as ex:
+        fr = list(ex.map(_scelta, ORD))
+    righe = [np.concatenate(fr[k:k + 5], 1) for k in range(0, len(fr), 5)]
+    Image.fromarray(np.concatenate(righe, 0)).save(os.path.join(OUT, "03_scelta_tutti.png"))
+
+
+def _scelta(a):
+    return Intro(a).disegna(int(6.0 * FPS))
 
 
 def main(a):
     os.makedirs(OUT, exist_ok=True)
     if a[0] == "sfondo":
         sfondo()
+    elif a[0] == "foglio":
+        foglio()
     elif len(a) > 2 and a[1] == "prova":
         intro = Intro(a[0])
         Image.fromarray(np.concatenate([intro.disegna(int(round(float(t) * FPS))) for t in a[2:]], 1)).resize(
             (W * 2 * len(a[2:]), H * 2), Image.NEAREST).save(os.path.join(OUT, "_prova.png"))
     else:
+        if a[0] not in ARTISTI:
+            sys.exit(f"Artista sconosciuto: {a[0]}. Disponibili: {', '.join(ORD)}. Per aggiungerne uno: serie/artisti/LEGGIMI.md")
         video(a[0])
 
 

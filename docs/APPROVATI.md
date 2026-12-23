@@ -268,3 +268,7 @@ La data è quella dei fogli orari.
 - PROVA (23/12): intro v2, sostituisce la v1. Note di Giulio: niente riquadro blu, solo nome e sotto il quadro; stile IMPACT
   con verde trasparente sulla piazzetta; niente elenco di nomi; testo "Every Italian artist explained in 1 minute... Today,
   we're talking about... <nome>". 7 s. Se approvata serve l'eccezione in Bibbia: IMPACT in apertura e senza Alex (8.1).
+- **APPROVATO (23/12, Giulio: "Ok perfetto")**: intro v2 in stile IMPACT (`serie/artisti/ruota.py`) ed eccezione in Bibbia
+  (v1.11). Richiesta insieme all'ok: partenza 3 volte più veloce e frenata continua da roulette.
+- IN REVISIONE (23/12): intro v3 = v2 + roulette (da 4 a circa 12 quadri al secondo). Voci pronte per tutti e 10 gli
+  artisti; `output/artisti/03_scelta_tutti.png`. Guida: `serie/artisti/LEGGIMI.md`.

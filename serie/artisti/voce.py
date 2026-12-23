@@ -1,6 +1,7 @@
 """Voce del narratore dell'intro (Kokoro, inglese). Un nome = un pezzo: cambia solo l'artista scelto.
 
   /home/user/voci/.venv/bin/python -m serie.artisti.voce leonardo [voce]   -> audio/voice/artisti/intro_<artista>.wav + .json
+  /home/user/voci/.venv/bin/python -m serie.artisti.voce tutti
   /home/user/voci/.venv/bin/python -m serie.artisti.voce provini            -> audio/voice/artisti/provino_<voce>.wav
 Modelli in /home/user/voci (release model-files-v1.0 di github.com/thewh1teagle/kokoro-onnx).
 """
@@ -58,5 +59,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "provini":
         for v in PROVINI:
             genera(K, "leonardo", v, OUT / f"provino_{v}.wav")
+    elif sys.argv[1] == "tutti":
+        for a in ARTISTI:
+            genera(K, a, VOCE, OUT / f"intro_{a}.wav")
     else:
         genera(K, sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else VOCE, OUT / f"intro_{sys.argv[1]}.wav")

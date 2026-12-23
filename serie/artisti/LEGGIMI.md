@@ -1,0 +1,33 @@
+# Serie "Italian Artists Explained in 1 Minute": come si fa un'intro nuova
+
+L'intro è **fissa** (approvata da Giulio il 23/12/2026): 7 s, stile IMPACT, voce C. Cambia solo l'artista.
+
+## Artista già in elenco (10 pronti, voce compresa)
+leonardo, michelangelo, raffaello, botticelli, caravaggio, bernini, donatello, canova, modigliani, brunelleschi
+
+    python3 -m serie.artisti.ruota caravaggio
+
+Esce in `output/artisti/`: `intro_caravaggio.mp4` (1080x1920), la copia leggera `_ipad.mp4`, il foglio di contatto, la QA.
+
+## Artista nuovo
+1. `artisti.json`: una riga con nome, cognome (può essere vuoto), opera, titolo, voce (sottotitolo) e `fonemi`
+   (pronuncia ITALIANA: il nome non si dice mai all'inglese). Va in fondo: l'inizio della ruota usa l'ordine dell'elenco.
+2. `opere.py`: una funzione che disegna l'opera su una tela 100x150, aggiunta a `OPERE`. Solo codice, niente foto.
+3. Voce (serve Kokoro in `/home/user/voci`, vedi sotto): `python -m serie.artisti.voce <artista>`; controllarla con la
+   trascrizione automatica.
+4. `python3 -m tests.test_artisti`, poi il comando della ruota. L'opera nuova va approvata da Giulio.
+
+Kokoro (una volta per sessione, solo per voci nuove):
+
+    mkdir -p /home/user/voci && cd /home/user/voci && python3 -m venv .venv --system-site-packages
+    .venv/bin/pip install kokoro-onnx soundfile
+    # kokoro-v1.0.onnx e voices-v1.0.bin da github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+
+## Dentro un episodio
+`Intro("leonardo").disegna(i)` dà il fotogramma i (360x640) e `audio("leonardo")` il suo audio. Per il loop, l'ultima scena
+fa ripartire la ruota: `posto(t)` con t negativo è la ruota già in corsa prima del primo fotogramma.
+
+## File
+- `ruota.py` intro; `opere.py` quadri; `voce.py` narratore; `artisti.json` dati; `episodi/` una scheda per episodio.
+- `piazza.mp4`: la piazzetta al tramonto già resa, senza perdita. Così l'intro resta uguale anche se l'ambiente 3D cambia.
+- Prove: `ruota <artista> prova 0 2.5 5.1` (singoli istanti), `ruota foglio` (la scelta di tutti in un PNG).

@@ -1,19 +1,19 @@
-CONTROLLO QUALITÀ: intro_michelangelo.mp4
+CONTROLLO QUALITÀ: intro_modigliani.mp4
 
 Controlli bloccanti:
   OK    risoluzione 1080x1920 (1080x1920 verticale o 1920x1080 orizzontale)
   OK    fotogrammi al secondo 30/1 (obiettivo 30/1)
   OK    video h264 yuv420p (H.264 yuv420p)
   OK    audio aac (AAC)
-  OK    loudness -14.6 LUFS (obiettivo -14 ±1; RMS -17.8 dB, solo informativo)
-  OK    picco reale -4.0 dBTP (massimo -1.5)
+  OK    loudness -14.8 LUFS (obiettivo -14 ±1; RMS -17.9 dB, solo informativo)
+  OK    picco reale -4.2 dBTP (massimo -1.5)
   OK    tempo 120 BPM (obiettivo 120 ±3)
-  OK    loop: differenza primo/ultimo fotogramma 72.96 (obiettivo <= 3.0)
+  OK    loop: differenza primo/ultimo fotogramma 56.42 (obiettivo <= 3.0)
 
 Consigli (non bloccanti):
-  nota  movimento medio 16.45 (consigliato 5.5-10.0)
+  nota  movimento medio 18.08 (consigliato 5.5-10.0)
   ok    fotogrammi fermi 0.0% (consigliato < 1.0%)
   ok    tagli netti 0 in 7.0 s (consigliato al massimo 1)
-  ok    movimento sul battito 1.06 (consigliato 1.03-1.8)
+  ok    movimento sul battito 1.15 (consigliato 1.03-1.8)
 
 ESITO: CONSEGNABILE
