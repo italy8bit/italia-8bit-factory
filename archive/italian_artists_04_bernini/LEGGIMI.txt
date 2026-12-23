@@ -1,5 +1,5 @@
 ARCHIVIO: "ITALIAN ARTISTS EXPLAINED IN 1 MINUTE" 04, BERNINI (70 s, 9:16, inglese, Alex muto, loop perfetto)
-IN REVISIONE: aspetta l'ok finale di Giulio.
+VIDEO TERMINATO. Approvato da Giulio il 23/12/2026.
 - bernini_final.mp4: video finale (copia leggera, H.264 CRF 28, stesso audio)
 - bernini_thumbnail.png, bernini_caption.txt, bernini_qa.txt (QA dell'originale), bernini_contact.jpg
 Rigenerare l'originale:

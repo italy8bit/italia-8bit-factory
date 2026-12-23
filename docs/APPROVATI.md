@@ -298,4 +298,4 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 23/12, "Ok approvati"): **video finito e archiviato**, Michelangelo, con copertina e testi, in `archive/italian_artists_03_michelangelo/`.
 - APPROVATO (Giulio, 23/12, "Scelgo A, confermo tutto"): Bernini (ep. 04), copione v2, voce, pausa della musica, colori "teatro al tramonto", scena 4 Apollo e Dafne nello **stile di oggi (A)**. La prova più 8-bit (B) resta solo come interruttore, non si usa nella serie (`serie/artisti/scene_bernini_a.py`, interruttore `OTTO=2` in `palco.py`).
 - APPROVATO (Giulio, 23/12, "Ok, genera versione finale"): proof intero di Bernini, 70 s, `output/artisti/14_bernini_proof_ipad.mp4` (scene in `serie/artisti/scene_bernini_a/b/c.py`).
-- IN REVISIONE (23/12): Bernini, versione finale, copertina e testi in `archive/italian_artists_04_bernini/`.
+- APPROVATO (Giulio, 23/12, "Ok approvati"): **video finito e archiviato**, Bernini, con copertina e testi, in `archive/italian_artists_04_bernini/`.
