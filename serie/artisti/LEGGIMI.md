@@ -31,3 +31,13 @@ fa ripartire la ruota: `posto(t)` con t negativo è la ruota già in corsa prima
 - `ruota.py` intro; `opere.py` quadri; `voce.py` narratore; `artisti.json` dati; `episodi/` una scheda per episodio.
 - `piazza.mp4`: la piazzetta al tramonto già resa, senza perdita. Così l'intro resta uguale anche se l'ambiente 3D cambia.
 - Prove: `ruota <artista> prova 0 2.5 5.1` (singoli istanti), `ruota foglio` (la scelta di tutti in un PNG).
+
+## Il resto dell'episodio: libro pop-up
+- `palco.py`: motore (carta, sagome che si alzano, camera, ombre, palette, audio). `scena.py`: costumi di Alex, carte geografiche, passaggi.
+- `scena_lettera.py`, `scene_leonardo_a/b/c.py`: le scene di Leonardo. Una scena = una classe con camera, cose di carta, effetti e Alex.
+- `python3 -m serie.artisti.prova_scena scene_leonardo_a.Nascita 1.2 3.4` -> alcuni istanti in `output/artisti/_cache/`.
+- `python3 -m serie.artisti.episodio scena 5` rifà solo la scena 5; `python3 -m serie.artisti.episodio monta` rimonta tutto e fa la QA.
+- `parole.py` ricava i tempi di ogni parola dalla voce; `sottotitoli.py` disegna i sottotitoli grandi sopra le scene, al montaggio.
+- Per un nuovo artista: nuovo copione e voce, tempi delle parole, poi un file di scene come quelli di Leonardo.
+- `musica.py`: musiche originali da 70 s (quella della serie è `disco`). `python3 -m serie.artisti.episodio finale` fa la versione finale.
+- **Copertina:** `python3 -m serie.artisti.copertina <artista>` (senza nome: tutte). Nome e opera da `artisti.json`; facoltativi `costume` ed `espressione` di Alex.

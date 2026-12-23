@@ -104,7 +104,8 @@ alla regola di Spicchio:
 Vale per tutti gli episodi di questa serie (in inglese, verticale), in deroga a 2.1, 2.2, 5.1, 5.4.1, 6.2 e 8.1:
 1. **Alex è muto**: recita con corpo, espressioni e costumi, mai labiale. Racconta un narratore esterno in terza
    persona, che dice anche "Capisci?" in chiusura, con l'occhiolino di Alex.
-2. **Sottotitoli normali** (5.4), niente cerchio parlante.
+2. Niente cerchio parlante. **Sottotitoli grandi** (approvati da Giulio il 23/12, anche nell'intro): font dei titoli, bordo scuro, 1-4 parole alla volta, parola
+   pronunciata in arancio, centrati nella metà bassa sotto l'azione, senza riquadro (`serie/artisti/sottotitoli.py`).
 3. **Durata 60-70 s** invece di 60 esatti. La somma delle scene resta uguale alla durata scelta per l'episodio.
 4. **Intro fissa con la ruota di selezione**, senza frase shock prima: si costruisce una volta sola e si riusa in ogni
    episodio; cambia solo l'artista scelto.
@@ -117,6 +118,11 @@ Vale per tutti gli episodi di questa serie (in inglese, verticale), in deroga a 
 8. **Testo dell'intro (7 s):** "Every Italian artist explained in 1 minute... Today, we're talking about... <nome>!"
 9. **Narratore:** Kokoro `af_heart` (voce C), in inglese; i **nomi degli artisti sempre pronunciati in italiano**.
 10. Istruzioni per le intro future: `serie/artisti/LEGGIMI.md`.
+11. **Regia a libro pop-up** (Giulio, 23/12: "Procedi. Bellissimo"): dopo l'intro le scene sono fogli di carta su un tavolo; quello
+    che il narratore nomina si alza dalla carta sulla parola giusta, con una sola camera in movimento e niente stacchi netti
+    tra le scene. **Scritte brevi sui fogli ammesse** (solo in questa serie, in deroga a "niente testo nelle scene").
+12. **Musica:** Italo disco originale in codice (`serie/artisti/musica.py`), scelta da Giulio il 23/12 per Leonardo.
+13. **Copertina** (approvata da Giulio il 23/12): stampo unico IMPACT, `python3 -m serie.artisti.copertina <artista>`.
 
 Il resto della Bibbia non cambia (loop, stile V3, audio, safe area, fonti).
 

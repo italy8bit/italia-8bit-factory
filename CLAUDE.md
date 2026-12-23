@@ -18,7 +18,8 @@ intero, `∗` nelle scritte), 3 "Capisci?", Spicchio in macchina, IMPACT alla co
 Eccezione del solo video **"Columbus" v2** (Giulio, 16/12): 97 s (95 s dopo la nuova scena 1 del 17/12); Spicchio solo in mare (Bibbia v1.5).
 
 Eccezione della serie **"Italian Artists Explained in 1 Minute"** (Giulio, 23/12): inglese, 60-70 s, Alex muto con
-narratore esterno (che dice "Capisci?"), sottotitoli normali senza cerchio parlante, intro fissa con la ruota di
+narratore esterno (che dice "Capisci?"), sottotitoli grandi con parola accesa senza cerchio parlante, scene a libro pop-up con
+scritte brevi sui fogli, musica Italo disco, copertina `python3 -m serie.artisti.copertina <artista>`, intro fissa con la ruota di
 selezione riusata in ogni episodio (7 s, IMPACT ammesso in apertura e senza Alex), opere simbolo al posto dei ritratti,
 voce `af_heart` coi nomi in italiano (Bibbia v1.11). Intro nuova: `python3 -m serie.artisti.ruota <artista>`, guida in
 `serie/artisti/LEGGIMI.md`.

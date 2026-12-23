@@ -1,0 +1,9 @@
+ARCHIVIO: "ITALIAN ARTISTS EXPLAINED IN 1 MINUTE" 01, LEONARDO DA VINCI (70 s, 9:16, inglese, Alex muto, loop perfetto)
+VIDEO TERMINATO. Approvato da Giulio il 23/12/2026.
+- leonardo_final.mp4: video finale (copia leggera, H.264 CRF 28, stesso audio)
+- leonardo_thumbnail.png, leonardo_caption.txt, leonardo_qa.txt (QA dell'originale), leonardo_contact.jpg
+Rigenerare l'originale:
+  python3 -m serie.artisti.episodio scena 1 2 3 4 5 6 7 8 9    (circa 5 minuti; si possono dividere in due gruppi)
+  python3 -m serie.artisti.episodio finale                      (circa 2 minuti: musica, sottotitoli, MP4, QA)
+  python3 -m serie.artisti.copertina leonardo                   (copertina)
+Copione: docs/scripts/leonardo_copione.md. Fonti: docs/fonti/leonardo.md. Guida alla serie: serie/artisti/LEGGIMI.md.
