@@ -1,6 +1,6 @@
 {
  "leonardo": {"nome": "LEONARDO", "cognome": "DA VINCI", "opera": "gioconda", "titolo": "Mona Lisa", "voce": "Leonardo da Vinci", "fonemi": "leonˈardo da vˈintʃi"},
- "michelangelo": {"nome": "MICHELANGELO", "cognome": "BUONARROTI", "opera": "creazione", "titolo": "The Creation of Adam", "voce": "Michelangelo", "fonemi": "mikelˈandʒelo"},
+ "michelangelo": {"nome": "MICHELANGELO", "cognome": "BUONARROTI", "opera": "creazione", "titolo": "The Creation of Adam", "voce": "Michelangelo", "fonemi": "mikelˈandʒelo", "costume": "scultore"},
  "raffaello": {"nome": "RAFFAELLO", "cognome": "SANZIO", "opera": "angeli", "titolo": "Sistine Madonna, the cherubs", "voce": "Raffaello", "fonemi": "rafːaˈɛlːo"},
  "botticelli": {"nome": "SANDRO", "cognome": "BOTTICELLI", "opera": "venere", "titolo": "The Birth of Venus", "voce": "Botticelli", "fonemi": "botːitʃˈɛlːi"},
  "caravaggio": {"nome": "CARAVAGGIO", "cognome": "", "opera": "medusa", "titolo": "Medusa", "voce": "Caravaggio", "fonemi": "karavˈadʒːo"},

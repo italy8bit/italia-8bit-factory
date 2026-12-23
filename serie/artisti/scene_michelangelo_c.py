@@ -248,7 +248,7 @@ def fulmine():
 class Adamo(Chiara):
     n, T0, DUR = "michelangelo7", 46., 7.
     X2, TOCCA = 330, 2.42
-    CAMERA = [(0, 0, 0, 268, 8, 4, 74), (1.5, 0, 0, 250, 8, 1, 74), (2.4, 0, 0, 212, 8, 0, 70), (3.0, 0, 0, 208, 8, 0, 70), (3.5, 330, 0, 200, 13, 4, 42), (4.9, 330, 0, 184, 13, 0, 42), (5.4, 338, 0, 222, 13, -2, 46),
+    CAMERA = [(0, 0, 0, 268, 8, 4, 74), (1.5, 0, 0, 250, 8, 1, 74), (2.4, 0, 0, 226, 8, 0, 63), (3.0, 0, 0, 222, 8, 0, 63), (3.5, 330, 0, 200, 13, 4, 42), (4.9, 330, 0, 184, 13, 0, 42), (5.4, 338, 0, 222, 13, -2, 46),
               (7, 338, 0, 208, 13, -4, 46)]
     EFFETTI = [("whoosh", 0, .6), ("swish", .2, .6), ("swish", 1.4, .5), ("sparkle", TOCCA, 1), ("ping", TOCCA + .02, 1), ("whoosh", 3.05, .7), ("clink", 3.6, .8), ("click", 3.62, 1.3), ("pop", 3.66, .9), ("sadviolin", 4.2, .5),
                ("pop", 5.1, 1), ("swish", 5.15, .6), ("click", 6.3, 1)]
@@ -280,7 +280,7 @@ class Adamo(Chiara):
             u = t - self.TOCCA
             if u > 0:
                 P.popup(fr, cam, C[f"sc{int(t * 12) % 2}"], 0, -14, 1, .01 + .55 * P.molla(u / .2) + .06 * math.sin(t * 20), piega=90, z=98 - 40 * (.275 + .03 * math.sin(t * 20)), ombra=False)
-            P.piano(fr, cam, C["macchia"], 2, 8, .9, z=.4)
+            P.piano(fr, cam, C["macchia"], 2, 2, .9, z=.4)
         if t > 2.9:
             x = self.X2
             P.piano(fr, cam, C["f2"], x, 30)
@@ -302,7 +302,7 @@ class Adamo(Chiara):
     def lupo(self, t):
         if t < 3.25:
             ex = "sicuro" if t < 1.5 else "sorpreso" if t < self.TOCCA else "sorriso vero"
-            return dict(px=2, py=8, alto=38, ex=ex, br=braccia(RIPOSO, INDICA, (t - 1.6) / .5), costume="scultore")
+            return dict(px=2, py=2, alto=36, ex=ex, br=braccia(RIPOSO, INDICA, (t - 1.6) / .5), costume="scultore")
         s = self.sp(t)
         c = -24 * P.liscio((t - 3.6) / .08) + (2.5 * math.sin(t * 30) * math.exp(-(t - 3.64) * 5) if t > 3.64 else 0)
         ex = "sicuro" if t < 3.6 else "spaventato" if t < 4.2 else "imbronciato" if t < 5.2 else "ma che fai" if t < 6.3 else "capisci"
