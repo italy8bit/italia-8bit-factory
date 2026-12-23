@@ -278,3 +278,4 @@ La data è quella dei fogli orari.
   velocità di Giulio). Non si modifica senza il suo permesso; cambia solo l'artista.
 - PROVA (23/12): copione v1 di Leonardo, 70 s (`docs/scripts/leonardo_copione.md`), voce `output/artisti/04_copione_leonardo.mp4`.
 - **APPROVATO (23/12, Giulio: "Ok copione approvato, unisci al main")**: copione v1 di Leonardo, 70 s.
+- PROVA (23/12): regia a libro pop-up, motore `serie/artisti/palco.py`, pilota scena 4 `output/artisti/05_scena_lettera_ipad.mp4`; aspetta l'ok di Giulio.

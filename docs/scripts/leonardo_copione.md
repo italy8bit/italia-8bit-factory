@@ -28,3 +28,24 @@ Francia. Open loop: chi è il prossimo?
 ## Da costruire [PROPOSTA]
 Costumi: tunica e cappello, berretto e grembiule, farsetto, mantello. Ambienti: bottega, corte, cortile col cavallo, museo,
 stanza di Amboise. Oggetti: pergamena, invenzioni, cavallo, quadro da portare, pagine volanti. Pronti: campagna, piazzetta, ruota.
+
+## Regia pop-up [PROPOSTA, 23/12, dalla richiesta di Giulio]
+Richiesta: ogni scena fa vedere quello che dice il narratore, con elementi che compaiono, icone, grafici e camera dinamica.
+Metodo: **libro pop-up**. Un tavolo, fogli di carta, sagome che si alzano sulla parola giusta, una sola camera che vola senza
+stacchi. Un motore solo (`serie/artisti/palco.py`) al posto dei 5 ambienti 3D; ogni scena è un file corto di dati.
+Pilota: scena 4 (`python3 -m serie.artisti.scena_lettera` -> `output/artisti/05_scena_lettera_ipad.mp4`).
+
+| # | Il foglio | Cosa si alza, e su quale parola | Alex | Passaggio alla scena dopo |
+|---|---|---|---|---|
+| 2 | Mappa della Toscana | "1452" numeri che girano; "Vinci" il borgo e il segnaposto; "weren't married" due figurine e un cuore a metà; "da Vinci" etichetta col nome, "from Vinci" freccia dal nome al borgo | Cappello di paglia, spunta dal borgo | La camera scivola da Vinci a Firenze sulla stessa mappa |
+| 3 | Firenze, pianta della città | "workshop" la bottega si apre come una casa di carta; "never married" casella MARRIED vuota; "children" casella con 0; "Curiosity" il grafico a torta diventa tutto CURIOSITY e ne escono uccello, ingranaggio, occhio, foglia | Berretto e grembiule, insegue la farfalla | Alex scrive la lettera, che vola a Milano |
+| 4 | La lettera (pilota pronto) | Milano, timbro HIRE ME!, ponte, cannone, carro coperto, poi il pennello | Farsetto | La pennellata diventa il profilo del cavallo |
+| 5 | Progetto tecnico del cavallo | "giant" righello che misura il cavallo contro Alex; "bronze" il metallo cola e diventa cannoni; "target" bersaglio e frecce, il cavallo si affloscia | Resta con l'orecchio in mano | L'argilla diventa polvere e fumo |
+| 6 | Studio di un volto | "Sfumato" linea dura contro ombra morbida, cursore prima/dopo; "smoke" fumo di carta | Sfuma con la zampa | Il fumo si apre sulla Gioconda |
+| 7 | Mappa Italia-Francia | "never delivered" timbro NOT DELIVERED; "France" rotta sopra le Alpi pop-up; "Louvre" il museo si alza; "over it" barra HOW OVER IT ARE WE? che resta a 0% | Quadro in spalla, poi abbraccia la cornice | La rotta prosegue fino ad Amboise |
+| 8 | Taccuino di Leonardo | "1519, at 67" linea della vita 1452-1519; "a few paintings" pochi quadretti; "thousands of pages" una pila di fogli che sale fuori dallo schermo | Mantello, candela | Le pagine volano e diventano i quadri della ruota |
+| 9 | Piazzetta | I quadri tornano nella ruota | Solo foulard, occhiolino | Loop |
+
+Regole: niente numeri inventati (la pila di pagine e la barra 0% sono battute visive, non dati); scritte solo sui fogli e corte.
+Le scritte sui fogli sono un'eccezione a "niente testo nelle scene": chiesta da Giulio per la lettera, da confermare per le altre.
+Da rivedere dopo: sottotitoli più grossi e al centro (Giulio, 23/12).
