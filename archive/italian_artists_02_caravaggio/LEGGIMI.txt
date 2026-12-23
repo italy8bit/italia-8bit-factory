@@ -1,5 +1,5 @@
 ARCHIVIO: "ITALIAN ARTISTS EXPLAINED IN 1 MINUTE" 02, CARAVAGGIO (70 s, 9:16, inglese, Alex muto, loop perfetto)
-VERSIONE FINALE. Proof approvato da Giulio il 23/12/2026; finale e pacchetto IN REVISIONE.
+VIDEO TERMINATO. Approvato da Giulio il 23/12/2026.
 - caravaggio_final.mp4: video finale (copia leggera, H.264 CRF 28, stesso audio)
 - caravaggio_thumbnail.png, caravaggio_caption.txt, caravaggio_qa.txt (QA dell'originale), caravaggio_contact.jpg
 Rigenerare l'originale:
