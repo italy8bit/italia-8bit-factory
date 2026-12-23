@@ -165,7 +165,7 @@ class Sistina(Chiara):
             if 5.75 < t < 7.6:
                 k = int(np.clip((t - 5.9) / .13, 0, 4))
                 giu = 1 - P.liscio((t - 7.05) / .15)
-                P.popup(fr, cam, C[f"anno{k}"], x + 2, 24, P.molla((t - 5.75) / .3) * giu, .82 + (.14 * math.exp(-(t - 6.42) * 8) if k == 4 else 0), piega=80)
+                P.popup(fr, cam, C[f"anno{k}"], x - 33, 0, P.molla((t - 5.75) / .3) * giu, .6 + (.1 * math.exp(-(t - 6.42) * 8) if k == 4 else 0), piega=88, z=self.ZS, ombra=False)
 
     def davanti(self, t, C, fr, cam):
         if 4.6 < t < 5.75:
@@ -323,7 +323,7 @@ class Ultimi(Chiara):
     X2 = 330
     BOTTE = (.5, 1.0, 1.5, 2.0)
     CAMERA = [(0, 0, 0, 236, 12, 5, 42), (1.2, 0, 0, 216, 12, 1, 42), (2.2, 0, 0, 206, 12, 0, 42), (2.85, 330, 0, 232, 14, 5, 38), (4.2, 330, 0, 218, 14, 0, 38), (5.4, 330, 0, 210, 14, -3, 38), (6.0, 4, 0, 226, 12, -3, 44),
-              (7.4, 4, 0, 212, 12, 1, 44), (9, 4, 0, 192, 11, 4, 46)]
+              (7.4, 4, 0, 212, 12, 1, 44), (9, -2, 0, 206, 11, 4, 46)]
     EFFETTI = [("whoosh", 0, .5)] + [("click", b, 1.2) for b in BOTTE] + [("clang", b, .35) for b in BOTTE] + \
               [("whoosh", 2.3, .7), ("pop", 2.6, .9), ("pop", 3.15, .8), ("boom", 3.85, .5), ("whoosh", 5.5, .6)] + [("tick", 6.05 + k * .05, .7) for k in range(9)] + [("ping", 6.55, 1), ("choir", 6.6, .5), ("sparkle", 7.6, .5)]
     PALETTE = (.6, 1.8, 3.0, 4.4, 6.2, 7.0, 8.4)
@@ -363,7 +363,7 @@ class Ultimi(Chiara):
             P.piano(fr, cam, C["macchia"], 290, 30, .9, z=.4)
 
     def dove(self, t):
-        return -28 if t < 3 else -36
+        return -28 if t < 3 else -33
 
     def davanti(self, t, C, fr, cam):
         if t > 2.5:
