@@ -7,7 +7,7 @@ from PIL import Image
 from serie.artisti import palco as P
 from serie.artisti import ruota as R
 from serie.artisti.scena import (APERTA, BLU, FPS, INDICA, INK, LEGNO, ORO, RIPOSO, ROSSO, Scena, braccia, carta_geo, cartellino, cornice, figura, fumo, macchia,
-                                 posa_figura, sottotitoli, stampa, timbro, vuoto)
+                                 posa_figura, stampa, timbro, vuoto)
 
 
 def monte(k):
@@ -335,7 +335,6 @@ class Saluto(Scena):
                 x, z = 12 * (q % 8) - 42 + 5 * math.sin(a + v * 6), 24 * (q // 8) - 88 + v * v * 420 + v * 40
                 P.popup(f, cam, self.C[f"pag{q % 4}"], x, 60 + q % 5 * 4, 1, 1.0, piega=80 + 20 * math.sin(v * 7 + q), z=z, gira=24 * math.sin(v * 6 + q * 1.7), ombra=False)
             fr[:] = np.clip(f, 0, 255).astype(np.uint8)
-        sottotitoli(fr, 9, self.T0 + t)
         return fr
 
     def _titolo(self, fr, t):
@@ -347,9 +346,9 @@ class Saluto(Scena):
                 R.incolla(fr, a, 180 - a.shape[1] // 2, y + giu)
 
     def _alex(self, fr, t, i):
-        x, y, k = 180, 524, 1.75
+        x, y, k = 180, 452, 1.48
         m = P.liscio((t - 3.3) / .5)
-        x, k = x - 84 * m, k - .35 * m
+        x, k = x - 84 * m, k - .15 * m
         fuori = max(0, (t - 6.62) / .3)
         x -= 260 * fuori ** 2
         y -= 60 * math.sin(min(1, fuori) * math.pi) * (fuori < 1)

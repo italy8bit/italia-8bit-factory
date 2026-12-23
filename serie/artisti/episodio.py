@@ -11,6 +11,7 @@ import numpy as np
 from serie.artisti import palco as P
 from serie.artisti import ruota as R
 from serie.artisti import scena as SC
+from serie.artisti import sottotitoli as T
 
 DUR = 70
 
@@ -21,6 +22,7 @@ class Intro:
     def __init__(self):
         R._piazza()
         self.v = R.Intro("leonardo")
+        self.v.grafica = lambda fr, t: None              # sottotitoli e firma li mette il montaggio
 
     def disegna(self, i):
         return self.v.disegna(i)
@@ -53,11 +55,13 @@ def monta():
     spans = [(p["inizio"], p["fine"]) for p in intro + SC.PEZZI]
     wav = P.audio(SC.VOCE + ".wav", 0, DUR, spans, eff, f"{SC.CACHE}/episodio.wav", melodia=False)
     out, keys, i = f"{SC.OUT}/06_leonardo_proof.mp4", [], 0
+    gr = T.gruppi("leonardo")
     wr = VideoWriter(out, 30, wav, DUR, size=(360, 640), scale=3)
     for n in ss:
         p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", f"{SC.CACHE}/s{n}.mkv", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         while len(b := p.stdout.read(360 * 640 * 3)) == 360 * 640 * 3:
-            f = np.frombuffer(b, np.uint8).reshape(640, 360, 3)
+            f = np.frombuffer(b, np.uint8).reshape(640, 360, 3).copy()
+            T.disegna(f, gr, i / 30, 486 if n in (1, 6, 9) else 470 if n == 7 else T.Y)
             wr.write(f)
             if i % 30 == 15 or i == DUR * 30 - 1:
                 keys.append((i / 30, f))
@@ -76,5 +80,5 @@ if __name__ == "__main__":
         monta()
     else:
         for n in sys.argv[2:]:
-            SC.rendi(scene()[int(n)](), processi=4)
+            SC.rendi(scene()[int(n)](), processi=2)
             print("scena", n, "ok", flush=True)

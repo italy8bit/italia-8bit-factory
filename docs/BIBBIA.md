@@ -104,7 +104,8 @@ alla regola di Spicchio:
 Vale per tutti gli episodi di questa serie (in inglese, verticale), in deroga a 2.1, 2.2, 5.1, 5.4.1, 6.2 e 8.1:
 1. **Alex è muto**: recita con corpo, espressioni e costumi, mai labiale. Racconta un narratore esterno in terza
    persona, che dice anche "Capisci?" in chiusura, con l'occhiolino di Alex.
-2. **Sottotitoli normali** (5.4), niente cerchio parlante.
+2. Niente cerchio parlante. **Sottotitoli grandi** (Giulio, 23/12; in PROVA): font dei titoli, bordo scuro, 1-4 parole alla volta, parola
+   pronunciata in arancio, centrati nella metà bassa sotto l'azione, senza riquadro (`serie/artisti/sottotitoli.py`).
 3. **Durata 60-70 s** invece di 60 esatti. La somma delle scene resta uguale alla durata scelta per l'episodio.
 4. **Intro fissa con la ruota di selezione**, senza frase shock prima: si costruisce una volta sola e si riusa in ogni
    episodio; cambia solo l'artista scelto.

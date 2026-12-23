@@ -18,7 +18,6 @@ from characters import alex_anim as AA
 from characters import alex_costumi as AC
 from characters import lupo_mani as M
 from characters.base import lupo_base_v2 as B
-from engine.gfx import hud_v2 as HV
 from serie.artisti import palco as P
 
 T0, DUR, FPS = 24.0, 9.0, 30
@@ -495,14 +494,6 @@ def disegna(i):
     fr = P.quantizza(acc / n, tab())
     _, cam = (None, cam) if n == 1 else (None, P.Cam(*vista(t)))
     alex(fr, cam, t, i)
-    for p in PEZZI:
-        a, b = p["inizio"] - T0, p["fine"] - T0
-        if a - .05 <= t < b + .25:
-            w = HV.measure(p["testo"])
-            HV.box(fr, (360 - w) // 2 - 8, 546, (360 + w) // 2 + 8, 563)
-            HV.text(fr, p["testo"], (360 - w) // 2, 550)
-            break
-    HV.text(fr, "@8bititaly", 12, 622)
     return fr
 
 

@@ -37,4 +37,5 @@ fa ripartire la ruota: `posto(t)` con t negativo è la ruota già in corsa prima
 - `scena_lettera.py`, `scene_leonardo_a/b/c.py`: le scene di Leonardo. Una scena = una classe con camera, cose di carta, effetti e Alex.
 - `python3 -m serie.artisti.prova_scena scene_leonardo_a.Nascita 1.2 3.4` -> alcuni istanti in `output/artisti/_cache/`.
 - `python3 -m serie.artisti.episodio scena 5` rifà solo la scena 5; `python3 -m serie.artisti.episodio monta` rimonta tutto e fa la QA.
-- Per un nuovo artista: nuovo copione e voce, poi un file di scene come quelli di Leonardo.
+- `parole.py` ricava i tempi di ogni parola dalla voce; `sottotitoli.py` disegna i sottotitoli grandi sopra le scene, al montaggio.
+- Per un nuovo artista: nuovo copione e voce, tempi delle parole, poi un file di scene come quelli di Leonardo.

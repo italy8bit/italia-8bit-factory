@@ -270,15 +270,15 @@ class Sfumato(Scena):
                     P.popup(fr, cam, C[f"fumo{k % 3}"], 44 * math.cos(a) * (1 + u * .5), 6 + 40 * math.sin(a), 1, .7 + u * 2.2, piega=60, z=4 + u * 34,
                             op=min(1, u * 4) * max(0, .85 - u * .5), ombra=False)
         if 1.8 < t < 2.9:
-            P.popup(fr, cam, C["titolo"], 0, 36, P.molla((t - 1.88) / .3) * (1 if t < 2.7 else max(.02, 1 - (t - 2.7) / .2)), 1.0, z=2)
+            P.popup(fr, cam, C["titolo"], -9, 30, .9 * P.molla((t - 1.88) / .3) * (1 if t < 2.7 else max(.02, 1 - (t - 2.7) / .2)), 1.0, z=2)
         if 2.8 < t < 4.4:
             P.piano(fr, cam, C["morbidoT"], -26, -60, .62 * P.molla((t - 2.85) / .3), z=1)
         if 3.55 < t < 4.4 or .3 < t < 1.8:
             P.piano(fr, cam, C["duroT"], 28 if t > 2 else 0, -60 if t > 2 else 62, (.66 if t > 2 else 1) * P.molla((t - (3.6 if t > 2 else .5)) / .3), z=1)
-        P.piano(fr, cam, C["macchia"], 38, 92, .9, z=.5)
+        P.piano(fr, cam, C["macchia"], 46, 70, .8, z=.5)
         return fr, cam
 
     def lupo(self, t):
         ex = "sicuro" if t < 1.7 else "sorriso vero" if t < 2.8 else "capisci" if t < 4.5 else "sorriso vero"
         br = braccia(RIPOSO, INDICA, (t - .4) / .25) if t < 2.6 else PALMO if t < 4.5 else APERTA
-        return dict(px=38, py=92, alto=52, ex=ex, br=br, costume="pittore")
+        return dict(px=46, py=70, alto=46, ex=ex, br=br, costume="pittore")

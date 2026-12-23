@@ -88,22 +88,10 @@ class Scena:
         if w:
             alex(fr, self.cam(t), i, **w)
         self.sopra(fr, t)
-        sottotitoli(fr, self.n, self.T0 + t)
         return fr
 
     def sopra(self, fr, t):
         pass
-
-
-def sottotitoli(fr, n, t):
-    for p in PEZZI:
-        if p["scena"] == n and p["inizio"] - .05 <= t < p["fine"] + .2:
-            testo = p["testo"].replace("8-bit Italy", "8BIT ITALY")
-            w = HV.measure(testo)
-            HV.box(fr, (360 - w) // 2 - 8, 546, (360 + w) // 2 + 8, 563)
-            HV.text(fr, testo, (360 - w) // 2, 550)
-            break
-    HV.text(fr, "@8bititaly", 12, 622)
 
 
 # ------------------------------------------------------------------------------------------- Alex
