@@ -49,10 +49,15 @@ class IntroMichelangelo(Intro):
     n, CHI = "michelangelo1", "michelangelo"
 
 
+class IntroBernini(Intro):
+    n, CHI = "bernini1", "bernini"
+
+
 # numero e titolo, silenzi della musica, altezza dei sottotitoli per scena (le altre T.Y)
 ARTISTI = {"leonardo": dict(n=1, proof="06_leonardo", silenzi=(), y={1: 486, 6: 486, 7: 470, 9: 486}),
            "caravaggio": dict(n=2, proof="10_caravaggio", silenzi=SILENZI["caravaggio"], y={1: 486, 5: 508, 7: 508, 9: 486, **{k: 500 for k in (2, 3, 4, 6, 8)}}),
-           "michelangelo": dict(n=3, proof="12_michelangelo", silenzi=SILENZI["michelangelo"], y={1: 486, 9: 486, **{k: 508 for k in range(2, 9)}})}
+           "michelangelo": dict(n=3, proof="12_michelangelo", silenzi=SILENZI["michelangelo"], y={1: 486, 9: 486, **{k: 508 for k in range(2, 9)}}),
+           "bernini": dict(n=4, proof="14_bernini", silenzi=SILENZI["bernini"], y={1: 486, 9: 486, **{k: 508 for k in range(2, 9)}})}
 
 
 def scene(chi="leonardo"):
@@ -66,6 +71,11 @@ def scene(chi="leonardo"):
         from serie.artisti import scene_michelangelo_b as b
         from serie.artisti import scene_michelangelo_c as c
         return {1: IntroMichelangelo, 2: b.Nascita, 3: b.Medici, 4: b.Pieta, 5: a.David, 6: c.Sistina, 7: c.Adamo, 8: c.Ultimi, 9: c.Saluto}
+    if chi == "bernini":
+        from serie.artisti import scene_bernini_a as a
+        from serie.artisti import scene_bernini_b as b
+        from serie.artisti import scene_bernini_c as c
+        return {1: IntroBernini, 2: b.Nascita, 3: b.Fionda, 4: a.Dafne, 5: b.Campanile, 6: c.Fontana, 7: c.Roma, 8: c.Ultimi, 9: c.Saluto}
     from serie.artisti import scena_lettera as L
     from serie.artisti import scene_leonardo_a as a
     from serie.artisti import scene_leonardo_b as b

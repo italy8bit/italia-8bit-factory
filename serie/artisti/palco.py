@@ -7,6 +7,7 @@ ricampionate a ogni fotogramma sulla griglia nativa 360x640 (si riduce sempre, m
 """
 from __future__ import annotations
 
+import functools
 import math
 import os
 

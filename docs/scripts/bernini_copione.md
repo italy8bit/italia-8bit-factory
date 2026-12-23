@@ -1,6 +1,6 @@
 # Italian Artists Explained, ep. 04: BERNINI, copione v2 (23/12/2026)
 
-Testo di Claude, con parti del prompt di ChatGPT portato da Giulio. Giulio: "Poi parti con colori musica e voce". Voce in PROVA.
+Testo di Claude, con parti del prompt di ChatGPT portato da Giulio. **APPROVATO da Giulio il 23/12** ("Scelgo A, confermo tutto"): testo, voce, musica, colori, stile di oggi.
 Verticale, inglese, **70 s**. Narratore voce C, Alex muto. Da ascoltare: `output/artisti/08_bernini_ascolto.mp4`. Fatti: `docs/fonti/bernini.md`.
 Tema: **il marmo che si muove**. Arco: prodigio -> disastro -> ritorno con un trucco.
 
