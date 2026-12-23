@@ -34,6 +34,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | Columbus v2 (ARCHIVIATO) | video, thumbnail, caption: `archive/columbus_v2/`; prove e proof `output/columbus/`; codice `tools/proof_columbus_v2.py` |
 | Who is Alex Donghi? (ARCHIVIATO) | video, thumbnail, caption: `archive/who_is_alex/`; storyboard e accessori `output/who_is_alex/`; testo `videos/who_is_alex_storyboard.md` |
 | Italian Artists 01: Leonardo (ARCHIVIATO) | video, thumbnail, caption: `archive/italian_artists_01_leonardo/`; prove `output/artisti/`; codice e guida `serie/artisti/` |
+| Italian Artists 02: Caravaggio (finale IN REVISIONE) | video, thumbnail, caption: `archive/italian_artists_02_caravaggio/`; prove `output/artisti/`; codice `serie/artisti/scene_caravaggio_*.py`, `luce.py` |
 | Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
 
 ## I vecchi rami (riuniti il 10/12/2026)

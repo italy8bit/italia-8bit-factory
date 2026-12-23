@@ -289,4 +289,5 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 23/12): copione di Caravaggio (ep. 02), colori più scuri, Italo disco che sparisce nei momenti bui (`docs/scripts/caravaggio_copione.md`). Voce in PROVA.
 - APPROVATA (Giulio, 23/12): voce di Caravaggio, `audio/voice/artisti/caravaggio_copione.wav`.
 - APPROVATO (Giulio, 23/12, "Ok la luce"): Caravaggio scena 5, Chiaroscuro (`serie/artisti/scene_caravaggio_a.py`, luce in `serie/artisti/luce.py`): decide i colori scuri dell'episodio.
-- PROVA (23/12): proof intero di Caravaggio, 70 s, `output/artisti/10_caravaggio_proof_ipad.mp4` (scene in `serie/artisti/scene_caravaggio_a/b/c.py`); aspetta l'ok di Giulio.
+- APPROVATO (Giulio, 23/12, "Ok, genera versione finale"): proof intero di Caravaggio, 70 s, `output/artisti/10_caravaggio_proof_ipad.mp4` (scene in `serie/artisti/scene_caravaggio_a/b/c.py`).
+- IN REVISIONE (23/12): Caravaggio, versione finale, copertina e testi in `archive/italian_artists_02_caravaggio/`.

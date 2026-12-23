@@ -1,0 +1,9 @@
+ARCHIVIO: "ITALIAN ARTISTS EXPLAINED IN 1 MINUTE" 02, CARAVAGGIO (70 s, 9:16, inglese, Alex muto, loop perfetto)
+VERSIONE FINALE. Proof approvato da Giulio il 23/12/2026; finale e pacchetto IN REVISIONE.
+- caravaggio_final.mp4: video finale (copia leggera, H.264 CRF 28, stesso audio)
+- caravaggio_thumbnail.png, caravaggio_caption.txt, caravaggio_qa.txt (QA dell'originale), caravaggio_contact.jpg
+Rigenerare l'originale:
+  python3 -m serie.artisti.episodio scena 1 2 3 4 5 6 7 8 9 caravaggio    (circa 5 minuti; si possono dividere in due gruppi)
+  python3 -m serie.artisti.episodio finale caravaggio                     (musica, sottotitoli, MP4, QA)
+  python3 -m serie.artisti.copertina caravaggio                           (copertina)
+Copione: docs/scripts/caravaggio_copione.md. Fonti: docs/fonti/caravaggio.md. Guida alla serie: serie/artisti/LEGGIMI.md.
