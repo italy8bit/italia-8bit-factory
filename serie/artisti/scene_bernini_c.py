@@ -297,9 +297,9 @@ class Ultimi(Barocca):
     """Ultimo atto: le statue restano ferme quando Alex le guarda e si muovono appena si gira."""
     n, T0, DUR = "bernini8", 56., 6.
     CAMERA = [(0, 0, 0, 292, 9, 5, 56), (1.4, 0, 0, 272, 9, 1, 56), (3.4, 0, 0, 256, 9, 0, 56), (4.2, 0, 0, 276, 9, -1, 60), (6, 0, 0, 264, 9, -3, 60)]
-    EFFETTI = [("whoosh", 0, .5), ("pop", .9, .9), ("tick", 1.35, .8), ("tick", 1.5, .8), ("tick", 1.65, .8), ("tick", 1.8, .8), ("boom", 2.0, .4), ("ping", 3.1, .8), ("choir", 3.0, .4), ("scratch", 4.25, .5), ("swish", 4.5, .8), ("swish", 4.85, .8), ("ping", 5.3, 1), ("sparkle", 5.3, .7)]
+    EFFETTI = [("whoosh", 0, .5), ("pop", .9, .9), ("tick", 1.35, .8), ("tick", 1.5, .8), ("tick", 1.65, .8), ("tick", 1.8, .8), ("boom", 2.0, .4), ("ping", 3.1, .8), ("choir", 3.0, .4), ("scratch", 4.25, .5), ("swish", 4.5, .8), ("swish", 4.85, .8), ("swish", 5.2, .7), ("ping", 5.62, 1), ("sparkle", 5.62, .7)]
     PALETTE = (.5, 1.8, 3.3, 4.6, 5.0, 5.6)
-    A, B = 4.3, 5.3                                                            # da quando a quando si muovono
+    A, B = 4.4, 5.62                                                            # da quando a quando si muovono
 
     def lampada(self, t):
         k = P.liscio(t / 2.5) * (1 - P.liscio((t - 4.0) / .4))
@@ -347,8 +347,8 @@ class Ultimi(Barocca):
         if t < 3.7:
             ex = "sicuro" if t < 1.4 else "preoccupato" if t < 3.0 else "sorriso vero"
         else:
-            ex = "sicuro" if t < 4.62 else "sorpreso" if t < 5.3 else "ma che fai" if t < 5.6 else "occhiolino"
-        d = dict(px=self.dove(t), py=32, alto=42, ex=ex, br=RIPOSO if t < 5.35 else APERTA, costume="maestro")
+            ex = "sicuro" if t < 4.62 else "sorpreso" if t < 5.62 else "ma che fai"
+        d = dict(px=self.dove(t), py=32, alto=42, ex=ex, br=RIPOSO if t < 5.62 else APERTA, costume="maestro")
         if 4.68 < t < 5.0:                                                     # segue il sasso con la testa
             d["collo"] = 9
         return d

@@ -410,7 +410,7 @@ def chicco():
 class Campanile(Barocca):
     n, T0, DUR = "bernini5", 33., 8.
     CROLLA, X, S = 4.5, -52, .92
-    CAMERA = [(0, -10, 0, 330, 9, 6, 70), (.9, -18, 0, 300, 9, 2, 72), (2.3, -24, 0, 268, 9, 0, 74), (2.75, -48, 0, 190, 9, -2, 104), (3.4, -48, 0, 178, 9, -2, 104), (3.9, -26, 0, 250, 9, 0, 66), (4.9, -22, 0, 246, 9, 1, 62), (5.2, 0, 24, 214, 10, 0, 42), (8, 2, 24, 194, 10, -3, 42)]
+    CAMERA = [(0, -10, 0, 330, 9, 6, 70), (.9, -18, 0, 300, 9, 2, 72), (2.3, -24, 0, 268, 9, 0, 74), (2.75, -46, 0, 214, 9, -2, 90), (3.4, -46, 0, 204, 9, -2, 89), (3.9, -26, 0, 250, 9, 0, 66), (4.9, -22, 0, 246, 9, 1, 62), (5.2, 0, 24, 214, 10, 0, 42), (8, 2, 24, 194, 10, -3, 42)]
     EFFETTI = [("whoosh", 0, .5), ("pop", .7, .9), ("pop", .95, .9), ("ping", 1.3, .8), ("scratch", 2.95, .9), ("click", 3.0, 1.1), ("click", 3.3, 1.1), ("dundun", 3.3, .5), ("pop", 3.9, .9), ("boom", 4.5, 1.1), ("clang", 4.5, .4), ("steps", 4.65, .5), ("splash", 4.6, .4),
                ("sadviolin", 4.9, .4), ("pop", 5.25, .9), ("pop", 5.4, .9), ("click", 6.0, .6), ("click", 6.3, .6), ("crowd", 5.7, .6), ("click", 6.7, .6)]
     PALETTE = (.5, 1.6, 3.1, 4.2, 4.8, 5.6, 7.2)
@@ -438,13 +438,16 @@ class Campanile(Barocca):
         P.popup(fr, cam, C["papa"], 10, 4, P.molla((t - 3.85) / .3) * (1 - g), 1.05, piega=86)
         for q, dx, b in (("r1", 4, 5.2), ("r2", 25, 5.32), ("r3", 46, 5.44)):
             P.popup(fr, cam, C[q], dx, 22, P.molla((t - b) / .3), .98, piega=86, z=1.8 * abs(math.sin(t * 9 + dx)))
-        P.piano(fr, cam, C["macchia"], self.dove(t), 40, .9, z=.4)
+        P.piano(fr, cam, C["macchia"], self.dove(t), self.piede(t), .9, z=.4)
         if t > 4.9:                                                            # macerie rimaste a terra
             for k, (tex, cx, cy) in enumerate(self.pezzi[20:28]):
                 P.piano(fr, cam, tex, -62 + (k % 4) * 14, 4 + (k // 4) * 9, .8, k * 50, z=.5)
 
     def dove(self, t):
-        return -40 if t < 5 else -36
+        return -40 + 4 * P.liscio((t - 3.5) / .5)
+
+    def piede(self, t):                                                       # vicino alla chiesa finché la camera guarda in alto
+        return -30 + 70 * P.liscio((t - 3.5) / .5)
 
     def davanti(self, t, C, fr, cam):
         fatto = False
@@ -476,4 +479,4 @@ class Campanile(Barocca):
 
     def lupo(self, t):
         ex = "sicuro" if t < 1.2 else "sorriso vero" if t < 2.9 else "sorpreso" if t < 4.4 else "spaventato" if t < 5.2 else "imbronciato" if t < 7.2 else "ma che fai"
-        return dict(px=self.dove(t), py=40, alto=38, ex=ex, br=braccia(RIPOSO, APERTA, (t - .8) / .25) if t < 2.9 else APERTA if t < 5 else RIPOSO, costume="elegante")
+        return dict(px=self.dove(t), py=self.piede(t), alto=38, ex=ex, br=braccia(RIPOSO, APERTA, (t - .8) / .25) if t < 2.9 else APERTA if t < 5 else RIPOSO, costume="elegante")
