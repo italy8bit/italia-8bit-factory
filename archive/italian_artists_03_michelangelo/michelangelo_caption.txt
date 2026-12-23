@@ -1,7 +1,7 @@
 # Pacchetto pubblicazione: "Italian Artists Explained in 1 Minute" 03, Michelangelo (23/12/2026)
 
 Video: `michelangelo_final.mp4` (70 s, 1080x1920, 30 fps, inglese, loop perfetto).
-QA dell'originale: @QA@
+QA dell'originale: CONSEGNABILE (-14,9 LUFS, -2,3 dBTP, 120 BPM, loop ok).
 **Non pubblicato: la pubblicazione la fa Giulio, o la autorizza lui.**
 
 ## Titolo
