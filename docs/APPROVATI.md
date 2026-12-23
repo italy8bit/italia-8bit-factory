@@ -295,4 +295,4 @@ La data è quella dei fogli orari.
 - APPROVATA (Giulio, 23/12, "Ok la voce"): voce di Michelangelo, `audio/voice/artisti/michelangelo_copione.wav`.
 - APPROVATA (Giulio, 23/12, "Ok il David"): Michelangelo scena 5, David (`serie/artisti/scene_michelangelo_a.py`), marmo, colori chiari e foglia di fico (`serie/artisti/marmo.py`).
 - APPROVATO (Giulio, 23/12, "Ok, genera versione finale"): Michelangelo, passaggio alla versione finale di 70 s (scene in `serie/artisti/scene_michelangelo_a/b/c.py`).
-- IN REVISIONE (23/12): video finale di Michelangelo, copertina e testi in `archive/italian_artists_03_michelangelo/`.
+- APPROVATO (Giulio, 23/12, "Ok approvati"): **video finito e archiviato**, Michelangelo, con copertina e testi, in `archive/italian_artists_03_michelangelo/`.

@@ -1,5 +1,5 @@
 ARCHIVIO: "ITALIAN ARTISTS EXPLAINED IN 1 MINUTE" 03, MICHELANGELO (70 s, 9:16, inglese, Alex muto, loop perfetto)
-IN REVISIONE: aspetta l'ok di Giulio.
+VIDEO TERMINATO. Approvato da Giulio il 23/12/2026.
 - michelangelo_final.mp4: video finale (copia leggera, H.264 CRF 28, stesso audio)
 - michelangelo_thumbnail.png, michelangelo_caption.txt, michelangelo_qa.txt (QA dell'originale), michelangelo_contact.jpg
 Rigenerare l'originale:
