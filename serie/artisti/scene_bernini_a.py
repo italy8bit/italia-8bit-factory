@@ -1,4 +1,5 @@
 """Bernini, scena 4: APOLLO E DAFNE. Lui la tocca, la musica si ferma, le dita diventano rami; alla fine tutto è marmo."""
+import functools
 import math
 
 import numpy as np
@@ -167,9 +168,14 @@ class Dafne(Chiara):
               (4.65, 22, 0, 134, 8, -5, 128), (5.4, 22, 0, 128, 8, -5, 130), (6.25, -4, 0, 282, 8, 0, 66), (9, -4, 0, 264, 8, 3, 64)]
     EFFETTI = [("whoosh", 0, .5), ("steps", .3, .8), ("steps", 1.1, .8), ("ping", 2.42, .9), ("riser", 2.3, .5), ("crowd", 2.95, .15), ("pop", 2.95, .7), ("boom", 3.0, .5), ("swish", 3.6, .8), ("whoosh", 4.3, .5)] + \
               [("pop", 4.6 + k * .11, .45) for k in range(8)] + [("sparkle", 5.15, .8), ("boom", 6.62, .6), ("choir", 6.6, .8), ("ping", 6.65, .9), ("sparkle", 7.2, .5)]
-    PALETTE = (.4, 1.6, 2.5, 3.3, 4.2, 5.2, 6.4, 6.9, 8.5)
+    PALETTE = (.4, 1.6, 2.5, 2.6, 2.7, 2.8, 2.9, 3.3, 4.2, 5.2, 6.4, 6.9, 8.5)
     trema = (2.98, 6.64)
     S = .86
+
+    @functools.cached_property
+    def tab(self):                                                             # nelle ombre del marmo servono grigi viola, non il verde delle foglie
+        p = P.tavolozza([self.mondo(t, self.C)[0] for t in self.PALETTE])
+        return P.tabella(np.concatenate([p, np.array([(92, 78, 104), (128, 112, 132), (170, 152, 160)], float)]))
 
     def lampada(self, t):                                                      # un riflettore da teatro
         k = P.liscio((t - 2.2) / .3) * (1 - P.liscio((t - 2.95) / .5))
@@ -256,5 +262,5 @@ def quinta_specchio():
 
 
 class Dafne8(Dafne):
-    """La stessa scena con i pixel grandi il doppio e 28 colori: OTTO=2 python3 -m serie.artisti.clip bernini scene_bernini_a.Dafne8 ..."""
+    """La stessa scena con i pixel grandi il doppio e circa 27 colori: OTTO=2 python3 -m serie.artisti.clip bernini scene_bernini_a.Dafne8 ..."""
     n = "bernini4_8bit"

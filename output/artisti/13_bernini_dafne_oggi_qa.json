@@ -1,11 +1,13 @@
 {
  "video": {
   "durata_s": 9.0,
-  "movimento_medio": 8.6,
+  "movimento_medio": 8.64,
   "fermi_pct": 0.0,
-  "tagli_netti": [],
-  "rapporto_on_off_battito": 0.99,
-  "loop_diff": 19.36
+  "tagli_netti": [
+   4.4
+  ],
+  "rapporto_on_off_battito": 0.96,
+  "loop_diff": 19.52
  },
  "audio": {
   "rms_db": -18.0,
@@ -17,6 +19,6 @@
  },
  "consegnabile": false,
  "consigli": [
-  "movimento sul battito 0.99 (consigliato 1.03-1.8)"
+  "movimento sul battito 0.96 (consigliato 1.03-1.8)"
  ]
 }
