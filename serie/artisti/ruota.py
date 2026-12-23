@@ -34,9 +34,11 @@ ARTISTI = json.load(open("serie/artisti/artisti.json"))
 ORD = list(ARTISTI)
 CX, CY = 180, 322                                    # centro del quadro
 OW, OH = 160, 240                                    # quadro (2:3)
-PASSO, RIMPICC = 330, 0.30
-T_SCELTO, I_SCELTO, FRENO = 5.0, 33, 1.8             # si ferma a 5 s sul posto 33; FRENO: 1 = nessuna frenata, 2 = roulette pura
-VEL0 = I_SCELTO * FRENO / T_SCELTO                   # partenza: circa 12 quadri al secondo
+PASSO, RIMPICC = 360, 0.30
+# curva di velocità disegnata da Giulio (23/12): picco, crollo entro il primo secondo, poi lenta e costante, infine si ferma
+T_SCELTO, I_SCELTO = 5.0, 12                         # si ferma a 5 s sul posto 12
+VEL0, CROLLO, T_FRENO = 16.0, 0.23, 3.5              # quadri al secondo in partenza; rapidità del crollo (s); inizio della frenata finale
+LENTA = (I_SCELTO - VEL0 * CROLLO) / (T_FRENO - CROLLO + (T_SCELTO - T_FRENO) / 2)     # velocità lenta: circa 2 al secondo
 TRASPARENZA = 0.80                                   # quanto il verde copre la piazza
 PED, KICK = -24, -11                                 # dB sotto il mix: tappeto basso e cassa
 PIAZZA = "serie/artisti/piazza.mp4"                  # sfondo già reso e salvato nel progetto
@@ -45,21 +47,29 @@ PERIODO = 5.0                                        # giro della piazza
 
 # ------------------------------------------------------------------------------------------- movimento
 def posto(t):
-    """Posto del mazzo al centro all'istante t. Come una roulette: parte velocissima e frena sempre, fino a fermarsi."""
+    """Posto del mazzo al centro all'istante t (integrale della curva di velocità di Giulio)."""
     if t <= 0:
         return t * VEL0                               # prima dell'inizio gira già: serve al loop di fine episodio
-    return I_SCELTO * (1 - max(0.0, 1 - t / T_SCELTO) ** FRENO)
+    t = min(t, T_SCELTO)
+    p = LENTA * min(t, T_FRENO) + (VEL0 - LENTA) * CROLLO * (1 - math.exp(-t / CROLLO))
+    if t > T_FRENO:                                   # frenata finale, uniforme fino a zero
+        d = T_SCELTO - T_FRENO
+        p += LENTA * d / 2 * (1 - (1 - (t - T_FRENO) / d) ** 2)
+    return I_SCELTO if t >= T_SCELTO else p
+
+
+ULTIMI = 7                                           # posti che si vedono piano: qui l'artista scelto non passa mai prima
 
 
 def mazzo(scelto):
-    """Funzione posto -> artista. L'inizio (tutti i posti tranne gli ultimi 6) è identico in tutti gli episodi."""
+    """Funzione posto -> artista. L'inizio (tutti i posti tranne gli ultimi) è identico in tutti gli episodi."""
     fila = ORD[4:] + ORD[:4]
     posti = {}
-    altri = [a for a in ORD[::-1] if a not in (scelto, fila[(I_SCELTO - 6) % 10])]
-    n = 5
-    posti.update({I_SCELTO - 5 + k: altri[k] for k in range(n)})
+    altri = [a for a in ORD[::-1] if a not in (scelto, fila[(I_SCELTO - ULTIMI - 1) % 10])]
+    n = ULTIMI
+    posti.update({I_SCELTO - ULTIMI + k: altri[k] for k in range(n)})
     posti[I_SCELTO] = scelto
-    posti.update({I_SCELTO + 1 + k: altri[n + k] for k in range(3)})
+    posti.update({I_SCELTO + 1 + k: altri[(n + k) % len(altri)] for k in range(3)})
     return lambda j: posti[j] if j in posti else fila[j % 10]
 
 
@@ -236,7 +246,7 @@ class Intro:
             if u < .1:                                  # lampo chiaro della scelta, solo dietro al quadro
                 base = (base * .45 + VERDI[4] * .55).astype(np.uint8)
         passo = abs(posto(t + .5 / FPS) - posto(t - .5 / FPS)) * PASSO if u < 0 else 0
-        n = min(16, 2 + int(passo * .75 / 7)) if passo > 14 else 1                      # scia di movimento quando corre
+        n = min(16, 2 + int(passo * .75 / 7)) if passo > 26 else 1                      # scia di movimento quando corre
         if n == 1:
             fr = base
             self._carosello(fr, t)

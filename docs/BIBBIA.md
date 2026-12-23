@@ -112,8 +112,8 @@ Vale per tutti gli episodi di questa serie (in inglese, verticale), in deroga a 
 6. **IMPACT MODE nell'intro** (Giulio, 23/12): apre il video ed è senza Alex. Verde IMPACT in trasparenza sulla piazzetta al
    tramonto; il soggetto è il quadro (contorno avorio) col nome sopra, niente riquadri. È l'IMPACT del video: un altro
    solo se Giulio lo chiede.
-7. **Movimento:** la ruota parte velocissima (circa 12 quadri al secondo) e frena sempre fino a fermarsi, come una
-   roulette; l'artista scelto fa un pop leggero con fasci di luce dietro.
+7. **Movimento:** curva disegnata da Giulio: la ruota parte velocissima (16 quadri al secondo), crolla entro il primo
+   secondo, scorre lenta e costante (circa 2 al secondo) così i quadri si leggono, e si ferma a 5 s; l'artista scelto fa un pop leggero con fasci di luce dietro.
 8. **Testo dell'intro (7 s):** "Every Italian artist explained in 1 minute... Today, we're talking about... <nome>!"
 9. **Narratore:** Kokoro `af_heart` (voce C), in inglese; i **nomi degli artisti sempre pronunciati in italiano**.
 10. Istruzioni per le intro future: `serie/artisti/LEGGIMI.md`.
