@@ -1,6 +1,6 @@
 # 8BIT ITALY: MASTER PROMPT / PROJECT BIBLE
 
-**Versione 1.9, 17 dicembre 2026 (1.2 chiusa il 10/12, più le eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e Cerchio parlante del 16/12, "Top 10 auto 2026", "La freccia" e voci italiane del 17/12, approvate da Giulio; sezioni 1-5.2 ripristinate il 17/12).** Base: bozza di Giulio (dicembre 2026) e sue
+**Versione 1.10, 23 dicembre 2026 (1.2 chiusa il 10/12, più le eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e Cerchio parlante del 16/12, "Top 10 auto 2026", "La freccia" e voci italiane del 17/12, serie "Italian Artists Explained" del 23/12, approvate da Giulio; sezioni 1-5.2 ripristinate il 17/12).** Base: bozza di Giulio (dicembre 2026) e sue
 decisioni del 10/12/2026. Le modifiche future si fanno solo con il suo ok e aggiornano il numero di versione.
 
 Questo documento è la specifica operativa centrale del progetto 8BIT ITALY. La chat Claude e Claude Code lo trattano
@@ -24,6 +24,7 @@ Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio
 | 1.0 | dicembre 2026 | Bozza di Giulio. |
 | 1.1 | 10/12/2026 (mattina) | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
 | 1.2 | 10/12/2026 | Bibbia chiusa. Alex 2.5D approvato (2.12) con la regola della profondità: ciò che nel mondo 3D è più vicino alla camera passa davanti ad Alex, mai sul muso. Palette V3 fissa per tutto il video. Registro degli approvati confermato. Aggiunti il flusso chat -> prompt video -> Code e il modello del prompt video (sezione 18). |
+| 1.10 | 23/12/2026 | Eccezioni della sola serie "Italian Artists Explained in 1 Minute": Alex muto, narratore esterno, sottotitoli normali al posto del cerchio parlante, durata 60-70 s, intro fissa con la ruota di selezione, opere simbolo al posto dei ritratti. |
 | 1.9 | 17/12/2026 | Voci standard dei video in italiano (5.6): Kokoro mescolato, Alex 60% im_nicola + 40% am_michael, Spicchio 60% if_sara + 40% af_nicole, velocità 1,30; parole straniere dette all'italiana. |
 | 1.8 | 17/12/2026 | Eccezioni del solo video "La freccia, questa sconosciuta": parolaccia ("cazzo", 3 volte) intera in audio e con `∗` nelle scritte; Spicchio seduto in macchina accanto ad Alex; IMPACT MODE alla comparsa del SUV (momento preciso da decidere). |
 | 1.7 | 17/12/2026 | Eccezioni del solo video "Top 10 auto 2026": auto come sprite 2D in vista 3/4 frontale su blocchi 3D che salgono; design delle auto vicino al vero (senza marchi né scritte di modello); targa italiana "8BITITALY" su tutte le auto; Alex solo nel cerchio parlante; numero e nome come grafica agganciata al blocco. Poi (sera): IMPACT in apertura e chiusura con l'auto come soggetto, notte, blocchi a base quadrata tricolore. |
@@ -97,6 +98,18 @@ alla regola di Spicchio:
 3. Spicchio è seduto in macchina accanto ad Alex (prova "come viene date le dimensioni"), sempre più piccolo di lui e
    mai sul suo muso; quando non si vede parla nel cerchio parlante rosso.
 4. IMPACT MODE alla comparsa del SUV (scena 4; Giulio valuta anche la scena delle frecce): momento preciso nello storyboard.
+
+### Eccezione: serie "Italian Artists Explained in 1 Minute" (approvata da Giulio il 23/12/2026)
+Vale per tutti gli episodi di questa serie (in inglese, verticale), in deroga a 2.1, 2.2, 5.1, 5.4.1 e 6.2:
+1. **Alex è muto**: recita con corpo, espressioni e costumi, mai labiale. Racconta un narratore esterno in terza
+   persona, che dice anche "Capisci?" in chiusura, con l'occhiolino di Alex.
+2. **Sottotitoli normali** (5.4), niente cerchio parlante.
+3. **Durata 60-70 s** invece di 60 esatti. La somma delle scene resta uguale alla durata scelta per l'episodio.
+4. **Intro fissa con la ruota di selezione**, senza frase shock prima: si costruisce una volta sola e si riusa in ogni
+   episodio; cambia solo l'artista scelto.
+5. Nella ruota ci sono le **opere simbolo** ridisegnate in codice in pixel art, non i ritratti degli artisti (13.3).
+
+Il resto della Bibbia non cambia (loop, stile V3, audio, safe area, fonti).
 
 ### Glossario
 | Termine | Significato |
