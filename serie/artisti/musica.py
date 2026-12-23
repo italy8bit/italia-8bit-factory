@@ -18,7 +18,7 @@ rng = np.random.default_rng(7)
 
 
 # pause della musica (secondi del video), per artista
-SILENZI = {"caravaggio": [(30.3, 33.0), (43.6, 47.0)]}         # si spegne la luce; l'omicidio e la fuga
+SILENZI = {"caravaggio": [(30.3, 33.0), (43.6, 47.0)], "michelangelo": [(23.0, 26.0), (43.5, 44.12)]}         # si spegne la luce; l'omicidio e la fuga
 
 
 def T(d):

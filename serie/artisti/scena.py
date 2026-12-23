@@ -127,7 +127,7 @@ def braccia(a, b, u):
                  front=b.front if u >= .5 else a.front)
 
 
-def figura(k, i, ex, br=None, bl=None, costume=None, view="davanti", specchio=False):
+def figura(k, i, ex, br=None, bl=None, costume=None, view="davanti", specchio=False, collo=0.):
     """Alex ridisegnato sulla griglia nativa: (rgb, maschera, x dei piedi, y dei piedi) in una tela piccola."""
     w, h = int(150 * k) | 1, int(205 * k) + 8
     pal = B.palette("notte", eyes="verde")
@@ -138,7 +138,11 @@ def figura(k, i, ex, br=None, bl=None, costume=None, view="davanti", specchio=Fa
         op["braccio destro"] = br
     if bl:
         op["braccio sinistro"] = bl
-    kw = dict(posa=AA.posa(view, i, k), expr=ex, opzioni=op, specchio=specchio)
+    posa = AA.posa(view, i, k)
+    if collo:                                                                 # torcicollo: la testa resta piegata
+        a = posa.get("testa", (0, 0, 0))
+        posa["testa"] = (a[0], a[1], a[2] + collo)
+    kw = dict(posa=posa, expr=ex, opzioni=op, specchio=specchio)
     if costume:
         c = COSTUMI[costume]
         pal.update({q: c[q] for q in ("tunica", "berretto")})
@@ -161,12 +165,12 @@ def posa_figura(fr, fig, x, y):
     fr[yy[m], xx[m]] = rgb[ys[m], xs[m]]
 
 
-def alex(fr, cam, i, px, py, alto, ex="sicuro", br=None, bl=None, costume=None, z=0., view="davanti", specchio=False):
+def alex(fr, cam, i, px, py, alto, ex="sicuro", br=None, bl=None, costume=None, z=0., view="davanti", specchio=False, collo=0.):
     x, g, prof = cam.punto((px, py, z + .5))
     k = alto * P.FOC / prof / 163
     if prof < 20 or not (-90 < x < 450) or not (-20 < g < 900) or k < .15:
         return
-    posa_figura(fr, figura(k, i, ex, br, bl, costume, view, specchio), x, g)
+    posa_figura(fr, figura(k, i, ex, br, bl, costume, view, specchio, collo), x, g)
 
 
 def macchia():
