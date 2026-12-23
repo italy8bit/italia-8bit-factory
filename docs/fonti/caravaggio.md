@@ -10,7 +10,7 @@ ricerca**, perché i siti sono bloccati dalla rete della sessione.
 | Risse, insulti, arresti (più volte in carcere a Tor di Nona) | Wikipedia | biography.com/artists/caravaggio-italian-painter-criminal-murderer |
 | Piatto di carciofi in faccia a un cameriere, aprile 1604 | Wikipedia (cita Calvesi 1986) | Denuncia di Pietro de Fosaccia, Archivio di Stato di Roma: thehistoryblog.com/archives/9852, arthistorynews.com |
 | Persone vere, piedi sporchi, rughe | Wikipedia (difetti naturali, niente bellezza ideale) | Madonna di Loreto, "piedi fangosi" (Baglione): faith.nd.edu/madonna-of-loreto-caravaggio, osservatoreromano.va |
-| Chiaroscuro molto forte (tenebrismo) | Wikipedia | Smarthistory, smarthistory.org (Calling of Saint Matthew): solo titolo, DA RILEGGERE |
+| Chiaroscuro molto forte (tenebrismo) | Wikipedia | Smarthistory (smarthistory.org/?p=2445: tecnica "tenebrism") e The Art Story (theartstory.org, chiaroscuro-tenebrism-sfumato), riassunti della ricerca |
 | Collezionisti e committenti importanti a Roma | Wikipedia (del Monte, chiesa) | en.wikipedia Contarelli Chapel; Thyssen |
 | 1606: uccide un uomo (Ranuccio Tomassoni) in uno scontro e fugge | Wikipedia (29 maggio, forse non voluto) | Metropolitan Museum, metmuseum.org/perspectives/caravaggio-final-days (28 maggio) |
 | Vocazione di San Matteo, 1599-1600, Cappella Contarelli, Roma | Wikipedia | Lumen Learning, courses.lumenlearning.com/suny-arthistory2 |

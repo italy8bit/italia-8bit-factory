@@ -14,7 +14,7 @@ from serie.artisti import palco as P
 from serie.artisti import ruota as R
 from serie.artisti import scena as SC
 from serie.artisti import sottotitoli as T
-from serie.artisti.ascolto import SILENZI
+from serie.artisti.musica import SILENZI
 
 DUR = 70
 

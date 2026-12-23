@@ -280,6 +280,7 @@ class Saluto(Scena):
                ("sparkle", 6.1, .9), ("riser", 6.0, .9), ("tick", 6.3, .6), ("tick", 6.5, .6), ("tick", 6.65, .6), ("tick", 6.8, .6), ("tick", 6.9, .6)]
     LENTA, ACC, CHI = 1.35, 1.0, "leonardo"
     INIZIO = 3.35
+    RIT = 0                                              # secondi in più del saluto (episodi col saluto più lungo)
     SPARSO = 0                                           # quanto le cose in volo escono dalle file
 
     def cose(self):
@@ -312,7 +313,7 @@ class Saluto(Scena):
     def disegna(self, i):
         t = i / FPS
         k = (i + 1 - int(self.DUR * FPS)) % int(R.PERIODO * FPS)
-        g = P.liscio((t - 5.7) / .9)
+        g = P.liscio((t - 5.7 - self.RIT) / .9)
         base = (R._piazza()[k].astype(np.float32) * (1 - g) + R.verde(k) * g).astype(np.uint8)
         self._intro = R.Intro(self.CHI)
         if t > self.INIZIO:
@@ -348,14 +349,15 @@ class Saluto(Scena):
 
     def _alex(self, fr, t, i):
         x, y, k = 180, 452, 1.48
-        m = P.liscio((t - 3.3) / .5)
+        r = self.RIT
+        m = P.liscio((t - 3.3 - r) / .5)
         x, k = x - 84 * m, k - .15 * m
-        fuori = max(0, (t - 6.62) / .3)
+        fuori = max(0, (t - 6.62 - r) / .3)
         x -= 260 * fuori ** 2
         y -= 60 * math.sin(min(1, fuori) * math.pi) * (fuori < 1)
         if t < .25 or x < -110:
             return
         y += 300 * (1 - min(1, P.molla((t - .25) / .35))) if t < .6 else 0
-        ex = "sicuro" if t < .9 else "sorriso vero" if t < 3.4 else "sicuro" if t < 4.2 else "sorriso vero" if t < 5.7 else "capisci" if t < 6.12 else "occhiolino"
-        br = braccia(RIPOSO, INDICA, (t - .8) / .2) if t < 3.3 else braccia(RIPOSO, APERTA, (t - 3.7) / .25) if t < 5.8 else INDICA
+        ex = "sicuro" if t < .9 else "sorriso vero" if t < 3.4 + r else "sicuro" if t < 4.2 + r else "sorriso vero" if t < 5.7 + r else "capisci" if t < 6.12 + r else "occhiolino"
+        br = braccia(RIPOSO, INDICA, (t - .8) / .2) if t < 3.3 + r else braccia(RIPOSO, APERTA, (t - 3.7 - r) / .25) if t < 5.8 + r else INDICA
         posa_figura(fr, figura(k, i, ex, br), x, y)

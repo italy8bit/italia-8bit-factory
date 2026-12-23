@@ -103,7 +103,7 @@ class Fuga(Buia):
 
     def lama(self, t, cam):
         if self.BUIO + .3 < t < self.FUGA + .05:
-            return (70, -60), (190, 330), 11, .95 * min(1, (t - self.BUIO - .3) / .12)
+            return (160, -110), (196, 330), 11, .95 * min(1, (t - self.BUIO - .3) / .12)
 
     def strada(self, t):
         u = P.liscio((t - self.FUGA - .25) / 2.3) if t > self.FUGA + .25 else 0
@@ -136,7 +136,7 @@ class Fuga(Buia):
         if t < self.BUIO:
             giu = 1 - P.liscio((t - 3.4) / .3)                                # la festa si chiude come un libro
             P.popup(fr, cam, C["roma"], 0, -46, P.molla((t - .25) / .35), .92, piega=80)
-            P.popup(fr, cam, C["nome"], 0, 62, P.molla((t - .5) / .3) * giu, 1.1)
+            P.popup(fr, cam, C["nome"], 0, 72, P.molla((t - .5) / .3) * giu, 1.1)
             for n, x, y, b in (("cardinale", -42, 0, .95), ("dama", 40, -4, 1.25), ("uomo", -12, -10, 1.65)):
                 h = abs(math.sin((t - b) * 7)) * 3 * (t > b + .3)
                 P.popup(fr, cam, C[n], x, y, P.molla((t - b) / .3) * giu, 1, piega=80, z=h)
@@ -308,7 +308,7 @@ def tenda():
 class Vocazione(Buia):
     n, T0, DUR = "caravaggio7", 47., 6.
     APRE, RAGGIO = 1.2, 2.86
-    CAMERA = [(0, 0, 14, 330, 20, 5), (1.0, 0, 14, 306, 20, 0), (2.6, 0, 12, 292, 20, -2), (3.2, 0, 10, 284, 20, 0, 4), (3.8, 0, 10, 280, 20, 0, 4), (4.15, 25, 0, 150, 12, 3, 42),
+    CAMERA = [(0, 0, 14, 330, 20, 5, 4), (1.0, 0, 14, 306, 20, 0, 4), (2.6, 0, 12, 292, 20, -2, 4), (3.2, 0, 10, 284, 20, 0, 4), (3.8, 0, 10, 280, 20, 0, 4), (4.15, 25, 0, 150, 12, 3, 42),
               (4.5, 24, 0, 146, 12, 2, 42), (4.85, -20, 0, 152, 12, -3, 38), (5.1, -20, 0, 150, 12, -3, 38), (5.5, 0, 10, 270, 18, 0, 6), (6, 0, 10, 264, 18, 0, 6)]
     EFFETTI = [("whoosh", 0, .6), ("choir", .3, .5), ("swish", 1.2, 1), ("sparkle", 1.6, .6), ("riser", 1.95, .6), ("boom", 2.86, .7), ("ping", 2.92, .8), ("whoosh", 3.8, .5), ("whoosh", 4.5, .5),
                ("whoosh", 5.05, .5), ("click", 5.12, .8), ("dundun", 5.14, .6)]
@@ -326,7 +326,7 @@ class Vocazione(Buia):
             a = cam.punto((70, 0, 84))
             b = cam.punto((66 - 100 * u, 0, 40 - 12 * u))
             da = (float(a[0]) + (float(a[0]) - float(b[0])) * .7, float(a[1]) + (float(a[1]) - float(b[1])) * .7 - 40)
-            return da, (float(b[0]), float(b[1])), 5 + 17 * u, 1.12
+            return da, (float(b[0]), float(b[1])), 5 + 17 * u, .96
 
     def cose(self):
         f = foglio(250, 200, 81)
@@ -348,14 +348,14 @@ class Vocazione(Buia):
                 P.quad(fr, cam, C["tenda"], (x0, 7, 104), (w, 0, 0), (0, 0, -104))
         P.popup(fr, cam, C["targa"], 22, 50, P.molla((t - 1.35) / .3) * (1 - P.liscio((t - 3.65) / .2)), .92, piega=66)
         if t < 3.7 or t > 5.2:
-            P.piano(fr, cam, C["macchia"], -50, 56, .9, z=.4)
+            P.piano(fr, cam, C["macchia"], -44, 56, .9, z=.4)
 
     def lupo(self, t):
         ex = "sicuro" if t < 1.5 else "sorriso vero" if t < 2.9 else "sorpreso" if t < 3.9 else "capisci"
         u = 1 - P.liscio((t - 3.65) / .2) if t < 4.5 else P.molla((t - 5.2) / .25)       # nei primi piani lascia la scena al quadro
         if u < .1:
             return None
-        return dict(px=-50, py=56, alto=46 * u, ex=ex, br=braccia(RIPOSO, INDICA, (t - 1.6) / .25) if t < 5 else RIPOSO, costume="pittore")
+        return dict(px=-44, py=56, alto=46 * u, ex=ex, br=braccia(RIPOSO, INDICA, (t - 1.6) / .25) if t < 5 else RIPOSO, costume="pittore")
 
 
 # =========================================================================================== scena 8
@@ -385,7 +385,7 @@ class Ultimi(Buia):
     esce = (0, 0)
     ROMA, PE = (74, 4), (-72, -84)
     CHIUDE, SPEGNE = 2.62, 8.42
-    CAMERA = [(0, 118, 84, 226, 40, 5), (1.5, 98, 54, 222, 38, 0), (2.4, 84, 30, 212, 36, -3), (3.3, 82, 30, 206, 36, -4), (4.4, -20, -8, 262, 50, 0), (5.6, -62, -56, 226, 40, 3), (7.2, -62, -52, 212, 38, -2),
+    CAMERA = [(0, 134, 74, 226, 40, 5), (1.5, 106, 48, 222, 38, 0), (2.4, 84, 30, 212, 36, -3), (3.3, 82, 30, 206, 36, -4), (4.4, -20, -8, 262, 50, 0), (5.6, -62, -56, 226, 40, 3), (7.2, -62, -52, 212, 38, -2),
               (9, -62, -48, 194, 35, 0)]
     EFFETTI = [("whoosh", 0, .5), ("steps", .3, .8), ("steps", 1.1, .8), ("pop", 1.75, .8), ("boom", CHIUDE, .8), ("click", CHIUDE + .1, 1), ("whoosh", 3.5, .5), ("water", 3.8, .5),
                ("ping", 4.2, .6), ("pop", 5.55, .8), ("click", 5.9, .8), ("pop", 7.4, .7), ("flame", 7.5, .4), ("swish", SPEGNE, .7), ("sadviolin", 7.7, .4)]
@@ -408,7 +408,7 @@ class Ultimi(Buia):
 
     def passo(self, t):
         u = min(1, max(0, (t - .1) / 2.2))
-        p = [(160, 150), (138, 108), (112, 84), (104, 50)]
+        p = [(178, 118), (152, 82), (128, 62), (108, 44)]
         q = np.linspace(0, 1, len(p))
         return float(np.interp(u, q, [a for a, _ in p])), float(np.interp(u, q, [b for _, b in p]))
 
@@ -449,11 +449,11 @@ class Ultimi(Buia):
             P.popup(fr, cam, C["rocca"], px + 14, py, P.molla((t - 5.5) / .35), .78, piega=80)
             P.popup(fr, cam, C["nome"], px + 12, py + 18, P.molla((t - 5.8) / .3), .84)
         if t > 4.0:
-            stampa(fr, cam, C["anno"], -84, -10, t, 4.2, -7, .8)
+            stampa(fr, cam, C["anno"], -88, -26, t, 4.2, -7, .8)
         if t > 7.2:
             k = 3 if t > self.SPEGNE else int(t * 9) % 3
             P.popup(fr, cam, C[f"candela{k}"], -26, -14, P.molla((t - 7.3) / .3), .72)
-            P.popup(fr, cam, C["anni"], -62, 20, P.molla((t - 7.5) / .3), 1.05)
+            P.popup(fr, cam, C["anni"], -58, 10, P.molla((t - 7.5) / .3), .9)
         if t < 4:
             P.piano(fr, cam, C["macchia"], *self.passo(t), .85, z=.4)
 
@@ -469,7 +469,8 @@ class Ultimi(Buia):
 class Saluto(SalutoBase):
     """Come in ogni episodio; qui la luce si riaccende di colpo e volano via i carciofi."""
     n, CHI, SPARSO = "caravaggio9", "caravaggio", 13
-    EFFETTI = [("click", .04, 1.2)] + SalutoBase.EFFETTI
+    T0, DUR, RIT, INIZIO = 62., 8., 1., 4.35
+    EFFETTI = [("click", .04, 1.2)] + [(e, t + (t > 3), g) for e, t, g in SalutoBase.EFFETTI]
 
     def cose(self):
         super().cose()

@@ -1,4 +1,4 @@
-# Italian Artists Explained, ep. 02: CARAVAGGIO, copione v1 (testo APPROVATO da Giulio, 23/12/2026; voce in PROVA)
+# Italian Artists Explained, ep. 02: CARAVAGGIO, copione v1 (testo APPROVATO da Giulio, 23/12/2026; voce e scena 5 APPROVATE)
 
 Verticale, inglese, **70 s**. Narratore voce C, Alex muto. Da ascoltare: `output/artisti/08_caravaggio_ascolto.mp4`
 (`python3 -m serie.artisti.ascolto caravaggio`). Fatti: `docs/fonti/caravaggio.md`. Origine: prompt di ChatGPT, accorciato (durava 104 s).

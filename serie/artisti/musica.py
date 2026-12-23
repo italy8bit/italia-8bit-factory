@@ -17,6 +17,10 @@ FORZA = [0, 0, 1] + [2] * 8 + [3] * 5 + [2] * 3 + [3] * 4 + [2] * 4 + [1] * 2 + 
 rng = np.random.default_rng(7)
 
 
+# pause della musica (secondi del video), per artista
+SILENZI = {"caravaggio": [(30.3, 33.0), (43.6, 47.0)]}         # si spegne la luce; l'omicidio e la fuga
+
+
 def T(d):
     return np.arange(int(d * SR)) / SR
 

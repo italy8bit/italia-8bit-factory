@@ -13,7 +13,7 @@ from serie.artisti import ruota as R
 from serie.artisti import sottotitoli as T
 from serie.artisti.musica import disco
 
-SILENZI = {"caravaggio": [(30.3, 33.0), (43.6, 47.0)]}         # si spegne la luce; l'omicidio e la fuga
+from serie.artisti.musica import SILENZI  # noqa: E402
 
 
 def main(chi):
