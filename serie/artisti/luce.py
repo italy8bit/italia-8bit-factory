@@ -93,3 +93,86 @@ def raggio(da, a, largo, morbido=.35):
     u = np.clip((lg - ang) / (lg * morbido), 0, 1)
     dist = np.hypot(X - da[0], Y - da[1]) / max(1, math.hypot(a[0] - da[0], a[1] - da[1]))
     return u * u * (3 - 2 * u) * np.clip(1.75 - .62 * dist, 0, 1.12) * np.clip(1.55 - np.maximum(0, dist - .86) * 1.9, .3, 1)
+
+
+# ------------------------------------------------------------------------------------------- scene a lume di lampada
+from serie.artisti.scena import FPS, Scena, alex  # noqa: E402  (scena non usa questo modulo)
+
+_LEGNI = {}
+
+
+def tavolo_scuro(w=1000, h=1000):
+    """Il tavolo dell'episodio di Caravaggio: lo stesso legno, molto più scuro."""
+    if (w, h) not in _LEGNI:
+        t = P.legno(w, h)
+        for a in t.liv:
+            a[..., :3] *= np.array((.62, .52, .5))
+        _LEGNI[w, h] = t
+    return _LEGNI[w, h]
+
+
+class Buia(Scena):
+    """Scena con la sua luce: di base una lampada calda al centro. lampada(t) = (penombra, forza, x, y, raggio) sullo schermo.
+    lama(t) = None o (da, a, apertura, forza) per un raggio; davanti() = cose di carta davanti ad Alex."""
+
+    def lampada(self, t):
+        return .4, .74, 180, 262, 1.
+
+    def lama(self, t, cam):
+        return None
+
+    def luce(self, t, cam):
+        p, f, x, y, r = self.lampada(t)
+        f *= 1 + .02 * math.sin(t * 9) + .015 * math.sin(t * 23)              # la fiamma non sta mai ferma
+        L = p + f * np.exp(-(((X - x) / (205 * r)) ** 2 + ((Y - y) / (250 * r)) ** 2))
+        m = self.lama(t, cam)
+        if m:
+            m = raggio(*m[:3]) * m[3]
+            L = L + m
+        return L, m
+
+    def scenario(self, t, C, fr, cam):
+        raise NotImplementedError
+
+    def davanti(self, t, C, fr, cam):
+        return False
+
+    def mondo(self, t, C):
+        fr, cam = np.zeros((P.H, P.W, 3), np.float32), self.cam(t)
+        fr[:] = np.linspace(.5, 1.1, P.H)[:, None, None] * np.array((52, 28, 36))
+        self.scenario(t, C, fr, cam)
+        L, m = self.luce(t, cam)
+        fr *= L[..., None] * np.array((1.08, .99, .84))
+        if m is not None:
+            fr += (m * np.clip(1.05 - Y / 560, .1, 1))[..., None] * np.array((24, 17, 9))
+        return fr, cam
+
+    def disegna(self, i):
+        fr0, t = super().disegna, i / FPS
+        w, self.lupo = self.lupo, lambda _: None                              # Alex si disegna qui, con la luce della scena
+        try:
+            fr = fr0(i)
+        finally:
+            del self.lupo
+        cam, a = self.cam(t), w(t)
+        L = None
+        if a:
+            tinta = np.array(a.pop("tinta", (1, 1, 1)), np.float32)
+            segno = np.empty((P.H, P.W, 3), np.uint8)
+            segno[:] = (255, 0, 255)
+            alex(segno, cam, i, **a)
+            m = (segno != (255, 0, 255)).any(-1)
+            if m.any():
+                L, _ = self.luce(t, cam)
+                k = min(1., .16 + .9 * float(np.median(L[m])))                # una luce sola per tutta la figura: il disegno resta pulito
+                fr[m] = np.clip(segno[m] * k * tinta, 0, 255).astype(np.uint8)
+        g = np.full((P.H, P.W, 3), -1e4, np.float32)
+        f = fr.astype(np.float32)
+        g[:] = f
+        if self.davanti(t, self.C, g, cam) is not False:
+            m = np.abs(g - f).max(-1) > .5
+            if m.any():
+                L = self.luce(t, cam)[0] if L is None else L
+                g = g * L[..., None] * np.array((1.08, .99, .84))
+                fr[m] = P.quantizza(g, self.tab)[m]
+        return fr
