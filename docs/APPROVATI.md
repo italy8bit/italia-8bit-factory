@@ -282,4 +282,5 @@ La data è quella dei fogli orari.
 - **APPROVATO (23/12, Giulio: "Procedi. Bellissimo")**: regia a libro pop-up per tutta la serie (`serie/artisti/palco.py`), pilota della
   lettera a Milano, scritte brevi sui fogli di carta. La musica attuale NON gli piace più: si riscrive alla fine.
 - PROVA (23/12): proof intero di Leonardo, 70 s, `output/artisti/06_leonardo_proof_ipad.mp4` (senza melodia).
-- PROVA (23/12): sottotitoli grandi con parola accesa (`output/artisti/06_leonardo_proof_ipad.mp4`).
+- APPROVATO da Giulio (23/12): sottotitoli grandi con parola accesa, anche nell'intro (`output/artisti/06_leonardo_proof_ipad.mp4`).
+- PROVA (23/12): 3 musiche originali da scegliere (`serie/artisti/musica.py`): giallo jazz, Italo disco, Rinascimento trap.

@@ -274,7 +274,7 @@ def quantizza(fr, tab, forza=15.):
 
 
 # ------------------------------------------------------------------------------------------- audio
-def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True):
+def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True, musica=None):
     """VOCE > MUSICA > EFFETTI. voce = wav dell'episodio, letto da t0; effetti = [(nome, istante, volume)]."""
     import subprocess
 
@@ -285,6 +285,8 @@ def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True):
     v = st(Y.load_wav(voce, t0 + dur))[int(t0 * sr):][:n]
     v = np.pad(v, ((0, n - len(v)), (0, 0)))
     mus, fx = st(Y.music_italian(dur, [(0, "A")]))[:n], np.zeros((n, 2))
+    if musica is not None:                                # traccia già scritta (musica.py): ha la sua batteria
+        mus = musica[:n]
     mus = np.pad(mus, ((0, n - len(mus)), (0, 0)))
     for nome, t, g in effetti:
         s, i = st(Y.sfx(nome)), int(t * sr)
@@ -296,7 +298,7 @@ def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True):
     rms = lambda x: float(np.sqrt(np.mean(x ** 2)) + 1e-12)
     rv = rms(v[parla])
     giu = lambda f: Y.duck_env(dur, pezzi, 10 ** (-6 / 20), f)[:n, None]
-    if not melodia:                                       # solo battito e basso: la musica nuova si scrive alla fine
+    if not melodia and musica is None:                                       # solo battito e basso: la musica nuova si scrive alla fine
         mus = mus * 0
     mix = v + mus * 10 ** (-11 / 20) * rv / rms(mus) * giu(.2) + fx * 10 ** (-14 / 20) * rv / rms(fx[np.abs(fx).max(1) > 1e-3]) * giu(.05)
     tk = np.arange(int(.35 * sr)) / sr
@@ -307,7 +309,9 @@ def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True):
         kick[i:min(n, i + len(kk))] += kk[:n - i]
     ped = np.sin(2 * np.pi * 55 * tt) * (.8 + .2 * np.sin(2 * np.pi * 2 * tt))
     m = rms(mix)
-    mix = mix + (ped * m * 10 ** (-24 / 20) / rms(ped) + kick * m * 10 ** (-11 / 20) / rms(kick))[:, None]
+    if musica is not None:                                # il battito resta fermo anche quando la voce abbassa la musica
+        ped = ped * 1e-6
+    mix = mix + (ped * m * 10 ** (-24 / 20) / max(rms(ped), 1e-3) + kick * m * 10 ** (-11 / 20) / rms(kick))[:, None]
     raw = dst.replace(".wav", "_raw.wav")
     Y.write_wav(raw, mix)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"apad,atrim=0:{dur},afade=t=in:d=0.02,afade=t=out:st={dur - .02}:d=0.02,"

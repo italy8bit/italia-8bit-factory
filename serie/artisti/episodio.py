@@ -46,14 +46,20 @@ def scene():
     return {1: Intro, 2: a.Nascita, 3: a.Bottega, 4: L.Lettera, 5: b.Cavallo, 6: b.Sfumato, 7: c.Gioconda, 8: c.Eredita, 9: c.Saluto}
 
 
-def monta():
-    from engine.contact import contact_sheet
-    from engine.video import VideoWriter
+def colonna(dst, musica=None):
+    """Voce + musica + effetti di tutto l'episodio."""
     ss = scene()
     eff = [(e, t + s.T0, g) for s in ss.values() for e, t, g in (s if isinstance(s.EFFETTI, list) else s()).EFFETTI]
     intro = json.load(open("audio/voice/artisti/intro_leonardo.json"))["pezzi"]
     spans = [(p["inizio"], p["fine"]) for p in intro + SC.PEZZI]
-    wav = P.audio(SC.VOCE + ".wav", 0, DUR, spans, eff, f"{SC.CACHE}/episodio.wav", melodia=False)
+    return P.audio(SC.VOCE + ".wav", 0, DUR, spans, eff, dst, melodia=False, musica=musica)
+
+
+def monta():
+    from engine.contact import contact_sheet
+    from engine.video import VideoWriter
+    ss = scene()
+    wav = colonna(f"{SC.CACHE}/episodio.wav")
     out, keys, i = f"{SC.OUT}/06_leonardo_proof.mp4", [], 0
     gr = T.gruppi("leonardo")
     wr = VideoWriter(out, 30, wav, DUR, size=(360, 640), scale=3)
