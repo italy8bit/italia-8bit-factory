@@ -1,0 +1,138 @@
+{
+ "voce": "af_heart",
+ "durata": 70,
+ "pezzi": [
+  {
+   "scena": 2,
+   "testo": "Leonardo was born in 1452, near Vinci, Tuscany.",
+   "inizio": 7.25,
+   "fine": 11.6
+  },
+  {
+   "scena": 2,
+   "testo": "His parents weren't married.",
+   "inizio": 11.88,
+   "fine": 13.04
+  },
+  {
+   "scena": 2,
+   "testo": "And da Vinci? It just means... from Vinci.",
+   "inizio": 13.32,
+   "fine": 15.59
+  },
+  {
+   "scena": 3,
+   "testo": "As a teenager, he joined Verrocchio's workshop in Florence.",
+   "inizio": 16.25,
+   "fine": 19.47
+  },
+  {
+   "scena": 3,
+   "testo": "He never married. No known children.",
+   "inizio": 19.75,
+   "fine": 21.6
+  },
+  {
+   "scena": 3,
+   "testo": "His great love? Curiosity.",
+   "inizio": 21.88,
+   "fine": 23.55
+  },
+  {
+   "scena": 4,
+   "testo": "Then he wrote to the ruler of Milan, asking for a job.",
+   "inizio": 24.25,
+   "fine": 27.2
+  },
+  {
+   "scena": 4,
+   "testo": "Bridges! Cannons! War machines!",
+   "inizio": 27.48,
+   "fine": 29.26
+  },
+  {
+   "scena": 4,
+   "testo": "And near the end... oh, I can also paint.",
+   "inizio": 29.54,
+   "fine": 31.86
+  },
+  {
+   "scena": 5,
+   "testo": "He worked for years on a giant horse.",
+   "inizio": 33.25,
+   "fine": 35.14
+  },
+  {
+   "scena": 5,
+   "testo": "The bronze became cannons.",
+   "inizio": 35.42,
+   "fine": 36.85
+  },
+  {
+   "scena": 5,
+   "testo": "The clay model? Target practice, for the French.",
+   "inizio": 37.13,
+   "fine": 39.69
+  },
+  {
+   "scena": 6,
+   "testo": "How do you spot a Leonardo? Sfumato.",
+   "inizio": 41.25,
+   "fine": 43.51
+  },
+  {
+   "scena": 6,
+   "testo": "Soft shadows, no hard lines. Like smoke.",
+   "inizio": 43.79,
+   "fine": 46.26
+  },
+  {
+   "scena": 7,
+   "testo": "His masterpiece? The Mona Lisa. He never delivered it.",
+   "inizio": 47.25,
+   "fine": 50.35
+  },
+  {
+   "scena": 7,
+   "testo": "He took it to France. Now it's in the Louvre.",
+   "inizio": 50.63,
+   "fine": 52.94
+  },
+  {
+   "scena": 7,
+   "testo": "Italians are totally over it.",
+   "inizio": 53.22,
+   "fine": 54.85
+  },
+  {
+   "scena": 8,
+   "testo": "He died in France in 1519, at 67.",
+   "inizio": 56.25,
+   "fine": 59.72
+  },
+  {
+   "scena": 8,
+   "testo": "A few paintings. Thousands of pages of ideas.",
+   "inizio": 60.0,
+   "fine": 62.58
+  },
+  {
+   "scena": 9,
+   "testo": "Follow 8-bit Italy for the next legendary Italian artist.",
+   "inizio": 63.25,
+   "fine": 66.4
+  },
+  {
+   "scena": 9,
+   "testo": "Trust me... we've got a lot of history to cover!",
+   "inizio": 66.68,
+   "fine": 68.77
+  },
+  {
+   "scena": 9,
+   "testo": "Capisci?",
+   "inizio": 69.05,
+   "fine": 69.67
+  }
+ ]
+}
