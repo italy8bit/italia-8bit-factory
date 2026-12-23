@@ -15,33 +15,25 @@ import soundfile as sf
 MOD, SR = Path("/home/user/voci"), 24000
 OUT = Path("audio/voice/artisti")
 ARTISTI = json.load(open("serie/artisti/artisti.json"))
-VOCE = "am_fenrir"                                   # PROVVISORIA: la sceglie Giulio dai provini
+VOCE = "af_heart"                                    # voce C, scelta da Giulio il 23/12/2026
 PROVINI = ("bm_george", "am_fenrir", "af_heart")
-CHIAMATI = ("michelangelo", "raffaello", "botticelli", "caravaggio")   # nominati mentre la ruota gira
-RISERVA = "leonardo"                                 # prende il posto dell'artista del giorno, se è tra i quattro
-T_NOMI, T_SCELTO, DUR = (3.5, 4.25, 5.0, 5.75), 8.0, 10.0
-
-
-def chiamati(scelto):
-    return [RISERVA if a == scelto else a for a in CHIAMATI]
+T_OGGI, T_SCELTO, DUR = 2.75, 5.0, 7.0
 
 
 def pezzi(scelto):
-    """(inizio, fine massima, sottotitolo, detto)"""
-    n = [ARTISTI[a].get("voce_breve", ARTISTI[a]["voce"]) for a in chiamati(scelto)]
-    p = [(0.15, 2.55, "Every Italian artist explained in *one minute*.", "Every Italian artist, explained in one minute."),
-         (2.7, 3.45, "*Let's go!*", "Let's go!")]
-    p += [(t, t + 0.74, f"*{x}*" + ("..." if k == 3 else ","), x + ".") for k, (t, x) in enumerate(zip(T_NOMI, n))]
-    v = ARTISTI[scelto]["voce"]
-    return p + [(6.6, 7.9, "Today, we're talking about...", "Today, we're talking about..."), (T_SCELTO, 9.7, f"*{v}!*", v + "!")]
+    """(inizio, fine massima, sottotitolo, detto, in fonemi italiani?). Il nome si dice SEMPRE in italiano (Giulio, 23/12)."""
+    a = ARTISTI[scelto]
+    return [(0.15, 2.6, "Every Italian artist explained in *1 minute*...", "Every Italian artist, explained in one minute.", False),
+            (T_OGGI, 4.4, "Today, we're talking about...", "Today, we're talking about...", False),
+            (T_SCELTO, 6.7, f"*{a['voce']}!*", a["fonemi"] + "!", True)]
 
 
 def genera(K, scelto, voce, dst):
     out, info = np.zeros(int(DUR * SR), np.float32), []
-    for t0, t1, sub, detto in pezzi(scelto):
-        v = 1.05
+    for t0, t1, sub, detto, ita in pezzi(scelto):
+        v = 0.95 if ita else 1.05
         while True:
-            s, _ = K.create(detto, voice=voce, speed=v, lang="en-gb" if voce[0] == "b" else "en-us")
+            s, _ = K.create(detto, voice=voce, speed=v, lang="it" if ita else "en-gb" if voce[0] == "b" else "en-us", is_phonemes=ita)
             i = np.nonzero(np.abs(s) > 0.003 * np.abs(s).max())[0]          # soglia bassa: M e L iniziali sono deboli
             s = s[max(0, i[0] - 700):i[-1] + 700]
             if t0 + len(s) / SR <= t1 or v >= 1.6:

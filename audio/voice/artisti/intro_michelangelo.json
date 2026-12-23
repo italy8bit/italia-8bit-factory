@@ -1,0 +1,28 @@
+{
+ "artista": "michelangelo",
+ "voce": "af_heart",
+ "durata": 7.0,
+ "pezzi": [
+  {
+   "testo": "Every Italian artist explained in *1 minute*...",
+   "inizio": 0.15,
+   "fine": 2.487,
+   "vel": 1.2,
+   "sfora": false
+  },
+  {
+   "testo": "Today, we're talking about...",
+   "inizio": 2.75,
+   "fine": 4.19,
+   "vel": 1.05,
+   "sfora": false
+  },
+  {
+   "testo": "*Michelangelo!*",
+   "inizio": 5.0,
+   "fine": 5.924,
+   "vel": 0.95,
+   "sfora": false
+  }
+ ]
+}

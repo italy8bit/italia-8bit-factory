@@ -263,3 +263,8 @@ La data è quella dei fogli orari.
   Voce provvisoria nell'intro: B.
 - PROVA (23/12): intro fissa di 10 s (`serie/artisti/ruota.py`, piazzetta al tramonto), provata su Leonardo e Caravaggio.
   `python3 -m serie.artisti.ruota <artista>`; voce `serie/artisti/voce.py`; test `python3 -m tests.test_artisti`.
+- **APPROVATO (23/12, Giulio)**: narratore = voce C (`af_heart`), con i nomi degli artisti SEMPRE pronunciati in italiano
+  (campo `fonemi` in `serie/artisti/artisti.json`).
+- PROVA (23/12): intro v2, sostituisce la v1. Note di Giulio: niente riquadro blu, solo nome e sotto il quadro; stile IMPACT
+  con verde trasparente sulla piazzetta; niente elenco di nomi; testo "Every Italian artist explained in 1 minute... Today,
+  we're talking about... <nome>". 7 s. Se approvata serve l'eccezione in Bibbia: IMPACT in apertura e senza Alex (8.1).

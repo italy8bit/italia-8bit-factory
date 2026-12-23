@@ -1,6 +1,7 @@
-"""INTRO FISSA della serie "Italian Artists Explained in 1 Minute": carosello degli artisti (disegno di Giulio, 23/12/2026).
-Riquadri che scorrono da sinistra a destra (NOME, COGNOME, opera al centro); quello scelto fa un pop leggero con
-fasci di luce dietro. Tempi, camera, musica e suoni sono sempre gli stessi: cambia SOLO l'artista scelto.
+"""INTRO FISSA della serie "Italian Artists Explained in 1 Minute": carosello degli artisti (disegni di Giulio, 23/12/2026).
+Stile IMPACT: piazzetta al tramonto sotto un verde trasparente; scorrono da sinistra a destra NOME e, sotto, il quadro col
+contorno avorio (nessun riquadro). Quello scelto fa un pop leggero con fasci di luce dietro. Tempi, camera, musica e
+suoni sono sempre gli stessi: cambia SOLO l'artista scelto.
 
     python3 -m serie.artisti.ruota leonardo            # -> output/artisti/intro_leonardo.mp4 + foglio di contatto + QA
     python3 -m serie.artisti.ruota leonardo prova 0 3.6 8.3   # solo alcuni istanti
@@ -25,20 +26,17 @@ from engine.gfx import arcade_font as AF
 from engine.gfx import hud_v2 as HV
 from serie.artisti.opere import opera
 
-W, H, FPS, DUR = 360, 640, 30, 10.0
+W, H, FPS, DUR = 360, 640, 30, 7.0
 N = int(FPS * DUR)
 OUT = "output/artisti"
 CACHE = os.path.join(OUT, "_cache")
 ARTISTI = json.load(open("serie/artisti/artisti.json"))
 ORD = list(ARTISTI)
-CHIAMATI = ("michelangelo", "raffaello", "botticelli", "caravaggio")
-RISERVA = "leonardo"
-# misure dal disegno di Giulio (px nativi): box 214x336 al centro del telefono, nome e cognome sopra, opera in mezzo
-CX, CY, BW, BH = 180, 336, 214, 336
-OW, OH, Y_NOME, Y_COGNOME, Y_OPERA = 132, 198, 20, 45, 88
-PASSO, RIMPICC = 270, 0.30
-T_NOMI, T_SCELTO = (3.5, 4.25, 5.0, 5.75), 8.0
-I_NOMI, I_SCELTO, VEL0 = 13, 26, 4.0                 # posti nel mazzo; velocità iniziale (riquadri al secondo)
+CX, CY = 180, 322                                    # centro del quadro
+OW, OH = 160, 240                                    # quadro (2:3)
+PASSO, RIMPICC = 330, 0.30
+T_SCELTO, I_SCELTO, VEL0 = 5.0, 17, 4.0              # posto nel mazzo; velocità iniziale (quadri al secondo)
+TRASPARENZA = 0.80                                   # quanto il verde copre la piazza
 PED, KICK = -24, -11                                 # dB sotto il mix: tappeto basso e cassa
 PERIODO = 5.0                                        # giro della piazza
 
@@ -66,33 +64,27 @@ def _pchip(xs, ys, v0):
     return f
 
 
-_CH = [(0, 0), (1.2, 4.8), (2.4, 9.4)]
-for _k, _t in enumerate(T_NOMI):
-    _CH += [(_t + 0.02, I_NOMI + _k - 0.06), (_t + 0.40, I_NOMI + _k + 0.06)]
-_CH += [(6.6, 18.4), (7.1, 21.9), (7.5, 24.2), (7.8, 25.55), (T_SCELTO, I_SCELTO)]
+# corre, poi rallenta sempre di più e si ferma sul battito
+_CH = [(0, 0), (1.5, 6.0), (3.0, 12.0), (3.5, 13.7), (4.0, 15.05), (4.5, 16.15), (T_SCELTO, I_SCELTO)]
 posto = _pchip([a for a, _ in _CH], [b for _, b in _CH], VEL0)
 
 
 def mazzo(scelto):
-    """Funzione posto -> artista. Uguale in tutti gli episodi, tranne l'artista scelto (e chi lo sostituisce)."""
-    nomi = [RISERVA if a == scelto else a for a in CHIAMATI]
+    """Funzione posto -> artista. L'inizio (posti fino a 11) è identico in tutti gli episodi."""
     fila = ORD[4:] + ORD[:4]
-    posti = {k: fila[k % 10] for k in range(I_NOMI)}
-    if posti[I_NOMI - 1] == nomi[0]:
-        posti[I_NOMI - 1] = "canova"
-    posti.update({I_NOMI + k: a for k, a in enumerate(nomi)})
-    altri = [a for a in ORD[::-1] if a != scelto]
-    if altri[0] == nomi[3]:
-        altri = altri[1:] + altri[:1]
-    posti.update({I_NOMI + 4 + k: altri[k % 9] for k in range(I_SCELTO - I_NOMI - 4)})
+    posti = {}
+    altri = [a for a in ORD[::-1] if a not in (scelto, fila[11 % 10])]
+    n = I_SCELTO - 12
+    posti.update({12 + k: altri[k] for k in range(n)})
     posti[I_SCELTO] = scelto
-    dopo = [a for a in altri if a != posti[I_SCELTO - 1]]
-    posti.update({I_SCELTO + 1 + k: dopo[k % 8] for k in range(3)})
+    posti.update({I_SCELTO + 1 + k: altri[n + k] for k in range(3)})
     return lambda j: posti[j] if j in posti else fila[j % 10]
 
 
-# ------------------------------------------------------------------------------------------- riquadri
-NOTTE, NOTTE2, ORO = (16, 26, 46), (26, 42, 70), [(110, 62, 20), (200, 132, 40), (244, 196, 84), (255, 236, 160)]
+# ------------------------------------------------------------------------------------------- nome e quadro
+VERDI = np.array([(0x1E, 0x3E, 0x06), (0x42, 0x73, 0x08), (0x7E, 0x9B, 0x17), (0xB2, 0xC9, 0x46), (0xF9, 0xFA, 0xCD)], float)
+AVORIO, SCURO = (0xFB, 0xF6, 0xE2), (0x14, 0x2A, 0x04)       # Bibbia 8.2 e 8.3
+ORO = [(110, 62, 20), (200, 132, 40), (244, 196, 84), (255, 236, 160)]
 
 
 def _rett(a, x0, y0, x1, y1, col):
@@ -101,40 +93,53 @@ def _rett(a, x0, y0, x1, y1, col):
 
 
 @functools.lru_cache(256)
-def riquadro(chi, mille, acceso=False):
-    """Riquadro RGBA alla scala mille/1000, ridisegnato a quella misura (niente bitmap ingrandite)."""
+def scritta(testo, cella, oro=False):
+    """Parola IMPACT col font ARCADE disegnato con caselle di `cella` pixel: faccia crema (o oro), estrusione e bordo verdi."""
+    vecchia, AF.CELL = AF.CELL, cella
+    try:
+        m = np.pad(AF.text_mask(testo, spacing=2), 6)
+    finally:
+        AF.CELL = vecchia
+    est = np.zeros_like(m)
+    for k in range(1, cella + 1):
+        est[k:] |= m[:-k]
+    bordo = AF._dilate(m | est, 2)
+    a = np.zeros((*m.shape, 4), np.uint8)
+    a[bordo] = (*SCURO, 255)
+    a[est] = (*VERDI[1].astype(int), 255)
+    u = np.clip((np.arange(m.shape[0]) - 6) / (m.shape[0] - 12), 0, .999)
+    fasce = [(255, 240, 150), (254, 214, 84), (248, 172, 50), (236, 128, 36)] if oro else [(255, 255, 244), AVORIO, AVORIO, (238, 232, 160)]
+    a[m, :3] = np.array(fasce, np.uint8)[(u * 4).astype(int)][:, None].repeat(m.shape[1], 1)[m]
+    a[m, 3] = 255
+    return a
+
+
+@functools.lru_cache(256)
+def quadro(chi, mille):
+    """Quadro con cornice d'oro e contorno avorio continuo di 4 px, ridisegnato alla misura richiesta."""
     s = mille / 1000
-    w, h = int(round(BW * s / 2)) * 2, int(round(BH * s / 2)) * 2
-    a = np.zeros((h, w, 4), np.uint8)
-    _rett(a, 0, 0, w, h, (10, 12, 24))
-    _rett(a, 1, 1, w - 1, h - 1, ORO[3] if acceso else ORO[1])
-    _rett(a, 2, 2, w - 1, h - 1, ORO[2] if acceso else ORO[0])
-    _rett(a, 4, 4, w - 4, h - 4, (10, 12, 24))
-    # fondo blu notte sfumato con dithering a scacchi
-    yy, xx = np.mgrid[5:h - 5, 5:w - 5]
-    u = 1 - np.abs(yy / h - .45) * 1.7
-    b = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
-    k = np.clip(np.floor(u * 3 + b[yy % 4, xx % 4]), 0, 3)[..., None] / 3
-    a[5:h - 5, 5:w - 5, :3] = np.array(NOTTE) * (1 - k) + np.array((44, 66, 104) if acceso else NOTTE2) * k
-    for x in (1, w - 7):                               # angoli
-        for y in (1, h - 7):
-            _rett(a, x, y, x + 6, y + 6, ORO[2])
-            _rett(a, x + 1, y + 1, x + 6, y + 6, ORO[0])
-            _rett(a, x + 2, y + 2, x + 4, y + 4, ORO[3])
-    ow, oh = int(round(OW * s / 2)) * 2, int(round(OH * s / 2)) * 2
-    x0, y0 = (w - ow) // 2, int(round(Y_OPERA * s))
-    for r, c in ((7, (8, 8, 16)), (6, ORO[3]), (5, ORO[2]), (3, ORO[1]), (2, ORO[0]), (1, (30, 14, 10))):
-        _rett(a, x0 - r, y0 - r, x0 + ow + r, y0 + oh + r, c)
-    a[y0:y0 + oh, x0:x0 + ow, :3] = opera(ARTISTI[chi]["opera"], ow, oh)
-    im = Image.fromarray(a)
-    for testo, stile, y in ((ARTISTI[chi]["nome"], "cream", Y_NOME), (ARTISTI[chi]["cognome"], "gold", Y_COGNOME)):
-        t = AF.render(testo, stile)
-        if s < 0.985:                                  # solo in movimento; da fermo il testo è sempre nitido 1:1
-            t = AF.render(testo, stile, 3)
-            q = AF.render(testo, stile)
-            t = t.resize((max(1, int(q.width * s)), max(1, int(q.height * s))), Image.BOX)
-        im.alpha_composite(t, ((w - t.width) // 2, max(0, int(y * s) - 4)))
-    return np.asarray(im)
+    ow, oh, r = int(round(OW * s / 2)) * 2, int(round(OH * s / 2)) * 2, 12
+    a = np.zeros((oh + 2 * r, ow + 2 * r, 4), np.uint8)
+    for q, c in ((12, SCURO), (11, AVORIO), (7, (30, 14, 10)), (6, ORO[3]), (5, ORO[2]), (3, ORO[1]), (2, ORO[0]), (1, (30, 14, 10))):
+        _rett(a, r - q, r - q, r + ow + q, r + oh + q, c)
+    a[r:r + oh, r:r + ow, :3] = opera(ARTISTI[chi]["opera"], ow, oh)
+    return a
+
+
+def nome(fr, chi, x, cella, s=1.0):
+    """NOME e COGNOME sopra il quadro. In corsa si rimpicciolisce col quadro; da fermo è nitido 1:1."""
+    righe = [(ARTISTI[chi]["nome"], False)] + ([(ARTISTI[chi]["cognome"], True)] if ARTISTI[chi]["cognome"] else [])
+    passo = 10 * cella - 2
+    y = CY - OH / 2 * s - 18 - passo * len(righe) * s
+    if cella == 4:
+        y = 176 - passo * len(righe)
+    for testo, oro in righe:
+        a = scritta(testo, cella, oro)
+        if s < .985:
+            im = Image.fromarray(a)
+            a = np.asarray(im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BOX))
+        incolla(fr, a, int(round(x)) - a.shape[1] // 2, int(round(y)) - 6)
+        y += passo * s
 
 
 def incolla(fr, a, x, y):
@@ -155,22 +160,22 @@ _B = np.tile(np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13,
 
 
 def raggi(fr, u):
-    """14 fasci dorati dietro al riquadro, più larghi verso fuori; u = secondi dalla scelta."""
+    """14 fasci di luce verde-crema dietro al quadro, più larghi verso fuori; u = secondi dalla scelta."""
     lung = 420 * (1 - (1 - min(1, u / 0.35)) ** 3)
     passo = 360 / 14
     a = (_ANG + u * 9) % passo - passo / 2              # giro lento
     pari = np.floor(((_ANG + u * 9) % 360) / passo) % 2 == 0
     largo = np.where(pari, 6.2, 4.0) * (1 + 0.10 * math.sin(2 * math.pi * u))     # respiro: un giro ogni 2 battiti
-    forza = np.clip((lung - _DIST) / 90, 0, 1) * np.clip(1.15 - _DIST / 620, 0, 1)
+    forza = np.clip((lung - _DIST) / 90, 0, 1) * np.clip(1.2 - _DIST / 620, 0, 1)
     fuori = np.clip((largo - np.abs(a)) / 1.4, 0, 1) * forza
     dentro = np.clip((largo * .45 - np.abs(a)) / 1.0, 0, 1) * forza
-    for m, col, k in ((fuori, (246, 160, 44), .72), (dentro, (255, 232, 140), .9)):
+    for m, col, k in ((fuori, VERDI[3], .85), (dentro, VERDI[4], .95)):
         q = (m > _B)[..., None] * k
         fr[:] = (fr * (1 - q) + np.array(col) * q).astype(np.uint8)
     # alone attorno al riquadro
-    dx, dy = np.maximum(0, np.abs(_X - CX) - BW / 2), np.maximum(0, np.abs(_Y - CY) - BH / 2)
+    dx, dy = np.maximum(0, np.abs(_X - CX) - OW / 2 - 12), np.maximum(0, np.abs(_Y - CY) - OH / 2 - 12)
     m = np.clip(1 - np.hypot(dx, dy) / 34, 0, 1) * min(1, u / .15)
-    fr[m * .8 > _B] = (255, 226, 130)
+    fr[m * .8 > _B] = VERDI[4]
 
 
 def pop(u):
@@ -199,6 +204,15 @@ def sfondo():
     np.save(os.path.join(CACHE, "piazza.npy"), np.stack(out))
 
 
+@functools.lru_cache(64)
+def verde(k):
+    """Verde IMPACT a trasparenza: la luce della piazza diventa verde (5 toni, dithering), sotto resta un po' del colore vero."""
+    f = np.asarray(_piazza()[k], float)
+    lum = np.clip((f @ (.3, .59, .11) - 18) / 150, 0, 1) ** .8 * 3.1
+    q = np.clip(np.floor(lum + _B), 0, 3).astype(int)
+    return VERDI[q] * TRASPARENZA + f * (1 - TRASPARENZA)
+
+
 @functools.lru_cache(1)
 def _piazza():
     p = os.path.join(CACHE, "piazza.npy")
@@ -221,22 +235,23 @@ class Intro:
             d = p - j
             if u >= 0 and j != I_SCELTO:
                 continue
-            s = 1 - RIMPICC * min(1, abs(d))
-            if j == I_SCELTO:
-                s *= pop(u)
+            s, chi = 1 - RIMPICC * min(1, abs(d)), self.mazzo(j)
+            scelto = u >= 0
+            if scelto:
+                s = pop(u)
             mille = 1000 if abs(s - 1) < .012 else int(round(s * 100)) * 10
-            a = riquadro(self.mazzo(j), mille, u >= 0 and j == I_SCELTO)
-            incolla(fr, a, int(round(CX + d * PASSO)) - a.shape[1] // 2, CY - a.shape[0] // 2)
+            a, x = quadro(chi, mille), CX + d * PASSO
+            incolla(fr, a, int(round(x)) - a.shape[1] // 2, CY - a.shape[0] // 2)
+            nome(fr, chi, x, 4 if scelto else 3, 1.0 if scelto else mille / 1000)
 
     def disegna(self, i):
         t = i / FPS
         u = t - T_SCELTO
-        base = _piazza()[i % int(PERIODO * FPS)].astype(np.float32) * (.62 if u < 0 else .62 - .17 * min(1, u / .2))
-        base = base.astype(np.uint8)
+        base = (verde(i % int(PERIODO * FPS)) * (1 if u < 0 else 1 - .22 * min(1, u / .2))).astype(np.uint8)
         if u >= 0:
             raggi(base, u + 1 / FPS)
-            if u < .1:                                  # lampo dorato della scelta, solo dietro al riquadro
-                base = (base * .45 + np.array((255, 214, 110)) * .55).astype(np.uint8)
+            if u < .1:                                  # lampo chiaro della scelta, solo dietro al quadro
+                base = (base * .45 + VERDI[4] * .55).astype(np.uint8)
         passo = abs(posto(t + .5 / FPS) - posto(t - .5 / FPS)) * PASSO if u < 0 else 0
         n = 4 if passo > 18 else 1                      # scia di movimento quando corre
         if n == 1:
@@ -290,8 +305,8 @@ def audio(scelto, voce=None, dst=None):
         if k != prima:
             metti("tick", q / 240, .55)
             prima = k
-    metti("whoosh", 6.1, .8)
-    metti("riser", 6.9, .6)
+    metti("whoosh", 0.0, .6)
+    metti("riser", T_SCELTO - 1.1, .6)
     metti("boom", T_SCELTO, .6)
     metti("ping", T_SCELTO + .02, 1.0)
     metti("ping", T_SCELTO + .5, .5)
@@ -347,35 +362,14 @@ def video(scelto):
                     keys.append((i / FPS, f))
                 i += 1
     wr.close()
-    contact_sheet(keys, os.path.join(OUT, f"intro_{scelto}_contact.png"), cols=7, title=f"Intro serie artisti: {scelto}")
+    contact_sheet(keys, os.path.join(OUT, f"intro_{scelto}_contact.png"), cols=5, title=f"Intro serie artisti: {scelto}")
     subprocess.run([sys.executable, "-m", "engine.qa", out, "--no-loop"])
-
-
-def provini():
-    """Un solo MP4 con le voci candidate del narratore, sullo stesso testo e con la musica."""
-    from engine.video import VideoWriter
-    voci = [("A", "bm_george", "MAN, BRITISH"), ("B", "am_fenrir", "MAN, AMERICAN"), ("C", "af_heart", "WOMAN, AMERICAN")]
-    wav = [audio("leonardo", f"audio/voice/artisti/provino_{v}.wav", os.path.join(CACHE, f"prov_{l}.wav")) for l, v, _ in voci]
-    tutto = os.path.join(CACHE, "provini.wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y"] + [x for w in wav for x in ("-i", w)]
-                   + ["-filter_complex", "concat=n=3:v=0:a=1", tutto], check=True)
-    wr = VideoWriter(os.path.join(OUT, "02_provini_voce.mp4"), FPS, tutto, DUR * 3, size=(W, H), scale=3)
-    for l, _, nota in voci:
-        fr = (_piazza()[0] * .4).astype(np.uint8)
-        for testo, st, sc, y in (("VOICE", "cream", 2, 200), (l, "gold", 6, 260), (nota, "cream", 1, 400)):
-            t = np.asarray(AF.render(testo, st, sc))
-            incolla(fr, t, CX - t.shape[1] // 2, y)
-        for _ in range(N):
-            wr.write(fr)
-    wr.close()
 
 
 def main(a):
     os.makedirs(OUT, exist_ok=True)
     if a[0] == "sfondo":
         sfondo()
-    elif a[0] == "provini":
-        provini()
     elif len(a) > 2 and a[1] == "prova":
         intro = Intro(a[0])
         Image.fromarray(np.concatenate([intro.disegna(int(round(float(t) * FPS))) for t in a[2:]], 1)).resize(

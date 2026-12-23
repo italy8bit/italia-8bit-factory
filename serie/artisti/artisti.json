@@ -1,12 +1,12 @@
 {
- "leonardo":     {"nome": "LEONARDO",     "cognome": "DA VINCI",     "opera": "gioconda",  "titolo": "Mona Lisa",                  "voce": "Leonardo da Vinci", "voce_breve": "Leonardo"},
- "michelangelo": {"nome": "MICHELANGELO", "cognome": "BUONARROTI",   "opera": "creazione", "titolo": "The Creation of Adam",       "voce": "Michelangelo"},
- "raffaello":    {"nome": "RAPHAEL",      "cognome": "SANZIO",       "opera": "angeli",    "titolo": "Sistine Madonna, the cherubs","voce": "Raphael"},
- "botticelli":   {"nome": "SANDRO",       "cognome": "BOTTICELLI",   "opera": "venere",    "titolo": "The Birth of Venus",         "voce": "Botticelli"},
- "caravaggio":   {"nome": "MERISI DA",    "cognome": "CARAVAGGIO",   "opera": "medusa",    "titolo": "Medusa",                     "voce": "Caravaggio"},
- "bernini":      {"nome": "GIAN LORENZO", "cognome": "BERNINI",      "opera": "apollo",    "titolo": "Apollo and Daphne",          "voce": "Bernini"},
- "donatello":    {"nome": "DONATELLO",    "cognome": "BARDI",        "opera": "david",     "titolo": "David (bronze)",             "voce": "Donatello"},
- "canova":       {"nome": "ANTONIO",      "cognome": "CANOVA",       "opera": "amore",     "titolo": "Psyche Revived by Cupid's Kiss","voce": "Canova"},
- "modigliani":   {"nome": "AMEDEO",       "cognome": "MODIGLIANI",   "opera": "modi",      "titolo": "Woman with a long neck (style)","voce": "Modigliani"},
- "brunelleschi": {"nome": "FILIPPO",      "cognome": "BRUNELLESCHI", "opera": "cupola",    "titolo": "Dome of Florence Cathedral", "voce": "Brunelleschi"}
+ "leonardo": {"nome": "LEONARDO", "cognome": "DA VINCI", "opera": "gioconda", "titolo": "Mona Lisa", "voce": "Leonardo da Vinci", "fonemi": "leonˈardo da vˈintʃi"},
+ "michelangelo": {"nome": "MICHELANGELO", "cognome": "BUONARROTI", "opera": "creazione", "titolo": "The Creation of Adam", "voce": "Michelangelo", "fonemi": "mikelˈandʒelo"},
+ "raffaello": {"nome": "RAFFAELLO", "cognome": "SANZIO", "opera": "angeli", "titolo": "Sistine Madonna, the cherubs", "voce": "Raffaello", "fonemi": "rafːaˈɛlːo"},
+ "botticelli": {"nome": "SANDRO", "cognome": "BOTTICELLI", "opera": "venere", "titolo": "The Birth of Venus", "voce": "Botticelli", "fonemi": "botːitʃˈɛlːi"},
+ "caravaggio": {"nome": "CARAVAGGIO", "cognome": "", "opera": "medusa", "titolo": "Medusa", "voce": "Caravaggio", "fonemi": "karavˈadʒːo"},
+ "bernini": {"nome": "GIAN LORENZO", "cognome": "BERNINI", "opera": "apollo", "titolo": "Apollo and Daphne", "voce": "Bernini", "fonemi": "bernˈini"},
+ "donatello": {"nome": "DONATELLO", "cognome": "BARDI", "opera": "david", "titolo": "David (bronze)", "voce": "Donatello", "fonemi": "donatˈɛlːo"},
+ "canova": {"nome": "ANTONIO", "cognome": "CANOVA", "opera": "amore", "titolo": "Psyche Revived by Cupid's Kiss", "voce": "Canova", "fonemi": "kanˈɔva"},
+ "modigliani": {"nome": "AMEDEO", "cognome": "MODIGLIANI", "opera": "modi", "titolo": "Woman with a long neck (style)", "voce": "Modigliani", "fonemi": "modiʎˈani"},
+ "brunelleschi": {"nome": "FILIPPO", "cognome": "BRUNELLESCHI", "opera": "cupola", "titolo": "Dome of Florence Cathedral", "voce": "Brunelleschi", "fonemi": "brunelːˈeski"}
 }
