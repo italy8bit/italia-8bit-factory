@@ -19,6 +19,8 @@ Lette nei riassunti della ricerca: prima del proof si riaprono le pagine una per
 al capezzale. Ludovico "duca" solo dal 1494: conoscenza generale, nel video si dice "ruler".
 
 **Lettera, scritte sul foglio della scena 4** (parafrasi, non citazioni): ponti leggeri, forti e facili da portare; armi che lanciano
-una tempesta di pietre; carri coperti e sicuri; catapulte, navi, edifici; pittura verso la fine. L'elenco dei temi segue la traduzione
-classica di Richter **a memoria**: DA CONFERMARE sul testo (sacred-texts.com/aor/dv/1340.htm, lettersofnote.com: siti bloccati dalla rete
-della sessione). Per questo nel video i punti non hanno numero. Tutti i siti sopra, tranne Wikipedia, sono bloccati: letti solo i riassunti.
+una tempesta di pietre; carri coperti e sicuri; catapulte, navi, edifici; pittura verso la fine. **CONFERMATO il 23/12** sul testo intero (traduzione
+di Richter, n. 1340: en.wikisource.org/wiki/The_Notebooks_of_Leonardo_Da_Vinci/XXI): ponti (1), mortai "quasi una tempesta" di pietre (4),
+carri coperti "safe and unattackable" (6), catapulte (8), navi (9), edifici (10), poi scultura e pittura, infine il cavallo di bronzo.
+"Never married": riletto il 23/12 su en.wikipedia.org (Personal life of Leonardo da Vinci). "No known children" resta su fonti minori.
+Gli altri siti sono bloccati dalla rete della sessione: letti solo i riassunti.
