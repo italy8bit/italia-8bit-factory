@@ -274,7 +274,7 @@ def quantizza(fr, tab, forza=15.):
 
 
 # ------------------------------------------------------------------------------------------- audio
-def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True, musica=None):
+def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True, musica=None, silenzi=()):
     """VOCE > MUSICA > EFFETTI. voce = wav dell'episodio, letto da t0; effetti = [(nome, istante, volume)]."""
     import subprocess
 
@@ -300,7 +300,11 @@ def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True, musica=None):
     giu = lambda f: Y.duck_env(dur, pezzi, 10 ** (-6 / 20), f)[:n, None]
     if not melodia and musica is None:                                       # solo battito e basso: la musica nuova si scrive alla fine
         mus = mus * 0
-    mix = v + mus * 10 ** (-11 / 20) * rv / rms(mus) * giu(.2) + fx * 10 ** (-14 / 20) * rv / rms(fx[np.abs(fx).max(1) > 1e-3]) * giu(.05)
+    buio = np.ones(n)                                     # silenzi = [(da, a)]: musica e battito quasi spariscono
+    for a, b in silenzi:
+        tq = np.arange(n) / sr
+        buio = np.minimum(buio, 1 - .94 * np.clip((tq - a) / .12, 0, 1) * np.clip((b - tq) / .25, 0, 1))
+    mix = v + buio[:, None] * mus * 10 ** (-11 / 20) * rv / rms(mus) * giu(.2) + fx * 10 ** (-14 / 20) * rv / rms(fx[np.abs(fx).max(1) > 1e-3]) * giu(.05)
     tk = np.arange(int(.35 * sr)) / sr
     kk = np.sin(2 * np.pi * np.cumsum(50 * (1 + 1.5 * np.exp(-tk * 30))) / sr) * np.exp(-tk * 9)
     kick, tt = np.zeros(n), np.arange(n) / sr
@@ -311,7 +315,7 @@ def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True, musica=None):
     m = rms(mix)
     if musica is not None:                                # il battito resta fermo anche quando la voce abbassa la musica
         ped = np.sin(2 * np.pi * 82.41 * tt) * (.8 + .2 * np.sin(2 * np.pi * 2 * tt))      # mi basso tenuto, appena percepibile
-    mix = mix + (ped * m * 10 ** (-24 / 20) / rms(ped) + kick * m * 10 ** (-11 / 20) / rms(kick))[:, None]
+    mix = mix + (ped * m * 10 ** (-24 / 20) / rms(ped) + buio * kick * m * 10 ** (-11 / 20) / rms(kick))[:, None]
     raw = dst.replace(".wav", "_raw.wav")
     Y.write_wav(raw, mix)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"apad,atrim=0:{dur},afade=t=in:d=0.02,afade=t=out:st={dur - .02}:d=0.02,"

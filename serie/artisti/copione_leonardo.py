@@ -47,7 +47,7 @@ def fonemi(K, s):
     return re.sub(r"\s+", " ", out).strip()
 
 
-def main():
+def main(chi="leonardo", SCENE=SCENE):
     from kokoro_onnx import Kokoro
     K = Kokoro(str(MOD / "kokoro-v1.0.onnx"), str(MOD / "voices-v1.0.bin"))
     dur = SCENE[-1][2]
@@ -71,13 +71,13 @@ def main():
             info.append({"scena": n, "testo": scritto(r), "inizio": round(t, 2), "fine": round(t + len(p) / SR, 2)})
             t += len(p) / SR + PAUSA
         print(f"scena {n}: {a}-{b}s parlato {tot:.1f}/{b - a} vel {v:.2f}", "SFORA" if tot > b - a - .3 else "")
-    intro, sr = sf.read(OUT / "intro_leonardo.wav")
+    intro, sr = sf.read(OUT / f"intro_{chi}.wav")
     q = intro if intro.ndim == 1 else intro.mean(1)
     q = np.interp(np.arange(int(7 * SR)) / SR, np.arange(len(q)) / sr, q).astype(np.float32)
     rms = lambda x: np.sqrt((x[np.abs(x) > .01] ** 2).mean())
     tr[:7 * SR] = q * rms(tr) / rms(q)
-    sf.write(OUT / "leonardo_copione.wav", tr / np.abs(tr).max() * .85, SR)
-    (OUT / "leonardo_copione.json").write_text(json.dumps({"voce": VOCE, "durata": dur, "pezzi": info}, indent=1, ensure_ascii=False))
+    sf.write(OUT / f"{chi}_copione.wav", tr / np.abs(tr).max() * .85, SR)
+    (OUT / f"{chi}_copione.json").write_text(json.dumps({"voce": VOCE, "durata": dur, "pezzi": info}, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
