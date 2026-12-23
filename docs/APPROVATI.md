@@ -274,3 +274,5 @@ La data è quella dei fogli orari.
   artisti; `output/artisti/03_scelta_tutti.png`. Guida: `serie/artisti/LEGGIMI.md`.
 - IN REVISIONE (23/12): intro v4, curva di velocità disegnata da Giulio: 16 quadri al secondo in partenza, crollo entro 1 s,
   poi circa 2 al secondo costanti, frenata da 3,5 s e stop a 5 s. Sostituisce la v3.
+- **APPROVATO E BLOCCATO (23/12, Giulio: "Ok, blocca l'intro")**: intro v4 della serie (`serie/artisti/ruota.py`, 7 s, curva di
+  velocità di Giulio). Non si modifica senza il suo permesso; cambia solo l'artista.
