@@ -41,3 +41,4 @@ fa ripartire la ruota: `posto(t)` con t negativo è la ruota già in corsa prima
 - Per un nuovo artista: nuovo copione e voce, tempi delle parole, poi un file di scene come quelli di Leonardo.
 - `musica.py`: musiche originali da 70 s (quella della serie è `disco`). `python3 -m serie.artisti.episodio finale` fa la versione finale.
 - **Copertina:** `python3 -m serie.artisti.copertina <artista>` (senza nome: tutte). Nome e opera da `artisti.json`; facoltativi `costume` ed `espressione` di Alex.
+- `luce.py`: pittura a rilievo e raggio di luce (Caravaggio). `python3 -m serie.artisti.clip <artista> <file.Scena> <nome>` fa una scena sola con voce e musica; `python3 -m serie.artisti.ascolto <artista>` il file da ascoltare.

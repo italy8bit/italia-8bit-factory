@@ -1,0 +1,95 @@
+"""LUCE per le scene di carta: pittura a rilievo (le forme prendono volume) e raggio che esce dal buio. Nato per Caravaggio.
+- Rilievo: si dipinge a pezzi; ogni pezzo si gonfia e riceve la luce da una direzione. Dà la versione piatta e quella in chiaroscuro.
+- raggio(): mappa di luce sullo schermo (0..1) di un fascio che parte da un punto e mira a un altro.
+"""
+import math
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+from serie.artisti import palco as P
+
+Y, X = np.mgrid[:P.H, :P.W].astype(np.float32)
+
+
+def _sfoca(a, r):
+    """Sfocatura morbida in virgola mobile (3 medie mobili), senza gradini."""
+    r = max(1, int(r))
+    for asse in (0, 1) * 3:
+        n = a.shape[asse]
+        q = np.pad(a, [(r + 1, r) if k == asse else (0, 0) for k in (0, 1)], "constant")
+        c = np.cumsum(q, asse, dtype=np.float64)
+        a = ((c[2 * r + 1:] - c[:n]) if asse == 0 else (c[:, 2 * r + 1:] - c[:, :n])).astype(np.float32) / (2 * r + 1)
+    return a
+
+
+class Rilievo:
+    """Tela w x h unità su cui si posano pezzi di forma; luce = direzione da cui arriva (x, y in basso, z verso chi guarda)."""
+
+    def __init__(self, w, h, luce=(-.74, -.5, .46), ambiente=.035):
+        self.w, self.h, self.s = w, h, P.S
+        n = (int(h * self.s), int(w * self.s))
+        self.piatto, self.lit, self.al = np.zeros((*n, 3), np.float32), np.zeros((*n, 3), np.float32), np.zeros(n, np.float32)
+        self.L, self.amb = np.array(luce) / np.linalg.norm(luce), ambiente
+
+    def _maschera(self, pts, buchi=()):
+        im = Image.new("L", (self.al.shape[1], self.al.shape[0]), 0)
+        d = ImageDraw.Draw(im)
+        d.polygon([(x * self.s, y * self.s) for x, y in pts], fill=255)
+        return np.asarray(im.filter(ImageFilter.GaussianBlur(1)), np.float32) / 255
+
+    def pezzo(self, pts, col, gonfio=4., forza=4.2, getta=0., lucido=0., pieghe=None, ink=True):
+        """Forma piena. gonfio = quanto è largo il bordo tondo; getta = ombra portata sui pezzi sotto; pieghe(x, y) = altezza in più."""
+        col = np.array(Image.new("RGB", (1, 1), col).getpixel((0, 0)), np.float32)
+        m = self._maschera(pts)
+        ys, xs = np.nonzero(m > .01)
+        g = int(gonfio * self.s)
+        y0, y1, x0, x1 = max(0, ys.min() - 3), ys.max() + 4, max(0, xs.min() - 3), xs.max() + 4
+        q = m[y0:y1, x0:x1]
+        if getta:                                          # l'ombra cade dalla parte opposta alla luce
+            dx, dy = int(-self.L[0] * getta * self.s), int(-self.L[1] * getta * self.s)
+            om = np.zeros_like(m)
+            om[max(0, dy):, max(0, dx):] = m[:m.shape[0] - max(0, dy), :m.shape[1] - max(0, dx)]
+            self.lit *= 1 - .86 * _sfoca(om, getta * self.s * .3)[..., None]
+        h = _sfoca(q, g * .5) * g * forza * .5
+        if pieghe is not None:
+            yy, xx = np.mgrid[y0:y0 + q.shape[0], x0:x0 + q.shape[1]] / self.s
+            h = h + pieghe(xx, yy) * self.s
+        gy, gx = np.gradient(h)
+        nz = 1 / np.sqrt(gx ** 2 + gy ** 2 + 1)
+        dif = np.clip((-gx * self.L[0] - gy * self.L[1] + self.L[2]) * nz, 0, 1)
+        k = self.amb + 1.18 * np.clip((dif - .16) / .84, 0, 1) ** 1.25
+        luce = col * k[..., None] * np.array((1.06, .98, .84)) + (lucido * dif ** 14)[..., None] * np.array((255, 238, 200))
+        for tela, c in ((self.piatto, col * (1 - .12 * (q < .5))[..., None]), (self.lit, luce)):
+            p = tela[y0:y1, x0:x1]
+            p[:] = p * (1 - q[..., None]) + c * q[..., None]
+        if ink:
+            self.linea(list(pts) + [pts[0]], "#2a1a14", .45, solo="piatto")
+        self.al = np.maximum(self.al, m)
+
+    def linea(self, pts, col, sp=.4, solo=None, op=1., fuori=False):
+        im = Image.new("L", (self.al.shape[1], self.al.shape[0]), 0)
+        ImageDraw.Draw(im).line([(x * self.s, y * self.s) for x, y in pts], fill=255, width=max(1, int(sp * self.s)), joint="curve")
+        m = np.asarray(im.filter(ImageFilter.GaussianBlur(.8)), np.float32)[..., None] / 255 * op
+        if fuori:                                          # linea nell'aria, oltre le forme
+            self.al = np.maximum(self.al, m[..., 0])
+        c = np.array(Image.new("RGB", (1, 1), col).getpixel((0, 0)), np.float32)
+        for nome in ("piatto", "lit"):
+            if solo in (None, nome):
+                t = getattr(self, nome)
+                setattr(self, nome, t * (1 - m) + (c if nome == "piatto" or solo or fuori else c * np.clip(t.max(-1, keepdims=True) / 190, .1, 1)) * m)
+
+    def tex(self, quale="lit", al=None):
+        a = getattr(self, quale)
+        return P.Tex(Image.fromarray(np.dstack([a, (self.al if al is None else al) * 255]).clip(0, 255).astype(np.uint8), "RGBA"), self.w, self.h)
+
+
+def raggio(da, a, largo, morbido=.35):
+    """Fascio dal punto `da` (anche fuori schermo) verso `a`; largo = mezza apertura in gradi. Restituisce la mappa 0..1."""
+    d0 = math.atan2(a[1] - da[1], a[0] - da[0])
+    ang = np.arctan2(Y - da[1], X - da[0]) - d0
+    ang = np.abs((ang + np.pi) % (2 * np.pi) - np.pi)
+    lg = math.radians(max(.05, largo))
+    u = np.clip((lg - ang) / (lg * morbido), 0, 1)
+    dist = np.hypot(X - da[0], Y - da[1]) / max(1, math.hypot(a[0] - da[0], a[1] - da[1]))
+    return u * u * (3 - 2 * u) * np.clip(1.75 - .62 * dist, 0, 1.12) * np.clip(1.55 - np.maximum(0, dist - .86) * 1.9, .3, 1)

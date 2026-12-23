@@ -287,3 +287,4 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 23/12): **video finito e archiviato**, Leonardo `archive/italian_artists_01_leonardo/`.
 - APPROVATO (Giulio, 23/12): copertina riutilizzabile della serie, stile IMPACT classico (`serie/artisti/copertina.py`, esempi in `output/artisti/copertine/`).
 - APPROVATO (Giulio, 23/12): copione di Caravaggio (ep. 02), colori più scuri, Italo disco che sparisce nei momenti bui (`docs/scripts/caravaggio_copione.md`). Voce in PROVA.
+- PROVA (23/12): Caravaggio scena 5, Chiaroscuro (`serie/artisti/scene_caravaggio_a.py`, luce in `serie/artisti/luce.py`): decide i colori scuri dell'episodio.
