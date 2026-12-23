@@ -14,6 +14,7 @@ Fonti 2: lette **solo nei riassunti della ricerca**.
 | Modello della fontana messo dove il Papa doveva passare (racconto: per questo "the story goes") | Wikipedia (dal biografo) | depts.washington.edu/hrome; varianti: palazzo di Olimpia Maidalchini, modello forse d'argento |
 | Fontana dei Quattro Fiumi, inaugurata il 12/6/1651 | Wikipedia | turismoroma.it |
 | Colonnato: 284 colonne, 1656-1667, come due braccia | vatican.va | archeyes.com; aviewoncities.com |
+| Baldacchino di bronzo di San Pietro, 1623/24-1633/34, quasi 29 metri | Wikipedia (riassunto) | getty.edu (CONA): 28,74 m; vaticannews.va |
 | Morto a Roma il 28/11/1680, a 81 anni | Wikipedia | britishmuseum.org; museothyssen.org |
 
 Da NON dire: che avesse di sicuro otto anni; che le crepe fossero di sicuro colpa sua (è discusso); che il David sia di certo un autoritratto; citazioni inventate.

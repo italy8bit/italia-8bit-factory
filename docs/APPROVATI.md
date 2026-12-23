@@ -296,3 +296,4 @@ La data è quella dei fogli orari.
 - APPROVATA (Giulio, 23/12, "Ok il David"): Michelangelo scena 5, David (`serie/artisti/scene_michelangelo_a.py`), marmo, colori chiari e foglia di fico (`serie/artisti/marmo.py`).
 - APPROVATO (Giulio, 23/12, "Ok, genera versione finale"): Michelangelo, passaggio alla versione finale di 70 s (scene in `serie/artisti/scene_michelangelo_a/b/c.py`).
 - APPROVATO (Giulio, 23/12, "Ok approvati"): **video finito e archiviato**, Michelangelo, con copertina e testi, in `archive/italian_artists_03_michelangelo/`.
+- PROVA (23/12): Bernini (ep. 04), copione v2, voce, colori "teatro al tramonto" e confronto stile di oggi / più 8-bit (`serie/artisti/scene_bernini_a.py`, interruttore `OTTO=2` in `palco.py`).

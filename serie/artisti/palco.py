@@ -8,6 +8,7 @@ ricampionate a ogni fotogramma sulla griglia nativa 360x640 (si riduce sempre, m
 from __future__ import annotations
 
 import math
+import os
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -251,7 +252,11 @@ def popup(fr, cam, tex, x, y, su=1., scala=1., piega=72., z=0., op=1., ombra=Tru
 
 
 # ------------------------------------------------------------------------------------------- colore
+OTTO = int(os.environ.get("OTTO", 0))                                             # prova "più 8-bit": pixel grandi OTTO volte e pochi colori (0 = stile della serie)
+
+
 def tavolozza(fotogrammi, n=56):
+    n = 24 if OTTO else n
     a = np.concatenate([np.clip(f[::4, ::4], 0, 255).astype(np.uint8).reshape(-1, 3) for f in fotogrammi])
     # i colori rari contano di più: una foglia o una giubba non devono diventare grigie
     q, inv, cnt = np.unique((a >> 4).astype(int) @ (256, 16, 1), return_inverse=True, return_counts=True)
@@ -269,6 +274,14 @@ def tabella(pal):
 
 
 def quantizza(fr, tab, forza=15.):
+    if OTTO:                                         # pixel grossi: media del quadretto, più contrasto, niente retino
+        h, w = fr.shape[0] // OTTO, fr.shape[1] // OTTO
+        q = np.clip(fr, 0, 255).reshape(h, OTTO, w, OTTO, 3).mean((1, 3))
+        l = q.mean(-1)
+        v = np.pad(l, 1, mode="edge")
+        q = q + np.clip(4 * l - v[:-2, 1:-1] - v[2:, 1:-1] - v[1:-1, :-2] - v[1:-1, 2:], -60, 60)[..., None] * .35
+        q = (np.clip((q - 128) * 1.12 + 128, 0, 255).astype(int) >> 3)
+        return tab[q[..., 0], q[..., 1], q[..., 2]].repeat(OTTO, 0).repeat(OTTO, 1)
     q = (np.clip(fr + _B[..., None] * forza, 0, 255).astype(int) >> 3)
     return tab[q[..., 0], q[..., 1], q[..., 2]].copy()
 

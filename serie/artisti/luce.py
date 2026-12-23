@@ -129,6 +129,8 @@ class Buia(Scena):
         p, f, x, y, r = self.lampada(t)
         f *= 1 + .02 * math.sin(t * 9) + .015 * math.sin(t * 23)              # la fiamma non sta mai ferma
         L = p + f * np.exp(-(((X - x) / (205 * r)) ** 2 + ((Y - y) / (250 * r)) ** 2))
+        if P.OTTO:                                                            # 8-bit: luce piatta, senza sfumature
+            L = np.full_like(L, p + f * .8)
         m = self.lama(t, cam)
         if m:
             m = raggio(*m[:3]) * m[3]
