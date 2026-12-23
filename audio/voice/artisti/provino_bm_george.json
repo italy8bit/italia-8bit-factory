@@ -1,0 +1,63 @@
+{
+ "artista": "leonardo",
+ "voce": "bm_george",
+ "durata": 10.0,
+ "pezzi": [
+  {
+   "testo": "Every Italian artist explained in *one minute*.",
+   "inizio": 0.15,
+   "fine": 2.423,
+   "vel": 1.35,
+   "sfora": false
+  },
+  {
+   "testo": "*Let's go!*",
+   "inizio": 2.7,
+   "fine": 3.408,
+   "vel": 1.4,
+   "sfora": false
+  },
+  {
+   "testo": "*Michelangelo*,",
+   "inizio": 3.5,
+   "fine": 4.273,
+   "vel": 1.6,
+   "sfora": true
+  },
+  {
+   "testo": "*Raphael*,",
+   "inizio": 4.25,
+   "fine": 4.935,
+   "vel": 1.4,
+   "sfora": false
+  },
+  {
+   "testo": "*Botticelli*,",
+   "inizio": 5.0,
+   "fine": 5.737,
+   "vel": 1.5,
+   "sfora": false
+  },
+  {
+   "testo": "*Caravaggio*...",
+   "inizio": 5.75,
+   "fine": 6.462,
+   "vel": 1.6,
+   "sfora": false
+  },
+  {
+   "testo": "Today, we're talking about...",
+   "inizio": 6.6,
+   "fine": 7.855,
+   "vel": 1.4,
+   "sfora": false
+  },
+  {
+   "testo": "*Leonardo da Vinci!*",
+   "inizio": 8.0,
+   "fine": 9.693,
+   "vel": 1.05,
+   "sfora": false
+  }
+ ]
+}

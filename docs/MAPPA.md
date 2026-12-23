@@ -17,6 +17,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | `shots/` | Inquadrature 3D come dati |
 | `scenes/` | Scene 2D del primo motore (video pizza 2D, Italia 2D) |
 | `tools/` | Script di prova e di produzione (storyboard, fogli orari, prove di Alex e NPC, IMPACT) |
+| `serie/artisti/` | Serie "Italian Artists Explained": dati degli artisti, opere in pixel, intro con la ruota, voce, schede degli episodi (`episodi/`) |
 | `tests/` | Test (Alex, NPC, rig, jitter, movimento) |
 | `reference/` | Foto e immagini di riferimento di Giulio: solo ispirazione, mai copiate |
 | `audio/` | Voce (campione di Alex in `voice/alex/`) |

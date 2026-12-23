@@ -254,3 +254,12 @@ La data è quella dei fogli orari.
   scene diverse: 1 Alex e Spicchio in macchina, 2 zampa sulla leva, 3 il SUV dal basso, 4 Alex con frecce e "?",
   5 zampa coi 10 euro e il SUV. Nelle 1, 2, 4 la scritta è su una riga in basso (in alto la coprivano i
   personaggi). `python3 -m tools.thumb_la_freccia` -> `archive/la_freccia/thumb_*.png`. Giulio sceglie la copertina.
+
+## Serie "Italian Artists Explained in 1 Minute"
+- **APPROVATO (23/12, Giulio)**: regole della serie (Bibbia v1.10) e disegno del carosello (box al centro, NOME, COGNOME,
+  opera; scorre verso destra; pop leggero e fasci di luce dietro alla scelta).
+- PROVA (23/12): libreria delle 10 opere simbolo in codice (`serie/artisti/opere.py`, `output/artisti/01_opere.png`).
+- PROVA (23/12): 3 provini del narratore (A `bm_george`, B `am_fenrir`, C `af_heart`): `output/artisti/02_provini_voce.mp4`.
+  Voce provvisoria nell'intro: B.
+- PROVA (23/12): intro fissa di 10 s (`serie/artisti/ruota.py`, piazzetta al tramonto), provata su Leonardo e Caravaggio.
+  `python3 -m serie.artisti.ruota <artista>`; voce `serie/artisti/voce.py`; test `python3 -m tests.test_artisti`.
