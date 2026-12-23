@@ -1,7 +1,7 @@
-# Italian Artists Explained, ep. 01: LEONARDO DA VINCI, copione v1 (PROVA, 23/12/2026)
+# Italian Artists Explained, ep. 01: LEONARDO DA VINCI, copione v1 (APPROVATO, 23/12/2026)
 
 Verticale, inglese, **70 s** (35 battute a 120 BPM). Narratore voce C; Alex muto. Da ascoltare:
-`output/artisti/04_copione_leonardo_ipad.mp4`. Fatti: `docs/fonti/leonardo.md`. Stato: aspetta l'ok di Giulio.
+`output/artisti/04_copione_leonardo_ipad.mp4`. Fatti: `docs/fonti/leonardo.md`. Stato: approvato da Giulio il 23/12.
 
 | # | Da-a (s) | Voce | Ambiente | Costume di Alex | Cosa fa Alex (la gag) | Camera e passaggio |
 |---|---|---|---|---|---|---|

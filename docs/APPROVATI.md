@@ -277,3 +277,4 @@ La data è quella dei fogli orari.
 - **APPROVATO E BLOCCATO (23/12, Giulio: "Ok, blocca l'intro")**: intro v4 della serie (`serie/artisti/ruota.py`, 7 s, curva di
   velocità di Giulio). Non si modifica senza il suo permesso; cambia solo l'artista.
 - PROVA (23/12): copione v1 di Leonardo, 70 s (`docs/scripts/leonardo_copione.md`), voce `output/artisti/04_copione_leonardo.mp4`.
+- **APPROVATO (23/12, Giulio: "Ok copione approvato, unisci al main")**: copione v1 di Leonardo, 70 s.
