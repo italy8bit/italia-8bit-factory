@@ -1,0 +1,46 @@
+{
+ "video": {
+  "durata_s": 70.0,
+  "movimento_medio": 2.0,
+  "fermi_pct": 76.3,
+  "tagli_netti": [
+   0.0,
+   0.27,
+   0.53,
+   0.8,
+   1.07,
+   1.33,
+   1.6,
+   1.87,
+   2.13,
+   2.4,
+   2.67,
+   2.93,
+   3.2,
+   3.47,
+   3.73,
+   4.0,
+   4.27,
+   4.53,
+   4.8,
+   5.1,
+   6.97
+  ],
+  "rapporto_on_off_battito": 1.08,
+  "loop_diff": 56.8
+ },
+ "audio": {
+  "rms_db": -17.799999237060547,
+  "picco_db": -2.799999952316284,
+  "bpm_stimato": 120,
+  "n_colpi_bassi": 143,
+  "lufs": -14.9,
+  "true_peak_dbtp": -2.9
+ },
+ "consegnabile": false,
+ "consigli": [
+  "movimento medio 2.0 (consigliato 5.5-10.0)",
+  "fotogrammi fermi 76.3% (consigliato < 1.0%)",
+  "tagli netti 21 in 70.0 s (consigliato al massimo 14)"
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "voce": "af_heart",
+ "durata": 70,
+ "pezzi": [
+  {
+   "scena": 2,
+   "testo": "Michelangelo was born in 1475, in Caprese, Tuscany.",
+   "inizio": 7.25,
+   "fine": 12.19
+  },
+  {
+   "scena": 2,
+   "testo": "He trained as a painter.",
+   "inizio": 12.47,
+   "fine": 13.73
+  },
+  {
+   "scena": 2,
+   "testo": "But his real love? Marble.",
+   "inizio": 14.01,
+   "fine": 15.56
+  },
+  {
+   "scena": 3,
+   "testo": "As a teenager, he entered the circle of Lorenzo de' Medici.",
+   "inizio": 16.25,
+   "fine": 19.75
+  },
+  {
+   "scena": 3,
+   "testo": "Talented. Ambitious. Never satisfied.",
+   "inizio": 20.04,
+   "fine": 22.53
+  },
+  {
+   "scena": 4,
+   "testo": "His Pietà? Cold stone that looks like skin.",
+   "inizio": 23.25,
+   "fine": 25.78
+  },
+  {
+   "scena": 4,
+   "testo": "It's the only work he ever signed.",
+   "inizio": 26.06,
+   "fine": 27.77
+  },
+  {
+   "scena": 5,
+   "testo": "Then came David. Over five metres tall.",
+   "inizio": 29.25,
+   "fine": 31.59
+  },
+  {
+   "scena": 5,
+   "testo": "Carved from a block other sculptors had abandoned.",
+   "inizio": 31.87,
+   "fine": 34.32
+  },
+  {
+   "scena": 5,
+   "testo": "One man's trash...",
+   "inizio": 34.6,
+   "fine": 35.67
+  },
+  {
+   "scena": 6,
+   "testo": "Then the Pope asked him to paint a ceiling. The Sistine Chapel.",
+   "inizio": 37.25,
+   "fine": 40.49
+  },
+  {
+   "scena": 6,
+   "testo": "Small problem: he was a sculptor.",
+   "inizio": 40.77,
+   "fine": 42.64
+  },
+  {
+   "scena": 6,
+   "testo": "Four years later... this.",
+   "inizio": 42.92,
+   "fine": 44.56
+  },
+  {
+   "scena": 7,
+   "testo": "The Creation of Adam. Two fingers, almost touching.",
+   "inizio": 46.25,
+   "fine": 49.11
+  },
+  {
+   "scena": 7,
+   "testo": "His neck never forgave him. He even wrote a poem about it.",
+   "inizio": 49.39,
+   "fine": 52.46
+  },
+  {
+   "scena": 8,
+   "testo": "He kept carving until his final days.",
+   "inizio": 53.25,
+   "fine": 55.3
+  },
+  {
+   "scena": 8,
+   "testo": "He died in Rome in 1564.",
+   "inizio": 55.58,
+   "fine": 58.75
+  },
+  {
+   "scena": 8,
+   "testo": "He was 88.",
+   "inizio": 59.03,
+   "fine": 60.04
+  },
+  {
+   "scena": 9,
+   "testo": "Follow 8-bit Italy for the next legendary Italian artist.",
+   "inizio": 62.25,
+   "fine": 65.72
+  },
+  {
+   "scena": 9,
+   "testo": "Trust me... this country has some incredible stories.",
+   "inizio": 66.0,
+   "fine": 68.67
+  },
+  {
+   "scena": 9,
+   "testo": "Capisci?",
+   "inizio": 68.95,
+   "fine": 69.61
+  }
+ ]
+}

@@ -291,3 +291,4 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 23/12, "Ok la luce"): Caravaggio scena 5, Chiaroscuro (`serie/artisti/scene_caravaggio_a.py`, luce in `serie/artisti/luce.py`): decide i colori scuri dell'episodio.
 - APPROVATO (Giulio, 23/12, "Ok, genera versione finale"): proof intero di Caravaggio, 70 s, `output/artisti/10_caravaggio_proof_ipad.mp4` (scene in `serie/artisti/scene_caravaggio_a/b/c.py`).
 - APPROVATO (Giulio, 23/12): **video finito e archiviato**, Caravaggio, con copertina e testi, in `archive/italian_artists_02_caravaggio/`.
+- APPROVATO (Giulio, 23/12, "Ok procedi"): copione di Michelangelo (ep. 03), colori chiari, foglia di fico sul David (`docs/scripts/michelangelo_copione.md`). Voce in PROVA.
