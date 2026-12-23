@@ -117,6 +117,9 @@ Vale per tutti gli episodi di questa serie (in inglese, verticale), in deroga a 
 8. **Testo dell'intro (7 s):** "Every Italian artist explained in 1 minute... Today, we're talking about... <nome>!"
 9. **Narratore:** Kokoro `af_heart` (voce C), in inglese; i **nomi degli artisti sempre pronunciati in italiano**.
 10. Istruzioni per le intro future: `serie/artisti/LEGGIMI.md`.
+11. **Regia a libro pop-up** (Giulio, 23/12: "Procedi. Bellissimo"): dopo l'intro le scene sono fogli di carta su un tavolo; quello
+    che il narratore nomina si alza dalla carta sulla parola giusta, con una sola camera in movimento e niente stacchi netti
+    tra le scene. **Scritte brevi sui fogli ammesse** (solo in questa serie, in deroga a "niente testo nelle scene").
 
 Il resto della Bibbia non cambia (loop, stile V3, audio, safe area, fonti).
 

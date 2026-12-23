@@ -253,6 +253,10 @@ def popup(fr, cam, tex, x, y, su=1., scala=1., piega=72., z=0., op=1., ombra=Tru
 # ------------------------------------------------------------------------------------------- colore
 def tavolozza(fotogrammi, n=56):
     a = np.concatenate([np.clip(f[::4, ::4], 0, 255).astype(np.uint8).reshape(-1, 3) for f in fotogrammi])
+    # i colori rari contano di più: una foglia o una giubba non devono diventare grigie
+    q, inv, cnt = np.unique((a >> 4).astype(int) @ (256, 16, 1), return_inverse=True, return_counts=True)
+    som = np.stack([np.bincount(inv, a[:, k]) for k in range(3)], 1) / cnt[:, None]
+    a = np.repeat(som.round().astype(np.uint8), np.ceil(cnt ** .4).astype(int), 0)
     return np.array(Image.fromarray(a[None]).quantize(n, Image.MEDIANCUT, kmeans=2, dither=0).getpalette()[:n * 3], float).reshape(-1, 3)
 
 
@@ -270,7 +274,7 @@ def quantizza(fr, tab, forza=15.):
 
 
 # ------------------------------------------------------------------------------------------- audio
-def audio(voce, t0, dur, pezzi, effetti, dst):
+def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True):
     """VOCE > MUSICA > EFFETTI. voce = wav dell'episodio, letto da t0; effetti = [(nome, istante, volume)]."""
     import subprocess
 
@@ -292,6 +296,8 @@ def audio(voce, t0, dur, pezzi, effetti, dst):
     rms = lambda x: float(np.sqrt(np.mean(x ** 2)) + 1e-12)
     rv = rms(v[parla])
     giu = lambda f: Y.duck_env(dur, pezzi, 10 ** (-6 / 20), f)[:n, None]
+    if not melodia:                                       # solo battito e basso: la musica nuova si scrive alla fine
+        mus = mus * 0
     mix = v + mus * 10 ** (-11 / 20) * rv / rms(mus) * giu(.2) + fx * 10 ** (-14 / 20) * rv / rms(fx[np.abs(fx).max(1) > 1e-3]) * giu(.05)
     tk = np.arange(int(.35 * sr)) / sr
     kk = np.sin(2 * np.pi * np.cumsum(50 * (1 + 1.5 * np.exp(-tk * 30))) / sr) * np.exp(-tk * 9)

@@ -279,3 +279,6 @@ La data è quella dei fogli orari.
 - PROVA (23/12): copione v1 di Leonardo, 70 s (`docs/scripts/leonardo_copione.md`), voce `output/artisti/04_copione_leonardo.mp4`.
 - **APPROVATO (23/12, Giulio: "Ok copione approvato, unisci al main")**: copione v1 di Leonardo, 70 s.
 - PROVA (23/12): regia a libro pop-up, motore `serie/artisti/palco.py`, pilota scena 4 `output/artisti/05_scena_lettera_ipad.mp4`; aspetta l'ok di Giulio.
+- **APPROVATO (23/12, Giulio: "Procedi. Bellissimo")**: regia a libro pop-up per tutta la serie (`serie/artisti/palco.py`), pilota della
+  lettera a Milano, scritte brevi sui fogli di carta. La musica attuale NON gli piace più: si riscrive alla fine.
+- PROVA (23/12): proof intero di Leonardo, 70 s, `output/artisti/06_leonardo_proof_ipad.mp4` (senza melodia).

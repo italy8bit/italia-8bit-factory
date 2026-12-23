@@ -287,7 +287,7 @@ def macchia():
 
 @functools.lru_cache(1)
 def cose():
-    d = dict(tavolo=P.legno(700, 1000), mappa=mappa(), lettera=lettera(), castello=castello(), busta=busta(), timbro=timbro(),
+    d = dict(tavolo=P.legno(900, 1100), mappa=mappa(), lettera=lettera(), castello=castello(), busta=busta(), timbro=timbro(),
              soldato=soldato(), affusto=cannone("a"), canna=cannone("canna"), scoppio=scoppio(), palla=palla(), catapulta=catapulta(),
              nave=nave(), palazzo=palazzo(), pennellata=pennellata(), pennello=pennello(), rotolo=rotolo(), macchia=macchia(),
              riga1=riga("...oh, I can"), riga2=riga("also paint."))
@@ -312,15 +312,31 @@ VOLO = (0.7, 1.5)
 BOTTO = 4.12
 
 
+def vista(t):
+    """Camera della scena; entra ed esce correndo sul tavolo come tutte le altre."""
+    v = P.chiavi(CAMERA, t)
+    v[0] += 230 * (max(0, (t - DUR + .27) / .27) ** 2 - max(0, 1 - t / .3) ** 2)
+    return v
+
+
 def lettera_vola(t):
     u = P.liscio((t - VOLO[0]) / (VOLO[1] - VOLO[0]))
     return FI[0] - 14 + (MI[0] + 14 - FI[0]) * u, FI[1] + (MI[1] + 6 - FI[1]) * u, 24 * (1 - u) + 44 * math.sin(math.pi * u), u
 
 
+class Lettera:
+    """La stessa scena vista dal montaggio dell'episodio."""
+    n, T0, DUR = 4, T0, DUR
+    C = property(lambda s: cose())
+    tab = property(lambda s: tab())
+    EFFETTI = property(lambda s: EFFETTI)
+    disegna = staticmethod(lambda i: disegna(i))
+
+
 def mondo(t):
     """Disegna il mondo di carta (senza Alex) e restituisce (immagine float, camera)."""
     C, fr = cose(), np.zeros((640, 360, 3), np.float32)
-    x, y, d, p, r = P.chiavi(CAMERA, t)
+    x, y, d, p, r = vista(t)
     sc = math.exp(-(t - BOTTO) * 9) * 2.2 if t > BOTTO else 0
     cam = P.Cam(x + sc * math.sin(t * 90), y + sc * math.cos(t * 77), d, p, r)
     ly = lambda q: LY + q
@@ -464,7 +480,7 @@ def tab():
 
 
 def corsa(t):
-    a, b = P.chiavi(CAMERA, t - .5 / FPS), P.chiavi(CAMERA, t + .5 / FPS)
+    a, b = vista(max(0, t - .5 / FPS)), vista(min(DUR, t + .5 / FPS))
     return float(np.hypot(*(b - a)[:2])) * P.FOC / a[2]
 
 
@@ -477,7 +493,7 @@ def disegna(i):
         f, cam = mondo(t + ((q + .5) / n - .5) * .6 / FPS)
         acc = acc + f
     fr = P.quantizza(acc / n, tab())
-    _, cam = (None, cam) if n == 1 else (None, P.Cam(*P.chiavi(CAMERA, t)))
+    _, cam = (None, cam) if n == 1 else (None, P.Cam(*vista(t)))
     alex(fr, cam, t, i)
     for p in PEZZI:
         a, b = p["inizio"] - T0, p["fine"] - T0

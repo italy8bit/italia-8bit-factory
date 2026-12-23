@@ -29,7 +29,8 @@ Francia. Open loop: chi è il prossimo?
 Costumi: tunica e cappello, berretto e grembiule, farsetto, mantello. Ambienti: bottega, corte, cortile col cavallo, museo,
 stanza di Amboise. Oggetti: pergamena, invenzioni, cavallo, quadro da portare, pagine volanti. Pronti: campagna, piazzetta, ruota.
 
-## Regia pop-up [PROPOSTA, 23/12, dalla richiesta di Giulio]
+## Regia pop-up (stile APPROVATO da Giulio il 23/12; scene 2, 3, 5-9 in PROVA)
+Proof intero: `output/artisti/06_leonardo_proof_ipad.mp4`. Senza melodia: la musica nuova si scrive alla fine.
 Richiesta: ogni scena fa vedere quello che dice il narratore, con elementi che compaiono, icone, grafici e camera dinamica.
 Metodo: **libro pop-up**. Un tavolo, fogli di carta, sagome che si alzano sulla parola giusta, una sola camera che vola senza
 stacchi. Un motore solo (`serie/artisti/palco.py`) al posto dei 5 ambienti 3D; ogni scena è un file corto di dati.
