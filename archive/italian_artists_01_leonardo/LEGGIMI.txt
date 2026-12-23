@@ -1,5 +1,5 @@
 ARCHIVIO: "ITALIAN ARTISTS EXPLAINED IN 1 MINUTE" 01, LEONARDO DA VINCI (70 s, 9:16, inglese, Alex muto, loop perfetto)
-Versione finale del 23/12/2026, in attesa dell'ultimo ok di Giulio.
+VIDEO TERMINATO. Approvato da Giulio il 23/12/2026.
 - leonardo_final.mp4: video finale (copia leggera, H.264 CRF 28, stesso audio)
 - leonardo_thumbnail.png, leonardo_caption.txt, leonardo_qa.txt (QA dell'originale), leonardo_contact.jpg
 Rigenerare l'originale:

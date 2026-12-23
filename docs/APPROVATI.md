@@ -284,5 +284,5 @@ La data è quella dei fogli orari.
 - PROVA (23/12): proof intero di Leonardo, 70 s, `output/artisti/06_leonardo_proof_ipad.mp4` (senza melodia).
 - APPROVATO da Giulio (23/12): sottotitoli grandi con parola accesa, anche nell'intro (`output/artisti/06_leonardo_proof_ipad.mp4`).
 - APPROVATO da Giulio (23/12): musica Italo disco (`disco` in `serie/artisti/musica.py`) per il video di Leonardo; giallo jazz e trap restano nel file.
-- IN REVISIONE (23/12): video finale di Leonardo `archive/italian_artists_01_leonardo/`.
-- IN REVISIONE (23/12): copertina riutilizzabile della serie, stile IMPACT classico (`serie/artisti/copertina.py`, esempi in `output/artisti/copertine/`).
+- APPROVATO (Giulio, 23/12): **video finito e archiviato**, Leonardo `archive/italian_artists_01_leonardo/`.
+- APPROVATO (Giulio, 23/12): copertina riutilizzabile della serie, stile IMPACT classico (`serie/artisti/copertina.py`, esempi in `output/artisti/copertine/`).
