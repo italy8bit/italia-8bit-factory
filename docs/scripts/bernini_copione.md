@@ -6,7 +6,7 @@ Tema: **il marmo che si muove**. Arco: prodigio -> disastro -> ritorno con un tr
 | # | Da-a (s) | Voce | Pop-up (idea) |
 |---|---|---|---|
 | 1 | 0-7 | Every Italian artist explained in 1 minute... Today, we're talking about... Bernini! | Ruota (bloccata), Apollo e Dafne |
-| 2 | 7-16 | Bernini was born in Naples, in 1598. At eight, he was already a prodigy. The Pope called him the next Michelangelo. No pressure. | Mappa e Napoli; Alex piccolo con scalpello enorme; il Papa gli mette addosso un cartello "NEXT MICHELANGELO" che pesa troppo |
+| 2 | 7-16 | Bernini was born in Naples, in 1598. A prodigy at eight... or so he said. The Pope called him the next Michelangelo. No pressure. | Mappa e Napoli; Alex piccolo con scalpello enorme; il Papa gli mette addosso un cartello "NEXT MICHELANGELO" che pesa troppo |
 | 3 | 16-23 | Michelangelo's David stands still. Bernini's David... throws. And that face? They say it's his own. | Il nostro David dell'ep. 03 fermo; quello di Bernini si gira e lancia il sasso verso lo schermo; Alex allo specchio fa la stessa smorfia |
 | 4 | 23-33 | Apollo chases Daphne. He touches her... and she turns into a tree. Her fingers become leaves. All of this... in marble. | **Scena forte**: le dita diventano rami, le foglie riempiono lo schermo |
 | 5 | 33-41 | Then he built a bell tower for Saint Peter's. Cracks appeared. The new Pope tore it down. His rivals loved it. | Il campanile di carta si crepa e viene smontato; i rivali coi popcorn |
