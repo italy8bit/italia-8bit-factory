@@ -1,6 +1,7 @@
 """EPISODIO INTERO: intro bloccata + scene pop-up. Ogni scena resa si riusa: si rifanno solo quelle cambiate.
   python3 -m serie.artisti.episodio scena 2 [3 ...]   -> rende le scene indicate (1 = intro) in output/artisti/_cache/sN.mkv
   python3 -m serie.artisti.episodio monta             -> output/artisti/06_leonardo_proof.mp4 + _ipad + foglio + QA
+  python3 -m serie.artisti.episodio finale            -> output/artisti/leonardo_finale.mp4 + _ipad + foglio + QA
 """
 import json
 import subprocess
@@ -55,12 +56,13 @@ def colonna(dst, musica=None):
     return P.audio(SC.VOCE + ".wav", 0, DUR, spans, eff, dst, melodia=False, musica=musica)
 
 
-def monta():
+def monta(finale=False):
     from engine.contact import contact_sheet
     from engine.video import VideoWriter
     ss = scene()
-    wav = colonna(f"{SC.CACHE}/episodio.wav")
-    out, keys, i = f"{SC.OUT}/06_leonardo_proof.mp4", [], 0
+    from serie.artisti.musica import disco                 # la musica della serie, scelta da Giulio il 23/12
+    wav = colonna(f"{SC.CACHE}/episodio.wav", disco())
+    out, keys, i = f"{SC.OUT}/" + ("leonardo_finale.mp4" if finale else "06_leonardo_proof.mp4"), [], 0
     gr = T.gruppi("leonardo")
     wr = VideoWriter(out, 30, wav, DUR, size=(360, 640), scale=3)
     for n in ss:
@@ -75,15 +77,15 @@ def monta():
         p.wait()
     wr.close()
     assert i == DUR * 30, i
-    contact_sheet(keys, f"{SC.OUT}/06_leonardo_contact.png", cols=12, title="Italian Artists 01: Leonardo (proof)")
+    contact_sheet(keys, out.replace("_proof.mp4", "_contact.png").replace("_finale.mp4", "_finale_contact.png"), cols=12, title="Italian Artists 01: Leonardo")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "scale=720:1280:flags=neighbor", "-c:v", "libx264", "-crf", "25", "-preset", "fast",
                     "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out.replace(".mp4", "_ipad.mp4")], check=True)
     subprocess.run([sys.executable, "-m", "engine.qa", out])
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "monta":
-        monta()
+    if sys.argv[1] in ("monta", "finale"):
+        monta(sys.argv[1] == "finale")
     else:
         for n in sys.argv[2:]:
             SC.rendi(scene()[int(n)](), processi=2)

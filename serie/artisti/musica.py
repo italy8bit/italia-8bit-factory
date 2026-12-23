@@ -215,7 +215,10 @@ def disco():
                 for q in range(2):                             # il basso rimbalza: nota, ottava
                     m.metti(sega(su(BASSO[g], q), .23, 1.6 if f else 3., .9, .004, 1), t + b * B + q * .25, .62 if f else .4)
         if f == 1:
-            m.metti(sega(BASSO[g], 1.9, .5, 1.1), t, .5)
+            m.metti(sega(BASSO[g], 2.02, .12, 1.1), t, .5)
+        if k == 2:                                             # rullata che porta al giro
+            for q in range(8):
+                m.metti(rullante(), t + 1 + q * .125, .12 + .04 * q, 0, .4)
         for q, n in enumerate(ACC[g].split()):                 # archi larghi
             m.metti(sega(n, 2., .0, 1.7, .12), t, .1 if f > 1 else .13, -.7 + .45 * q, .7)
         if f != 1:                                             # arpeggio a sedicesimi
@@ -227,7 +230,10 @@ def disco():
                 b, n, d = e.split(":")
                 m.metti(vibrafono(n, 1.), t + float(b) * B, .3, .1, .9)
                 m.metti(sega(n, float(d) * B, .12, 1.4, .02), t + float(b) * B, .2, .1, .8)
-    return m.chiudi(1.6, 6000)
+    x, tt = m.chiudi(1.6, 6000), np.arange(N) / SR             # i bassi si scostano un attimo prima di ogni colpo di cassa
+    from engine.audio.song_columbus import lowpass
+    lo, f = np.stack([lowpass(c, 240, 2) for c in x.T], 1), tt % B
+    return x - lo * (1 - np.where(f > B - .12, np.clip((B - .09 - f) / .03, 0, 1), np.clip(f / .004, 0, 1)))[:, None]
 
 
 # ---- 3. RINASCIMENTO TRAP: clavicembalo e flauto sopra un basso 808 ----

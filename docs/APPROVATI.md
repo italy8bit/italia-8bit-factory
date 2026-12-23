@@ -283,4 +283,6 @@ La data è quella dei fogli orari.
   lettera a Milano, scritte brevi sui fogli di carta. La musica attuale NON gli piace più: si riscrive alla fine.
 - PROVA (23/12): proof intero di Leonardo, 70 s, `output/artisti/06_leonardo_proof_ipad.mp4` (senza melodia).
 - APPROVATO da Giulio (23/12): sottotitoli grandi con parola accesa, anche nell'intro (`output/artisti/06_leonardo_proof_ipad.mp4`).
-- PROVA (23/12): 3 musiche originali da scegliere (`serie/artisti/musica.py`): giallo jazz, Italo disco, Rinascimento trap.
+- APPROVATO da Giulio (23/12): musica Italo disco (`disco` in `serie/artisti/musica.py`) per il video di Leonardo; giallo jazz e trap restano nel file.
+- IN REVISIONE (23/12): video finale di Leonardo `archive/italian_artists_01_leonardo/`.
+- IN REVISIONE (23/12): copertina riutilizzabile della serie, stile IMPACT classico (`serie/artisti/copertina.py`, esempi in `output/artisti/copertine/`).

@@ -121,6 +121,8 @@ Vale per tutti gli episodi di questa serie (in inglese, verticale), in deroga a 
 11. **Regia a libro pop-up** (Giulio, 23/12: "Procedi. Bellissimo"): dopo l'intro le scene sono fogli di carta su un tavolo; quello
     che il narratore nomina si alza dalla carta sulla parola giusta, con una sola camera in movimento e niente stacchi netti
     tra le scene. **Scritte brevi sui fogli ammesse** (solo in questa serie, in deroga a "niente testo nelle scene").
+12. **Musica:** Italo disco originale in codice (`serie/artisti/musica.py`), scelta da Giulio il 23/12 per Leonardo.
+13. **Copertina** [PROPOSTA, in revisione]: stampo unico IMPACT, `python3 -m serie.artisti.copertina <artista>`.
 
 Il resto della Bibbia non cambia (loop, stile V3, audio, safe area, fonti).
 

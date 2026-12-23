@@ -310,8 +310,8 @@ def audio(voce, t0, dur, pezzi, effetti, dst, melodia=True, musica=None):
     ped = np.sin(2 * np.pi * 55 * tt) * (.8 + .2 * np.sin(2 * np.pi * 2 * tt))
     m = rms(mix)
     if musica is not None:                                # il battito resta fermo anche quando la voce abbassa la musica
-        ped = ped * 1e-6
-    mix = mix + (ped * m * 10 ** (-24 / 20) / max(rms(ped), 1e-3) + kick * m * 10 ** (-11 / 20) / rms(kick))[:, None]
+        ped = np.sin(2 * np.pi * 82.41 * tt) * (.8 + .2 * np.sin(2 * np.pi * 2 * tt))      # mi basso tenuto, appena percepibile
+    mix = mix + (ped * m * 10 ** (-24 / 20) / rms(ped) + kick * m * 10 ** (-11 / 20) / rms(kick))[:, None]
     raw = dst.replace(".wav", "_raw.wav")
     Y.write_wav(raw, mix)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"apad,atrim=0:{dur},afade=t=in:d=0.02,afade=t=out:st={dur - .02}:d=0.02,"
