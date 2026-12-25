@@ -492,7 +492,14 @@ DOPPIONI = {"GRATIS", "SPIRITO", "GIUSTO!", "TRADUTTORE", "AGOSTO?!", "MI DIMETT
 @functools.lru_cache(1)
 def _gruppi():
     from serie.artisti import sottotitoli as T
-    return T.gruppi(None, PAROLE, ".?!:")
+    gr = T.gruppi(None, PAROLE, ".?!:")
+    tagli = [p for _, p, _ in tutte()]
+    for g in gr:                                              # la coda di una frase non deve restare sulla scena dopo
+        ultima = g[2][-1][-1][1]
+        fin = [c for c in tagli if ultima + 0.3 < c < g[1] and g[1] - c <= 0.45]
+        if fin:
+            g[1] = fin[0] + 0.04                              # disegna() anticipa di 0,04 s
+    return gr
 
 
 def testi(fr, t):
