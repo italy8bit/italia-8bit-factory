@@ -159,14 +159,16 @@ export async function create(spec, { W, H }) {
     // pianta degli anni: da germoglio ad albero
     const p = spec.pianta ?? 0.25, px = -1.25, pz = -0.35, a = 0.25 + 1.5 * p;
     cyl(0.17, 0.12, 0.28, col('#c0603a'), px, 0, pz); cyl(0.15, 0.15, 0.02, col('#4a2c18'), px, 0.27, pz);
-    cyl(0.018 + 0.03 * p, 0.03 + 0.035 * p, a, legnoS, px, 0.28, pz, 8);
-    for (let i = 0; i < 4 + Math.round(16 * p); i++) { const t = i * 2.4, r = (0.08 + 0.36 * p) * (0.4 + 0.6 * hash(i, 3, 3)); const b = ball(0.07 + 0.15 * p, col(['#3f7a34', '#5c9c40', '#2f6430'][i % 3]), px + Math.cos(t) * r, 0.3 + a + (0.55 * p + 0.06) * (hash(i, 7, 1) - 0.25), pz + Math.sin(t) * r); b.scale.y = 0.7; }
+    const pg = new THREE.Group(); pg.position.set(px, 0.28, pz); scene.add(pg); live.push((t) => pg.scale.setScalar(fx('crescita', t, 1)));   // la pianta spunta (gli anni volano)
+    cyl(0.018 + 0.03 * p, 0.03 + 0.035 * p, a, legnoS, 0, 0, 0, 8, { parent: pg });
+    for (let i = 0; i < 4 + Math.round(16 * p); i++) { const t = i * 2.4, r = (0.08 + 0.36 * p) * (0.4 + 0.6 * hash(i, 3, 3)); const b = ball(0.07 + 0.15 * p, col(['#3f7a34', '#5c9c40', '#2f6430'][i % 3]), Math.cos(t) * r, 0.02 + a + (0.55 * p + 0.06) * (hash(i, 7, 1) - 0.25), Math.sin(t) * r, { parent: pg }); b.scale.y = 0.7; }
     // scrivania del collega (ordinatissima) e una terza, dietro
     let yy = scrivania(-1.75, -2.35, 1.4, 0.65); monitor(-2.15, yy, -2.35, Math.PI - 0.35); fogli(-1.3, yy, -2.3, 6); cyl(0.04, 0.035, 0.09, col('#3a68a8'), -1.65, yy, -2.2); sedia(-1.75, -3.2, 0, '#8a3a2c');
     yy = scrivania(1.55, -2.5, 1.3, 0.65); monitor(1.9, yy, -2.5, Math.PI + 0.35); fogli(1.25, yy, -2.45, 9); telefono(1.55, yy, -2.35, '#3c4458'); sedia(1.55, -3.35, 0);
     // schedari con raccoglitori colorati
     for (let i = 0; i < 2; i++) { const x = -0.35 + i * 0.52; box(0.48, 1.25, 0.5, col('#8c98a0'), x, 0, Z0 + 0.34); for (let k = 0; k < 3; k++) { box(0.42, 0.34, 0.02, col('#a4b0b8'), x, 0.08 + k * 0.4, Z0 + 0.6); box(0.14, 0.03, 0.03, col('#50585e'), x, 0.28 + k * 0.4, Z0 + 0.62); } }
     for (let i = 0; i < 9; i++) box(0.075, 0.32, 0.26, col(['#c4402c', '#2f6bb8', '#e8b83c', '#3a8a4a'][i % 4]), -0.5 + i * 0.09, 1.25, Z0 + 0.32);
+    { const L = new THREE.PointLight(0x8fd8ff, 0, 5, 1.2); L.position.set(-0.35, 1.25, -0.45); scene.add(L); live.push((t) => { L.intensity = 6 * fx('schermo', t, 0); }); }   // luce del monitor di notte
     // timbratrice a destra: scatola, fessura, cartellini, lucina
     const tx = RW - 0.14, tz = -1.3;
     { const g = new THREE.Group(); g.position.set(tx, 0, tz); scene.add(g); const o = { parent: g }, X = { parent: g, rz: Math.PI / 2, cast: false };
@@ -214,7 +216,7 @@ export async function create(spec, { W, H }) {
     const y = scrivania(0, -1.35, 2.3, 0.9, legnoS, 0.8);
     telefono(-0.8, y, -1.3); box(0.5, 0.012, 0.36, col('#2f6b3e'), 0, y, -1.2); cyl(0.03, 0.03, 0.12, col('#e8b83c'), 0.45, y, -1.15);
     // modellino dello yacht
-    { const g = new THREE.Group(); g.position.set(0.72, y, -1.3); g.rotation.y = -0.15; g.scale.setScalar(1.25); scene.add(g); const o = { parent: g }; box(0.5, 0.03, 0.14, legno, 0, 0, 0, o); const w = col('#fbf6e8'), scafo = new THREE.Shape(); scafo.moveTo(-0.25, 0.14); scafo.lineTo(-0.23, 0.04); scafo.lineTo(0.17, 0.04); scafo.lineTo(0.32, 0.16); scafo.lineTo(-0.25, 0.14);
+    { const g = new THREE.Group(); g.position.set(0.72, y, -1.3); g.rotation.y = -0.15; g.scale.setScalar(1.25); scene.add(g); live.push((t) => { g.rotation.z = fx('barca', t, 0); g.position.y = y + 0.035 * Math.abs(fx('barca', t, 0)) * 4; }); const o = { parent: g }; box(0.5, 0.03, 0.14, legno, 0, 0, 0, o); const w = col('#fbf6e8'), scafo = new THREE.Shape(); scafo.moveTo(-0.25, 0.14); scafo.lineTo(-0.23, 0.04); scafo.lineTo(0.17, 0.04); scafo.lineTo(0.32, 0.16); scafo.lineTo(-0.25, 0.14);
       put(new THREE.ExtrudeGeometry(scafo, { depth: 0.12, bevelEnabled: false }), col('#2f6bb8'), 0, 0, -0.06, o); box(0.5, 0.015, 0.13, w, 0.0, 0.14, 0, o);
       box(0.28, 0.06, 0.1, w, -0.05, 0.155, 0, o); box(0.24, 0.025, 0.104, col('#1c2c48'), -0.04, 0.175, 0, o); box(0.17, 0.05, 0.08, w, -0.08, 0.215, 0, o); box(0.14, 0.02, 0.084, col('#1c2c48'), -0.07, 0.235, 0, o);
       box(0.012, 0.13, 0.012, w, -0.12, 0.26, 0, o); box(0.05, 0.035, 0.006, col('#d23424'), -0.15, 0.35, 0, o); }
@@ -223,13 +225,18 @@ export async function create(spec, { W, H }) {
     box(1.0, 1.9, 0.4, legnoS, -2.5, 0, -1.9, { ry: Math.PI / 2 }); for (let k = 0; k < 4; k++) { box(0.02, 0.03, 0.9, legno, -2.28, 0.35 + k * 0.42, -1.9); for (let i = 0; i < 7; i++) box(0.05, 0.28, 0.09, col(['#7a1c28', '#2f6b3e', '#c8a040', '#34507c'][(i + k) % 4]), -2.27, 0.4 + k * 0.42, -2.25 + i * 0.12); }
     for (let i = 0; i < 3; i++) { const x = 1.5 + 0.0 * i, z = -3.9 + i * 0.4; box(0.12, 0.08, 0.12, col('#4a2414'), 2.75, 1.05, z); cyl(0.07, 0.03, 0.16, col('#e8b83c'), 2.75, 1.13, z); ball(0.05, col('#f8d860'), 2.75, 1.32, z); }
     box(0.4, 1.05, 1.5, legnoS, 2.8, 0, -3.5);
+    // parete dietro la camera (si vede nei controcampi su Alex): porta, libreria, quadri di mare, pianta
+    { const zz = Z1 - 0.1; box(0.95, 2.2, 0.08, legnoS, -1.35, 0, zz); for (const y of [0.25, 1.2]) box(0.62, 0.75, 0.03, col('#5a2c18'), -1.35, y, zz - 0.05); ball(0.045, col('#e8b83c'), -1.0, 1.05, zz - 0.1); for (const s of [-1, 1]) box(0.09, 2.25, 0.16, col('#4a2414'), -1.35 + s * 0.52, 0, zz); box(1.13, 0.1, 0.16, col('#4a2414'), -1.35, 2.2, zz);
+      box(1.5, 2.1, 0.35, legnoS, 1.7, 0, zz - 0.1); for (let k = 0; k < 4; k++) { box(1.4, 0.03, 0.04, legno, 1.7, 0.4 + k * 0.45, zz - 0.29); for (let i = 0; i < 12; i++) box(0.085, 0.26 + 0.07 * hash(i, k, 2), 0.05, col(['#7a1c28', '#2f6b3e', '#c8a040', '#34507c', '#d8c8a0'][Math.floor(hash(i, k, 6) * 5)]), 1.1 + i * 0.108, 0.43 + k * 0.45, zz - 0.3); }
+      for (const [x, y, w, h] of [[0.1, 1.5, 0.9, 0.6]]) { box(w + 0.12, h + 0.12, 0.05, col('#c8902c'), x, y - 0.06, zz); box(w, h, 0.02, col('#7cc0e0'), x, y, zz - 0.04); box(w, h * 0.45, 0.02, col('#2f6bb8'), x, y, zz - 0.05); box(0.3, 0.05, 0.02, col('#fbf6e8'), x, y + 0.24, zz - 0.065); box(0.02, 0.2, 0.02, col('#fbf6e8'), x, y + 0.28, zz - 0.065); }
+      cyl(0.17, 0.12, 0.3, col('#c0603a'), -0.35, 0, zz - 0.3); for (let i = 0; i < 9; i++) { const b = ball(0.16, col(['#3f7a34', '#5c9c40', '#2f6430'][i % 3]), -0.35 + 0.17 * Math.cos(i * 2.4), 0.5 + i * 0.07, zz - 0.3 + 0.12 * Math.sin(i * 2.4)); b.scale.y = 0.7; } }
     box(3.2, 0.012, 2.2, col('#9a2c20'), 0, 0, 0.1, { cast: false }); box(2.9, 0.014, 1.9, col('#c8502c'), 0, 0, 0.1, { cast: false }); box(2.5, 0.016, 1.5, col('#7a2018'), 0, 0, 0.1, { cast: false });
   }
   // neon al soffitto
   for (const z of [-2.6, 0.4]) for (const x of [-1.3, 1.3]) {
     box(0.22, 0.05, 1.3, col('#e8e4d4'), x, RH - 0.06, z, { cast: false }); const nm = glowM('#fffbe8'), nk = hash(Math.round(x * 10), Math.round(z * 10), 3); box(0.1, 0.03, 1.2, nm, x, RH - 0.1, z, { cast: false });
     live.push((t) => { const v = fx('neon', t, 1); nm.color.set('#fffbe8').multiplyScalar(v > 0.999 ? 1 : 0.3 + 0.7 * (v > nk * 0.8 ? v : 0)); });
-    const L = new THREE.PointLight(0xfff0c8, 0, 7, 1.6); L.position.set(x, RH - 0.3, z); L.userData = { practical: 'lamp', base: 5 }; scene.add(L);
+    const L = new THREE.PointLight(0xfff0c8, 0, 7, 1.6); L.position.set(x, RH - 0.3, z); L.userData = { practical: 'lamp', base: 5 }; scene.add(L); live.push((t) => { L.userData.base = 5 * fx('neon', t, 1); });
   }
 
   // raggi di sole dalla finestra e pulviscolo (solo di giorno: spec.raggi 0..1)

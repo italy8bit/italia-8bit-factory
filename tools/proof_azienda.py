@@ -6,6 +6,7 @@
     python3 -m tools.proof_azienda audio 1 | monta 1
 
 Parte 1 (0 - 16,4 s): il reato, "Ma il turno è finito", la puntualità, il titolare arriva quando può.
+Le parti 2, 3, 4 stanno ognuna nel suo file (`tools/azienda/parte2.py`...): si corregge e si rifà una parte sola.
 Le inquadrature stanno in INQ (tempi assoluti del video da 90 s); scena(idd, t) dice chi c'è, dove e cosa fa.
 """
 from __future__ import annotations
@@ -38,7 +39,7 @@ OUT, TMP = "output/azienda", "output/azienda/_proof"
 C, STANCO = SB.C, SB.STANCO
 VOCI = json.load(open(SB.SCAL))["righe"]
 V = {r["id"]: r for r in VOCI}
-PARTI = {1: (0.0, 16.4)}
+PARTI = {1: (0.0, 16.4), 2: (16.4, 41.0), 3: (41.0, 57.3), 4: (57.3, 72.7)}
 # (id, inizio, fine): tagli sui battiti dove si può (120 BPM)
 INQ = [("1a", 0.0, 2.0), ("1a2", 2.0, 3.2), ("1a3", 3.2, 5.0), ("1b", 5.0, 7.14), ("1c", 7.14, 9.0),
        ("2a", 9.0, 11.25), ("2a2", 11.25, 12.95), ("2a3", 12.95, 14.0), ("2b", 14.0, 16.4)]
@@ -73,8 +74,22 @@ def braccio(a, b, u):
                  roll=a.roll + (b.roll - a.roll) * u, front=(a if u < 0.5 else b).front)
 
 
+def parte(n):
+    import importlib
+    return importlib.import_module(f"tools.azienda.parte{n}")
+
+
+def modulo(idd):
+    """Il file della parte che contiene l'inquadratura (None = parte 1, qui dentro)."""
+    return None if idd in MONDO else next(parte(n) for n in PARTI if n > 1 and idd in parte(n).MONDO)
+
+
+def tutte():
+    return INQ + [s for n in PARTI if n > 1 for s in parte(n).INQ]
+
+
 def inq(t):
-    return next((s for s in INQ if s[1] - 1e-6 <= t < s[2] - 1e-6), INQ[-1])
+    return next((s for s in tutte() if s[1] - 1e-6 <= t < s[2] - 1e-6), tutte()[-1])
 
 
 # ---------------------------------------------------------------- camere (per fotogramma)
@@ -85,8 +100,10 @@ FACCIA = C((1.6, 1.62, 2.15), (1.88, 1.5, -1.1), 25)
 
 
 def camera(idd, t):
-    a, b = next((x[1], x[2]) for x in INQ if x[0] == idd)
+    a, b = next((x[1], x[2]) for x in tutte() if x[0] == idd)
     q = (t - a) / (b - a)
+    if modulo(idd):
+        return modulo(idd).camera(idd, t, q)
     if idd == "1a":                                           # primo fotogramma = TOTALE (loop), poi si avvicina piano
         return cam_mix(SB.TOTALE, C((0.05, 1.74, 4.05), (0.14, 1.46, -2.0), 22), ease(q))
     if idd == "1a2":
@@ -143,6 +160,28 @@ def auto(t):
     return [-2.1 - 0.84 * d, -10.5 + 0.54 * d, -1.0, becc]
 
 
+def spec_parte(idd):
+    """Mondo 3D di un'inquadratura delle parti 2-5."""
+    mo = modulo(idd)
+    m = mo.MONDO[idd]
+    a, b = next((x[1], x[2]) for x in mo.INQ if x[0] == idd)
+    T = [min(max(i / FPS, a), b) for i in range(int(b * FPS) + 3)]
+    fr = {k: [f(t) for t in T] for k, f in mo.valori(idd).items()}
+    cam, o = camera(idd, a), int(m.get("ora", 1020))
+    w3 = {"place": m.get("luogo", "ufficio"), "loop_period": P, "ritratto": NA.ritratto(), "cam": cam, "shots": [cam], "raggi": {"notte": 0, "alba": 0.8}.get(m.get("sky"), 1.0),
+          "raggiCol": "#ffb878" if m.get("sky") in ("alba", "tramonto") else "#ffe8a8", "ora": [o // 60, o % 60], "fr": fr, "camFrames": [camera(idd, t) for t in T], **m.get("extra", {})}
+    if m.get("auto"):
+        w3["auto"] = m["auto"]
+    spec = {"name": "azienda", "style": "v3", "lang": "it", "bpm": 120, "hud": False, "audio": False, "sky": m.get("sky", "giorno"), "world3d": w3,
+            "scenes": [{"name": "s", "duration": 90.0, "subtitle": [], "events": []}]}
+    ws = world_spec(spec)
+    v = [mo.luce(idd, t) for t in T]
+    if min(v) < 1:
+        L, i0 = ws["light"], int(a * FPS)
+        ws["light"] = {"timeline": [[i / FPS, {k: x * v[i] if k in ("hemi_i", "fill", "sun_i") else x for k, x in L.items()}] for i in range(i0, len(T))]}
+    return spec, ws, sky_backdrop(spec)
+
+
 def spec_di(idd):
     m = MONDO[idd]
     n = int(PARTI[1][1] * FPS) + 2
@@ -160,6 +199,8 @@ def spec_di(idd):
 
 
 def mondo(idd):
+    if modulo(idd):
+        return spec_parte(idd)
     spec = spec_di(idd)
     ws = world_spec(spec)
     if idd == "1a3":                                          # sotto la sirena la stanza si scurisce: il rosso si vede
@@ -206,6 +247,8 @@ def batte(t, fase=0.0):                                       # scrive al comput
 
 def scena(idd, t):
     """-> (alex, npc): alex = dict(p, vista, expr, cose, br, op, posa); npc = [(nome, p, severo, talk, lid)]"""
+    if modulo(idd):
+        return modulo(idd).scena(idd, t)
     A, N, cart = None, [], {"cartellino"}
     coll, figl = (-1.75, 0.06, -2.95), (1.55, 0.0, -3.05)
     if idd == "1a":
@@ -247,9 +290,10 @@ def scena(idd, t):
 
 
 def personaggi(fr, depth, idd, t, cam):
-    luce, i = MONDO[idd].get("luce", "giorno"), int(round(t * FPS))
+    mo = modulo(idd)
+    luce, i = (mo or sys.modules[__name__]).MONDO[idd].get("luce", "giorno"), int(round(t * FPS))
     A, N = scena(idd, t)
-    v, sir = neon(t), sirena(t)
+    v, sir = (mo.luce(idd, t) if mo else neon(t)), sirena(t)
     chi = [(n[1][2], "npc", n) for n in N] + ([(A["p"][2], "alex", A)] if A else [])
     for _, tipo, d in sorted(chi, key=lambda c: c[0]):
         p = d[1] if tipo == "npc" else d["p"]
@@ -259,7 +303,7 @@ def personaggi(fr, depth, idd, t, cam):
             k = NPC_M * pxm
             F = NB.Fig(W, H)
             F.rgb[:] = fr
-            NA.draw(F, d[0], int(round(sx)), int(round(sy)), k, "davanti", NA.palpebra(i, d[0]), d[3], round(NA.fluttua(i, d[0]) * k / 2.0) / k, d[2])
+            NA.draw(F, d[0], int(round(sx)), int(round(sy)), k, "davanti", (d[4] if len(d) > 4 else {}).get("lid", NA.palpebra(i, d[0])), d[3], round(NA.fluttua(i, d[0]) * k / 2.0) / k, d[2])
             o, m = F.rgb.copy(), np.any(F.rgb != fr, axis=-1)
         else:
             k = ALTEZZA_M * pxm / PX_K1
@@ -333,6 +377,31 @@ def zampa_card(fr, cam, c, t):
     return LU.grade(F.rgb, F.alpha, "alba_mare")
 
 
+def stella(fr, x, y, r):
+    """Luccichio a quattro punte."""
+    if r < 1:
+        return
+    yy, xx = np.mgrid[0:H, 0:W]
+    d = np.sqrt(np.abs(xx - x)) + np.sqrt(np.abs(yy - y))
+    fr[d < math.sqrt(r) + 0.35] = (255, 224, 104)
+    fr[d < math.sqrt(r)] = (255, 253, 240)
+
+
+def fogli_volanti(fr, x, y, u, n):
+    """Fogli che volano via (lo starnuto): partono da (x, y), salgono, girano e cadono."""
+    if u < 0:
+        return
+    rg = np.random.default_rng(12)
+    yy, xx = np.mgrid[0:H, 0:W]
+    for _ in range(n):
+        vx, vy, g, w = rg.choice((-1, 1)) * rg.uniform(110, 330), rg.uniform(-480, -230), rg.uniform(0, 6.28), rg.uniform(4, 9)
+        cx, cy = x + vx * u + 10 * math.sin(3 * u + g), y + vy * u + 230 * u * u
+        a, h = g + w * u * 0.5, 11 * abs(math.cos(g + w * u)) + 1.5
+        dx, dy = (xx - cx) * math.cos(a) + (yy - cy) * math.sin(a), -(xx - cx) * math.sin(a) + (yy - cy) * math.cos(a)
+        fr[(np.abs(dx) < 10) & (np.abs(dy) < h + 1.5)] = (120, 96, 72)
+        fr[(np.abs(dx) < 8.5) & (np.abs(dy) < h)] = (255, 250, 236)
+
+
 def titolo(fr, t, a, b, testo, stile, sc, y):
     """Entra dall'alto col rimbalzo in 5 fotogrammi, esce salendo."""
     if not a <= t < b:
@@ -351,6 +420,14 @@ def disegna(i, fin, depth):
     t = i / FPS
     idd, a, _ = inq(t)
     cam = camera(idd, t)
+    mo = modulo(idd)
+    if mo:
+        fr = personaggi(fin.copy(), depth, idd, getattr(mo, "tempo", lambda _, x: x)(idd, t), cam)
+        mo.sopra(fr, idd, t, cam, i)
+        for a, b, *x in mo.TITOLI:
+            titolo(fr, t, a, b, *x)
+        grafica(fr, next((x for a, b, x in mo.SUB if a <= t < b), ""), None)
+        return fr
     fr = personaggi(fin.copy(), depth, idd, t, cam)
     if idd == "1a2" and t >= 2.55:
         x, y, pxm = proietta(cam, (-1.75, 1.92, -2.95))
@@ -416,7 +493,7 @@ def rendi(p, q, passo=1):
     from engine.stabilize import Deflicker
     from engine.web3d import frames
     os.makedirs(TMP, exist_ok=True)
-    for idd, a, b in INQ:
+    for idd, a, b in tutte():
         run = [i for i in range(p, q, passo) if a - 1e-6 <= i / FPS < b - 1e-6]
         if not run:
             continue
@@ -469,6 +546,24 @@ def motore(d):
     return S.lowpass(x, 420) * np.minimum(1, np.arange(n) / S.SR * 3) * np.linspace(1, 0.15, n)
 
 
+def tonfo(seme, taglio=500, d=0.2):
+    from engine.audio import synth as S
+    return S.lowpass(S.noise(d, seme), taglio) * np.exp(-np.arange(int(d * S.SR)) / S.SR * 14)
+
+
+def starnuto():
+    from engine.audio import synth as S
+    n = int(0.35 * S.SR)
+    x = S.noise(0.35, 5)[:n] - 0.6 * S.lowpass(S.noise(0.35, 5)[:n], 700)
+    return x * np.minimum(1, np.arange(n) / S.SR * 60) * np.exp(-np.arange(n) / S.SR * 13)
+
+
+def onda(d):
+    from engine.audio import synth as S
+    n = int(d * S.SR)
+    return S.lowpass(S.noise(d, 6)[:n], 1500) * np.sin(np.pi * np.arange(n) / n) ** 2
+
+
 def effetti(S):
     """(istante, suono, guadagno) della parte 1."""
     n = lambda d, s, c: S.lowpass(S.noise(d, s), c) * np.exp(-np.arange(int(d * S.SR)) / S.SR * 14)
@@ -483,13 +578,13 @@ KICK_DB = -6
 PLAN = [(0, 0), (0.5, 2), (2.5, 1), (5.0, 1), (7.5, 3), (9.0, 1), (11.0, 2), (14.0, 3)]
 
 
-def audio(parte):
+def audio(parte_n):
     """VOCE > MUSICA > EFFETTI (Bibbia 5.5), costruito sul tempo assoluto del video e poi tagliato sulla parte."""
     import soundfile as sf
     from engine.audio import song_azienda as SONG
     from engine.audio import synth as S
     from tools.proof_la_freccia import passa_alto
-    a, b = PARTI[parte]
+    a, b = PARTI[parte_n]
     sr, n = S.SR, int(b * S.SR)
     voce = np.zeros(n)
     for r in VOCI:
@@ -507,9 +602,9 @@ def audio(parte):
         par[int(x * sr):int(y * sr)] = True
     rms = lambda x: float(np.sqrt(np.mean(x ** 2)) + 1e-12)
     rv = rms(voce[par])
-    mus = SONG.musica(b, PLAN)[:n]
+    mus = SONG.musica(b, PLAN + [x for k in range(2, parte_n + 1) for x in parte(k).PLAN])[:n]
     fx = np.zeros((n + sr * 3, 2))
-    for t, s, g in effetti(S):
+    for t, s, g in effetti(S) + [x for k in range(2, parte_n + 1) for x in parte(k).effetti(S, sys.modules[__name__])]:
         S.add(fx, s / max(1e-9, np.abs(s).max()), t, g)
     fx = np.stack([passa_alto(c, 180, sr, 4) for c in fx[:n].T], 1)
     att = np.abs(fx).max(1) > 1e-3
@@ -523,19 +618,19 @@ def audio(parte):
     m = m + kick[:n] * rms(m) * 10 ** (KICK_DB / 20) / rms(kick[:n])
     m = m[int(a * sr):]
     os.makedirs(TMP, exist_ok=True)
-    S.write_wav(f"{TMP}/raw{parte}.wav", m / np.abs(m).max() * 0.9)
-    dst = f"{TMP}/audio{parte}.wav"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{TMP}/raw{parte}.wav", "-af", f"afade=t=in:d=0.02,afade=t=out:st={b - a - 0.02}:d=0.02,"
+    S.write_wav(f"{TMP}/raw{parte_n}.wav", m / np.abs(m).max() * 0.9)
+    dst = f"{TMP}/audio{parte_n}.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{TMP}/raw{parte_n}.wav", "-af", f"afade=t=in:d=0.02,afade=t=out:st={b - a - 0.02}:d=0.02,"
                     "alimiter=limit=0.5:attack=1:release=50,loudnorm=I=-14:TP=-2.5:LRA=11", "-ar", "48000", "-ac", "2", dst], check=True)
     return dst
 
 
-def monta(parte):
+def monta(parte_n):
     from engine.contact import contact_sheet
     from engine.video import VideoWriter
-    a, b = PARTI[parte]
-    dst = f"{OUT}/05_prova_parte{parte}.mp4"
-    wr = VideoWriter(dst, FPS, audio(parte), b - a, size=(W, H), scale=3)
+    a, b = PARTI[parte_n]
+    dst = f"{OUT}/05_prova_parte{parte_n}.mp4"
+    wr = VideoWriter(dst, FPS, audio(parte_n), b - a, size=(W, H), scale=3)
     keys = []
     for i in range(round(a * FPS), round(b * FPS)):
         im = np.asarray(Image.open(f"{TMP}/{i:04d}.png").convert("RGB"))
@@ -543,7 +638,7 @@ def monta(parte):
         if i % 15 == 0:
             keys.append((i / FPS, im))
     wr.close()
-    contact_sheet(keys, f"{OUT}/05_prova_parte{parte}_foglio.png", cols=11, title=f"Azienda italiana, parte {parte}")
+    contact_sheet(keys, f"{OUT}/05_prova_parte{parte_n}_foglio.png", cols=11, title=f"Azienda italiana, parte {parte_n}")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", dst, "-vf", "scale=720:1280:flags=neighbor", "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy",
                     "-movflags", "+faststart", dst.replace(".mp4", "_ipad.mp4")], check=True)      # copia leggera da guardare
     subprocess.run([sys.executable, "-m", "engine.qa", dst, "--no-loop"])
