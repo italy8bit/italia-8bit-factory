@@ -678,7 +678,7 @@ def monta(parte_n, intero=False):
             keys.append((i / FPS, im))
     wr.close()
     contact_sheet(keys, dst.replace(".mp4", "_foglio.png"), cols=18 if intero else 11, title=f"Azienda italiana, parte {parte_n}")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", dst, "-vf", "scale=720:1280:flags=neighbor", "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", dst, "-vf", "scale=720:1280:flags=neighbor", "-c:v", "libx264", "-crf", "24" if intero else "23", *(["-maxrate", "3500k", "-bufsize", "7000k"] if intero else []), "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy",
                     "-movflags", "+faststart", dst.replace(".mp4", "_ipad.mp4")], check=True)      # copia leggera da guardare
     subprocess.run([sys.executable, "-m", "engine.qa", dst] + ([] if intero else ["--no-loop"]))
 
