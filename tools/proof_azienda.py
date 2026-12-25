@@ -4,6 +4,7 @@
     python3 -m tools.proof_azienda prova 0.5 3.4    # solo alcuni istanti -> output/azienda/_prova.png
     python3 -m tools.proof_azienda tutto 1          # parte 1: 4 processi, audio, montaggio, foglio, QA
     python3 -m tools.proof_azienda audio 1 | monta 1
+    python3 -m tools.proof_azienda unisci           # le 5 parti in un video solo -> output/azienda/06_prova_intera.mp4 (QA col loop)
 
 Parte 1 (0 - 16,4 s): il reato, "Ma il turno è finito", la puntualità, il titolare arriva quando può.
 Le parti 2, 3, 4 stanno ognuna nel suo file (`tools/azienda/parte2.py`...): si corregge e si rifà una parte sola.
@@ -24,6 +25,7 @@ from characters import alex_anim as AA
 from characters import alex_ufficio as AU
 from characters import lupo_luce as LU
 from characters import lupo_mani as M
+from characters import npc as PAESE
 from characters import npc_azienda as NA
 from characters import npc_base as NB
 from characters.base import lupo_base_v2 as B
@@ -39,7 +41,7 @@ OUT, TMP = "output/azienda", "output/azienda/_proof"
 C, STANCO = SB.C, SB.STANCO
 VOCI = json.load(open(SB.SCAL))["righe"]
 V = {r["id"]: r for r in VOCI}
-PARTI = {1: (0.0, 16.4), 2: (16.4, 41.0), 3: (41.0, 57.3), 4: (57.3, 72.7)}
+PARTI = {1: (0.0, 16.4), 2: (16.4, 41.0), 3: (41.0, 57.3), 4: (57.3, 72.7), 5: (72.7, 90.0)}
 # (id, inizio, fine): tagli sui battiti dove si può (120 BPM)
 INQ = [("1a", 0.0, 2.0), ("1a2", 2.0, 3.2), ("1a3", 3.2, 5.0), ("1b", 5.0, 7.14), ("1c", 7.14, 9.0),
        ("2a", 9.0, 11.25), ("2a2", 11.25, 12.95), ("2a3", 12.95, 14.0), ("2b", 14.0, 16.4)]
@@ -175,6 +177,8 @@ def spec_parte(idd):
     spec = {"name": "azienda", "style": "v3", "lang": "it", "bpm": 120, "hud": False, "audio": False, "sky": m.get("sky", "giorno"), "world3d": w3,
             "scenes": [{"name": "s", "duration": 90.0, "subtitle": [], "events": []}]}
     ws = world_spec(spec)
+    if m.get("sole"):                                         # sole dalla parte della camera: facciate in luce, non in ombra
+        ws["light"] = dict(ws["light"], **m["sole"])
     v = [mo.luce(idd, t) for t in T]
     if min(v) < 1:
         L, i0 = ws["light"], int(a * FPS)
@@ -289,9 +293,14 @@ def scena(idd, t):
     return A, N
 
 
+def giro(idd, t):
+    mo = modulo(idd)
+    return mo.giro(idd, t) if hasattr(mo, "giro") else t
+
+
 def personaggi(fr, depth, idd, t, cam):
     mo = modulo(idd)
-    luce, i = (mo or sys.modules[__name__]).MONDO[idd].get("luce", "giorno"), int(round(t * FPS))
+    luce, i = (mo or sys.modules[__name__]).MONDO[idd].get("luce", "giorno"), int(round(giro(idd, t) * FPS))
     A, N = scena(idd, t)
     v, sir = (mo.luce(idd, t) if mo else neon(t)), sirena(t)
     chi = [(n[1][2], "npc", n) for n in N] + ([(A["p"][2], "alex", A)] if A else [])
@@ -303,7 +312,11 @@ def personaggi(fr, depth, idd, t, cam):
             k = NPC_M * pxm
             F = NB.Fig(W, H)
             F.rgb[:] = fr
-            NA.draw(F, d[0], int(round(sx)), int(round(sy)), k, "davanti", (d[4] if len(d) > 4 else {}).get("lid", NA.palpebra(i, d[0])), d[3], round(NA.fluttua(i, d[0]) * k / 2.0) / k, d[2])
+            a = (int(round(sx)), int(round(sy)), k, "davanti", (d[4] if len(d) > 4 else {}).get("lid", NA.palpebra(i, d[0])), d[3], round(NA.fluttua(i, d[0]) * k / 2.0) / k)
+            if d[0] in NA.NPC:
+                NA.draw(F, d[0], *a, d[2])
+            else:                                             # gli abitanti del paese (Bibbia: NPC approvati)
+                PAESE.draw(F, d[0], *a)
             o, m = F.rgb.copy(), np.any(F.rgb != fr, axis=-1)
         else:
             k = ALTEZZA_M * pxm / PX_K1
@@ -499,7 +512,7 @@ def rendi(p, q, passo=1):
             continue
         spec, ws, bd = mondo(idd)
         spec["_palette_v3"] = _pal()
-        tt = [(i / FPS, i / FPS % P) for i in run]
+        tt = [(i / FPS, giro(idd, i / FPS) % P) for i in run]
         dep = [profondita(r) for r in frames(dict(ws, depthPass=True), tt)]
         stab, k = Deflicker(), 0
 
@@ -578,13 +591,13 @@ KICK_DB = -6                                                 # le parti possono 
 PLAN = [(0, 0), (0.5, 2), (2.5, 1), (5.0, 1), (7.5, 3), (9.0, 1), (11.0, 2), (14.0, 3)]
 
 
-def audio(parte_n):
+def audio(parte_n, intero=False):
     """VOCE > MUSICA > EFFETTI (Bibbia 5.5), costruito sul tempo assoluto del video e poi tagliato sulla parte."""
     import soundfile as sf
     from engine.audio import song_azienda as SONG
     from engine.audio import synth as S
     from tools.proof_la_freccia import passa_alto
-    a, b = PARTI[parte_n]
+    a, b = (0.0 if intero else PARTI[parte_n][0]), PARTI[parte_n][1]
     sr, n = S.SR, int(b * S.SR)
     voce = np.zeros(n)
     for r in VOCI:
@@ -615,22 +628,26 @@ def audio(parte_n):
     kick = np.zeros((n + sr, 2))
     for q in range(int(b / 0.5) + 1):
         S.add(kick, kk, q * 0.5, 1.0)
-    m = m + kick[:n] * rms(m) * 10 ** (getattr(parte(parte_n), 'KICK_DB', KICK_DB) / 20 if parte_n > 1 else KICK_DB / 20) / rms(kick[:n])
+    pausa = getattr(parte(parte_n), "KICK_PAUSA", None) if parte_n > 1 else None
+    rk = rms(kick[:n])
+    if pausa:                                                 # la battuta che ferma la musica: resta solo l'orologio
+        kick *= S.duck_env(len(kick) / sr, [pausa], 0.12, 0.03)[:len(kick), None]
+    m = m + kick[:n] * rms(m) * 10 ** (getattr(parte(parte_n), 'KICK_DB', KICK_DB) / 20 if parte_n > 1 else KICK_DB / 20) / rk
     m = m[int(a * sr):]
     os.makedirs(TMP, exist_ok=True)
-    S.write_wav(f"{TMP}/raw{parte_n}.wav", m / np.abs(m).max() * 0.9)
-    dst = f"{TMP}/audio{parte_n}.wav"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{TMP}/raw{parte_n}.wav", "-af", f"afade=t=in:d=0.02,afade=t=out:st={b - a - 0.02}:d=0.02,"
+    S.write_wav(f"{TMP}/raw{'_intero' if intero else parte_n}.wav", m / np.abs(m).max() * 0.9)
+    dst = f"{TMP}/audio{'_intero' if intero else parte_n}.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{TMP}/raw{'_intero' if intero else parte_n}.wav", "-af", f"afade=t=in:d=0.02,afade=t=out:st={b - a - 0.02}:d=0.02,"
                     "alimiter=limit=0.5:attack=1:release=50,loudnorm=I=-14:TP=-2.5:LRA=11", "-ar", "48000", "-ac", "2", dst], check=True)
     return dst
 
 
-def monta(parte_n):
+def monta(parte_n, intero=False):
     from engine.contact import contact_sheet
     from engine.video import VideoWriter
-    a, b = PARTI[parte_n]
-    dst = f"{OUT}/05_prova_parte{parte_n}.mp4"
-    wr = VideoWriter(dst, FPS, audio(parte_n), b - a, size=(W, H), scale=3)
+    a, b = (0.0 if intero else PARTI[parte_n][0]), PARTI[parte_n][1]
+    dst = f"{OUT}/06_prova_intera.mp4" if intero else f"{OUT}/05_prova_parte{parte_n}.mp4"
+    wr = VideoWriter(dst, FPS, audio(parte_n, intero), b - a, size=(W, H), scale=3)
     keys = []
     for i in range(round(a * FPS), round(b * FPS)):
         im = np.asarray(Image.open(f"{TMP}/{i:04d}.png").convert("RGB"))
@@ -638,10 +655,10 @@ def monta(parte_n):
         if i % 15 == 0:
             keys.append((i / FPS, im))
     wr.close()
-    contact_sheet(keys, f"{OUT}/05_prova_parte{parte_n}_foglio.png", cols=11, title=f"Azienda italiana, parte {parte_n}")
+    contact_sheet(keys, dst.replace(".mp4", "_foglio.png"), cols=18 if intero else 11, title=f"Azienda italiana, parte {parte_n}")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", dst, "-vf", "scale=720:1280:flags=neighbor", "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy",
                     "-movflags", "+faststart", dst.replace(".mp4", "_ipad.mp4")], check=True)      # copia leggera da guardare
-    subprocess.run([sys.executable, "-m", "engine.qa", dst, "--no-loop"])
+    subprocess.run([sys.executable, "-m", "engine.qa", dst] + ([] if intero else ["--no-loop"]))
 
 
 def main(a):
@@ -656,6 +673,8 @@ def main(a):
         print(audio(int(a[1])))
     elif cmd == "monta":
         monta(int(a[1]))
+    elif cmd == "unisci":                                     # le 5 parti in un video solo di 90 s, audio mixato da capo
+        monta(5, intero=True)
     elif cmd == "tutto":
         x, y = (round(v * FPS) for v in PARTI[int(a[1])])
         c = [round(x + (y - x) * j / 4) for j in range(5)]
