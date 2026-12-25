@@ -300,3 +300,4 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 23/12, "Ok, genera versione finale"): proof intero di Bernini, 70 s, `output/artisti/14_bernini_proof_ipad.mp4` (scene in `serie/artisti/scene_bernini_a/b/c.py`).
 - APPROVATO (Giulio, 23/12, "Ok approvati"): **video finito e archiviato**, Bernini, con copertina e testi, in `archive/italian_artists_04_bernini/`.
 - PROVA (Giulio, 25/12: "Molto interessante. Salvalo nel main come una cosa a parte"): stile "Neon Tricolore", separato dalla V3, che non cambia. Scheda, fogli e codice in `neon_tricolore/`.
+- IN REVISIONE (25/12): clip di prova Neon Tricolore, moka che gira con lampada in movimento, 5 s muta (`neon_tricolore/clip_moka.py`).

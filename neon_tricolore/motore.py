@@ -100,7 +100,10 @@ def componi(G, passo=5, glow=13, luna=None):
             e = (id0 > 0) & (j > 0) & (j != id1) & (zz < z1 - .02) & (sposta(id0, dy, dx) == id0)
             for k in (1, 2, 3): dietro[e & (j % 100 // 10 == k)] = BORDO[k] * .8
     # 2) davanti: colore proprio + dietro filtrato dalla tinta (vetro colorato)
-    out = quantizza(fondo, np.vstack([BLU, TINTE_PAV]))
+    out = quantizza(fondo, BLU)
+    rap = pav[..., 0] / np.maximum(pav[..., 1], 1e-6)   # toni verdi e rossi solo dove la luce sul pavimento e' colorata
+    tinto = ((rap > 1.1) | (rap < .5)) & (pav.max(-1) > 1e-4) & (passo >= 4)
+    if tinto.any(): out[tinto] = quantizza(fondo, np.vstack([BLU, TINTE_PAV]))[tinto]
     for k in (1, 2, 3):
         m = f0 == k; a = np.where(em0, .97, ALFA[k] if passo >= 2 else 1.)[..., None]
         lum = dietro @ np.array([.3, .5, .2]); filt = (lum[..., None] * .55 + dietro * .45) * TINTA[k] * 1.1 if k != 2 else lum[..., None] * TINTA[2] * 1.2

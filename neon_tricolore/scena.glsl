@@ -8,6 +8,7 @@ layout(location=1) out vec4 o1;   // rgb dietro (visto in trasparenza), id
 layout(location=2) out vec4 o2;   // rgb pavimento, distanza davanti
 layout(location=3) out vec4 o3;   // distanza dietro, distanza pavimento
 uniform vec2 uRes;
+uniform float uT;   // tempo 0..1 (clip)
 float best, bid, skipId=-1., gS=1., gO=0.; bool noEm=false,onG=false;
 void add(float d,float id){ id+=gO*100.; if(abs(id-skipId)<.5) return; if(noEm&&mod(id,10.)>7.5) return; d*=gS; if(d<best){best=d;bid=id;} }
 // se il raggio e' lontano dall'oggetto basta la distanza dalla sfera che lo contiene

@@ -22,3 +22,9 @@ stanno in piedi anche senza Alex che racconta.
 
 ## Da decidere
 Movimento, voce e musica, formato dei video, eventuale presenza di Alex, tono diverso per caffè e vino.
+
+## Clip di prova: moka (25/12/2026, IN REVISIONE)
+`python3 -m neon_tricolore.clip_moka` -> `clip/moka_prova.mp4` (non nei commit) e `clip/moka_prova_contatto.png`.
+5 s, 1080x1920, 30 fps, muta, in loop: la moka fa un giro, una lampada le orbita attorno e sposta luce e ombre.
+Sfarfallio (pixel che fanno A->B->A): 839 per fotogramma su 230.400 senza stabilizzatore, 9 con. Giunta del loop
+come un passo normale (1,72 contro 1,76). Disegno completo: circa 2 minuti.
