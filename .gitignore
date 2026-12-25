@@ -40,3 +40,6 @@ output/artisti/_prova.png
 output/artisti/*.mp4
 output/azienda/_*
 output/azienda/riquadri/
+output/azienda/05_*.mp4
+!output/azienda/05_*_ipad.mp4
+output/azienda/05_*_qa.*

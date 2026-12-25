@@ -220,11 +220,11 @@ def scena(idd, t):
     elif idd == "1a3":                                                                 # si alza e saluta: parte l'allarme
         su = out((t - 3.25) / 0.3)
         w = 0.5 + 0.5 * math.sin(2 * math.pi * 2 * (t - 3.5))
-        A = dict(p=(0.02, -0.1 + 0.12 * su, -0.75), expr="sorriso vero" if t < 4.55 else "ma che fai", br=(braccio(R, braccio(CIAO_A, CIAO_B, w), (t - 3.4) / 0.2) if t < 4.7 else braccio(CIAO_B, R, (t - 4.7) / 0.25), R))
+        A = dict(p=(0.02, -0.1 + 0.12 * su, -0.75), expr="sorriso vero", br=(braccio(R, braccio(CIAO_A, CIAO_B, w), (t - 3.4) / 0.2) if t < 4.7 else braccio(CIAO_B, R, (t - 4.7) / 0.25), R))
         N = [("collega", (coll[0], coll[1] + 0.07, coll[2]), True, 0), ("figlio", (figl[0], figl[1] + 0.07, figl[2]), True, 0)]
     elif idd == "1b":                                                                  # il capo gli scivola alle spalle
         x = 2.5 - 1.5 * out((t - 5.02) / 0.32)
-        A = dict(p=(0.05 - 0.05 * ease((t - 5.3) / 0.2), 0.0, -0.75), expr="ma che fai" if t < 5.3 else "spaventato" if t < 5.75 else "preoccupato", br=None)
+        A = dict(p=(0.05 - 0.05 * ease((t - 5.3) / 0.2), 0.0, -0.75), expr="sorriso vero" if t < 5.3 else "spaventato" if t < 5.75 else "preoccupato", br=None)
         N = [("collega", (coll[0], coll[1] + 0.07, coll[2]), True, 0), ("capo", (x, 0, -1.7), True, talk("1b", t))]
     elif idd == "1c":
         u = min((t - 7.25) / 0.18, (8.75 - t) / 0.2)
@@ -479,6 +479,7 @@ def effetti(S):
     return fx + [(9.0 + 0.5 * k + 0.2, n(0.12, 20 + k, 350), 0.9) for k in range(4)]                    # passi
 
 
+KICK_DB = -6
 PLAN = [(0, 0), (0.5, 2), (2.5, 1), (5.0, 1), (7.5, 3), (9.0, 1), (11.0, 2), (14.0, 3)]
 
 
@@ -499,7 +500,7 @@ def audio(parte):
         j = int(r["inizio"] * sr)
         x = x[:n - j]
         voce[j:j + len(x)] += x
-    voce = passa_alto(voce, 120, sr, 4)
+    voce = passa_alto(voce, 200, sr, 8)
     spans = [(r["inizio"], r["fine"]) for r in VOCI if r["inizio"] < b]
     par = np.zeros(n, bool)
     for x, y in spans:
@@ -510,10 +511,16 @@ def audio(parte):
     fx = np.zeros((n + sr * 3, 2))
     for t, s, g in effetti(S):
         S.add(fx, s / max(1e-9, np.abs(s).max()), t, g)
-    fx = fx[:n]
+    fx = np.stack([passa_alto(c, 180, sr, 4) for c in fx[:n].T], 1)
     att = np.abs(fx).max(1) > 1e-3
     dm, df = (S.duck_env(b, spans, 10 ** (-x / 20), 0.12)[:n, None] for x in (8, 9))
     m = voce[:, None] + mus * (10 ** (-9 / 20) * rv / rms(mus)) * dm + fx * (10 ** (-10 / 20) * rv / rms(fx[att])) * df
+    tk = np.arange(int(0.35 * sr)) / sr                       # cassa morbida su ogni battito: tiene il polso a 120 BPM (come La freccia)
+    kk = np.sin(2 * np.pi * np.cumsum(50 * (1 + 1.5 * np.exp(-tk * 30))) / sr) * np.exp(-tk * 9)
+    kick = np.zeros((n + sr, 2))
+    for q in range(int(b / 0.5) + 1):
+        S.add(kick, kk, q * 0.5, 1.0)
+    m = m + kick[:n] * rms(m) * 10 ** (KICK_DB / 20) / rms(kick[:n])
     m = m[int(a * sr):]
     os.makedirs(TMP, exist_ok=True)
     S.write_wav(f"{TMP}/raw{parte}.wav", m / np.abs(m).max() * 0.9)
@@ -537,6 +544,8 @@ def monta(parte):
             keys.append((i / FPS, im))
     wr.close()
     contact_sheet(keys, f"{OUT}/05_prova_parte{parte}_foglio.png", cols=11, title=f"Azienda italiana, parte {parte}")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", dst, "-vf", "scale=720:1280:flags=neighbor", "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy",
+                    "-movflags", "+faststart", dst.replace(".mp4", "_ipad.mp4")], check=True)      # copia leggera da guardare
     subprocess.run([sys.executable, "-m", "engine.qa", dst, "--no-loop"])
 
 

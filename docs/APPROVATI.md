@@ -301,3 +301,5 @@ La data è quella dei fogli orari.
 - APPROVATO (Giulio, 23/12, "Ok approvati"): **video finito e archiviato**, Bernini, con copertina e testi, in `archive/italian_artists_04_bernini/`.
 - PROVA (Giulio, 25/12: "Molto interessante. Salvalo nel main come una cosa a parte"): stile "Neon Tricolore", separato dalla V3, che non cambia. Scheda, fogli e codice in `neon_tricolore/`.
 - IN REVISIONE (Andrei, 25/12): "Come funziona un'azienda italiana", copione, voci, personaggi, ufficio e storyboard (`docs/scripts/azienda_italiana.md`, `output/azienda/`).
+- APPROVATI (Andrei, 25/12, "il finale mi piace, voci bene, per la musica fai te"): "Come funziona un'azienda italiana", finale con l'azienda identica e voci. Musica a scelta di Claude Code. Prova animata in 5 parti da unire.
+- IN REVISIONE (25/12): azienda italiana, prova animata parte 1 (0 - 16,4 s), `output/azienda/05_prova_parte1_ipad.mp4`, codice `tools/proof_azienda.py`, musica `engine/audio/song_azienda.py`.

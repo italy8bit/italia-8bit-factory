@@ -4,11 +4,14 @@
 
 - **Decisioni di Andrei:** Alex è il dipendente; il finale è con le dimissioni.
 - **Bersaglio:** la mentalità del vecchio capo, non gli imprenditori in generale. Narratore serissimo, fuori campo.
-- **[PROPOSTA] finale:** Alex si dimette, si gode il sole, poi entra nell'azienda nuova: stesso ufficio, stesso capo con un'altra cravatta. Scattano le 17:00 e il video ricomincia (loop).
+- **Finale (approvato da Andrei, 25/12):** Alex si dimette, si gode il sole, poi entra nell'azienda nuova: stesso ufficio, stesso capo con un'altra cravatta. Scattano le 17:00 e il video ricomincia (loop).
 - **[PROPOSTA] cerchio parlante del capo:** bordo oro.
 - **[PROPOSTA] personaggi nuovi:** capo, figlio, collega, capo 2 (`characters/npc_azienda.py`). Ambiente nuovo: `world/places/ufficio.js`.
-- **[PROPOSTA] musica:** da scegliere dopo l'ok ai tempi. IMPACT MODE: non richiesto.
+- **Musica:** marcetta seria e goffa a 120 BPM (`engine/audio/song_azienda.py`), scelta lasciata a Claude Code. IMPACT MODE: non richiesto.
 - Le cifre degli stipendi (1.400, 1.500, 1.800 euro) sono satira, non dati statistici.
+
+## Le 5 parti (metodo di Andrei: una alla volta, poi si uniscono)
+1. reato e puntualità (0 - 16,4 s) | 2. malattia e carriera (- 41,0) | 3. famiglia e traduttore (- 57,3) | 4. ferie e collega (- 72,7) | 5. dimissioni e azienda nuova (- 90)
 
 ## Dopamine Loop
 - Hook: il "reato" di uscire in orario. Curiosità: le regole, una più assurda dell'altra. Payoff: "Mi dimetto". Open loop: l'azienda nuova è identica.
