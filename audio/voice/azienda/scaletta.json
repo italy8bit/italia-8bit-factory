@@ -1,0 +1,248 @@
+{
+ "durata": 90.0,
+ "righe": [
+  {
+   "id": "1a",
+   "scena": 1,
+   "chi": "N",
+   "testo": "In Italia esiste un reato che nessun codice riporta: uscire dal lavoro in orario.",
+   "da": 0.0,
+   "inizio": 0.38,
+   "fine": 4.82
+  },
+  {
+   "id": "1b",
+   "scena": 1,
+   "chi": "C",
+   "testo": "Dove vai? Sono ancora le cinque!",
+   "da": 4.82,
+   "inizio": 5.276,
+   "fine": 7.14
+  },
+  {
+   "id": "1c",
+   "scena": 1,
+   "chi": "A",
+   "testo": "Ma il turno è finito.",
+   "da": 7.14,
+   "inizio": 7.33,
+   "fine": 8.509
+  },
+  {
+   "id": "2a",
+   "scena": 2,
+   "chi": "N",
+   "testo": "Prima regola: la puntualità. Si arriva dieci minuti prima. Gratis.",
+   "da": 8.509,
+   "inizio": 9.725,
+   "fine": 13.591
+  },
+  {
+   "id": "2b",
+   "scena": 2,
+   "chi": "N",
+   "testo": "Il titolare, invece, arriva quando può.",
+   "da": 13.591,
+   "inizio": 14.123,
+   "fine": 16.411
+  },
+  {
+   "id": "3a",
+   "scena": 3,
+   "chi": "C",
+   "testo": "Trentanove di febbre? Ma mezza giornata riesci a venire?",
+   "da": 16.411,
+   "inizio": 17.171,
+   "fine": 20.291
+  },
+  {
+   "id": "3b",
+   "scena": 3,
+   "chi": "N",
+   "testo": "La salute è importante. Ma basta coprirsi bene. Il titolare ha avuto il raffreddore nell'ottantasette, e non ha mai smesso di lavorare.",
+   "da": 20.291,
+   "inizio": 20.557,
+   "fine": 28.11
+  },
+  {
+   "id": "3c",
+   "scena": 3,
+   "chi": "C",
+   "testo": "Questo è lo spirito giusto!",
+   "da": 28.11,
+   "inizio": 28.49,
+   "fine": 30.188
+  },
+  {
+   "id": "4a",
+   "scena": 4,
+   "chi": "N",
+   "testo": "La carriera richiede pazienza. Dopo cinque anni, cento euro in più. Dopo venti, forse, responsabile.",
+   "da": 30.188,
+   "inizio": 30.872,
+   "fine": 36.522
+  },
+  {
+   "id": "4b",
+   "scena": 4,
+   "chi": "C",
+   "testo": "Ragazzi, vi presento il nuovo responsabile!",
+   "da": 36.522,
+   "inizio": 36.978,
+   "fine": 39.246
+  },
+  {
+   "id": "4c",
+   "scena": 4,
+   "chi": "F",
+   "testo": "Piacere, sono arrivato lunedì.",
+   "da": 39.246,
+   "inizio": 39.55,
+   "fine": 41.039
+  },
+  {
+   "id": "5a",
+   "scena": 5,
+   "chi": "C",
+   "testo": "Ragazzi, qui siamo una famiglia!",
+   "da": 41.039,
+   "inizio": 41.799,
+   "fine": 43.496
+  },
+  {
+   "id": "5b",
+   "scena": 5,
+   "chi": "N",
+   "testo": "E in famiglia ci si aiuta. Soprattutto con gli straordinari non pagati.",
+   "da": 43.496,
+   "inizio": 43.724,
+   "fine": 47.559
+  },
+  {
+   "id": "6a",
+   "scena": 6,
+   "chi": "N",
+   "testo": "Per capire il capo, serve un traduttore.",
+   "da": 47.559,
+   "inizio": 48.319,
+   "fine": 50.522
+  },
+  {
+   "id": "6b",
+   "scena": 6,
+   "chi": "C",
+   "testo": "Ti devi fare le ossa.",
+   "da": 50.522,
+   "inizio": 50.788,
+   "fine": 52.163
+  },
+  {
+   "id": "6c",
+   "scena": 6,
+   "chi": "C",
+   "testo": "L'aumento? Vediamo più avanti.",
+   "da": 52.163,
+   "inizio": 52.81,
+   "fine": 54.502
+  },
+  {
+   "id": "6d",
+   "scena": 6,
+   "chi": "C",
+   "testo": "Siamo tutti sulla stessa barca.",
+   "da": 54.502,
+   "inizio": 55.148,
+   "fine": 57.276
+  },
+  {
+   "id": "7a",
+   "scena": 7,
+   "chi": "A",
+   "testo": "Vorrei una settimana di ferie ad agosto.",
+   "da": 57.276,
+   "inizio": 58.264,
+   "fine": 60.24
+  },
+  {
+   "id": "7b",
+   "scena": 7,
+   "chi": "C",
+   "testo": "Ad agosto? Proprio quando c'è da lavorare?",
+   "da": 60.24,
+   "inizio": 60.468,
+   "fine": 62.709
+  },
+  {
+   "id": "8a",
+   "scena": 8,
+   "chi": "N",
+   "testo": "E poi c'è il collega modello. Per lui, chi esce puntuale è un traditore della patria.",
+   "da": 62.709,
+   "inizio": 63.393,
+   "fine": 67.831
+  },
+  {
+   "id": "8b",
+   "scena": 8,
+   "chi": "M",
+   "testo": "Trentacinque anni, mai un giorno di malattia! I giovani non hanno più voglia di lavorare.",
+   "da": 67.831,
+   "inizio": 68.098,
+   "fine": 72.694
+  },
+  {
+   "id": "9a",
+   "scena": 9,
+   "chi": "A",
+   "testo": "Mi dimetto.",
+   "da": 72.694,
+   "inizio": 73.454,
+   "fine": 74.229
+  },
+  {
+   "id": "9b",
+   "scena": 9,
+   "chi": "C",
+   "testo": "Dopo tutto quello che abbiamo fatto per te?",
+   "da": 74.229,
+   "inizio": 74.761,
+   "fine": 76.923
+  },
+  {
+   "id": "9c",
+   "scena": 9,
+   "chi": "A",
+   "testo": "Vorrei solo essere pagato meglio. E avere una vita.",
+   "da": 76.923,
+   "inizio": 77.19,
+   "fine": 79.941
+  },
+  {
+   "id": "10a",
+   "scena": 10,
+   "chi": "N",
+   "testo": "Il lavoro nobilita l'uomo. Soprattutto quando non gli lascia il tempo di fare nient'altro.",
+   "da": 79.941,
+   "inizio": 80.853,
+   "fine": 85.417
+  },
+  {
+   "id": "10b",
+   "scena": 10,
+   "chi": "C",
+   "testo": "Benvenuto! Qui siamo una famiglia.",
+   "da": 85.417,
+   "inizio": 86.101,
+   "fine": 87.843
+  },
+  {
+   "id": "10c",
+   "scena": 10,
+   "chi": "A",
+   "testo": "Capisci?",
+   "da": 87.843,
+   "inizio": 88.375,
+   "fine": 89.0
+  }
+ ]
+}

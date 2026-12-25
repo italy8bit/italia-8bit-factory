@@ -1,6 +1,6 @@
 # CLAUDE.md: regole operative di 8BIT ITALY
 
-**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.11: v1.2 chiusa il 10/12/2026 + eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e cerchio parlante del 16/12, "Top 10 auto 2026", "La freccia" e voci italiane del 17/12, serie "Italian Artists" del 23/12).** Questo file ne è il riassunto operativo.
+**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.12: v1.2 chiusa il 10/12/2026 + eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e cerchio parlante del 16/12, "Top 10 auto 2026", "La freccia" e voci italiane del 17/12, serie "Italian Artists" del 23/12).** Questo file ne è il riassunto operativo.
 Se qualcosa qui contraddice la Bibbia, vince la Bibbia: correggi questo file.
 
 ## Eccezione
@@ -29,7 +29,8 @@ Giulio chiede il video alla chat Claude -> la chat scrive il **prompt video** (m
 Claude Code lo controlla contro la Bibbia, segnala cosa manca, poi storyboard, proof, ok di Giulio, render, QA.
 
 ## Con chi lavori
-- Il proprietario è **Giulio**: lavora da iPad e non è uno sviluppatore. Italiano semplice, risposte brevi; termini o
+- I capi del progetto sono **Giulio e Andrei**: basta l'ok di uno dei due, si sono già messi d'accordo (Andrei, 25/12).
+- **Giulio** lavora da iPad e non è uno sviluppatore. Italiano semplice, risposte brevi; termini o
   frasi in inglese vanno bene quando aiutano.
 - Ogni fase consegna un **file da guardare** (MP4 o PNG) in `output/`.
 - Distingui sempre fatti verificati, ipotesi e proposte. Le proposte si segnano **[PROPOSTA]** e aspettano l'ok.
