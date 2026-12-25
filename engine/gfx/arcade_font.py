@@ -95,6 +95,10 @@ ACCENT = {"À": "A", "È": "E", "É": "E", "Ì": "I", "Ò": "O", "Ù": "U"}
 CELL = 2                       # ogni casella del disegno = 2x2 pixel (tratti di 2 px)
 
 
+def alto_accento() -> int:                             # pixel aggiunti sopra una parola accentata
+    return 2 * CELL + 2 if CELL > 2 else 4
+
+
 def glyph_mask(ch: str) -> np.ndarray:
     ch = ch.upper()
     rows = G.get(ACCENT.get(ch, ch), G["?"])
@@ -109,6 +113,10 @@ def glyph_mask(ch: str) -> np.ndarray:
     if ch in ACCENT:                                   # accento grave/acuto sopra la lettera
         acc = np.zeros((4, m.shape[1]), bool); c = m.shape[1] // 2
         acc[0, c - 1:c + 1] = True; acc[1, c:c + 2] = True
+        if CELL > 2:                                   # lettere grandi (sottotitoli): accento in proporzione, due gradini
+            q = CELL
+            acc = np.zeros((alto_accento(), m.shape[1]), bool)
+            acc[:q, c - q - 1:c + 1] = acc[q - 1:2 * q - 1, c - 1:c + q + 1] = True
         m = np.vstack([acc, m])
     return m
 

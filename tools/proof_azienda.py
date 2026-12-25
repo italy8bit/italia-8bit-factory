@@ -508,7 +508,7 @@ def testi(fr, t):
     if RIQUADRO:                                              # stile normale (Bibbia 5.4)
         grafica(fr, next((x for n in (1, 2, 3, 4, 5) for a, b, x in (SUB if n == 1 else parte(n).SUB) if a <= t < b), ""))
     else:
-        T.disegna(fr, _gruppi(), t, SUB_Y)
+        T.disegna(fr, _gruppi(), t, SUB_Y, pieno=True)
     return fr
 
 

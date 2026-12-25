@@ -63,14 +63,29 @@ def gruppi(chi, percorso=None, stacco=".?!"):
     return out
 
 
+def _accento(parole):                                      # quanto spazio prende l'accento sopra le lettere: la riga resta alla stessa altezza
+    if not any(c in AF.ACCENT for c in " ".join(parole).upper()):
+        return 0
+    vecchia, AF.CELL = AF.CELL, CELLA
+    try:
+        return AF.alto_accento()
+    finally:
+        AF.CELL = vecchia
+
+
 @functools.lru_cache(64)
-def _riga(parole, accesa):
+def _riga(parole, accesa, pieno=False):
     m = np.pad(_maschera(" ".join(parole)), 5)
     bordo = AF._dilate(m, 3)
     bordo[2:] |= bordo[:-2].copy()
+    if pieno:                                              # niente sfondo che spunta tra una parola e l'altra
+        c = np.arange(m.shape[1])
+        for y in range(5 + _accento(parole) - 3, m.shape[0] - 5):
+            if bordo[y].any():
+                bordo[y] |= (c >= bordo[y].argmax()) & (c <= m.shape[1] - 1 - bordo[y][::-1].argmax())
     a = np.zeros((*m.shape, 4), np.uint8)
     a[bordo] = (*SCURO, 255)
-    giu = (np.arange(m.shape[0]) > 5 + CELLA * 4)[:, None].repeat(m.shape[1], 1)
+    giu = (np.arange(m.shape[0]) > 5 + _accento(parole) + CELLA * 4)[:, None].repeat(m.shape[1], 1)
     x = 5
     for k, w in enumerate(parole):
         fin = 5 + largo(" ".join(parole[:k + 1]))
@@ -82,7 +97,7 @@ def _riga(parole, accesa):
     return a
 
 
-def disegna(fr, gr, t, y=Y, firma=True):
+def disegna(fr, gr, t, y=Y, firma=True, pieno=False):
     from serie.artisti.ruota import incolla
     for a, b, rr in gr:
         if a - .04 <= t < b - .04:
@@ -92,8 +107,9 @@ def disegna(fr, gr, t, y=Y, firma=True):
                 acc = max([k for k, (_, q) in enumerate(r) if q - .04 <= t], default=-1)
                 if r is not rr[-1] and rr[-1][0][1] - .04 <= t:
                     acc = -1
-                im = _riga(tuple(w for w, _ in r), acc)
-                incolla(fr, im, 180 - im.shape[1] // 2, y0 - 5)
+                pp = tuple(w for w, _ in r)
+                im = _riga(pp, acc, pieno)
+                incolla(fr, im, 180 - im.shape[1] // 2, y0 - 5 - _accento(pp))
                 y0 += RIGA
             break
     if firma:
