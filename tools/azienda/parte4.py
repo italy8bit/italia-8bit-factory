@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 from characters import alex as AL
+from characters import alex_anim as AA
 from characters import lupo_mani as M
 from characters.base import lupo_base_v2 as B
 from engine.gfx import arcade_font as AF
@@ -17,6 +18,7 @@ MONDO = {"7a": _DIR, "7a2": _DIR, "7b": _DIR, "7b2": _DIR, "8a": dict(ora=440, s
 SUB = [(58.15, 60.3, "Vorrei una settimana di *ferie* ad agosto."), (60.35, 61.3, "*Ad agosto*?"), (61.3, 62.7, "Proprio quando c'è *da lavorare*?"), (63.25, 65.1, "E poi c'è il *collega modello*."),
        (65.1, 67.85, "Per lui, chi esce puntuale è un *traditore* della patria."), (68.0, 70.35, "Trentacinque anni, mai un giorno di *malattia*!"), (70.45, 72.7, "I giovani non hanno più *voglia di lavorare*.")]
 TITOLI = [(60.6, 61.95, "AGOSTO?!", "gold", 2, 108), (62.85, 65.1, "07:20", "gold", 3, 104), (68.2, 70.2, "TRADITORE!", "gold", 2, 108)]
+KICK_DB, KICK_CODA = -4, 5                                    # cassa continua: polso a 120 BPM
 PLAN = [(57.3, 1), (58.75, 3), (60.3, 1), (62.7, 2), (66.4, 1), (67.85, 3), (71.95, 1)]
 POSTER = 66.45
 
@@ -128,7 +130,8 @@ def ricercato(fr, t):
     F = B.Fig(W, H, SB.PAL)
     F.rgb[:] = fr
     F.alpha[:] = False
-    AL.draw(F, 180, 480, 1.95, "davanti", expr="arrabbiato")
+    i = int(round(t * 30))                                    # nella foto segnaletica Alex è vivo: ringhia, poi strizza l'occhio
+    AL.draw(F, 180, 480, 1.95, "davanti", expr="arrabbiato" if t < 67.1 else "occhiolino" if t < 67.55 else "sorriso vero", posa=AA.posa("davanti", i, 1.95))
     m = F.alpha.copy()
     m[:q[1]] = m[q[3]:] = False
     m[:, :q[0]] = m[:, q[2]:] = False

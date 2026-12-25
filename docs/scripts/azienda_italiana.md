@@ -13,6 +13,8 @@
 ## Le 5 parti (metodo di Andrei: una alla volta, poi si uniscono)
 1. reato e puntualità (0 - 16,4 s) | 2. malattia e carriera (- 41,0) | 3. famiglia e traduttore (- 57,3) | 4. ferie e collega (- 72,7) | 5. dimissioni e azienda nuova (- 90)
 
+Ogni parte ha il suo file (parte 1 in `tools/proof_azienda.py`, le altre in `tools/azienda/parteN.py`). Rifarne una: `python3 -m tools.proof_azienda tutto N`; pochi fotogrammi: `pezzo DA A`, poi `monta N`.
+
 ## Dopamine Loop
 - Hook: il "reato" di uscire in orario. Curiosità: le regole, una più assurda dell'altra. Payoff: "Mi dimetto". Open loop: l'azienda nuova è identica.
 

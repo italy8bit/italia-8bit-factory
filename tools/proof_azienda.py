@@ -402,11 +402,11 @@ def fogli_volanti(fr, x, y, u, n):
         fr[(np.abs(dx) < 8.5) & (np.abs(dy) < h)] = (255, 250, 236)
 
 
-def titolo(fr, t, a, b, testo, stile, sc, y):
+def titolo(fr, t, a, b, testo, stile, sc, y, da=-1):
     """Entra dall'alto col rimbalzo in 5 fotogrammi, esce salendo."""
     if not a <= t < b:
         return
-    dy = -36 * (1 - out((t - a) / 0.17)) - (30 * ease((t - b + 0.1) / 0.1) if t > b - 0.1 else 0)
+    dy = da * 36 * (1 - out((t - a) / 0.17)) + da * (30 * ease((t - b + 0.1) / 0.1) if t > b - 0.1 else 0)
     AF.draw(fr, 180, int(round(y + dy)), testo, stile, sc, "center")
 
 
@@ -424,8 +424,8 @@ def disegna(i, fin, depth):
     if mo:
         fr = personaggi(fin.copy(), depth, idd, getattr(mo, "tempo", lambda _, x: x)(idd, t), cam)
         mo.sopra(fr, idd, t, cam, i)
-        for a, b, *x in mo.TITOLI:
-            titolo(fr, t, a, b, *x)
+        for a, b, *x in mo.TITOLI:                             # la seconda riga entra dal basso: non copre la prima
+            titolo(fr, t, a, b, *x, da=1 if x[3] == 138 else -1)
         grafica(fr, next((x for a, b, x in mo.SUB if a <= t < b), ""), None)
         return fr
     fr = personaggi(fin.copy(), depth, idd, t, cam)
@@ -574,7 +574,7 @@ def effetti(S):
     return fx + [(9.0 + 0.5 * k + 0.2, n(0.12, 20 + k, 350), 0.9) for k in range(4)]                    # passi
 
 
-KICK_DB = -6
+KICK_DB = -6                                                 # le parti possono avere il loro (KICK_DB nel file della parte)
 PLAN = [(0, 0), (0.5, 2), (2.5, 1), (5.0, 1), (7.5, 3), (9.0, 1), (11.0, 2), (14.0, 3)]
 
 
@@ -610,12 +610,12 @@ def audio(parte_n):
     att = np.abs(fx).max(1) > 1e-3
     dm, df = (S.duck_env(b, spans, 10 ** (-x / 20), 0.12)[:n, None] for x in (8, 9))
     m = voce[:, None] + mus * (10 ** (-9 / 20) * rv / rms(mus)) * dm + fx * (10 ** (-10 / 20) * rv / rms(fx[att])) * df
-    tk = np.arange(int(0.35 * sr)) / sr                       # cassa morbida su ogni battito: tiene il polso a 120 BPM (come La freccia)
-    kk = np.sin(2 * np.pi * np.cumsum(50 * (1 + 1.5 * np.exp(-tk * 30))) / sr) * np.exp(-tk * 9)
+    tk = np.arange(int((0.35 if parte_n == 1 else 0.48) * sr)) / sr                       # cassa morbida su ogni battito: tiene il polso a 120 BPM (come La freccia)
+    kk = np.sin(2 * np.pi * np.cumsum(50 * (1 + 1.5 * np.exp(-tk * 30))) / sr) * np.exp(-tk * (getattr(parte(parte_n), 'KICK_CODA', 9) if parte_n > 1 else 9))
     kick = np.zeros((n + sr, 2))
     for q in range(int(b / 0.5) + 1):
         S.add(kick, kk, q * 0.5, 1.0)
-    m = m + kick[:n] * rms(m) * 10 ** (KICK_DB / 20) / rms(kick[:n])
+    m = m + kick[:n] * rms(m) * 10 ** (getattr(parte(parte_n), 'KICK_DB', KICK_DB) / 20 if parte_n > 1 else KICK_DB / 20) / rms(kick[:n])
     m = m[int(a * sr):]
     os.makedirs(TMP, exist_ok=True)
     S.write_wav(f"{TMP}/raw{parte_n}.wav", m / np.abs(m).max() * 0.9)

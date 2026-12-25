@@ -303,3 +303,5 @@ La data è quella dei fogli orari.
 - IN REVISIONE (Andrei, 25/12): "Come funziona un'azienda italiana", copione, voci, personaggi, ufficio e storyboard (`docs/scripts/azienda_italiana.md`, `output/azienda/`).
 - APPROVATI (Andrei, 25/12, "il finale mi piace, voci bene, per la musica fai te"): "Come funziona un'azienda italiana", finale con l'azienda identica e voci. Musica a scelta di Claude Code. Prova animata in 5 parti da unire.
 - IN REVISIONE (25/12): azienda italiana, prova animata parte 1 (0 - 16,4 s), `output/azienda/05_prova_parte1_ipad.mp4`, codice `tools/proof_azienda.py`, musica `engine/audio/song_azienda.py`.
+- APPROVATA (Andrei, 25/12, "va bene procedi"): azienda italiana, prova animata parte 1, sirena compresa.
+- IN REVISIONE (25/12): azienda italiana, prove animate parti 2, 3 e 4 (`output/azienda/05_prova_parte2/3/4_ipad.mp4`), un file di codice per parte in `tools/azienda/`.

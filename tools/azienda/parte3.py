@@ -17,6 +17,7 @@ MONDO = {"5a": dict(ora=1015), "5b": dict(_NOTTE, auto={"x": -2.4, "z": -9.6, "r
 SUB = [(41.65, 43.5, "Ragazzi, qui siamo una *famiglia*!"), (43.6, 45.15, "E in *famiglia* ci si aiuta."), (45.15, 47.5, "Soprattutto con gli *straordinari non pagati*."),
        (48.2, 50.6, "Per capire il capo, serve un *traduttore*."), (50.7, 52.6, "Ti devi *fare le ossa*."), (52.7, 54.95, "L'aumento? Vediamo *più avanti*."), (55.05, 57.3, "Siamo tutti sulla *stessa barca*.")]
 TITOLI = [(43.7, 45.15, "21:15", "gold", 3, 104), (45.6, 47.5, "+ 4 ORE", "cream", 2, 104), (46.45, 47.5, "0 EURO", "gold", 2, 138), (49.7, 50.6, "TRADUTTORE", "gold", 2, 108)]
+KICK_DB, KICK_CODA = -4, 5                                    # cassa continua: polso a 120 BPM
 PLAN = [(41.0, 3), (43.5, 1), (47.5, 2), (50.6, 1), (56.0, 3)]
 FOTO = 43.1                                                   # scatta il flash
 VERITA = {"6b": (51.55, 52.6, "TI PAGHERÒ", "POCO"), "6c": (53.95, 54.95, "NON", "SUCCEDERÀ"), "6d": (56.15, 57.3, "IO HO", "LO YACHT")}

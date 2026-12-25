@@ -25,6 +25,7 @@ SUB = [(20.45, 22.05, "La *salute* è importante."), (22.05, 23.6, "Ma basta *co
 TITOLI = [(20.6, 23.6, "39 DI FEBBRE", "gold", 1, 108), (23.85, 28.1, "1987", "cream", 3, 104), (28.85, 30.2, "SPIRITO GIUSTO!", "gold", 1, 108),
           (30.3, 32.6, "ANNO 1", "cream", 2, 104), (30.5, 32.6, "1.400 EURO", "gold", 2, 138), (32.7, 34.6, "ANNO 5", "cream", 2, 104), (33.4, 34.6, "1.500 EURO", "gold", 2, 138),
           (34.7, 36.6, "ANNO 20", "cream", 2, 104), (35.0, 36.6, "1.800 EURO", "gold", 2, 138), (38.5, 39.35, "RESPONSABILE", "gold", 1, 108)]
+KICK_DB, KICK_CODA = -4, 5                                    # cassa continua: polso a 120 BPM
 PLAN = [(16.4, 1), (20.4, 2), (23.6, 1), (28.1, 3), (30.2, 2), (36.6, 1), (38.5, 3)]
 STARNUTO = dict(eyes="closed", brow=(3, 2.0, 0), mouth="shout", ears=40)
 TREMA = (0, 0.006, 0, -0.006)
