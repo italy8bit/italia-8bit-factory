@@ -37,6 +37,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | Italian Artists 02: Caravaggio (ARCHIVIATO) | video, thumbnail, caption: `archive/italian_artists_02_caravaggio/`; prove `output/artisti/`; codice `serie/artisti/scene_caravaggio_*.py`, `luce.py` |
 | Italian Artists 03: Michelangelo (ARCHIVIATO) | video, thumbnail, caption: `archive/italian_artists_03_michelangelo/`; prove `output/artisti/`; codice `serie/artisti/scene_michelangelo_*.py`, `marmo.py` |
 | Italian Artists 04: Bernini (ARCHIVIATO) | video, thumbnail, caption: `archive/italian_artists_04_bernini/`; prove `output/artisti/`; codice `serie/artisti/scene_bernini_*.py` |
+| Stile "Vetro" (PROVA, blu/verde/bianco/rosso) | fogli `output/stile_vetro/`; codice `tools/stile_vetro/` (`python3 -m tools.stile_vetro.fogli`) |
 | Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
 
 ## I vecchi rami (riuniti il 10/12/2026)

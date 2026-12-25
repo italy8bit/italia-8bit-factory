@@ -1,0 +1,93 @@
+"""Font "VETRO" (PROVA): caption bold, futuristico, disegnato in codice e ridisegnato a ogni misura (mai ingrandito).
+Ogni lettera = tratti su una griglia 0..1; angoli tagliati in alto a sinistra e in basso a destra (la firma del font)."""
+import numpy as np
+from .motore import disco, sposta, alone, RAMPE, BORDO
+H = lambda y, a=0, b=1: ("h", y, a, b)
+V = lambda x, a=0, b=1: ("v", x, a, b)
+D = lambda x0, y0, x1, y1: ("d", x0, y0, x1, y1)
+_ = dict
+# lettera: (larghezza, tratti, angoli tagliati)
+G = {
+ "A": (1, [H(0), V(0), V(1), H(.6)], "ab"), "B": (1, [H(0), V(0), V(1), H(.5), H(1)], "bdn"), "C": (1, [H(0), V(0), H(1)], "ac"),
+ "D": (1, [H(0), V(0), V(1), H(1)], "bd"), "E": (.9, [H(0), V(0), H(.5, 0, .85), H(1)], "a"), "F": (.9, [H(0), V(0), H(.5, 0, .85)], "a"),
+ "G": (1, [H(0), V(0), H(1), V(1, .5, 1), H(.5, .55, 1)], "ad"), "H": (1, [V(0), V(1), H(.5)], ""), "I": (0, [V(0)], ""),
+ "J": (.9, [V(1), H(1), V(0, .7, 1)], "cd"), "K": (1, [V(0), D(1, 0, .25, .5), D(.25, .5, 1, 1)], ""), "L": (.85, [V(0), H(1)], "c"),
+ "M": (1.45, [H(0), V(0), V(1), V(.5, 0, .75)], "ab"), "N": (1.05, [V(0), V(1), D(0, 0, 1, 1)], ""), "O": (1, [H(0), V(0), V(1), H(1)], "abcd"),
+ "P": (1, [H(0), V(0), V(1, 0, .6), H(.6)], "be"), "Q": (1, [H(0), V(0), V(1), H(1), D(.55, .6, 1.1, 1.12)], "abc"),
+ "R": (1, [H(0), V(0), V(1, 0, .55), H(.55), D(.45, .55, 1, 1)], "b"), "S": (1, [H(0), V(0, 0, .5), H(.5), V(1, .5, 1), H(1)], "ad"),
+ "T": (1, [H(0), V(.5)], ""), "U": (1, [V(0), V(1), H(1)], "cd"), "V": (1.25, [D(0, 0, .5, 1), D(1, 0, .5, 1)], ""),
+ "W": (1.45, [V(0), V(1), H(1), V(.5, .25, 1)], "cd"), "X": (1, [D(0, 0, 1, 1), D(1, 0, 0, 1)], ""), "Y": (1, [V(0, 0, .5), V(1, 0, .5), H(.5), V(.5, .5, 1)], "fe"),
+ "Z": (1, [H(0), D(1, 0, 0, 1), H(1)], ""),
+ "0": (.88, [H(0), V(0), V(1), H(1)], "abcd"), "1": (.45, [V(1), H(0, 0, 1)], ""), "2": (1, [H(0), V(1, 0, .5), H(.5), V(0, .5, 1), H(1)], "bc"),
+ "3": (1, [H(0), V(1), H(.5, .2, 1), H(1)], "bdn"), "4": (1, [V(0, 0, .6), H(.6), V(1)], "f"), "5": (1, [H(0), V(0, 0, .5), H(.5), V(1, .5, 1), H(1)], "d"),
+ "6": (1, [H(0), V(0), H(.5), V(1, .5, 1), H(1)], "acd"), "7": (1, [H(0), V(1)], "b"), "8": (1, [H(0), V(0), V(1), H(.5), H(1)], "abcdn"),
+ "9": (1, [H(0), V(0, 0, .5), H(.5), V(1), H(1)], "abd"),
+ ".": (0, [V(0, 1, 1)], ""), ",": (0, [V(0, 1, 1.18)], ""), ":": (0, [V(0, .3, .3), V(0, .85, .85)], ""), "!": (0, [V(0, 0, .6), V(0, 1, 1)], ""),
+ "?": (.9, [H(0), V(1, 0, .5), H(.5, .5, 1), V(.5, .5, .6), V(.5, 1, 1)], "b"), "'": (0, [V(0, 0, .15)], ""), "-": (.6, [H(.5)], ""), "+": (.8, [H(.5), V(.5, .25, .75)], ""),
+ "/": (.7, [D(1, 0, 0, 1)], ""), "@": (1.5, [H(0), V(0), H(1), V(1, 0, .65), H(.65, .5, 1), V(.5, .35, .65)], "abc"),
+ "%": (1.1, [D(1, 0, 0, 1), V(0, 0, .1), V(1, .9, 1)], ""), "=": (.7, [H(.3), H(.7)], ""), ">": (.6, [D(0, .2, 1, .5), D(1, .5, 0, .8)], ""), "_": (1, [H(1)], ""),
+}
+BASE = {"À": "A`", "È": "E`", "É": "E´", "Ì": "I`", "Ò": "O`", "Ù": "U`"}
+
+def misure(h):
+    s = 1 if h < 8 else max(2, round(h * .23)); return s, max(4, round(h * .74))   # spessore del tratto, larghezza
+
+def glifo(ch, h):
+    s, w = misure(h); su = s + 2; acc = None   # su = spazio per l'accento
+    if ch in BASE: ch, acc = BASE[ch]
+    if ch == " ": return np.zeros((su + h + 3, max(2, w // 2)), bool), su
+    lw, tr, ang = G.get(ch, G["?"]); W = max(s, round((w - s) * lw) + s); W += (W - s) % 2 if ch in "TMWY" else 0
+    m = np.zeros((h + 3, W + 3), bool); px = lambda x: round(x * (W - s)); py = lambda y: round(y * (h - s))
+    for t in tr:
+        if t[0] == "h": m[py(t[1]):py(t[1]) + s, px(t[2]):px(t[3]) + s] = 1
+        elif t[0] == "v": m[py(t[2]):py(t[3]) + s, px(t[1]):px(t[1]) + s] = 1
+        else:
+            x0, y0, x1, y1 = t[1:]; a, b = y0 * h, y1 * h; e = s + (s > 2)
+            for y in range(int(min(a, b)), min(h + 2, round(max(a, b)))):
+                x = round((x0 + (x1 - x0) * (y + .5 - a) / (b - a)) * (W - e)); m[y, max(0, x):x + e] = 1
+    c = max(1, round(s * .75)); C = max(1, s // 2)
+    taglia = {"a": (0, 0, 1, 1, c), "b": (0, W - 1, 1, -1, C), "c": (h - 1, 0, -1, 1, C), "d": (h - 1, W - 1, -1, -1, c),
+              "e": (py(.6 if ch == "P" else .5) + s - 1, W - 1, -1, -1, C), "f": (py(.6 if ch == "4" else .5) + s - 1, 0, -1, 1, C)}
+    for k in ang:
+        if k == "n":   # tacca a destra tra i due piani (B, 3, 8)
+            y = py(.5) + s // 2; n = max(1, s // 3); m[y - n + 1:y + n, W - n:] = 0; continue
+        y, x, dy, dx, q = taglia[k]
+        for i in range(q):
+            for j in range(q - i): m[y + dy * i, x + dx * j] = 0
+    m = m[:, :W + (1 if ch == "Q" else 0)]; o = np.zeros((su + h + 3, m.shape[1]), bool); o[su:] = m
+    if acc:
+        cx = m.shape[1] // 2; n = max(2, s)
+        for i in range(n):
+            x = cx - n // 2 + i - (s // 2) if acc == "`" else cx + n // 2 - i - (s // 2); o[i, max(0, x):x + s] = 1
+    return o, su
+
+def riga(testo, h, sp=None):
+    """Maschera della riga; *parola* cambia gruppo. Torna (gruppo per pixel, spazio sopra)."""
+    s, _w = misure(h); sp = sp or max(2, round(s * .8) + (1 if h > 12 else 0)); parti = []; g = 1; su = s + 2
+    for ch in testo.upper():
+        if ch == "*": g = 3 - g; continue
+        m, su = glifo(ch, h); parti += [m * g, np.zeros((m.shape[0], sp), int)]
+    return np.hstack(parti[:-1]).astype(int), su
+
+def scrivi(img, testo, x, y, h, col=2, chiave=3, ancora="s", glow=0, contorno=2, sp=None, alfa=.9):
+    """Scrive su img. x,y = angolo alto della riga (ancora s/c/d). col/chiave = famiglia. contorno 2 px, glow in dithering."""
+    m, su = riga(testo, h, sp); W = m.shape[1]; x = int(x - (W // 2 if ancora == "c" else W if ancora == "d" else 0)); y = int(y - su)
+    F = np.zeros(img.shape[:2], int); a, b = max(0, y), max(0, x); r = m[a - y:, b - x:][:F.shape[0] - a, :F.shape[1] - b]
+    F[a:a + r.shape[0], b:b + r.shape[1]] = np.where(r == 1, col, np.where(r == 2, chiave, 0))
+    B = np.zeros_like(F)
+    if contorno:
+        for dy, dx in disco(contorno)[::-1]:
+            j = sposta(F, dy, dx); B[(j > 0) & (F == 0)] = j[(j > 0) & (F == 0)]
+    if glow:
+        for k in (1, 2, 3):
+            q = (F == k) | (B == k)
+            if q.any(): alone(img, (F == 0) & (B == 0), q, k, glow, .9)
+    yy = np.arange(img.shape[0])[:, None] * np.ones(img.shape[1]); alto = yy < y + su + h * .5
+    for k in (1, 2, 3):
+        chi, scu = (RAMPE[k][5], RAMPE[k][4]) if k == 2 else (RAMPE[k][4], RAMPE[k][3])
+        for z, c in ((alto, chi), (~alto, scu)):
+            q = (F == k) & z
+            if contorno: img[q] = np.round(c * alfa + img[q] * (1 - alfa))
+            else: img[q] = chi
+        img[B == k] = BORDO[k]
+    return W
