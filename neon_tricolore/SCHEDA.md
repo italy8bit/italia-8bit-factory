@@ -28,3 +28,11 @@ Movimento, voce e musica, formato dei video, eventuale presenza di Alex, tono di
 5 s, 1080x1920, 30 fps, muta, in loop: la moka fa un giro, una lampada le orbita attorno e sposta luce e ombre.
 Sfarfallio (pixel che fanno A->B->A): 839 per fotogramma su 230.400 senza stabilizzatore, 9 con. Giunta del loop
 come un passo normale (1,72 contro 1,76). Disegno completo: circa 2 minuti.
+
+## Versione "solida", senza pixel art (25/12/2026, IN REVISIONE)
+Chiesta da Giulio: stesso stile, ma solidi definiti, luci, ombre, materiali con texture e consistenze. Solo fogli.
+- Fogli: `png/06_solido_materia.png` (scena + 8 materiali), `png/07_solido_elementi.png` (i 12 oggetti).
+- Stessa palette e stesse forme. Il bordo di 2 px sparisce (gli oggetti si staccano con luce, riflessi e glow morbido).
+  Calice, basilico e taglio del Colosseo ridisegnati per questa versione.
+- Codice: `solido.glsl` (raggi di luce, materiali), `render_solido.cjs`, `solido.py`.
+  Rifare: `python3 -m neon_tricolore.solido [materia|elementi] [--bozza]`. Lento: da minuti a decine di minuti per foglio.
