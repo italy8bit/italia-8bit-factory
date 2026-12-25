@@ -305,3 +305,4 @@ La data è quella dei fogli orari.
 - IN REVISIONE (25/12): azienda italiana, prova animata parte 1 (0 - 16,4 s), `output/azienda/05_prova_parte1_ipad.mp4`, codice `tools/proof_azienda.py`, musica `engine/audio/song_azienda.py`.
 - APPROVATA (Andrei, 25/12, "va bene procedi"): azienda italiana, prova animata parte 1, sirena compresa.
 - IN REVISIONE (25/12): azienda italiana, prove animate parti 2, 3 e 4 (`output/azienda/05_prova_parte2/3/4_ipad.mp4`), un file di codice per parte in `tools/azienda/`.
+- IN REVISIONE (25/12): azienda italiana, parte 5 e video intero unito (`output/azienda/05_prova_parte5_ipad.mp4`, `06_prova_intera_ipad.mp4`).
