@@ -33,12 +33,13 @@ from engine.gfx import arcade_font as AF
 from engine.world_video import finish_frame, median56, noglow_mask, put_sky, sky_backdrop, style_glow, world_spec
 from tools import storyboard_azienda as SB
 from tools.proof_columbus import profondita, zcam
-from tools.storyboard_columbus import grafica
+from engine.gfx import hud_v2 as HV
 from tools.storyboard_who_is_alex import ALTEZZA_M, NPC_M, PX_K1, proietta, walk_opz
 
 W, H, FPS, P = 360, 640, 30, 8.0
 OUT, TMP = "output/azienda", "output/azienda/_proof"
 C, STANCO = SB.C, SB.STANCO
+DECISO = dict(B.EXPR["determinato"], mouth="smirk")          # occhi di "determinato", mezzo sorriso: con "grin" le righe dei denti escono dalla bocca
 VOCI = json.load(open(SB.SCAL))["righe"]
 V = {r["id"]: r for r in VOCI}
 PARTI = {1: (0.0, 16.4), 2: (16.4, 41.0), 3: (41.0, 57.3), 4: (57.3, 72.7), 5: (72.7, 90.0)}
@@ -415,6 +416,25 @@ def fogli_volanti(fr, x, y, u, n):
         fr[(np.abs(dx) < 8.5) & (np.abs(dy) < h)] = (255, 250, 236)
 
 
+def grafica(fr, sub):
+    """Sottotitolo nel riquadro blu notte (Bibbia 5.4) a y circa 550, firma sotto."""
+    import textwrap
+    if sub:
+        s = sub.replace("*", "\x01")
+        righe = textwrap.wrap(s, 50 if len(s) <= 50 else max(30, len(s) // 2 + 6))      # due righe pari, mai una parola sola a capo
+        righe = [r.replace("\x01", "*") for r in righe]
+        for j, r in enumerate(righe):                         # parola chiave spezzata a capo: chiudi e riapri
+            if r.count("*") % 2:
+                righe[j] += "*"
+                if j + 1 < len(righe):
+                    righe[j + 1] = "*" + righe[j + 1]
+        w, y0 = max(HV.measure(r) for r in righe), 550 - (len(righe) - 1) * 6
+        HV.box(fr, (W - w) // 2 - 8, y0 - 5, (W + w) // 2 + 8, y0 + 12 * len(righe) + 1)
+        for j, r in enumerate(righe):
+            HV.text(fr, r, (W - HV.measure(r)) // 2, y0 + 12 * j)
+    HV.text(fr, "@8bititaly", 12, 622)
+
+
 def titolo(fr, t, a, b, testo, stile, sc, y, da=-1):
     """Entra dall'alto col rimbalzo in 5 fotogrammi, esce salendo."""
     if not a <= t < b:
@@ -439,7 +459,7 @@ def disegna(i, fin, depth):
         mo.sopra(fr, idd, t, cam, i)
         for a, b, *x in mo.TITOLI:                             # la seconda riga entra dal basso: non copre la prima
             titolo(fr, t, a, b, *x, da=1 if x[3] == 138 else -1)
-        grafica(fr, next((x for a, b, x in mo.SUB if a <= t < b), ""), None)
+        grafica(fr, next((x for a, b, x in mo.SUB if a <= t < b), ""))
         return fr
     fr = personaggi(fin.copy(), depth, idd, t, cam)
     if idd == "1a2" and t >= 2.55:
@@ -466,7 +486,7 @@ def disegna(i, fin, depth):
     titolo(fr, t, 9.5, 11.25, "07:50", "gold", 3, 104)
     titolo(fr, t, 13.05, 14.0, "GRATIS", "cream", 3, 104)
     titolo(fr, t, 14.2, 16.4, "10:40", "gold", 3, 104)
-    grafica(fr, next((s for x, y, s in SUB if x <= t < y), ""), None)
+    grafica(fr, next((s for x, y, s in SUB if x <= t < y), ""))
     return fr
 
 
@@ -587,6 +607,7 @@ def effetti(S):
     return fx + [(9.0 + 0.5 * k + 0.2, n(0.12, 20 + k, 350), 0.9) for k in range(4)]                    # passi
 
 
+KICK_INTERO = -13                                            # nel video intero la cassa sta sotto la musica
 KICK_DB = -6                                                 # le parti possono avere il loro (KICK_DB nel file della parte)
 PLAN = [(0, 0), (0.5, 2), (2.5, 1), (5.0, 1), (7.5, 3), (9.0, 1), (11.0, 2), (14.0, 3)]
 
@@ -599,6 +620,7 @@ def audio(parte_n, intero=False):
     from tools.proof_la_freccia import passa_alto
     a, b = (0.0 if intero else PARTI[parte_n][0]), PARTI[parte_n][1]
     sr, n = S.SR, int(b * S.SR)
+    rms = lambda x: float(np.sqrt(np.mean(x ** 2)) + 1e-12)
     voce = np.zeros(n)
     for r in VOCI:
         if r["inizio"] >= b:
@@ -606,14 +628,13 @@ def audio(parte_n, intero=False):
         x, vsr = sf.read(f"audio/voice/azienda/{r['id']}.wav", dtype="float64")
         x = np.interp(np.arange(int(len(x) * sr / vsr)) / sr, np.arange(len(x)) / vsr, x)
         j = int(r["inizio"] * sr)
-        x = x[:n - j]
+        x = passa_alto(x, 200, sr, 8)[:n - j]
+        x *= 0.072 / rms(x) * (0.9 if r["id"] == "10c" else 1)      # tutti allo stesso volume, dopo il taglio dei bassi
         voce[j:j + len(x)] += x
-    voce = passa_alto(voce, 200, sr, 8)
     spans = [(r["inizio"], r["fine"]) for r in VOCI if r["inizio"] < b]
     par = np.zeros(n, bool)
     for x, y in spans:
         par[int(x * sr):int(y * sr)] = True
-    rms = lambda x: float(np.sqrt(np.mean(x ** 2)) + 1e-12)
     rv = rms(voce[par])
     mus = SONG.musica(b, PLAN + [x for k in range(2, parte_n + 1) for x in parte(k).PLAN])[:n]
     fx = np.zeros((n + sr * 3, 2))
@@ -632,7 +653,8 @@ def audio(parte_n, intero=False):
     rk = rms(kick[:n])
     if pausa:                                                 # la battuta che ferma la musica: resta solo l'orologio
         kick *= S.duck_env(len(kick) / sr, [pausa], 0.12, 0.03)[:len(kick), None]
-    m = m + kick[:n] * rms(m) * 10 ** (getattr(parte(parte_n), 'KICK_DB', KICK_DB) / 20 if parte_n > 1 else KICK_DB / 20) / rk
+    kdb = KICK_INTERO if intero else getattr(parte(parte_n), 'KICK_DB', KICK_DB) if parte_n > 1 else KICK_DB
+    m = m + kick[:n] * rms(m) * 10 ** (kdb / 20) / rk
     m = m[int(a * sr):]
     os.makedirs(TMP, exist_ok=True)
     S.write_wav(f"{TMP}/raw{'_intero' if intero else parte_n}.wav", m / np.abs(m).max() * 0.9)

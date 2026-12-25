@@ -7,20 +7,20 @@ from characters import lupo_mani as M
 from engine.gfx import arcade_font as AF
 from tools import storyboard_azienda as SB
 from tools.azienda import parte4 as P4
-from tools.proof_azienda import C, H, STANCO, W, batte, braccio, cam_mix, ease, moneta, out, proietta, puff, talk
+from tools.proof_azienda import C, DECISO, H, STANCO, W, batte, braccio, cam_mix, ease, moneta, out, proietta, puff, talk
 
 INIZIO, FINE = 72.7, 90.0
 INQ = [("9a", 72.7, 74.6), ("9b", 74.6, 77.05), ("9c", 77.05, 78.95), ("9c2", 78.95, 80.2), ("10a", 80.2, 82.7), ("10a2", 82.7, 85.3), ("10b", 85.3, 87.9), ("10c", 87.9, 90.0)]
 _DIR = dict(extra={"direzione": True}, ora=1025)
 _PIAZZA = dict(luogo="piazzetta", sole={"front": 1.0, "side": -0.7, "elev": 44, "hemi_i": 1.9})
 MONDO = {"9a": _DIR, "9b": _DIR, "9c": _DIR, "9c2": _DIR, "10a": _PIAZZA, "10a2": _PIAZZA, "10b": dict(ora=540), "10c": {}}
-SUB = [(73.35, 74.6, "*Mi dimetto*."), (74.68, 77.05, "Dopo *tutto quello* che abbiamo fatto per te?"), (77.1, 78.95, "Vorrei solo essere *pagato meglio*."), (78.95, 80.4, "E avere *una vita*."),
-       (80.75, 82.7, "Il lavoro *nobilita* l'uomo."), (82.7, 85.9, "Soprattutto quando non gli lascia il tempo di fare *nient'altro*."), (86.0, 87.9, "Benvenuto! Qui siamo *una famiglia*."), (88.25, 89.5, "*Capisci*?")]
+SUB = [(73.35, 74.6, "*Mi dimetto*."), (74.68, 77.05, "Dopo *tutto quello* che abbiamo fatto per te?"), (77.1, 78.95, "Vorrei solo essere *pagato meglio*."), (78.95, 80.2, "E avere *una vita*."),
+       (80.75, 82.7, "Il lavoro *nobilita* l'uomo."), (82.7, 85.45, "Soprattutto quando non gli lascia il tempo di fare *nient'altro*."), (86.0, 87.9, "Benvenuto! Qui siamo *una famiglia*."), (88.25, 89.5, "*Capisci*?")]
 TITOLI = [(73.5, 74.6, "MI DIMETTO", "gold", 2, 108), (80.5, 82.7, "LIBERO!", "gold", 2, 108), (84.05, 85.3, "CONTO IN BANCA", "cream", 1, 108), (84.2, 85.3, "12 EURO", "gold", 2, 138),
-          (85.45, 87.9, "AZIENDA NUOVA", "gold", 1, 108)]
+          (85.45, 87.9, "AZIENDA", "cream", 2, 104), (85.6, 87.9, "NUOVA", "gold", 2, 138)]
 KICK_DB, KICK_CODA = -4, 5
 KICK_PAUSA = (73.3, 76.9)                                     # su "Mi dimetto" si ferma tutto
-PLAN = [(72.7, 1), (73.3, 0), (77.0, 1), (80.0, 3), (84.0, 1), (85.3, 2), (88.0, 0)]
+PLAN = [(72.7, 1), (73.3, 0), (77.0, 1), (80.0, 6), (84.0, 0), (85.3, 2), (88.0, 0)]
 FAM = 87.05                                                   # "famiglia": Alex capisce
 
 
@@ -98,7 +98,7 @@ def scena(idd, t):
     if idd == "9a":
         su = t >= 73.3
         br = (M.POSES["pugni"][0], LETTERA if su else M.RIPOSO)
-        A = dict(p=(0.24 * out((t - 73.3) / 0.25), 0, 2.3), expr="determinato", br=br, op={"talk": min(2, talk("9a", t))})
+        A = dict(p=(0.24 * out((t - 73.3) / 0.25), 0, 2.3), expr=DECISO, br=br, op={"talk": min(2, talk("9a", t))})
     elif idd == "9b":
         s = 0.1 * out((t - 74.62) / 0.2)
         N = [("capo", (0, 0.14 + s + (0.01 * (int(t * 15) % 2) if talk("9b", t) else 0), -2.2), True, talk("9b", t))]
@@ -110,11 +110,11 @@ def scena(idd, t):
         N = [("capo", (0.05, 0.25, -2.2), False, 2)]
     elif idd == "10a":                                        # passeggia al sole
         A = dict(p=(6.0 + 1.8 * (t - 80.2) / 2.5, 0, 3.9), vista="profilo", expr="sorriso vero", cose=set(), passo=(t - 80.2) % 1.0)
-        N = [("nonna", (8.35, 0, 2.2), False, 0), ("bimbo", (5.9, 0, 1.9), False, 0)]
+        N = [("nonna", (8.35, 0, 2.2), False, 0), ("bimbo", (5.45, 0, 3.1), False, 0)]
     elif idd == "10a2":                                       # il gelato... poi guarda il conto
         e = "sorriso vero" if t < 83.95 else "spaventato" if t < 84.45 else "preoccupato"
         A = dict(p=(7.38, 0.03 * abs(math.sin(math.pi * 2 * t)) if t < 83.9 else 0, 3.6), expr=e, cose=set(), br=(braccio(M.POSES["ta-da"][0], M.RIPOSO, (t - 83.9) / 0.2), GELATO))
-        N = [("nonna", (8.45, 0, 2.0), False, 0)]
+        N = [("nonna", (6.55, 0, 2.2), False, 0)]
     elif idd == "10b":
         x = 2.4 - 1.4 * out((t - 85.55) / 0.32)
         e = "sorriso vero" if t < 86.2 else "sicuro" if t < FAM else "ma che fai" if t < 87.45 else STANCO
@@ -177,6 +177,6 @@ def sopra(fr, idd, t, cam, i):
 
 
 def effetti(S, X):
-    return [(73.28, S.sfx("scratch"), 1.0), (73.32, S.sfx("click"), 1.0), (74.62, S.sfx("sadviolin"), 0.7), (75.55, S.sfx("pop"), 0.7), (75.7, S.sfx("ping"), 0.5), (80.2, S.sfx("sparkle"), 0.8), (80.5, S.sfx("pop"), 0.6)] + \
+    return [(73.28, S.sfx("scratch"), 1.0), (73.32, S.sfx("click"), 1.0), (74.62, S.sfx("sadviolin"), 0.4), (75.55, S.sfx("pop"), 0.7), (75.7, S.sfx("ping"), 0.5), (80.2, S.sfx("sparkle"), 0.8), (80.5, S.sfx("pop"), 0.6)] + \
         [(79.0 + 0.42 * j, X.tonfo(50 + j, 350), 0.8) for j in range(3)] + \
         [(83.9, S.sfx("ping"), 0.8), (84.05, S.sfx("scratch"), 0.4), (84.2, S.sfx("pop"), 0.6), (85.45, S.sfx("pop"), 0.5), (85.55, S.sfx("whoosh", 5), 0.7), (FAM, S.sfx("dundun"), 0.7), (89.05, S.sfx("sparkle"), 0.8)]

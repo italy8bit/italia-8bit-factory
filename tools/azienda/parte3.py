@@ -16,11 +16,11 @@ MONDO = {"5a": dict(ora=1015), "5b": dict(_NOTTE, auto={"x": -2.4, "z": -9.6, "r
          "6a": _DIR, "6b": _DIR, "6c": _DIR, "6d": _DIR}
 SUB = [(41.65, 43.5, "Ragazzi, qui siamo una *famiglia*!"), (43.6, 45.15, "E in *famiglia* ci si aiuta."), (45.15, 47.5, "Soprattutto con gli *straordinari non pagati*."),
        (48.2, 50.6, "Per capire il capo, serve un *traduttore*."), (50.7, 52.6, "Ti devi *fare le ossa*."), (52.7, 54.95, "L'aumento? Vediamo *più avanti*."), (55.05, 57.3, "Siamo tutti sulla *stessa barca*.")]
-TITOLI = [(43.7, 45.15, "21:15", "gold", 3, 104), (45.6, 47.5, "+ 4 ORE", "cream", 2, 104), (46.45, 47.5, "0 EURO", "gold", 2, 138), (49.7, 50.6, "TRADUTTORE", "gold", 2, 108)]
+TITOLI = [(43.7, 45.15, "21:15", "gold", 3, 104), (45.6, 47.5, "+ 4 ORE", "cream", 2, 104), (46.15, 47.5, "0 EURO", "gold", 2, 138), (49.3, 50.6, "TRADUTTORE", "gold", 2, 108)]
 KICK_DB, KICK_CODA = -4, 5                                    # cassa continua: polso a 120 BPM
-PLAN = [(41.0, 3), (43.5, 1), (47.5, 2), (50.6, 1), (56.0, 3)]
+PLAN = [(41.0, 3), (43.5, 1), (45.0, 5), (47.5, 2), (50.6, 1), (56.0, 3)]
 FOTO = 43.1                                                   # scatta il flash
-VERITA = {"6b": (51.55, 52.6, "TI PAGHERÒ", "POCO"), "6c": (53.95, 54.95, "NON", "SUCCEDERÀ"), "6d": (56.15, 57.3, "IO HO", "LO YACHT")}
+VERITA = {"6b": (51.4, 52.6, "TI PAGHERÒ", "POCO"), "6c": (53.6, 54.95, "NON", "SUCCEDERÀ"), "6d": (55.95, 57.3, "IO HO", "LO YACHT")}
 
 
 def gadget(F, x, y, k):
@@ -46,6 +46,8 @@ MOSTRA = M.Arm(34, -108, "presa", f2=0.9, front=True, prop=gadget)
 def camera(idd, t, q):
     if idd == "5a":
         c = SB.S["5a"]["cam"]
+        if t >= FOTO:                                         # la foto è scattata più da lontano: ci stanno tutti
+            return dict(c, eye=[0.1, 1.55, 4.9], mm=16.5)
         return cam_mix(dict(c, eye=[0.1, 1.6, 5.15]), dict(c, eye=[0.1, 1.55, 4.75]), ease((min(t, FOTO) - 41.0) / 2.1))
     if idd == "5b":
         return cam_mix(C((-0.45, 1.75, 0.0), (-1.3, 1.5, -4.4), 21), C((-0.55, 1.75, -0.2), (-1.36, 1.5, -4.4), 21), ease(q))
@@ -90,7 +92,7 @@ def scena(idd, t):
     if idd == "5a":                                           # si infilano nella foto uno dopo l'altro e lo schiacciano
         st = sum(math.exp(-(t - a) * 9) * s for a, s in ((41.35, 1), (41.6, -1), (41.85, -1)) if t > a) * 0.07
         A = dict(p=(-0.25 + st, 0, 1.0), expr="sicuro" if t < 41.35 else "ma che fai" if t < 42.0 else STANCO)
-        N = [("collega", (-3.0 + 1.88 * out((t - 41.1) / 0.3), 0, 0.75), False, 0), ("figlio", (3.0 - 1.88 * out((t - 41.35) / 0.3), 0, 0.55), False, 0),
+        N = [("collega", (-3.0 + 1.94 * out((t - 41.1) / 0.3), 0, 0.75), False, 0), ("figlio", (3.0 - 1.88 * out((t - 41.35) / 0.3), 0, 0.55), False, 0),
              ("capo", (3.0 - 2.5 * out((t - 41.6) / 0.3), 0, 0.8), False, talk("5a", t))]
     elif idd == "5b":
         A = dict(p=(-0.62, 0, -2.95), vista="34dietro", expr="sicuro")
@@ -134,7 +136,7 @@ def display(fr, t, a, uno, due):
         fr[y + 10:y + 90:4, 38:322] = (22, 50, 38)
     c = (88, 224, 112) if int(t * 4) % 2 else (40, 96, 56)
     r(300, y + 16, 310, y + 22, c)
-    n = int((t - a - 0.1) * 45)
+    n = int((t - a - 0.08) * 60)
     if n > 0:
         AF.draw(fr, 180, y + 14, uno[:n], "cream", 1, "center")
     if n > len(uno):
@@ -145,6 +147,8 @@ def sopra(fr, idd, t, cam, i):
     if idd == "5a":
         if t >= FOTO:
             polaroid(fr)
+            AF.draw(fr, 168, 468, "FAMIGLIA", "gold", 2, "center")            # scritta sul bordo bianco della foto
+            SB.cuore(fr, 180 + AF.render("FAMIGLIA", "gold", 2).width // 2 - 2, 480, 3)
             u = max(0.0, 1 - (t - FOTO) / 0.22)
             fr[:] = (fr + (255 - fr.astype(np.float32)) * u).astype(np.uint8)
         elif t >= 42.35:

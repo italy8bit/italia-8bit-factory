@@ -59,6 +59,8 @@ COPIONE = [
     ("10c", 10, "A", "Capisci?", 0.7),
 ]
 V.PRONUNCIA.clear()
+# come si detta alla voce (la scritta resta quella del copione): una virgola in più per non impastare le parole
+DETTO = {"7a": "Vorrei una settimana di ferie, ad agosto.", "3a": "Trentanove di febbre? Ma mezza giornata... riesci a venire?"}
 
 
 def dici(testo, voce):
@@ -70,10 +72,22 @@ def dici(testo, voce):
     return np.load(f)
 
 
+def rifai(spostate):
+    """Rifà solo alcune battute senza muovere le altre: {id: inizio in secondi}. La scaletta approvata resta ferma."""
+    s = json.load(open(VOX / "scaletta.json"))
+    for r in s["righe"]:
+        if r["id"] in spostate:
+            w = dici(DETTO.get(r["id"], r["testo"]), VOCI[r["chi"]])
+            sf.write(VOX / f"{r['id']}.wav", w * (0.085 / max(1e-6, float(np.sqrt(np.mean(w ** 2))))) * (0.95 if r["testo"] == "Capisci?" else 1), SR)
+            r["inizio"], r["fine"] = round(spostate[r["id"]], 3), round(spostate[r["id"]] + len(w) / SR, 3)
+            print(r["id"], r["inizio"], r["fine"])
+    json.dump(s, open(VOX / "scaletta.json", "w"), ensure_ascii=False, indent=1)
+
+
 def main():
     VOX.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    wav = {i: dici(t, VOCI[c]) for i, _, c, t, _ in COPIONE}
+    wav = {i: dici(DETTO.get(i, t), VOCI[c]) for i, _, c, t, _ in COPIONE}
     voce = sum(len(w) for w in wav.values()) / SR
     pause = sum(r[4] for r in COPIONE)
     coda = 1.0                                            # occhiolino e raccordo del loop

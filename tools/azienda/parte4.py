@@ -9,13 +9,13 @@ from characters import lupo_mani as M
 from characters.base import lupo_base_v2 as B
 from engine.gfx import arcade_font as AF
 from tools import storyboard_azienda as SB
-from tools.proof_azienda import C, H, NPC_M, STANCO, W, batte, braccio, cam_mix, ease, out, proietta, puff, stella, talk
+from tools.proof_azienda import C, DECISO, H, NPC_M, STANCO, W, batte, braccio, cam_mix, ease, out, proietta, puff, stella, talk
 
 INIZIO, FINE = 57.3, 72.7
 INQ = [("7a", 57.3, 58.75), ("7a2", 58.75, 60.3), ("7b", 60.3, 61.95), ("7b2", 61.95, 62.7), ("8a", 62.7, 65.1), ("8a2", 65.1, 67.85), ("8b", 67.85, 70.35), ("8b2", 70.35, 71.95), ("8b3", 71.95, 72.7)]
 _DIR = dict(extra={"direzione": True}, ora=660)
 MONDO = {"7a": _DIR, "7a2": _DIR, "7b": _DIR, "7b2": _DIR, "8a": dict(ora=440, sky="alba", extra={"pianta": 0.0}), "8a2": dict(ora=1020), "8b": dict(ora=1020), "8b2": dict(ora=1021), "8b3": dict(ora=1021)}
-SUB = [(58.15, 60.3, "Vorrei una settimana di *ferie* ad agosto."), (60.35, 61.3, "*Ad agosto*?"), (61.3, 62.7, "Proprio quando c'è *da lavorare*?"), (63.25, 65.1, "E poi c'è il *collega modello*."),
+SUB = [(58.1, 60.3, "Vorrei una settimana di *ferie* ad agosto."), (60.35, 61.3, "*Ad agosto*?"), (61.3, 62.7, "Proprio quando c'è *da lavorare*?"), (63.25, 65.1, "E poi c'è il *collega modello*."),
        (65.1, 67.85, "Per lui, chi esce puntuale è un *traditore* della patria."), (68.0, 70.35, "Trentacinque anni, mai un giorno di *malattia*!"), (70.45, 72.7, "I giovani non hanno più *voglia di lavorare*.")]
 TITOLI = [(60.6, 61.95, "AGOSTO?!", "gold", 2, 108), (62.85, 65.1, "07:20", "gold", 3, 104), (68.2, 70.2, "TRADITORE!", "gold", 2, 108)]
 KICK_DB, KICK_CODA = -4, 5                                    # cassa continua: polso a 120 BPM
@@ -76,7 +76,7 @@ def scena(idd, t):
     elif idd == "8b2":                                        # "i giovani non hanno voglia": dietro, il figlio dorme
         N = [("collega", (0.12, 0.05 + (0.012 * (int(t * 15) % 2) if talk("8b", t) else 0), -0.95), True, talk("8b", t)), ("figlio", (1.42, 0.02 * math.sin(2 * math.pi * t / 1.5), -3.05), False, 0, {"lid": 1.0})]
     elif idd == "8b3":                                        # basta: si ferma e prende una decisione
-        A = dict(p=(0.05, 0, 0.4), expr=STANCO if t < 72.3 else "determinato", br=(braccio(M.RIPOSO, M.POSES["pugni"][0], (t - 72.25) / 0.2),) * 2)
+        A = dict(p=(0.05, 0, 0.4), expr=STANCO if t < 72.3 else DECISO, br=(braccio(M.RIPOSO, M.POSES["pugni"][0], (t - 72.25) / 0.2),) * 2)
         N = [("collega", (-0.95, 0, -1.3), True, talk("8b", t))]
     return A, N
 

@@ -52,8 +52,8 @@
    "chi": "C",
    "testo": "Trentanove di febbre? Ma mezza giornata riesci a venire?",
    "da": 16.411,
-   "inizio": 17.171,
-   "fine": 20.291
+   "inizio": 17.17,
+   "fine": 20.299
   },
   {
    "id": "3b",
@@ -160,8 +160,8 @@
    "chi": "A",
    "testo": "Vorrei una settimana di ferie ad agosto.",
    "da": 57.276,
-   "inizio": 58.264,
-   "fine": 60.24
+   "inizio": 58.2,
+   "fine": 60.25
   },
   {
    "id": "7b",
@@ -241,8 +241,8 @@
    "chi": "A",
    "testo": "Capisci?",
    "da": 87.843,
-   "inizio": 88.375,
-   "fine": 89.0
+   "inizio": 88.38,
+   "fine": 89.005
   }
  ]
 }
