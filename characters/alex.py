@@ -729,7 +729,7 @@ def _orecchio_34(near):
             if near:
                 nx = x + L34.EAR_NEAR["dx"] * k
                 with L34.squash(F, nx, L34.EAR_NEAR["sq"]):
-                    B.ear(F, nx, y + L34.EAR_NEAR["dy"] * k, k, -1, ea + L34.EAR_NEAR["tilt"])
+                    B.ear(F, nx, y + L34.EAR_NEAR["dy"] * k, k, -1, B.apertura(ea, -1) + L34.EAR_NEAR["tilt"])
             else:
                 fx = x + L34.EAR_FAR["dx"] * k
                 with L34.squash(F, fx, L34.EAR_FAR["sq"]):
@@ -896,7 +896,7 @@ def _orecchio_dietro(s):
     def f(c, F, e, o):
         x, y, k = _head_xy(c)
         with c.under("orecchio sinistro" if s < 0 else "orecchio destro"):
-            B.ear(F, x + s * 14.5 * k, y - 13 * k, k, s, e.get("ears", 4), back=True)
+            B.ear(F, x + s * 14.5 * k, y - 13 * k, k, s, B.apertura(e.get("ears", 4), s), back=True)
     return f
 
 
@@ -1010,7 +1010,7 @@ def _orecchio_34dietro(near):
             else:
                 nx = x + L34.EAR_NEAR["dx"] * k
                 with L34.squash(F, nx, L34.EAR_NEAR["sq"]):
-                    B.ear(F, nx, y + L34.EAR_NEAR["dy"] * k, k, -1, ea + L34.EAR_NEAR["tilt"], back=True, dim=-0.16)
+                    B.ear(F, nx, y + L34.EAR_NEAR["dy"] * k, k, -1, B.apertura(ea, -1) + L34.EAR_NEAR["tilt"], back=True, dim=-0.16)
     return f
 
 
@@ -1091,7 +1091,7 @@ def _orecchio_davanti(s_):
     def f(c, F, e, o):
         x, y, k = _head_xy(c)
         with c.under("orecchio sinistro" if s_ < 0 else "orecchio destro"):
-            B.ear(F, x + s_ * 14.5 * k, y - 13 * k, k, s_, e.get("ears", 4))
+            B.ear(F, x + s_ * 14.5 * k, y - 13 * k, k, s_, B.apertura(e.get("ears", 4), s_))
     return f
 
 

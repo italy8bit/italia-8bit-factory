@@ -348,6 +348,13 @@ def ear(F, x, y, k, s, ang, back=False, dim=0.0):
     layer(F, om, mats, blur=3 * k, bias=dim, fur=False)
 
 
+def apertura(ang, s):
+    """Angolo da dare a ear() per l'orecchio di fronte o da dietro. ear() specchia già la forma: con lo stesso angolo la
+    sinistra (s = -1) girava verso l'interno e la base si staccava dalla testa (Andrei, 25/12/2026). Oltre i 4 gradi
+    della faccia normale, che resta identica al disegno approvato, si apre verso l'esterno come la destra."""
+    return ang if s > 0 or ang <= 4 else 8 - ang
+
+
 def eye(F, ex, ey, k, s, mode, e):
     P = F.P
     lid = e.get("lid", 0.0)
@@ -420,10 +427,16 @@ def mouth(F, mx, my, k, kind):
         if kind == "grin":       # denti stretti in un sorriso tirato
             m = poly(F, np.vstack([bez([(mx - 11 * k, y0 - 1.5 * k), (mx, y0 + 2.5 * k), (mx + 11 * k, y0 - 1.5 * k)]),
                                    bez([(mx + 11 * k, y0 - 1.5 * k), (mx, y0 + 9 * k), (mx - 11 * k, y0 - 1.5 * k)])]))
+            t = max(1, int(round(0.8 * k)))
+            bordo = m.copy()                 # contorno scuro tutto intorno
+            for _ in range(t):
+                b = bordo.copy()
+                b[1:] |= bordo[:-1]; b[:-1] |= bordo[1:]; b[:, 1:] |= bordo[:, :-1]; b[:, :-1] |= bordo[:, 1:]
+                bordo = b
+            flat(F, bordo, P["ink"])
             flat(F, m, P["white"][2])
-            line(F, bez([(mx - 10 * k, y0 + 0.5 * k), (mx, y0 + 5 * k), (mx + 10 * k, y0 + 0.5 * k)]), max(1, 0.8 * k))
-            for dx in (-5, 0, 5):
-                line(F, [(mx + dx * k, y0 + 0.5 * k), (mx + dx * k, y0 + 7 * k)], max(1, 0.8 * k))
+            for dx in (-6, -2, 2, 6):        # fessure tra i denti: solo dentro la bocca, mai sul mento
+                flat(F, m & (np.abs(F.X - (mx + dx * k)) <= t / 2), P["ink"])
             return
         line(F, left, w)
         line(F, right, w)
@@ -483,7 +496,7 @@ def head(F, x, y, k, e=None, back=False):
     e = e or EXPR["sicuro"]
     ea = e.get("ears", 4)
     for s in (-1, 1):
-        ear(F, x + s * 14.5 * k, y - 13 * k, k, s, ea, back=back)
+        ear(F, x + s * 14.5 * k, y - 13 * k, k, s, apertura(ea, s), back=back)
     sk = oval(F, x, y, 25 * k, 21 * k)
     # basette: 3 ciuffi per lato, uguali e speculari, che scendono verso il basso (la prima, all'altezza degli
     # occhi, resta del colore del pelo; le altre sono crema). Testa liscia in alto: niente ciuffo.

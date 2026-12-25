@@ -39,7 +39,7 @@ from tools.storyboard_who_is_alex import ALTEZZA_M, NPC_M, PX_K1, proietta, walk
 W, H, FPS, P = 360, 640, 30, 8.0
 OUT, TMP = "output/azienda", "output/azienda/_proof"
 C, STANCO = SB.C, SB.STANCO
-DECISO = dict(B.EXPR["determinato"], mouth="smirk")          # occhi di "determinato", mezzo sorriso: con "grin" le righe dei denti escono dalla bocca
+DECISO = "determinato"
 VOCI = json.load(open(SB.SCAL))["righe"]
 V = {r["id"]: r for r in VOCI}
 PARTI = {1: (0.0, 16.4), 2: (16.4, 41.0), 3: (41.0, 57.3), 4: (57.3, 72.7), 5: (72.7, 90.0)}

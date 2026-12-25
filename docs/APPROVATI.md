@@ -306,3 +306,4 @@ La data è quella dei fogli orari.
 - APPROVATA (Andrei, 25/12, "va bene procedi"): azienda italiana, prova animata parte 1, sirena compresa.
 - IN REVISIONE (25/12): azienda italiana, prove animate parti 2, 3 e 4 (`output/azienda/05_prova_parte2/3/4_ipad.mp4`), un file di codice per parte in `tools/azienda/`.
 - IN REVISIONE (25/12): azienda italiana, parte 5 e video intero unito (`output/azienda/05_prova_parte5_ipad.mp4`, `06_prova_intera_ipad.mp4`).
+- IN REVISIONE (25/12, chiesto da Andrei): Alex, due correzioni al disegno. 1) Orecchie piegate: la sinistra girava verso l'interno e si staccava dalla testa, ora si apre verso l'esterno come la destra (`B.apertura`, davanti, dietro e 3/4). 2) Ghigno di "determinato": denti chiusi dentro la bocca, senza righe sul mento. La faccia normale resta identica al pixel. I video già consegnati non cambiano; se si rifanno, prendono la correzione.

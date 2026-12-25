@@ -202,3 +202,7 @@ ALEX DONGHI (mascotte 8BIT ITALY, v4, approvato il 7/12)
   e guardaroba), luce di scena per notte e tramonto, camminata di 3/4 e davanti, giro fluido, tic del foulard.
 - Vietato: modificare il disegno base, immagini AI, testo dentro la scena, pollice, zanne lunghe, coprire il muso.
 ```
+
+## Correzione del 25/12/2026 (chiesta da Andrei, in revisione)
+Le orecchie restano sempre attaccate alla testa e si piegano tutte e due verso l'esterno (`apertura` in
+`characters/base/lupo_base_v2.py`). Nel ghigno i denti stanno dentro la bocca. Disegno normale invariato.
