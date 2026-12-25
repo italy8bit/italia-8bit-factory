@@ -1,9 +1,9 @@
-"""Fogli di prova dello stile "Vetro". Uso: python3 -m tools.stile_vetro.fogli [stile|elementi|luci|mondo|font] (senza nome: tutti)."""
+"""Fogli di prova dello stile "Neon Tricolore". Uso: python3 -m neon_tricolore.fogli [stile|elementi|luci|mondo|font] (senza nome: tutti)."""
 import sys
 import numpy as np
 from .motore import BLU, RAMPE, rendi, componi, salva
 from .font import scrivi, riga
-OUT = "output/stile_vetro"
+OUT = "neon_tricolore/png"
 CHIAVE = ((-2.3, 2.9, 2.3), (1.9, 1.9, 2.0), 1.35, 1)     # luce principale: bianca, da sinistra
 RETRO = ((3, 2.2, -3.), (.5, .6, 1.), .1, 1)               # filo di luce da dietro
 O = lambda e, x=0, z=0, s=1., rot=0., n=0, y=0: f"O({n}.,ry(p-vec3({x:.3f},{y:.3f},{z:.3f}),{rot:.3f}),{s:.3f},{e})"
@@ -33,7 +33,7 @@ def elementi():
     salva(I, f"{OUT}/02_elementi.png")
 
 def stile():
-    I = foglio("STILE *VETRO*", "PROVA 1: *LE REGOLE*")
+    I = foglio("NEON *TRICOLORE*", "PROVA 1: *LE REGOLE*")
     prim = ("O(0.,p,1.,forme)", )
     js = [dict(w=120, h=122, mappa=O("moka", rot=.5), luci=[(CHIAVE[0], CHIAVE[1], 1.15, 1), RETRO], ro=(0, 5.2, 10.5), ta=(0, 1.0, 0), fov=17.4),
           dict(w=296, h=236, mappa="add(box(ry(p-vec3(-1.35,.62,-.5),.5),vec3(.62),.06),10.);gO=1.;add(sph(p-vec3(.0,.6,-.1),.6),20.);gO=2.;add(cyl(p-vec3(1.3,.85,-.6),.5,.85)-.03,30.);",
@@ -90,7 +90,7 @@ def mondo(solo=None):
     salva(I, f"{OUT}/04_mondo.png", 2)
 
 def font():
-    I = foglio("FONT *VETRO*", "CAPTION BOLD, *DISEGNATO IN CODICE*")
+    I = foglio("FONT *TRICOLORE*", "CAPTION BOLD, *DISEGNATO IN CODICE*")
     for i, t in enumerate(("ABCDEFGHIJKLM", "NOPQRSTUVWXYZ", "0123456789", "ÀÈÉÌÒÙ!?.,:'+-%@")): scrivi(I, t, 20, 54 + i * 38, 22, (2, 1, 3, 2)[i], glow=8)
     for i, (t, c, n) in enumerate((("CIAO", 2, "BIANCO: BASE"), ("PASTA", 1, "VERDE: PAROLA CHIAVE"), ("BASTA!", 3, "ROSSO: ENFASI"))):
         x = 20 + i * 206; scrivi(I, t, x, 218, 36, c, glow=12); nota(I, n, x, 268, c)

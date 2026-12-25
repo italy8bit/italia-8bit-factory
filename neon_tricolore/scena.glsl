@@ -1,5 +1,5 @@
 #version 300 es
-// Stile "Vetro" (PROVA): forme matematiche (SDF), luci vere, ombre nette, elementi traslucidi.
+// Stile "Neon Tricolore" (PROVA): forme matematiche (SDF), luci vere, ombre nette, elementi traslucidi.
 // id = oggetto*100 + famiglia*10 + parte. Famiglie: 1 verde, 2 bianco, 3 rosso. Parti 8-9 = emettono luce.
 precision highp float;
 precision highp int;

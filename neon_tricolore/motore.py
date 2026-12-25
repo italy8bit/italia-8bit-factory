@@ -1,4 +1,4 @@
-"""Stile "Vetro" (PROVA, 25/12/2026): dai dati 3D (scena.glsl) all'immagine in pixel.
+"""Stile "Neon Tricolore" (PROVA, 25/12/2026): dai dati 3D (scena.glsl) all'immagine in pixel.
 Palette chiusa blu/verde/bianco/rosso, traslucenza, contorno di 2 px della stessa famiglia, glow con dithering."""
 import hashlib, json, os, subprocess, tempfile
 import numpy as np
@@ -64,7 +64,7 @@ def rendi(lavori):
         s = s.replace("@AMB@", f"{L.get('amb', .16):.3f}").replace("@ACQUA@", f"{float(L.get('acqua', 0)):.1f}").replace("@FIN@", v(L.get("finestra", (0, 0))))
         js.append(dict(w=L["w"], h=L["h"], fs=s, out=f"{tmp}/{i}.bin"))
     # i dati grezzi restano in una cartella temporanea: rifare solo colori e testi e' immediato
-    cache = os.path.join(tempfile.gettempdir(), "stile_vetro"); os.makedirs(cache, exist_ok=True)
+    cache = os.path.join(tempfile.gettempdir(), "neon_tricolore"); os.makedirs(cache, exist_ok=True)
     for j in js: j["out"] = f"{cache}/{hashlib.md5((j['fs'] + str((j['w'], j['h']))).encode()).hexdigest()}.bin"
     fare = [j for j in js if not os.path.exists(j["out"])]
     if fare:

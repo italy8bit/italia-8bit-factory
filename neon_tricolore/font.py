@@ -1,4 +1,4 @@
-"""Font "VETRO" (PROVA): caption bold, futuristico, disegnato in codice e ridisegnato a ogni misura (mai ingrandito).
+"""Font "TRICOLORE" (PROVA): caption bold, futuristico, disegnato in codice e ridisegnato a ogni misura (mai ingrandito).
 Ogni lettera = tratti su una griglia 0..1; angoli tagliati in alto a sinistra e in basso a destra (la firma del font)."""
 import numpy as np
 from .motore import disco, sposta, alone, RAMPE, BORDO

@@ -1,4 +1,4 @@
-// Disegna le scene dello stile "Vetro" con Chromium senza schermo. Uso: node render.cjs lavori.json
+// Disegna le scene dello stile "Neon Tricolore" con Chromium senza schermo. Uso: node render.cjs lavori.json
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 (async () => {
