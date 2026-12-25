@@ -149,9 +149,8 @@ def ragnatela(fr, cam):
 
 def sopra(fr, idd, t, cam, i):
     if idd in ("3a", "3a2"):
-        tx = "*Trentanove* di febbre?" if t < 18.28 else "Ma *mezza giornata* riesci a venire?"
         if t >= 17.0:
-            SB.cerchio_capo(fr, tx, posto=("alto", "destra"), talk=talk("3a", t))
+            SB.cerchio_capo(fr, "", posto=("alto", "destra"), talk=talk("3a", t))
         else:                                                 # il telefono squilla
             x, y, _ = proietta(cam, (0.42, 1.0, -2.3))
             if int(t * 6) % 2:

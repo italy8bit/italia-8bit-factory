@@ -200,6 +200,8 @@ def cerchio_capo(fr, testo, nome="capo", posto=("basso", "destra"), i=8, talk=2,
     F.rgb[:] = fr
     NA.draw(F, nome, cx, cy + 112, 2.0, "davanti", 0, talk, 0, severo)
     fr[dentro] = F.rgb[dentro]
+    if not testo:                                             # solo il volto: le parole stanno nei sottotitoli grandi
+        return fr
     x0, y0, _, _ = CER.box_fumetto(testo, cx, cy, r, posto)
     return CER.fumetto(fr, testo, cx, cy, r, "sinistra" if posto[1] == "destra" else "destra", y=y0, bordo=ORO_CAPO[0], x=x0)
 

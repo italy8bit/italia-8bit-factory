@@ -12,6 +12,7 @@ Le inquadrature stanno in INQ (tempi assoluti del video da 90 s); scena(idd, t) 
 """
 from __future__ import annotations
 
+import functools
 import json
 import math
 import os
@@ -38,6 +39,9 @@ from tools.storyboard_who_is_alex import ALTEZZA_M, NPC_M, PX_K1, proietta, walk
 
 W, H, FPS, P = 360, 640, 30, 8.0
 OUT, TMP = "output/azienda", "output/azienda/_proof"
+PULITI = "output/azienda/_puliti"                           # fotogrammi senza titoli, sottotitoli e firma: le scritte si mettono al montaggio
+RIQUADRO = False                                              # True = sottotitoli piccoli nel riquadro blu
+PAROLE, SUB_Y = "audio/voice/azienda/parole.json", 500
 C, STANCO = SB.C, SB.STANCO
 DECISO = "determinato"
 VOCI = json.load(open(SB.SCAL))["righe"]
@@ -457,9 +461,6 @@ def disegna(i, fin, depth):
     if mo:
         fr = personaggi(fin.copy(), depth, idd, getattr(mo, "tempo", lambda _, x: x)(idd, t), cam)
         mo.sopra(fr, idd, t, cam, i)
-        for a, b, *x in mo.TITOLI:                             # la seconda riga entra dal basso: non copre la prima
-            titolo(fr, t, a, b, *x, da=1 if x[3] == 138 else -1)
-        grafica(fr, next((x for a, b, x in mo.SUB if a <= t < b), ""))
         return fr
     fr = personaggi(fin.copy(), depth, idd, t, cam)
     if idd == "1a2" and t >= 2.55:
@@ -479,15 +480,40 @@ def disegna(i, fin, depth):
             moneta(fr, x, y - 14 * out((t - 12.95) / 0.14), 17, 0.9 - (t - 12.95) * 8)
         elif t < 13.4:
             puff(fr, x, y - 14, (t - 13.12) / 0.28)
-    titolo(fr, t, 0.5, 2.0, "17:00", "gold", 3, 104)
-    titolo(fr, t, 7.45, 9.0, "COME FUNZIONA", "cream", 1, 104)
-    titolo(fr, t, 7.7, 9.0, "UN'AZIENDA", "gold", 2, 122)
-    titolo(fr, t, 7.95, 9.0, "ITALIANA", "gold", 2, 156)
-    titolo(fr, t, 9.5, 11.25, "07:50", "gold", 3, 104)
-    titolo(fr, t, 13.05, 14.0, "GRATIS", "cream", 3, 104)
-    titolo(fr, t, 14.2, 16.4, "10:40", "gold", 3, 104)
-    grafica(fr, next((s for x, y, s in SUB if x <= t < y), ""))
     return fr
+
+
+TITOLI = [(0.5, 2.0, "17:00", "gold", 3, 104), (7.45, 9.0, "COME FUNZIONA", "cream", 1, 104), (7.7, 9.0, "UN'AZIENDA", "gold", 2, 122), (7.95, 9.0, "ITALIANA", "gold", 2, 156),
+          (9.5, 11.25, "07:50", "gold", 3, 104), (13.05, 14.0, "GRATIS", "cream", 3, 104), (14.2, 16.4, "10:40", "gold", 3, 104)]
+
+DOPPIONI = {"GRATIS", "SPIRITO", "GIUSTO!", "TRADUTTORE", "AGOSTO?!", "MI DIMETTO"}      # coi sottotitoli grandi la stessa parola si leggerebbe due volte
+
+
+@functools.lru_cache(1)
+def _gruppi():
+    from serie.artisti import sottotitoli as T
+    return T.gruppi(None, PAROLE, ".?!:")
+
+
+def testi(fr, t):
+    """Livello delle scritte, sopra il fotogramma pulito: titoli, sottotitoli grandi come nella serie degli artisti, firma."""
+    from serie.artisti import sottotitoli as T
+    for a, b, *x in TITOLI:
+        if RIQUADRO or x[0] not in DOPPIONI:
+            titolo(fr, t, a, b, *x)
+    for n in (2, 3, 4, 5):
+        for a, b, *x in parte(n).TITOLI:                      # la seconda riga entra dal basso: non copre la prima
+            if RIQUADRO or x[0] not in DOPPIONI:
+                titolo(fr, t, a, b, *x, da=1 if x[3] == 138 else -1)
+    if RIQUADRO:                                              # stile normale (Bibbia 5.4)
+        grafica(fr, next((x for n in (1, 2, 3, 4, 5) for a, b, x in (SUB if n == 1 else parte(n).SUB) if a <= t < b), ""))
+    else:
+        T.disegna(fr, _gruppi(), t, SUB_Y)
+    return fr
+
+
+def pronto(i):
+    return testi(np.array(Image.open(f"{PULITI}/{i:04d}.png").convert("RGB")), i / FPS)
 
 
 # ---------------------------------------------------------------- palette fissa del video, render
@@ -525,7 +551,7 @@ def _pal():
 def rendi(p, q, passo=1):
     from engine.stabilize import Deflicker
     from engine.web3d import frames
-    os.makedirs(TMP, exist_ok=True)
+    os.makedirs(PULITI, exist_ok=True)
     for idd, a, b in tutte():
         run = [i for i in range(p, q, passo) if a - 1e-6 <= i / FPS < b - 1e-6]
         if not run:
@@ -540,7 +566,7 @@ def rendi(p, q, passo=1):
             nonlocal k
             if raw is not None:
                 i = run[k]
-                Image.fromarray(disegna(i, finish_frame(raw, spec, bd, i / FPS), dep[k])).save(f"{TMP}/{i:04d}.png")
+                Image.fromarray(disegna(i, finish_frame(raw, spec, bd, i / FPS), dep[k])).save(f"{PULITI}/{i:04d}.png")
                 k += 1
         for raw, i in zip(frames(ws, tt), run):
             c0, c1 = camera(idd, i / FPS), camera(idd, (i + 1) / FPS)
@@ -554,7 +580,7 @@ def prova(tempi):
     ii = [int(round(float(t) * FPS)) for t in tempi]
     with ProcessPoolExecutor(4) as ex:
         list(ex.map(rendi, ii, [i + 1 for i in ii]))
-    im = Image.fromarray(np.concatenate([np.pad(np.asarray(Image.open(f"{TMP}/{i:04d}.png")), ((0, 0), (0, 6), (0, 0))) for i in ii], 1))
+    im = Image.fromarray(np.concatenate([np.pad(pronto(i), ((0, 0), (0, 6), (0, 0))) for i in ii], 1))
     im.save(f"{OUT}/_prova.png")
 
 
@@ -672,7 +698,7 @@ def monta(parte_n, intero=False):
     wr = VideoWriter(dst, FPS, audio(parte_n, intero), b - a, size=(W, H), scale=3)
     keys = []
     for i in range(round(a * FPS), round(b * FPS)):
-        im = np.asarray(Image.open(f"{TMP}/{i:04d}.png").convert("RGB"))
+        im = pronto(i)
         wr.write(im)
         if i % 15 == 0:
             keys.append((i / FPS, im))
@@ -697,6 +723,12 @@ def main(a):
         monta(int(a[1]))
     elif cmd == "unisci":                                     # le 5 parti in un video solo di 90 s, audio mixato da capo
         monta(5, intero=True)
+    elif cmd == "puliti":                                     # fotogrammi senza scritte da x a y secondi: 4 processi divisi sui tagli
+        x, y = float(a[1]), float(a[2])
+        tagli = sorted({round(v * FPS) for _, p, q in tutte() for v in (p, q) if x <= v <= y} | {round(x * FPS), round(y * FPS)})
+        c = [min(tagli, key=lambda v: abs(v - (x + (y - x) * j / 4) * FPS)) for j in range(5)]
+        pr = [subprocess.Popen([sys.executable, "-m", "tools.proof_azienda", "pezzo", str(p), str(q)], stdout=open(f"{TMP}/log{p}.txt", "w"), stderr=subprocess.STDOUT) for p, q in zip(c, c[1:])]
+        assert not any([p.wait() for p in pr]), "un pezzo si è fermato: vedi output/azienda/_proof/log*.txt"
     elif cmd == "tutto":
         x, y = (round(v * FPS) for v in PARTI[int(a[1])])
         c = [round(x + (y - x) * j / 4) for j in range(5)]

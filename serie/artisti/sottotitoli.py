@@ -37,13 +37,13 @@ def righe(parole):
     return [parole[:k], parole[k:]] if m <= LARGO else None
 
 
-def gruppi(chi):
+def gruppi(chi, percorso=None, stacco=".?!"):
     """[(inizio, fine, [righe di (parola, istante)])]: spezza a fine frase e quando le due righe sono piene."""
     out = []
-    for p in json.load(open(f"audio/voice/artisti/{chi}_parole.json")):
+    for p in json.load(open(percorso or f"audio/voice/artisti/{chi}_parole.json")):
         g, tutti = [], []
         for w in p["parole"]:
-            if g and (g[-1][0][-1] in ".?!" or g[-1][0][-1] == "," and w[1] - g[0][1] >= .5 or len(g) == 4 or righe([q for q, _ in g + [w]]) is None):
+            if g and (g[-1][0][-1] in stacco or g[-1][0][-1] == "," and w[1] - g[0][1] >= .5 or len(g) == 4 or righe([q for q, _ in g + [w]]) is None):
                 tutti.append(g)
                 g = []
             g.append(w)
