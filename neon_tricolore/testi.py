@@ -86,7 +86,7 @@ def disegna(img, voci, t, fps=30):
                 elif f < 6: st, g = [(2, G + 5), (0, 0), (2, G + 4), (1, G + 3), (1, G + 2), (1, G + 1)][f]
             elif entra == "timbro":
                 if f < 0: continue
-                if f < 5: hh = round(h * [1.5, 1.28, 1.1, .94, .98][f]); st = 2 if f < 3 else 1; g = G + 5 - f; dy = (hh - h) // 2
+                if f < 5: hh = min(round(h * [1.5, 1.28, 1.1, .94, .98][f]), max(h, int(h * (W - 12) / max(1, l)))); st = 2 if f < 3 else 1; g = G + 5 - f; dy = (hh - h) // 2
             elif entra == "scrivi":
                 n = f * fps / 30 * v.get("ritmo", 1.2) / max(1, len(p))
                 if f <= 0: continue

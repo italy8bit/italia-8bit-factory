@@ -18,7 +18,7 @@ def carica(nome): return json.load(open(os.path.join(QUI, "regie", nome + ".json
 def impronta(f):
     """Cambia se cambia una riga del motore, degli elementi o della scena."""
     h = hashlib.md5()
-    for c, _d, fs in sorted(os.walk(os.path.join(QUI, "js"))): [h.update(open(os.path.join(c, x), "rb").read()) for x in sorted(fs)]
+    for c, _d, fs in sorted(os.walk(os.path.join(QUI, "js"))): [h.update(open(os.path.join(c, x), "rb").read()) for x in sorted(fs) if not x.startswith(("pagina", "avvia"))]
     h.update(open(os.path.join(QUI, "scene", f["scene_js"] + ".js"), "rb").read()); return h.hexdigest()[:10]
 
 

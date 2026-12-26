@@ -65,8 +65,8 @@
       "a": 10,
       "titolo": "E l'altro?",
       "succede": "Il turista allarga le braccia: non capisce. La camera gira intorno alla tazzina sospesa e trova il barista, che alza un dito: aspetta.",
-      "camera": "Orbita di 140 gradi intorno alla tazzina, appena inclinata a metà giro.",
-      "luce": "Lampade del bar; alone azzurro della tazzina sui due visi.",
+      "camera": "Orbita di 140 gradi intorno alla tazzina, appena inclinata a metà giro: il turista sta a sinistra, il barista entra da destra, la tazzina non copre mai i visi.",
+      "luce": "Lampade bianche del bar su pareti blu scuro; alone azzurro della tazzina sui due visi.",
       "suono": "Soffio del giro di camera; la musica si ferma un attimo sul \"boh\".",
       "testi": [
         {
@@ -77,7 +77,8 @@
           "h": 38,
           "chiave": 4,
           "entra": "timbro",
-          "passo": 0.25
+          "passo": 0.25,
+          "velo": 0.7
         }
       ]
     },
@@ -89,7 +90,7 @@
       "titolo": "Dalla vetrina al vicolo",
       "succede": "La tazzina resta accesa in vetrina. La camera esce nel vicolo, passa davanti al gatto e trova un musicista che suona col cappello vuoto. Lui vede la luce azzurra.",
       "camera": "Una sola ripresa: indietro attraverso la vetrina, poi gira a sinistra e avanza lungo il vicolo.",
-      "luce": "Dentro bianca e calda di rosso; fuori notte blu, una lanterna, e l'azzurro che esce dalla vetrina.",
+      "luce": "Dentro bianca e rossa; fuori notte blu, una lanterna e un cerchio di luce sul musicista. L'azzurro gli arriva in faccia solo quando lui lo vede.",
       "suono": "La batteria sparisce: resta il mandolino del musicista, con l'eco del vicolo.",
       "testi": [
         {
@@ -133,9 +134,9 @@
       "da": 16,
       "a": 20,
       "titolo": "Basta chiedere",
-      "succede": "Il musicista chiede \"uno\" col dito. Il barista fa sì con la testa e indica in alto: la tazzina scende, gli arriva in mano e diventa vera, calda.",
+      "succede": "Il musicista chiede \"uno\" col dito. Il barista fa sì con la testa: la tazzina scende, gli arriva in mano e diventa vera, col caffè e il vapore. Resta azzurra.",
       "camera": "Di lato lungo il bancone, i due uno di fronte all'altro. Avanza piano fino alla mano con la tazzina.",
-      "luce": "L'azzurro scende con la tazzina; quando tocca la mano un lampo, poi rosso caldo.",
+      "luce": "L'azzurro scende con la tazzina; quando tocca la mano un lampo.",
       "suono": "Arpeggio che scende, un \"ding\" quando la tocca.",
       "testi": [
         {
@@ -158,19 +159,19 @@
       "titolo": "Il sorso",
       "succede": "Primo piano: beve a occhi chiusi, poi li riapre e sorride.",
       "camera": "Primo piano, gira piano intorno al viso e si avvicina.",
-      "luce": "Rosso caldo dalla tazzina sul viso; bordo azzurro da dietro.",
+      "luce": "Bianca forte da sinistra, azzurro della tazzina dal basso e da dietro.",
       "suono": "La musica trattiene il fiato: il sorso, poi la rincorsa.",
       "testi": [
         {
           "testo": "SENZA *DOMANDE*.",
           "da": 0.25,
           "a": 1.9,
-          "y": 456,
+          "y": 104,
           "h": 30,
           "chiave": 3,
           "entra": "neon",
           "passo": 0.25,
-          "velo": 0.7
+          "velo": 0.45
         }
       ]
     },
