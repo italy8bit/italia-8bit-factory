@@ -53,3 +53,4 @@ output/azienda/09_*.mp4
 output/azienda/09_*_qa.*
 output/azienda/09_*
 output/azienda/10_*
+!output/azienda/10_*_ipad.mp4
