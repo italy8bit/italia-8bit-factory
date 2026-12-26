@@ -1,7 +1,7 @@
 {
  "video": {
   "durata_s": 30.0,
-  "movimento_medio": 7.99,
+  "movimento_medio": 8.77,
   "fermi_pct": 0.0,
   "tagli_netti": [
    1.97,
@@ -12,7 +12,7 @@
    21.97,
    27.97
   ],
-  "rapporto_on_off_battito": 1.03,
+  "rapporto_on_off_battito": 1.02,
   "loop_diff": 2.16
  },
  "audio": {
@@ -25,6 +25,7 @@
  },
  "consegnabile": true,
  "consigli": [
-  "tagli netti 7 in 30.0 s (consigliato al massimo 6)"
+  "tagli netti 7 in 30.0 s (consigliato al massimo 6)",
+  "movimento sul battito 1.02 (consigliato 1.03-1.8)"
  ]
 }

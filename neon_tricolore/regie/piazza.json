@@ -8,7 +8,7 @@
   "bpm": 120,
   "loop": true,
   "idea": "Un solo piano sequenza, senza stacchi: otto movimenti di camera uno dentro l'altro. Serve da vocabolario: per ogni scena futura si può dire \"qui voglio la gru\", \"qui lo schiaffo\".",
-  "codice_colore": "Verde, bianco e rosso = persone e paese. Azzurro = acqua e notte.",
+  "codice_colore": "Verde, bianco e rosso = persone e paese. Azzurro libero (acqua, vestiti, piatti), per confronto col codice rigido del Caffè sospeso.",
   "scene": [
     {
       "n": 1,
@@ -18,7 +18,7 @@
       "t0": 0,
       "titolo": "Orbita",
       "succede": "L'impasto lanciato in aria copre la luna, ricade sul dito del pizzaiolo e gira. Dietro, il forno di vetro con il fuoco acceso.",
-      "camera": "Parte dal cielo, scende insieme all'impasto e gira attorno al pizzaiolo: 110 gradi in un secondo e mezzo.",
+      "camera": "Ferma un istante sulla luna, poi scende insieme all'impasto e gira attorno al pizzaiolo: 110 gradi in un secondo e mezzo.",
       "luce": "Bianca da un faro alto a destra; rosso caldo che esce dal forno e gli accende la schiena.",
       "suono": "Mandolino solo, poi entra la cassa quando prende l'impasto.",
       "testi": [
@@ -90,7 +90,7 @@
       "t0": 6,
       "titolo": "Schiaffo",
       "succede": "Il vigile ferma lo scooter. Colpo di frusta: la nonna si è alzata da tavola. \"Ma che vuoi?\"",
-      "camera": "Ferma mezzo secondo, poi mezzo giro in 12 fotogrammi. Atterra sul battito.",
+      "camera": "Ferma mezzo secondo, poi mezzo giro in 12 fotogrammi: le righe di pixel si allungano come nei fumetti. Atterra sul battito.",
       "luce": "Faro bianco sul vigile, lampada della tavola sulla nonna.",
       "suono": "Fischietto, vuoto, frustata, colpo di piatto.",
       "testi": [
@@ -201,7 +201,7 @@
       "a": 15.5,
       "t0": 13,
       "titolo": "Attraversa",
-      "succede": "Dalla tavola si passa sotto la casa di vetro e si esce sul mare. In fondo, il Vesuvio e un turista a braccia aperte.",
+      "succede": "Dalla tavola si vola sopra un bimbo che palleggia, si passa sotto la casa di vetro e si esce sul mare. In fondo, il Vesuvio e un turista a braccia aperte.",
       "camera": "Si tuffa, si raddrizza e infila il sottoportico in corsa, a un metro e sessanta da terra.",
       "luce": "La lanterna del passaggio, poi l'azzurro del mare di notte.",
       "suono": "Il suono diventa stretto nel passaggio e si riapre sul mare.",

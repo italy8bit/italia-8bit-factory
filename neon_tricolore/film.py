@@ -95,9 +95,9 @@ def firma(img):
     scrivi(img, "@8BITITALY", 12, 616, 10, 2, 2, glow=0, contorno=1)
 
 
-def esporta(fr, path, fps, audio=None, crf=21):      # 21: circa 50 MB per 30 s; i puntini del dithering pesano molto
-    h, w = fr[0].shape[:2]; k = 1080 // w; cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"] + (["-i", audio] if audio else [])
-    cmd += ["-vf", f"scale={w * k}:{h * k}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
+def esporta(fr, path, fps, audio=None, crf=21, lato=1080, preset="medium"):      # 21: circa 65 MB per 30 s; i puntini del dithering pesano molto
+    h, w = fr[0].shape[:2]; k = lato // w; cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"] + (["-i", audio] if audio else [])
+    cmd += ["-vf", f"scale={w * k}:{h * k}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
     cmd += (["-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest"] if audio else []) + ["-movflags", "+faststart", path]; os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for x in fr: p.stdin.write(x.tobytes())
@@ -115,4 +115,6 @@ if __name__ == "__main__":
     if not a.muto and not quali:
         from .suono import colonna
         wav = colonna(f, os.path.join(CACHE, a.film + ".wav"))
-    print(esporta(fr, fuori, f["fps"] // passo, wav, a.crf), len(fr), "fotogrammi"); print(contatto(fr, fuori[:-4] + "_contatto.png", max(1, f["fps"] // passo // 2)))
+    print(esporta(fr, fuori, f["fps"] // passo, wav, a.crf), len(fr), "fotogrammi")
+    if passo == 1 and not quali: print(esporta(fr, fuori[:-4] + "_ipad.mp4", f["fps"], wav, 26, 720, "fast"), "copia leggera")
+    print(contatto(fr, fuori[:-4] + "_contatto.png", max(1, f["fps"] // passo // 2)))

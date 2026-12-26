@@ -23,7 +23,8 @@ Per usarlo in un video da pubblicare serve l'ok di Giulio.
 
 ## Codice dei colori [PROPOSTA]
 Verde, bianco e rosso raccontano persone e luoghi. **L'azzurro ha un solo significato per video**, deciso prima di
-cominciare: nel "Caffè sospeso" è solo il caffè lasciato pagato; in "In piazza" è l'acqua.
+cominciare: nel "Caffè sospeso" è solo il caffè lasciato pagato. "In piazza" invece lo usa libero (acqua, vestiti, piatti):
+i due filmati servono anche a confrontare le due strade.
 
 ## Come si dirige una scena
 Ogni scena ha una riga in `regie/<film>.json`: **cosa succede, camera, luce, suono, testi, da quando a quando**.
@@ -53,7 +54,7 @@ come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia
 | `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera |
 | `clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
-I video sono in `clip/` ma non nei commit (circa 65 MB l'uno): si rifanno con un comando.
+I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.
 
 ## Fogli (`png/`)
 01-05 i fogli originali del 25/12 (regole, elementi, luci, mondo, font). 06 oggetti, 07 strada e natura, 08 case e monumenti,

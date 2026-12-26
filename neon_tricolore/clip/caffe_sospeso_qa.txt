@@ -11,9 +11,9 @@ Controlli bloccanti:
   OK    loop: differenza primo/ultimo fotogramma 2.16 (obiettivo <= 3.0)
 
 Consigli (non bloccanti):
-  ok    movimento medio 7.99 (consigliato 5.5-10.0)
+  ok    movimento medio 8.77 (consigliato 5.5-10.0)
   ok    fotogrammi fermi 0.0% (consigliato < 1.0%)
   nota  tagli netti 7 in 30.0 s (consigliato al massimo 6)
-  ok    movimento sul battito 1.03 (consigliato 1.03-1.8)
+  nota  movimento sul battito 1.02 (consigliato 1.03-1.8)
 
 ESITO: CONSEGNABILE

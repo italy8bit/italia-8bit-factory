@@ -1,0 +1,27 @@
+{
+ "video": {
+  "durata_s": 24.0,
+  "movimento_medio": 13.79,
+  "fermi_pct": 0.0,
+  "tagli_netti": [
+   2.47,
+   6.87,
+   12.4
+  ],
+  "rapporto_on_off_battito": 0.99,
+  "loop_diff": 2.41
+ },
+ "audio": {
+  "rms_db": -16.200000762939453,
+  "picco_db": -2.4000000953674316,
+  "bpm_stimato": 120,
+  "n_colpi_bassi": 35,
+  "lufs": -14.1,
+  "true_peak_dbtp": -2.2
+ },
+ "consegnabile": true,
+ "consigli": [
+  "movimento medio 13.79 (consigliato 5.5-10.0)",
+  "movimento sul battito 0.99 (consigliato 1.03-1.8)"
+ ]
+}

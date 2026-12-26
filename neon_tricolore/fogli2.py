@@ -34,7 +34,7 @@ CASE = [("CASA", U("casa", 30), 0), ("BURANO", U("burano", 28), 0), ("PALAZZO", 
         ("COLOSSEO", U("colosseo", 24), 0), ("PISA", U("pisa", 10), 0), ("DUOMO", U("duomo", 30), 0), ("TEMPIO", U("tempio", 32), 0), ("FARO", U("faro", 20), 0),
         ("CAMPANILE", U("campanile", 28), 0), ("ACQUEDOTTO", U("acquedotto", 26), 0), ("SOTTOPORTICO", U("sottoportico", 24), 0), ("PANNI STESI", U("panni", 18), 0), ("CASA IN FIORE", U("casa", 26, o=dict(muro="rosso", infissi="bianco", coperto="verde", tipo="padiglione", balconi=[[1, 0], [1, 1]], porta=0, seme=5)), 0)]
 PERSONE = [("BARISTA", "barista", "numero", 0), ("CLIENTE", "cliente", "saluta", 0), ("NONNA", "nonna", "fianchi", 0), ("PIZZAIOLO", "pizzaiolo", "gira", 0), ("VIGILE", "vigile", "stop", 0), ("GONDOLIERE", "gondoliere", "fermo", 0), ("TURISTA", "turista", "boh", .6), ("SIGNORA", "signora", "chevuoi", .1),
-           ("IMPIEGATO", "impiegato", "telefono", 0), ("NONNO", "nonno", "conte", 0), ("MUSICISTA", "musicista", "suona", 0), ("CAMERIERE", "cameriere", "serve", 0), ("RAGAZZA", "ragazza", "balla", .25), ("CONTADINO", "contadino", "ok", 0), ("SCOOTERISTA", "scooterista", "bacio", .7), ("BIMBO", "bimbo", "palleggia", .22), ("BIMBA", "bimba", "saluta", 0), ("VIAGGIATORE", "viaggiatore", "cammina", .1)]
+           ("IMPIEGATO", "impiegato", "telefono", 0), ("NONNO", "nonno", "conte", 0), ("MUSICISTA", "musicista", "suona", 0), ("CAMERIERE", "cameriere", "serve", 0), ("RAGAZZA", "ragazza", "balla", .25), ("CONTADINO", "contadino", "ok", 0), ("SCOOTERISTA", "scooterista", "saluta", .3), ("BIMBO", "bimbo", "palleggia", .42), ("BIMBA", "bimba", "balla", .1), ("VIAGGIATORE", "viaggiatore", "cammina", .1)]
 MANI = [("CHE VUOI", "pigna", {}), ("OK", "ok", {}), ("UNO", "punta", {}), ("DUE", "due", {}), ("APERTA", "aperta", {}), ("PUGNO", "pugno", {}), ("PRENDE", "presa", {}), ("RIPOSO", "rilassata", {})]
 
 
@@ -51,7 +51,7 @@ def persone():
 
 RIGHE = [("CHE VUOI", 3, 13, 1.29, dict(chi="nonna", anima="chevuoi"), (0, .125, .25, .375)), ("BUONO", 1, 14.4, 1.33, dict(chi="ragazza", anima="bacio"), (.2, .7, 1.1, 1.35)), ("BOH", 2, 15, 1.22, dict(chi="nonno", anima="boh"), (0, .5, .8, 1.2)),
          ("BEVE", 4, 14.6, 1.38, dict(chi="barista", anima="beve", tazza=True), (0, 1.0, 1.6, 2.6)), ("CAMMINA", 1, 20, .92, dict(chi="viaggiatore", anima="cammina", giro=72), (0, .25, .5, .75)), ("SUONA", 3, 15, 1.3, dict(chi="musicista", anima="suona"), (0, .06, .12, .19)),
-         ("PALLEGGIA", 4, 15.5, .72, dict(chi="bimbo", anima="palleggia"), (0, .14, .26, .4)), ("GIRA LA PIZZA", 2, 16.5, 1.42, dict(chi="pizzaiolo", anima="gira"), (0, .2, .4, .6))]
+         ("PALLEGGIA", 4, 15.5, .72, dict(chi="bimbo", anima="palleggia"), (0, .14, .26, .4)), ("GIRA LA PIZZA", 2, 18.2, 1.4, dict(chi="pizzaiolo", anima="gira", x=-.13), (0, .25, .5, .75))]
 
 
 def gesti():
