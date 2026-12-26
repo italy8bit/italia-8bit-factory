@@ -1,0 +1,135 @@
+{
+ "titolo": "The Italian Goodbye",
+ "stato": "PROVA",
+ "lingua": "en",
+ "scene_js": "goodbye",
+ "durata": 30,
+ "fps": 30,
+ "bpm": 120,
+ "loop": true,
+ "idea": "In Italia salutare non è una parola: è uno spettacolo in tre atti. Lei prova ad andare via da cena, la nonna no.",
+ "fatto": "Nessun dato da verificare: è una scenetta sulle abitudini, non sulle persone.",
+ "codice_colore": "Azzurro = casa sua, la via d'uscita: il cappotto, il cielo fuori dalla porta, la porta di casa, la luce della luna. Finché è a cena veste verde.",
+ "scene": [
+  {
+   "n": 1,
+   "nome": "tavola",
+   "da": 0,
+   "a": 3.4,
+   "t0": 0,
+   "titolo": "Ciao, andiamo!",
+   "succede": "Tutti salutano a tavola. Poi il mondo si ferma e lei ci dice la verità: non se ne va nessuno.",
+   "camera": "Tutta la tavola, avanza piano. Sul battito si butta sul suo viso e resta lì, a tu per tu.",
+   "luce": "Lampada verde sopra la tavola. Quando si confida la stanza si spegne e resta un faro solo su di lei.",
+   "suono": "Tarantella piena, poi il disco si inceppa: silenzio e voce vicina.",
+   "testi": [],
+   "chiave": [
+    0.12,
+    0.6,
+    0.93
+   ]
+  },
+  {
+   "n": 2,
+   "nome": "teatro",
+   "da": 3.4,
+   "a": 7.85,
+   "t0": 0,
+   "titolo": "Lo spettacolo",
+   "succede": "Dietro di lei si chiude un sipario. Al «show!» si riapre: una casa di bambola a tre piani, un piano per ogni atto. Si accendono uno alla volta.",
+   "camera": "Primo piano a passo lento, poi scatta indietro col sipario. Alla fine vola dentro il primo piano della casa.",
+   "luce": "Faro sul viso; poi luci di ribalta dal basso e tre luci che si accendono a tempo.",
+   "suono": "Pizzicato furbo, rullo, fanfara; tre rintocchi per i tre piani.",
+   "testi": [],
+   "mosso": [
+    4.0,
+    4.45
+   ],
+   "chiave": [
+    0.17,
+    0.62,
+    0.86
+   ]
+  },
+  {
+   "n": 3,
+   "nome": "atto1",
+   "da": 7.85,
+   "a": 13.1,
+   "t0": 0,
+   "titolo": "Atto primo: la tavola",
+   "succede": "«Si è fatta una certa»: batte il dito sul polso. Nessuno si muove. L'orologio corre, arrivano altri sei piatti e tutti ci guardano.",
+   "camera": "Scivola sopra la tavola fino a lei; poi scatta indietro e resta quasi ferma: comanda il silenzio.",
+   "luce": "Piena, da cena in famiglia. Non cambia mai: è l'orologio a dire che passa il tempo.",
+   "suono": "Valzerino da tavola, poi solo il tic tac e un plop per ogni piatto.",
+   "testi": [],
+   "chiave": [
+    0.13,
+    0.42,
+    0.93
+   ]
+  },
+  {
+   "n": 4,
+   "nome": "atto2",
+   "da": 13.1,
+   "a": 20.45,
+   "t0": 0,
+   "titolo": "Atto secondo: la porta",
+   "succede": "Cappotto, chiavi, porta aperta sull'azzurro. La nonna la richiude: si è ricordata un pettegolezzo. Lei resiste due secondi, poi si siede.",
+   "camera": "Dal basso verso la porta, primo piano con le chiavi, colpo della porta, due visi vicini. Sul «NO!» il viso resta fermo e la stanza si allarga. Alla fine vola fuori dalla porta.",
+   "luce": "Azzurro che entra dalla porta aperta; al sussurro cala tutto e resta un filo di luce sui due visi.",
+   "suono": "Accordo di speranza e chiavi; porta che sbatte: silenzio. Sussurro. Colpo d'orchestra sul «NO!».",
+   "testi": [],
+   "mosso": [
+    6.95,
+    7.35
+   ],
+   "chiave": [
+    0.13,
+    0.2,
+    0.66
+   ]
+  },
+  {
+   "n": 5,
+   "nome": "atto3",
+   "da": 20.45,
+   "a": 28.3,
+   "t0": 0,
+   "titolo": "Atto terzo: la strada",
+   "succede": "La nonna urla dal balcone di scriverle appena arriva a casa. Casa è la porta dietro. Lei rientra salutando e a ogni ciao si apre una finestra.",
+   "camera": "Dal cielo scende sul balcone, poi gira intorno a lei di mezzo giro e scopre la porta azzurra. Infine allarga su tutta la facciata.",
+   "luce": "Notte blu. La lampada sulla porta si accende sulla parola «right».",
+   "suono": "Mandolino da serenata, eco sulla voce del balcone; i ciao sono ottavi a tempo, la porta chiude sul battito.",
+   "testi": [],
+   "mosso": [
+    2.55,
+    2.95
+   ],
+   "chiave": [
+    0.22,
+    0.56,
+    0.9
+   ]
+  },
+  {
+   "n": 6,
+   "nome": "tavola",
+   "da": 28.3,
+   "a": 30,
+   "t0": -1.7,
+   "titolo": "Finally",
+   "succede": "Buio, occhi chiusi, un sospiro. Si accende la luce: sono tutti lì. È il primo fotogramma, si ricomincia.",
+   "camera": "Ferma vicino al viso; quando si accende la luce scatta indietro fino alla tavola del secondo zero.",
+   "luce": "Solo luna azzurra, poi l'interruttore: lampada accesa di colpo.",
+   "suono": "Silenzio e un sospiro. Clic. «Ciao!» di tutta la famiglia, che porta dentro l'inizio.",
+   "testi": [],
+   "chiave": [
+    0.3,
+    0.74,
+    0.97
+   ]
+  }
+ ]
+}

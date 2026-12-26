@@ -25,8 +25,8 @@ def impagina(b):
         for w, (x, y, h) in zip(W, s["sparse"]): out.append(dict(p=w["p"].strip(".…").upper(), x=x, y=y, h=h, da=w["da"], a=w["a"], via=b["a"] + s.get("resta", .3), chiave=False))
         return out
     for i, pag in enumerate(pagine):
-        H = s.get("h", modo["h"]); H = list(H) if isinstance(H, (list, tuple)) else [H] * len(pag); righe = []
-        for r, h in zip(pag, H[i * 0:]):
+        H = s.get("h", modo["h"]); H = H[i] if isinstance(H, list) and isinstance(H[0], list) else H; H = H if isinstance(H, list) else [H] * len(pag); righe = []      # una misura per tutti, una per riga, o una per riga di ogni pagina
+        for r, h in zip(pag, H):
             ps = r.split(" ")
             while sum(larghezza(p.replace("*", ""), h) for p in ps) + _spazio(h) * (len(ps) - 1) > 360 - 2 * MARGINE and h > 12: h -= 1
             righe.append((ps, h))
@@ -37,7 +37,8 @@ def impagina(b):
                 w = W[min(k, len(W) - 1)]; pezzi.append(dict(p=p.replace("*", ""), x=x + l // 2, y=y, h=h, da=w["da"], a=w["a"], chiave="*" in p)); x += l + _spazio(h); k += 1
             y += h + 12
         via = W[k]["da"] - .03 if k < len(W) else b["a"] + s.get("resta", .3)
-        for q in pezzi: q["via"] = via
+        for q, dopo in zip(pezzi, pezzi[1:] + [None]): q["via"] = via; q["a"] = min(q["a"], dopo["da"] - .05) if dopo else q["a"]      # una parola accesa per volta
+        for q in pezzi: q["largo"] = larghezza(q["p"], q["h"]) + (_spazio(q["h"]) if len([z for z in pezzi if z["y"] == q["y"]]) > 1 else 40)      # quanto puo' allargarsi quando entra, senza toccare le vicine
         out += pezzi
     return out
 
@@ -48,9 +49,7 @@ def prepara(f):
     if not v: return []
     B = sorted((b for b in v["battute"].values() if b.get("scritta")), key=lambda b: b["da"]); P = [impagina(b) for b in B]
     for i in range(len(B) - 1):
-        fine = B[i + 1]["da"] - .05; alto = lambda ps: {q["y"] > 300 for q in ps}
-        if alto(P[i]) & alto(P[i + 1]):
-            for q in P[i]: q["via"] = min(q["via"], fine)
+        for q in P[i]: q["via"] = min(q["via"], P[i + 1][0]["da"] - .05)
     return [(b, ps) for b, ps in zip(B, P)]
 
 
@@ -72,7 +71,7 @@ def disegna(img, pronte, t, fps=30):
             if viva and modo.get("trema"): dx, dy = (v * modo["trema"] // 2 for v in _tremolio(i, f))
             if s.get("modo") == "piatto" and viva: g += 2
             if fine >= 0: st, g = 3, 2
-            lim = W - 8
+            lim = min(W - 8, q.get("largo", W))
             while larghezza(q["p"], h) > lim: h -= 1
             tg = 1
             if s.get("allunga") and q["p"].startswith(tuple(s["allunga"])) and viva: n = len(q["p"]); tg = min(1, max(1 / n, (t - q["da"] + .05) / max(.1, (q["a"] - q["da"]) * .8)))

@@ -1,0 +1,469 @@
+{
+ "film": "italian_goodbye",
+ "durata": 30,
+ "attrice": {
+  "nome": "Fiamma",
+  "campione": "fiamma.wav",
+  "chi": "voce inventata con VoxCPM2 (Apache-2.0) partendo da una descrizione: donna sui trent'anni, leggero accento italiano. Non e' la copia di una persona vera."
+ },
+ "battute": [
+  {
+   "n": "01",
+   "chi": "lei",
+   "testo": "Okay, ciao! We're leaving!",
+   "regia": "shouting happily to a whole room, quick, bright, big smile, waving goodbye",
+   "prova": "r1/01_3",
+   "tempo": 1.06,
+   "scritta": {
+    "modo": "grida",
+    "pagine": [
+     [
+      "OKAY, *CIAO!*",
+      "WE'RE LEAVING!"
+     ]
+    ],
+    "h": [
+     44,
+     34
+    ]
+   },
+   "pausa": 0.16,
+   "dopo": 0.1
+  },
+  {
+   "n": "02",
+   "chi": "lei",
+   "testo": "We are not leaving.",
+   "regia": "deadpan, dry, low voice, close to the microphone, telling the truth to a friend",
+   "prova": "r1/02_2",
+   "scritta": {
+    "modo": "piatto",
+    "pagine": [
+     [
+      "WE ARE *NOT*",
+      "LEAVING."
+     ]
+    ],
+    "h": [
+     32,
+     32
+    ]
+   },
+   "tempo": 1.0,
+   "pausa": 0.16,
+   "dopo": 0.42
+  },
+  {
+   "n": "03",
+   "chi": "lei",
+   "testo": "In Italy, goodbye isn't a word.",
+   "regia": "leaning in, amused, quick and playful, smiling storyteller, natural conversation",
+   "prova": "r2/03_4",
+   "scritta": {
+    "modo": "normale",
+    "pagine": [
+     [
+      "IN ITALY,",
+      "*GOODBYE*"
+     ],
+     [
+      "ISN'T A *WORD.*"
+     ]
+    ]
+   },
+   "tempo": 1.04,
+   "pausa": 0.12,
+   "batte": [
+    "word",
+    5.0
+   ]
+  },
+  {
+   "n": "04",
+   "chi": "lei",
+   "testo": "It's a show! In three acts.",
+   "regia": "theatrical and grand, like a ringmaster announcing a show, excited",
+   "prova": "r1/04_2",
+   "tempo": 1.1,
+   "scritta": {
+    "modo": "grida",
+    "pagine": [
+     [
+      "IT'S A *SHOW!*"
+     ],
+     [
+      "IN *THREE ACTS.*"
+     ]
+    ],
+    "h": 34,
+    "y": 470,
+    "resta": 0.12
+   },
+   "pausa": 0.05,
+   "batte": [
+    "show",
+    6.0
+   ]
+  },
+  {
+   "n": "05",
+   "chi": "lei",
+   "testo": "Act one: the table.",
+   "regia": "theatrical announcer, short and punchy, mock-serious",
+   "prova": "r1/05_3",
+   "tempo": 1.1,
+   "scritta": {
+    "modo": "titolo",
+    "pagine": [
+     [
+      "ACT ONE:",
+      "*THE TABLE.*"
+     ]
+    ],
+    "h": [
+     30,
+     46
+    ],
+    "y": 104,
+    "resta": 0.12
+   },
+   "pausa": 0.16,
+   "batte": [
+    "table",
+    8.5
+   ]
+  },
+  {
+   "n": "06",
+   "chi": "lei",
+   "testo": "It's late, we should go!",
+   "regia": "fake polite, sing-song, a guest pretending to leave, stretched vowels",
+   "prova": "r1/06_3",
+   "tempo": 1.08,
+   "scritta": {
+    "modo": "normale",
+    "pagine": [
+     [
+      "IT'S LATE,",
+      "WE SHOULD *GO!*"
+     ]
+    ]
+   },
+   "pausa": 0.16,
+   "batte": [
+    "go",
+    10.0
+   ]
+  },
+  {
+   "n": "07",
+   "chi": "lei",
+   "testo": "Nobody... moves.",
+   "regia": "deadpan, very slow, low, amused, close to the microphone",
+   "prova": "r1/07_2",
+   "scritta": {
+    "modo": "piatto",
+    "pagine": [
+     [
+      "NOBODY... *MOVES.*"
+     ]
+    ],
+    "h": 30,
+    "y": 474,
+    "allunga": [
+     "NOBODY"
+    ]
+   },
+   "tempo": 1.0,
+   "pausa": 0.34,
+   "batte": [
+    "moves",
+    12.0
+   ]
+  },
+  {
+   "n": "08",
+   "chi": "lei",
+   "testo": "Act two: the door!",
+   "regia": "theatrical announcer, punchy, hopeful, faster",
+   "prova": "r1/08_2",
+   "tempo": 1.12,
+   "scritta": {
+    "modo": "titolo",
+    "pagine": [
+     [
+      "ACT TWO:",
+      "*THE DOOR!*"
+     ]
+    ],
+    "h": [
+     30,
+     46
+    ],
+    "y": 104,
+    "resta": 0.12
+   },
+   "pausa": 0.16,
+   "batte": [
+    "door",
+    14.0
+   ]
+  },
+  {
+   "n": "10",
+   "chi": "lei",
+   "testo": "and NOW, Nonna remembers the gossip!",
+   "detto": "and NOW, Nohnna remembers the gossip!",
+   "regia": "exasperated and funny, explosive on the word now, fast, in disbelief",
+   "prova": "r2/10_4",
+   "scritta": {
+    "modo": "grida",
+    "pagine": [
+     [
+      "AND *NOW,*"
+     ],
+     [
+      "*NONNA* REMEMBERS",
+      "THE *GOSSIP!*"
+     ]
+    ],
+    "h": [
+     [
+      46
+     ],
+     [
+      30,
+      40
+     ]
+    ]
+   },
+   "tempo": 1.1,
+   "pausa": 0.14,
+   "batte": [
+    "now",
+    15.0
+   ]
+  },
+  {
+   "n": "11",
+   "chi": "nonna",
+   "testo": "Did you hear about Carla?",
+   "regia": "whispering, breathy, excited old lady sharing a juicy secret",
+   "prova": "r1/11_3",
+   "volume": -3,
+   "scritta": {
+    "modo": "sussurra",
+    "pagine": [
+     [
+      "DID YOU HEAR",
+      "ABOUT *CARLA?*"
+     ]
+    ],
+    "h": [
+     22,
+     24
+    ]
+   },
+   "tempo": 1.04,
+   "pausa": 0.16,
+   "batte": [
+    "carla",
+    17.75
+   ]
+  },
+  {
+   "n": "12",
+   "chi": "lei",
+   "testo": "NO! Tell me everything!",
+   "regia": "thrilled gossip lover, gasping, excited, fast, delighted",
+   "prova": "r2/12_2",
+   "scritta": {
+    "modo": "grida",
+    "pagine": [
+     [
+      "*NO!*"
+     ],
+     [
+      "TELL ME",
+      "*EVERYTHING!*"
+     ]
+    ],
+    "h": [
+     [
+      84
+     ],
+     [
+      32,
+      40
+     ]
+    ]
+   },
+   "tempo": 1.0,
+   "pausa": 0.14,
+   "batte": [
+    "no",
+    18.5
+   ]
+  },
+  {
+   "n": "13",
+   "chi": "lei",
+   "testo": "Act three: the street.",
+   "regia": "theatrical announcer, tired but still grand",
+   "prova": "r1/13_3",
+   "tempo": 1.16,
+   "scritta": {
+    "modo": "titolo",
+    "pagine": [
+     [
+      "ACT THREE:",
+      "*THE STREET.*"
+     ]
+    ],
+    "h": [
+     30,
+     42
+    ],
+    "y": 104
+   },
+   "pausa": 0.16,
+   "batte": [
+    "street",
+    21.0
+   ]
+  },
+  {
+   "n": "14",
+   "chi": "nonna",
+   "testo": "Text me when you get home!",
+   "regia": "an old grandmother shouting from a balcony, loud, loving, raspy",
+   "prova": "r1/14_3",
+   "tempo": 1.12,
+   "scritta": {
+    "modo": "grida",
+    "pagine": [
+     [
+      "TEXT ME WHEN",
+      "YOU GET *HOME!*"
+     ]
+    ],
+    "h": 32
+   },
+   "pausa": 0.16,
+   "batte": [
+    "home",
+    22.55
+   ]
+  },
+  {
+   "n": "15",
+   "chi": "lei",
+   "testo": "Nonna... I live right there.",
+   "detto": "Nohnna... I live right there.",
+   "regia": "tired, flat, exasperated but affectionate, low voice, dry",
+   "prova": "r2/15_2",
+   "scritta": {
+    "modo": "piatto",
+    "pagine": [
+     [
+      "NONNA..."
+     ],
+     [
+      "I LIVE",
+      "*RIGHT THERE.*"
+     ]
+    ],
+    "h": [
+     [
+      30
+     ],
+     [
+      28,
+      34
+     ]
+    ]
+   },
+   "tempo": 1.05,
+   "pausa": 0.22,
+   "batte": [
+    "right",
+    24.5
+   ]
+  },
+  {
+   "n": "17",
+   "chi": "lei",
+   "testo": "Ciao, ciao! Ciao ciao ciao ciao ciao!",
+   "regia": "waving goodbye to many people, fast, cheerful, laughing, out of breath",
+   "prova": "r2/16b_1",
+   "scritta": {
+    "modo": "sparse",
+    "sparse": [
+     [
+      62,
+      250,
+      26
+     ],
+     [
+      180,
+      250,
+      26
+     ],
+     [
+      298,
+      250,
+      26
+     ],
+     [
+      58,
+      398,
+      24
+     ],
+     [
+      302,
+      398,
+      24
+     ],
+     [
+      180,
+      452,
+      34
+     ],
+     [
+      180,
+      452,
+      40
+     ]
+    ]
+   },
+   "tempo": 1.3,
+   "pausa": 0.07,
+   "batte": [
+    "ciao",
+    25.5
+   ]
+  },
+  {
+   "n": "18",
+   "chi": "lei",
+   "testo": "Finally.",
+   "regia": "long relieved sigh, soft, smiling, alone at last",
+   "prova": "r2/17_2",
+   "scritta": {
+    "modo": "sussurra",
+    "pagine": [
+     [
+      "*FINALLY.*"
+     ]
+    ],
+    "h": 26
+   },
+   "tempo": 1.0,
+   "pausa": 0.16,
+   "batte": [
+    "finally",
+    28.6
+   ]
+  }
+ ]
+}
