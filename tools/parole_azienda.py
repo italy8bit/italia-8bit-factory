@@ -43,4 +43,6 @@ def main(modello=None):
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         sys.path.insert(0, sys.argv[1])
+    if len(sys.argv) > 3:                                     # altra cartella di voci (es. audio/voice/azienda/prove/)
+        DIR = sys.argv[3]
     main(sys.argv[2] if len(sys.argv) > 2 else None)

@@ -1,0 +1,53 @@
+{
+ "righe": [
+  {
+   "id": "p1",
+   "chi": "C",
+   "testo": "Dove vai? Fai mezza giornata?",
+   "inizio": 0.7,
+   "fine": 2.554
+  },
+  {
+   "id": "p2",
+   "chi": "A",
+   "testo": "Il turno è finito. E pure io.",
+   "inizio": 3.55,
+   "fine": 5.123
+  },
+  {
+   "id": "p3",
+   "chi": "F",
+   "testo": "Piacere! Papà dice che sono portato.",
+   "inizio": 11.45,
+   "fine": 13.244
+  },
+  {
+   "id": "p4",
+   "chi": "C",
+   "testo": "Si è fatto da solo. Come me.",
+   "inizio": 14.2,
+   "fine": 15.77
+  },
+  {
+   "id": "p5",
+   "chi": "C",
+   "testo": "Grazie, papà.",
+   "inizio": 19.0,
+   "fine": 20.001
+  },
+  {
+   "id": "p6",
+   "chi": "C",
+   "testo": "Ragazzi, c'è crisi.",
+   "inizio": 22.5,
+   "fine": 23.734
+  },
+  {
+   "id": "p7",
+   "chi": "C",
+   "testo": "Siamo tutti sulla stessa barca.",
+   "inizio": 24.4,
+   "fine": 26.529
+  }
+ ]
+}

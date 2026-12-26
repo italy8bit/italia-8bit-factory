@@ -46,3 +46,6 @@ output/azienda/05_*_qa.*
 output/azienda/06_*.mp4
 !output/azienda/06_*_ipad.mp4
 output/azienda/06_*_qa.*
+output/azienda/08_*.mp4
+!output/azienda/08_*_ipad.mp4
+output/azienda/08_*_qa.*

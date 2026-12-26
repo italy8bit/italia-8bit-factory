@@ -40,6 +40,7 @@ from tools.storyboard_who_is_alex import ALTEZZA_M, NPC_M, PX_K1, proietta, walk
 W, H, FPS, P = 360, 640, 30, 8.0
 OUT, TMP = "output/azienda", "output/azienda/_proof"
 PULITI = "output/azienda/_puliti"                           # fotogrammi senza titoli, sottotitoli e firma: le scritte si mettono al montaggio
+VOX = "audio/voice/azienda"                                    # cartella delle voci (le prove ne usano un'altra)
 RIQUADRO = False                                              # True = sottotitoli piccoli nel riquadro blu
 PAROLE, SUB_Y = "audio/voice/azienda/parole.json", 500
 C, STANCO = SB.C, SB.STANCO
@@ -234,7 +235,7 @@ def talk(idd, t):
     if not v["inizio"] <= t < v["fine"]:
         return 0
     if idd not in _LV:
-        x, sr = sf.read(f"audio/voice/azienda/{idd}.wav", dtype="float32")
+        x, sr = sf.read(f"{VOX}/{idd}.wav", dtype="float32")
         h = sr // 15                                          # la bocca cambia ogni 2 fotogrammi
         e = np.array([np.sqrt(np.mean(x[k * h:(k + 1) * h] ** 2)) for k in range(max(1, len(x) // h))])
         r = np.percentile(e, 90)
@@ -658,7 +659,7 @@ def audio(parte_n, intero=False):
     for r in VOCI:
         if r["inizio"] >= b:
             continue
-        x, vsr = sf.read(f"audio/voice/azienda/{r['id']}.wav", dtype="float64")
+        x, vsr = sf.read(f"{VOX}/{r['id']}.wav", dtype="float64")
         x = np.interp(np.arange(int(len(x) * sr / vsr)) / sr, np.arange(len(x)) / vsr, x)
         j = int(r["inizio"] * sr)
         x = passa_alto(x, 200, sr, 8)[:n - j]

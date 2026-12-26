@@ -84,7 +84,7 @@ export async function create(spec, { W, H }) {
           const dd = Math.hypot(pos[b] - isl.x, pos[b + 2] - isl.z) - isl.r;
           if (dd < 30) c.lerp(dd < 9 ? SHALLOW2 : SHALLOW, Math.min(1, (30 - dd) / 12));
         }
-        if (hm > 0.62 * A * (1 - 0.25 * storm) && hash(i, j + t, 9) > 0.35) c.copy(FOAM);   // creste bianche
+        if (spec.schiuma !== false && hm > 0.62 * A * (1 - 0.25 * storm) && hash(i, j + t, 9) > 0.35) c.copy(FOAM);   // creste bianche
         else {                                               // riflesso del sole: la faccia rimanda il sole in camera
           const ax = pos[b + 3] - pos[b], ay = pos[b + 4] - pos[b + 1], az = pos[b + 5] - pos[b + 2];
           const bx = pos[b + 6] - pos[b], by = pos[b + 7] - pos[b + 1], bz = pos[b + 8] - pos[b + 2];

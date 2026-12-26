@@ -22,7 +22,12 @@ NPC = {
     "capo2":   dict(eta="anziano", sesso="m", pelle="pelle", capelli="grigio", fase=0.5, rughe="guance", bocca_giu=1.0),
     "figlio":  dict(eta="adulto", sesso="m", pelle="pelle2", capelli="nero", fase=2.0),
     "collega": dict(eta="adulto", sesso="m", pelle="pelle", capelli="castano", fase=3.5, bocca_giu=0.6),
+    # solo per le scene di prova del 26/12: il capo in barca (cappello da capitano), il capo da bambino (coi baffi), suo padre
+    "capo_mare":  dict(eta="anziano", sesso="m", pelle="pelle", capelli="grigio", fase=0.5, rughe="guance", bocca_giu=1.0),
+    "capo_bimbo": dict(eta="bimbo", sesso="m", pelle="pelle", capelli="grigio", fase=1.0),
+    "fondatore":  dict(eta="anziano", sesso="m", pelle="pelle", capelli="grigio", fase=2.5, rughe="guance", bocca_giu=1.0),
 }
+CALVI = ("capo", "capo2", "capo_mare", "capo_bimbo", "fondatore")
 ORDINE = ("capo", "figlio", "collega", "capo2")
 for _n, _d in NPC.items():
     NB.FASI[_n] = _d["fase"]
@@ -57,8 +62,10 @@ def _giacca(F, c, giacca, gilet, cravatta):
 def vesti(F, c):
     x, k, top, base, kx, ky, n = c.x, c.k, c.top, c.base, c.ux, c.uy, c.nome
     body = c.corpo()
-    if n == "capo":
+    if n in ("capo", "capo_mare", "capo_bimbo"):
         _giacca(F, c, "navy", "grigio", "rosso")
+    elif n == "fondatore":
+        _giacca(F, c, "marrone", "crema", "oro")
     elif n == "capo2":
         _giacca(F, c, "marrone", "crema", "verde")
     elif n == "figlio":                                # gilet imbottito sopra la camicia bianca aperta
@@ -105,9 +112,17 @@ def _occhiali(F, c, scuri=False, dy=0.0):
     line(F, [(c.x - 1.0 * k, ey - 0.8 * k), (c.x + 1.0 * k, ey - 0.8 * k)], 1.0, P["scuro" if scuri else "oro"][1])
 
 
+def cappello(F, x, hy, k, hrx):
+    """Da capitano: cupola bianca, fascia blu, visiera nera, fregio d'oro (nessun marchio). hrx in pixel, come c.hrx."""
+    layer(F, oval(F, x, hy - 13.5 * k, hrx + 3 * k, 6.4 * k) & (F.Y < hy - 10 * k), [(None, "bianco")], blur=3 * k)
+    layer(F, (np.abs(F.X - x) < hrx - 0.5 * k) & (np.abs(F.Y - hy + 9.6 * k) < 2.0 * k), [(None, "navy")], blur=2 * k)
+    layer(F, oval(F, x, hy - 7.6 * k, hrx * 0.86, 2.3 * k) & (F.Y > hy - 8.4 * k), [(None, "scuro")], blur=1.5 * k)
+    layer(F, oval(F, x, hy - 11.6 * k, 2.6 * k, 2.4 * k), [(None, "oro", 0.2)], blur=1 * k)
+
+
 def capelli(F, c):
     x, hy, k, d, n, hrx, hry, cap = c.x, c.hy, c.k, c.dietro, c.nome, c.hrx, c.hry, c.cap
-    if n in ("capo", "capo2"):                         # calvo: corona di capelli grigi, riporto sottile, baffi
+    if n in CALVI:                                      # calvo: corona di capelli grigi, riporto sottile, baffi
         if d:
             m = oval(F, x, hy + 1 * k, hrx + 1 * k, hry - 1 * k) & (F.Y > hy - 3 * k) & (F.Y < hy + 9 * k)
             layer(F, m, [(None, "grigio")], blur=3 * k)
@@ -121,6 +136,8 @@ def capelli(F, c):
             for s in (-1, 1):
                 layer(F, oval(F, x + s * 2.9 * k, hy + 7.9 * k, 3.7 * k, 1.8 * k, ang=-s * 16), [(None, "grigio", 0.05)], blur=2 * k)
             _occhiali(F, c)
+        if n == "capo_mare":
+            cappello(F, x, hy, k, hrx)
     elif n == "figlio":                                # ciuffo alto col gel, lati corti, occhiali da sole sulla testa
         if d:
             layer(F, oval(F, x, hy - 1 * k, hrx + 1 * k, hry + 0.6 * k) & (F.Y < hy + 7 * k), [(None, cap)], blur=4 * k)
