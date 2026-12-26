@@ -1,0 +1,87 @@
+"""I colori di Manifesto, tutti in questo file.
+
+Il motore (js/disegno.js) calcola luci, ombre e puntini sempre con le stesse chiavi, cioe' i colori della prima versione. Solo alla fine ogni chiave
+diventa il colore della tavolozza in uso: cambiare una tinta non sposta un pixel e non ridisegna niente.
+
+Due tavolozze: "manifesto" (Giulio, 26/12/2026) e "neon" (la prima, 25/12/2026, per confronto). Per provare colori nuovi se ne aggiunge un'altra
+accanto, con un nome suo: quella approvata non si tocca.
+  python3 -m manifesto.film piazza                         tavolozza "manifesto"
+  MANIFESTO_COLORI=neon python3 -m manifesto.film piazza   tavolozza "neon"
+"""
+from __future__ import annotations
+import os, re
+import numpy as np
+
+# I sei colori di Giulio. Tutto il resto sono le loro ombre (vanno verso il Navy) e le loro luci (vanno verso l'Ivory).
+NAVY, BLUE, GREEN, TOMATO = "101B35", "347FAF", "399565", "D94F45"      # elementi
+IVORY, SUN = "F2E9D8", "EAB957"                                         # caption: base e parola in evidenza. L'Ivory fa anche i bianchi degli elementi
+
+MANIFESTO = dict(
+    # sette toni dal piu' scuro al piu' chiaro; il quarto e' il colore pieno
+    scala=[f"070E21 {NAVY} 15233E 1A2C4A 213859 29466B 345C84",           # 0 suolo e fondo
+           f"0E3832 0C5947 1E7D59 {GREEN} 4CA871 76C086 D3E6BF",          # 1 verde
+           f"293651 45546F 6C7B92 99A6B8 C0CAD4 E3DFD5 {IVORY}",          # 2 bianco: luce calda, ombra fredda
+           f"501F29 842A37 B73D3E {TOMATO} E45E50 ED7E6C F6C4AE",         # 3 rosso
+           f"152F4D 1E4A73 296A98 {BLUE} 4797C2 75BAD8 C5E5E7",           # 4 azzurro
+           "091123 0F1A32 16243F 1E314F 284164 345C84 6594B7"],           # 5 blu scuro (muri interni, occhi, capelli, scarpe)
+    bordo=f"{NAVY} 0C5947 3F4E69 842A37 1E4A73 233959",
+    alone="213859 276254 5D6A81 843F44 2F6F9B 213859", alone2="1A2C4A 143B42 2F3C56 472A3B 224A6F 1A2C4A",      # vicino, lontano
+    tinte="173143 17494A 256A58 358A62 321F35 5C2333 8F333A C94A42 1B3555 1F4A6F 306F9C 4C9EC7",                # muri e pavimento toccati da luce verde, rossa, azzurra
+    velo=NAVY,
+    # testi: base (2) sempre Ivory, parola chiave sempre Sun. su, giu = meta' alta e bassa della lettera
+    testo={2: dict(su=IVORY, giu="E0D8C9", lampo="FFFAEE", esce="6C7B92", bordo=NAVY, alone="64708F 2A3654", pieno=1.),
+           0: dict(su=SUN, giu="DDA746", lampo="FFF0CF", esce="8C6A35", bordo=NAVY, alone="99662E 46301F", pieno=1.)})
+
+
+def _toni(s): return np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in s.split()], float)
+
+
+def _chiavi():
+    """Le chiavi si leggono dal motore, cosi' esistono in un posto solo: scala (6 righe), bordo, alone, alone2, tinte del pavimento, tinte dei muri."""
+    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "js", "disegno.js"), encoding="utf8").read(); r = re.findall(r"hx\('([0-9A-F ]+)'\)", js)[:11]
+    assert [len(x.split()) for x in r] == [7] * 6 + [6, 6, 6, 7, 12] and set(r[9].split()) <= set(r[10].split()), "tavolozza del motore cambiata"
+    return r
+
+
+class Tavolozza:
+    def __init__(s, nome, scala, bordo, alone, alone2, tinte, velo, testo):
+        s.nome = nome; s.scala = [_toni(x) for x in scala]; s.velo = _toni(velo)[0]
+        T = {k: {c: (_toni(v) if isinstance(v, str) else v) for c, v in d.items()} for k, d in testo.items()}; s.testo = {k: T.get(k, T.get(0)) for k in (1, 2, 3, 4)}
+        K = _chiavi(); chiavi = np.concatenate([_toni(x) for x in K[:9] + [K[10]]]).astype(int); nuovi = np.concatenate(s.scala + [_toni(x) for x in (bordo, alone, alone2, tinte)]).astype(np.uint8); assert len(chiavi) == len(nuovi)
+        s.coppie = {}
+        for k, v in zip(chiavi, nuovi):
+            c = tuple(int(x) for x in v); assert s.coppie.setdefault(tuple(int(x) for x in k), c) == c, f"la chiave {k} ha due colori: {c} e {s.coppie[tuple(int(x) for x in k)]}"
+        s.uguale = all(k == v for k, v in s.coppie.items()); s._lut = None
+
+    def scambia(s, img):
+        """Fotogrammi del motore (…, 3 o 4 canali) -> stessi pixel, colori di questa tavolozza."""
+        if s.uguale: return img
+        if s._lut is None:
+            s._lut = np.zeros(1 << 24, np.uint8); s._col = np.zeros((len(s.coppie) + 1, 3), np.uint8)
+            for i, ((r, g, b), v) in enumerate(s.coppie.items(), 1): s._lut[r << 16 | g << 8 | b] = i; s._col[i] = v
+        out = img.copy(); piano = out.reshape(-1, *img.shape[-3:]) if img.ndim > 3 else out[None]
+        for f in piano:
+            i = s._lut[f[..., 0].astype(np.uint32) << 16 | f[..., 1].astype(np.uint32) << 8 | f[..., 2]]
+            if not i.all(): raise ValueError(f"colore fuori tavolozza: {f[i == 0][0][:3]}")
+            f[..., :3] = s._col[i]
+        return out
+
+
+def _neon():
+    """La prima versione: i colori sono le chiavi stesse. I testi hanno il colore della loro famiglia."""
+    K = _chiavi(); t = [x.split() for x in K[:6]]; b, a1, a2 = (K[i].split() for i in (6, 7, 8)); T = {}
+    for k in (1, 2, 3, 4): u = 6 if k == 2 else 4; T[k] = dict(su=t[k][u], giu=t[k][u - 1], lampo=t[k][6], esce=t[k][3 if k == 2 else 2], bordo=b[k], alone=f"{a1[k]} {a2[k]}", pieno=.92)
+    return dict(scala=K[:6], bordo=K[6], alone=K[7], alone2=K[8], tinte=K[10], velo="0A1130", testo=T)
+
+
+TAVOLOZZE = {"manifesto": Tavolozza("manifesto", **MANIFESTO), "neon": Tavolozza("neon", **_neon())}
+ORA = TAVOLOZZE[os.environ.get("MANIFESTO_COLORI", "manifesto")]
+
+
+def usa(nome):
+    """Cambia tavolozza da qui in poi. Torna il nome di quella di prima."""
+    global ORA
+    prima, ORA = ORA.nome, TAVOLOZZE[nome]; return prima
+
+
+def rgb(c): return tuple(int(v) for v in np.asarray(c).reshape(3))

@@ -1,0 +1,306 @@
+{
+  "titolo": "In piazza",
+  "stato": "PROVA",
+  "lingua": "it",
+  "scene_js": "piazza",
+  "durata": 24,
+  "fps": 30,
+  "bpm": 120,
+  "loop": true,
+  "idea": "Un solo piano sequenza, senza stacchi: otto movimenti di camera uno dentro l'altro. Serve da vocabolario: per ogni scena futura si può dire \"qui voglio la gru\", \"qui lo schiaffo\".",
+  "codice_colore": "Verde, bianco e rosso = persone e paese. Azzurro libero (acqua, vestiti, piatti), per confronto col codice rigido del Caffè sospeso.",
+  "scene": [
+    {
+      "n": 1,
+      "nome": "piazza",
+      "da": 0,
+      "a": 2.5,
+      "t0": 0,
+      "titolo": "Orbita",
+      "succede": "L'impasto lanciato in aria copre la luna: con le bolle sembra una luna coi crateri. Ricade sul dito del pizzaiolo e gira. Dietro, il forno di vetro con il fuoco acceso.",
+      "camera": "Ferma un istante sulla luna, poi scende insieme all'impasto e gira attorno al pizzaiolo: 110 gradi in un secondo e mezzo.",
+      "luce": "Bianca da un faro alto a destra; rosso caldo che esce dal forno e gli accende la schiena.",
+      "suono": "Mandolino solo, poi entra la cassa quando prende l'impasto.",
+      "testi": [
+        {
+          "testo": "1 *ORBITA*",
+          "da": 0.5,
+          "a": 2.2,
+          "y": 104,
+          "h": 28,
+          "chiave": 1,
+          "entra": "neon",
+          "passo": 0.125,
+          "velo": 0.6
+        },
+        {
+          "testo": "LA CAMERA GIRA ATTORNO AL SOGGETTO",
+          "da": 0.75,
+          "a": 2.2,
+          "y": 144,
+          "h": 13,
+          "entra": "neon",
+          "passo": 0.0625,
+          "velo": 0.45,
+          "glow": 6
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "nome": "piazza",
+      "da": 2.5,
+      "a": 6,
+      "t0": 2.5,
+      "titolo": "Insegue",
+      "succede": "Passa la ragazza in scooter, vicinissima. La coda le vola fuori dal casco. Dietro scorrono fontana, chiesa e case.",
+      "camera": "Si aggancia allo scooter: prima lo lascia passare, poi lo affianca e lo supera di fianco, infine gli torna dietro.",
+      "luce": "Un faro la segue come a teatro; il fanale dello scooter illumina davvero la piazza.",
+      "suono": "Motorino che passa da sinistra a destra, tamburello.",
+      "testi": [
+        {
+          "testo": "2 *INSEGUE*",
+          "da": 0.25,
+          "a": 3.2,
+          "y": 104,
+          "h": 28,
+          "chiave": 3,
+          "entra": "neon",
+          "passo": 0.125,
+          "velo": 0.6
+        },
+        {
+          "testo": "CORRE INSIEME A CHI SI MUOVE",
+          "da": 0.5,
+          "a": 3.2,
+          "y": 144,
+          "h": 13,
+          "entra": "neon",
+          "passo": 0.0625,
+          "velo": 0.45,
+          "glow": 6
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "nome": "piazza",
+      "da": 6,
+      "a": 8,
+      "t0": 6,
+      "titolo": "Schiaffo",
+      "succede": "Il vigile ferma lo scooter. Colpo di frusta: la nonna si è alzata da tavola. \"Ma che vuoi?\"",
+      "camera": "Ferma mezzo secondo, poi mezzo giro in 12 fotogrammi: le righe di pixel si allungano come nei fumetti. Atterra sul battito.",
+      "luce": "Faro bianco sul vigile, lampada della tavola sulla nonna.",
+      "suono": "Fischietto, vuoto, frustata, colpo di piatto.",
+      "testi": [
+        {
+          "testo": "3 *SCHIAFFO*",
+          "da": 0.25,
+          "a": 1.7,
+          "y": 104,
+          "h": 28,
+          "chiave": 1,
+          "entra": "neon",
+          "passo": 0.125,
+          "velo": 0.6
+        },
+        {
+          "testo": "GIRA DI SCATTO, MEZZO GIRO",
+          "da": 0.5,
+          "a": 1.7,
+          "y": 144,
+          "h": 13,
+          "entra": "neon",
+          "passo": 0.0625,
+          "velo": 0.45,
+          "glow": 6
+        }
+      ],
+      "mosso": [
+        0.55,
+        0.97
+      ]
+    },
+    {
+      "n": 4,
+      "nome": "piazza",
+      "da": 8,
+      "a": 10.5,
+      "t0": 8,
+      "titolo": "Gru",
+      "succede": "La nonna resta giù con le mani a pigna. Si scopre la tavola, poi le lampadine della festa.",
+      "camera": "Sale di nove metri in due secondi e mezzo mentre l'occhio scende: dal primo piano alla pianta della tavola.",
+      "luce": "La lampada disegna un cerchio di luce attorno alla tavola: il resto della piazza va in ombra.",
+      "suono": "La melodia si apre, entrano i violini di sintetizzatore.",
+      "testi": [
+        {
+          "testo": "4 *GRU*",
+          "da": 0.25,
+          "a": 2.2,
+          "y": 104,
+          "h": 28,
+          "chiave": 3,
+          "entra": "neon",
+          "passo": 0.125,
+          "velo": 0.6
+        },
+        {
+          "testo": "SALE DAL VOLTO AI TETTI",
+          "da": 0.5,
+          "a": 2.2,
+          "y": 144,
+          "h": 13,
+          "entra": "neon",
+          "passo": 0.0625,
+          "velo": 0.45,
+          "glow": 6
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "nome": "piazza",
+      "da": 10.5,
+      "a": 13,
+      "t0": 10.5,
+      "titolo": "Dall'alto",
+      "succede": "Quattro amici, quattro cappelli, una pizza. Al dodicesimo secondo i bicchieri si toccano.",
+      "camera": "A piombo sulla tavola: scende da dieci a quattro metri girando di un quarto di giro.",
+      "luce": "Una sola lampada sopra la tavola, ombre lunghe a raggiera.",
+      "suono": "Tintinnio dei bicchieri sul battito.",
+      "testi": [
+        {
+          "testo": "5 *DALL'ALTO*",
+          "da": 0.25,
+          "a": 2.2,
+          "y": 104,
+          "h": 28,
+          "chiave": 1,
+          "entra": "neon",
+          "passo": 0.125,
+          "velo": 0.6
+        },
+        {
+          "testo": "GUARDA A PIOMBO E GIRA",
+          "da": 0.5,
+          "a": 2.2,
+          "y": 144,
+          "h": 13,
+          "entra": "neon",
+          "passo": 0.0625,
+          "velo": 0.45,
+          "glow": 6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "nome": "piazza",
+      "da": 13,
+      "a": 15.5,
+      "t0": 13,
+      "titolo": "Attraversa",
+      "succede": "Dalla tavola si vola sopra un bimbo che palleggia, si passa sotto la casa di vetro e si esce sul mare. In fondo, il Vesuvio e un turista a braccia aperte.",
+      "camera": "Si tuffa, si raddrizza e infila il sottoportico in corsa, a un metro e sessanta da terra.",
+      "luce": "La lanterna del passaggio, poi l'azzurro del mare di notte.",
+      "suono": "Il suono diventa stretto nel passaggio e si riapre sul mare.",
+      "testi": [
+        {
+          "testo": "6 *ATTRAVERSA*",
+          "da": 0.25,
+          "a": 2.2,
+          "y": 104,
+          "h": 28,
+          "chiave": 3,
+          "entra": "neon",
+          "passo": 0.125,
+          "velo": 0.6
+        },
+        {
+          "testo": "PASSA DENTRO LE COSE",
+          "da": 0.5,
+          "a": 2.2,
+          "y": 144,
+          "h": 13,
+          "entra": "neon",
+          "passo": 0.0625,
+          "velo": 0.45,
+          "glow": 6
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "nome": "piazza",
+      "da": 15.5,
+      "a": 19,
+      "t0": 15.5,
+      "titolo": "Vertigine",
+      "succede": "Il turista resta grande uguale, il Vesuvio alle sue spalle diventa enorme.",
+      "camera": "La camera arretra di quasi sei metri mentre l'obiettivo si stringe: la figura non cambia, lo sfondo sì.",
+      "luce": "Faro bianco dal sottoportico, riflesso azzurro del mare di lato.",
+      "suono": "Nota tenuta che sale piano, senza batteria.",
+      "testi": [
+        {
+          "testo": "7 *VERTIGINE*",
+          "da": 0.25,
+          "a": 3.2,
+          "y": 104,
+          "h": 28,
+          "chiave": 1,
+          "entra": "neon",
+          "passo": 0.125,
+          "velo": 0.6
+        },
+        {
+          "testo": "LUI STA FERMO, IL MONDO CRESCE",
+          "da": 0.5,
+          "a": 3.2,
+          "y": 144,
+          "h": 13,
+          "entra": "neon",
+          "passo": 0.0625,
+          "velo": 0.45,
+          "glow": 6
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "nome": "piazza",
+      "da": 19,
+      "a": 24,
+      "t0": 19,
+      "titolo": "Volo",
+      "succede": "Mezzo giro attorno al turista, il paese visto dal mare, le campane, poi la piazza dall'alto: il musicista, la fontana. Il pizzaiolo rilancia l'impasto e si ricomincia.",
+      "camera": "Esce sul mare, sale a quattordici metri, plana sopra i tetti e atterra dove era partita.",
+      "luce": "Chiesa illuminata dal basso, lampioni, un riflettore sul musicista, fontana azzurra. In fondo il rosso del forno.",
+      "suono": "Tutta la banda in maggiore, campane, vento.",
+      "testi": [
+        {
+          "testo": "8 *VOLO*",
+          "da": 0.25,
+          "a": 4.7,
+          "y": 104,
+          "h": 28,
+          "chiave": 3,
+          "entra": "neon",
+          "passo": 0.125,
+          "velo": 0.6
+        },
+        {
+          "testo": "GIRA, PLANA E RIPARTE",
+          "da": 0.5,
+          "a": 4.7,
+          "y": 144,
+          "h": 13,
+          "entra": "neon",
+          "passo": 0.0625,
+          "velo": 0.45,
+          "glow": 6
+        }
+      ]
+    }
+  ]
+}
