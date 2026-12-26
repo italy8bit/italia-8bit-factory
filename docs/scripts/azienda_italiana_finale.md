@@ -22,7 +22,7 @@
 - `017.22` **Capo:** Trentanove di febbre? Va bene, dai. Oggi esci alle cinque.
 - `020.65` **Narratore:** La salute è importante. Quella del fatturato.
 - `023.62` **Narratore:** Il titolare ha avuto il raffreddore nell'ottantasette. Ne parla ancora.
-- `027.89` **Capo:** Bravo! Però starnutisci in pausa.
+- `027.82` **Capo:** Bravo! Però starnutisci in pausa.
 
 ### 4. La carriera
 - `030.67` **Narratore:** La carriera richiede pazienza. Dopo cinque anni, cento euro in più. Dopo venti, forse, responsabile.

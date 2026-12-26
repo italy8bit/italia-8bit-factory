@@ -131,7 +131,7 @@ def alex_rema(fr, depth, t, cam, i, espr=None, parla=0):
     # schizzi: dove la pala entra in acqua
     if giu > 0.6:
         px, py = cx + s * dx * (R + 12 * k), cy + s * dy * (R + 12 * k)
-        rg = np.random.default_rng(int(fase(t) * 2))
+        rg = np.random.default_rng(int(fase(t) * 2) % 9973)
         u = (giu - 0.6) / 0.4
         for _ in range(14):
             q, z = rg.uniform(-1, 1), rg.uniform(0.3, 1)

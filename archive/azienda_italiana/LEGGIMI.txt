@@ -1,0 +1,11 @@
+ARCHIVIO: "COME FUNZIONA UN'AZIENDA ITALIANA" (106 s, 9:16, italiano, Alex dipendente, loop perfetto)
+Copione approvato da Andrei il 26/12/2026 (più dei 90 s della Bibbia, solo per questo video: 1987 e yacht restano).
+- azienda_italiana_final.mp4: video da pubblicare (copia leggera 1080x1920, stesso audio dell'originale)
+- thumb_1_yacht.png, thumb_2_reato.png: copertine 9:16 IMPACT
+- azienda_italiana_caption.txt: titolo, caption, descrizione, hashtag, testi per piattaforma
+- azienda_italiana_qa.txt: controllo qualità; azienda_italiana_contact.jpg: un fotogramma ogni 0,5 s
+Rigenerare l'originale:
+  python3 -m tools.proof_azienda puliti 0 90        (scene del video da 90 s, circa 27 minuti)
+  python3 -m tools.voce_azienda_finale && python3 -m tools.azienda_finale scaletta && python3 -m tools.parole_azienda FW MODELLO audio/voice/azienda/finale/
+  python3 -m tools.azienda_finale scene && python3 -m tools.azienda_finale monta     (circa 25 minuti)
+  python3 -m tools.thumb_azienda
