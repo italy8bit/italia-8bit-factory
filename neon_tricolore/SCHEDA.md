@@ -38,7 +38,7 @@ vertigine, volo.
 **Scie**: per una frustata si scrive `"mosso": [da, a]` nella scena; le righe di pixel si allungano come nei fumetti.
 
 ## Persone
-19 personaggi con braccia, mani con 5 dita, ginocchia e gomiti che si piegano; 31 gesti a tempo di musica (che vuoi, boh, bacio,
+18 personaggi con braccia, mani con 5 dita, ginocchia e gomiti che si piegano; 31 gesti a tempo di musica (che vuoi, boh, bacio,
 uno, due, ok, stop, brinda, suona, impasta, gira la pizza, guida, palleggia...). Teste grandi, facce semplici, pelle bianca
 come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia e gambe (Bibbia 2.16).
 

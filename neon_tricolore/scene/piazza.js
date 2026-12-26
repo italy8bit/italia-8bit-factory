@@ -23,7 +23,7 @@ const VOLO = [{ t: 18.8, pos: [10.6, 1.5, 4.6], guarda: [18.2, 1.32, 4.6], fov: 
 const PRIMA = VOLO.slice(-4, -2).map(k => ({ ...k, t: k.t - D }));
 /** La camera in ogni istante. */
 export function occhio(t) {
-  { const g = t > D / 2 ? t - D : t, u = Math.abs(g) / .5; if (u < 1) t += Math.sign(g) * .5 * u * u * (2 - u) - g; }      // attorno alla giunta il tempo della camera rallenta fino a fermarsi: apice del lancio
+  { const g = t > D / 2 ? t - D : t, u = Math.abs(g) / .5; if (u < 1) t += Math.sign(g) * .5 * u * u * u * (3 - 2 * u) - g; }      // attorno alla giunta il tempo della camera rallenta fino a fermarsi: apice del lancio
   if (t >= 18.8) return Camera.percorso(VOLO, t);
   if (t > 15.6) { const d = dv(t), a = passa(t, 15.6, 15.95), q = { pos: [TU[0] - d, 1.5, TU[1]], guarda: [TU[0], 1.32, TU[1]], fov: 2 * Math.atan(W0 / d) / G }; return a < 1 ? Camera.carrello(Camera.percorso([...PRIMA, ...K], t), q, a, 'lineare') : q; }
   const c = { rullio: 0, ...Camera.percorso([...PRIMA, ...K], t) }, w = passa(t, 2.4, 2.85) - passa(t, 5.5, 6.05);
@@ -66,6 +66,7 @@ export const scene = {
       if (t > 12.4 && t < 14.4) L.push({ tipo: 'faro', pos: [5.6, 4.6, 8.6], guarda: [8.3, .5, 6.7], apertura: 21, sfuma: .5, col: [15, 15, 16], raggio: 11 });
       if (mare) L.push({ pos: [12.5, 2.78, 4.6], col: [4.5, 4.5, 4.8], raggio: 6 }, { tipo: 'faro', pos: [14.4, 3.7, 6.6], guarda: [18.2, 1.2, 4.6], apertura: 26, sfuma: .5, col: [26, 26, 28], raggio: 11 }, { pos: [21, 2.4, 2.4], col: [.5, 1.6, 3.4], raggio: 6, ombra: false });
       if (t > 19.4) L.push({ tipo: 'faro', pos: [5, 5, -4], guarda: [1.6, 6, -14], apertura: 38, sfuma: .7, col: [17, 17, 18.5], raggio: 24, ombra: false }, { pos: [8.6, 2.75, -4.4], col: [4, 4, 4.4], raggio: 8, ombra: false }, { pos: [-8.4, 2.75, -5.6], col: [4, 4, 4.4], raggio: 8, ombra: false });
+      if (t > 20.2) L.push({ tipo: 'faro', pos: [.4, 5.0, -.4], guarda: [-1.3, .9, -3.7], apertura: 17, sfuma: .5, col: [20, 20, 21].map(x => x * passa(t, 20.2, 20.8)), raggio: 10 });      // il musicista, visto dall'alto
       p.luce(...L);
     }; } },
 };

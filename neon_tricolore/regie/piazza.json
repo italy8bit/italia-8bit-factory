@@ -17,7 +17,7 @@
       "a": 2.5,
       "t0": 0,
       "titolo": "Orbita",
-      "succede": "L'impasto lanciato in aria copre la luna, ricade sul dito del pizzaiolo e gira. Dietro, il forno di vetro con il fuoco acceso.",
+      "succede": "L'impasto lanciato in aria copre la luna: con le bolle sembra una luna coi crateri. Ricade sul dito del pizzaiolo e gira. Dietro, il forno di vetro con il fuoco acceso.",
       "camera": "Ferma un istante sulla luna, poi scende insieme all'impasto e gira attorno al pizzaiolo: 110 gradi in un secondo e mezzo.",
       "luce": "Bianca da un faro alto a destra; rosso caldo che esce dal forno e gli accende la schiena.",
       "suono": "Mandolino solo, poi entra la cassa quando prende l'impasto.",
@@ -273,9 +273,9 @@
       "a": 24,
       "t0": 19,
       "titolo": "Volo",
-      "succede": "Mezzo giro attorno al turista, il paese visto dal mare, le campane, la fontana dall'alto. Il pizzaiolo rilancia l'impasto e si ricomincia.",
+      "succede": "Mezzo giro attorno al turista, il paese visto dal mare, le campane, poi la piazza dall'alto: il musicista, la fontana. Il pizzaiolo rilancia l'impasto e si ricomincia.",
       "camera": "Esce sul mare, sale a quattordici metri, plana sopra i tetti e atterra dove era partita.",
-      "luce": "Chiesa illuminata dal basso, lampioni, fontana azzurra. In fondo il rosso del forno.",
+      "luce": "Chiesa illuminata dal basso, lampioni, un riflettore sul musicista, fontana azzurra. In fondo il rosso del forno.",
       "suono": "Tutta la banda in maggiore, campane, vento.",
       "testi": [
         {
