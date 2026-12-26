@@ -1,0 +1,23 @@
+// Banco di prova dell'attrice: faccia in primo piano e gesti. opz: {atto, q, faccia, giro, vicino, t, seduta}
+import * as E from '/js/elementi/tutti.js';
+import { Modello, box, boxR } from '/js/forme.js';
+export const scene = {
+  faccia: { durata: 4, prepara(p, z) {
+    const m = p.metti(z.chi ? E.recita(E.gente(z.chi)) : E.attrice(z.cap ? { cappotto: z.cap } : {}), { ry: (z.giro || 0) * Math.PI / 180 }); if (z.mazzo) m.tieni('D', E.mazzo(), { come: 'pugno', s: 1.4, dy: -.02 });
+    return t => { const q = (E.ATTI[z.atto] || E.ANIME[z.atto] || E.ANIME.fermo)(z.t ?? t, m, z.q || {}); if (z.seduta) E.seduto(q); Object.assign(q, z.faccia || {}); m.posa(q);
+      p.camera(z.vicino ? { pos: [0, 1.5, 2.3], guarda: [0, 1.44, 0], fov: 19 } : { pos: [0, 1.35, 4.2], guarda: [0, 1.0, 0], fov: 30 }); p.stato.amb = .17; p.luce({ tipo: 'sole', pos: [-.7, 1.1, .95], col: [1.6, 1.6, 1.7], raggio: 1.8, ampiezza: 2 }, { tipo: 'sole', pos: [3, 2.2, -3], col: [.4, .5, .95], ombra: false, suolo: false }); }; } },
+};
+// La sala della nonna: controllo del set. opz: {cam, porta, ora, arriva, luce}
+scene.sala = { durata: 4, prepara(p, z) {
+  const s = p.metti(E.sala()), T1 = p.metti(E.tavolaLunga(), { z: .25 }), L = p.metti(E.lampada({ filo: .95 }), { y: 3.2, z: .2 }), a = p.metti(E.attrice(), { z: -1.12 });
+  const G = [['nonna', -.86, .95, .5], ['nonno', .86, .95, .5], ['impiegato', -.86, -.1, .47], ['ragazza', .86, -.1, .47]].map(([n, x, zz, h]) => { const m = p.metti(E.recita(E.gente(n), { ciglia: false }), { x, z: zz, ry: -Math.sign(x) * 1.35 }); p.metti(E.sedia({ colore: 'verde' }), { x: x * 1.04, z: zz, ry: -Math.sign(x) * Math.PI / 2 }); m.h = h; return m; });
+  return t => { s.porta.apri(z.porta || 0); s.fuori.radice.visible = (z.porta || 0) > .01; s.orologio.ora(z.ora || 21.08); (z.arriva || []).forEach((u, i) => T1.arriva(i, u)); a.posa(E.ATTI.ciao2(t, a)); G.forEach((m, i) => m.posa(E.seduto(E.ATTI.ciao1(t + i * .13, m, { alta: .8 }), m.h)));
+    p.camera(z.cam || { pos: [0, 1.95, 3.25], guarda: [0, 1.12, -.6], fov: 50 }); p.stato.amb = .15; p.luce({ pos: [0, 1.93, .2], col: [5.2, 5.2, 5.4], raggio: 5.5 }, { pos: [0, 2.5, -1.1], col: [1.6, 1.6, 1.7], raggio: 3.2, ombra: false }, { tipo: 'sole', pos: [3, 2.2, 3], col: [.22, .28, .5], ombra: false, suolo: false }); }; } };
+// Teatro e strada: controllo dei set. opz: {cam, apri, luci:[..], u, fin:[..]}
+scene.teatro = { durata: 4, prepara(p, z) {
+  const s = p.metti(E.sipario({ w: 4.4, h: 5.2 }), { z: -1.0 }), c = p.metti(E.treAtti(), { z: -2.7, y: 1.72 }), r = p.metti(E.ribalta({ w: 3.4 }), { z: 1.0, y: .16 }), a = p.metti(E.attrice(), {}); p.metti((() => { const m = new Modello('palco'); m.p('assi', 'verde', box(7, .02, 5), { y: -.02, z: -1.4, motivo: 'doghe', passo: .4, scuro: true }).p('zoccolo', 'rosso', boxR(2.4, 1.6, 1.1, .03), { y: 0, z: -3.05 }); return m; })());
+  return t => { s.apri(z.apri || 0); c.muovi(t, z.luci || [0, 0, 0]); a.posa(E.ATTI.gala(t, a)); p.camera(z.cam || { pos: [0, 1.55, 3.9], guarda: [0, 2.35, -2.6], fov: 50 }); p.stato.amb = .13; p.luce({ tipo: 'faro', pos: [0, 4.6, 3.6], guarda: [0, 1.2, 0], apertura: 16, sfuma: 5, col: [26, 26, 28], raggio: 11 }, ...c.lumi.map((l, i) => ({ pos: [l[0], l[1] + 1.75, l[2] - 2.6], col: [1.9, 1.9, 2].map(x => x * ((z.luci || [])[i] || 0)), raggio: 2.2, ombra: false })), { pos: [0, .5, 1.2], col: [2.6, .9, 1.1], raggio: 4, ombra: false }); }; } };
+scene.strada = { durata: 4, prepara(p, z) {
+  const s = p.metti(E.strada()), a = p.metti(E.attrice({ cappotto: 'azzurro' }), { z: .35, ry: z.ry ?? 0 }), n = p.metti(E.recita(E.gente('nonna'), { ciglia: false }), { y: 3.05, z: -2.05 }); p.stelle(150); const V = ['pizzaiolo', 'vigile', 'contadino', 'barista', 'musicista2'].map((x, i) => { const [a0, y] = s.posti[i], m = p.metti(E.gente(x), { x: -a0, y: y - .82, z: 2.6 + .42, ry: Math.PI }); return m; });
+  return t => { s.nonna.radice.visible = !z.dietro; s.lei.radice.visible = !z.davanti; V.forEach((m, i) => { m.radice.visible = !z.davanti && ((z.fin || [])[i] || 0) > .3; m.posa(E.ATTI.ciao1(t + i * .1, m)); }); s.finestre.forEach((f, i) => f.accendi((z.fin || [])[i] || 0)); n.radice.visible = !z.dietro; n.posa(E.ATTI.chiama(t, n)); a.posa(E.ATTI[z.atto || 'dietro'](t, a)); s.porta.apri(z.porta || 0);
+    p.camera(z.cam || { pos: [.9, 1.0, 4.2], guarda: [-.1, 2.35, -1.4], fov: 54 }); p.stato.amb = .16; p.luce({ tipo: 'sole', pos: [.5, .9, .35], col: [.55, .62, 1.05] }, { tipo: 'faro', pos: [0, 5.6, 1.6], guarda: [0, 3.9, -2.2], apertura: 26, sfuma: 8, col: [16, 16, 17], raggio: 8 }, { pos: [0, 2.75, 1.7], col: [3.4, 3.4, 3.7], raggio: 5 }); }; } };

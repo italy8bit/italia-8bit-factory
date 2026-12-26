@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse, hashlib, json, os, re, subprocess, tempfile, time
 import numpy as np
 from PIL import Image
-from . import colori
+from . import colori, sottotitoli
 from .video import disegna, QUI
 from .testi import disegna as scrivi_testi
 from .base import bayer
@@ -13,7 +13,19 @@ W, H = 360, 640
 CACHE = os.environ.get("MANIFESTO_CACHE") or os.path.join(tempfile.gettempdir(), "manifesto_film")
 
 
-def carica(nome): return json.load(open(os.path.join(QUI, "regie", nome + ".json"), encoding="utf8"))
+def carica(nome):
+    """La regia; se il film ha una voce (regie/<nome>_voce.json, fatta da voce.py) la attacca in f["_voce"]."""
+    f = json.load(open(os.path.join(QUI, "regie", nome + ".json"), encoding="utf8")); v = os.path.join(QUI, "regie", nome + "_voce.json")
+    if os.path.exists(v): f["_voce"] = json.load(open(v, encoding="utf8"))
+    return f
+
+
+def opzioni(f, s):
+    """Quello che la scena deve sapere della voce: le battute vicine e la bocca di chi parla nei suoi secondi. Vuoto per i film muti."""
+    v = f.get("_voce")
+    if not v: return {}
+    k = v["fps"]; i0, i1 = max(0, round(s["da"] * k) - 3), round(s["a"] * k) + 3
+    return dict(da=round(s["da"] - s.get("t0", 0), 4), voce=dict(fps=k, battute={n: {c: b[c] for c in ("da", "a", "chi", "parole")} for n, b in v["battute"].items() if b["a"] > s["da"] - .6 and b["da"] < s["a"] + .6}, bocca={c: dict(i=i0, a=b["a"][i0:i1], l=b["l"][i0:i1], e=b["e"][i0:i1]) for c, b in v["bocca"].items()}))
 
 
 def _legge(*p): return re.sub(r"(?m)^\s*//.*\n", "", open(os.path.join(QUI, *p), encoding="utf8").read())      # senza le righe di commento
@@ -25,7 +37,8 @@ def impronta(f, s):
     el = {x: _legge("js", "elementi", x) for x in sorted(os.listdir(os.path.join(QUI, "js", "elementi"))) if x.endswith(".js") and x != "tutti.js"}; nomi = set(re.findall(r"\bE\.(\w+)", mio))
     usati = [x for x, t in el.items() if nomi & set(re.findall(r"(?m)^export (?:function|const) (\w+)", t))]
     for x in usati: usati += [q for q in re.findall(r"from '\./(\w+\.js)'", el[x]) if q not in usati]      # anche i file da cui questi prendono pezzi
-    return hashlib.md5("".join([mio] + [_legge("js", x) for x in ("disegno.js", "forme.js", "palco.js")] + [el[x] for x in sorted(set(usati))]).encode()).hexdigest()[:10]
+    z = opzioni(f, s); voce = [_legge("js", "voce.js"), json.dumps(z, sort_keys=True)] if z else []
+    return hashlib.md5("".join([mio] + [_legge("js", x) for x in ("disegno.js", "forme.js", "palco.js")] + [el[x] for x in sorted(set(usati))] + voce).encode()).hexdigest()[:10]
 
 
 def mosso(F, i, colonne=False):
@@ -43,7 +56,7 @@ def fotogrammi(f, quali=None, passo=1, w=W, h=H, processi=4, scie=8):
         if os.path.exists(p): out[s["n"]] = np.load(p); continue
         P = [scie if mo and mo[0] <= i / f["fps"] < mo[1] else 1 for i in range(len(T))]; fare.append((s, T, p, P, [t + (.9 / f["fps"] * ((k + .5) / q - .5) if q > 1 else 0) for t, q in zip(T, P) for k in range(q)]))
     if fare:
-        t = time.time(); R = disegna([dict(file=f["scene_js"], nome=s["nome"], w=w, h=h, tempi=J) for s, _t, _p, _q, J in fare], processi=processi, grezzi=True)
+        t = time.time(); R = disegna([dict(file=f["scene_js"], nome=s["nome"], w=w, h=h, tempi=J, opz=opzioni(f, s)) for s, _t, _p, _q, J in fare], processi=processi, grezzi=True)
         for (s, _t, p, P, _j), (F, _x) in zip(fare, R):
             q = np.concatenate([[0], np.cumsum(P)]); out[s["n"]] = np.stack([F[a, ..., :3] if b - a == 1 else mosso(F[a:b, ..., :3], i) for i, (a, b) in enumerate(zip(q[:-1], q[1:]))]); np.save(p, out[s["n"]])
         print(f"disegnati {sum(len(x[4]) for x in fare)} fotogrammi in {time.time() - t:.0f} s")
@@ -80,13 +93,16 @@ def velo(img, voci, t):
 
 def monta(f, F, passo=1, testi=True):
     """Testi e firma sopra le scene. Torna la lista dei fotogrammi nativi in ordine."""
-    out = []
+    out = []; pronte = sottotitoli.prepara(f)
     for s in f["scene"]:
         if s["n"] not in F: continue
         fr = colori.ORA.scambia(F[s["n"]]); fr = stabilizza(fr, False) if passo == 1 else fr.copy()
         for i in range(len(fr)):
             t = i * passo / f["fps"]; img = fr[i]
-            if testi and img.shape[1] == W: velo(img, s.get("testi", []), t); scrivi_testi(img, s.get("testi", []), t, f["fps"]); firma(img)
+            if testi and img.shape[1] == W:
+                velo(img, s.get("testi", []), t); T = s["da"] + t
+                if pronte: velo(img, sottotitoli.veli(pronte, T), T)
+                scrivi_testi(img, s.get("testi", []), t, f["fps"]); sottotitoli.disegna(img, pronte, T, f["fps"]); firma(img)
             out.append(img)
     return out
 
