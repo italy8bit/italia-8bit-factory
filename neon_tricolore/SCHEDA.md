@@ -51,7 +51,7 @@ come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia
 | Film | Durata | Cosa prova |
 |---|---|---|
 | `caffe_sospeso` | 30 s, loop | Una storia senza voce: 8 scene, testi, musica, codice dei colori |
-| `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera |
+| `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera (i 3 "tagli" segnati dal QA sono movimenti molto veloci, non stacchi) |
 | `clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.
@@ -66,7 +66,7 @@ I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia legg
 - `testi.py`, `font.py`, `suono.py`, `film.py` (montaggio), `schede.py` (schede di regia), `fogli2.py` (fogli 06-12).
 - La prima versione resta come riferimento: `scena.glsl`, `render.cjs`, `fogli.py`, `clip_moka.py`.
 ```bash
-python3 -m neon_tricolore.film piazza              # video intero (circa 3 minuti)
+python3 -m neon_tricolore.film piazza              # video intero (circa 4 minuti)
 python3 -m neon_tricolore.film piazza --bozza      # bozza piccola e veloce
 python3 -m neon_tricolore.film piazza --scene 3    # una scena sola
 python3 -m neon_tricolore.schede piazza            # schede di regia
