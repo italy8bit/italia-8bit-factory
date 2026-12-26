@@ -4,7 +4,9 @@
 - **Un video solo per ora**, quello da 90 s. Il secondo si vedrà più avanti (le proposte restano qui sotto).
 - **Dentro va aggiunto lo yacht.** Dialoghi da rivedere: più chiari, più spinti, che facciano venire voglia di commentare. Vuole finire il video in giornata.
 
-### [PROPOSTA] Copione nuovo (in attesa dell'ok di Andrei). (=) resta, (*) cambia
+**Andrei ha dato l'ok a procedere** (26/12), con collega modello e finale riscritti: il copione vero è in `azienda_italiana_finale.md`.
+
+### Copione proposto la mattina (superato). (=) resta, (*) cambia
 Voci misurate: 70,9 s di parlato contro i 74,3 di prima, quindi lo yacht sta nei 90 s.
 
 1. (*) **Narratore:** In Italia c'è un reato gravissimo: uscire dal lavoro in orario. / (*) **Capo:** Dove vai? Fai mezza giornata? / (*) **Alex:** Il turno è finito. E pure io.
