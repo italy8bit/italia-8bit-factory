@@ -302,3 +302,5 @@ La data è quella dei fogli orari.
 - PROVA (Giulio, 25/12: "Molto interessante. Salvalo nel main come una cosa a parte"): stile "Neon Tricolore", separato dalla V3, che non cambia. Scheda, fogli e codice in `neon_tricolore/`.
 - IN REVISIONE (25/12): clip di prova Neon Tricolore, moka che gira con lampada in movimento, 5 s muta (`neon_tricolore/clip_moka.py`).
 - SCARTATA (Giulio, 26/12: "Teniamo solo la prima versione pixelata. Cancella il motore nuovo"): Neon Tricolore in versione solida, senza pixel art. Motore e fogli cancellati.
+- DECISO (Giulio, 26/12): Neon Tricolore va avanti solo in pixel e dietro le quinte; "per ora lo stile resta v3 ed ufficiale". Ogni scena si dirige con camera, luce e descrizione di cosa succede; video fluidi e dinamici.
+- IN REVISIONE (26/12): Neon Tricolore, libreria di oggetti, case, natura e persone con braccia e mani (solo in questo stile), fogli 06-12, schede di regia, filmati di prova "Il caffè sospeso" (30 s) e "In piazza" (24 s, un piano sequenza con 8 movimenti di camera). Azzurro come quarto colore: [PROPOSTA], un solo significato per video.

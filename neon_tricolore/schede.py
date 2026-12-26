@@ -26,10 +26,10 @@ def testo(I, s, x, y, larg, col=BIANCO, k=2, riga=11):
     return y
 
 
-def pianta(X, w, h, mappa=()):
-    """Vista dall'alto: oggetti, persone, luci e strada percorsa dalla camera (freccia = dove guarda)."""
+def pianta(X, w, h, mappa=(), nomi=True, dentro=()):
+    """Vista dall'alto: oggetti, persone, luci e strada percorsa dalla camera (freccia = dove guarda). dentro = punti che devono restare in vista."""
     k = 3; cam = [x["camera"] for x in X]; P = np.array([(c["pos"][0], c["pos"][2]) for c in cam]); G = np.array([(c["guarda"][0], c["guarda"][2]) for c in cam]); att = [g for x in X for g in x["gente"]]; Q = [P] + ([np.array([(g["x"], g["z"]) for g in att])] if att else [])
-    d = G - P; L = np.linalg.norm(d, axis=1, keepdims=True) + 1e-6; Q.append(P + d / L * np.minimum(L, 3.2)); Q = np.concatenate(Q); a, b = Q.min(0) - .8, Q.max(0) + .8; sc = min(w / (b[0] - a[0]), h / (b[1] - a[1])); c0 = (a + b) / 2; T = lambda x, z: ((w / 2 + (x - c0[0]) * sc) * k, (h / 2 + (z - c0[1]) * sc) * k)
+    d = G - P; L = np.linalg.norm(d, axis=1, keepdims=True) + 1e-6; Q.append(P + d / L * np.minimum(L, 3.2)); Q = np.concatenate(Q + ([np.array(dentro, float)] if len(dentro) else [])); a, b = Q.min(0) - .8, Q.max(0) + .8; sc = min(w / (b[0] - a[0]), h / (b[1] - a[1])); c0 = (a + b) / 2; T = lambda x, z: ((w / 2 + (x - c0[0]) * sc) * k, (h / 2 + (z - c0[1]) * sc) * k)
     im = Image.new("RGB", (w * k, h * k), tuple(int(v) for v in BLU[2])); D = ImageDraw.Draw(im)
     for q in range(int(np.floor(c0[0] - w / sc)), int(np.ceil(c0[0] + w / sc)) + 1): D.line([T(q, -99), T(q, 99)], fill=tuple(int(v) for v in BLU[3]), width=1)
     for q in range(int(np.floor(c0[1] - h / sc)), int(np.ceil(c0[1] + h / sc)) + 1): D.line([T(-99, q), T(99, q)], fill=tuple(int(v) for v in BLU[3]), width=1)
@@ -41,10 +41,10 @@ def pianta(X, w, h, mappa=()):
         if m < .3: continue
         c = tuple(int(90 + 165 * v) for v in c / m); r = 5 * k; D.ellipse([x - r, y - r, x + r, y + r], outline=c, width=2 * k)
         for i in range(8): u, v = np.cos(i * np.pi / 4), np.sin(i * np.pi / 4); D.line([x + u * r * 1.4, y + v * r * 1.4, x + u * r * 2.0, y + v * r * 2.0], fill=c, width=k)
-    nomi = {}
+    visti = {}
     for i, x in enumerate(X):
-        for j, g in enumerate(x["gente"]): nomi.setdefault((j, g["nome"]), []).append((g["x"], g["z"], g["ry"]))
-    for (_j, n), l in nomi.items():
+        for j, g in enumerate(x["gente"]): visti.setdefault((j, g["nome"]), []).append((g["x"], g["z"], g["ry"]))
+    for (_j, n), l in visti.items():
         if len({(round(p[0], 1), round(p[1], 1)) for p in l}) > 1: D.line([T(p[0], p[1]) for p in l], fill=GRIGIO, width=k)
         x, y = T(l[-1][0], l[-1][1]); r = max(6 * k, .22 * sc * k); D.ellipse([x - r, y - r, x + r, y + r], fill=VERDE, outline=(5, 30, 20), width=k); u, v = np.sin(l[-1][2]), np.cos(l[-1][2]); D.line([x, y, x + u * r * 1.7, y + v * r * 1.7], fill=VERDE, width=2 * k)
     for i, col in ((0, GRIGIO), (len(X) - 1, BIANCO)):                     # cono di vista: inizio (spento) e fine
@@ -55,7 +55,7 @@ def pianta(X, w, h, mappa=()):
         v = P[-1] - P[-4]; n = np.hypot(*v)
         if n > .02: v = v / n; q = np.array(T(*P[-1])); f = 11 * k; D.polygon([tuple(q + v * f * 1.3), tuple(q + np.array([-v[1], v[0]]) * f * .55), tuple(q - np.array([-v[1], v[0]]) * f * .55)], fill=ROSSO, outline=BIANCO)
     I = np.asarray(im.resize((w, h), Image.LANCZOS)).copy()
-    for (_j, n), l in nomi.items():
+    for (_j, n), l in (visti.items() if nomi else ()):
         x, y = (v / k for v in T(l[-1][0], l[-1][1]))
         if 8 < x < w - 8 and 8 < y < h - 16: scrivi(I, n.upper(), int(np.clip(x, 42, w - 42)), int(min(y + 10, h - 14)), 10, 2, 2, "c", glow=0, contorno=2)
     return I

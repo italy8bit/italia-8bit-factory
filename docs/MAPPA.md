@@ -38,7 +38,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | Italian Artists 02: Caravaggio (ARCHIVIATO) | video, thumbnail, caption: `archive/italian_artists_02_caravaggio/`; prove `output/artisti/`; codice `serie/artisti/scene_caravaggio_*.py`, `luce.py` |
 | Italian Artists 03: Michelangelo (ARCHIVIATO) | video, thumbnail, caption: `archive/italian_artists_03_michelangelo/`; prove `output/artisti/`; codice `serie/artisti/scene_michelangelo_*.py`, `marmo.py` |
 | Italian Artists 04: Bernini (ARCHIVIATO) | video, thumbnail, caption: `archive/italian_artists_04_bernini/`; prove `output/artisti/`; codice `serie/artisti/scene_bernini_*.py` |
-| Stile "Neon Tricolore" (PROVA, a parte dalla V3) | scheda `neon_tricolore/SCHEDA.md`, fogli `neon_tricolore/png/`, codice nella stessa cartella |
+| Stile "Neon Tricolore" (PROVA, a parte dalla V3) | scheda e comandi `neon_tricolore/SCHEDA.md`; fogli `neon_tricolore/png/` (01-12, più `regia_*` = schede di regia); regie `neon_tricolore/regie/`; filmati di prova in `neon_tricolore/clip/` (MP4 non nei commit) |
 | Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
 
 ## I vecchi rami (riuniti il 10/12/2026)

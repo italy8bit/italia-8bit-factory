@@ -1,5 +1,5 @@
-"""Fogli della libreria di Neon Tricolore (motore veloce). Uso: python3 -m neon_tricolore.fogli2 [oggetti|strada|case|persone|gesti|font|camera]  (senza nome: tutti)
-Escono in neon_tricolore/png/, numerati dopo i primi cinque."""
+"""Fogli della libreria di Neon Tricolore (motore veloce). Uso: python3 -m neon_tricolore.fogli2 [oggetti|strada|case|persone|gesti|font|luci]  (senza nome: tutti)
+Escono in neon_tricolore/png/, numerati dopo i primi cinque. I movimenti di camera stanno nelle schede di regia (schede.py) e nel filmato "In piazza"."""
 from __future__ import annotations
 import sys
 import numpy as np
@@ -27,32 +27,35 @@ OGGETTI = [("MOKA", U("moka", 35), 0), ("ESPRESSO", U("tazzina", 25), 0), ("CORN
 STRADA = [("SCOOTER", U("scooter", 60), 0), ("AUTO", U("auto", 55), 0), ("MOTOCARRO", U("motocarro", 50), 0), ("BICI", U("bici", 60), 0), ("TRENO", U("treno", 55), 0), ("JET", U("jet", 40, su=1.2), 0),
           ("GONDOLA", U("gondola", 50), 0), ("BARCA", U("barca", 45), 0), ("LAMPIONE", U("lampione"), 0), ("PANCHINA", U("panchina", 30), 0), ("TAVOLINO", U("tavolino"), 0), ("OMBRELLONE", U("ombrellone"), 0),
           ("FONTANA", U("fontana"), 0), ("EDICOLA", U("edicola", 30), 0), ("BANCARELLA", U("bancarella", 28), 0), ("SEMAFORO", U("semaforo", 24), 0), ("LANTERNA", U("lanterna", 40, su=.6), 0), ("GATTO", U("gatto", 24), 0),
-          ("PINO", U("pino"), 0), ("ULIVO", U("ulivo"), 0), ("ARANCIO", U("arancio"), 0), ("VITE", U("vite", 24), 0), ("MONTAGNE", U("montagna", 20), 0), ("VULCANO", U("vesuvio", 10), 0)]
+          ("PINO", U("pino"), 0), ("ULIVO", U("ulivo"), 0), ("ARANCIO", U("arancio"), 0), ("VITE", U("vite", 24), 0), ("MONTAGNE", U("montagna", 20), 0), ("VULCANO", U("vesuvio", 10), 0),
+          ("FORNO", U("forno", 24), 0), ("TAVOLATA", U("tavolata", 20), 0), ("LUMINARIE", U("luminarie", 14, o=dict(da=[-2.2, 1.7, 0], a=[2.2, 1.7, 0], passo=.42, r=.15, molle=.7)), 0), ("PARAPETTO", U("parapetto", 26, o=dict(l=3.4)), 0), ("CIPRESSO", U("cipresso"), 0), ("PAPAVERO", U("papavero", 20), 0)]
 CASE = [("CASA", U("casa", 30), 0), ("BURANO", U("burano", 28), 0), ("PALAZZO", U("palazzo", 28), 0), ("CASALE", U("casale", 26), 0), ("TRULLO", U("trullo", 20), 0),
         ("CHIESA", U("chiesa", 26), 0), ("BAR", U("bar", 24), 0), ("TORRE", U("torre", 32), 0), ("RIFUGIO", U("rifugio", 28), 0), ("PONTE", U("ponte", 28), 0),
-        ("COLOSSEO", U("colosseo", 24), 0), ("PISA", U("pisa", 10), 0), ("DUOMO", U("duomo", 30), 0), ("TEMPIO", U("tempio", 32), 0), ("FARO", U("faro", 20), 0)]
+        ("COLOSSEO", U("colosseo", 24), 0), ("PISA", U("pisa", 10), 0), ("DUOMO", U("duomo", 30), 0), ("TEMPIO", U("tempio", 32), 0), ("FARO", U("faro", 20), 0),
+        ("CAMPANILE", U("campanile", 28), 0), ("ACQUEDOTTO", U("acquedotto", 26), 0), ("SOTTOPORTICO", U("sottoportico", 24), 0), ("PANNI STESI", U("panni", 18), 0), ("CASA IN FIORE", U("casa", 26, o=dict(muro="rosso", infissi="bianco", coperto="verde", tipo="padiglione", balconi=[[1, 0], [1, 1]], porta=0, seme=5)), 0)]
 PERSONE = [("BARISTA", "barista", "numero", 0), ("CLIENTE", "cliente", "saluta", 0), ("NONNA", "nonna", "fianchi", 0), ("PIZZAIOLO", "pizzaiolo", "gira", 0), ("VIGILE", "vigile", "stop", 0), ("GONDOLIERE", "gondoliere", "fermo", 0), ("TURISTA", "turista", "boh", .6), ("SIGNORA", "signora", "chevuoi", .1),
-           ("IMPIEGATO", "impiegato", "telefono", 0), ("NONNO", "nonno", "conte", 0), ("MUSICISTA", "musicista", "suona", 0), ("CAMERIERE", "cameriere", "serve", 0), ("RAGAZZA", "ragazza", "balla", .25), ("CONTADINO", "contadino", "ok", 0), ("BIMBO", "bimbo", "esulta", .25), ("BIMBA", "bimba", "saluta", 0)]
+           ("IMPIEGATO", "impiegato", "telefono", 0), ("NONNO", "nonno", "conte", 0), ("MUSICISTA", "musicista", "suona", 0), ("CAMERIERE", "cameriere", "serve", 0), ("RAGAZZA", "ragazza", "balla", .25), ("CONTADINO", "contadino", "ok", 0), ("SCOOTERISTA", "scooterista", "bacio", .7), ("BIMBO", "bimbo", "palleggia", .22), ("BIMBA", "bimba", "saluta", 0), ("VIAGGIATORE", "viaggiatore", "cammina", .1)]
 MANI = [("CHE VUOI", "pigna", {}), ("OK", "ok", {}), ("UNO", "punta", {}), ("DUE", "due", {}), ("APERTA", "aperta", {}), ("PUGNO", "pugno", {}), ("PRENDE", "presa", {}), ("RIPOSO", "rilassata", {})]
 
 
 def oggetti(): I = foglio("OGGETTI", "24 COSE, *TUTTE TRASLUCIDE*", 960, 720); griglia(I, OGGETTI, 6, 150, 146, 44, 168); salva(I, f"{OUT}/06_oggetti.png", 2)
-def strada(): I = foglio("STRADA E NATURA", "24 ELEMENTI PER LE SCENE", 960, 720); griglia(I, STRADA, 6, 150, 146, 44, 168); salva(I, f"{OUT}/07_strada_natura.png", 2)
-def case(): I = foglio("CASE E MONUMENTI", "FINESTRE *ACCESE*, DI NOTTE", 960, 720); griglia(I, CASE, 5, 182, 200, 44, 224); salva(I, f"{OUT}/08_case.png", 2)
+def strada(): I = foglio("STRADA E NATURA", "30 ELEMENTI PER LE SCENE", 960, 888); griglia(I, STRADA, 6, 150, 146, 44, 168); salva(I, f"{OUT}/07_strada_natura.png", 2)
+def case(): I = foglio("CASE E MONUMENTI", "20 EDIFICI, FINESTRE *ACCESE*", 960, 944); griglia(I, CASE, 5, 182, 200, 44, 224); salva(I, f"{OUT}/08_case.png", 2)
 def persone():
-    I = foglio("PERSONE", "16 PERSONAGGI, *BRACCIA E MANI VERE*", 1440, 760); R = disegna([dict(file="mani", nome="fila", w=1408, h=316, tempi=[0], opz=dict(gente=[[c, a, t] for _n, c, a, t in PERSONE[i:i + 8]], passo=1.31)) for i in (0, 8)], processi=2)
+    I = foglio("PERSONE", "18 PERSONAGGI, *BRACCIA E MANI VERE*", 1440, 760); R = disegna([dict(file="mani", nome="fila", w=1408, h=316, tempi=[0], opz=dict(gente=[[c, a, t] for _n, c, a, t in PERSONE[i:i + 9]], passo=1.19)) for i in (0, 9)], processi=2)
     for r, (F, _x) in enumerate(R):
         posa(I, F[0][..., :3], 16, 44 + r * 354)
-        for i, (n, *_r) in enumerate(PERSONE[r * 8:r * 8 + 8]): nota(I, n, int(720 + (i - 3.5) * 1.31 * 316 / 2.45), 44 + r * 354 + 320, (2, 1, 3)[i % 3], a="c")
+        for i, (n, *_r) in enumerate(PERSONE[r * 9:r * 9 + 9]): nota(I, n, int(720 + (i - 4) * 1.19 * 316 / 2.45), 44 + r * 354 + 320, (2, 1, 3)[i % 3], a="c")
     salva(I, f"{OUT}/09_persone.png", 2)
 
 
 RIGHE = [("CHE VUOI", 3, 13, 1.29, dict(chi="nonna", anima="chevuoi"), (0, .125, .25, .375)), ("BUONO", 1, 14.4, 1.33, dict(chi="ragazza", anima="bacio"), (.2, .7, 1.1, 1.35)), ("BOH", 2, 15, 1.22, dict(chi="nonno", anima="boh"), (0, .5, .8, 1.2)),
-         ("BEVE", 4, 14.6, 1.38, dict(chi="barista", anima="beve", tazza=True), (0, 1.0, 1.6, 2.6)), ("CAMMINA", 1, 20, .92, dict(chi="viaggiatore", anima="cammina", giro=72), (0, .25, .5, .75)), ("SUONA", 3, 15, 1.3, dict(chi="musicista", anima="suona"), (0, .06, .12, .19))]
+         ("BEVE", 4, 14.6, 1.38, dict(chi="barista", anima="beve", tazza=True), (0, 1.0, 1.6, 2.6)), ("CAMMINA", 1, 20, .92, dict(chi="viaggiatore", anima="cammina", giro=72), (0, .25, .5, .75)), ("SUONA", 3, 15, 1.3, dict(chi="musicista", anima="suona"), (0, .06, .12, .19)),
+         ("PALLEGGIA", 4, 15.5, .72, dict(chi="bimbo", anima="palleggia"), (0, .14, .26, .4)), ("GIRA LA PIZZA", 2, 16.5, 1.42, dict(chi="pizzaiolo", anima="gira"), (0, .2, .4, .6))]
 
 
 def gesti():
-    I = foglio("MANI E GESTI", "5 DITA, SI MUOVONO *A TEMPO*", 960, 720); griglia(I, [(n, dict(forma=f) | o, 0) for n, f, o in MANI], 8, 114, 150, 44, 0, "mani", "mano")
+    I = foglio("MANI E GESTI", "5 DITA, 31 GESTI, *A TEMPO*", 960, 888); griglia(I, [(n, dict(forma=f) | o, 0) for n, f, o in MANI], 8, 114, 150, 44, 0, "mani", "mano")
     R = disegna([dict(file="mani", nome="gesto", w=113, h=144, tempi=list(tt), opz=dict(fov=fov, y=y, giro=10) | o) for _n, _c, fov, y, o, tt in RIGHE], processi=PROC)
     for i, ((n, c, *_r), (F, _x)) in enumerate(zip(RIGHE, R)):
         x0, y0 = 16 + i % 2 * 476, 222 + i // 2 * 164
@@ -82,6 +85,20 @@ def font():
     salva(I, f"{OUT}/11_font2.png", 2)
 
 
+LUCI = [("FINESTRA", "finestra", 2, "IL GIORNO CHE ENTRA"), ("LAMPADINA", "lampadina", 2, "CASA, INTIMITÀ"), ("CONTROLUCE", "controluce", 4, "ARRIVA QUALCUNO"), ("TAGLIO", "taglio", 1, "UN DUBBIO"),
+        ("CANDELA", "candela", 3, "LA SERA A DUE"), ("NEON", "neon", 3, "LA NOTTE, IL GUAIO"), ("AZZURRA", "azzurra", 4, "IL MARE, L'ATTESA"), ("TRICOLORE", "tricolore", 1, "LA FESTA")]
+
+
+def luci():
+    """Stessa scena, stessa inquadratura, otto luci. Sotto, la piantina: dove sta la lampada."""
+    from .schede import pianta
+    I = foglio("LUCI", "STESSA SCENA, *8 LUCI*, 8 SIGNIFICATI", 960, 720); R = disegna([dict(file="luci", nome="luci", w=222, h=240, tempi=[.4], opz=dict(luce=k), mappa=True) for _n, k, _c, _d in LUCI], processi=PROC)
+    for i, ((n, _k, c, d), (F, X)) in enumerate(zip(LUCI, R)):
+        x, y = 16 + i % 4 * 235, 44 + i // 4 * 336; posa(I, F[0][..., :3], x, y); I[y + 246:y + 316, x:x + 66] = BLU[4]; I[y + 247:y + 315, x + 1:x + 65] = pianta(X, 64, 68, X[0].get("mappa", []), nomi=False, dentro=[(l["pos"][0], l["pos"][2]) for l in X[0]["luci"]])
+        scrivi(I, n, x + 76, y + 256, 15, c, c, glow=5); nota(I, d, x + 76, y + 284, 2)
+    salva(I, f"{OUT}/12_luci.png", 2)
+
+
 if __name__ == "__main__":
-    F = dict(oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font)
+    F = dict(luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font)
     for n in sys.argv[1:] or F: F[n](); print(n)

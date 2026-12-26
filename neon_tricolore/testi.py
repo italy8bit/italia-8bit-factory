@@ -75,7 +75,7 @@ def disegna(img, voci, t, fps=30):
         ps = _parole(v["testo"])
         while True:                                      # se la riga non sta nel fotogramma si rimpicciolisce da sola
             sp = max(2, misure(h)[1] // 2) + max(2, misure(h)[0]); lar = [larghezza(p, h) for p, _ in ps]; tot = sum(lar) + sp * (len(ps) - 1)
-            if tot <= W - 2 * v.get("margine", 16) or h <= 10: break
+            if tot <= W - 2 * v.get("margine", 26) or h <= 10: break         # 26: ai lati i social tagliano
             h -= 1
         x = v.get("x", W // 2); x = x - tot // 2 if v.get("ancora", "c") == "c" else x
         fine = (t - v["a"]) * fps; stato_fine = fine >= 0; L = []

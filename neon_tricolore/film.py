@@ -27,27 +27,43 @@ def impronta(f, s):
     return hashlib.md5("".join([mio] + [_legge("js", x) for x in ("disegno.js", "forme.js", "palco.js")] + [el[x] for x in sorted(set(usati))]).encode()).hexdigest()[:10]
 
 
-def fotogrammi(f, quali=None, passo=1, w=W, h=H, processi=4):
-    """Disegna le scene (o le rilegge). Torna {n: array (fotogrammi, h, w, 3)}."""
+def mosso(F, i, colonne=False):
+    """Scie di velocita' come nei fumetti: ogni riga (o colonna) di 2 pixel viene da un istante diverso dello stesso fotogramma. Nessun colore nuovo, bordi netti."""
+    n, h, w = F.shape[:3]; r = np.random.default_rng(1000 + i); lato = w if colonne else h; k = r.integers(0, n, lato // 2 + 1).repeat(2)[:lato]; j = np.arange(lato)
+    return F[k, :, j].swapaxes(0, 1) if colonne else F[k, j]
+
+
+def fotogrammi(f, quali=None, passo=1, w=W, h=H, processi=4, scie=8):
+    """Disegna le scene (o le rilegge). Torna {n: array (fotogrammi, h, w, 3)}. Con "mosso": [da, a] nella regia quei secondi hanno le scie."""
     os.makedirs(CACHE, exist_ok=True); out, fare = {}, []
     for s in f["scene"]:
         if quali and s["n"] not in quali: continue
-        n0, n1 = round(s["da"] * f["fps"]), round(s["a"] * f["fps"]); T = [s.get("t0", 0) + (i - n0) / f["fps"] for i in range(n0, n1, passo)]; p = os.path.join(CACHE, f"{f['scene_js']}_{impronta(f, s)}_{s['n']}_{w}_{passo}.npy")
-        if os.path.exists(p): out[s["n"]] = np.load(p)
-        else: fare.append((s, T, p))
+        n0, n1 = round(s["da"] * f["fps"]), round(s["a"] * f["fps"]); T = [s.get("t0", 0) + (i - n0) / f["fps"] for i in range(n0, n1, passo)]; mo = s.get("mosso") if passo == 1 else None; p = os.path.join(CACHE, f"{f['scene_js']}_{impronta(f, s)}_{s['n']}_{w}_{passo}{'_m%g_%g' % tuple(mo[:2]) if mo else ''}.npy")
+        if os.path.exists(p): out[s["n"]] = np.load(p); continue
+        P = [scie if mo and mo[0] <= i / f["fps"] < mo[1] else 1 for i in range(len(T))]; fare.append((s, T, p, P, [t + (.9 / f["fps"] * ((k + .5) / q - .5) if q > 1 else 0) for t, q in zip(T, P) for k in range(q)]))
     if fare:
-        t = time.time(); R = disegna([dict(file=f["scene_js"], nome=s["nome"], w=w, h=h, tempi=T) for s, T, _p in fare], processi=processi)
-        for (s, _T, p), (F, _x) in zip(fare, R): out[s["n"]] = F[..., :3].copy(); np.save(p, out[s["n"]])
-        print(f"disegnati {sum(len(T) for _s, T, _p in fare)} fotogrammi in {time.time() - t:.0f} s")
+        t = time.time(); R = disegna([dict(file=f["scene_js"], nome=s["nome"], w=w, h=h, tempi=J) for s, _t, _p, _q, J in fare], processi=processi)
+        for (s, _t, p, P, _j), (F, _x) in zip(fare, R):
+            q = np.concatenate([[0], np.cumsum(P)]); out[s["n"]] = np.stack([F[a, ..., :3] if b - a == 1 else mosso(F[a:b, ..., :3], i) for i, (a, b) in enumerate(zip(q[:-1], q[1:]))]); np.save(p, out[s["n"]])
+        print(f"disegnati {sum(len(x[4]) for x in fare)} fotogrammi in {time.time() - t:.0f} s")
     return out
 
 
+def _vicino(m, r):
+    """Quanti pixel accesi ci sono attorno a ogni pixel (media in un quadrato di lato 2r+1)."""
+    h, w = m.shape; s = np.pad(m.astype(np.float32).cumsum(0).cumsum(1), ((1, 0), (1, 0))); y, x = np.arange(h), np.arange(w); y0, y1, x0, x1 = np.maximum(y - r, 0), np.minimum(y + r + 1, h), np.maximum(x - r, 0), np.minimum(x + r + 1, w)
+    return (s[y1][:, x1] - s[y0][:, x1] - s[y1][:, x0] + s[y0][:, x0]) / ((y1 - y0)[:, None] * (x1 - x0)[None])
+
+
 def stabilizza(fr, giro):
-    """Toglie i pixel che lampeggiano per un solo fotogramma (A, B, A) dentro la stessa scena."""
+    """Toglie i pixel che lampeggiano per un solo fotogramma (A, B, A), ma solo dove l'immagine e' quasi ferma.
+    Dove c'e' movimento vero non tocca niente: un contorno sottile passa su un pixel per un fotogramma solo e, filtrandolo, si spezzerebbe."""
     n = len(fr); out = fr.copy()
     for i in range(n):
         if not giro and i in (0, n - 1): continue
-        a, b, c = fr[i - 1], fr[i], fr[(i + 1) % n]; m = (a == c).all(-1) & (a != b).any(-1); out[i][m] = a[m]
+        a, b, c = fr[i - 1], fr[i], fr[(i + 1) % n]; u = (a == c).all(-1); m = u & (a != b).any(-1)
+        if m.any(): m &= (_vicino(~u, 7) < .06) & (_vicino(~u, 30) < .05)      # quasi fermo sia da vicino sia in un'area larga: chi corre veloce esce dal quadrato piccolo
+        out[i][m] = a[m]
     return out
 
 
