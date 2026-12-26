@@ -16,6 +16,7 @@ Stato: **versione 0.1, in lavorazione** (Giulio, 26/12/2026). Foglio da guardare
 |---|---|---|
 | Neon Tricolore | 25/12/2026 | La prima idea: 5 fogli e la clip della moka. In `prima_versione/`, coi colori di allora |
 | **0.1** | 26/12/2026 | Il nome Manifesto. Motore veloce, tavolozza "manifesto", libreria, persone con le mani, font, 8 luci, 8 movimenti di camera, 2 filmati |
+| 0.2 **in prova** | 26/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Diventa 0.2 quando Giulio approva: disegno e colori della 0.1 non sono cambiati |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).
@@ -25,7 +26,7 @@ Stato: **versione 0.1, in lavorazione** (Giulio, 26/12/2026). Foglio da guardare
 5. "Pronto" lo dice Giulio. Solo allora si decide se e come entra nella Bibbia.
 
 **Cosa manca per dirlo pronto [PROPOSTA]**
-1. Un video vero, con voce e sottotitoli: i due filmati sono senza voce.
+1. Un video vero, con voce e sottotitoli: la prova c'è ("The Italian Goodbye", 26/12), aspetta il giudizio di Giulio.
 2. Il giorno: lo sfondo è sempre Navy, quindi sembra sempre notte. Va bene così o serve un modo per dire che è mattina?
 3. Alex: qui non c'è. Se deve entrare, va deciso come (il suo disegno approvato non si tocca).
 4. Il formato orizzontale: mai provato.
@@ -39,6 +40,7 @@ Stato: **versione 0.1, in lavorazione** (Giulio, 26/12/2026). Foglio da guardare
   luce e descrizione di cosa succede nella scena. I video dovranno essere fluidi, dinamici."
 - 26/12, sui colori: "Tutto bellissimo. Non mi convince solo la tonalità dei colori." Ha dato lui i sei colori qui sotto:
   "Per caption base bianca e evidenzia in giallo (Sun)". Visto il foglio `png/13_colori.png`: "Ok salva".
+- 26/12, sul video con la voce: "In inglese, voce femminile con carattere che recita non legge. Voglio sia viva non un robot impostato".
 
 ## Colori: tavolozza "manifesto"
 | Dove | Nome | Colore |
@@ -91,6 +93,29 @@ vertigine, volo.
 uno, due, ok, stop, brinda, suona, impasta, gira la pizza, guida, palleggia...). Teste grandi, facce semplici, pelle bianca
 come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia e gambe (Bibbia 2.16).
 
+**Chi parla** (`js/elementi/recita.js`): `E.attrice()` è la protagonista del film di prova, `E.recita(persona)` dà a chiunque
+bocca vera (labbra, denti, lingua), sopracciglia e sguardo. 16 gesti in più da attrice (confida, orologio, scandalo, racconta,
+indica dietro, esaspera, sollievo...). La bocca segue la voce: aperta col volume, chiusa su M, B e P, tonda su O e U.
+
+## Voce e sottotitoli [PROPOSTA]
+- **La voce si recita, non si legge.** In `regie/<film>_copione.json` ogni battuta ha la sua nota di regia ("sussurra un segreto",
+  "finta educata, cantilena"...). Si registrano tre o quattro prove per battuta, si misurano e se ne sceglie una.
+- È una **voce inventata** da una descrizione con VoxCPM2 (gratis, gira sul computer, licenza Apache-2.0): donna sui trent'anni,
+  leggero accento italiano, nome provvisorio "Fiamma". Non è la copia di una persona vera: copiarne una richiede il suo permesso scritto.
+  Chi ha fatto il modello chiede di dire chiaramente che la voce è fatta con l'AI.
+- Vale solo qui: le voci ufficiali di Alex e Spicchio restano quelle della Bibbia (5.6).
+- **Le parole comandano tutto**: gesti, luci, camera, oggetti e musica partono sul secondo esatto di una parola (`V.parola('14', 'home')`),
+  e le parole forti cadono sul battito dei 120 BPM (`"batte": ["home", 22.55]`).
+- **Sottotitoli**: due righe al massimo, ogni parola entra quando viene detta, accesa in Sun mentre si sente. Sei modi:
+  normale, titolo, piatto (la battuta secca), sussurra, grida, sparse (una parola per finestra). Mai sopra un viso.
+- Musica 17 dB sotto la voce; sta zitta quando la battuta è nel silenzio.
+```bash
+# lo studio serve solo per registrare o ritoccare una voce (ambiente a parte: le istruzioni sono in cima al file)
+python manifesto/voce_studio.py registra <film>    # le prove
+python manifesto/voce_studio.py giudica <film>     # quanto sono vive, cosa si capisce, se è la stessa persona
+python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bocca: fa voci/<film>/ e regie/<film>_voce.json
+```
+
 ## Testi, musica
 - Font proprio, solo maiuscolo, con À È É Ì Ò Ù € ° ♥ → #. Titoli 30-44, caption 26-34, sottotitoli 13-18. Parola chiave fra
   `*asterischi*`: è sempre Sun, il resto Ivory. Le parole si accendono come neon, una per battito. Margine di 26 px ai lati, perché i social tagliano.
@@ -101,6 +126,7 @@ come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia
 |---|---|---|
 | `caffe_sospeso` | 30 s, loop | Una storia senza voce: 8 scene, testi, musica, codice dei colori |
 | `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera (i "tagli" segnati dal QA sono movimenti molto veloci, non stacchi) |
+| `italian_goodbye` | 30 s, loop, in inglese | Voce che recita, labiale, sottotitoli, 6 scene in tre atti. L'azzurro è "casa sua", la via d'uscita |
 | `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.
@@ -115,6 +141,7 @@ I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia legg
 - `colori.py` tutti i colori, testi compresi. `testi.py`, `font.py`, `suono.py`, `base.py` (attrezzi per i pixel), `film.py`
   (montaggio), `schede.py` (schede di regia), `fogli.py` (fogli), `controllo.py` (cosa è cambiato), `riferimento/` (i
   fotogrammi della versione salvata).
+- `voce_studio.py` (registrare e preparare le voci), `sottotitoli.py`, `js/voce.js` (la scena legge i tempi della voce), `voci/` (le battute pronte).
 - `prima_versione/` è il disegno originale del 25/12, lento: serve solo come riferimento.
 ```bash
 python3 -m manifesto.film piazza              # video intero (circa 4 minuti)

@@ -16,7 +16,7 @@ window.fai = async j => {
   for (const i of j.fotogrammi) {
     const t = j.tempi ? j.tempi[i] : i / 30; palco.inizio(t, dur); passo(t, palco, t / Math.max(dur, 1e-6)); palco.fine(t); const px = d.fotogramma(palco.stato);
     const punti = {}; for (const [k, v] of Object.entries(palco.punti)) punti[k] = d.proietta(v);
-    await manda(px, { i, id: j.id }, { punti, camera: palco.stato.camera, luci: palco.stato.luci.map(l => ({ tipo: l.tipo || 'punto', pos: l.pos, col: l.col })), gente: palco.modelli.filter(m => m.anima && m.radice.visible).map(m => ({ nome: m.nome, x: m.radice.position.x, z: m.radice.position.z, ry: m.radice.rotation.y })), ...(j.mappa && i === j.fotogrammi[0] ? { mappa: pianta(palco) } : {}) });
+    await manda(px, { i, id: j.id }, { punti, camera: palco.stato.camera, luci: palco.stato.luci.map(l => ({ tipo: l.tipo || 'punto', pos: l.pos, col: l.col })), gente: palco.modelli.filter(m => m.anima).map(m => ({ nome: m.nome, vis: m.radice.visible, x: m.radice.position.x, z: m.radice.position.z, ry: m.radice.rotation.y })), ...(j.mappa && i === j.fotogrammi[0] ? { mappa: pianta(palco) } : {}) });
   }
   return { preparazione, ms: (performance.now() - t0) / j.fotogrammi.length, triangoli: d.triangoli, pezzi: d.M.length, chiamate: d.chiamate, profilo: d.profilo && Object.fromEntries(Object.entries(d.profilo).map(([k, v]) => [k, Math.round(v / j.fotogrammi.length)])) };
 };

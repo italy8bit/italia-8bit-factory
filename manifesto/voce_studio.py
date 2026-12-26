@@ -2,9 +2,12 @@
 per fare il film bastano i file gia' pronti (voci/<film>/*.wav e regie/<film>_voce.json).
 
 Voce: VoxCPM2 (licenza Apache-2.0), una voce inventata con le parole, non la copia di una persona vera. Gira sul computer, gratis, circa 5 volte piu' lento del parlato.
-Ambiente a parte (non serve al motore): Python 3.11 con torch CPU, voxcpm, transformers, parselmouth, librosa, soundfile; pesi openbmb/VoxCPM2 e facebook/wav2vec2-base-960h (Apache-2.0) da Hugging Face.
+Ambiente a parte (non serve al motore): Python 3.12 con torch CPU, voxcpm, transformers, praat-parselmouth, librosa, soundfile, faster-whisper. Pesi da Hugging Face, circa 6 GB, nella cartella VOCI_PESI:
+voxcpm2 = openbmb/VoxCPM2 | w2v2 = facebook/wav2vec2-base-960h | wavlm_sv = microsoft/wavlm-base-plus-sv | whisper_small = Systran/faster-whisper-small
 
   python voce_studio.py registra <film> [--prove 3] [--battute 01,04]    registra: ogni battuta ha la sua nota di regia (regie/<film>_copione.json)
+  python voce_studio.py giudica <film> [--battute 01,04]                 misura le prove: quanto sono vive, cosa si capisce, se e' sempre la stessa donna. Poi si sceglie ("prova" nel copione)
+  python voce_studio.py ospiti <film>                                    le voci di contorno -> voci/ospiti/
   python voce_studio.py prepara <film>                                   taglia, stringe, allinea parole e bocca -> voci/<film>/NN.wav e regie/<film>_voce.json"""
 import sys, os, json, subprocess, tempfile, warnings
 import numpy as np, soundfile as sf
@@ -22,6 +25,23 @@ def registra(film, prove=3, solo=None):
             if os.path.exists(f) or (solo and b["n"] not in solo): continue
             torch.manual_seed(s); np.random.seed(s); w = m.generate(text=f"({b['regia']}){b.get('detto', b['testo'])}", cfg_value=b.get("cfg", 2.0), inference_timesteps=10, retry_badcase=False, max_len=160, reference_wav_path=rif)
             os.makedirs(os.path.dirname(f), exist_ok=True); sf.write(f, w, m.tts_model.sample_rate); print(os.path.basename(f), "%.2f s" % (len(w) / SR), flush=True)
+
+
+def giudica(film, solo=None):
+    """Una riga per prova. inton = quanto si muove la voce (semitoni; un lettore piatto sta sotto 3), escur = dalla nota piu' bassa alla piu' alta, stessa = somiglianza con la voce campione (sotto .65 sembra un'altra persona)."""
+    import glob, torch, librosa, parselmouth; from faster_whisper import WhisperModel; from transformers import WavLMForXVector, Wav2Vec2FeatureExtractor
+    C = apri(film, "copione"); W = WhisperModel(PESI + "/whisper_small", device="cpu", compute_type="int8", cpu_threads=4); fe = Wav2Vec2FeatureExtractor.from_pretrained(PESI + "/wavlm_sv"); X = WavLMForXVector.from_pretrained(PESI + "/wavlm_sv").eval()
+    def chi(p):
+        y = librosa.effects.trim(librosa.load(p, sr=16000)[0], top_db=35)[0]; y = np.tile(y, int(np.ceil(24000 / len(y)))) if len(y) < 24000 else y
+        with torch.no_grad(): e = X(**fe(y, sampling_rate=16000, return_tensors="pt")).embeddings[0]
+        return (e / e.norm()).numpy()
+    rif = chi(os.path.join(QUI, "voci", C["attrice"]["campione"]))
+    for b in C["battute"]:
+        if solo and b["n"] not in solo: continue
+        print(f"{b['n']}  {b['testo']}   ({b['regia']})")
+        for p in sorted(set(glob.glob(os.path.join(PROVE, film, b["n"] + "_*.wav")) + [os.path.join(PROVE, b["prova"] + ".wav")] * ("prova" in b))):
+            y, sr = librosa.load(p, sr=24000); f = parselmouth.Sound(y.astype(np.float64), sr).to_pitch_ac(time_step=.01, pitch_floor=110, pitch_ceiling=600, voicing_threshold=.5).selected_array["frequency"]; f = f[f > 0] if (f > 0).sum() > 8 else np.ones(9); st = 12 * np.log2(f / np.median(f)); st = st[np.abs(st) < 16]
+            t = " ".join(x.text.strip() for x in W.transcribe(librosa.load(p, sr=16000)[0], language="en", beam_size=5, condition_on_previous_text=False)[0]); print("  %-22s %5.2f s  altezza %3.0f  inton %4.1f  escur %4.1f  stessa %.2f  | %s" % (os.path.relpath(p, PROVE)[:-4], len(y) / sr, np.median(f), st.std(), np.percentile(st, 97) - np.percentile(st, 3), chi(p) @ rif, t), flush=True)
 
 
 def livello(y, passo=.01):
@@ -118,7 +138,15 @@ def prepara(film):
     out = dict(fps=FPS, battute=B, bocca={c: {k: [int(round(100 * x)) for x in v] for k, v in m.items()} for c, m in M.items()}); json.dump(out, open(os.path.join(QUI, "regie", film + "_voce.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 
 
+def ospiti(film):
+    """Le voci di contorno (chi grida solo "Ciao!"): nel copione "ospiti": {nome: [prova, da, a]} -> voci/ospiti/<nome>.wav."""
+    os.makedirs(os.path.join(QUI, "voci", "ospiti"), exist_ok=True)
+    for n, (p, a, b) in apri(film, "copione").get("ospiti", {}).items(): y, sr = sf.read(os.path.join(PROVE, p + ".wav")); y = rifila(y[int(a * SR):int(b * SR)], -34); d = livello(y); y = np.tanh(y * 10 ** ((-20 - 10 * np.log10(np.mean(10 ** (d[d > d.max() - 25] / 10)))) / 20)); sf.write(os.path.join(QUI, "voci", "ospiti", n + ".wav"), y, SR, subtype="PCM_16"); print(n, "%.2f s" % (len(y) / SR))
+
+
 if __name__ == "__main__":
     o = dict(zip(sys.argv[3::2], sys.argv[4::2]))
     if sys.argv[1] == "registra": registra(sys.argv[2], int(o.get("--prove", 3)), o.get("--battute", "").split(",") if o.get("--battute") else None)
+    elif sys.argv[1] == "giudica": giudica(sys.argv[2], o.get("--battute", "").split(",") if o.get("--battute") else None)
+    elif sys.argv[1] == "ospiti": ospiti(sys.argv[2])
     else: prepara(sys.argv[2])

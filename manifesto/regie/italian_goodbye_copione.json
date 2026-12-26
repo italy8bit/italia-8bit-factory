@@ -6,6 +6,33 @@
   "campione": "fiamma.wav",
   "chi": "voce inventata con VoxCPM2 (Apache-2.0) partendo da una descrizione: donna sui trent'anni, leggero accento italiano. Non e' la copia di una persona vera."
  },
+ "ospiti": {
+  "nonnina": [
+   "r3/nonnina_1",
+   0,
+   0.72
+  ],
+  "zio": [
+   "r3/zio_2",
+   1.24,
+   2.08
+  ],
+  "nonno": [
+   "r3/nonno_2",
+   0.08,
+   1.2
+  ],
+  "cugina": [
+   "r4/cugina_4",
+   0,
+   1.44
+  ],
+  "ragazzo": [
+   "r4/ragazzo_5",
+   0,
+   1.1
+  ]
+ },
  "battute": [
   {
    "n": "01",
@@ -400,6 +427,16 @@
     "modo": "sparse",
     "sparse": [
      [
+      58,
+      398,
+      24
+     ],
+     [
+      302,
+      398,
+      24
+     ],
+     [
       62,
       250,
       26
@@ -413,16 +450,6 @@
       298,
       250,
       26
-     ],
-     [
-      58,
-      398,
-      24
-     ],
-     [
-      302,
-      398,
-      24
      ],
      [
       180,

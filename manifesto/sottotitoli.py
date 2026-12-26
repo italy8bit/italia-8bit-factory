@@ -36,9 +36,9 @@ def impagina(b):
             for p, l in zip(ps, lar):
                 w = W[min(k, len(W) - 1)]; pezzi.append(dict(p=p.replace("*", ""), x=x + l // 2, y=y, h=h, da=w["da"], a=w["a"], chiave="*" in p)); x += l + _spazio(h); k += 1
             y += h + 12
-        via = W[k]["da"] - .03 if k < len(W) else b["a"] + s.get("resta", .3)
+        via = W[k]["da"] - .115 if k < len(W) else b["a"] + s.get("resta", .3)
         for q, dopo in zip(pezzi, pezzi[1:] + [None]): q["via"] = via; q["a"] = min(q["a"], dopo["da"] - .05) if dopo else q["a"]      # una parola accesa per volta
-        for q in pezzi: q["largo"] = larghezza(q["p"], q["h"]) + (_spazio(q["h"]) if len([z for z in pezzi if z["y"] == q["y"]]) > 1 else 40)      # quanto puo' allargarsi quando entra, senza toccare le vicine
+        for q in pezzi: q["largo"] = larghezza(q["p"], q["h"]) + (.6 * _spazio(q["h"]) if len([z for z in pezzi if z["y"] == q["y"]]) > 1 else 40)      # quanto puo' allargarsi quando entra, senza toccare le vicine
         out += pezzi
     return out
 
@@ -49,7 +49,7 @@ def prepara(f):
     if not v: return []
     B = sorted((b for b in v["battute"].values() if b.get("scritta")), key=lambda b: b["da"]); P = [impagina(b) for b in B]
     for i in range(len(B) - 1):
-        for q in P[i]: q["via"] = min(q["via"], P[i + 1][0]["da"] - .05)
+        for q in P[i]: q["via"] = min(q["via"], P[i + 1][0]["da"] - .115)      # finisce di spegnersi prima che entri la parola nuova
     return [(b, ps) for b, ps in zip(B, P)]
 
 

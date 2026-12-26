@@ -4,10 +4,10 @@ from __future__ import annotations
 import argparse, os
 import numpy as np
 from PIL import Image, ImageDraw
-from .film import carica, velo, firma, QUI
+from .film import carica, opzioni, velo, firma, QUI
 from .video import disegna
 from .testi import disegna as scrivi_testi, larghezza
-from . import colori
+from . import colori, sottotitoli
 from .font import scrivi
 from engine.gfx.font import render_mask, measure
 W, H, M = 1160, 1000, 20
@@ -23,7 +23,7 @@ def tinta_luce(c):
 
 def testo(I, s, x, y, larg, col=BIANCO, k=2, riga=11):
     """Testo normale (minuscole), a capo da solo. Torna la y finale."""
-    r, righe = "", []; s = s.replace("“", "'").replace("”", "'").replace('"', "'").replace("’", "'")
+    r, righe = "", []; s = s.replace("«", "'").replace("»", "'").replace("“", "'").replace("”", "'").replace('"', "'").replace("’", "'")
     for p in s.split(" "):
         if measure((r + " " + p).strip(), scale=k) > larg and r: righe.append(r); r = p
         else: r = (r + " " + p).strip()
@@ -42,7 +42,7 @@ def in_campo(c, x, z, y=1.0):
 
 def pianta(X, w, h, mappa=(), nomi=True, dentro=()):
     """Vista dall'alto: oggetti, persone, luci e strada percorsa dalla camera (freccia = dove guarda). dentro = punti che devono restare in vista."""
-    k = 3; cam = [x["camera"] for x in X]; P = np.array([(c["pos"][0], c["pos"][2]) for c in cam]); G = np.array([(c["guarda"][0], c["guarda"][2]) for c in cam]); att = [g for x in X for j, g in enumerate(x["gente"]) if any(in_campo(q["camera"], q["gente"][j]["x"], q["gente"][j]["z"]) for q in X)]; Q = [P] + ([np.array([(g["x"], g["z"]) for g in att])] if att else [])
+    k = 3; cam = [x["camera"] for x in X]; P = np.array([(c["pos"][0], c["pos"][2]) for c in cam]); G = np.array([(c["guarda"][0], c["guarda"][2]) for c in cam]); att = [g for x in X for j, g in enumerate(x["gente"]) if g["vis"] and any(q["gente"][j]["vis"] and in_campo(q["camera"], q["gente"][j]["x"], q["gente"][j]["z"]) for q in X)]; Q = [P] + ([np.array([(g["x"], g["z"]) for g in att])] if att else [])
     d = G - P; L = np.linalg.norm(d, axis=1, keepdims=True) + 1e-6; Q.append(P + d / L * np.minimum(L, 3.2)); Q = np.concatenate(Q + ([np.array(dentro, float)] if len(dentro) else [])); a, b = Q.min(0) - .8, Q.max(0) + .8; sc = min(w / (b[0] - a[0]), h / (b[1] - a[1])); c0 = (a + b) / 2; T = lambda x, z: ((w / 2 + (x - c0[0]) * sc) * k, (h / 2 + (z - c0[1]) * sc) * k)
     im = Image.new("RGB", (w * k, h * k), tuple(int(v) for v in BLU[2])); D = ImageDraw.Draw(im)
     for q in range(int(np.floor(c0[0] - w / sc)), int(np.ceil(c0[0] + w / sc)) + 1): D.line([T(q, -99), T(q, 99)], fill=tuple(int(v) for v in BLU[3]), width=1)
@@ -55,9 +55,9 @@ def pianta(X, w, h, mappa=(), nomi=True, dentro=()):
         if m < .3: continue
         c = tinta_luce(c / m); r = 5 * k; D.ellipse([x - r, y - r, x + r, y + r], outline=c, width=2 * k)
         for i in range(8): u, v = np.cos(i * np.pi / 4), np.sin(i * np.pi / 4); D.line([x + u * r * 1.4, y + v * r * 1.4, x + u * r * 2.0, y + v * r * 2.0], fill=c, width=k)
-    visti = {}; campo = {j for x in X for j, g in enumerate(x["gente"]) if in_campo(x["camera"], g["x"], g["z"])}
+    visti = {}; campo = {j for x in X for j, g in enumerate(x["gente"]) if g["vis"] and in_campo(x["camera"], g["x"], g["z"])}
     for i, x in enumerate(X):
-        for j, g in enumerate(x["gente"]): visti.setdefault((j, g["nome"]), []).append((g["x"], g["z"], g["ry"]))
+        for j, g in enumerate(x["gente"]): g["vis"] and visti.setdefault((j, g["nome"]), []).append((g["x"], g["z"], g["ry"]))
     for (j, n), l in visti.items():
         VE = VERDE if j in campo else tuple(int(v) for v in RAMPE[1][2])      # chi e' fuori campo resta spento
         if len({(round(p[0], 1), round(p[1], 1)) for p in l}) > 1: D.line([T(p[0], p[1]) for p in l], fill=GRIGIO, width=k)
@@ -79,11 +79,11 @@ def pianta(X, w, h, mappa=(), nomi=True, dentro=()):
     return I
 
 
-def scheda(s, F, X, tempi):
+def scheda(s, F, X, tempi, voce=()):
     I = np.zeros((H, W, 3), np.uint8); I[:] = BLU[1]; durata = s["a"] - s["da"]
     scrivi(I, f"{s['n']}", M, 14, 34, 3, 3, glow=8); scrivi(I, s["titolo"].upper(), M + 44, 20, 24, 2, 1, glow=7); vir = lambda v: f"{v:g}".replace(".", ","); scrivi(I, f"DA {vir(s['da'])} A {vir(s['a'])} SECONDI", W - M, 26, 14, 2, 2, "d", glow=0)
     for i, t in enumerate(tempi):
-        im = F[i][..., :3].copy(); velo(im, s.get("testi", []), t); scrivi_testi(im, s.get("testi", []), t, 30); firma(im); x = M + i * 380; I[64:706, x - 1:x + 361] = BLU[4]; I[65:705, x:x + 360] = im
+        im = F[i][..., :3].copy(); velo(im, s.get("testi", []), t); scrivi_testi(im, s.get("testi", []), t, 30); velo(im, sottotitoli.veli(voce, s["da"] + t), s["da"] + t) if voce else None; sottotitoli.disegna(im, voce, s["da"] + t, 30); firma(im); x = M + i * 380; I[64:706, x - 1:x + 361] = BLU[4]; I[65:705, x:x + 360] = im
     y0 = 722; mw, mh = 400, H - y0 - M; I[y0 - 1:y0 + mh + 1, W - M - mw - 1:W - M + 1] = BLU[4]; I[y0:y0 + mh, W - M - mw:W - M] = pianta(X[3:], mw, mh, next((x["mappa"] for x in X if "mappa" in x), []))
     y = y0; larg = W - 3 * M - mw - 118
     for nome, k, c in (("SUCCEDE", "succede", 3), ("CAMERA", "camera", 3), ("LUCE", "luce", 3), ("SUONO", "suono", 3)): scrivi(I, nome, M, y + 1, 12, c, c, glow=0, contorno=0); y = max(y + 34, testo(I, s[k], M + 118, y, larg)) + 7
@@ -93,10 +93,10 @@ def scheda(s, F, X, tempi):
 def fogli(nome, colonne=2, righe=2):
     f = carica(nome); L, TT = [], []
     for s in f["scene"]:
-        d = s["a"] - s["da"]; tre = [min(d - .05, max(.05, u * d)) for u in s.get("chiave", (.12, .5, .9))]; tutti = tre + list(np.linspace(0, d - .01, 13)); TT.append(tre); L.append(dict(file=f["scene_js"], nome=s["nome"], tempi=[s.get("t0", 0) + t for t in tre], opz={}, mappa=False)); L.append(dict(file=f["scene_js"], nome=s["nome"], w=36, h=64, tempi=[s.get("t0", 0) + t for t in tutti], mappa=True))
-    R = disegna(L, processi=4); S = [scheda(s, R[2 * i][0], R[2 * i + 1][1], TT[i]) for i, s in enumerate(f["scene"])]; out = []; n = colonne * righe; g = 12
+        d = s["a"] - s["da"]; tre = [min(d - .05, max(.05, u * d)) for u in s.get("chiave", (.12, .5, .9))]; tutti = tre + list(np.linspace(0, d - .01, 13)); TT.append(tre); L.append(dict(file=f["scene_js"], nome=s["nome"], tempi=[s.get("t0", 0) + t for t in tre], opz=opzioni(f, s), mappa=False)); L.append(dict(file=f["scene_js"], nome=s["nome"], w=36, h=64, tempi=[s.get("t0", 0) + t for t in tutti], opz=opzioni(f, s), mappa=True))
+    R = disegna(L, processi=4); voce = sottotitoli.prepara(f); S = [scheda(s, R[2 * i][0], R[2 * i + 1][1], TT[i], voce) for i, s in enumerate(f["scene"])]; out = []; n = colonne * righe; g = 12
     for k in range(0, len(S), n):
-        P = np.zeros((righe * (H + g) - g, colonne * (W + g) - g, 3), np.uint8); P[:] = BLU[0]
+        P = np.zeros((-(-len(S[k:k + n]) // colonne) * (H + g) - g, colonne * (W + g) - g, 3), np.uint8); P[:] = BLU[0]
         for j, c in enumerate(S[k:k + n]): y, x = j // colonne * (H + g), j % colonne * (W + g); P[y:y + H, x:x + W] = c
         p = os.path.join(QUI, "png", f"regia_{nome}_{k // n + 1}.png"); Image.fromarray(P).save(p, optimize=True); out.append(p)
     return out

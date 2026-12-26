@@ -5,6 +5,8 @@ import { mix, clamp, tra, curva } from '../palco.js';
 import { persona, MANI, ANIME, fondi } from './persone.js';
 
 const VISO = [.17, .198, .168], Y0 = .2, sulViso = (x, y) => VISO[2] * Math.sqrt(Math.max(.03, 1 - Math.pow(x / VISO[0], 2) - Math.pow(y / VISO[1], 2)));      // punto sulla pelle, y dal centro della testa
+/** Quanto sporgono i capelli davanti al viso nel punto (x, y): le sopracciglia alzate passano sopra la frangia, come nei fumetti, e non spariscono mai. */
+const sporge = (m, x, y) => { let z = -1; for (const q of m.pezzi) if (q.su === 'testa' && q.parte === 'capelli') { const P = q.g.attributes.position, I = q.g.index, n = I ? I.count : P.count, v = k => { const i = I ? I.getX(k) : k; return [P.getX(i) - x, P.getY(i) - Y0 - y, P.getZ(i)]; }; for (let i = 0; i < n; i += 3) { const [a, b, c] = [v(i), v(i + 1), v(i + 2)], d = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]); if (Math.abs(d) < 1e-9) continue; const u = (b[0] * c[1] - c[0] * b[1]) / d, w = (c[0] * a[1] - a[0] * c[1]) / d; if (u >= 0 && w >= 0 && u + w <= 1) z = Math.max(z, u * a[2] + w * b[2] + (1 - u - w) * c[2]); } } return z; };
 /** Campi nuovi della posa: bocca 0..1 (quanto e' aperta), larga -1..1 (tonda come O, larga come I), sorriso -1..1, storta -1..1 (angolo su da un lato), cS e cD (sopracciglio sinistro e destro, si sommano a ciglia), sguardo [x, y] -1..1, lingua 0..1 */
 export function recita(m, o = {}) {
   const N = m.nodi, B = m.B = { a: 0, l: 0, s: .5, k: 0 }, nero = o.nero || 'blu', cy = -.092;
@@ -20,10 +22,11 @@ export function recita(m, o = {}) {
     m.nodo('arco' + s, { su: 'testa', x: s * .063, y: Y0 + .09, z: .16 }); m.p('arcoC', o.sopracciglia || nero, tubo([[-.036 * s, -.006, .002], [-.008 * s, .006, .004], [.034 * s, -.004, -.012]], .0098, 12, 7), { su: 'arco' + s, lucido: 0, scuro: (o.sopracciglia || nero) === 'blu', alfa: 1, viso: true });
     if (o.ciglia !== false) m.p('cigliaL', nero, unisci([cap([.012 * s, .026, .006], [.036 * s, .042, -.002], .0056, .0036, 6), cap([.017 * s, .012, .004], [.04 * s, .02, -.006], .005, .0034, 6)]), { su: 'occhio' + s, lucido: 0, scuro: true, alfa: 1, viso: true });
   }
-  const occ = [1, -1].map(s => N['occhio' + s].position.clone());
+  const occ = [1, -1].map(s => N['occhio' + s].position.clone()), Y1 = .05, PY = .008, alto = [1, -1].map(s => Array.from({ length: 13 }, (_, i) => Math.max(...[-.03, 0, .03].map(d => sporge(m, s * .063 + d, Y1 + i * PY)))));
+  const davanti = (i, y) => { const k = clamp((y - Y1) / PY, 0, 11.99), n = Math.floor(k), A = alto[i]; return mix(Math.max(A[n], -1), Math.max(A[n + 1], -1), k - n); };
   m.dopoPosa = p => {
     N.parla.visible = N.sorriso.visible = false; B.a = clamp(p.bocca || 0, 0, 1.15); if (B.a < .05) B.a = 0; B.l = clamp(p.larga || 0, -1, 1); B.s = p.sorriso ?? .5; B.k = p.storta || 0; const g = p.sguardo || [0, 0];
-    [1, -1].forEach((s, i) => { const c = (p.ciglia || 0) + (s > 0 ? p.cS || 0 : p.cD || 0), y = .084 + .021 * c; N['ciglio' + s].visible = false; N['arco' + s].position.set(s * .063, Y0 + y, sulViso(s * .063, y) + (o.frangia ? .03 : .012)); N['arco' + s].rotation.z = s * ((p.aggrotta || 0) * .42 - .05 * c); N['occhio' + s].position.set(occ[i].x + .016 * g[0], occ[i].y + .012 * g[1], sulViso(occ[i].x + .016 * g[0], .028 + .012 * g[1]) + .008); });
+    [1, -1].forEach((s, i) => { const c = (p.ciglia || 0) + (s > 0 ? p.cS || 0 : p.cD || 0), y = .084 + .021 * c; N['ciglio' + s].visible = false; N['arco' + s].position.set(s * .063, Y0 + y, Math.max(sulViso(s * .063, y) + .012, davanti(i, y) + .009)); N['arco' + s].rotation.z = s * ((p.aggrotta || 0) * .42 - .05 * c); N['occhio' + s].position.set(occ[i].x + .016 * g[0], occ[i].y + .012 * g[1], sulViso(occ[i].x + .016 * g[0], .028 + .012 * g[1]) + .008); });
   };
   m.posa(ANIME.fermo(0, m, {})); return m;
 }
