@@ -12,11 +12,11 @@ G = {
  "D": (1, [H(0), V(0), V(1), H(1)], "bd"), "E": (.9, [H(0), V(0), H(.5, 0, .85), H(1)], "a"), "F": (.9, [H(0), V(0), H(.5, 0, .85)], "a"),
  "G": (1, [H(0), V(0), H(1), V(1, .5, 1), H(.5, .55, 1)], "ad"), "H": (1, [V(0), V(1), H(.5)], ""), "I": (0, [V(0)], ""),
  "J": (.9, [V(1), H(1), V(0, .7, 1)], "cd"), "K": (1, [V(0), D(1, 0, .25, .5), D(.25, .5, 1, 1)], ""), "L": (.85, [V(0), H(1)], "c"),
- "M": (1.45, [H(0), V(0), V(1), V(.5, 0, .75)], "ab"), "N": (1.05, [V(0), V(1), D(0, 0, 1, 1)], ""), "O": (1, [H(0), V(0), V(1), H(1)], "abcd"),
- "P": (1, [H(0), V(0), V(1, 0, .6), H(.6)], "be"), "Q": (1, [H(0), V(0), V(1), H(1), D(.55, .6, 1.1, 1.12)], "abc"),
+ "M": (1.42, [V(0), V(1), D(0, 0, .5, .72), D(1, 0, .5, .72)], ""), "N": (1.05, [V(0), V(1), D(0, 0, 1, 1)], ""), "O": (1, [H(0), V(0), V(1), H(1)], "abcd"),
+ "P": (1, [H(0), V(0), V(1, 0, .6), H(.6)], "be"), "Q": (1, [H(0), V(0), V(1), H(1), V(.62, .62, 1.17)], "abcd"),
  "R": (1, [H(0), V(0), V(1, 0, .55), H(.55), D(.45, .55, 1, 1)], "b"), "S": (1, [H(0), V(0, 0, .5), H(.5), V(1, .5, 1), H(1)], "ad"),
  "T": (1, [H(0), V(.5)], ""), "U": (1, [V(0), V(1), H(1)], "cd"), "V": (1.25, [D(0, 0, .5, 1), D(1, 0, .5, 1)], ""),
- "W": (1.45, [V(0), V(1), H(1), V(.5, .25, 1)], "cd"), "X": (1, [D(0, 0, 1, 1), D(1, 0, 0, 1)], ""), "Y": (1, [V(0, 0, .5), V(1, 0, .5), H(.5), V(.5, .5, 1)], "fe"),
+ "W": (1.42, [V(0), V(1), D(0, 1, .5, .28), D(1, 1, .5, .28)], ""), "X": (1, [D(0, 0, 1, 1), D(1, 0, 0, 1)], ""), "Y": (1, [V(0, 0, .5), V(1, 0, .5), H(.5), V(.5, .5, 1)], "fe"),
  "Z": (1, [H(0), D(1, 0, 0, 1), H(1)], ""),
  "0": (.88, [H(0), V(0), V(1), H(1)], "abcd"), "1": (.45, [V(1), H(0, 0, 1)], ""), "2": (1, [H(0), V(1, 0, .5), H(.5), V(0, .5, 1), H(1)], "bc"),
  "3": (1, [H(0), V(1), H(.5, .2, 1), H(1)], "bdn"), "4": (1, [V(0, 0, .6), H(.6), V(1)], "f"), "5": (1, [H(0), V(0, 0, .5), H(.5), V(1, .5, 1), H(1)], "d"),
@@ -24,9 +24,14 @@ G = {
  "9": (1, [H(0), V(0, 0, .5), H(.5), V(1), H(1)], "abd"),
  ".": (0, [V(0, 1, 1)], ""), ",": (0, [V(0, 1, 1.18)], ""), ":": (0, [V(0, .3, .3), V(0, .85, .85)], ""), "!": (0, [V(0, 0, .6), V(0, 1, 1)], ""),
  "?": (.9, [H(0), V(1, 0, .5), H(.5, .5, 1), V(.5, .5, .6), V(.5, 1, 1)], "b"), "'": (0, [V(0, 0, .15)], ""), "-": (.6, [H(.5)], ""), "+": (.8, [H(.5), V(.5, .25, .75)], ""),
+ "&": (1.05, [H(0, 0, .72), V(0, 0, .45), V(.72, 0, .45), H(.47, 0, 1), V(0, .5, 1), H(1, 0, .8), V(.8, .55, 1)], "ac"),
+ '"': (.5, [V(0, 0, .15), V(1, 0, .15)], ""), "(": (.4, [H(0, .4, 1), V(0, .1, .9), H(1, .4, 1)], "ac"), ")": (.4, [H(0, 0, .6), V(1, .1, .9), H(1, 0, .6)], "bd"),
+ "€": (1.05, [H(0, .2, 1), V(.2), H(1, .2, 1), H(.34, 0, .8), H(.62, 0, .8)], ""), "°": (.45, "anello", ""),
+ "→": (1.15, [H(.5), D(.5, .08, 1, .5), D(1, .5, .5, .92)], ""), "♥": (1.15, "cuore", ""),
  "/": (.7, [D(1, 0, 0, 1)], ""), "@": (1.5, [H(0), V(0), H(1), V(1, 0, .65), H(.65, .5, 1), V(.5, .35, .65)], "abc"),
  "%": (1.1, [D(1, 0, 0, 1), V(0, 0, .1), V(1, .9, 1)], ""), "=": (.7, [H(.3), H(.7)], ""), ">": (.6, [D(0, .2, 1, .5), D(1, .5, 0, .8)], ""), "_": (1, [H(1)], ""),
 }
+COPPIE = {"LT", "LV", "LY", "TA", "AT", "AV", "VA", "AY", "YA", "FA", "PA", "T.", "V.", "Y.", "F.", "P.", "T,", "RT", "RV"}
 BASE = {"À": "A`", "È": "E`", "É": "E´", "Ì": "I`", "Ò": "O`", "Ù": "U`"}
 
 def misure(h):
@@ -38,6 +43,10 @@ def glifo(ch, h):
     if ch == " ": return np.zeros((su + h + 3, max(2, w // 2)), bool), su
     lw, tr, ang = G.get(ch, G["?"]); W = max(s, round((w - s) * lw) + s); W += (W - s) % 2 if ch in "TMWY" else 0
     m = np.zeros((h + 3, W + 3), bool); px = lambda x: round(x * (W - s)); py = lambda y: round(y * (h - s))
+    if tr == "cuore":
+        yy, xx = np.mgrid[0:h, 0:W]; a, b = (xx + .5) / W * 2.5 - 1.25, 1.28 - (yy + .5) / h * 2.5; m[:h, :W] = (a * a + b * b - 1) ** 3 - a * a * b ** 3 <= 0; tr = []
+    if tr == "anello":
+        yy, xx = np.mgrid[0:h, 0:W]; q = np.hypot(xx - (W - 1) / 2, yy - W / 2 + .5); m[:h, :W] = (q <= W / 2) & (q > W * .17); tr = []
     for t in tr:
         if t[0] == "h": m[py(t[1]):py(t[1]) + s, px(t[2]):px(t[3]) + s] = 1
         elif t[0] == "v": m[py(t[2]):py(t[3]) + s, px(t[1]):px(t[1]) + s] = 1
@@ -63,10 +72,13 @@ def glifo(ch, h):
 
 def riga(testo, h, sp=None):
     """Maschera della riga; *parola* cambia gruppo. Torna (gruppo per pixel, spazio sopra)."""
-    s, _w = misure(h); sp = sp or max(2, round(s * .8) + (1 if h > 12 else 0)); parti = []; g = 1; su = s + 2
+    s, _w = misure(h); sp = sp or max(2, round(s * .8) + (1 if h > 12 else 0)); parti = []; g = 1; su = s + 2; prima = ""
     for ch in testo.upper():
         if ch == "*": g = 3 - g; continue
-        m, su = glifo(ch, h); parti += [m * g, np.zeros((m.shape[0], sp), int)]
+        m, su = glifo(ch, h)
+        if prima + BASE.get(ch, ch)[0] in COPPIE and h > 13 and parti:   # coppie larghe (LT, TA, AV...): si avvicinano
+            parti[-1] = parti[-1][:, :max(1, sp - max(1, round(h * .07)))]
+        parti += [m * g, np.zeros((m.shape[0], sp), int)]; prima = BASE.get(ch, ch)[0]
     return np.hstack(parti[:-1]).astype(int), su
 
 def scrivi(img, testo, x, y, h, col=2, chiave=3, ancora="s", glow=0, contorno=2, sp=None, alfa=.9):
@@ -79,11 +91,11 @@ def scrivi(img, testo, x, y, h, col=2, chiave=3, ancora="s", glow=0, contorno=2,
         for dy, dx in disco(contorno)[::-1]:
             j = sposta(F, dy, dx); B[(j > 0) & (F == 0)] = j[(j > 0) & (F == 0)]
     if glow:
-        for k in (1, 2, 3):
+        for k in (1, 2, 3, 4):
             q = (F == k) | (B == k)
             if q.any(): alone(img, (F == 0) & (B == 0), q, k, glow, .9)
     yy = np.arange(img.shape[0])[:, None] * np.ones(img.shape[1]); alto = yy < y + su + h * .5
-    for k in (1, 2, 3):
+    for k in (1, 2, 3, 4):
         chi, scu = (RAMPE[k][5], RAMPE[k][4]) if k == 2 else (RAMPE[k][4], RAMPE[k][3])
         for z, c in ((alto, chi), (~alto, scu)):
             q = (F == k) & z

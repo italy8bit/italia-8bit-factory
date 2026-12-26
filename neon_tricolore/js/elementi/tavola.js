@@ -13,7 +13,9 @@ export function tazzina(o = {}) {
   const m = new Modello('tazzina'), c = o.colore || 'bianco';
   if (o.piattino !== false) m.p('piattino', 'bianco', tornio([[0, 0], [.46, 0], [.5, .05], [.96, .15], [1, .19], [.95, .2], [.5, .1], [0, .1]], 40));
   m.p('tazza', c, tornio([[0, .1], [.3, .1], [.36, .17], [.54, .5], [.64, .92], [.62, .95], [.58, .93], [.49, .52], [.3, .26], [0, .24]], 36)).p('manico', c, toro(.2, .062), { x: .68, y: .58 });
-  m.p('caffe', 'rosso', cil(.55, .55, .02), { y: .77, lucido: .6 }); return m;
+  m.nodo('caffe', { y: .77 }); m.p('caffe', o.dentro || 'rosso', cil(1, 1, .02), { su: 'caffe', lucido: .6 });
+  /** Quanto e' piena: 0 vuota, 1 piena fino all'orlo. */
+  m.livello = u => { const y = .27 + .56 * u, r = y < .52 ? .3 + (y - .26) / .26 * .19 : .49 + (y - .52) / .41 * .09; m.nodi.caffe.position.y = y; m.nodi.caffe.scale.set(r - .015, 1, r - .015); m.nodi.caffe.visible = u > .01; }; m.livello(o.pieno ?? .89); return m;
 }
 export function calice(o = {}) {
   const m = new Modello('calice');

@@ -8,10 +8,11 @@ hx = lambda s: np.array([[int(c[i:i+2], 16) for i in (0, 2, 4)] for c in s.split
 BLU = hx("050818 0A1130 101C49 18296A 24409A 3A60CC 6A90F0")
 RAMPE = {1: hx("07301F 0B5236 0F7D4B 18AD62 3ADB86 96F8BD E4FFEE"),
          2: hx("46548A 6F7FB0 9AAAD0 C3CFEA E6ECFA FFFFFF"),
-         3: hx("40091C 780D28 B4162F E62B40 FF6470 FFB5B8 FFE9E8")}
-BORDO = {1: hx("0B5236")[0], 2: hx("44528A")[0], 3: hx("780D28")[0]}
-GLOW = {1: hx("12804E 0C4A44"), 2: hx("7288C4 32458A"), 3: hx("A81C40 521640")}   # vicino, lontano
-PIENO = {1: hx("3ADB86")[0], 2: hx("FFFFFF")[0], 3: hx("FF3B4E")[0]}
+         3: hx("40091C 780D28 B4162F E62B40 FF6470 FFB5B8 FFE9E8"),
+         4: hx("082544 0D4270 146CAE 1F9BE6 5CC6FA AEE7FF E8F8FF")}   # azzurro, dal 26/12/2026
+BORDO = {1: hx("0B5236")[0], 2: hx("44528A")[0], 3: hx("780D28")[0], 4: hx("0D4270")[0]}
+GLOW = {1: hx("12804E 0C4A44"), 2: hx("7288C4 32458A"), 3: hx("A81C40 521640"), 4: hx("1E78BE 14427E")}   # vicino, lontano
+PIENO = {1: hx("3ADB86")[0], 2: hx("FFFFFF")[0], 3: hx("FF3B4E")[0], 4: hx("5CC6FA")[0]}
 TINTE_PAV = hx("0A2740 0C4048 0F6A58 2A1040 541640 8C1C42")   # pavimento toccato da luce verde o rossa
 TINTA = {1: np.array([.16, .95, .52]), 2: np.array([.80, .87, 1.]), 3: np.array([1., .20, .27])}
 ALFA = {1: .62, 2: .74, 3: .64}
