@@ -17,7 +17,8 @@ export class Palco {
   inizio(t, dur) { this.stato = { ...this.fissi, tempo: t, luci: [], camera: { pos: [0, 2, 8], guarda: [0, 1, 0], fov: 35, rullio: 0 } }; this.punti = {}; this.vivi = t; }
   camera(c) { Object.assign(this.stato.camera, c); }
   luce(...l) { this.stato.luci.push(...l); }
-  fine(t) { for (const m of this.modelli) m.radice.updateMatrixWorld(true); this.stato.t = t; }
+  /** Il rullio si scrive in gradi: qui diventa radianti per il motore. */
+  fine(t) { for (const m of this.modelli) m.radice.updateMatrixWorld(true); this.stato.t = t; this.stato.camera.rullio = (this.stato.camera.rullio || 0) * Math.PI / 180; }
 }
 
 // ------------------------------------------------------------------ movimenti di camera
@@ -36,6 +37,10 @@ export const Camera = {
   },
   /** Effetto vertigine: la camera si avvicina e l'obiettivo si allarga, il soggetto resta grande uguale. */
   vertigine(sogg, dir, d0, d1, fov0, u, e = 'morbida') { const d = mix(d0, d1, curva[e](clamp(u))), v = new T.Vector3(...dir).normalize(), k = d0 * Math.tan(fov0 * Math.PI / 360); return { pos: [sogg[0] + v.x * d, sogg[1] + v.y * d, sogg[2] + v.z * d], guarda: sogg, fov: 2 * Math.atan(k / d) * 180 / Math.PI }; },
+  /** Punto del mondo che cade in un punto dello schermo (sx, sy da -1 a 1) a distanza d dalla camera: serve per i passaggi "a combaciare". */
+  davanti(c, [sx, sy], d, asp = 9 / 16) { const f = new T.Vector3(c.guarda[0] - c.pos[0], c.guarda[1] - c.pos[1], c.guarda[2] - c.pos[2]).normalize(), r = f.clone().cross(new T.Vector3(0, 1, 0)).normalize(), u = r.clone().cross(f), g = (c.rullio || 0) * Math.PI / 180, r2 = r.clone().multiplyScalar(Math.cos(g)).addScaledVector(u, Math.sin(g)), u2 = u.clone().multiplyScalar(Math.cos(g)).addScaledVector(r, -Math.sin(g)), k = Math.tan((c.fov || 35) * Math.PI / 360) * d; const v = new T.Vector3(...c.pos).addScaledVector(f, d).addScaledVector(r2, sx * k * asp).addScaledVector(u2, sy * k); return [v.x, v.y, v.z]; },
+  /** Angolo ry per un oggetto in p che guarda la camera (0 = il suo +z verso la camera, il suo +x a destra nell'inquadratura). */
+  verso(c, p) { return Math.atan2(c.pos[0] - p[0], c.pos[2] - p[2]); },
   /** Aggiunge un respiro leggero a un'inquadratura. */
   viva(c, t, k = .03) { const a = mano(t, k), b = mano(t + 9, k * .6); return { ...c, pos: c.pos.map((v, i) => v + a[i]), guarda: c.guarda.map((v, i) => v + b[i]) }; },
 };

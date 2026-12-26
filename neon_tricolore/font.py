@@ -22,7 +22,7 @@ G = {
  "3": (1, [H(0), V(1), H(.5, .2, 1), H(1)], "bdn"), "4": (1, [V(0, 0, .6), H(.6), V(1)], "f"), "5": (1, [H(0), V(0, 0, .5), H(.5), V(1, .5, 1), H(1)], "d"),
  "6": (1, [H(0), V(0), H(.5), V(1, .5, 1), H(1)], "acd"), "7": (1, [H(0), V(1)], "b"), "8": (1, [H(0), V(0), V(1), H(.5), H(1)], "abcdn"),
  "9": (1, [H(0), V(0, 0, .5), H(.5), V(1), H(1)], "abd"),
- ".": (0, [V(0, 1, 1)], ""), ",": (0, [V(0, 1, 1.18)], ""), ":": (0, [V(0, .3, .3), V(0, .85, .85)], ""), "!": (0, [V(0, 0, .6), V(0, 1, 1)], ""),
+ ".": (0, [V(0, 1, 1)], ""), ",": (0, [V(0, 1, 1.27)], ""), ":": (0, [V(0, .3, .3), V(0, .85, .85)], ""), "!": (0, [V(0, 0, .6), V(0, 1, 1)], ""),
  "?": (.9, [H(0), V(1, 0, .5), H(.5, .5, 1), V(.5, .5, .6), V(.5, 1, 1)], "b"), "'": (0, [V(0, 0, .15)], ""), "-": (.6, [H(.5)], ""), "+": (.8, [H(.5), V(.5, .25, .75)], ""),
  "&": (1.05, [H(0, 0, .72), V(0, 0, .45), V(.72, 0, .45), H(.47, 0, 1), V(0, .5, 1), H(1, 0, .8), V(.8, .55, 1)], "ac"),
  '"': (.5, [V(0, 0, .15), V(1, 0, .15)], ""), "(": (.4, [H(0, .4, 1), V(0, .1, .9), H(1, .4, 1)], "ac"), ")": (.4, [H(0, 0, .6), V(1, .1, .9), H(1, 0, .6)], "bd"),
@@ -38,11 +38,11 @@ def misure(h):
     s = 1 if h < 8 else max(2, round(h * .23)); return s, max(4, round(h * .74))   # spessore del tratto, larghezza
 
 def glifo(ch, h):
-    s, w = misure(h); su = s + 2; acc = None   # su = spazio per l'accento
+    s, w = misure(h); su = s + 2; giu = max(3, round(h * .22)); acc = None   # su = spazio per l'accento, giu = per le code (virgola, Q)
     if ch in BASE: ch, acc = BASE[ch]
-    if ch == " ": return np.zeros((su + h + 3, max(2, w // 2)), bool), su
+    if ch == " ": return np.zeros((su + h + giu, max(2, w // 2)), bool), su
     lw, tr, ang = G.get(ch, G["?"]); W = max(s, round((w - s) * lw) + s); W += (W - s) % 2 if ch in "TMWY" else 0
-    m = np.zeros((h + 3, W + 3), bool); px = lambda x: round(x * (W - s)); py = lambda y: round(y * (h - s))
+    m = np.zeros((h + giu, W + 3), bool); px = lambda x: round(x * (W - s)); py = lambda y: round(y * (h - s))
     if tr == "cuore":
         yy, xx = np.mgrid[0:h, 0:W]; a, b = (xx + .5) / W * 2.5 - 1.25, 1.28 - (yy + .5) / h * 2.5; m[:h, :W] = (a * a + b * b - 1) ** 3 - a * a * b ** 3 <= 0; tr = []
     if tr == "anello":
@@ -52,7 +52,7 @@ def glifo(ch, h):
         elif t[0] == "v": m[py(t[2]):py(t[3]) + s, px(t[1]):px(t[1]) + s] = 1
         else:
             x0, y0, x1, y1 = t[1:]; a, b = y0 * h, y1 * h; e = s + (s > 2)
-            for y in range(int(min(a, b)), min(h + 2, round(max(a, b)))):
+            for y in range(int(min(a, b)), min(h + giu - 1, round(max(a, b)))):
                 x = round((x0 + (x1 - x0) * (y + .5 - a) / (b - a)) * (W - e)); m[y, max(0, x):x + e] = 1
     c = max(1, round(s * .75)); C = max(1, s // 2)
     taglia = {"a": (0, 0, 1, 1, c), "b": (0, W - 1, 1, -1, C), "c": (h - 1, 0, -1, 1, C), "d": (h - 1, W - 1, -1, -1, c),
@@ -63,7 +63,7 @@ def glifo(ch, h):
         y, x, dy, dx, q = taglia[k]
         for i in range(q):
             for j in range(q - i): m[y + dy * i, x + dx * j] = 0
-    m = m[:, :W + (1 if ch == "Q" else 0)]; o = np.zeros((su + h + 3, m.shape[1]), bool); o[su:] = m
+    m = m[:, :W + (1 if ch == "Q" else 0)]; o = np.zeros((su + h + giu, m.shape[1]), bool); o[su:] = m
     if acc:
         cx = m.shape[1] // 2; n = max(2, s)
         for i in range(n):

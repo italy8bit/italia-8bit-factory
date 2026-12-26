@@ -1,0 +1,247 @@
+{
+  "titolo": "Il caffè sospeso",
+  "stato": "PROVA",
+  "lingua": "it",
+  "scene_js": "sospeso",
+  "durata": 30,
+  "fps": 30,
+  "bpm": 120,
+  "loop": true,
+  "idea": "Al bar qualcuno paga due caffè e ne beve uno. Il secondo resta letteralmente sospeso: una tazzina di luce che aspetta chi oggi non può pagarlo.",
+  "fatto": "Verificato (Wikipedia inglese, voce \"Caffè sospeso\", letta il 26/12/2026): a Napoli si paga un secondo caffè in anticipo, in modo anonimo; chi non può pagare chiede se c'è un sospeso.",
+  "codice_colore": "Azzurro = il caffè sospeso, sempre. Verde, bianco e rosso = le persone e la città.",
+  "scene": [
+    {
+      "n": 1,
+      "nome": "macro",
+      "da": 0,
+      "a": 2,
+      "t0": 0,
+      "titolo": "La macchina",
+      "succede": "Il caffè scende in due fili e riempie la tazzina. Sale un filo di vapore.",
+      "camera": "Macro. Gira da davanti a dall'alto e si avvicina, fino a guardare dentro la tazzina.",
+      "luce": "Bianca di taglio da sinistra; rosso caldo da destra che accende la macchina.",
+      "suono": "Caffè che scende, basso e arpeggio.",
+      "testi": [
+        {
+          "testo": "NE BEVI *UNO*.",
+          "da": 0.25,
+          "a": 1.9,
+          "y": 104,
+          "h": 34,
+          "chiave": 1,
+          "entra": "neon",
+          "passo": 0.25
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "nome": "conto",
+      "da": 2,
+      "a": 6,
+      "titolo": "Ne paga due",
+      "succede": "La cliente finisce il caffè, fa \"due\" con le dita e due monete rotolano sul marmo. Accanto alla sua tazzina se ne accende un'altra, azzurra, che si alza in volo.",
+      "camera": "Da dietro il bancone. Parte vicina al viso, scivola di lato e si alza insieme alla tazzina.",
+      "luce": "Tre lampade bianche sul bancone; la tazzina azzurra illumina il viso dal basso.",
+      "suono": "Due monete a tempo, poi un luccichio che sale.",
+      "testi": [
+        {
+          "testo": "NE PAGHI *DUE*.",
+          "da": 1.0,
+          "a": 3.85,
+          "y": 104,
+          "h": 34,
+          "chiave": 3,
+          "entra": "neon",
+          "passo": 0.25
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "nome": "giro",
+      "da": 6,
+      "a": 10,
+      "titolo": "E l'altro?",
+      "succede": "Il turista allarga le braccia: non capisce. La camera gira intorno alla tazzina sospesa e trova il barista, che alza un dito: aspetta.",
+      "camera": "Orbita di 140 gradi intorno alla tazzina, appena inclinata a metà giro.",
+      "luce": "Lampade del bar; alone azzurro della tazzina sui due visi.",
+      "suono": "Soffio del giro di camera; la musica si ferma un attimo sul \"boh\".",
+      "testi": [
+        {
+          "testo": "E L'*ALTRO*?",
+          "da": 0.5,
+          "a": 3.8,
+          "y": 104,
+          "h": 38,
+          "chiave": 4,
+          "entra": "timbro",
+          "passo": 0.25
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "nome": "uscita",
+      "da": 10,
+      "a": 16,
+      "titolo": "Dalla vetrina al vicolo",
+      "succede": "La tazzina resta accesa in vetrina. La camera esce nel vicolo, passa davanti al gatto e trova un musicista che suona col cappello vuoto. Lui vede la luce azzurra.",
+      "camera": "Una sola ripresa: indietro attraverso la vetrina, poi gira a sinistra e avanza lungo il vicolo.",
+      "luce": "Dentro bianca e calda di rosso; fuori notte blu, una lanterna, e l'azzurro che esce dalla vetrina.",
+      "suono": "La batteria sparisce: resta il mandolino del musicista, con l'eco del vicolo.",
+      "testi": [
+        {
+          "testo": "RESTA *SOSPESO*,",
+          "da": 0.5,
+          "a": 2.75,
+          "y": 446,
+          "h": 30,
+          "chiave": 4,
+          "entra": "neon",
+          "passo": 0.25,
+          "velo": 0.75
+        },
+        {
+          "testo": "PER CHI OGGI",
+          "da": 3.5,
+          "a": 5.85,
+          "y": 104,
+          "h": 26,
+          "chiave": 4,
+          "entra": "neon",
+          "passo": 0.25,
+          "velo": 0.75
+        },
+        {
+          "testo": "*NON PUÒ*.",
+          "da": 4.25,
+          "a": 5.85,
+          "y": 152,
+          "h": 34,
+          "chiave": 4,
+          "entra": "neon",
+          "passo": 0.25,
+          "velo": 0.75
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "nome": "banco",
+      "da": 16,
+      "a": 20,
+      "titolo": "Basta chiedere",
+      "succede": "Il musicista chiede \"uno\" col dito. Il barista fa sì con la testa e indica in alto: la tazzina scende, gli arriva in mano e diventa vera, calda.",
+      "camera": "Di lato lungo il bancone, i due uno di fronte all'altro. Avanza piano fino alla mano con la tazzina.",
+      "luce": "L'azzurro scende con la tazzina; quando tocca la mano un lampo, poi rosso caldo.",
+      "suono": "Arpeggio che scende, un \"ding\" quando la tocca.",
+      "testi": [
+        {
+          "testo": "BASTA *CHIEDERE*.",
+          "da": 0.5,
+          "a": 3.85,
+          "y": 104,
+          "h": 30,
+          "chiave": 1,
+          "entra": "neon",
+          "passo": 0.25
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "nome": "sorso",
+      "da": 20,
+      "a": 22,
+      "titolo": "Il sorso",
+      "succede": "Primo piano: beve a occhi chiusi, poi li riapre e sorride.",
+      "camera": "Primo piano, gira piano intorno al viso e si avvicina.",
+      "luce": "Rosso caldo dalla tazzina sul viso; bordo azzurro da dietro.",
+      "suono": "La musica trattiene il fiato: il sorso, poi la rincorsa.",
+      "testi": [
+        {
+          "testo": "SENZA *DOMANDE*.",
+          "da": 0.25,
+          "a": 1.9,
+          "y": 456,
+          "h": 30,
+          "chiave": 3,
+          "entra": "neon",
+          "passo": 0.25,
+          "velo": 0.7
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "nome": "tetti",
+      "da": 22,
+      "a": 28,
+      "titolo": "Sopra i tetti",
+      "succede": "Il musicista torna a suonare, contento. Dal vicolo salgono decine di tazzine accese, come lanterne, fino al Vesuvio e alla luna. Una viene verso di noi.",
+      "camera": "Gru: dal viso del musicista su tra i panni stesi, fin sopra i tetti.",
+      "luce": "Luna, lanterne e la luce azzurra delle tazzine che scorre sulle facciate.",
+      "suono": "Si passa in maggiore: mandolino, basso e tamburello pieni.",
+      "testi": [
+        {
+          "testo": "A NAPOLI SI CHIAMA",
+          "da": 0.5,
+          "a": 4.6,
+          "y": 98,
+          "h": 18,
+          "chiave": 4,
+          "entra": "neon",
+          "passo": 0.25,
+          "velo": 0.6
+        },
+        {
+          "testo": "*CAFFÈ*",
+          "da": 2.0,
+          "a": 4.7,
+          "y": 142,
+          "h": 44,
+          "chiave": 2,
+          "entra": "timbro",
+          "velo": 0.6
+        },
+        {
+          "testo": "*SOSPESO*",
+          "da": 2.5,
+          "a": 4.75,
+          "y": 200,
+          "h": 44,
+          "chiave": 4,
+          "entra": "timbro",
+          "velo": 0.6
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "nome": "macro",
+      "da": 28,
+      "a": 30,
+      "t0": -2,
+      "titolo": "La prossima",
+      "succede": "La stessa tazzina entra nella macchina, atterra sotto i beccucci e diventa bianca: si ricomincia.",
+      "camera": "La tazzina resta nello stesso punto dello schermo nello stacco; poi la camera scivola verso l'inizio della scena 1, senza fermarsi.",
+      "luce": "L'azzurro si spegne all'atterraggio, resta il rosso della macchina.",
+      "suono": "Tocco della tazzina, poi la domanda; l'ultimo accordo porta di nuovo all'inizio.",
+      "testi": [
+        {
+          "testo": "TU LO *LASCERESTI*?",
+          "da": 0.5,
+          "a": 1.85,
+          "y": 452,
+          "h": 26,
+          "chiave": 4,
+          "entra": "neon",
+          "passo": 0.125,
+          "velo": 0.8
+        }
+      ]
+    }
+  ]
+}

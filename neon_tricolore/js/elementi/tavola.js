@@ -10,9 +10,9 @@ export function moka() {
   m.p('manico', 'rosso', unisci([cap([-.6, 1.62, 0], [-.97, 1.7, 0], .085), cap([-.97, 1.7, 0], [-1.07, .98, 0], .1, .085)])); return m;
 }
 export function tazzina(o = {}) {
-  const m = new Modello('tazzina'), c = o.colore || 'bianco';
-  if (o.piattino !== false) m.p('piattino', 'bianco', tornio([[0, 0], [.46, 0], [.5, .05], [.96, .15], [1, .19], [.95, .2], [.5, .1], [0, .1]], 40));
-  m.p('tazza', c, tornio([[0, .1], [.3, .1], [.36, .17], [.54, .5], [.64, .92], [.62, .95], [.58, .93], [.49, .52], [.3, .26], [0, .24]], 36)).p('manico', c, toro(.2, .062), { x: .68, y: .58 });
+  const m = new Modello('tazzina'), c = o.colore || (o.spirito ? 'azzurro' : 'bianco'), S = o.spirito ? { alfa: .4, luce: o.luce ?? .5, ombra: false } : {};   // spirito: tazzina di luce, sospesa
+  if (o.piattino !== false) m.p('piattino', o.spirito ? c : 'bianco', tornio([[0, 0], [.46, 0], [.5, .05], [.96, .15], [1, .19], [.95, .2], [.5, .1], [0, .1]], 40), S);
+  m.p('tazza', c, tornio([[0, .1], [.3, .1], [.36, .17], [.54, .5], [.64, .92], [.62, .95], [.58, .93], [.49, .52], [.3, .26], [0, .24]], 36), S).p('manico', c, toro(.2, .062), { x: .68, y: .58, ...S });
   m.nodo('caffe', { y: .77 }); m.p('caffe', o.dentro || 'rosso', cil(1, 1, .02), { su: 'caffe', lucido: .6 });
   /** Quanto e' piena: 0 vuota, 1 piena fino all'orlo. */
   m.livello = u => { const y = .27 + .56 * u, r = y < .52 ? .3 + (y - .26) / .26 * .19 : .49 + (y - .52) / .41 * .09; m.nodi.caffe.position.y = y; m.nodi.caffe.scale.set(r - .015, 1, r - .015); m.nodi.caffe.visible = u > .01; }; m.livello(o.pieno ?? .89); return m;

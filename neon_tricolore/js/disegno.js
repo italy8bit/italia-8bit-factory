@@ -120,7 +120,7 @@ void rampa(vec3 c,int f,int da,int a){for(int i=da;i<=a;i++)prova(c,PAL[f*7+i]);
 vec3 scegli(vec3 c,ivec2 p){vec3 e=b1-b0;float t=dot((c-b0)*e,W)/max(dot(e*e,W),1e-6);t=(clamp(t,0.,.5)-.5)*2.4+.5;return t>bay4(p)?b1:b0;}
 float neb(float d){return uNebA>uNebDa?smoothstep(uNebDa,uNebA,d):0.;}
 // uno strato sopra cio' che sta dietro; fam torna la famiglia di colore del risultato
-vec3 sopra(vec3 dietro,inout int fam,vec4 lit,uvec4 q){int f=int(q.z&7u);float lu=float(q.w>>8)/255.;float a=uPasso<1.5?1.:mix(float(q.w&255u)/255.,.97,lu);
+vec3 sopra(vec3 dietro,inout int fam,vec4 lit,uvec4 q){int f=int(q.z&7u);float lu=float(q.w>>8)/255.;float a=uPasso<1.5?1.:mix(float(q.w&255u)/255.,.97,smoothstep(.5,1.,lu));   // fino a meta' luce resta trasparente (vetro luminoso)
   vec3 c=uPasso<3.5?PAL[f*7+(f==2?5:3)]:tono(lit.rgb);
   if((q.z&8u)>0u&&uPasso>1.5){bool pieno=fam>0;vec3 r=dietro*(pieno?.80:.9)+max(c-30.,0.)*(pieno?.24:.34);if(!pieno)fam=8+f;return r;}
   float l=dot(dietro,vec3(.3,.5,.2));vec3 t=f==2?vec3(l)*TINTA[2]*1.2:(l*.55+dietro*.45)*TINTA[f]*1.1;c=c*a+t*(1.-a)*1.15;
