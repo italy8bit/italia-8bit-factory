@@ -1,4 +1,26 @@
-# Azienda italiana: punto della situazione per Giulio
+# Azienda italiana: punto della situazione
+
+## Aggiornamento di Andrei, 26/12/2026 (mattina)
+- **Un video solo per ora**, quello da 90 s. Il secondo si vedrà più avanti (le proposte restano qui sotto).
+- **Dentro va aggiunto lo yacht.** Dialoghi da rivedere: più chiari, più spinti, che facciano venire voglia di commentare. Vuole finire il video in giornata.
+
+### [PROPOSTA] Copione nuovo (in attesa dell'ok di Andrei). (=) resta, (*) cambia
+Voci misurate: 70,9 s di parlato contro i 74,3 di prima, quindi lo yacht sta nei 90 s.
+
+1. (*) **Narratore:** In Italia c'è un reato gravissimo: uscire dal lavoro in orario. / (*) **Capo:** Dove vai? Fai mezza giornata? / (*) **Alex:** Il turno è finito. E pure io.
+2. (=) **Narratore:** Prima regola: la puntualità. Si arriva dieci minuti prima. Gratis. / (*) Il titolare, invece, arriva quando vuole. Per dare l'esempio.
+3. (*) **Capo:** Trentanove di febbre? Va bene, dai. Oggi esci alle cinque. / (*) **Narratore:** La salute è importante. Quella del fatturato. / (*) **Capo:** Bravo! Però starnutisci in pausa. (via il ricordo del 1987)
+4. (=) **Narratore:** La carriera richiede pazienza. Dopo cinque anni, cento euro in più. Dopo venti, forse, responsabile. / (=) **Capo:** Ragazzi, vi presento il nuovo responsabile! / (*) **Figlio:** Piacere! Papà dice che sono portato. / (*) **Capo:** Si è fatto da solo!
+5. (=) **Capo:** Ragazzi, qui siamo una famiglia! / (*) **Narratore:** E in famiglia, si sa, non ci si fa pagare.
+6. (=) **Narratore:** Per capire il capo, serve un traduttore. / (=) **Capo:** Ti devi fare le ossa. [TI PAGHERÒ POCO] / (=) L'aumento? Vediamo più avanti. [NON SUCCEDERÀ]
+7. **Yacht**, al posto di "stessa barca" e delle ferie: (=) **Alex:** Vorrei una settimana di ferie ad agosto. / (*) **Capo:** Ad agosto? Ma c'è crisi! Dobbiamo fare tutti dei sacrifici. / *si allarga: yacht, Alex rema* / **Alex:** Capo... ma lo yacht? / **Capo:** È aziendale. / **Alex:** E io? / **Capo:** Pure tu. / **Narratore:** Siamo tutti sulla stessa barca. Cambia solo chi rema.
+8. (*) **Narratore:** E poi c'è il collega modello. Per lui, chi esce puntuale è un traditore. / (*) **Collega:** Trentacinque anni qui dentro, mai un giorno di ferie! I giovani non hanno più voglia di lavorare.
+9. (=) **Alex:** Mi dimetto. / (*) **Capo:** Dopo tutto quello che ti ho dato? / (*) **Alex:** Un panettone. Scaduto.
+10. (*) **Narratore:** Il lavoro nobilita l'uomo. Lo stipendio, un po' meno. / (=) **Capo:** Benvenuto! Qui siamo una famiglia. / (=) **Alex:** Capisci?
+
+---
+
+# Il punto scritto per Giulio (notte del 26/12)
 
 **Scritto nella notte del 26/12/2026**, dopo l'ultima sessione con Andrei. Da qui prosegue Giulio.
 Tutto il lavoro sta nel ramo `claude/tender-fermat-mlsw7y`, **non ancora in `main`**.
