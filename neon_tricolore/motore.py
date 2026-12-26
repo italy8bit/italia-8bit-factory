@@ -46,12 +46,12 @@ def quantizza(rgb, pal, banda=2.4):
     t = (np.clip(t, 0, .5) - .5) * banda + .5
     return np.where((t > bayer(h, w, 4))[..., None], q, p)
 
-def alone(img, dove, m, fam, R=13, forza=.85):
+def alone(img, dove, m, fam, R=13, forza=.85, toni=None):
     """Outer glow: due toni della famiglia, accesi pixel per pixel col dithering."""
-    d = distanza(m, R); b = bayer(*m.shape)
+    d = distanza(m, R); b = bayer(*m.shape); toni = GLOW[fam] if toni is None else toni
     i = np.where((d > 0) & (d <= R), forza * np.clip(1 - d/(R+1), 0, 1)**1.35, 0)
-    img[dove & (i > b)] = GLOW[fam][1]
-    img[dove & (i - .38 > b * .75)] = GLOW[fam][0]
+    img[dove & (i > b)] = toni[1]
+    img[dove & (i - .38 > b * .75)] = toni[0]
 
 def rendi(lavori):
     """lavori: lista di dict w,h,mappa,luci,ro,ta,fov,amb,finestra. Torna i dati grezzi."""

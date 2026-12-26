@@ -2,6 +2,7 @@
 import sys
 import numpy as np
 from .motore import BLU, RAMPE, rendi, componi, salva
+from . import colori
 from .font import scrivi, riga
 OUT = "neon_tricolore/png"
 CHIAVE = ((-2.3, 2.9, 2.3), (1.9, 1.9, 2.0), 1.35, 1)     # luce principale: bianca, da sinistra
@@ -9,12 +10,12 @@ RETRO = ((3, 2.2, -3.), (.5, .6, 1.), .1, 1)               # filo di luce da die
 O = lambda e, x=0, z=0, s=1., rot=0., n=0, y=0: f"O({n}.,ry(p-vec3({x:.3f},{y:.3f},{z:.3f}),{rot:.3f}),{s:.3f},{e})"
 
 def foglio(titolo, sotto, w=640, h=480):
-    I = np.zeros((h, w, 3), np.uint8); I[:] = BLU[1]
+    I = np.zeros((h, w, 3), np.uint8); I[:] = colori.ORA.scala[0][1]
     scrivi(I, titolo, 16, 12, 18, 2, 3, glow=7); scrivi(I, sotto, w - 16, 16, 10, 2, 1, "d", contorno=0); return I
 
 def posa(I, im, x, y, cornice=False):
     h, w = im.shape[:2]
-    if cornice: I[y - 2:y + h + 2, x - 2:x + w + 2] = BLU[3]
+    if cornice: I[y - 2:y + h + 2, x - 2:x + w + 2] = colori.ORA.scala[0][3]
     I[y:y + h, x:x + w] = im
 def nota(I, t, x, y, c=2, k=1, a="s", h=10): scrivi(I, t, x, y, h, c, k, a, contorno=0)
 
@@ -103,5 +104,6 @@ def font():
     salva(I, f"{OUT}/05_font.png")
 
 if __name__ == "__main__":
+    colori.usa("neon")      # i primi cinque fogli restano con i colori del 25/12
     F = dict(stile=stile, elementi=elementi, luci=luci, mondo=mondo, font=font)
     for n in sys.argv[1:] or F: F[n]()

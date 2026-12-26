@@ -7,10 +7,11 @@ from PIL import Image, ImageDraw
 from .film import carica, velo, firma, QUI
 from .video import disegna
 from .testi import disegna as scrivi_testi, larghezza
-from .motore import BLU, RAMPE
+from . import colori
 from .font import scrivi
 from engine.gfx.font import render_mask, measure
 W, H, M = 1160, 1000, 20
+BLU = colori.ORA.scala[0]; RAMPE = {k: colori.ORA.scala[k][k == 2:] for k in (1, 2, 3, 4)}
 BIANCO, GRIGIO, VERDE, ROSSO, AZZURRO = (tuple(int(v) for v in c) for c in (RAMPE[2][5], RAMPE[2][3], RAMPE[1][4], RAMPE[3][4], RAMPE[4][4]))
 NOMI = {"interno": "BANCO", "scooter": "SCOOTER", "vesuvio": "VESUVIO", "macchina": "MACCHINA"}
 
@@ -55,11 +56,11 @@ def pianta(X, w, h, mappa=(), nomi=True, dentro=()):
     for (j, n), l in visti.items():
         VE = VERDE if j in campo else tuple(int(v) for v in RAMPE[1][2])      # chi e' fuori campo resta spento
         if len({(round(p[0], 1), round(p[1], 1)) for p in l}) > 1: D.line([T(p[0], p[1]) for p in l], fill=GRIGIO, width=k)
-        x, y = T(l[-1][0], l[-1][1]); r = max(6 * k, .22 * sc * k); D.ellipse([x - r, y - r, x + r, y + r], fill=VE, outline=(5, 30, 20), width=k); u, v = np.sin(l[-1][2]), np.cos(l[-1][2]); D.line([x, y, x + u * r * 1.7, y + v * r * 1.7], fill=VE, width=2 * k)
+        x, y = T(l[-1][0], l[-1][1]); r = max(6 * k, .22 * sc * k); D.ellipse([x - r, y - r, x + r, y + r], fill=VE, outline=colori.rgb(RAMPE[1][0]), width=k); u, v = np.sin(l[-1][2]), np.cos(l[-1][2]); D.line([x, y, x + u * r * 1.7, y + v * r * 1.7], fill=VE, width=2 * k)
     for i, col in ((0, GRIGIO), (len(X) - 1, BIANCO)):                     # cono di vista: inizio (spento) e fine
         p, v = P[i], (d[i] / L[i]); fo = np.radians(cam[i]["fov"]) / 2 * .62; R = min(2.6, L[i][0]); lati = [p + R * np.array([v[0] * np.cos(s * fo) - v[1] * np.sin(s * fo), v[0] * np.sin(s * fo) + v[1] * np.cos(s * fo)]) for s in (-1, 1)]; D.line([T(*lati[0]), T(*p), T(*lati[1])], fill=col, width=k)
     D.line([T(*p) for p in P], fill=ROSSO, width=3 * k, joint="curve")
-    for i in (0, len(X) - 1): x, y = T(*P[i]); r = 4 * k; D.ellipse([x - r, y - r, x + r, y + r], fill=ROSSO if i else (60, 10, 25), outline=BIANCO, width=k)
+    for i in (0, len(X) - 1): x, y = T(*P[i]); r = 4 * k; D.ellipse([x - r, y - r, x + r, y + r], fill=ROSSO if i else colori.rgb(RAMPE[3][0]), outline=BIANCO, width=k)
     if len(P) > 3:
         v = P[-1] - P[-4]; n = np.hypot(*v)
         if n > .02: v = v / n; q = np.array(T(*P[-1])); f = 11 * k; D.polygon([tuple(q + v * f * 1.3), tuple(q + np.array([-v[1], v[0]]) * f * .55), tuple(q - np.array([-v[1], v[0]]) * f * .55)], fill=ROSSO, outline=BIANCO)

@@ -1,10 +1,11 @@
 """Montatore di Neon Tricolore: legge la regia (regie/<nome>.json: scene, camera, luce, testi, tempi) e fa il video.
 Uso: python3 -m neon_tricolore.film caffe_sospeso [--bozza] [--scene 1,4] [--muto] [--esci file.mp4]
-I fotogrammi 3D restano in una cartella temporanea: cambiare testi o musica non li ridisegna."""
+I fotogrammi 3D restano in una cartella temporanea: cambiare testi, musica o colori (colori.py) non li ridisegna."""
 from __future__ import annotations
 import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time
 import numpy as np
 from PIL import Image
+from . import colori
 from .video import disegna, QUI
 from .testi import disegna as scrivi_testi
 from .motore import bayer
@@ -42,7 +43,7 @@ def fotogrammi(f, quali=None, passo=1, w=W, h=H, processi=4, scie=8):
         if os.path.exists(p): out[s["n"]] = np.load(p); continue
         P = [scie if mo and mo[0] <= i / f["fps"] < mo[1] else 1 for i in range(len(T))]; fare.append((s, T, p, P, [t + (.9 / f["fps"] * ((k + .5) / q - .5) if q > 1 else 0) for t, q in zip(T, P) for k in range(q)]))
     if fare:
-        t = time.time(); R = disegna([dict(file=f["scene_js"], nome=s["nome"], w=w, h=h, tempi=J) for s, _t, _p, _q, J in fare], processi=processi)
+        t = time.time(); R = disegna([dict(file=f["scene_js"], nome=s["nome"], w=w, h=h, tempi=J) for s, _t, _p, _q, J in fare], processi=processi, grezzi=True)
         for (s, _t, p, P, _j), (F, _x) in zip(fare, R):
             q = np.concatenate([[0], np.cumsum(P)]); out[s["n"]] = np.stack([F[a, ..., :3] if b - a == 1 else mosso(F[a:b, ..., :3], i) for i, (a, b) in enumerate(zip(q[:-1], q[1:]))]); np.save(p, out[s["n"]])
         print(f"disegnati {sum(len(x[4]) for x in fare)} fotogrammi in {time.time() - t:.0f} s")
@@ -74,7 +75,7 @@ def velo(img, voci, t):
         if not v.get("velo") or not (v["da"] - .1 <= t < v["a"] + .2): continue
         u = min(1, (t - v["da"] + .1) / .25, (v["a"] + .2 - t) / .2); y = np.arange(h); d = np.maximum(np.maximum(v["y"] - 6 - y, y - (v["y"] + v["h"] + 8)), 0); K = np.maximum(K, v["velo"] * u * np.clip(1 - d / 46, 0, 1) ** 1.2)
     if K.max() <= 0: return
-    b = bayer(h, w); q = K[:, None] > b * .98 + .01; img[q] = np.round(img[q] * .30 + np.array([10, 17, 48]) * .55).astype(np.uint8)
+    b = bayer(h, w); q = K[:, None] > b * .98 + .01; img[q] = np.round(img[q] * .30 + colori.ORA.velo * .55).astype(np.uint8)
 
 
 def monta(f, F, passo=1, testi=True):
@@ -82,7 +83,7 @@ def monta(f, F, passo=1, testi=True):
     out = []
     for s in f["scene"]:
         if s["n"] not in F: continue
-        fr = F[s["n"]]; fr = stabilizza(fr, False) if passo == 1 else fr.copy()
+        fr = colori.ORA.scambia(F[s["n"]]); fr = stabilizza(fr, False) if passo == 1 else fr.copy()
         for i in range(len(fr)):
             t = i * passo / f["fps"]; img = fr[i]
             if testi and img.shape[1] == W: velo(img, s.get("testi", []), t); scrivi_testi(img, s.get("testi", []), t, f["fps"]); firma(img)

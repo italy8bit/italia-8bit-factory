@@ -1,14 +1,17 @@
-"""Fogli della libreria di Neon Tricolore (motore veloce). Uso: python3 -m neon_tricolore.fogli2 [oggetti|strada|case|persone|gesti|font|luci]  (senza nome: tutti)
+"""Fogli della libreria di Neon Tricolore (motore veloce). Uso: python3 -m neon_tricolore.fogli2 [oggetti|strada|case|persone|gesti|font|luci|colori]  (senza nome: tutti)
 Escono in neon_tricolore/png/, numerati dopo i primi cinque. I movimenti di camera stanno nelle schede di regia (schede.py) e nel filmato "In piazza"."""
 from __future__ import annotations
 import sys
 import numpy as np
+from PIL import Image
 from .fogli import foglio, posa, nota, OUT
 from .font import scrivi
-from .motore import BLU, salva
+from . import colori
+from .motore import salva
 from .testi import disegna as scrivi_testi
 from .video import disegna
 PROC = 4
+BLU = colori.ORA.scala[0]
 
 
 def griglia(I, voci, col, w, h, y0, passo_y, file="catalogo", nome="uno", x0=None, etichette=True):
@@ -99,6 +102,37 @@ def luci():
     salva(I, f"{OUT}/12_luci.png", 2)
 
 
+SCENE = [("caffe_sospeso", 2, 3.4), ("caffe_sospeso", 3, 3.2), ("caffe_sospeso", 4, 4.9), ("caffe_sospeso", 7, 4.3), ("piazza", 1, 1.6), ("piazza", 2, 2.2), ("piazza", 3, 1.3), ("piazza", 8, 2.9)]
+
+
+def tavolozza():
+    """Le scene piu' piene dei due filmati con i colori nuovi; in alto i sei colori con le loro ombre e luci, e le stesse scene con i colori di prima."""
+    from .film import carica, velo, firma
+    S = [(next(s for s in carica(f)["scene"] if s["n"] == n), carica(f)["scene_js"], t) for f, n, t in SCENE]
+    R = [F[0][..., :3] for F, _x in disegna([dict(file=js, nome=s["nome"], w=360, h=640, tempi=[s.get("t0", 0) + t]) for s, js, t in S], processi=PROC, grezzi=True)]
+
+    def pronte():
+        out = []
+        for (s, _j, t), g in zip(S, R): im = colori.ORA.scambia(g).copy(); velo(im, s["testi"], t); scrivi_testi(im, s["testi"], t, 30); firma(im); out.append(im)
+        return out
+    ora = pronte(); nome = colori.usa("neon"); prima = pronte(); colori.usa(nome); C = colori.ORA.scala; T0 = 232
+    I = np.zeros((T0 + 2 * 640 + 32, 1520, 3), np.uint8); I[:] = C[0][1]; scrivi(I, "I COLORI *NUOVI*", 16, 14, 30, 2, 3, glow=10); nota(I, "STESSE SCENE, STESSE LUCI: CAMBIA SOLO LA *TAVOLOZZA*", 16, 56, 2, 3, h=11)
+    x = 16
+    for g, voci in (("ELEMENTI", (("NAVY", colori.NAVY, C[0]), ("BLUE", colori.BLUE, C[4]), ("GREEN", colori.GREEN, C[1]), ("TOMATO", colori.TOMATO, C[3]), ("BIANCHI", colori.IVORY, C[2]))), ("CAPTION", (("IVORY", colori.IVORY, None), ("SUN", colori.SUN, None)))):
+        nota(I, g, x, 86, 3, h=12)
+        for n, c, sc in voci:
+            I[106:160, x:x + 100] = [int(c[i:i + 2], 16) for i in (0, 2, 4)]; I[106:160, [x, x + 99]] = I[[106, 159], x:x + 100] = C[0][5] if n == "NAVY" else I[107, x + 1]
+            if sc is not None:
+                for i in range(7): I[163:177, x + round(i * 100 / 7):x + round((i + 1) * 100 / 7)] = sc[i]
+            else: nota(I, "BASE" if n == "IVORY" else "*EVIDENZA*", x, 165, 2, 3, h=11)
+            nota(I, n, x, 186, 2, h=13); nota(I, "#" + c, x, 206, 2, h=11); x += 110
+        x += 14
+    nota(I, "PRIMA", 822, 40, 2, h=12)
+    for i, p in enumerate(prima): I[62:62 + 142, 822 + i * 86:822 + i * 86 + 80] = np.asarray(Image.fromarray(p).resize((80, 142), Image.BOX))
+    for i, p in enumerate(ora): posa(I, p, 16 + i % 4 * 376, T0 + i // 4 * 656)
+    salva(I, f"{OUT}/13_colori.png", 2); return ora
+
+
 if __name__ == "__main__":
-    F = dict(luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font)
+    F = dict(colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font)
     for n in sys.argv[1:] or F: F[n](); print(n)

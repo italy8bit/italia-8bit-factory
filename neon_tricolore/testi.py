@@ -2,7 +2,8 @@
 voce = dict(testo, da, a, y, h=30, x=180, col=2, chiave=3, entra="neon"|"timbro"|"scrivi"|"fisso", passo=.125, glow=11)"""
 from functools import lru_cache
 import numpy as np
-from .motore import bayer, disco, sposta, RAMPE, BORDO, GLOW
+from . import colori
+from .motore import bayer, disco, sposta
 from .font import riga, misure
 
 DIM = 20   # margine attorno al testo per il glow
@@ -20,9 +21,9 @@ def _dist(m, R):
 
 
 @lru_cache(maxsize=600)
-def _strato(parole, w, h0, y0):
+def _strato(parole, w, h0, y0, tavolozza):
     """parole = ((testo, h, col, chiave, cx, base, stato, glow, taglio), ...). Torna rgb e alfa della striscia y0..y0+h0."""
-    F = np.zeros((h0, w), int); S = np.zeros((h0, w), int); A = np.zeros((h0, w), bool); GR = np.zeros(5)
+    C = colori.TAVOLOZZE[tavolozza].testo; F = np.zeros((h0, w), int); S = np.zeros((h0, w), int); A = np.zeros((h0, w), bool); GR = np.zeros(5)
     for testo, h, col, chiave, cx, base, stato, glow, taglio in parole:
         m, su = riga(testo, h); 
         if taglio < 1: m = m[:, :max(1, int(m.shape[1] * taglio))]
@@ -41,15 +42,15 @@ def _strato(parole, w, h0, y0):
         R = int(round(GR[k])); m = ((F == k) & (S > 0)) | ((B == k) & (SB > 0))
         if R < 1 or not m.any(): continue
         d = _dist(m, R); i = np.where((d > 0) & (d <= R), .92 * np.clip(1 - d / (R + 1), 0, 1) ** 1.35, 0); libero = (F == 0) & (B == 0)
-        for soglia, c in ((i > tr, GLOW[k][1]), (i - .38 > tr * .75, GLOW[k][0])): q = libero & soglia; rgb[q] = c; alfa[q] = 1
+        for soglia, c in ((i > tr, C[k]["alone"][1]), (i - .38 > tr * .75, C[k]["alone"][0])): q = libero & soglia; rgb[q] = c; alfa[q] = 1
     for k in (1, 2, 3, 4):
-        hi, lo = (RAMPE[k][5], RAMPE[k][4]) if k == 2 else (RAMPE[k][4], RAMPE[k][3])
-        for z, c in ((A, hi), (~A, lo)):
-            q = (F == k) & z & (S == 1); rgb[q] = c; alfa[q] = .92
-        q = (F == k) & (S == 2); rgb[q] = RAMPE[k][-1]; alfa[q] = 1            # lampo dell'accensione
-        q = (F == k) & (S == 0); rgb[q] = BORDO[k] * .55; alfa[q] = .55         # tubo spento
-        q = (F == k) & (S == 3); rgb[q] = RAMPE[k][2]; alfa[q] = 1              # si sta spegnendo
-        q = B == k; rgb[q] = BORDO[k] * np.where(SB[q] == 0, .6, 1)[:, None]; alfa[q] = np.where(SB[q] == 0, .5, 1)
+        t = C[k]; bo = t["bordo"][0]
+        for z, c in ((A, t["su"][0]), (~A, t["giu"][0])):
+            q = (F == k) & z & (S == 1); rgb[q] = c; alfa[q] = t["pieno"]
+        q = (F == k) & (S == 2); rgb[q] = t["lampo"][0]; alfa[q] = 1            # lampo dell'accensione
+        q = (F == k) & (S == 0); rgb[q] = bo * .55; alfa[q] = .55         # tubo spento
+        q = (F == k) & (S == 3); rgb[q] = t["esce"][0]; alfa[q] = 1              # si sta spegnendo
+        q = B == k; rgb[q] = bo * np.where(SB[q] == 0, .6, 1)[:, None]; alfa[q] = np.where(SB[q] == 0, .5, 1)
     return rgb, alfa
 
 
@@ -94,5 +95,5 @@ def disegna(img, voci, t, fps=30):
             if stato_fine: st, g = (3, max(0, G - 3 * int(fine + 1))) if fine < 2.5 else (0, 0)
             L.append((p, hh, chi if k else col, chi, cx, base + dy, st, g, tg))
         if not L: continue
-        y0 = max(0, v["y"] - DIM - h // 2 - 6); h0 = min(H - y0, h * 2 + 2 * DIM + 12); rgb, a = _strato(tuple(L), W, h0, y0); z = img[y0:y0 + h0]; z[:] = np.round(rgb * a[..., None] + z * (1 - a[..., None])).astype(np.uint8)
+        y0 = max(0, v["y"] - DIM - h // 2 - 6); h0 = min(H - y0, h * 2 + 2 * DIM + 12); rgb, a = _strato(tuple(L), W, h0, y0, colori.ORA.nome); z = img[y0:y0 + h0]; z[:] = np.round(rgb * a[..., None] + z * (1 - a[..., None])).astype(np.uint8)
     return img

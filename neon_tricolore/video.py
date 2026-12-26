@@ -3,11 +3,13 @@ from __future__ import annotations
 import json, os, subprocess, tempfile, shutil
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
+from . import colori
 QUI = os.path.dirname(os.path.abspath(__file__))
 
 
-def disegna(lavori, processi=3, dice=False):
-    """lavori: [{file, nome, w, h, tempi:[secondi], opz:{}}] -> per ogni lavoro (array n,h,w,4, [extra])."""
+def disegna(lavori, processi=3, dice=False, grezzi=False):
+    """lavori: [{file, nome, w, h, tempi:[secondi], opz:{}}] -> per ogni lavoro (array n,h,w,4, [extra]).
+    I colori sono quelli della tavolozza in uso; grezzi=True lascia le chiavi del motore (si tingono dopo con colori.ORA.scambia)."""
     base = tempfile.mkdtemp(prefix="neon_"); pezzi = []
     for k, l in enumerate(lavori):
         l = dict(w=360, h=640, opz={}) | l; l["out"] = os.path.join(base, str(k)); os.makedirs(l["out"]); n = len(l["tempi"])
@@ -27,6 +29,6 @@ def disegna(lavori, processi=3, dice=False):
             w, h = l.get("w", 360), l.get("h", 640); F, X = [], []
             for i in range(len(l["tempi"])):
                 b = os.path.join(base, str(k), f"{i:05d}"); F.append(np.fromfile(b + ".rgba", np.uint8).reshape(h, w, 4)); X.append(json.load(open(b + ".json")))
-            out.append((np.stack(F), X))
+            F = np.stack(F); out.append((F if grezzi else colori.ORA.scambia(F), X))
         return out
     finally: shutil.rmtree(base, ignore_errors=True)

@@ -1,7 +1,8 @@
 """Font "TRICOLORE" (PROVA): caption bold, futuristico, disegnato in codice e ridisegnato a ogni misura (mai ingrandito).
 Ogni lettera = tratti su una griglia 0..1; angoli tagliati in alto a sinistra e in basso a destra (la firma del font)."""
 import numpy as np
-from .motore import disco, sposta, alone, RAMPE, BORDO
+from . import colori
+from .motore import disco, sposta, alone
 H = lambda y, a=0, b=1: ("h", y, a, b)
 V = lambda x, a=0, b=1: ("v", x, a, b)
 D = lambda x0, y0, x1, y1: ("d", x0, y0, x1, y1)
@@ -28,7 +29,7 @@ G = {
  '"': (.5, [V(0, 0, .15), V(1, 0, .15)], ""), "(": (.4, [H(0, .4, 1), V(0, .1, .9), H(1, .4, 1)], "ac"), ")": (.4, [H(0, 0, .6), V(1, .1, .9), H(1, 0, .6)], "bd"),
  "€": (1.05, [H(0, .2, 1), V(.2), H(1, .2, 1), H(.34, 0, .8), H(.62, 0, .8)], ""), "°": (.45, "anello", ""),
  "→": (1.15, [H(.5), D(.5, .08, 1, .5), D(1, .5, .5, .92)], ""), "♥": (1.15, "cuore", ""),
- "/": (.7, [D(1, 0, 0, 1)], ""), "@": (1.5, [H(0), V(0), H(1), V(1, 0, .65), H(.65, .5, 1), V(.5, .35, .65)], "abc"),
+ "#": (1.1, [V(.22), V(.78), H(.28), H(.72)], ""), "/": (.7, [D(1, 0, 0, 1)], ""), "@": (1.5, [H(0), V(0), H(1), V(1, 0, .65), H(.65, .5, 1), V(.5, .35, .65)], "abc"),
  "%": (1.1, [D(1, 0, 0, 1), V(0, 0, .1), V(1, .9, 1)], ""), "=": (.7, [H(.3), H(.7)], ""), ">": (.6, [D(0, .2, 1, .5), D(1, .5, 0, .8)], ""), "_": (1, [H(1)], ""),
 }
 COPPIE = {"LT", "LV", "LY", "TA", "AT", "AV", "VA", "AY", "YA", "FA", "PA", "T.", "V.", "Y.", "F.", "P.", "T,", "RT", "RV"}
@@ -84,7 +85,7 @@ def riga(testo, h, sp=None):
         parti += [m * g, np.zeros((m.shape[0], sp), int)]; prima = BASE.get(ch, ch)[0]
     return np.hstack(parti[:-1]).astype(int), su
 
-def scrivi(img, testo, x, y, h, col=2, chiave=3, ancora="s", glow=0, contorno=2, sp=None, alfa=.9):
+def scrivi(img, testo, x, y, h, col=2, chiave=3, ancora="s", glow=0, contorno=2, sp=None, alfa=None):
     """Scrive su img. x,y = angolo alto della riga (ancora s/c/d). col/chiave = famiglia. contorno 2 px, glow in dithering."""
     m, su = riga(testo, h, sp); W = m.shape[1]; x = int(x - (W // 2 if ancora == "c" else W if ancora == "d" else 0)); y = int(y - su)
     F = np.zeros(img.shape[:2], int); a, b = max(0, y), max(0, x); r = m[a - y:, b - x:][:F.shape[0] - a, :F.shape[1] - b]
@@ -96,13 +97,13 @@ def scrivi(img, testo, x, y, h, col=2, chiave=3, ancora="s", glow=0, contorno=2,
     if glow:
         for k in (1, 2, 3, 4):
             q = (F == k) | (B == k)
-            if q.any(): alone(img, (F == 0) & (B == 0), q, k, glow, .9)
+            if q.any(): alone(img, (F == 0) & (B == 0), q, k, glow, .9, colori.ORA.testo[k]["alone"])
     yy = np.arange(img.shape[0])[:, None] * np.ones(img.shape[1]); alto = yy < y + su + h * .5
     for k in (1, 2, 3, 4):
-        chi, scu = (RAMPE[k][5], RAMPE[k][4]) if k == 2 else (RAMPE[k][4], RAMPE[k][3])
-        for z, c in ((alto, chi), (~alto, scu)):
+        c = colori.ORA.testo[k]; chi, scu = c["su"][0], c["giu"][0]; al = alfa or (1 if c["pieno"] == 1 else .9)
+        for z, v in ((alto, chi), (~alto, scu)):
             q = (F == k) & z
-            if contorno: img[q] = np.round(c * alfa + img[q] * (1 - alfa))
+            if contorno: img[q] = np.round(v * al + img[q] * (1 - al))
             else: img[q] = chi
-        img[B == k] = BORDO[k]
+        img[B == k] = c["bordo"][0]
     return W
