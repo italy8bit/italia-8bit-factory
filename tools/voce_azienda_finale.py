@@ -50,12 +50,16 @@ TESTI = {                                                     # id: (chi, testo,
 }
 
 
+def scrivi(i, c, testo, detto, dove=DIR):
+    w = VA.dici(detto or testo, VA.VOCI[c])
+    sf.write(dove / f"{i}.wav", w * (0.085 / max(1e-6, float(np.sqrt(np.mean(w ** 2))))), VA.SR)
+    print(f"{i:5} {c} {len(w) / VA.SR:.2f}  {testo}")
+
+
 def main():
     DIR.mkdir(parents=True, exist_ok=True)
-    for i, (c, testo, detto) in TESTI.items():
-        w = VA.dici(detto or testo, VA.VOCI[c])
-        sf.write(DIR / f"{i}.wav", w * (0.085 / max(1e-6, float(np.sqrt(np.mean(w ** 2))))), VA.SR)
-        print(f"{i:5} {c} {len(w) / VA.SR:.2f}  {testo}")
+    for i, v in TESTI.items():
+        scrivi(i, *v)
 
 
 if __name__ == "__main__":

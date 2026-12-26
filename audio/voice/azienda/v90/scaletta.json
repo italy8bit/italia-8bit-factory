@@ -1,0 +1,250 @@
+{
+ "durata": 90.0,
+ "righe": [
+  {
+   "id": "1a",
+   "chi": "N",
+   "testo": "In Italia c'è un reato gravissimo: uscire dal lavoro in orario.",
+   "inizio": 0.3,
+   "fine": 3.62
+  },
+  {
+   "id": "1b",
+   "chi": "C",
+   "testo": "Dove vai? Fai mezza giornata?",
+   "inizio": 3.9,
+   "fine": 5.754
+  },
+  {
+   "id": "1c",
+   "chi": "A",
+   "testo": "Il turno è finito. E pure io.",
+   "inizio": 5.92,
+   "fine": 7.493
+  },
+  {
+   "id": "2a",
+   "chi": "N",
+   "testo": "Prima regola: la puntualità. Si arriva dieci minuti prima. Gratis.",
+   "inizio": 8.42,
+   "fine": 12.286
+  },
+  {
+   "id": "2b",
+   "chi": "N",
+   "testo": "Il titolare, invece, arriva quando vuole. Per dare l'esempio.",
+   "inizio": 12.82,
+   "fine": 16.103
+  },
+  {
+   "id": "3a",
+   "chi": "C",
+   "testo": "Trentanove di febbre? Va bene, dai. Oggi esci alle cinque.",
+   "inizio": 16.62,
+   "fine": 19.663
+  },
+  {
+   "id": "3b",
+   "chi": "N",
+   "testo": "La salute è importante. Quella del fatturato.",
+   "inizio": 20.05,
+   "fine": 22.604
+  },
+  {
+   "id": "3c",
+   "chi": "C",
+   "testo": "Bravo! Però starnutisci in pausa.",
+   "inizio": 23.24,
+   "fine": 25.356
+  },
+  {
+   "id": "4a",
+   "chi": "N",
+   "testo": "Dopo vent'anni, cento euro in più. E forse diventi responsabile.",
+   "inizio": 25.55,
+   "fine": 29.07
+  },
+  {
+   "id": "4b",
+   "chi": "C",
+   "testo": "Ragazzi, vi presento il nuovo responsabile!",
+   "inizio": 29.847,
+   "fine": 32.114
+  },
+  {
+   "id": "4c",
+   "chi": "F",
+   "testo": "Piacere! Papà dice che sono portato.",
+   "inizio": 32.367,
+   "fine": 34.16
+  },
+  {
+   "id": "4d",
+   "chi": "C",
+   "testo": "Si è fatto da solo!",
+   "inizio": 34.267,
+   "fine": 35.451
+  },
+  {
+   "id": "5a",
+   "chi": "C",
+   "testo": "Ragazzi, qui siamo una famiglia!",
+   "inizio": 36.233,
+   "fine": 37.931
+  },
+  {
+   "id": "5b",
+   "chi": "N",
+   "testo": "E in famiglia, si sa, non ci si fa pagare.",
+   "inizio": 38.037,
+   "fine": 40.28
+  },
+  {
+   "id": "6a",
+   "chi": "N",
+   "testo": "Per capire il capo, serve un traduttore.",
+   "inizio": 40.787,
+   "fine": 42.99
+  },
+  {
+   "id": "6b",
+   "chi": "C",
+   "testo": "Ti devi fare le ossa.",
+   "inizio": 43.257,
+   "fine": 44.632
+  },
+  {
+   "id": "6c",
+   "chi": "C",
+   "testo": "L'aumento? Vediamo più avanti.",
+   "inizio": 45.277,
+   "fine": 46.969
+  },
+  {
+   "id": "7a",
+   "chi": "A",
+   "testo": "Vorrei una settimana di ferie ad agosto.",
+   "inizio": 47.433,
+   "fine": 49.484
+  },
+  {
+   "id": "y1",
+   "chi": "C",
+   "testo": "Ad agosto? Ma c'è crisi! Dobbiamo fare tutti dei sacrifici.",
+   "inizio": 49.733,
+   "fine": 52.998
+  },
+  {
+   "id": "y3",
+   "chi": "A",
+   "testo": "Capo, ma lo yacht?",
+   "inizio": 54.183,
+   "fine": 55.156
+  },
+  {
+   "id": "y4",
+   "chi": "C",
+   "testo": "È aziendale.",
+   "inizio": 55.483,
+   "fine": 56.427
+  },
+  {
+   "id": "y5",
+   "chi": "A",
+   "testo": "E io?",
+   "inizio": 56.683,
+   "fine": 57.212
+  },
+  {
+   "id": "y6",
+   "chi": "C",
+   "testo": "Pure tu.",
+   "inizio": 57.483,
+   "fine": 58.279
+  },
+  {
+   "id": "y7",
+   "chi": "N",
+   "testo": "Siamo tutti sulla stessa barca. Cambia solo chi rema.",
+   "inizio": 58.733,
+   "fine": 61.709
+  },
+  {
+   "id": "8b",
+   "chi": "M",
+   "testo": "Già te ne vai? Voi giovani non avete voglia di lavorare!",
+   "inizio": 62.77,
+   "fine": 65.465
+  },
+  {
+   "id": "8c",
+   "chi": "A",
+   "testo": "Tu lavori qui da trent'anni. Cosa ti hanno dato?",
+   "inizio": 65.7,
+   "fine": 68.108
+  },
+  {
+   "id": "8d",
+   "chi": "M",
+   "testo": "Una penna!",
+   "inizio": 68.28,
+   "fine": 68.91
+  },
+  {
+   "id": "9a",
+   "chi": "A",
+   "testo": "Mi dimetto.",
+   "inizio": 71.15,
+   "fine": 71.925
+  },
+  {
+   "id": "9b",
+   "chi": "C",
+   "testo": "Dopo tutto quello che ti ho dato?",
+   "inizio": 72.46,
+   "fine": 74.469
+  },
+  {
+   "id": "9c",
+   "chi": "A",
+   "testo": "Un panettone. Scaduto.",
+   "inizio": 74.683,
+   "fine": 75.872
+  },
+  {
+   "id": "10a",
+   "chi": "N",
+   "testo": "Finalmente è libero. E trova subito un'azienda diversa.",
+   "inizio": 76.8,
+   "fine": 80.017
+  },
+  {
+   "id": "10b",
+   "chi": "C",
+   "testo": "Benvenuto! Qui siamo una famiglia.",
+   "inizio": 80.7,
+   "fine": 82.442
+  },
+  {
+   "id": "f1",
+   "chi": "N",
+   "testo": "In Italia, non pagare gli straordinari è normale.",
+   "inizio": 82.7,
+   "fine": 85.294
+  },
+  {
+   "id": "f2",
+   "chi": "N",
+   "testo": "Uscire in orario, invece, è reato.",
+   "inizio": 85.583,
+   "fine": 87.607
+  },
+  {
+   "id": "10c",
+   "chi": "A",
+   "testo": "Capisci?",
+   "inizio": 88.38,
+   "fine": 89.005
+  }
+ ]
+}

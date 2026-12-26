@@ -1,4 +1,6 @@
-"""VERSIONE FINALE di "Come funziona un'azienda italiana" (106 s): copione rivisto con Andrei il 26/12/2026, yacht dentro.
+"""VERSIONE FINALE di "Come funziona un'azienda italiana": copione rivisto con Andrei il 26/12/2026, yacht dentro.
+
+AZIENDA=90 (di base): tools/azienda/finale90.py, 90 s, meno cambi. AZIENDA=106: tools/azienda/finale.py, la prima versione da 106 s.
 
 Le inquadrature, le voci e le scene nuove stanno in tools/azienda/finale.py; il motore è quello di tools/proof_azienda.py.
     python3 -m tools.voce_azienda_finale                   # voci
@@ -21,18 +23,27 @@ import numpy as np
 from PIL import Image
 
 from tools import proof_azienda as PA
-from tools.azienda import finale as F
+from tools.azienda import finale as F106
 
-FPS, VOX = PA.FPS, "audio/voice/azienda/finale"
-VECCHI, PULITI, TMP = "output/azienda/_puliti", "output/azienda/_finale/puliti", "output/azienda/_finale"
-DST = "output/azienda/09_versione_finale.mp4"
+V90 = os.environ.get("AZIENDA", "90") == "90"
+if V90:
+    from tools.azienda import finale90 as F
+else:
+    F = F106
+
+FPS, VOX = PA.FPS, F.VOX if V90 else "audio/voice/azienda/finale"
+VECCHI, PULITI_106, TMP = "output/azienda/_puliti", "output/azienda/_finale/puliti", F.TMP if V90 else "output/azienda/_finale"
+PULITI, DST = TMP + "/puliti", F.DST if V90 else "output/azienda/09_versione_finale.mp4"
 TAGLI, _n = [], 0
 for nome, base, idd, a, b, modo in F.TAGLI:
     TAGLI.append(types.SimpleNamespace(nome=nome, base=base, idd=idd, a=a, b=b, modo=modo, n=_n, off=_n - a))      # n = primo fotogramma nel video
     _n += b - a
 TOTALE = _n
+OFF_106, _n = {}, 0
+for nome, _, _, a, b, _ in F106.TAGLI:
+    OFF_106[nome], _n = _n - a, _n + b - a
 T = {s.nome: s for s in TAGLI}
-SCENA, CAMERA = PA.scena, PA.camera
+SCENA, CAMERA, DISEGNA = PA.scena, PA.camera, PA.disegna
 
 
 def nel_video(nome, t):
@@ -47,11 +58,17 @@ def modulo_base(s):
 
 
 def scaletta():
-    from tools.voce_azienda_finale import TESTI
+    from tools import voce_azienda_finale as VF
+    TESTI = dict(VF.TESTI, **getattr(F, "TESTI", {}))
     import soundfile as sf
+    os.makedirs(VOX, exist_ok=True)
     righe = []
     for i, (s, t) in F.VOCI.items():
-        if i in F.UGUALI:
+        if V90 and i not in F.TESTI:
+            shutil.copy(f"audio/voice/azienda/finale/{i}.wav", f"{VOX}/{i}.wav")
+        elif V90:
+            VF.scrivi(i, *TESTI[i], Path(VOX))
+        elif i in F.UGUALI:
             shutil.copy(f"audio/voice/azienda/{i}.wav", f"{VOX}/{i}.wav")
         x = sf.info(f"{VOX}/{i}.wav")
         a = nel_video(s, t)
@@ -77,6 +94,13 @@ def attiva(s):
     PA.V = {r["id"]: dict(r, inizio=r["inizio"] - d, fine=r["fine"] - d) for r in righe()}
     PA.inq, PA.tutte, PA.INQ = (lambda t: (s.idd, a, b)), (lambda: [(s.idd, a, b)]), [(s.idd, a, b)]
     mb, sc = modulo_base(s), nu.get("scena")
+    PA.camera, PA.disegna = nu.get("camera1", CAMERA), DISEGNA
+    if "dopo" in nu:
+        def con_dopo(i, fin, depth):
+            fr = DISEGNA(i, fin, depth)
+            nu["dopo"](fr, i / FPS, PA.camera(s.idd, i / FPS))
+            return fr
+        PA.disegna = con_dopo
     if mb is None:
         mo = None
         PA.scena = (lambda idd, t: sc(t)) if sc else SCENA
@@ -89,6 +113,7 @@ def attiva(s):
         if sc:
             mo.scena = lambda idd, t: sc(t)
         if s.base == "y":
+            F.Y.STOP = F.STOP if V90 else F.Y.STOP
             mo.valori = lambda idd: {"barca": F.Y.barca, "gommone": F.Y.gommone, "tesa": F.Y.tesa}
         PA.scena = SCENA
         PA.sirena = lambda t: 0.0
@@ -122,7 +147,9 @@ def rendi(s, ii):
 
 def riusa(s):
     for i in range(s.a, s.b):
-        if s.modo == "riusa":
+        if s.modo == "106":
+            shutil.copy(f"{PULITI_106}/{i + OFF_106[s.nome]:04d}.png", f"{PULITI}/{i + s.off:04d}.png")
+        elif s.modo == "riusa":
             shutil.copy(f"{VECCHI}/{i:04d}.png", f"{PULITI}/{i + s.off:04d}.png")
         else:                                                 # manifesto: sotto resta il saluto, che va avanti e indietro
             k = (i - s.a) % (2 * 53)
@@ -230,7 +257,7 @@ def main(a):
         for s in sorted((s for s in ss if s.modo == "nuova"), key=lambda s: s.a - s.b):          # le più lunghe prima, alla fila più corta
             min(pr, key=lambda f: sum(q.b - q.a + 12 for q in f)).append(s)
         pp = [subprocess.Popen([sys.executable, "-m", "tools.azienda_finale", "pezzo", *(f"{s.nome}:{s.a}:{s.b}" for s in f)], stdout=open(f"{TMP}/log{k}.txt", "w"), stderr=subprocess.STDOUT) for k, f in enumerate(pr) if f]
-        assert not any([p.wait() for p in pp]), "una fila si è fermata: vedi output/azienda/_finale/log*.txt"
+        assert not any([p.wait() for p in pp]), "una fila si è fermata: vedi log*.txt nella cartella TMP"
     elif a[0] == "monta":
         monta()
 
