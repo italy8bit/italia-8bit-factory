@@ -1,4 +1,5 @@
-"""VERSIONE DA 90 s (Andrei, 26/12/2026): "taglia solo le scene che funzionano poco", meno cambi di inquadratura, meno noia.
+"""VERSIONE CORTA, 94 s (Andrei, 26/12/2026): "taglia solo le scene che funzionano poco", meno cambi di inquadratura, meno noia.
+"Può venire anche più lungo di 90 secondi": 4 s in più di respiro dopo le battute.
 
 Parte da tools/azienda/finale.py (106 s). Tolti: 1987, stipendi anno per anno (ora una battuta sola), alba e notte del collega, cartellino in primo
 piano, uscita dal capo, conto in banca. Le inquadrature vicine diventano una sola, con la camera che si muove.
@@ -25,22 +26,22 @@ TESTI = {"4a": ("N", "Dopo vent'anni, cento euro in più. E forse diventi respon
          "10a": ("N", "Finalmente è libero. E trova subito un'azienda diversa.", None)}
 
 TAGLI = [
-    ("1a", 1, "1a", 0, 60, "riusa"), ("1a3", 1, "1a3", 96, 147, "riusa"), ("1b", 1, "1b", 150, 214, "106"), ("1c", 1, "1c", 214, 270, "106"),
+    ("1a", 1, "1a", 0, 60, "riusa"), ("1a3", 1, "1a3", 96, 150, "riusa"), ("1b", 1, "1b", 150, 214, "106"), ("1c", 1, "1c", 214, 270, "106"),
     ("2a", 1, "2a", 270, 420, "nuova"), ("2b", 1, "2b", 420, 525, "106"),
-    ("3a", 2, "3a", 501, 612, "nuova"), ("3b", 2, "3b", 612, 774, "nuova"),
-    ("4a", 2, "4a3", 1038, 1163, "nuova"), ("4b", 2, "4b", 1098, 1181, "riusa"), ("4c", 2, "4c", 1181, 1283, "nuova"),
+    ("3a", 2, "3a", 492, 612, "nuova"), ("3b", 2, "3b", 612, 789, "nuova"),
+    ("4a", 2, "4a3", 1038, 1163, "nuova"), ("4b", 2, "4b", 1098, 1181, "riusa"), ("4c", 2, "4c", 1181, 1295, "nuova"),
     ("5a", 3, "5a", 1236, 1305, "riusa"), ("5b2", 3, "5b2", 1355, 1425, "riusa"),
-    ("6a", 3, "6a", 1434, 1518, "riusa"), ("6b", 3, "6b", 1518, 1646, "nuova"),
-    ("7a2", 4, "7a2", 1740, 1809, "nuova"), ("y1", "y", "c1", 660, 720, "106"), ("y2", "y", "c2", 720, 790, "106"), ("yd", "y", "c3", 790, 1051, "nuova"),
-    ("8b", 4, "8b", 2036, 2124, "nuova"), ("8c", 4, "8c", 2160, 2304, "nuova"),
-    ("9a", 5, "9a", 2181, 2238, "riusa"), ("9b", 5, "9b", 2238, 2304, "106"), ("9c", 5, "9c", 2312, 2372, "106"),
-    ("10a", 5, "10a", 2406, 2478, "riusa"), ("10b", 5, "10b", 2529, 2637, "106"),
-    ("f1", 5, "f1", 3000, 3088, "106"), ("f2", 1, "1a3", 96, 170, "106"), ("10c", 5, "10c", 2637, 2700, "riusa"),
+    ("6a", 3, "6a", 1425, 1518, "riusa"), ("6b", 3, "6b", 1518, 1655, "nuova"),
+    ("7a2", 4, "7a2", 1740, 1809, "nuova"), ("y1", "y", "c1", 660, 720, "106"), ("y2", "y", "c2", 720, 790, "106"), ("yd", "y", "c3", 790, 1063, "nuova"),
+    ("8b", 4, "8b", 2036, 2134, "nuova"), ("8c", 4, "8c", 2160, 2315, "nuova"),
+    ("9a", 5, "9a", 2181, 2238, "riusa"), ("9b", 5, "9b", 2238, 2316, "nuova"), ("9c", 5, "9c", 2312, 2372, "106"),
+    ("10a", 5, "10a", 2406, 2481, "riusa"), ("10b", 5, "10b", 2529, 2649, "nuova"),
+    ("f1", 5, "f1", 3000, 3090, "106"), ("f2", 1, "1a3", 96, 171, "106"), ("10c", 5, "10c", 2637, 2700, "riusa"),
 ]
 VOCI = {"1a": ("1a", 0.3), "1b": ("1b", 5.2), "1c": ("1c", 7.22), "2a": ("2a", 9.72), "2b": ("2b", 14.12), "3a": ("3a", 17.12), "3b": ("3b", 20.55), "3c": ("3b", 23.74),
         "4a": ("4a", 34.85), "4b": ("4b", 36.98), "4c": ("4c", 39.5), "4d": ("4c", 41.4), "5a": ("5a", 41.8), "5b": ("5b2", 45.27), "6a": ("6a", 48.32), "6b": ("6b", 50.79), "6c": ("6b", 52.81),
         "7a": ("7a2", 58.1), "y1": ("y1", 22.1), "y3": ("yd", 26.55), "y4": ("yd", 27.85), "y5": ("yd", 29.05), "y6": ("yd", 29.85), "y7": ("yd", 31.1),
-        "8b": ("8b", 67.97), "8c": ("8c", 72.1), "8d": ("8c", 74.68), "9a": ("9a", 73.45), "9b": ("9b", 74.76), "9c": ("9c", 77.25),
+        "8b": ("8b", 67.97), "8c": ("8c", 72.1), "8d": ("8c", 75.03), "9a": ("9a", 73.45), "9b": ("9b", 74.76), "9c": ("9c", 77.25),
         "10a": ("10a", 80.5), "10b": ("10b", 86.1), "f1": ("f1", 100.2), "f2": ("f2", 3.35), "10c": ("10c", 88.38)}
 
 
@@ -192,15 +193,15 @@ def cam_8b(idd, t, q):
     return cam_mix(c, dict(c, eye=[c["eye"][0] + 0.1, c["eye"][1], c["eye"][2] - 0.7]), ease(q))
 
 
-APPARE, ROTTA = 74.6, 75.75
+APPARE, ROTTA = 74.95, 76.1                                   # prima un attimo di silenzio, poi la penna
 
 
 def s_8c(t):
-    if t < 74.35:
+    if t < 74.7:
         e = dict(FACCE["sicuro"], look=(-0.8, -0.1), lid=0.1) if t < 73.45 else dict(FACCE["sicuro"], look=(-0.6, 0.0))
     else:
-        e = dict(FACCE["ma che fai"], look=(-0.8, -0.3)) if APPARE < t < 75.2 else dict(FACCE["sicuro"], look=(-0.8, -0.3), lid=0.3) if t < ROTTA + 0.5 else dict(STANCO, look=(0, 0), brow_r=6) if t < 76.45 else DECISO
-    u = min((t - 73.0) / 0.2, (74.45 - t) / 0.15)
+        e = dict(FACCE["ma che fai"], look=(-0.8, -0.3)) if APPARE < t < 75.55 else dict(FACCE["sicuro"], look=(-0.8, -0.3), lid=0.3) if t < ROTTA + 0.5 else dict(STANCO, look=(0, 0), brow_r=6) if t < 76.8 else DECISO
+    u = min((t - 73.0) / 0.2, (74.8 - t) / 0.15)
     su = 0.09 * out((t - APPARE) / 0.18) * (t < ROTTA + 0.3)
     return (dict(p=(0.4, 0, 0.62), expr=e, op={"talk": min(2, talk("8c", t))}, br=(braccio(M.RIPOSO, M.FIANCO, u), M.RIPOSO)),
             [("collega", (-0.6, su + 0.02 * math.sin(2 * math.pi * t), 0.42), t < 73.45 or t >= ROTTA + 0.35, talk("8d", t) or (1 if ROTTA <= t < ROTTA + 0.35 else 0), {"lid": 0.0})])
@@ -208,7 +209,7 @@ def s_8c(t):
 
 def cam_8c(idd, t, q):
     a = cam_mix(C((0.0, 1.55, 4.1), (-0.02, 1.38, -0.8), 25), C((0.02, 1.55, 3.85), (0.0, 1.4, -0.8), 25), ease((t - 72.0) / 2.4))
-    return cam_mix(a, C((-0.08, 1.6, 3.6), (-0.12, 1.5, -0.8), 25), ease((t - 74.45) / 0.5))
+    return cam_mix(a, C((-0.08, 1.6, 3.6), (-0.12, 1.5, -0.8), 25), ease((t - 74.8) / 0.5))
 
 
 def sopra_8(fr, idd, t, cam, i):
@@ -219,15 +220,15 @@ def sopra_8(fr, idd, t, cam, i):
         y += 60 * (1 - out((t - APPARE) / 0.2))
         u = max(0.0, t - ROTTA)
         F.penna(fr, x + (math.sin(60 * t) * 1.5 if ROTTA - 0.18 < t < ROTTA else 0), y, 1.5, u)
-        if 74.85 <= t < 75.4:
-            stella(fr, x + 10, y - 32, 22 * math.sin(math.pi * (t - 74.85) / 0.55))
+        if 75.2 <= t < 75.75:
+            stella(fr, x + 10, y - 32, 22 * math.sin(math.pi * (t - 75.2) / 0.55))
         if 0 < u < 0.25:
             puff(fr, x, y, u / 0.25)
 
 
 NUOVE = {"2a": dict(scena=s_2a, camera1=cam_2a, dopo=dopo_2a), "3a": dict(scena=F.s_3a, camera=cam_3a), "3b": dict(scena=s_3b, camera=cam_3b, valori=F.valori_3b, sopra=sopra_3b),
          "4a": dict(scena=s_4a, camera=cam_4a, sopra=sopra_4a), "4c": dict(scena=s_4c, camera=cam_4c), "6b": dict(scena=s_6b, camera=cam_6b, sopra=sopra_6b), "7a2": {},
-         "yd": dict(scena=s_yd, camera=cam_yd, sopra=sopra_yd, mondo=Y.MONDO["c1"]), "8b": dict(scena=s_8b, camera=cam_8b, sopra=sopra_8), "8c": dict(scena=s_8c, camera=cam_8c, sopra=sopra_8, mondo=dict(ora=1021))}
+         "yd": dict(scena=s_yd, camera=cam_yd, sopra=sopra_yd, mondo=Y.MONDO["c1"]), "9b": F.NUOVE["9b"], "10b": F.NUOVE["10b"], "8b": dict(scena=s_8b, camera=cam_8b, sopra=sopra_8), "8c": dict(scena=s_8c, camera=cam_8c, sopra=sopra_8, mondo=dict(ora=1021))}
 TITOLI = {"3b": F.TITOLI["3b"], "4a": [(34.85, 38.75, "20 ANNI", "cream", 2, 104), (EURO, 38.75, "+100 EURO", "gold", 2, 138)], "4c": [(39.5, PAPA + 0.1, "IL FIGLIO", "gold", 2, 104), (39.65, PAPA + 0.1, "DEL CAPO", "cream", 2, 138)],
           "5b2": [(45.3, 47.5, "+ 4 ORE", "cream", 2, 104), (46.15, 47.5, "0 EURO", "gold", 2, 138)], "8b": [], "8c": [], "9a": [], "10a": [], "10b": [], "f1": F.TITOLI["f1"], "f2": [], "y1": [], "y2": [], "yd": []}
 SUB_Y = {"yd": 415}                                          # sullo scafo, tra il capo e Alex
@@ -244,7 +245,7 @@ def effetti(S, X):
             "6b": [(54.4, sf("whoosh", 6), 0.6)] + [e for a, *_ in (P3.VERITA["6b"], P3.VERITA["6c"]) for e in ((a - 0.4, sf("riser"), 0.35), (a, sf("ping"), 1.0), (a + 0.12, sf("ping"), 0.8))],
             "yd": [(26.4 + 1.8 * j, X.onda(1.9), 0.3) for j in range(4)] + [(26.62 + 0.5 * j, sf("splash", j), 0.45) for j in range(15)] + [(27.8, sf("clink"), 0.5), (30.6, sf("sparkle"), 0.8), (MOSTRA, sf("swish"), 0.6),
                    (MOSTRA + 0.3, sf("ping"), 0.6), (fermo, sf("tapestop"), 0.5), (fermo + 0.35, sf("horn"), 0.5)],
-            "8b": [(67.95 + 1.0 * j, X.tonfo(40 + j, 350), 0.7) for j in range(3)], "8c": [(72.02, sf("scratch"), 0.6), (APPARE, sf("pop"), 0.6), (74.75, sf("choir"), 0.6), (74.85, sf("sparkle"), 0.8), (ROTTA, sf("click"), 1.3),
+            "8b": [(67.95 + 1.0 * j, X.tonfo(40 + j, 350), 0.7) for j in range(3)], "8c": [(72.02, sf("scratch"), 0.6), (APPARE, sf("pop"), 0.6), (75.1, sf("choir"), 0.6), (75.2, sf("sparkle"), 0.8), (ROTTA, sf("click"), 1.3),
                    (ROTTA + 0.45, sf("clink"), 0.7), (ROTTA + 0.1, sf("sadviolin"), 0.35)]}
 
 

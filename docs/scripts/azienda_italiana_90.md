@@ -1,8 +1,8 @@
-# "Come funziona un'azienda italiana", versione da 90 secondi
+# "Come funziona un'azienda italiana", versione corta (94 secondi)
 
-Stato: **PROVA** (26/12/2026). Andrei: "taglia solo le scene che funzionano poco e non si capisce molto", "possiamo sfiorare i 90 secondi", meno cambi di inquadratura.
+Stato: **PROVA** (26/12/2026). Andrei: "taglia solo le scene che funzionano poco e non si capisce molto", "possiamo sfiorare i 90 secondi", poi "può venire anche più lungo di 90 secondi", meno cambi di inquadratura.
 
-Durata 90,0 s, 29 inquadrature (nella versione da 106 s sono 51). Codice: `tools/azienda/finale90.py`.
+Durata 94,0 s, 29 inquadrature (nella versione da 106 s sono 51). Codice: `tools/azienda/finale90.py`.
 
 **Tolti:** raffreddore del 1987, stipendi anno per anno (ora una battuta sola), alba e notte del collega, cartellino in primo piano, uscita dal capo, conto in banca.
 
