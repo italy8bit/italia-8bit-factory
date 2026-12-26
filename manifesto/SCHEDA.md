@@ -103,6 +103,8 @@ indica dietro, esaspera, sollievo...). La bocca segue la voce: aperta col volume
 - È una **voce inventata** da una descrizione con VoxCPM2 (gratis, gira sul computer, licenza Apache-2.0): donna sui trent'anni,
   leggero accento italiano, nome provvisorio "Fiamma". Non è la copia di una persona vera: copiarne una richiede il suo permesso scritto.
   Chi ha fatto il modello chiede di dire chiaramente che la voce è fatta con l'AI.
+- In `voci/` ci sono i campioni delle tre candidate: `fiamma.wav` (quella del film), `voce_2.wav` (giovane, roca), `voce_3.wav` (calda, americana).
+  Per cambiare attrice si cambia il `campione` nel copione e si registra di nuovo. Le prove scelte restano in `voci/<film>/prove/`.
 - Vale solo qui: le voci ufficiali di Alex e Spicchio restano quelle della Bibbia (5.6).
 - **Le parole comandano tutto**: gesti, luci, camera, oggetti e musica partono sul secondo esatto di una parola (`V.parola('14', 'home')`),
   e le parole forti cadono sul battito dei 120 BPM (`"batte": ["home", 22.55]`).

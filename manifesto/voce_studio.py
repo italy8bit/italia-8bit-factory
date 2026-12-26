@@ -126,7 +126,8 @@ def prepara(film):
     """Ogni battuta comincia "dopo" tanti secondi dalla fine di quella prima (da parola a parola), oppure "batte": [parola, secondo del film], cosi' quella parola cade sul tempo della musica."""
     C = apri(film, "copione"); dove = os.path.join(QUI, "voci", film); os.makedirs(dove, exist_ok=True); FPS = 30; B, M = {}, {}; nf = int(C["durata"] * FPS); prima = 0.
     for b in C["battute"]:
-        y, sr = sf.read(os.path.join(PROVE, b["prova"] + ".wav")); y = y if y.ndim == 1 else y.mean(1)
+        orig, copia = os.path.join(PROVE, b["prova"] + ".wav"), os.path.join(dove, "prove", b["n"] + ".flac"); y, sr = sf.read(orig if os.path.exists(orig) else copia); y = y if y.ndim == 1 else y.mean(1)
+        if os.path.exists(orig): os.makedirs(os.path.dirname(copia), exist_ok=True); sf.write(copia, y, sr)      # la prova scelta resta nel progetto: si puo' ritoccare anche senza lo studio di quel giorno
         for a, z in sorted(b.get("togli", []), reverse=True): i, j = int(a * SR), int(z * SR); x = int(.008 * SR); y[i - x:i] *= np.linspace(1, 0, x); y[j:j + x] *= np.linspace(0, 1, x); y = np.concatenate([y[:i], y[j:]])      # secondi della prova da buttare
         mu = pul(b["testo"])[-1] in "tpdkbg"; y = rifila(y, b.get("soglia", -38), muta=mu); y = stringi_pause(y, b.get("pausa", .18)); y = tempo(y, b.get("tempo", 1), b.get("tono", 0)); y = rifila(y, b.get("soglia", -38), muta=mu); d = livello(y); y *= 10 ** ((-20 + b.get("volume", 0) - 10 * np.log10(np.mean(10 ** (d[d > d.max() - 25] / 10)))) / 20); y = np.tanh(y * 1.02) / 1.02
         sf.write(os.path.join(dove, b["n"] + ".wav"), y, SR, subtype="PCM_16"); P = b["testo"].split(); w, lettere, sicuro = parole(y, b["testo"]); a, l, e = bocca(y, lettere); chi = b.get("chi", "lei"); m = M.setdefault(chi, {k: np.zeros(nf) for k in "ale"}); T = len(y) / SR
