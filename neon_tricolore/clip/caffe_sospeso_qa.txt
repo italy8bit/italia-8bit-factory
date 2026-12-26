@@ -1,0 +1,19 @@
+CONTROLLO QUALITÀ: caffe_sospeso.mp4
+
+Controlli bloccanti:
+  OK    risoluzione 1080x1920 (1080x1920 verticale o 1920x1080 orizzontale)
+  OK    fotogrammi al secondo 30/1 (obiettivo 30/1)
+  OK    video h264 yuv420p (H.264 yuv420p)
+  OK    audio aac (AAC)
+  OK    loudness -14.1 LUFS (obiettivo -14 ±1; RMS -16.3 dB, solo informativo)
+  OK    picco reale -2.1 dBTP (massimo -1.5)
+  OK    tempo 120 BPM (obiettivo 120 ±3)
+  OK    loop: differenza primo/ultimo fotogramma 2.16 (obiettivo <= 3.0)
+
+Consigli (non bloccanti):
+  ok    movimento medio 7.99 (consigliato 5.5-10.0)
+  ok    fotogrammi fermi 0.0% (consigliato < 1.0%)
+  nota  tagli netti 7 in 30.0 s (consigliato al massimo 6)
+  ok    movimento sul battito 1.03 (consigliato 1.03-1.8)
+
+ESITO: CONSEGNABILE

@@ -1,6 +1,7 @@
 // Banco di prova: scene ferme per controllare motore, set e personaggi.
 import * as E from '/js/elementi/tutti.js';
 import { Camera } from '/js/palco.js';
+import { T } from '/js/forme.js';
 const RETRO = { tipo: 'sole', pos: [3, 2.2, -3], col: [.4, .5, .95], ombra: false, suolo: false };
 export const scene = {
   caffe: { durata: 1, prepara(p) { p.metti(E.moka(), { x: -.62, z: -.35, s: 1.12, ry: .5 }); p.metti(E.tazzina(), { x: .55, z: 1, s: .8, ry: -.5 }); p.metti(E.basilico(), { x: .95, z: -1.35 });
@@ -15,3 +16,6 @@ Object.assign(scene, {
   vicolo: { durata: 4, prepara(p, z) { const v = E.vicolo(p); p.metti(E.interno()); p.stelle(140); const m = p.metti(E.gente('musicista'), { x: -5.2, z: 5.2, ry: 1.2 });
     return t => { v.muovi(t); m.anima('suona', t); p.camera(z.cam || { pos: [-.8, 1.5, 6.1], guarda: [-7, 2.4, 5.4], fov: 52 }); p.stato.amb = .15; p.luce({ pos: v.lanterne[0], col: [7, 7, 7.4], raggio: 9 }, { pos: v.lanterne[1], col: [5, 5, 5.6], raggio: 9 }, { pos: [0, 2.3, 1.2], col: [4, 4, 4.3], raggio: 6 }, { tipo: 'sole', pos: [-.6, .5, .25], col: [.22, .3, .7], ombra: false }); }; } },
 });
+// Misure di un elenco di elementi (opz.e = [["nome", {opzioni}], ...]): larghezza, altezza, profondita' in metri, scritte nel registro.
+
+scene.misure = { durata: 1, prepara(p, z) { const tutti = x => [x, ...x.figli.flatMap(tutti)]; for (const [e, o] of z.e) { const m = E[e](o || {}); m.radice.updateMatrixWorld(true); const b = new T.Box3(), q = new T.Vector3(); for (const n of tutti(m)) for (const s of n.pezzi) { if (s.parte === 'fascio') continue; const M = n.nodi[s.su].matrixWorld, a = s.g.attributes.position; for (let i = 0; i < a.count; i++) b.expandByPoint(q.fromBufferAttribute(a, i).applyMatrix4(M)); } console.log(e + ' x ' + [b.min.x, b.max.x].map(v => v.toFixed(2)) + '  y ' + [b.min.y, b.max.y].map(v => v.toFixed(2)) + '  z ' + [b.min.z, b.max.z].map(v => v.toFixed(2)) + '  nodi ' + Object.keys(m.nodi).join(',').slice(0, 90) + '  extra ' + Object.keys(m).filter(k => !['nome', 'radice', 'nodi', 'pezzi', 'figli', 'glow', 'bordo'].includes(k)).join(',')); } p.metti(E.tazzina()); return () => { }; } };

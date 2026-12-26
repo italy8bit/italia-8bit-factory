@@ -2,7 +2,7 @@
 Uso: python3 -m neon_tricolore.film caffe_sospeso [--bozza] [--scene 1,4] [--muto] [--esci file.mp4]
 I fotogrammi 3D restano in una cartella temporanea: cambiare testi o musica non li ridisegna."""
 from __future__ import annotations
-import argparse, hashlib, json, os, subprocess, sys, tempfile, time
+import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time
 import numpy as np
 from PIL import Image
 from .video import disegna, QUI
@@ -15,19 +15,24 @@ CACHE = os.environ.get("NEON_CACHE") or os.path.join(tempfile.gettempdir(), "neo
 def carica(nome): return json.load(open(os.path.join(QUI, "regie", nome + ".json"), encoding="utf8"))
 
 
-def impronta(f):
-    """Cambia se cambia una riga del motore, degli elementi o della scena."""
-    h = hashlib.md5()
-    for c, _d, fs in sorted(os.walk(os.path.join(QUI, "js"))): [h.update(open(os.path.join(c, x), "rb").read()) for x in sorted(fs) if not x.startswith(("pagina", "avvia"))]
-    h.update(open(os.path.join(QUI, "scene", f["scene_js"] + ".js"), "rb").read()); return h.hexdigest()[:10]
+def _legge(*p): return open(os.path.join(QUI, *p), encoding="utf8").read()
+
+
+def impronta(f, s):
+    """Cambia solo se cambia qualcosa che questa scena usa: il motore, gli elementi che chiama (E.nome) o il suo pezzo di file."""
+    testa, _x, corpo = _legge("scene", f["scene_js"] + ".js").partition("export const scene = {"); mio = testa + {b.split(":")[0].strip(): b for b in re.split(r"(?m)^  (?=\w+: \{ durata)", corpo)}.get(s["nome"], corpo)
+    el = {x: _legge("js", "elementi", x) for x in sorted(os.listdir(os.path.join(QUI, "js", "elementi"))) if x.endswith(".js") and x != "tutti.js"}; nomi = set(re.findall(r"\bE\.(\w+)", mio))
+    usati = [x for x, t in el.items() if nomi & set(re.findall(r"(?m)^export (?:function|const) (\w+)", t))]
+    for x in usati: usati += [q for q in re.findall(r"from '\./(\w+\.js)'", el[x]) if q not in usati]      # anche i file da cui questi prendono pezzi
+    return hashlib.md5("".join([mio] + [_legge("js", x) for x in ("disegno.js", "forme.js", "palco.js")] + [el[x] for x in sorted(set(usati))]).encode()).hexdigest()[:10]
 
 
 def fotogrammi(f, quali=None, passo=1, w=W, h=H, processi=4):
     """Disegna le scene (o le rilegge). Torna {n: array (fotogrammi, h, w, 3)}."""
-    os.makedirs(CACHE, exist_ok=True); im, out, fare = impronta(f), {}, []
+    os.makedirs(CACHE, exist_ok=True); out, fare = {}, []
     for s in f["scene"]:
         if quali and s["n"] not in quali: continue
-        n0, n1 = round(s["da"] * f["fps"]), round(s["a"] * f["fps"]); T = [s.get("t0", 0) + (i - n0) / f["fps"] for i in range(n0, n1, passo)]; p = os.path.join(CACHE, f"{f['scene_js']}_{im}_{s['n']}_{w}_{passo}.npy")
+        n0, n1 = round(s["da"] * f["fps"]), round(s["a"] * f["fps"]); T = [s.get("t0", 0) + (i - n0) / f["fps"] for i in range(n0, n1, passo)]; p = os.path.join(CACHE, f"{f['scene_js']}_{impronta(f, s)}_{s['n']}_{w}_{passo}.npy")
         if os.path.exists(p): out[s["n"]] = np.load(p)
         else: fare.append((s, T, p))
     if fare:

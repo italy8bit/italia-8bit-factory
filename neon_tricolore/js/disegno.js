@@ -74,7 +74,8 @@ vec3 ombra(int i,vec3 p,vec3 n,float parte,bool pav,bool retro,bool viso){
   int v=int(uLE[i].z);if(v<0)return vec3(1);bool dir=uLP[i].w>.5&&uLP[i].w<2.5;float tx=uLE[i].w;vec3 d=p-uLP[i].xyz;float di=length(d);
   float off=dir?tx*1.6+.004:tx*di*1.6+.005;vec3 q=p+n*off;if(uLP[i].w<.5){vec3 e=q-uLP[i].xyz,a=abs(e);v+=a.x>=a.y&&a.x>=a.z?(e.x>0.?0:1):a.y>=a.z?(e.y>0.?2:3):(e.z>0.?4:5);}   // la faccia si sceglie dal punto spostato: niente fessure
   vec4 c=uSV[v]*vec4(q,1.);if(c.w<=0.)return vec3(1);vec2 u=c.xy/c.w*.5+.5;if(u.x<=0.||u.y<=0.||u.x>=1.||u.y>=1.)return vec3(1);
-  vec2 s=texelFetch(uOm,ivec2(uST[v].xy+u*uST[v].zw),0).xy;if(s.y<.5)return vec3(1);
+  ivec2 pb=ivec2(gl_FragCoord.xy);vec2 w=pav?vec2(0):vec2(bay8(pb),bay8(pb.yx+ivec2(3,5)))-.5;                              // sugli elementi il bordo dell'ombra sfuma a puntini: niente denti di sega
+  vec2 s=texelFetch(uOm,ivec2(uST[v].xy+clamp(u*uST[v].zw+w*2.4,vec2(0),uST[v].zw-1.)),0).xy;if(s.y<.5)return vec3(1);
   float z=dir?dot(q,-normalize(uLP[i].xyz)):length(q-uLP[i].xyz);if(s.x>z-(dir?tx*1.2+.004:tx*di*1.2+.006)-(viso?.42:0.))return vec3(1);   // il viso ignora l'ombra dei suoi capelli
   vec4 m=texelFetch(uT,ivec2(3,int(s.y-.5)),0);if(retro&&abs(m.w-parte)<.5)return vec3(1);int f=int(m.x+.5);return pav?OP[f]:OE[f];}
 vec3 luce(vec3 p,vec3 n,vec3 rd,int fam,float parte,bool scuro,float lu,float lucido,bool pav,bool viso){

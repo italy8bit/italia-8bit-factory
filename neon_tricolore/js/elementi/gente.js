@@ -21,6 +21,8 @@ export const GENTE = {
   bimba: () => { const m = persona({ nome: 'bimba', seme: 12, bambino: true, capelli: ['codini', 'rosso'], sopra: 'bianco', gonna: 'verde', scarpe: 'rosso', maniche: 'corte' }); m.gesto = 'saluta'; return m; },
   cameriere: () => { const m = persona({ nome: 'cameriere', seme: 13, capelli: ['frangia', 'blu'], sopra: 'bianco', sotto: 'blu', cravatta: 'verde', colletto: 'rosso', bottoni: 'verde' }); const v = vassoio(); m.tieni('S', v, { come: 'palmo', y: -.06, z: .03, s: 1.1 }); v.metti(tazzina(), { x: -.07, y: .015, z: .03, s: .075 }); v.metti(calice(), { x: .08, y: .012, z: -.05, s: .085 }); m.gesto = 'serve'; return m; },
   ragazza: () => { const m = persona({ nome: 'ragazza', seme: 14, capelli: ['lunghi', 'rosso'], sopra: 'bianco', sotto: 'azzurro', righe: 'azzurro', scarpe: 'rosso', orecchini: 'verde' }); m.gesto = 'bacio'; return m; },
+  /** La ragazza in scooter: casco bianco con la striscia tricolore e coda al vento. */
+  scooterista: () => { const m = persona({ nome: 'scooterista', seme: 14, capelli: ['ciuffo', 'rosso'], cappello: ['scooter', 'bianco'], sopra: 'bianco', sotto: 'azzurro', righe: 'azzurro', scarpe: 'rosso' }); m.gesto = 'fermo'; return m; },
   contadino: () => { const m = persona({ nome: 'contadino', seme: 15, capelli: ['corti', 'bianco'], cappello: ['paglietta', 'verde'], barba: 'bianco', sopra: 'rosso', sotto: 'verde', maniche: 'corte', foulard: 'bianco' }); m.gesto = 'ok'; return m; },
   viaggiatore: () => { const m = persona({ nome: 'viaggiatore', seme: 16, capelli: ['corti', 'blu'], barba: 'blu', sopra: 'verde', sotto: 'azzurro', sciarpa: 'rosso' }); m.gesto = 'cammina'; return m; },
 };
