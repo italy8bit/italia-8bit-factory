@@ -154,6 +154,11 @@ export async function create(spec, { W, H }) {
     const n = Math.round(4 + 22 * (spec.carte ?? 0.25));
     fogli(0.62, y, 0.05, n); if ((spec.carte ?? 0.25) > 0.5) fogli(0.34, y, 0.16, Math.round(n * 0.45));
     cyl(0.045, 0.04, 0.1, col('#e8432c'), 0.16, y, 0.2); box(0.16, 0.03, 0.05, col('#2a2a30'), -0.14, y, 0.24);
+    if (FR.pila) {                                            // pila di pratiche che piomba sulla scrivania: fr.pila = altezza da terra della caduta (0 = appoggiata)
+      const pf = new THREE.Group(); scene.add(pf);
+      for (let i = 0; i < 17; i++) box(0.25, 0.024, 0.33, col(i % 5 === 4 ? '#e8c860' : i % 7 === 3 ? '#e09070' : '#fbf6e8'), 0.03 * (hash(i, 2, 3) - 0.5), i * 0.025, 0.03 * (hash(i, 4, 4) - 0.5), { ry: 0.3 * (hash(i, 5, 7) - 0.5), parent: pf });
+      live.push((t) => { const v = fx('pila', t, 9); pf.visible = v < 5; pf.position.set(0.31, y + v, 0.12); });
+    }
     davanti = false;
     sedia(0, -1.05, 0);
     // pianta degli anni: da germoglio ad albero

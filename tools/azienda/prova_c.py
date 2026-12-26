@@ -85,7 +85,7 @@ def pagaia(t):
     return 27 * math.sin(f), abs(math.sin(f))
 
 
-def alex_rema(fr, depth, t, cam, i):
+def alex_rema(fr, depth, t, cam, i, espr=None, parla=0):
     """Alex nel gommone, di fronte: la pagaia passa dentro i pugni, il bordo di gomma gli copre le gambe (profondità)."""
     g = gommone(t)
     p = (g[0], g[1] - 0.42, g[2])
@@ -101,10 +101,11 @@ def alex_rema(fr, depth, t, cam, i):
     F.rgb[:] = fr
     F.alpha[:] = False
     fatica = dict(STANCO, mouth="wavy" if t < STOP else "grumpy", look=(0, 0.3) if t < STOP else (0, 0), brow_r=0 if t < STOP else 6)
+    fatica.update(espr or {})
     lid = PA.AA.palpebra(i)
     if lid:
         fatica.update({"eyes": "closed"} if lid >= 1 else {"lid": max(fatica["lid"], lid)})
-    AU.draw(F, x, y, k, "davanti", {"cartellino"}, (sin_, des), posa=PA.AA.posa("davanti", i, k), expr=fatica)
+    AU.draw(F, x, y, k, "davanti", {"cartellino"}, (sin_, des), posa=PA.AA.posa("davanti", i, k), expr=fatica, opzioni={"talk": parla})
     o, m = PA.LU.grade(F.rgb, F.alpha, "giorno").copy(), F.alpha.copy()
     # polsi -> asse del manico
     wl, wr = M.chain(x, y, k, -1, sin_)[2], M.chain(x, y, k, 1, des)[2]
