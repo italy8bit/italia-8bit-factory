@@ -1,0 +1,132 @@
+# MANIFESTO (motore grafico a parte)
+
+Stato: **versione 0.1, in lavorazione** (Giulio, 26/12/2026). Foglio da guardare: `png/00_manifesto.png`.
+
+> "Ok salva motore grafico e palette attuale con un nome. Non va a modificare nulla di quello che abbiamo bibbiato fino ad
+> oggi. Diventa un altro motore grafico, da usare in futuro e su cui voglio continuare a portare modifiche in futuro fino a
+> che sarà pronto." (Giulio, 26/12/2026)
+
+- **Lo stile ufficiale resta la V3.** Bibbia, `CLAUDE.md`, Alex, NPC e motore V3 non cambiano. Queste regole valgono solo qui dentro.
+- Per usarlo in un video da pubblicare serve l'ok di Giulio.
+- Il nome l'ha scelto Claude e si può cambiare: i colori ricordano i manifesti italiani d'epoca, e il Manifesto del
+  Futurismo è italiano. Fino al 26/12 si chiamava "Neon Tricolore" (cartella `neon_tricolore/`).
+
+## Versioni
+| Versione | Data | Cosa c'è |
+|---|---|---|
+| Neon Tricolore | 25/12/2026 | La prima idea: 5 fogli e la clip della moka. In `prima_versione/`, coi colori di allora |
+| **0.1** | 26/12/2026 | Il nome Manifesto. Motore veloce, tavolozza "manifesto", libreria, persone con le mani, font, 8 luci, 8 movimenti di camera, 2 filmati |
+
+**Come si va avanti**
+1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).
+2. I colori approvati non si toccano. Colori nuovi = un'altra tavolozza in `colori.py`, con un nome suo, da confrontare.
+3. Dopo ogni modifica: `python3 -m manifesto.controllo`. Dice cosa è cambiato rispetto alla versione salvata e fa il foglio prima/dopo.
+4. Quando Giulio approva: si alza `VERSIONE` in `__init__.py`, una riga nuova qui sopra, `controllo --salva`, foglio 00 rifatto.
+5. "Pronto" lo dice Giulio. Solo allora si decide se e come entra nella Bibbia.
+
+**Cosa manca per dirlo pronto [PROPOSTA]**
+1. Un video vero, con voce e sottotitoli: i due filmati sono senza voce.
+2. Il giorno: lo sfondo è sempre Navy, quindi sembra sempre notte. Va bene così o serve un modo per dire che è mattina?
+3. Alex: qui non c'è. Se deve entrare, va deciso come (il suo disegno approvato non si tocca).
+4. Il formato orizzontale: mai provato.
+5. Una prova su un telefono vero: i puntini pesano (circa 65 MB per 30 secondi) e i social ricomprimono.
+
+## Cosa ha detto Giulio
+- 25/12: stile completamente diverso dalla V3, pixel art a tema Italia, più futuristico e semplice; video che stanno in
+  piedi anche senza Alex che racconta. "Molto interessante. Salvalo nel main come una cosa a parte."
+- 26/12: "Teniamo solo la prima versione pixelata. Cancella il motore nuovo" (la versione solida, senza pixel: cancellata).
+- 26/12: vari elementi, oggetti, case, persone con mani e braccia, tutto traslucido. "Ogni scena verrà diretta con camera e
+  luce e descrizione di cosa succede nella scena. I video dovranno essere fluidi, dinamici."
+- 26/12, sui colori: "Tutto bellissimo. Non mi convince solo la tonalità dei colori." Ha dato lui i sei colori qui sotto:
+  "Per caption base bianca e evidenzia in giallo (Sun)". Visto il foglio `png/13_colori.png`: "Ok salva".
+
+## Colori: tavolozza "manifesto"
+| Dove | Nome | Colore |
+|---|---|---|
+| Elementi | Navy | `#101B35` (sfondo, pavimento, muri interni, capelli, occhi) |
+| Elementi | Blue | `#347FAF` |
+| Elementi | Green | `#399565` |
+| Elementi | Tomato | `#D94F45` |
+| Elementi, bianchi | Ivory in luce, grigio freddo in ombra | `#F2E9D8` |
+| Caption, base | Ivory | `#F2E9D8` |
+| Caption, parola in evidenza | Sun | `#EAB957` |
+
+- Ogni colore ha 7 toni: al centro il suo, le ombre vanno verso il Navy, le luci verso l'Ivory. Per questo stanno bene insieme.
+- Il Sun sta **solo** nei testi, mai sugli elementi: così l'evidenza resta forte. Bordo delle lettere sempre Navy.
+- Tutti i colori stanno in `colori.py`. Cambiare tavolozza non sposta un pixel e non ridisegna le scene.
+  I colori del 25/12 si rivedono mettendo `MANIFESTO_COLORI=neon` davanti al comando.
+
+## Regole visive
+- Sfondo Navy. Quattro famiglie di colore: verde, bianco, rosso, azzurro. In più il blu scuro per pavimento, muri interni,
+  occhi, scarpe. Nessun altro colore: la tavolozza è chiusa.
+- Tutto traslucido: dietro un oggetto si vede quello che c'è, tinto. Le case sono di vetro: si vedono solai, lampadine, scale.
+- Bordo di 2 px attorno a ogni elemento, nel tono scuro della sua famiglia (1 px fra le parti interne).
+- Luci e ombre calcolate. Ombre marcate. **La luce tinge**: bianco, pavimento e muri blu prendono il colore della lampada.
+- Tutte le sfumature sono a puntini (dithering): alone attorno alle cose, bordi delle ombre, ombra dietro ai testi.
+- Griglia nativa 360x640, poi x3 = 1080x1920, 30 fotogrammi al secondo.
+- Pochi elementi per inquadratura: se la scena è piena, la luce sceglie cosa guardare.
+- **Codice dei colori [PROPOSTA]**: verde, bianco e rosso raccontano persone e luoghi; l'azzurro ha un solo significato per
+  video, deciso prima di cominciare. Nel "Caffè sospeso" è solo il caffè lasciato pagato; "In piazza" lo usa libero (acqua,
+  vestiti, piatti): i due filmati servono anche a confrontare le due strade.
+
+## Come si dirige una scena
+Ogni scena ha una riga in `regie/<film>.json`: **cosa succede, camera, luce, suono, testi, da quando a quando**.
+Da lì escono sia il video sia la scheda di regia (`png/regia_<film>_N.png`): tre fotogrammi, la piantina vista dall'alto
+con il percorso della camera, e le quattro righe di descrizione. Si approva la scheda, poi si fa il video.
+
+**Camera, otto movimenti** (li mostra il filmato "In piazza"): orbita, insegue, schiaffo, gru, dall'alto, attraversa,
+vertigine, volo.
+**Luci, otto** (foglio 12): finestra (il giorno che entra), lampadina (casa, intimità), controluce (arriva qualcuno), taglio
+(un dubbio), candela (la sera a due), neon (la notte, il guaio), azzurra (il mare, l'attesa), tricolore (la festa).
+**Scie**: per una frustata si scrive `"mosso": [da, a]` nella scena; le righe di pixel si allungano come nei fumetti.
+
+## Persone
+18 personaggi con braccia, mani con 5 dita, ginocchia e gomiti che si piegano; 31 gesti a tempo di musica (che vuoi, boh, bacio,
+uno, due, ok, stop, brinda, suona, impasta, gira la pizza, guida, palleggia...). Teste grandi, facce semplici, pelle bianca
+come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia e gambe (Bibbia 2.16).
+
+## Testi, musica
+- Font proprio, solo maiuscolo, con À È É Ì Ò Ù € ° ♥ → #. Titoli 30-44, caption 26-34, sottotitoli 13-18. Parola chiave fra
+  `*asterischi*`: è sempre Sun, il resto Ivory. Le parole si accendono come neon, una per battito. Margine di 26 px ai lati, perché i social tagliano.
+- Musica originale scritta in codice per ogni film (`regie/<film>_musica.py`), 120 BPM, mandolino e sintetizzatore.
+
+## Filmati di prova
+| Film | Durata | Cosa prova |
+|---|---|---|
+| `caffe_sospeso` | 30 s, loop | Una storia senza voce: 8 scene, testi, musica, codice dei colori |
+| `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera (i 3 "tagli" segnati dal QA sono movimenti molto veloci, non stacchi) |
+| `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
+
+I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.
+
+## Fogli (`png/`)
+00 la carta d'identità, 06 oggetti, 07 strada e natura, 08 case e monumenti, 09 persone, 10 mani e gesti, 11 font, 12 luci,
+13 prova dei colori (prima e dopo), `regia_*` le schede di regia. 01-05, i fogli del 25/12, sono in `prima_versione/png/`.
+
+## File e comandi
+- `js/disegno.js` disegna; `js/palco.js` scena, camera, curve di movimento; `js/elementi/` la libreria; `scene/` le scene;
+  `regie/` le regie e le musiche.
+- `colori.py` tutti i colori, testi compresi. `testi.py`, `font.py`, `suono.py`, `base.py` (attrezzi per i pixel), `film.py`
+  (montaggio), `schede.py` (schede di regia), `fogli.py` (fogli), `controllo.py` (cosa è cambiato), `riferimento/` (i
+  fotogrammi della versione salvata).
+- `prima_versione/` è il disegno originale del 25/12, lento: serve solo come riferimento.
+```bash
+python3 -m manifesto.film piazza              # video intero (circa 4 minuti)
+python3 -m manifesto.film piazza --bozza      # bozza piccola e veloce
+python3 -m manifesto.film piazza --scene 3    # una scena sola
+python3 -m manifesto.schede piazza            # schede di regia
+python3 -m manifesto.fogli luci               # un foglio (identita oggetti strada case persone gesti font luci colori)
+python3 -m manifesto.controllo                # cosa è cambiato rispetto alla versione salvata
+python3 -m engine.qa manifesto/clip/piazza.mp4
+```
+Cambiare testi, musica o colori non ridisegna niente; cambiare una scena ridisegna solo quella.
+
+## Dubbi aperti (per Giulio)
+1. Un quarto colore indebolisce il tricolore: per questo l'azzurro va usato con un significato.
+2. Con pochi colori, caffè, vino e pomodoro sono tutti rossi: si riconoscono dalla forma, non dal colore.
+3. Tutti hanno la pelle bianca "marmo": è uniforme, ma i personaggi si distinguono solo da vestiti, capelli e gesti.
+4. Il rischio più grande è che dopo dieci video si somiglino tutti: serve una luce dominante diversa per ogni video.
+5. Con questi colori è più "manifesto d'epoca" e meno "neon futuristico". Più elegante e più riposante, ma la tazzina azzurra
+   del "Caffè sospeso" brilla meno, e "SOSPESO" (ora gialla) non ha più lo stesso colore della tazzina.
+6. Green e Tomato hanno la stessa luminosità: chi è daltonico li confonde (era così anche prima). Li separano bordi e ombre:
+   mai affidare un significato alla sola coppia verde/rosso.

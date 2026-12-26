@@ -38,4 +38,5 @@ output/la_freccia/thumb_[1-5]_*.png
 output/artisti/_cache/
 output/artisti/_prova.png
 output/artisti/*.mp4
-neon_tricolore/clip/*.mp4
+manifesto/clip/*.mp4
+output/manifesto_prima_dopo.png
