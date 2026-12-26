@@ -124,7 +124,8 @@ vec3 sopra(vec3 dietro,inout int fam,vec4 lit,uvec4 q){int f=int(q.z&7u);float l
   vec3 c=uPasso<3.5?PAL[f*7+(f==2?5:3)]:tono(lit.rgb);
   if((q.z&8u)>0u&&uPasso>1.5){bool pieno=fam>0;vec3 r=dietro*(pieno?.80:.9)+max(c-30.,0.)*(pieno?.24:.34);if(!pieno)fam=8+f;return r;}
   float l=dot(dietro,vec3(.3,.5,.2));vec3 t=f==2?vec3(l)*TINTA[2]*1.2:(l*.55+dietro*.45)*TINTA[f]*1.1;c=c*a+t*(1.-a)*1.15;
-  fam=f;if(f==2&&uPasso>3.5){vec3 r=lit.rgb;if(r.g>2.4*max(r.r,r.b))fam=1;else if(r.r>2.4*max(r.g,r.b))fam=3;else if(r.b>2.2*r.r&&r.g>1.5*r.r)fam=4;}
+  // il bianco prende il colore della luce: il passaggio e' a puntini, cosi' sembra luce e non una macchia
+  fam=f;if(f==2&&uPasso>3.5){vec3 r=lit.rgb+1e-6;float b=bay8(ivec2(gl_FragCoord.xy)),kv=r.g/(2.4*max(r.r,r.b)),kr=r.r/(2.4*max(r.g,r.b)),ka=min(r.b/(2.2*r.r),r.g/(1.5*r.r));if(smoothstep(.70,1.35,kv)>b)fam=1;else if(smoothstep(.70,1.35,kr)>b)fam=3;else if(smoothstep(.70,1.35,ka)>b)fam=4;}
   if(f==0)fam=0;return c;}
 vec3 linea(vec3 c,usampler2D I,sampler2D N,ivec2 p,uint id0,bool primo){uvec4 q=texelFetch(I,p,0);float z=texelFetch(N,p,0).w;ivec2 D[4]=ivec2[4](ivec2(1,0),ivec2(-1,0),ivec2(0,1),ivec2(0,-1));
   for(int i=0;i<4;i++){ivec2 k=p+D[i];uvec4 n=texelFetch(I,k,0);if(n.x==0u||n.x==q.x||(n.z&7u)==0u)continue;if(texelFetch(uI0,k,0).x!=id0)continue;if(texelFetch(N,k,0).w<z-.02)return BOR[int(n.z&7u)]*.8;}return c;}

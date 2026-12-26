@@ -81,8 +81,9 @@ export function cannolo() {
   const m = new Modello('cannolo'); m.nodo('giu', { y: .52, rz: Math.PI / 2 - .12 }); m.p('scorza', 'bianco', tornio([[.36, -.78], [.44, -.72], [.42, 0], [.44, .72], [.36, .78]], 26), { su: 'giu', motivo: 'pois', passo: .16, alfa: .9 });
   for (const s of [-1, 1]) { m.p('crema' + s, 'bianco', tornio([[.34, 0], [.4, .1], [.3, .26], [.12, .36], [0, .38]], 18), { su: 'giu', rx: s < 0 ? Math.PI : 0, y: s * .76 }); m.p('cil' + s, s < 0 ? 'verde' : 'rosso', sfera(.17, 16), { su: 'giu', x: .2, y: s * 1.06 }); } return m;
 }
+/** Cornetto a mezzaluna: nove rotoli che si stringono verso le punte. */
 export function cornetto() {
-  const m = new Modello('cornetto'); for (let i = 0; i < 7; i++) { const u = (i - 3) / 3, a = u * 1.25, r = .42 * Math.cos(u * 1.15) + .05; m.p('c' + i, 'bianco', ell(.23, r * .82, r, 20), { ry: -a, x: 1.0 * Math.sin(a), z: -.9 + .95 * Math.cos(a) + .3, y: r * .75 }); } return m;
+  const m = new Modello('cornetto'), n = 9; for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) / ((n - 1) / 2), a = u * 1.72, r = .38 * Math.pow(Math.cos(u * 1.36), .8) + .04, R = .74; m.p('c' + i, 'bianco', ell(.235 - .05 * Math.abs(u), r * .86, r * 1.02, 22), { ry: a + .22 * u, x: R * Math.sin(a), z: R * Math.cos(a) - .4, y: r * .8 }); } return m;
 }
 export function bottigliaOlio() {
   const m = new Modello('olio'); m.p('vetro', 'verde', tornio([[0, 0], [.34, 0], [.38, .05], [.38, 1.1], [.33, 1.24], [.13, 1.48], [.12, 1.86], [.15, 1.88], [.15, 1.96], [.1, 1.98]], 26), { alfa: .55 }).p('olio', 'verde', tornio([[0, .06], [.32, .06], [.32, .86], [0, .86]], 22)).p('tappo', 'rosso', cil(.11, .12, .16, 14), { y: 1.96 }).p('etichetta', 'bianco', tornio([[.385, .4], [.395, .42], [.395, .86], [.385, .88]], 26)); return m;

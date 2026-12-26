@@ -74,7 +74,7 @@ def firma(img):
     scrivi(img, "@8BITITALY", 12, 616, 10, 2, 2, glow=0, contorno=1)
 
 
-def esporta(fr, path, fps, audio=None, crf=16):
+def esporta(fr, path, fps, audio=None, crf=21):      # 21: circa 50 MB per 30 s; i puntini del dithering pesano molto
     h, w = fr[0].shape[:2]; k = 1080 // w; cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"] + (["-i", audio] if audio else [])
     cmd += ["-vf", f"scale={w * k}:{h * k}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
     cmd += (["-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest"] if audio else []) + ["-movflags", "+faststart", path]; os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
@@ -88,10 +88,10 @@ def contatto(fr, path, ogni, col=10):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("film"); ap.add_argument("--bozza", action="store_true"); ap.add_argument("--scene"); ap.add_argument("--muto", action="store_true"); ap.add_argument("--esci"); ap.add_argument("--processi", type=int, default=4); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("film"); ap.add_argument("--bozza", action="store_true"); ap.add_argument("--scene"); ap.add_argument("--muto", action="store_true"); ap.add_argument("--esci"); ap.add_argument("--processi", type=int, default=4); ap.add_argument("--crf", type=int, default=21); a = ap.parse_args()
     f = carica(a.film); quali = [int(x) for x in a.scene.split(",")] if a.scene else None; passo = 3 if a.bozza else 1; w, h = (W // 2, H // 2) if a.bozza else (W, H)
     fr = monta(f, fotogrammi(f, quali, passo, w, h, a.processi), passo); fuori = a.esci or os.path.join(QUI, "clip", a.film + ("_bozza" if a.bozza else "") + ".mp4"); wav = None
     if not a.muto and not quali:
         from .suono import colonna
         wav = colonna(f, os.path.join(CACHE, a.film + ".wav"))
-    print(esporta(fr, fuori, f["fps"] // passo, wav), len(fr), "fotogrammi"); print(contatto(fr, fuori[:-4] + "_contatto.png", max(1, f["fps"] // passo // 2)))
+    print(esporta(fr, fuori, f["fps"] // passo, wav, a.crf), len(fr), "fotogrammi"); print(contatto(fr, fuori[:-4] + "_contatto.png", max(1, f["fps"] // passo // 2)))

@@ -40,7 +40,7 @@ const CAPELLI = {
   codini: () => [calotta(.186, 1.55, -.5), ell(.07, .11, .07).translate(.22, -.02, -.02).rotateZ(.1), ell(.07, .11, .07).translate(-.22, -.02, -.02).rotateZ(-.1)],
   calvo: () => [telo((u, v) => { const a = 1.3 + u * (6.2832 - 2.6), R = .184; return [R * Math.sin(a), .03 - .13 * v, R * Math.cos(a)]; }, 18, 4)],
   /** Sotto un cappello: solo la fascia ai lati e dietro, cosi' i ciuffi non bucano la tesa. */
-  sotto: () => [telo((u, v) => { const a = .98 + u * (6.2832 - 1.96), R = .183 + .006 * Math.sin(v * 3); return [R * Math.sin(a), .13 - .2 * v, R * 1.01 * Math.cos(a)]; }, 24, 4), ell(.022, .055, .04).translate(.168, .03, .035), ell(.022, .055, .04).translate(-.168, .03, .035)],
+  sotto: () => [telo((u, v) => { const a = 1.18 + u * (6.2832 - 2.36), d = Math.pow(Math.max(0, -Math.cos(a)), .7), y = .135 - v * (.15 + .085 * d), R = Math.sqrt(1 - Math.pow(y / .214, 2)); return [.183 * R * Math.sin(a), y, .182 * R * Math.cos(a)]; }, 30, 7)],
   frangia: () => [calotta(.19, 1.55, -.42), telo((u, v) => { const a = -.95 + 1.9 * u; return [.18 * Math.sin(a), .15 - .085 * v - .012 * Math.cos(a * 6), .181 * Math.cos(a) + .012]; }, 14, 3)],
 };
 const CAPPELLI = {

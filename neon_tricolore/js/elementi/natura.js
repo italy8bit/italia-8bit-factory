@@ -20,7 +20,7 @@ export function arancio(o = {}) {
 }
 export function vite(o = {}) {
   const m = new Modello('vite'), n = o.n || 4, r = caso(o.seme || 9), L = n * 1.1; for (let i = 0; i <= n; i++) m.p('pali', 'bianco', cil(.05, .045, 1.75, 10), { x: i * 1.1 - L / 2 }); for (const y of [.95, 1.45]) m.p('fili', 'bianco', cap([-L / 2, y, 0], [L / 2, y, 0], .018, .018, 6));
-  for (let i = 0; i < n; i++) { const x = (i + .5) * 1.1 - L / 2; m.p('ceppo', 'rosso', tubo([[x, 0, 0], [x + .08, .4, .04], [x - .05, .85, 0], [x + .1, 1.2, 0]], .055, 10, 7)); for (let k = 0; k < 5; k++) m.p('f' + (k % 3), 'verde', ell(.3 + .06 * r(), .24, .2), { x: x + (k - 2) * .24, y: 1.2 + .34 * r(), z: .08 * (r() - .5) }); const gx = x + .3 * (r() - .5), gy = .92; [[0, 0], [.07, 0], [-.07, 0], [.035, -.09], [-.035, -.09], [0, -.18], [0, .05]].forEach(([a, b]) => m.p('uva', o.uva || 'rosso', sfera(.055, 10), { x: gx + a, y: gy + b, z: .2 })); } return m;
+  for (let i = 0; i < n; i++) { const x = (i + .5) * 1.1 - L / 2; m.p('ceppo', 'rosso', tubo([[x, 0, 0], [x + .08, .4, .04], [x - .05, .85, 0], [x + .1, 1.2, 0]], .055, 10, 7)); for (let k = 0; k < 5; k++) m.p('f' + (k % 3), 'verde', ell(.3 + .06 * r(), .24, .2), { x: x + (k - 2) * .24, y: 1.2 + .34 * r(), z: .08 * (r() - .5) }); const gx = x + (i % 2 ? -.28 : .28), gy = .94; [4, 3, 2, 1].forEach((q, j) => { for (let a = 0; a < q; a++) m.p('uva', o.uva || 'rosso', sfera(.082, 12), { x: gx + (a - (q - 1) / 2) * .135, y: gy + .07 - j * .118, z: .23 + .03 * (a % 2) }); }); } return m;
 }
 /** Montagna a facce, tipo Dolomiti: sotto azzurra, in cima bianca. */
 export function montagna(o = {}) {
