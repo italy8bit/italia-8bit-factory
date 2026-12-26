@@ -100,7 +100,7 @@ come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia
 | Film | Durata | Cosa prova |
 |---|---|---|
 | `caffe_sospeso` | 30 s, loop | Una storia senza voce: 8 scene, testi, musica, codice dei colori |
-| `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera (i 3 "tagli" segnati dal QA sono movimenti molto veloci, non stacchi) |
+| `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera (i "tagli" segnati dal QA sono movimenti molto veloci, non stacchi) |
 | `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.

@@ -1,15 +1,16 @@
 {
  "video": {
   "durata_s": 24.0,
-  "movimento_medio": 13.82,
+  "movimento_medio": 11.64,
   "fermi_pct": 0.0,
   "tagli_netti": [
    2.47,
    6.87,
-   12.4
+   12.4,
+   12.87
   ],
-  "rapporto_on_off_battito": 0.98,
-  "loop_diff": 1.65
+  "rapporto_on_off_battito": 1.0,
+  "loop_diff": 1.57
  },
  "audio": {
   "rms_db": -16.200000762939453,
@@ -21,7 +22,7 @@
  },
  "consegnabile": true,
  "consigli": [
-  "movimento medio 13.82 (consigliato 5.5-10.0)",
-  "movimento sul battito 0.98 (consigliato 1.03-1.8)"
+  "movimento medio 11.64 (consigliato 5.5-10.0)",
+  "movimento sul battito 1.0 (consigliato 1.03-1.8)"
  ]
 }
