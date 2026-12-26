@@ -6,7 +6,7 @@ import os, sys
 import numpy as np
 from PIL import Image
 from . import VERSIONE, colori
-from .fogli import PERSONE, SCENE, foglio, nota, posa, scene
+from .fogli import PERSONE, SCENE, foglio, posa, scene
 from .base import salva
 from .video import disegna, QUI
 DOVE = os.path.join(QUI, "riferimento"); FUORI = os.path.join(QUI, "..", "output", "manifesto_prima_dopo.png")

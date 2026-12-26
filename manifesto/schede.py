@@ -1,7 +1,7 @@
 """Schede di regia: per ogni scena tre fotogrammi, cosa succede, camera, luce, suono e la pianta vista dall'alto con il percorso della camera.
 Uso: python3 -m manifesto.schede caffe_sospeso  ->  manifesto/png/regia_<film>_1.png, _2.png"""
 from __future__ import annotations
-import argparse, os, sys
+import argparse, os
 import numpy as np
 from PIL import Image, ImageDraw
 from .film import carica, velo, firma, QUI

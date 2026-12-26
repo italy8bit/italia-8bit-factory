@@ -2,7 +2,7 @@
 Uso: python3 -m manifesto.film caffe_sospeso [--bozza] [--scene 1,4] [--muto] [--esci file.mp4]
 I fotogrammi 3D restano in una cartella temporanea: cambiare testi, musica o colori (colori.py) non li ridisegna."""
 from __future__ import annotations
-import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time
+import argparse, hashlib, json, os, re, subprocess, tempfile, time
 import numpy as np
 from PIL import Image
 from . import colori

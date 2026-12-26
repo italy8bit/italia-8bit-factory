@@ -1,7 +1,7 @@
 """Suono di Manifesto, tutto in codice (numpy): strumenti, eco, effetti e finitura a -14 LUFS.
 Il nastro e' circolare: le code oltre la fine rientrano all'inizio, cosi' il loop non si sente."""
 from __future__ import annotations
-import importlib, json, os, re, subprocess, wave
+import importlib, os, re, subprocess, wave
 import numpy as np
 SR, BATT = 48000, .5            # 120 battiti al minuto
 NOTE = {n: i for i, n in enumerate(("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"))} | {"Bb": 10, "Eb": 3, "Ab": 8}

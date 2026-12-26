@@ -74,6 +74,12 @@ Ogni scena ha una riga in `regie/<film>.json`: **cosa succede, camera, luce, suo
 Da lì escono sia il video sia la scheda di regia (`png/regia_<film>_N.png`): tre fotogrammi, la piantina vista dall'alto
 con il percorso della camera, e le quattro righe di descrizione. Si approva la scheda, poi si fa il video.
 
+**Per fare un video nuovo**
+1. Idea e script come sempre, con l'ok di Giulio.
+2. `regie/<film>.json` la regia scena per scena, `scene/<film>.js` cosa si muove (da copiare: `piazza`), `regie/<film>_musica.py` la musica.
+3. `python3 -m manifesto.schede <film>`: Giulio guarda e approva le schede di regia.
+4. `python3 -m manifesto.film <film> --bozza` per il movimento, poi il video intero, il QA e la consegna.
+
 **Camera, otto movimenti** (li mostra il filmato "In piazza"): orbita, insegue, schiaffo, gru, dall'alto, attraversa,
 vertigine, volo.
 **Luci, otto** (foglio 12): finestra (il giorno che entra), lampadina (casa, intimità), controluce (arriva qualcuno), taglio
