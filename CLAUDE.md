@@ -1,6 +1,6 @@
 # CLAUDE.md: regole operative di 8BIT ITALY
 
-**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.12: v1.2 chiusa il 10/12/2026 + eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e cerchio parlante del 16/12, "Top 10 auto 2026", "La freccia" e voci italiane del 17/12, serie "Italian Artists" del 23/12).** Questo file ne è il riassunto operativo.
+**La fonte di verità è la Bibbia: `docs/BIBBIA.md` (v1.13: v1.2 chiusa il 10/12/2026 + eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e cerchio parlante del 16/12, "Top 10 auto 2026", "La freccia" e voci italiane del 17/12, serie "Italian Artists" del 23/12, "Azienda italiana" del 26/12).** Questo file ne è il riassunto operativo.
 Se qualcosa qui contraddice la Bibbia, vince la Bibbia: correggi questo file.
 
 ## Eccezione
@@ -16,6 +16,8 @@ Eccezione del solo video **"La freccia, questa sconosciuta"** (Giulio, 17/12): i
 intero, `∗` nelle scritte), 3 "Capisci?", Spicchio in macchina, IMPACT alla comparsa del SUV (Bibbia v1.8).
 
 Eccezione del solo video **"Columbus" v2** (Giulio, 16/12): 97 s (95 s dopo la nuova scena 1 del 17/12); Spicchio solo in mare (Bibbia v1.5).
+
+Eccezione del solo video **"Come funziona un'azienda italiana"** (Andrei, 26/12): 94 s, narratore esterno, sottotitoli grandi con parola accesa (Bibbia v1.13).
 
 Eccezione della serie **"Italian Artists Explained in 1 Minute"** (Giulio, 23/12): inglese, 60-70 s, Alex muto con
 narratore esterno (che dice "Capisci?"), sottotitoli grandi con parola accesa senza cerchio parlante, scene a libro pop-up con

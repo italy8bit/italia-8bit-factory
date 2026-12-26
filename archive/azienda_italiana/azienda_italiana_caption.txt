@@ -1,6 +1,6 @@
 # Pacchetto pubblicazione: "Come funziona un'azienda italiana" (26/12/2026)
 
-Video: `archive/azienda_italiana/azienda_italiana_final.mp4` (1:46, 77 MB, 1080x1920, 30 fps, italiano, loop perfetto).
+Video: `archive/azienda_italiana/azienda_italiana_final.mp4` (1:34, 81 MB, 1080x1920, 30 fps, italiano, loop perfetto).
 **Non pubblicato: la pubblicazione la fanno Andrei o Giulio.**
 
 ## Titolo

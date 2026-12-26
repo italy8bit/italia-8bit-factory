@@ -5,15 +5,15 @@ Controlli bloccanti:
   OK    fotogrammi al secondo 30/1 (obiettivo 30/1)
   OK    video h264 yuv420p (H.264 yuv420p)
   OK    audio aac (AAC)
-  OK    loudness -14.1 LUFS (obiettivo -14 ±1; RMS -16.8 dB, solo informativo)
+  OK    loudness -14.0 LUFS (obiettivo -14 ±1; RMS -16.8 dB, solo informativo)
   OK    picco reale -2.0 dBTP (massimo -1.5)
   OK    tempo 120 BPM (obiettivo 120 ±3)
   OK    loop: differenza primo/ultimo fotogramma 2.55 (obiettivo <= 3.0)
 
 Consigli (non bloccanti):
-  nota  movimento medio 4.76 (consigliato 5.5-10.0)
-  nota  fotogrammi fermi 1.8% (consigliato < 1.0%)
-  nota  tagli netti 62 in 106.0 s (consigliato al massimo 21)
-  nota  movimento sul battito 0.97 (consigliato 1.03-1.8)
+  nota  movimento medio 4.55 (consigliato 5.5-10.0)
+  nota  fotogrammi fermi 2.8% (consigliato < 1.0%)
+  nota  tagli netti 45 in 94.0 s (consigliato al massimo 18)
+  nota  movimento sul battito 0.99 (consigliato 1.03-1.8)
 
 ESITO: CONSEGNABILE
