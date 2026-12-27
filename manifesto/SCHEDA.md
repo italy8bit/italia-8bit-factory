@@ -1,6 +1,6 @@
 # MANIFESTO (motore grafico a parte)
 
-Stato: **versione 0.1, in lavorazione** (Giulio, 26/12/2026). Foglio da guardare: `png/00_manifesto.png`.
+Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare: `png/00_manifesto.png`.
 
 > "Ok salva motore grafico e palette attuale con un nome. Non va a modificare nulla di quello che abbiamo bibbiato fino ad
 > oggi. Diventa un altro motore grafico, da usare in futuro e su cui voglio continuare a portare modifiche in futuro fino a
@@ -16,7 +16,7 @@ Stato: **versione 0.1, in lavorazione** (Giulio, 26/12/2026). Foglio da guardare
 |---|---|---|
 | Neon Tricolore | 25/12/2026 | La prima idea: 5 fogli e la clip della moka. In `prima_versione/`, coi colori di allora |
 | **0.1** | 26/12/2026 | Il nome Manifesto. Motore veloce, tavolozza "manifesto", libreria, persone con le mani, font, 8 luci, 8 movimenti di camera, 2 filmati |
-| 0.2 **in prova** | 26/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Diventa 0.2 quando Giulio approva: disegno e colori della 0.1 non sono cambiati |
+| **0.2** | 27/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Disegno e colori della 0.1 non sono cambiati |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).
@@ -26,7 +26,7 @@ Stato: **versione 0.1, in lavorazione** (Giulio, 26/12/2026). Foglio da guardare
 5. "Pronto" lo dice Giulio. Solo allora si decide se e come entra nella Bibbia.
 
 **Cosa manca per dirlo pronto [PROPOSTA]**
-1. Un video vero, con voce e sottotitoli: la prova c'è ("The Italian Goodbye", 26/12), aspetta il giudizio di Giulio.
+1. Un video vero, con voce e sottotitoli: fatto con "The Italian Goodbye", approvato il 27/12.
 2. Il giorno: lo sfondo è sempre Navy, quindi sembra sempre notte. Va bene così o serve un modo per dire che è mattina?
 3. Alex: qui non c'è. Se deve entrare, va deciso come (il suo disegno approvato non si tocca).
 4. Il formato orizzontale: mai provato.
@@ -41,6 +41,7 @@ Stato: **versione 0.1, in lavorazione** (Giulio, 26/12/2026). Foglio da guardare
 - 26/12, sui colori: "Tutto bellissimo. Non mi convince solo la tonalità dei colori." Ha dato lui i sei colori qui sotto:
   "Per caption base bianca e evidenzia in giallo (Sun)". Visto il foglio `png/13_colori.png`: "Ok salva".
 - 26/12, sul video con la voce: "In inglese, voce femminile con carattere che recita non legge. Voglio sia viva non un robot impostato".
+- 27/12, visto il video: "Tieni la voce di Fiamma e unisci nel main come Manifesto 0.2".
 
 ## Colori: tavolozza "manifesto"
 | Dove | Nome | Colore |
@@ -97,11 +98,11 @@ come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia
 bocca vera (labbra, denti, lingua), sopracciglia e sguardo. 16 gesti in più da attrice (confida, orologio, scandalo, racconta,
 indica dietro, esaspera, sollievo...). La bocca segue la voce: aperta col volume, chiusa su M, B e P, tonda su O e U.
 
-## Voce e sottotitoli [PROPOSTA]
+## Voce e sottotitoli
 - **La voce si recita, non si legge.** In `regie/<film>_copione.json` ogni battuta ha la sua nota di regia ("sussurra un segreto",
   "finta educata, cantilena"...). Si registrano tre o quattro prove per battuta, si misurano e se ne sceglie una.
 - È una **voce inventata** da una descrizione con VoxCPM2 (gratis, gira sul computer, licenza Apache-2.0): donna sui trent'anni,
-  leggero accento italiano, nome provvisorio "Fiamma". Non è la copia di una persona vera: copiarne una richiede il suo permesso scritto.
+  leggero accento italiano, si chiama **Fiamma** ed è la voce di Manifesto (Giulio, 27/12). Non è la copia di una persona vera: copiarne una richiede il suo permesso scritto.
   Chi ha fatto il modello chiede di dire chiaramente che la voce è fatta con l'AI.
 - In `voci/` ci sono i campioni delle tre candidate: `fiamma.wav` (quella del film), `voce_2.wav` (giovane, roca), `voce_3.wav` (calda, americana).
   Per cambiare attrice si cambia il `campione` nel copione e si registra di nuovo. Le prove scelte restano in `voci/<film>/prove/`.
