@@ -29,6 +29,7 @@ TIMBRI = {
     "oboe": lambda f, k: k ** -.45 * (.22 + _p(f, (1050, 1.2, .5), (2900, .7, .35))) / (1 + (f / 4500) ** 4),
     "aulos": lambda f, k: k ** -.3 * (.16 + _p(f, (760, 1.1, .45), (2000, 1.2, .38))) / (1 + (f / 4000) ** 4),
     "flauto": lambda f, k: np.select([k == 1, k == 2, k == 3, k == 4], [1., .30, .13, .05], .02 / k),
+    "fischio": lambda f, k: np.select([k == 1, k == 2, k == 3], [1., .06, .015], 0.),
     "corno": lambda f, k: k ** -.75 * (.6 + _p(f, (340, .8, .5))) / (1 + (f / 820) ** 2.4),
     "cornoForte": lambda f, k: k ** -.6 * (.6 + _p(f, (500, .7, .6), (1300, .4, .5))) / (1 + (f / 2100) ** 2.4),
     "tromba": lambda f, k: k ** -.5 * (.45 + _p(f, (1250, .9, .6), (2500, .5, .5))) / (1 + (f / 4800) ** 3),
@@ -73,7 +74,7 @@ def linea(L, D=None, timbro="violino", vib=16., scivola=.05, aria=0., att=.05, r
     for s, q, d, g in L:
         i, j = int(s * SR), min(n, int((s + d) * SR)); lf[i:] = np.log2(fr(q)); m = j - i
         if m < 8: continue
-        k, z = min(int(att * SR), m // 2), min(int(ril * SR), n - j); lega = s - prima < .035; e = np.full(m, g); e[:k] *= np.linspace(.62 if lega else 0., 1, k) ** (.7 if lega else 1.); e *= 1 - .22 * np.clip((np.arange(m) / SR - .15) / 1.2, 0, 1); a[i:j] = np.maximum(a[i:j], e)
+        k, z = min(int(att * SR), m // 2), min(int(ril * SR), n - j); lega = s - prima < .035; e = np.full(m, float(g)); e[:k] *= np.linspace(.62 if lega else 0., 1, k) ** (.7 if lega else 1.); e *= 1 - .22 * np.clip((np.arange(m) / SR - .15) / 1.2, 0, 1); a[i:j] = np.maximum(a[i:j], e)
         if z > 0: a[j:j + z] = np.maximum(a[j:j + z], e[-1] * np.linspace(1, 0, z) ** 1.6)
         v[i:j] = np.clip((t[i:j] - s - .16) / .35, 0, 1) * (d > .24); prima = s + d
     m = max(4, int(scivola * SR)); h = np.hanning(m + 2)[1:-1]; h /= h.sum(); lf = np.convolve(np.pad(lf, m, mode="edge"), h, "same")[m:-m]; h = np.hanning(int(.012 * SR)); h /= h.sum(); a = np.convolve(a, h, "same")
@@ -160,3 +161,7 @@ def sonagli(forte=1., seme=0): t = tempo(.4); r = np.random.default_rng(30 + sem
 # ------------------------------------------------------------------ otto bit
 def bit(m, d=.12, timbro="impulso", vib=0., forte=1.): t = tempo(d); f = fr(m); return gira(onda(timbro, round(f, 2), 0), f * (t - vib * .004 / (P2 * 6) * np.cos(P2 * 6 * t))) * busta(len(t), .002, min(.03, d * .3)) * 1.2 * forte
 def bit_rumore(d=.06, passo=6, seme=0, forte=1.): n = int(d * SR); x = np.repeat(np.random.default_rng(31 + seme).choice([-1., 1.], n // passo + 1), passo)[:n]; return x * np.exp(-tempo(d)[:n] / d * 4.5) * .5 * forte
+
+
+@lru_cache(4)
+def cuore_(): from .regie.two_hours_musica import cuore; return cuore()
