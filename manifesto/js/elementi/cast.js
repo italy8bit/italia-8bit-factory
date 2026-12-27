@@ -11,6 +11,7 @@ import { COSTUMI, alloro, barbaLunga, paggio, coroncina, spettinati, coppola, su
 import { FACCE } from './facce.js';
 import { borsa } from './vari.js';
 import { GENTE } from './gente.js';
+import { alex } from './alex.js';
 
 /** Chi e': quello che non cambia mai. voce = campione in voci/. */
 export const VOLTI = {
@@ -64,6 +65,7 @@ const PULITO = { sopra: 'bianco', sotto: 'blu', gonna: null, fiori: null, grembi
 
 /** Crea un attore. o.vestito = nome in VESTITI o COSTUMI (se manca, il suo di sempre); il resto di o va a persona(). */
 export function attore(chi, o = {}) {
+  if (chi === 'alex') return Object.assign(alex(o), { vestito: 'foulard' });      // [PROPOSTA] il lupo ha il suo modello, le sue facce e i suoi gesti (alex.js)
   const V = VOLTI[chi]; if (!V && GENTE[chi]) { const m = recita(GENTE[chi](), { ciglia: DONNE.has(chi) }); return Object.assign(m, { chi, alto: 1.735 * m.scala }); }      // le comparse: persone della libreria, con la bocca che parla
   if (!V) throw new Error(`attore sconosciuto: ${chi}. Ci sono: ${[...Object.keys(VOLTI), ...Object.keys(GENTE)].join(', ')}`);
   const nome = o.vestito || V.vestito, W = VESTITI[nome] || COSTUMI[nome]; if (!W) throw new Error(`vestito sconosciuto: ${nome}. Ci sono: ${[...Object.keys(VESTITI), ...Object.keys(COSTUMI)].join(', ')}`);

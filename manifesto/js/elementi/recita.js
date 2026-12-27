@@ -79,7 +79,7 @@ export function seduto(p, h = .47) { p.bacino = { ...p.bacino, y: h + .1 - .68 }
 export function verso(a, b, u) { const f = (x, y) => Array.isArray(x) ? x.map((v, i) => f(v, y?.[i] ?? v)) : typeof x === 'number' ? mix(x, typeof y === 'number' ? y : 0, u) : x && typeof x === 'object' ? Object.fromEntries([...new Set([...Object.keys(x), ...Object.keys(y || {})])].map(k => [k, x[k] === undefined ? f(typeof y[k] === 'number' ? 0 : y[k], y[k]) : f(x[k], y?.[k] ?? (typeof x[k] === 'number' ? 0 : x[k]))])) : x; return u <= 0 ? a : f(a, b); }
 /** Una fila di gesti a tempo: K = [[quando, gesto, q, passaggio], ...]. gesto = nome (ATTI o ANIME) o funzione (t, m, q) -> posa. q.da = il gesto parte da zero in quel momento. passaggio = secondi per arrivarci. */
 export function fila(t, m, K) {
-  let p = null; for (const [t0, a, q = {}, d = .3] of K) { if (p && t < t0) break; const f = typeof a === 'function' ? a : ATTI[a] || ANIME[a], n = f(q.da ? t - t0 : t, m, q), u = d <= 0 ? 1 : (t - t0) / d; if (q.viso) Object.assign(n, q.viso); p = p && u < 1.6 ? verso(p, n, molleggia(u)) : n; } return p;
+  let p = null; for (const [t0, a, q = {}, d = .3] of K) { if (p && t < t0) break; const f = typeof a === 'function' ? a : m.atti?.[a] || ATTI[a] || ANIME[a], n = f(q.da ? t - t0 : t, m, q), u = d <= 0 ? 1 : (t - t0) / d; if (q.viso) Object.assign(n, q.viso); p = p && u < 1.6 ? verso(p, n, molleggia(u)) : n; } return p;
 }
 /** Parte piano, supera di poco e si assesta. */
 const molleggia = u => u <= 0 ? 0 : u >= 1.6 ? 1 : u < .72 ? 1.09 * Math.pow(Math.sin(u / .72 * Math.PI / 2), 2) : 1 + .09 * Math.cos((u - .72) / .88 * Math.PI) * (1 - (u - .72) / .88) ;

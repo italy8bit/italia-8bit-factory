@@ -18,6 +18,8 @@ const TINTE = hx('0A2740 0C4048 0F6A58 2A1040 541640 8C1C42 0C2C5C');   // pavim
 const TINTE_MURO = hx('0A2740 0C4048 0F6A58 1C9A74 2A1040 541640 8C1C42 C4304E 0C2C5C 125089 1B7CC4 43AEEE');   // muri blu toccati da luce verde, rossa, azzurra (4 toni l'una)
 // [PROPOSTA] pelle colorata: tre carnagioni di sette toni (chiara, mediterranea, scura). Sono chiavi come le altre: i colori veri stanno in colori.py
 const PELLI = [hx('30203F 5E3D55 97646F CA8E83 E9B79F F4D0BB FBE5D7'), hx('31213E 5F3E54 98656E CB8F82 EAB89E F5D1BA FCE6D6'), hx('32223D 603F53 99666D CC9081 EBB99D F6D2B9 FDE7D5')];
+// [PROPOSTA] il manto di Alex (carnagione 4): pelo blu e crema, il nero di naso, pupille e sopracciglia e il dentro della bocca, sette toni l'uno, poi il bordo del pelo e quello della crema. Vale solo per i pezzi segnati "pelle" di chi ha quella carnagione
+const MANTO = [hx('0F132B 192142 25305E 34437B 485A97 6B7EBD A8B7E5'), hx('3B3241 6B5B63 998985 C3B1A3 DFCFBD EFE5D5 FBF3E5'), hx('070B17 0A0F1F 0E1429 141B35 1E2746 333F6A 8D9AC3'), hx('13070D 290B13 43111B 5D1925 73212D 8D2D37 AF4B4F'), hx('111839 594B55')];
 const vec = a => `vec3(${a.map(v => v.toFixed(1)).join(',')})`, arr = (n, l) => `const vec3 ${n}[${l.length}]=vec3[${l.length}](${l.map(vec).join(',')});`;
 
 const COMUNE = `#version 300 es
@@ -116,7 +118,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),z=textureSize(uI0,0);vec4 a=vec4(1),b
 const FRAG_C = COMUNE + `
 out vec4 o; uniform sampler2D uL0,uL1,uL2,uLS,uLR,uN0,uN1,uN2,uNR,uA,uB,uFa; uniform usampler2D uI0,uI1,uI2,uIR;
 uniform float uGlow,uGlowR,uRifl,uAcqua,uTempo,uNebDa,uNebA,uPasso,uPelle; uniform vec2 uRes; uniform vec3 uRo,uF,uR,uU,uOriz; uniform float uTan; uniform int uGiorno; uniform vec2 uCS[9];   // uGiorno = quante fasce ha il cielo di giorno (0 = notte); uCS = altezza, tono
-${arr('PAL', RAMPE.flat())} ${arr('PEL', PELLI.flat())} ${arr('BOR', BORDO)} ${arr('GL', GLOW)} ${arr('GF', GLOW2)} ${arr('TIN', TINTE)} ${arr('TMU', TINTE_MURO)}
+${arr('PAL', RAMPE.flat())} ${arr('PEL', PELLI.flat())} ${arr('MAN', MANTO.flat())} ${arr('BOR', BORDO)} ${arr('GL', GLOW)} ${arr('GF', GLOW2)} ${arr('TIN', TINTE)} ${arr('TMU', TINTE_MURO)}
 const vec3 TINTA[6]=vec3[6](vec3(1),vec3(.16,.95,.52),vec3(.80,.87,1.),vec3(1.,.20,.27),vec3(.20,.72,1.),vec3(.25,.35,.9));
 const vec3 W=vec3(.35,.5,.3);
 vec3 tono(vec3 c){return 255.*pow(1.-exp(-max(c,0.)*1.5),vec3(.8));}
@@ -129,6 +131,9 @@ vec3 scegli(vec3 c,ivec2 p){vec3 e=b1-b0;float t=dot((c-b0)*e,W)/max(dot(e*e,W),
 // pelle: 0 = bianca come nei film gia' fatti; fra 0 e 1 = solo ombre calde; 1, 2, 3 = la carnagione di tutti (chi ha la sua, opzione "carnagione" del volto, la tiene).
 // pelle calda: le ombre della pelle bianca usano i toni piu' chiari del rosso al posto dei grigi (solo se stato.pelle > 0)
 vec3 pelle(vec3 c,ivec2 p,uint chi){if(uPelle>.99){int k=int(chi>>13);k=k==0?int(uPelle+.5)-1:k-1;for(int i=0;i<7;i++)if(all(lessThan(abs(c-PAL[14+i]),vec3(.5))))return PEL[clamp(k,0,2)*7+i];return c;}for(int i=0;i<5;i++)if(all(lessThan(abs(c-PAL[14+i]),vec3(.5))))return i==4?PAL[27]:i==3?(bay4(p)<uPelle?PAL[26]:PAL[27]):i==2?PAL[26]:PAL[25];return c;}
+// f = famiglia del pezzo, fam = famiglia dopo le luci colorate: se una luce forte ha gia' cambiato colore al pezzo resta quel colore
+bool alex(uvec4 q){return (q.z&128u)>0u&&(q.y>>13)==4u;}
+vec3 manto(vec3 c,int f,int fam){if(f!=fam)return c;for(int i=0;i<7;i++)if(all(lessThan(abs(c-PAL[f*7+i]),vec3(.5))))return MAN[(f==4?0:f==2?7:f==5?14:21)+i];return c;}
 float neb(float d){return uNebA>uNebDa?smoothstep(uNebDa,uNebA,d):0.;}
 // uno strato sopra cio' che sta dietro; fam torna la famiglia di colore del risultato
 vec3 sopra(vec3 dietro,inout int fam,vec4 lit,uvec4 q){int f=int(q.z&7u);float lu=float(q.w>>8)/255.;float a=uPasso<1.5?1.:mix(float(q.w&255u)/255.,.97,smoothstep(.5,1.,lu));   // fino a meta' luce resta trasparente (vetro luminoso)
@@ -136,7 +141,7 @@ vec3 sopra(vec3 dietro,inout int fam,vec4 lit,uvec4 q){int f=int(q.z&7u);float l
   if((q.z&8u)>0u&&uPasso>1.5){bool pieno=fam>0;vec3 r=dietro*(pieno?.80:.9)+max(c-30.,0.)*(pieno?.24:.34);if(!pieno)fam=8+f;return r;}
   float l=dot(dietro,vec3(.3,.5,.2));vec3 t=f==2?vec3(l)*TINTA[2]*1.2:(l*.55+dietro*.45)*TINTA[f]*1.1;c=c*a+t*(1.-a)*1.15;
   // il bianco prende il colore della luce: il passaggio e' a puntini, cosi' sembra luce e non una macchia
-  fam=f;if(f==2&&uPasso>3.5){vec3 r=lit.rgb+1e-6;float b=bay8(ivec2(gl_FragCoord.xy)),kv=r.g/(2.4*max(r.r,r.b)),kr=r.r/(2.4*max(r.g,r.b)),ka=min(r.b/(2.2*r.r),r.g/(1.5*r.r));if(smoothstep(.70,1.35,kv)>b)fam=1;else if(smoothstep(.70,1.35,kr)>b)fam=3;else if(smoothstep(.70,1.35,ka)>b)fam=4;}
+  fam=f;if(f==2&&uPasso>3.5){vec3 r=lit.rgb+1e-6;float b=bay8(ivec2(gl_FragCoord.xy))+(alex(q)?.75:0.),kv=r.g/(2.4*max(r.r,r.b)),kr=r.r/(2.4*max(r.g,r.b)),ka=min(r.b/(2.2*r.r),r.g/(1.5*r.r));if(smoothstep(.70,1.35,kv)>b)fam=1;else if(smoothstep(.70,1.35,kr)>b)fam=3;else if(smoothstep(.70,1.35,ka)>b)fam=4;}
   else if(f==5&&uPasso>3.5&&(q.z&32784u)==0u){vec3 r=lit.rgb/vec3(.075,.115,.40)+1e-6;float b=bay8(ivec2(gl_FragCoord.xy)),kv=r.g/(1.9*max(r.r,r.b)),kr=r.r/(1.9*max(r.g,r.b)),ka=min(r.b/(1.9*r.r),r.g/(1.4*r.r));if(smoothstep(.70,1.35,kv)>b)fam=16;else if(smoothstep(.85,1.40,kr)>b)fam=17;else if(smoothstep(.70,1.35,ka)>b)fam=18;}   // e i muri blu si tingono
   if(f==0)fam=0;return c;}
 vec3 linea(vec3 c,usampler2D I,sampler2D N,ivec2 p,uint id0,bool primo){uvec4 q=texelFetch(I,p,0);float z=texelFetch(N,p,0).w;ivec2 D[4]=ivec2[4](ivec2(1,0),ivec2(-1,0),ivec2(0,1),ivec2(0,-1));
@@ -155,16 +160,16 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),R=ivec2(uRes);vec2 qv=(gl_FragCoord.x
   int fam=0;vec3 c=fondo;
   if(i2.x>0u&&uPasso>1.5){float d=texelFetch(uN2,p,0).w;c=mix(sopra(c,fam,texelFetch(uL2,p,0),i2),base,neb(d));if(uPasso>2.5)c=linea(c,uI2,uN2,p,i0.x,false);}
   if(i1.x>0u&&uPasso>1.5){float d=texelFetch(uN1,p,0).w;c=mix(sopra(c,fam,texelFetch(uL1,p,0),i1),base,neb(d));if(uPasso>2.5)c=linea(c,uI1,uN1,p,i0.x,false);}
-  if(i0.x>0u){float n=neb(z0);c=mix(sopra(c,fam,texelFetch(uL0,p,0),i0),base,n);c+=em*.8*(1.-float(i0.w>>8)/255.)+fa.rgb*90.;inizio();if(fam>=16){rampa(c,5,0,1);for(int i=0;i<4;i++)prova(c,TMU[(fam-16)*4+i]);}else if(fam>=8){rampa(c,0,0,6);rampa(c,fam-8,0,6);if(uGiorno>0)rampa(c,4,2,6);}else if(fam==0){rampa(c,0,0,6);if(tinto||fa.w>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);}else{rampa(c,fam,0,6);if(n>.04){if(uGiorno>0){rampa(c,4,3,6);rampa(c,2,4,6);}else rampa(c,0,1,3);}}c=scegli(c,p);if(uPelle>0.&&fam==2&&(i0.z&128u)>0u)c=pelle(c,p,i0.y);}
+  if(i0.x>0u){float n=neb(z0);c=mix(sopra(c,fam,texelFetch(uL0,p,0),i0),base,n);c+=em*.8*(1.-float(i0.w>>8)/255.)+fa.rgb*90.;inizio();if(fam>=16){rampa(c,5,0,1);for(int i=0;i<4;i++)prova(c,TMU[(fam-16)*4+i]);}else if(fam>=8){rampa(c,0,0,6);rampa(c,fam-8,0,6);if(uGiorno>0)rampa(c,4,2,6);}else if(fam==0){rampa(c,0,0,6);if(tinto||fa.w>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);}else{rampa(c,fam,0,6);if(n>.04){if(uGiorno>0){rampa(c,4,3,6);rampa(c,2,4,6);}else rampa(c,0,1,3);}}c=scegli(c,p);if(alex(i0))c=manto(c,int(i0.z&7u),fam);else if(uPelle>0.&&fam==2&&(i0.z&128u)>0u)c=pelle(c,p,i0.y);}
   else if(uGiorno>0&&S.w<=0.)c=cieloG(rd.y,bay8(p));
   else{c=fondo+fa.rgb*110.;inizio();rampa(c,0,0,6);if(fr>0){rampa(c,fr,0,4);}if(tinto||fa.w>.5||dot(uOriz,uOriz)>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);c=scegli(c,p);}
   // contorni: 1 px tra le parti, 2 px attorno a ogni elemento (1 px se l'elemento e' lontano)
-  int bo=-1;float zb=z0;
+  int bo=-1;bool bm=false;float zb=z0;
   if(uPasso>2.5){ivec2 D[4]=ivec2[4](ivec2(1,0),ivec2(-1,0),ivec2(0,1),ivec2(0,-1));
-    for(int i=0;i<4;i++){ivec2 k=p+D[i];if(k.x<0||k.y<0||k.x>=R.x||k.y>=R.y)continue;uvec4 n=texelFetch(uI0,k,0);if(n.x==0u||i0.x==0u||n.y!=i0.y||n.x==i0.x||(n.z&7u)==0u)continue;if(texelFetch(uN0,k,0).w<z0)bo=int(n.z&7u);}
+    for(int i=0;i<4;i++){ivec2 k=p+D[i];if(k.x<0||k.y<0||k.x>=R.x||k.y>=R.y)continue;uvec4 n=texelFetch(uI0,k,0);if(n.x==0u||i0.x==0u||n.y!=i0.y||n.x==i0.x||(n.z&7u)==0u)continue;if(texelFetch(uN0,k,0).w<z0){bo=int(n.z&7u);bm=alex(n);}}
     for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){int r=x*x+y*y;if(r==0||r>5)continue;ivec2 k=p+ivec2(x,y);if(k.x<0||k.y<0||k.x>=R.x||k.y>=R.y)continue;uvec4 n=texelFetch(uI0,k,0);if(n.x==0u||(n.z&7u)==0u||n.y==0u||(i0.x>0u&&n.y==i0.y))continue;
-      int bp=int((n.z>>5)&3u);if(bp==0||(bp==1&&r>1))continue;float z=texelFetch(uN0,k,0).w;if(z<zb-.02){zb=z;bo=int(n.z&7u);}}}
-  if(bo>=0){vec3 b=BOR[bo];float n=neb(zb);if(n>.04){b=mix(b,base,n);inizio();if(uGiorno>0)rampa(b,4,1,6);else rampa(b,0,1,4);rampa(b,bo,0,1);b=scegli(b,p);}c=b;}
+      int bp=int((n.z>>5)&3u);if(bp==0||(bp==1&&r>1))continue;float z=texelFetch(uN0,k,0).w;if(z<zb-.02){zb=z;bo=int(n.z&7u);bm=alex(n);}}}
+  if(bo>=0){vec3 b=bm&&(bo==4||bo==2)?MAN[bo==4?28:29]:BOR[bo];float n=neb(zb);if(n>.04){b=mix(b,base,n);inizio();if(uGiorno>0)rampa(b,4,1,6);else rampa(b,0,1,4);rampa(b,bo,0,1);b=scegli(b,p);}c=b;}
   else if(uPasso>4.5&&(i0.x==0u||(i0.z&7u)==0u)){vec4 da=texelFetch(uA,p,0)*64.;int O[4]=int[4](2,1,4,3);float b=bay8(p);
     for(int j=0;j<4;j++){int f=O[j];float d=da[f-1]-1.5;if(d<uGlowR){float i=uGlow*pow(clamp(1.-d/(uGlowR+1.),0.,1.),1.35);if(i>b)c=uGiorno>0?PAL[f*7+5]:GF[f];if(i-.38>b*.75)c=uGiorno>0?PAL[f*7+6]:GL[f];}}
     for(int j=0;j<4;j++){int f=O[j];float d=db[f-1]-1.5;float RR=uGlowR*2.;if(d<RR){float i=1.05*min(uGlow/.62,1.)*pow(clamp(1.-d/(RR+1.),0.,1.),1.35);if(i>b)c=uGiorno>0?PAL[f*7+5]:GF[f];if(i-.38>b*.75)c=uGiorno>0?PAL[f*7+6]:GL[f];}}}

@@ -36,6 +36,9 @@ MANIFESTO = dict(
 # [PROPOSTA] pelle colorata, dal piu' scuro al piu' chiaro: chiara, mediterranea, scura. Le ombre vanno verso il viola-Navy, le luci verso l'Ivory; lontana dal Sun (scritte) e dal Tomato (labbra, capelli).
 PELLI = ["2F2740 5C4356 966A70 C99484 E8BDA0 F3D6BC FAEBD8", "2E233A 5B3A4A 8F5A58 BF7F67 DFA681 EEC39D F7DDBC", "231D30 432C3A 68423F 8C5C49 AE7A58 C79870 DDB88F"]
 
+# [PROPOSTA] il manto di Alex in Manifesto: pelo blu, crema, nero (naso, pupille, sopracciglia), dentro della bocca, bordo del pelo e della crema. I toni centrali sono quelli ufficiali del 2.5D (Bibbia 2.4); occhi, foulard e naso usano gia' verde, rosso e blu scuro della tavolozza.
+MANTO = ["10142C 1A2244 263160 35447C 495B98 6C7FBE A9B8E6", "3A3140 6A5A62 9A8A86 C4B2A4 E0D0BE F0E6D6 FCF4E6", "070A14 090D1A 0C1122 10172C 171F3A 2A355E 8E9BC4", "14060C 2A0A14 44101C 5C1826 722030 8C2C38 AE4A50", "121A3A 584A54"]
+
 # Prove di pelle chieste da Giulio il 27/12: stessa scala di sette toni. Solo per il foglio 21, nessun film le usa
 PELLI_PROVA = {"mediterranea": PELLI[1], "gialla": "2E2A38 5C4B3B 96793A CFA940 F4D35C F9E48C FCF3C6", "arancione": "2F2036 65333B A3523A D47840 F29A50 F8BB82 FBDFBC", "azzurra": "1B2B4C 2D4F7A 4781A8 6FB0CE 9CD7E6 C2E8EF E6F5F3"}
 
@@ -51,19 +54,20 @@ def _chiavi():
 
 
 def _chiavi_pelle():
-    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "js", "disegno.js"), encoding="utf8").read(); return re.findall(r"hx\('([0-9A-F ]+)'\)", js)[11:14]
+    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "js", "disegno.js"), encoding="utf8").read(); return re.findall(r"hx\('([0-9A-F ]+)'\)", js)[11:19]
 
 
 class Tavolozza:
-    def __init__(s, nome, scala, bordo, alone, alone2, tinte, velo, testo, pelli=None):
+    def __init__(s, nome, scala, bordo, alone, alone2, tinte, velo, testo, pelli=None, manto=None):
         s.nome = nome; s.scala = [_toni(x) for x in scala]; s.velo = _toni(velo)[0]
         T = {k: {c: (_toni(v) if isinstance(v, str) else v) for c, v in d.items()} for k, d in testo.items()}; s.testo = {k: T.get(k, T.get(0)) for k in (1, 2, 3, 4)}
         K = _chiavi(); chiavi = np.concatenate([_toni(x) for x in K[:9] + [K[10]]]).astype(int); nuovi = np.concatenate(s.scala + [_toni(x) for x in (bordo, alone, alone2, tinte)]).astype(np.uint8); assert len(chiavi) == len(nuovi)
         s.coppie = {}
         for k, v in zip(chiavi, nuovi):
             c = tuple(int(x) for x in v); assert s.coppie.setdefault(tuple(int(x) for x in k), c) == c, f"la chiave {k} ha due colori: {c} e {s.coppie[tuple(int(x) for x in k)]}"
-        P = _toni(" ".join(_chiavi_pelle())).astype(int)      # la pelle colorata (proposta): tre carnagioni, ognuna sette toni. Chi non la usa non cambia
+        K2 = _chiavi_pelle(); P = _toni(" ".join(K2[:3])).astype(int)      # la pelle colorata (proposta): tre carnagioni, ognuna sette toni. Chi non la usa non cambia
         for k, v in zip(P, _toni(" ".join(pelli or PELLI)).astype(np.uint8)): s.coppie[tuple(int(x) for x in k)] = tuple(int(x) for x in v)
+        for k, v in zip(_toni(" ".join(K2[3:])).astype(int), _toni(" ".join(manto or MANTO)).astype(np.uint8)): assert tuple(int(x) for x in k) not in s.coppie; s.coppie[tuple(int(x) for x in k)] = tuple(int(x) for x in v)
         s.uguale = all(k == v for k, v in s.coppie.items()); s._lut = None
 
     def scambia(s, img):

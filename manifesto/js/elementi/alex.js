@@ -1,0 +1,256 @@
+// [PROPOSTA] ALEX DONGHI in Manifesto: il lupo 2.5D approvato (characters/alex.py) portato in tre dimensioni. L'originale non si tocca.
+// Misure prese dalle tre viste approvate (reference/lupo_base/lupo_base_v2_3viste.png, 440 pixel = 1 metro), poi ingrandito a 2 metri con le orecchie.
+//   const a = E.alex(); a.posa(E.fila(t, a, [[0, 'fermo'], [1, 'capisci']]))
+// La testa e' una pelle sola che si deforma: mandibola, labbra, guance, palpebre e sopracciglia sono numeri della posa, non disegni appoggiati sopra.
+import { T, Modello, ell, sfera, cap, unisci } from '../forme.js';
+import { mix, clamp, curva } from '../palco.js';
+import { MANI, ANIME } from './persone.js';
+import { ATTI } from './recita.js';
+import { FACCE } from './facce.js';
+const V = (x, y, z) => new T.Vector3(x, y, z), Q = () => new T.Quaternion(), GIU = V(0, -1, 0), G = Math.PI / 180, { sin, cos, abs, sqrt, PI, min, max, sign, pow } = Math;
+const sfuma = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); }, onda = (t, giro = 2, f = 0) => sin((t / giro + f) * 2 * PI);
+
+// ------------------------------------------------------------------ una superficie a griglia, veloce da ricalcolare a ogni fotogramma
+/** P = (nu+1)*(nv+1) punti, riga per riga. da..a = righe da disegnare; r0..r1 = righe che si lisciano insieme (fuori di li' c'e' uno spigolo). */
+function trama(P, nu, nv, da = 0, a = nv, giro = false, r0 = 0, r1 = nv) {
+  const k = nu + 1, N = new Float32Array(P.length), pos = new Float32Array(nu * (a - da) * 18), nor = new Float32Array(pos.length); let o = 0;
+  for (let j = r0; j <= r1; j++) for (let i = 0; i <= nu; i++) {
+    const i0 = i > 0 ? i - 1 : giro ? nu - 1 : 0, i1 = i < nu ? i + 1 : giro ? 1 : nu, j0 = max(r0, j - 1), j1 = min(r1, j + 1), A = (j * k + i0) * 3, B = (j * k + i1) * 3, C = (j0 * k + i) * 3, D = (j1 * k + i) * 3;
+    const ux = P[B] - P[A], uy = P[B + 1] - P[A + 1], uz = P[B + 2] - P[A + 2], vx = P[D] - P[C], vy = P[D + 1] - P[C + 1], vz = P[D + 2] - P[C + 2], n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx], l = Math.hypot(...n), q = (j * k + i) * 3; if (l > 1e-9) { N[q] = n[0] / l; N[q + 1] = n[1] / l; N[q + 2] = n[2] / l; }
+  }
+  for (const [j, d] of [[r0, 1], [r1, -1]]) { let sx = 0, sy = 0, sz = 0; for (let i = 0; i <= nu; i++) { const q = ((j + d) * k + i) * 3; sx += N[q]; sy += N[q + 1]; sz += N[q + 2]; } const l = Math.hypot(sx, sy, sz) || 1; for (let i = 0; i <= nu; i++) { const q = (j * k + i) * 3; if (!N[q] && !N[q + 1] && !N[q + 2]) { N[q] = sx / l; N[q + 1] = sy / l; N[q + 2] = sz / l; } } }      // le punte
+  const metti = q => { for (let c = 0; c < 3; c++) { pos[o] = P[q + c]; nor[o++] = N[q + c]; } };
+  for (let j = da; j < a; j++) for (let i = 0; i < nu; i++) { const A = (j * k + i) * 3, B = A + 3, D = A + k * 3, C = D + 3; metti(A); metti(B); metti(C); metti(A); metti(C); metti(D); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3)); return g;
+}
+const punti = (f, nu, nv) => { const P = new Float32Array((nu + 1) * (nv + 1) * 3); let o = 0; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const p = f(i / nu, j / nv, i, j); P[o++] = p[0]; P[o++] = p[1]; P[o++] = p[2]; } return P; };
+const pezza = (f, nu, nv, giro) => trama(punti(f, nu, nv), nu, nv, 0, nv, giro);
+/** Un tubo morbido lungo i punti C, con raggi R (numero o [largo, spesso]). su = da che parte sta il "sopra". */
+function budello(C, R, lati = 12, su = [0, 1, 0], sch = 1) {
+  const n = C.length - 1; let U = V(...su); const F = C.map((c, i) => { const d = V(...C[min(n, i + 1)]).sub(V(...C[max(0, i - 1)])).normalize(); U.addScaledVector(d, -U.dot(d)); if (U.lengthSq() < 1e-8) U.set(d.y, d.z, d.x); U.normalize(); return { d, u: U.clone(), w: d.clone().cross(U) }; });
+  return punti((a, _b, _i, j) => { const f = F[j], r = R[j], g = a * 2 * PI, x = r * cos(g), y = r * sch * sin(g); return [0, 1, 2].map(k => C[j][k] + f.w.getComponent(k) * x + f.u.getComponent(k) * y); }, lati, n);
+}
+const tuboG = (C, R, lati, su, sch) => trama(budello(C, R, lati, su, sch), lati, C.length - 1, 0, C.length - 1, true);
+/** Curva morbida per tre punti (braccia e gambe di peluche: il gomito non fa spigolo). */
+const arcoG = (a, b, c, n) => Array.from({ length: n + 1 }, (_, i) => { const u = i / n, L = max(0, min(1, u * 2)), M = max(0, u * 2 - 1), p = u < .5 ? a.map((v, k) => mix(v, b[k], L)) : b.map((v, k) => mix(v, c[k], M)), q = a.map((v, k) => (1 - u) * (1 - u) * v + 2 * u * (1 - u) * (2 * b[k] - .5 * a[k] - .5 * c[k]) + u * u * c[k]), w = .55; return p.map((v, k) => mix(v, q[k], w)); });
+/** Ciuffo di pelo: un cono piegato, con la punta. */
+const punta = (a, b, r, piega = [0, 0, 0], n = 7, lati = 9) => tuboG(Array.from({ length: n + 1 }, (_, i) => { const u = i / n; return a.map((v, k) => mix(v, b[k], u) + piega[k] * 4 * u * (1 - u)); }), Array.from({ length: n + 1 }, (_, i) => r * pow(1 - i / n, .85)), lati);
+
+// ------------------------------------------------------------------ la testa: forme fuse, misurate una volta per tutte in ogni direzione
+const TC = [0, .272, 0];                                                       // centro del cranio rispetto al collo
+const dE = (p, c, r) => { const x = p[0] - c[0], y = p[1] - c[1], z = p[2] - c[2], a = Math.hypot(x / r[0], y / r[1], z / r[2]), b = Math.hypot(x / r[0] / r[0], y / r[1] / r[1], z / r[2] / r[2]); return b < 1e-6 ? -min(...r) : a * (a - 1) / b; };
+const unione = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return min(a, b) - h * h * k * .25; };
+/** Cono tondo lungo z, fra z0 (raggio r0) e z1 (raggio r1); sx = quanto e' largo rispetto all'altezza. */
+const dM = (p, y0, z0, r0, y1, z1, r1, sx) => { const u = clamp((p[2] - z0) / (z1 - z0)), r = mix(r0, r1, u), y = mix(y0, y1, u); return (Math.hypot(p[0] / sx, p[1] - y, p[2] - mix(z0, z1, u)) - r) * .9; };
+const cranio = p => { const x = [abs(p[0]), p[1], p[2]]; return unione(dE(x, [0, .012, -.005], [.315, .272, .300]), dE(x, [.135, -.082, .035], [.205, .172, .205]), .10); };
+const testaD = p => unione(cranio(p), dM(p, -.082, .16, .130, -.068, .398, .080, 1.06), .075);
+const dir = (f, l) => [sin(f) * cos(l), sin(l), cos(f) * cos(l)];
+const NF = 180, NL = 180; let TAV = null;
+function tavole() { if (TAV) return TAV; TAV = [cranio, testaD].map(F => { const R = new Float32Array((NF + 1) * (NL + 1)); for (let i = 0; i <= NF; i++) for (let j = 0; j <= NL; j++) { const d = dir(i / NF * PI, (j / NL - .5) * PI); let r = .62; for (let n = 0; n < 60; n++) { const e = F([d[0] * r, d[1] * r, d[2] * r]); r -= e * .9; if (e < 2e-4) break; } R[i * (NL + 1) + j] = r; } return R; }); return TAV; }
+/** Quanto e' lontana la pelle dal centro della testa in una direzione. k: 0 = solo cranio, 1 = col muso. */
+function raggio(k, f, l) { const R = tavole()[k], a = clamp(abs(f) / PI) * NF, b = clamp(l / PI + .5) * NL, i = min(NF - 1, a | 0), j = min(NL - 1, b | 0), u = a - i, v = b - j, o = i * (NL + 1) + j; return (R[o] * (1 - v) + R[o + 1] * v) * (1 - u) + (R[o + NL + 1] * (1 - v) + R[o + NL + 2] * v) * u; }
+
+// confine fra blu e crema: gradi di giro -> gradi di altezza (uguale sui due lati)
+const CONF = [[0, 1.0], [6, 1.2], [12, .5], [20, 1.5], [30, 2.5], [45, 3], [62, 1], [78, -4], [90, -9], [99, -17], [106, -31], [112, -52], [117, -89.5], [180, -89.5]];
+const confine = g => { g = abs(g); for (let i = 1; i < CONF.length; i++) if (g <= CONF[i][0]) { const [a, x] = CONF[i - 1], [b, y] = CONF[i]; return mix(x, y, (g - a) / (b - a)); } return -89.5; };
+const NU = 88, NB = 24, NC = 8, NS = 16, FI = Array.from({ length: NU + 1 }, (_, i) => { const s = i / NU * 2 - 1; return PI * (.26 * s + .30 * s * s * s + .44 * pow(s, 5)); });
+
+/** Il viso: da pochi numeri (F) a tutte le superfici. F.a apre la bocca, F.l la allarga, F.s sorriso, F.k angolo storto... */
+function viso(m) {
+  const F = m.F = { a: 0, l: 0, s: .5, k: .35, ds: 0, gu: 0, li: 0, occ: { 1: {}, [-1]: {} } }; let griglia = null, chiave = '';
+  // la linea della bocca, in gradi: q da -1 (angolo destro suo) a 1
+  const larga = () => (25 + 7 * max(0, F.s) + 7 * max(0, F.l) - 15 * max(0, -F.l) - 3 * F.a) * G;
+  const labbro = q => { const c = abs(q), w = 1 - max(0, -F.l) * .55; return (-13.4 - w * 4.6 * sin(min(1, c * 1.9) * PI * .5) + (1.2 + 5.2 * F.s) * w * pow(c, 2.4) + F.k * 2.6 * q * c - 1.2 * (F.a > .05 ? 1 : 0)) * G; };
+  const cern = [-.045, .07];                                                    // la cerniera della mandibola (y, z)
+  /** Punto della pelle: direzione, quanto e' "sotto la bocca" (0 = labbro, 1 = gola; -1 = sopra). */
+  const pelle = (f, l, giu, h = 0) => {
+    let r = raggio(1, f, l) + h; const d = dir(f, l), g = abs(f) / G, y = l / G, sm = max(0, F.s - .35) * 1.2 + F.gu;
+    if (sm > 0) r += .016 * sm * Math.exp(-pow((g - 40) / 15, 2) - pow((y + 5) / 10, 2)); const o = max(0, -F.l) * min(1, F.a * 2 + .4); if (o > 0) r += .022 * o * Math.exp(-pow(g / 13, 2) - pow((y + 14) / 9, 2));
+    const p = [d[0] * r, d[1] * r, d[2] * r]; if (giu < 0 || F.a <= 0) return p;
+    const q = abs(f) / larga(), lp = q >= 1 ? 0 : pow(1 - pow(q, 2.6), .42), w = mix(lp, 1 - sfuma(.75, 2.0, q), sfuma(0, .42, giu)) * (1 - sfuma(.38, .97, giu)), a = .27 * F.a * w, Y = p[1] - cern[0], Z = p[2] - cern[1]; p[1] = cern[0] + Y * cos(a) - Z * sin(a); p[2] = cern[1] + Y * sin(a) + Z * cos(a); p[1] -= .052 * F.a * w; return p;
+  };
+  const bocca = q => { const f = q * larga(); return [f, labbro(q)]; };
+  const riga = f => { const q = f / larga(), c = confine(f / G) * G, b = abs(q) <= 1 ? labbro(q) : mix(labbro(sign(q)), -1.25, sfuma(1, 3.2, abs(q)) * .55); return [c, min(b, c - .004)]; };
+  /** Tutta la testa in una griglia: righe 0..NB blu, fino a NB+NC crema sopra la bocca, poi crema sotto. La riga del labbro c'e' due volte. */
+  const calcola = () => { const c = JSON.stringify([F.a, F.l, F.s, F.k, F.gu]); if (c === chiave) return griglia; chiave = c; const R = FI.map(riga), H = PI / 2 - 1e-3; return griglia = punti((_u, _v, i, j) => { const f = FI[i], [c0, b0] = R[i]; if (j <= NB) { const v = 1 - pow(1 - j / NB, 1.35); return pelle(f, mix(H, c0, v), -1); } if (j <= NB + NC) return pelle(f, mix(c0, b0, (j - NB) / NC), -1); const v = pow((j - NB - NC - 1) / NS, 1.25); return pelle(f, mix(b0, -H, v), v); }, NU, NB + NC + 1 + NS); };
+  const TOT = NB + NC + 1 + NS, su = [0, NB + NC], giu = [NB + NC + 1, TOT];
+  const blu = () => trama(calcola(), NU, TOT, 0, NB, false, ...su), crema = () => trama(calcola(), NU, TOT, NB, NB + NC, false, ...su), mento = () => trama(calcola(), NU, TOT, ...giu, false, ...giu);
+  const S = { su: 'cranio', viso: true, alfa: 1, lucido: .25 }; m.p('testa', 'azzurro', blu(), { ...S, vivo: blu }).p('testa', 'bianco', crema(), { ...S, vivo: crema }).p('testa', 'bianco', mento(), { ...S, vivo: mento });
+
+  // ---------------- bocca: fra il labbro di sopra (fermo) e quello di sotto (scende con la mandibola)
+  const D = { su: 'cranio', viso: true, alfa: 1, lucido: 0, ombra: false }, dentro = (p, k) => [p[0] * k, p[1] * k, p[2] * k - (1 - k) * .05], NQ = 26;
+  const coppia = (q, h = 0) => { const [f, l] = bocca(q); return [pelle(f, l, -1, h), pelle(f, l, 0, h)]; }, m3 = (a, b, u) => a.map((v, i) => mix(v, b[i], u)), CHIUSA = [0, -.09, .2];
+  const cavo = () => pezza((u, v) => { if (F.a < .04) return CHIUSA; const [A, B] = coppia(mix(1, -1, u)); return dentro(m3(A, B, v), 1 - .30 * pow(sin(PI * clamp(v, .001, .999)), .55) * sqrt(max(0, 1 - pow(1 - 2 * u, 2)))); }, NQ, 7);
+  const denti = lato => () => { const n = 9, k = 4; return pezza((u, v, i) => { const forte = lato > 0 ? 1 : F.ds, q = mix(1, -1, u) * (lato > 0 ? .86 : .62); if (F.a < .09 || forte <= .02 || F.l < -.55) return CHIUSA; const [A, B] = coppia(q), alto = Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), z = i % k, d = [0, .82, 1, .82][z], h = min((lato > 0 ? .046 : .028) * forte, alto * .42) * (.35 + .65 * d) * (1 - .35 * q * q) * (i === 0 || i === n * k ? .3 : 1), a = lato > 0 ? A : B, b = lato > 0 ? B : A; return dentro(m3(a, b, h * v / max(alto, 1e-4)), .985 - .02 * v); }, n * k, 2); };
+  const lingua = () => pezza((u, v) => { if (F.a < .12) return CHIUSA; const q = mix(.56, -.56, u), [A, B] = coppia(q), c = 1 - pow(1 - 2 * u, 2), k = .95 - .30 * v, t = .10 + (.26 + F.li * .3) * sqrt(max(0, c)) * sin(PI * min(1, .25 + v * .6)); return dentro(m3(B, A, t), k); }, 14, 6);
+  m.p('gola', 'rosso', cavo(), { ...D, vivo: cavo, scuro: true }).p('lingua', 'rosso', lingua(), { ...D, vivo: lingua, luce: .35 }).p('denti', 'bianco', denti(1)(), { ...D, vivo: denti(1), luce: .46 }).p('denti2', 'bianco', denti(-1)(), { ...D, vivo: denti(-1), luce: .45 });
+  // la riga scura della bocca, col ricciolo dalla parte del sorriso storto, e il filo sotto il naso
+  const filo = () => { const n = 34, C = [], R = [], g = F.a > .05 ? .0058 : .0076; for (let i = 0; i <= n; i++) { const u = i / n, q = mix(-1.0, 1.0, u), [f, l] = bocca(q), e = abs(q); C.push(pelle(f, l, -1, .003)); R.push(g * (e > .97 ? .75 : 1)); } return tuboG(C, R, 7, [0, 0, 1]); };
+  const ricci = () => unisci([1, -1].map(s => { const [f, l] = bocca(s), k = clamp(.35 + .8 * F.k * s, 0, 1) * (F.a > .3 ? .5 : 1), C = []; for (let i = 0; i <= 5; i++) { const u = i / 5; C.push(pelle(f + s * (.045 * k * (u - .35)), l + (.085 * k) * (.55 - u), -1, .003)); } return tuboG(C, C.map((_, i) => .0085 * (k < .05 ? .05 : 1) * (1 - .3 * abs(i / 5 - .5))), 7, [0, 0, 1]); }));
+  const solco = () => tuboG(Array.from({ length: 6 }, (_, i) => pelle(0, mix(-4 * G, bocca(0)[1], i / 5), -1, .002)), Array(6).fill(.0068), 7, [1, 0, 0]);
+  const N = { ...D, scuro: true }; m.p('bocca', 'blu', filo(), { ...N, vivo: filo }).p('bocca', 'blu', ricci(), { ...N, vivo: ricci }).p('bocca', 'blu', solco(), { ...N, vivo: solco });
+
+  // ---------------- occhi: un ovale sul cranio (il muso gli passa davanti), palpebre vere, iride, pupilla, luce
+  const FE = 30.5 * G, LE = 7.5 * G, RE = .315, A0 = .101, B0 = .099;
+  for (const s of [1, -1]) {
+    const c = dir(s * FE, LE), X = [s * cos(FE), 0, -s * sin(FE) * s * s], x3 = [s * cos(FE), 0, -sin(FE)], y3 = [-s * sin(FE) * sin(LE), cos(LE), -cos(FE) * sin(LE)], o = F.occ[s];
+    const sul = (x, y, h) => { const d = [0, 1, 2].map(k => c[k] * RE + x3[k] * x + y3[k] * y), n = Math.hypot(...d), f = Math.atan2(d[0], d[2]), l = Math.asin(d[1] / n), r = raggio(0, f, l) + h; return dir(f, l).map(v => v * r); };
+    m.nodo('occhio' + s, { su: 'cranio', x: c[0] * .30, y: c[1] * .30, z: c[2] * .30 });      // solo per la camera e lo sguardo degli altri
+    const mis = () => { const g = 1 + .16 * (o.gr || 0); return [A0 * mix(1, g, .5), B0 * g]; }, gob = (x, y) => { const [a, b] = mis(); return .005 + .016 * sqrt(max(0, 1 - pow(x / a, 2) - pow(y / b, 2))); };
+    const ov = x => { const [a, b] = mis(); return b * pow(max(0, 1 - pow(abs(x / a), 2.3)), 1 / 2.1); };
+    /** Fra le due palpebre: [sotto, sopra] a distanza x dal centro dell'occhio (x verso l'esterno). */
+    const fess = x => { const [a, b] = mis(), e = ov(x), u = clamp(x / a, -1, 1), T0 = min(e, b * (1 - 2 * o.pal) + o.tag * .24 * x), B1 = max(-e, b * (-1 + 2 * o.sot * (1 - .35 * u * u))), chiuso = o.fel > .5 ? b * (-.18 + .62 * (1 - u * u)) : b * (-.30 - .26 * (1 - u * u)), M = clamp(chiuso, -e, e), k = o.ap; let su = mix(M, T0, k), gi = mix(M, min(B1, T0), k); if (gi > su) gi = su; return [gi, su]; };
+    const nullo = () => sul(0, 0, -.03), foglia = (cx, cy, rx, ry, h) => () => { const [a] = mis(), x0 = max(cx() - rx(), -a), x1 = min(cx() + rx(), a); return pezza((u, v) => { if (o.ap < .1 || x1 <= x0) return nullo(); const x = mix(x0, x1, u), q = ry() * sqrt(max(0, 1 - pow((x - cx()) / rx(), 2))), [g, t] = fess(x); let y0 = max(g, cy() - q), y1 = min(t, cy() + q); if (y1 < y0) y0 = y1 = clamp(cy(), g, t); const y = mix(y0, y1, v); return sul(x, y, gob(x, y) + h); }, 16, 5); };
+    const ix = () => -.012 + .034 * (o.gx || 0) * s, iy = () => -.004 + .032 * (o.gy || 0), ri = () => .064 * (o.ir ?? 1), z = () => 0, a1 = () => mis()[0], b1 = () => mis()[1];
+    const bianco = foglia(z, z, a1, () => 1, 0), iride = foglia(ix, iy, ri, () => ri() * 1.12, .0025), chiaro = foglia(ix, () => iy() - ri() * .52, () => ri() * .78, () => ri() * .46, .0035), pup = foglia(ix, () => iy() + .003, () => ri() * .50 * (o.pu ?? 1), () => ri() * .66 * (o.pu ?? 1), .0055);
+    // il punto luce resta sempre dentro l'iride visibile: scivola giu' con la palpebra
+    const luce = (dx, dy, r) => { const lx = () => ix() + s * dx * ri(), ly = () => { const [g, t] = fess(lx()); return clamp(iy() + dy * ri(), g + r, max(g + r, t - r - .006)); }; return foglia(lx, ly, () => r, () => r * 1.1, .0085); };
+    const O = { ...D }; const sf = 'occhio' + s; m.p(sf + 'b', 'bianco', bianco(), { ...O, vivo: bianco, luce: .22 }).p(sf + 'i', 'verde', iride(), { ...O, vivo: iride, luce: .10 }).p(sf + 'i', 'verde', chiaro(), { ...O, vivo: chiaro, luce: .46 }).p(sf + 'p', 'blu', pup(), { ...O, vivo: pup, scuro: true });
+    const l1 = luce(-.34, .50, .0155), l2 = luce(.42, -.52, .0075); m.p(sf + 'l', 'bianco', l1(), { ...O, vivo: l1, luce: .46 }).p(sf + 'l', 'bianco', l2(), { ...O, vivo: l2, luce: .46 });
+    // palpebre di pelo: quella di sopra scende, quella di sotto sale con la guancia
+    const sopra = () => pezza((u, v) => { const [a, b] = mis(), x = mix(-a, a, u) * 1.02, t = fess(x)[1], y = mix(t, ov(x) + .004, v); return sul(x, y, gob(x, y) + .006 * (1 - v)); }, 16, 5), sotto = () => pezza((u, v) => { const [a] = mis(), x = mix(-a, a, u) * 1.02, t = fess(x)[0], y = mix(t, -ov(x) - .004, v); return sul(x, y, (gob(x, y) + .003) * (1 - v * .6)); }, 16, 4);
+    m.p('testa', 'azzurro', sopra(), { ...S, vivo: sopra, ombra: false }).p('testa', 'bianco', sotto(), { ...S, vivo: sotto, ombra: false });
+    const ciglio = () => { const n = 16, C = [], R = [], [a] = mis(); for (let i = 0; i <= n; i++) { const u = i / n, x = mix(-.97, 1.05, u) * a, t = fess(clamp(x, -a * .985, a * .985))[1] + (x > a * .985 ? (x - a * .985) * .5 : 0); C.push(sul(x, t, gob(clamp(x, -a, a), t) + .006)); R.push(mix(.0085, .0125, sfuma(0, .5, u)) * (u > .93 ? .55 : 1)); } return tuboG(C, R, 8, [0, 0, 1]); };
+    m.p(sf + 'c', 'blu', ciglio(), { ...O, vivo: ciglio, scuro: true });
+    // sopracciglio: spesso verso il naso, sottile fuori. alt = quanto sale, inc = quanto si inclina (positivo = arrabbiato), arc = quanto e' curvo
+    const ARCO = () => { const n = 14, C = [], R = [], a = -(o.inc || 0), y0 = .148 + .040 * (o.alt || 0), cur = .030 + .022 * (o.arc || 0); for (let i = 0; i <= n; i++) { const u = i / n, x = mix(-.112, .108, u), y = cur * (1 - pow(u * 1.7 - .95, 2)) - .012, X = x * cos(a) + y * sin(a) * -1, Y = x * -sin(a) + y * cos(a); C.push(sul(X, y0 + Y, .012)); R.push(.0215 * pow(max(0, 1 - pow(abs(u * 1.04 - .30) / .76, 2.6)), .55) + .001); } return tuboG(C, R, 9, [0, 0, 1]); };
+    m.p('ciglio' + s, 'blu', ARCO(), { ...O, vivo: ARCO, scuro: true, lucido: .1 });
+  }
+  m.nodo('naso', { su: 'cranio', y: -.006, z: .462 }); m.p('naso', 'blu', ell(.066, .050, .046, 22), { su: 'naso', scuro: true, alfa: 1, lucido: 0, viso: true }).p('nasoL', 'bianco', ell(.019, .010, .010, 12).rotateZ(-.12), { su: 'naso', x: -.022, y: .030, z: .034, luce: .46, alfa: 1, ombra: false });
+}
+
+// ------------------------------------------------------------------ il corpo
+const S0 = { bacino: .42, vita: .08, spalla: [.150, .300], collo: .385, anca: .132 }, BR = [.19, .185], GA = [.15, .15];
+const SAG = [[.235, .02, .02, .0], [.245, .085, .08, .0], [.28, .165, .130, .004], [.35, .226, .172, .014], [.45, .250, .196, .026], [.55, .238, .190, .028], [.65, .212, .168, .018], [.74, .186, .146, .006], [.82, .150, .122, -.002], [.88, .108, .098, -.004], [.92, .092, .088, -.004]];      // altezza da terra, mezza larghezza, mezza profondita', avanti
+const sag = y => { for (let i = 1; i < SAG.length; i++) if (y <= SAG[i][0]) { const a = SAG[max(0, i - 2)], b = SAG[i - 1], c = SAG[i], d = SAG[min(SAG.length - 1, i + 1)], u = clamp((y - b[0]) / (c[0] - b[0])); return [1, 2, 3].map(k => .5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u * u + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * u * u * u)); } return SAG[SAG.length - 1].slice(1); };
+function corpo(m) {
+  const N = m.nodi, piega = (p) => { const w = sfuma(.40, .70, p[1]), q = Q().slerp(N.busto.quaternion, w), v = V(p[0], p[1] - .50, p[2]).applyQuaternion(q); return [v.x, v.y + .08, v.z]; };      // il busto si piega come un peluche: la pancia resta col bacino, le spalle vanno col petto
+  const giri = y => { const [w, d, c] = sag(y); return a => [w * sin(a), y, d * cos(a) + c]; }, tronco = () => pezza((u, v) => piega(giri(mix(.235, .92, v))(u * 2 * PI)), 30, 22, true), B = { su: 'bacino', alfa: .97, lucido: .3 };
+  const pancia = () => pezza((u, v) => { const y = mix(.292, .80, v), k = sqrt(max(0, 1 - pow((y - .53) / (y > .53 ? .30 : .240), 2))), a = (u * 2 - 1) * .80 * k, p = giri(y)(a), e = 1.012 - .03 * pow(abs(u * 2 - 1), 6) * 1; return piega([p[0] * e, y, p[2] * e]); }, 18, 18);
+  m.p('tronco', 'azzurro', tronco(), { ...B, vivo: tronco }).p('tronco', 'bianco', pancia(), { ...B, vivo: pancia, alfa: 1 });
+  // braccia e gambe: tubi morbidi dai punti dello scheletro
+  for (const [l, s] of [['S', 1], ['D', -1]]) {
+    const br = () => { const S = N['spalla' + l].position, E = m.gomiti[l], W = m.polsi[l], a = [S.x - s * .035, S.y + .012, S.z], C = arcoG([S.x, S.y, S.z], [E.x, E.y, E.z], [W.x, W.y, W.z], 11); C.unshift(a); return tuboG(C, C.map((_, i) => i ? mix(.074, .054, (i - 1) / 11) : .050), 12, [0, 0, 1]); };
+    m.p('braccio' + l, 'azzurro', br(), { su: 'busto', vivo: br, alfa: .97, lucido: .3 }).p('braccio' + l, 'azzurro', sfera(.052, 14), { su: 'mano' + l, alfa: .97, lucido: .3 });
+    const ga = () => { const H = V(s * S0.anca, -.02, 0), K = m.ginocchia[l], P = m.caviglie[l], C = arcoG([H.x, H.y, H.z], [K.x, K.y, K.z], [P.x, P.y, P.z], 9); return tuboG(C, C.map((_, i) => mix(.100, .086, sfuma(0, .8, i / 9))), 14, [0, 0, 1]); };
+    m.p('tronco', 'azzurro', ga(), { su: 'bacino', vivo: ga, alfa: .97, lucido: .3 });
+    // piede tondo con quattro dita
+    m.p('tronco', 'azzurro', unisci([ell(.094, .070, .135, 20).translate(0, -.022, .055), ell(.082, .075, .085, 16).translate(0, -.012, -.012)]), { su: 'piede' + l, alfa: .97, lucido: .3 }); for (let i = 0; i < 4; i++) m.p('ditoP' + l + (i % 2), 'azzurro', ell(.027, .040, .050, 12).translate((i - 1.5) * .045, -.044, .150 - .012 * abs(i - 1.5)), { su: 'piede' + l, alfa: 1, lucido: .3 });
+    // zampa: palmo cicciotto e quattro dita corte, senza pollice; i cuscinetti stanno solo sul palmo
+    const Z = { su: 'mano' + l, alfa: 1, lucido: .3 }; m.p('braccio' + l, 'azzurro', unisci([ell(.088, .084, .056, 18).translate(0, -.072, 0), ell(.058, .05, .048, 14).translate(0, -.015, 0)]), Z).p('cuscino' + l, 'bianco', ell(.046, .038, .016, 14), { ...Z, y: -.070, z: .048 });
+    for (let i = 0; i < 4; i++) { const n = 'z' + l + i, x = (i - 1.5) * .043, L = i === 0 || i === 3 ? .046 : .054; m.nodo(n, { su: 'mano' + l, x, y: -.120 + (i === 0 || i === 3 ? .008 : 0) }); m.nodo(n + 'b', { su: n, y: -L * .62 }); m.p('dito' + l + i, 'azzurro', cap([0, .012, 0], [0, -L * .62, 0], .0285, .0275, 10), { su: n, alfa: 1, lucido: .3 }).p('dito' + l + i, 'azzurro', cap([0, 0, 0], [0, -L * .55, 0], .0275, .0245, 10), { su: n + 'b', alfa: 1, lucido: .3 }).p('polp' + l + i, 'bianco', ell(.0145, .017, .009, 10), { su: n + 'b', y: -L * .40, z: .0215, alfa: 1, lucido: .2 }); }
+  }
+  // foulard: anello, triangolo sul petto, nodo sulla nuca con due lembi. Resta morbido: segue il respiro e il passo
+  const R = { su: 'foulard', alfa: 1, lucido: .25 }; m.nodo('foulard', { su: 'busto', y: .372 }); m.p('foulard', 'rosso', pezza((u, v) => { const a = u * 2 * PI, g = v * 2 * PI, r = .036 + .006 * sin(a * 3 + 1); return [(.122 + r * cos(g)) * sin(a), .010 + r * 1.05 * sin(g) - .018 * cos(a), (.110 + r * cos(g)) * cos(a) - .004]; }, 30, 10, true), R);
+  const tri = t => pezza((u, v) => { const x = mix(-.172, .172, u) * (1 - v), y = .895 - .265 * v * (1 - .10 * abs(u * 2 - 1)), q = giri(clamp(y, .3, .9))(0), [w, d, c] = sag(clamp(y, .3, .92)), z = c + d * sqrt(max(.05, 1 - pow(x / (w + .05), 2))) + .012 + .012 * sin(v * PI) + .008 * sin(u * 9) * v * (1 - v) * 4 + .010 * v * onda(t, 2, .1) * (.5 + m.vento), k = 1 + .02 * (1 - v); return [x * k, y - S0.bacino - S0.vita - .372, z]; }, 14, 12);
+  m.p('foulard', 'rosso', tri(0), { ...R, vivo: tri }); m.nodo('nodo', { su: 'foulard', y: .012, z: -.150 }); m.p('nodo', 'rosso', unisci([ell(.032, .028, .026, 14), ell(.050, .026, .022, 14).rotateZ(.35).translate(.052, .012, 0), ell(.050, .026, .022, 14).rotateZ(-.35).translate(-.052, .012, 0)]), { ...R, su: 'nodo' }); for (const s of [1, -1]) { m.nodo('lembo' + s, { su: 'nodo', x: s * .012, y: -.012 }); m.p('lembi', 'rosso', tuboG([[0, 0, 0], [s * .020, -.035, -.012], [s * .034, -.075, -.014], [s * .048, -.112, -.006]], [.012, .019, .021, .006], 8, [0, 0, 1], .5), { ...R, su: 'lembo' + s }); }
+  // coda: una curva sola, tre ossa. La punta crema ha il bordo a denti come nel disegno
+  const NT = 34, LT = .95, ART = t => { const o = m.coda || {}, C = [[0, 0, 0]], w = (f, k) => sin(2 * PI * (t / 2 - f)) * k * (o.onda ?? 1), A = [[0, -22], [.22, -20], [.45, 32], [.68, 88], [1, 122]]; for (let i = 0; i < NT; i++) { const u = (i + .5) / NT; let j = 1; while (j < A.length - 1 && u > A[j][0]) j++; const b = mix(A[j - 1][1], A[j][1], sfuma(A[j - 1][0], A[j][0], u)), e = (b + (o.su || 0) * sfuma(0, .4, u) + (o.su2 || 0) * sfuma(.3, .7, u) + (o.su3 || 0) * sfuma(.6, 1, u) + w(.10 + u * .30, 7) * u) * G, y = ((o.lato ?? 46) * (1 - .15 * u) + w(u * .42, 13) * (.25 + u)) * G; const d = [sin(-y) * cos(e), sin(e), -cos(y) * cos(e)]; C.push(C[i].map((v, k) => v + d[k] * LT / NT)); } return C; };
+  const RT = u => .058 + .080 * pow(sin(PI * min(1, pow(u, .80))), .85) * (1 - .10 * u) - .058 * sfuma(.72, 1, u), codaP = t => budello(ART(t), Array.from({ length: NT + 1 }, (_, i) => max(.002, RT(i / NT))), 24, [1, 0, 0]), LC = 24, dente = i => { const g = i % 4; return 21 + [0, 2, 1, 3][(i >> 2) % 4] * .4 + [0, 1.6, 2.6, 1.2][g]; };
+  // la griglia e' una; la riga del confine sale e scende lungo il giro
+  const codaG = (t, su) => { const P = codaP(t), k = LC + 1, val = (i, x) => { const j = min(NT - 1, x | 0), f = x - j; return [0, 1, 2].map(c => mix(P[(j * k + i) * 3 + c], P[((j + 1) * k + i) * 3 + c], f)); }; const n = su ? 14 : 22; return pezza((_u, v, i) => { const c = dente(i % LC); return val(i, su ? mix(c, NT, v) : mix(0, c, v)); }, LC, n, true); };
+  m.nodo('coda', { su: 'bacino', y: .035, z: -.135 }); m.p('coda', 'azzurro', codaG(0, false), { su: 'coda', vivo: t => codaG(t, false), alfa: .97, lucido: .25 }).p('coda', 'bianco', codaG(0, true), { su: 'coda', vivo: t => codaG(t, true), alfa: 1, lucido: .25 });
+}
+function pelo(m) {
+  // orecchie: foglie concave, crema dentro. Ognuna si muove da sola
+  const larg = u => .118 * pow(max(0, 1 - pow(u, 1.75)), .92) * (.86 + .5 * u * (1 - u)), H = .395;
+  for (const [l, s] of [['S', 1], ['D', -1]]) { m.nodo('orecchio' + l, { su: 'cranio', x: s * .205, y: .165, z: -.010 }); const base = (a, u, r, av) => { const w = larg(u) * r, c = cos(a), z = sin(a); return [w * c + s * .034 * u * u, H * u * (r < 1 ? .93 : 1) - .03, (z > 0 ? .30 * w * z - .42 * w * (1 - c * c) * (1 - u) * .6 : .62 * w * z) + av]; }, O = { su: 'orecchio' + l, alfa: 1, lucido: .25 };
+    m.p('orecchio' + l, 'azzurro', pezza((u, v) => base(u * 2 * PI, v, 1, 0), 24, 14, true), O).p('orecchio' + l, 'bianco', pezza((u, v) => { const a = mix(.02, PI - .02, u), q = base(a, mix(.05, 1, v), .66, .010); return q; }, 12, 12), O); }
+  // ciuffo sul capo e ciuffi delle guance
+  m.nodo('ciuffo', { su: 'cranio', y: .250, z: -.03 }); m.p('ciuffo', 'bianco', unisci([ell(.150, .046, .105, 22).translate(0, .012, 0), punta([0, 0, .02], [0, .108, -.045], .060, [0, .01, .014]), punta([.062, 0, .015], [.082, .082, -.045], .052, [0, .008, .01]), punta([-.062, 0, .015], [-.082, .082, -.045], .052, [0, .008, .01]), punta([.112, -.012, 0], [.145, .046, -.04], .044, [.004, .006, 0]), punta([-.112, -.012, 0], [-.145, .046, -.04], .044, [-.004, .006, 0]), punta([0, 0, -.05], [0, .070, -.150], .055, [0, .02, 0]), punta([.06, -.01, -.05], [.075, .040, -.135], .046, [0, .015, 0]), punta([-.06, -.01, -.05], [-.075, .040, -.135], .046, [0, .015, 0])]), { su: 'ciuffo', alfa: 1, lucido: .2 });
+  for (const s of [1, -1]) { m.nodo('guancia' + s, { su: 'cranio', x: s * .27, y: -.02, z: -.045 }); const P = (a, b, r, p) => punta([s * a[0], a[1], a[2]], [s * b[0], b[1], b[2]], r, [s * p[0], p[1], p[2]]); m.p('testa', 'azzurro', unisci([P([-.02, .075, -.02], [.165, .165, -.105], .060, [.03, -.014, .02]), P([-.01, .015, -.02], [.215, .042, -.135], .066, [.04, -.012, .03]), P([-.06, -.040, -.10], [.090, -.060, -.290], .064, [.03, -.012, .02])]), { su: 'guancia' + s, alfa: 1, lucido: .25, viso: true }).p('testa', 'bianco', unisci([P([-.03, -.075, .01], [.185, -.095, -.095], .066, [.04, -.016, .03]), P([-.08, -.135, 0], [.110, -.180, -.110], .060, [.03, -.012, .02])]), { su: 'guancia' + s, alfa: 1, lucido: .25, viso: true }); }
+}
+
+// ------------------------------------------------------------------ pose
+function catena(S, W, L1, L2, polo) { const d0 = W.clone().sub(S), d = clamp(d0.length(), abs(L1 - L2) + .02, L1 + L2 - .002), u = d0.normalize(), a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = sqrt(max(0, L1 * L1 - a * a)), v = polo.clone().addScaledVector(u, -polo.dot(u)); if (v.lengthSq() < 1e-6) v.set(0, 0, 1); v.normalize(); return { e: S.clone().addScaledVector(u, a).addScaledVector(v, h), w: S.clone().addScaledVector(u, d) }; }
+const HB = V(0, S0.collo + TC[1], 0);
+/** Le mani non entrano nella pancia ne' nel testone: se il gesto le porta dentro, si fermano sulla pelle. */
+function fuori(W, N, aria = .075) { const p = W.clone(); for (let n = 0; n < 3; n++) { const y = clamp(p.y + S0.bacino + S0.vita, .3, .86), [w, d, c] = sag(y), k = Math.hypot(p.x / (w + aria * .85), (p.z - c) / (d + aria)); if (k < 1 && p.y < .44) { const e = 1 / max(k, .15); p.x *= e; p.z = c + (p.z - c) * e; } const q = p.clone().sub(N.testa.position).applyQuaternion(N.testa.quaternion.clone().invert()).sub(V(...TC)), f = v => testaD([v.x, v.y, v.z]), e = f(q); if (e < aria) { const h = .004, g = V(f(q.clone().add(V(h, 0, 0))) - e, f(q.clone().add(V(0, h, 0))) - e, f(q.clone().add(V(0, 0, h))) - e).normalize(); q.addScaledVector(g, aria - e); p.copy(q.add(V(...TC)).applyQuaternion(N.testa.quaternion).add(N.testa.position)); } } return p; }
+/** La stessa posa delle persone (persone.js), adattata alle misure di Alex: tutti i gesti della libreria valgono anche per lui.
+ *  In piu': pal (palpebra), tag (taglio), sot (palpebra di sotto), fel (occhio che ride), oS oD (0 aperto, 1 chiuso: occhiolino), inS inD (inclina un sopracciglio), arc, gr (occhi sgranati), pu (pupille), ds (denti di sotto), gu (guance), nas (annusa), orS orD (orecchie giu'), orG (orecchie girate indietro), codaSu, codaLato, scia (testa schiacciata/allungata). Tutti partono da zero. */
+function applicaAlex(m, p) {
+  const N = m.nodi, g = (n, o) => { N[n].rotation.set(o.rx || 0, o.ry || 0, o.rz || 0, 'YXZ'); }, by = p.bacino.y || 0, siede = by < -.1; N.corpo.position.set(p.corpo.x || 0, p.corpo.y || 0, p.corpo.z || 0); g('corpo', p.corpo);
+  N.bacino.position.set((p.bacino.x || 0) * .9, siede ? (.68 + by - .1) + .165 : S0.bacino + by * .5, p.bacino.z || 0); g('bacino', p.bacino); g('busto', p.busto); g('testa', p.testa); const su = p.spalle || 0;
+  for (const [l, s] of [['S', 1], ['D', -1]]) {
+    const b = p[l], sp = N['spalla' + l]; sp.position.set(s * (S0.spalla[0] - .010 * su), S0.spalla[1] + .030 * su, 0); const S = sp.position, qb = Q().setFromEuler(N.bacino.rotation).invert(), qt = N.busto.quaternion.clone().invert();
+    let W = b.mondo ? V(...b.mondo).sub(N.bacino.position).applyQuaternion(qb).sub(V(0, S0.vita, 0)).applyQuaternion(qt) : b.qui ? V(s * b.qui[0], b.qui[1] - S0.bacino - S0.vita, b.qui[2]) : V(s * (S0.spalla[0] + .035 + (b.p[0] - .215) * .84), S0.spalla[1] + (b.p[1] - 1.32) * .80, b.p[2] * .92); if (!b.qui) W = fuori(W, N);
+    const r = catena(S, W, ...BR, V(s * b.gomito[0], b.gomito[1], b.gomito[2])); m.gomiti[l].copy(r.e); m.polsi[l].copy(r.w); const f = r.w.clone().sub(r.e).normalize(), d = b.dita ? V(s * b.dita[0], b.dita[1], b.dita[2]).normalize() : f.clone(), Y = d.negate(), Z = V(s * b.palmo[0], b.palmo[1], b.palmo[2]); Z.addScaledVector(Y, -Z.dot(Y)); if (Z.lengthSq() < 1e-5) Z.set(0, 0, 1).addScaledVector(Y, -Y.z); Z.normalize(); N['mano' + l].position.copy(r.w); N['mano' + l].quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(Y.clone().cross(Z), Y, Z));
+    b.forma.slice(0, 4).forEach(([a, c, e], i) => { N['z' + l + i].rotation.set(-a * .95, 0, s * e * .8, 'ZXY'); N['z' + l + i + 'b'].rotation.set(-c * .85, 0, 0); }); const teso = sfuma(.5, 1.2, b.forma[1][0] - b.forma[0][0]); N['z' + l + 0].scale.set(1 + .06 * teso, 1 + .62 * teso, 1 + .06 * teso); N['z' + l + 0].position.x = mix(-1.5, -.9, teso) * .043;      // quando indica, il dito si allunga un poco: con le zampe corte e' l'unico modo di leggerlo
+    const F = p['p' + l], P = F.qui ? V(s * F.qui[0], F.qui[1], F.qui[2]) : V(s * (S0.anca + (F.p[0] - .1) * .7), .084 + (F.p[1] - .08) * .55, F.p[2] * (siede ? .9 : .55)), h = V(s * S0.anca, -.02, 0), k = catena(h, P.sub(N.bacino.position).applyQuaternion(qb), ...GA, V(s * (F.fuori ?? .15), 0, 1).applyQuaternion(qb)); m.ginocchia[l].copy(k.e); m.caviglie[l].copy(k.w); N['piede' + l].position.copy(k.w); N['piede' + l].quaternion.copy(qb).multiply(Q().setFromEuler(new T.Euler((F.rx || 0) * .8 - (siede ? .5 : 0), s * (F.ry ?? .16), 0, 'YXZ')));
+  }
+  // la faccia
+  const F = m.F, oc = p.occhi ?? 1, gz = p.sguardo || [0, 0], c0 = p.ciglia || 0; F.a = clamp(p.bocca || 0, 0, 1.15); if (F.a < .04) F.a = 0; F.l = clamp(p.larga || 0, -1, 1); F.s = clamp(p.sorriso ?? .5, -1, 1.2); F.k = .62 + (p.storta || 0); F.ds = clamp(p.ds || 0); F.gu = p.gu || 0; F.li = p.lingua || 0;
+  for (const [s, l] of [[1, 'S'], [-1, 'D']]) { const o = F.occ[s], chiude = clamp(p['o' + l] || 0); o.ap = (1 - chiude) * sfuma(.10, .62, oc); o.gr = max(0, oc - 1) * 2.6 + (p.gr || 0); o.pal = clamp(.09 + (p.pal || 0) + .22 * (1 - sfuma(.6, 1, oc)) - .3 * o.gr, 0, .8); o.tag = (o.gr > .3 ? .2 : 1.0) + (p.tag || 0) + (p.aggrotta || 0) * .8; o.sot = clamp((p.sot || 0) + max(0, F.s - .75) * .35, 0, .8); o.fel = p.fel || 0; o.gx = clamp(gz[0], -1, 1) ; o.gy = clamp(gz[1], -1, 1); o.ir = 1 - .30 * clamp(o.gr); o.pu = 1 + (p.pu || 0);
+    o.alt = c0 * .75 + (s > 0 ? p.cS || 0 : p.cD || 0) + (s > 0 ? .30 : -.18); o.inc = (s > 0 ? .16 : .30) + (p.aggrotta || 0) * .42 - .07 * c0 + (p['in' + l] || 0); o.arc = (p.arc || 0) + .3 * c0; const e = N['orecchio' + l], giu = (p.or || 0) + (p['or' + l] || 0); e.rotation.set(-.10 * giu - (p.orG || 0) * .5, s * (.62 + (p.orG || 0) * .8), -s * (.04 + .62 * giu), 'ZYX'); }
+  const sc = p.scia || 0; N.cranio.scale.set(1 - .35 * sc, 1 + .7 * sc, 1 - .35 * sc); N.naso.position.y = -.006 + .010 * (p.nas || 0); N.naso.scale.set(1 + .08 * (p.nas || 0), 1 - .06 * (p.nas || 0), 1); m.coda = { su: p.codaSu || 0, su2: p.codaSu2 || 0, su3: p.codaSu3 || 0, lato: 46 + (p.codaLato || 0), onda: 1 + (p.codaOnda || 0) }; m.vento = p.vento || 0; N.lembo1.rotation.z = .1 + .3 * m.vento; N['lembo-1'].rotation.z = -.1 - .3 * m.vento; if (m.dopoPosa) m.dopoPosa(p);
+}
+
+/** Alex. o.alto = metri fino alla punta delle orecchie (2). Colori ufficiali: pelo blu, crema, occhi verdi, foulard rosso. */
+export function alex(o = {}) {
+  const m = new Modello(o.nome || 'alex'); m.carnagione = 4; m.scala = (o.alto || 2) / 1.735; m.seme = o.seme || 1; m.fase = 0; m.chi = 'alex'; m.voce = null; m.alto = o.alto || 2; m.atti = ATTI_ALEX; m.viso = facciaAlex; m.occhiY = 1.20; m.capo = 1.62 * m.scala; m.falcata = .30 / .54 * m.scala; m.velocita = .80; m.vento = 0; m.coda = {}; for (const k of ['gomiti', 'polsi', 'ginocchia', 'caviglie']) m[k] = { S: V(0, 0, 0), D: V(0, 0, 0) };
+  m.nodo('corpo'); m.nodo('bacino', { su: 'corpo', y: S0.bacino }); m.nodo('busto', { su: 'bacino', y: S0.vita }); m.nodo('testa', { su: 'busto', y: S0.collo }); m.nodo('cranio', { su: 'testa', x: TC[0], y: TC[1], z: TC[2] }); for (const l of ['S', 'D']) { m.nodo('spalla' + l, { su: 'busto' }); m.nodo('mano' + l, { su: 'busto' }); m.nodo('piede' + l, { su: 'bacino' }); }
+  for (const [l, s] of [['S', 1], ['D', -1]]) { m.nodi['spalla' + l].position.set(s * S0.spalla[0], S0.spalla[1], 0); m.gomiti[l].set(s * .22, .12, 0); m.polsi[l].set(s * .25, -.05, 0); m.ginocchia[l].set(s * .112, -.17, .02); m.caviglie[l].set(s * .112, -.33, 0); }
+  m.F = { occ: { 1: {}, [-1]: {} } }; viso(m); corpo(m); pelo(m);
+  for (const q of m.pezzi) q.pelle = [2, 3, 4, 5].includes(q.fam) && !/^(occhio.*[bl]$|nasoL|lingua|foulard|nodo|lembi)/.test(q.parte);
+  m.nodi.corpo.scale.setScalar(m.scala); m.posa = p => applicaAlex(m, p); m.anima = (n, t, q) => { m.posa((ATTI_ALEX[n] || ATTI[n] || ANIME[n] || ATTI_ALEX.fermo)(t, m, q || {})); return m; };
+  m.tieni = (l, ogg, x = {}) => { const s = l === 'S' ? 1 : -1, c = x.come || 'pugno', b = c === 'palmo' ? { y: -.09, z: .055, rx: PI / 2 } : c === 'piatto' ? { y: -.07, z: .065, rz: PI } : { y: -.10, z: .072, rz: -s * PI / 2 }, n = 'ogg' + l + (x.id || ''), e = m.nodo(n, { su: 'mano' + l, x: s * (x.x || 0), y: x.y ?? b.y, z: x.z ?? b.z }); e.rotation.set(b.rx || 0, 0, b.rz || 0); m.nodo(n + 'r', { su: n, x: x.dx || 0, y: x.dy || 0, z: x.dz || 0, rx: x.rx || 0, ry: x.ry || 0, rz: x.rz || 0 }); return m.metti(ogg, { su: n + 'r', s: (x.s || 1) / 1.0 }); };
+  m.posa(ATTI_ALEX.fermo(0, m, {})); return m;
+}
+
+// ------------------------------------------------------------------ le facce: le quattro del carattere, poi quelle del disegno base
+export const FACCE_ALEX = {
+  sicuro: {},
+  capisci: { pal: .27, tag: .1, storta: .38, sorriso: .62, cS: 1.05, inS: -.10, cD: -.30, inD: .10, sot: .10, arc: .5, sguardo: [0, -.05] },
+  'ma che fai': { occhi: 1.32, bocca: .85, larga: .55, sorriso: -.25, ds: 1, aggrotta: .75, ciglia: -.1, storta: -.62, or: .55, orG: .2, codaSu2: 24 },
+  'odio amo': { pal: .17, tag: .75, storta: .35, sorriso: .55, cS: 1.25, inS: .22, cD: -.55, inD: .34, or: .28, sot: .08 },
+  'sorriso vero': { fel: 1, occhi: .1, sorriso: 1, storta: -.62, ciglia: .5, inS: -.34, inD: -.48, cS: -.45, gu: .6, or: -.12, arc: .5 },
+  occhiolino: { fel: 1, oD: 1, sorriso: .9, storta: .25, cS: .55, cD: -.25, gu: .3, inD: .05 },
+  risata: { fel: 1, occhi: .1, bocca: .9, larga: .35, sorriso: 1, storta: -.62, ciglia: .7, inS: -.4, inD: -.5, cS: -.4, gu: .8, or: .18 },
+  arrabbiato: { pal: .15, tag: 1.0, aggrotta: 1.0, ciglia: -.5, cS: -.4, bocca: .55, larga: .6, sorriso: -.6, ds: 1, storta: -.62, or: .60, orG: .3 },
+  imbronciato: { pal: .25, tag: .6, aggrotta: .75, ciglia: -.4, cS: -.4, sorriso: -.75, storta: -.62, sguardo: [-.7, -.1], or: .45, gu: .2 },
+  sorpreso: { occhi: 1.30, ciglia: 1.5, inS: -.35, inD: -.48, cS: -.4, bocca: .62, larga: -.9, sorriso: 0, storta: -.62, or: -.15, arc: .7 },
+  spaventato: { occhi: 1.36, ciglia: 1.5, inS: -.62, inD: -.75, cS: -.4, bocca: .5, larga: .1, sorriso: -.6, storta: -.62, or: 1.1, orG: .5, pu: -.35, codaSu: -40, ds: .7 },
+  preoccupato: { pal: .10, tag: -2.2, ciglia: .5, inS: -.62, inD: -.75, cS: -.45, sorriso: -.35, storta: -.62, sguardo: [.4, .25], or: .95, codaSu: -30 },
+  determinato: { pal: .20, tag: .8, aggrotta: .85, ciglia: -.4, cS: -.4, bocca: .24, larga: .9, sorriso: .35, ds: 1, storta: -.3, or: .35 },
+  tenero: { pal: .02, tag: -1.3, ciglia: .6, inS: -.45, inD: -.58, cS: -.35, sorriso: .75, storta: -.62, pu: .28, sguardo: [0, .1], or: .5, gu: .4 },
+  scettico: { pal: .26, tag: .1, cS: 1.35, inS: -.12, cD: -.55, inD: .15, sorriso: -.1, storta: -.25, sguardo: [.55, 0] },
+};
+/** Mette una faccia sopra una posa. u = quanto (0..1), per passare da una faccia all'altra. Il battito di ciglia della posa resta. */
+export function facciaAlex(p, nome, u = 1, bat = 1) { const f = typeof nome === 'string' ? FACCE_ALEX[nome] || FACCE[nome] : nome; if (!f) throw new Error(`faccia di Alex sconosciuta: ${nome}. Ci sono: ${Object.keys(FACCE_ALEX).join(', ')}`); for (const [k, v] of Object.entries(f)) { if (k === 'sguardo') { const a = p.sguardo || [0, 0]; p.sguardo = a.map((x, i) => mix(x, v[i], u)); } else if (k === 'sorriso') p.sorriso = mix(p.sorriso ?? .5, v, u); else if (k === 'occhi') { const a = p.occhi ?? 1; p.occhi = v < 1 ? min(a, mix(1, v, u)) : a >= .99 ? mix(a, v, u) : a; } else if (k === 'fel') p.fel = u > .5 ? v : p.fel || 0; else if (typeof v === 'number') p[k] = (p[k] || 0) + v * u; } if (bat < 1) p.occhi = min(p.occhi ?? 1, bat); return p; }
+
+// ------------------------------------------------------------------ i suoi gesti: lenti, piccoli, da boss
+const nuova = (t, m) => { const p = ANIME.fermo(t, m, {}); p.testa.ry *= .5; p.testa.rz *= .6; const u = ((t + 1.2) % 4 + 4) % 4; if (u < .30) p.orS = -.30 * sin(u / .30 * PI); if (u > .16 && u < .42) p.orD = -.22 * sin((u - .16) / .26 * PI); p.S.p = [.285, .87, .05]; p.D.p = [.285, .87, .05]; for (const l of ['S', 'D']) { p[l].dita = [.04, -1, .16]; p[l].forma = MANI.rilassata; } return p; };
+const br = (p, l, x) => Object.assign(p[l], x);
+export const ATTI_ALEX = {
+  fermo(t, m, q = {}) { const p = nuova(t, m); if (q.guarda) { p.testa.ry += q.guarda[0]; p.testa.rx += q.guarda[1] || 0; } return p; },
+  /** Zampa sul fianco: la sua posa. */
+  fianco(t, m, q = {}) { const p = nuova(t, m); br(p, 'S', { qui: [.268, .565 + .003 * onda(t, 4), .055], gomito: [1, .1, -.55], dita: [-.55, -.60, .55], palmo: [-.75, .1, -.3], forma: MANI.rilassata }); p.bacino.x = -.018; p.bacino.rz = .045; p.busto.rz = -.055; p.testa.rz = .05; return p; },
+  /** Le due zampe sui fianchi. */
+  boss(t, m) { const p = nuova(t, m); for (const l of ['S', 'D']) br(p, l, { qui: [.272, .565 + .003 * onda(t, 4), .045], gomito: [1, .1, -.45], dita: [-.55, -.60, .55], palmo: [-.75, .1, -.3], forma: MANI.rilassata }); p.busto.rx = -.05; p.testa.rx = -.03; return p; },
+  /** Il tic: si sistema il foulard. q.da = parte da zero. */
+  foulard(t, m) { const p = nuova(t, m), w = onda(t, .5), u = sfuma(.3, .45, (t % 2) / 2) * (1 - sfuma(.75, .9, (t % 2) / 2)); for (const [l, s] of [['S', 1], ['D', -1]]) br(p, l, { qui: [.115 + .010 * w * s * u, .735 + .012 * w * s * u, .235], gomito: [1, -.35, .05], dita: [-.72, .55, .10], palmo: [-.25, .1, -1], forma: MANI.presa }); p.testa.rx = -.10; p.testa.ry = .06 * w * u; p.spalle = .3; p.pal = .10; p.cS = .3; p.vento = .4 * u * abs(w); return p; },
+  /** Indica qualcosa (q.verso = gradi verso la sua destra). */
+  indica(t, m, q = {}) { const p = nuova(t, m), a = (q.verso ?? 38) * G, w = .5 + .5 * onda(t, 1); br(p, 'D', { qui: [.17 + .30 * sin(a), .80 + .008 * w, .02 + .33 * cos(a)], gomito: [.6, -1, -.3], dita: [sin(a), .08, cos(a)], palmo: [-.35, -1, .2], forma: MANI.punta }); p.testa.ry = -a * .45; p.busto.ry = -a * .28; p.cS = .5; return p; },
+  /** Indica chi guarda. */
+  tu(t, m) { const p = nuova(t, m); br(p, 'D', { qui: [.13, .76 + .006 * onda(t, 1), .37], gomito: [.8, -1, -.1], dita: [-.12, .12, 1], palmo: [-.3, -1, .1], forma: MANI.punta }); p.busto.rx = .07; p.testa.rx = -.02; p.pal = .1; p.cS = .5; return p; },
+  /** Saluto da boss: la zampa si alza appena, due dita di movimento. */
+  saluta(t, m) { const p = nuova(t, m), w = onda(t, .5); br(p, 'D', { qui: [.435, .985 + .006 * w, .13], gomito: [.9, -1, -.15], dita: [.16 + .24 * w, 1, .05], palmo: [.05, 0, 1], forma: MANI.aperta }); p.testa.rz = -.05; p.cS = .4; p.sorriso = .7; return p; },
+  /** Ecco qua: apre le braccia, ma senza esagerare. */
+  tada(t, m) { const p = nuova(t, m), w = onda(t, 2); for (const l of ['S', 'D']) br(p, l, { qui: [.46, .80 + .010 * w, .19], gomito: [.2, -1, -.35], dita: [.75, .35, .45], palmo: [-.05, 1, .35], forma: MANI.aperta }); p.testa.rx = -.06; p.busto.rx = -.05; p.ciglia = .5; p.sorriso = .8; return p; },
+  /** Che ci vuoi fare: zampe in su, spalle in su. */
+  boh(t, m) { const u = curva.morbida(clamp(.5 + .75 * onda(t, 2, -.2))), p = nuova(t, m); for (const l of ['S', 'D']) br(p, l, { qui: [.395, .66 + .055 * u, .20], gomito: [.2, -1, -.5], dita: [.80, .20, .50], palmo: [.05, 1, .10], forma: MANI.aperta }); p.spalle = .2 + 1.1 * u; p.testa.rz = .13 * u; p.ciglia = .8 * u; p.sorriso = -.1; p.or = .25 * u; return p; },
+  /** La mano italiana: dita raccolte a punta. Senza pollice si legge perche' la zampa va su e giu' davanti al petto. */
+  chevuoi(t, m) { const p = nuova(t, m), w = onda(t, .5); br(p, 'D', { qui: [.200, .735 + .030 * w, .285], gomito: [.9, -1, -.1], dita: [-.10, 1, .20 - .16 * w], palmo: [-.35, .2, -1], forma: [[.62, .55, -.34], [.55, .50, -.12], [.55, .50, .12], [.62, .55, .34], [0, 0, 0]] }); p.testa.rx = -.03 + .03 * w; p.testa.rz = .09; p.busto.rx = .05; p.aggrotta = .25; p.cS = .6; return p; },
+  /** Braccia conserte. */
+  conte(t, m) { const p = nuova(t, m); br(p, 'S', { qui: [-.035, .655, .285], gomito: [1, -.45, .2], dita: [-1, .10, -.05], palmo: [.1, 0, -1], forma: MANI.rilassata }); br(p, 'D', { qui: [-.020, .600, .300], gomito: [1, -.55, .2], dita: [-1, .18, -.05], palmo: [.1, 0, -1], forma: MANI.rilassata }); p.busto.rx = -.04; p.testa.rx = .02; p.pal = .12; return p; },
+  /** Zampa sul petto: "parola mia". */
+  giuro(t, m) { const p = nuova(t, m); br(p, 'D', { qui: [.045, .690 + .003 * onda(t, 2), .245], gomito: [1, -.6, 0], dita: [-.85, .35, .05], palmo: [-.1, .05, -1], forma: MANI.tesa }); p.testa.rx = -.04; p.sorriso = .7; return p; },
+  /** Il finale: pausa, sguardo in camera, "Capisci?" e occhiolino. Dura 2 secondi con q.da. */
+  capisci(t, m) { const p = nuova(t, m), k = sfuma(.95, 1.10, t) * (1 - sfuma(1.42, 1.58, t)), v = sfuma(.2, .5, t); br(p, 'S', { qui: [.268, .565, .055], gomito: [1, .1, -.55], dita: [-.55, -.60, .55], palmo: [-.75, .1, -.3], forma: MANI.rilassata }); br(p, 'D', { qui: [.150, .72 + .012 * k, .34], gomito: [.8, -1, -.1], dita: [-.10, .28, 1], palmo: [-.3, -1, .2], forma: MANI.punta }); p.busto.rx = .05 * v; p.testa.rx = .03 * v - .05 * k; p.testa.rz = .07 * v + .05 * k; p.occhi = 1; facciaAlex(p, 'capisci', v); p.oD = k; if (k > .5) p.fel = 1; p.gu = .3 * k; p.sorriso += .25 * k; return p; },
+  /** Camminata da padrone di casa: un passo per battito (0,5 s), le spalle dondolano. Avanza di m.falcata metri al secondo. */
+  cammina(t, m, q = {}) {
+    const p = nuova(t, m), Sx = .30, piede = f => { const u = ((f % 1) + 1) % 1; if (u < .54) { const k = u / .54; return { qui: [.100, .084 + (k > .8 ? (k - .8) * .10 : 0), Sx / 2 - Sx * k], rx: k < .16 ? -.40 * (1 - k / .16) : k > .72 ? (k - .72) * 1.9 : 0, ry: .20 }; } const k = (u - .54) / .46, e = k * k * (3 - 2 * k); return { qui: [.100 + .015 * sin(PI * k), .100 + .078 * sin(PI * k), -Sx / 2 + Sx * e], rx: .52 * (1 - k) - .42 * k * k, ry: .20 }; }, a = t / (q.giro || 1) + (q.fase || 0), c = cos(a * 2 * PI), z = sin(a * 2 * PI), d = cos(a * 4 * PI);
+    p.pS = piede(a); p.pD = piede(a + .5); p.bacino.y = -.028 - .030 * d; p.bacino.x = -.022 * z; p.bacino.ry = .13 * c; p.bacino.rz = .06 * z; p.busto.ry = -.24 * c; p.busto.rz = -.085 * z; p.busto.rx = -.02; p.testa.ry = .11 * c; p.testa.rz = .035 * z; p.testa.rx = .015 * d; for (const [l, s] of [['S', -1], ['D', 1]]) { const w = s * c; br(p, l, { qui: [.285, .50 + .035 * max(0, w), .03 + .150 * w], gomito: [.5, -.2, -1], dita: [.03, -1, .22 + .4 * w], palmo: [-1, 0, .1], forma: MANI.rilassata }); } p.codaLato = 10 * z - 14; p.codaSu = 4 * d; p.vento = .3; p.or = .05 * d; return p; },
+};
+/** Unisce una faccia e una bocca che parla (0..1.1, larga -1..1) a un gesto. Sugli accenti la testa si muove. */
+export function diceAlex(p, bocca, larga = 0) { p.bocca = max(bocca, 0); p.larga = clamp((p.larga || 0) + larga, -1, 1); p.testa.rx -= .035 * bocca; p.ciglia = (p.ciglia || 0) + .12 * bocca; p.or = (p.or || 0) + .04 * bocca; return p; }
