@@ -2,7 +2,7 @@
   0 twist da spiaggia, a 3,5 il disco graffia: restano le onde | 6,25 clac, tema pizzicato e furbo | 10,5 quattro colpi di ferro | 12 niente | 14,84 organo: "a-men" |
   16 tic tac e un plop per salto | 18,5 solo mare, che poi ride | 22,5 in punta di piedi | 25,1 silenzio, l'acqua scappa | 27 fischio western, cicale | 30,5 passi con gli speroni |
   31,7 clic: vento e un suono che trema | 34,5-36,5 silenzio vero | 37 tuono, pioggia, il tema triste alla fisarmonica | 38,5 colpo d'orchestra | 39,5 tic tac sempre piu' fitto, rullo, tre colpi | 44 niente |
-  45 twist a tutta forza | 47,5 il nastro rallenta, resta il cuore | 49 graffio | 50,5 carillon col tema del twist | 53 il morso | 54,5 il carillon si scarica | 55,6 trombone | 57 il ferro di prima | 58 nastro che corre: grilli, gallo, e di nuovo il primo accordo.
+  45 twist a tutta forza | 47,5 il nastro rallenta, resta il cuore | 49 graffio | 50,5 carillon col tema del twist | 53 il morso | 54,5 il carillon si scarica | 55,5 trombone, e la pesca va giu' | 57 il ferro di prima | 58 nastro che corre: grilli, gallo, e di nuovo il primo accordo.
 Regola fissa: VOCE > MUSICA > EFFETTI. La musica scende di altri 8 dB quando qualcuno parla."""
 import json, os
 import numpy as np
@@ -155,7 +155,7 @@ def pioggia(d, seme=0):
 
 
 def piccione(d=.5): t = S.tempo(d); u = t / d; f = 385 + 60 * np.sin(np.pi * u) - 40 * u; w = P2 * np.cumsum(f) / SR; return (np.sin(w) + .16 * np.sin(2 * w)) * (.55 + .45 * np.sin(P2 * 27 * t)) * np.sin(np.pi * np.clip(u, 0, 1)) ** .6 * (1 - .75 * np.exp(-((u - .34) / .05) ** 2))
-def cuore(): t = S.tempo(.55); g = lambda a, k: np.where(t >= a, np.sin(P2 * (56 * (t - a) + .32 * (1 - np.exp(-np.maximum(t - a, 0) * 40)))) * np.exp(-np.maximum(t - a, 0) * 17), 0) * k; y = g(0, 1.) + g(.17, .72); return np.tanh(2.2 * y) * S.busta(len(t), .003, .1)
+def cuore(): t = S.tempo(.55); g = lambda a, k: np.where(t >= a, sum(c * np.sin(P2 * m * (62 * (t - a) + .32 * (1 - np.exp(-np.maximum(t - a, 0) * 40)))) * np.exp(-np.maximum(t - a, 0) * q) for m, c, q in ((1, 1, 16), (2, .9, 19), (3, .9, 22), (5, .55, 28), (7, .28, 36))), 0) * k; y = g(0, 1.) + g(.17, .72); return np.tanh(1.5 * y) * S.busta(len(t), .003, .1)      # le note alte servono a sentirlo anche dal telefono
 
 
 def morso():
@@ -166,6 +166,9 @@ def morso():
 
 
 def mastica(seme=0): t = S.tempo(.2); x = S.rumore(.2, 83 + seme); return (S.filtra(x, 260, 1300, 1) * np.exp(-((t - .045) / .026) ** 2) * 1.3 + S.filtra(x, 900, 3200, 1) * np.exp(-((t - .10) / .02) ** 2) * .55) * S.busta(len(t), .004, .05)
+
+
+def gulp(): t = S.tempo(.2); u = t / .2; return np.sin(P2 * np.cumsum(330 - 190 * u ** .6 + 60 * np.exp(-((u - .75) / .12) ** 2)) / SR) * np.sin(np.pi * u) ** .8 * (1 + .5 * np.sin(P2 * 46 * t))
 
 
 def gabbiano(d=.55):
@@ -221,7 +224,7 @@ def piste(f):
     dico = lambda n, w: next(p["da"] for p in W[n]["parole"] if p["p"].lower().strip(".,!?").startswith(w)); due, TAC = dico("05", "two"), [i * E8 for i in range(4)]
     # 0 - 3,5  il twist; sull'"EAT?" la mano sul disco
     G1, H1 = N(), N(); twist(G1, H1, 0, 8, "AAAADDEE", F6 + ("A5", None, "F#5", "D5", "E5", "G#5", "A5", None)); G1.metti(S.onda_piatto(1.6), 0, .34)
-    disco = (G1.b + G1.sala(.9, 31, 4200) * .20) + (H1.b + H1.sala(.6, 32, 5000) * .10); fermo = dentro(D, [(0, 3.5)], .002, .002)[:, None]; festa.b += disco * fermo; festa.metti(graffio(disco, 3.5, .34, 1.15), 3.5); fx.metti(gabbiano(.6), 4.02, .16, -.55)
+    disco = (G1.b + G1.sala(.9, 31, 4200) * .20) + (H1.b + H1.sala(.6, 32, 5000) * .10); fermo = dentro(D, [(0, 3.5)], .002, .002)[:, None]; festa.b += disco * fermo; festa.metti(graffio(disco, 3.5, .34, 1.75), 3.5); fx.metti(gabbiano(.6), 4.02, .30, -.55)
     # 6 - 10  frustata, ombrellone, il tema pizzicato
     fx.metti(S.soffio(.42, 500, 4500, 41), 5.90, .75); fx.metti(clac(), 6.25, 1.05, -.1); piz.metti(S.basso(hz("E2"), .3, .2), 6.27, .35)
     for t, n in ((6.5, "A3"), (7.0, "F3"), (7.25, "E3"), (7.5, "C3"), (8.0, "E3"), (8.25, "F3"), (8.5, "F#3"), (9.0, "G3"), (9.25, "F#3"), (9.5, "F3"), (9.75, "E3")): piz.metti(pizz(n, .55), t, .92, -.12); piz.metti(S.basso(hz(n) / 2, .16, .3), t, .30)
@@ -234,11 +237,11 @@ def piste(f):
     fx.metti(S.soffio(.22, 700, 2600, 47), 13.66, .45); na = dico("06", "nonna"); fx.metti(S.soffio(.5, 260, 2400, 48), 14.38, .5)
     pad.metti(organo("D2 D3 A3 D4 F#4 A4".split(), 15.5 - na + .02, .05, .05), na, 1.0); pad.metti(organo("A2 E3 A3 C#4 E4 A4".split(), .62, .03, .16), 15.5, 1.05); hit.metti(S.campanella(hz("A4"), 1.8, 1.6), 15.5, .16, .3); fx.metti(clac() * .6, na - .04, .7, .1)
     # 16 - 18,5  l'orologio solare
-    for i in range(10): fx.metti(tictac(i % 2 == 0), 16 + i * E8, .52 if i % 2 == 0 else .32, .45)
+    for i in range(10): fx.metti(tictac(i % 2 == 0), 16 + i * E8, 1.0 if i % 2 == 0 else .62, .45)
     for i, n in enumerate(("D5", "E5", "F#5", "A5")): t = 16.5 + i * B; hit.metti(scossa_ombra(), t, .55, -.2); fx.metti(plop(n), t + .30, 1.0, (-.4, -.3, -.15, 0)[i]); fx.metti(S.soffio(.2, 500, 1800, 51 + i), t + .07, .30)
     piz.metti(pizz("A2", .6), 16.0, .70); piz.metti(pizz("E2", .7), 17.0, .75); piz.metti(pizz("A2", .6), 18.0, .70)
     # 18,5 - 22,5  solo mare; l'acqua si avvicina, poi ride
-    fx.metti(onda_vicina(1.5), dico("08", "right") - .35, .95); rid = dico("08", "laughing"); fx.metti(plop("A3") + 0, rid - .69, 1.1, 0); fx.metti(risata(.98), rid, 1.7)
+    fx.metti(onda_vicina(1.5), dico("08", "right") - .35, 1.9); rid = dico("08", "laughing"); fx.metti(plop("A3") + 0, rid - .69, 1.1, 0); fx.metti(risata(.98), rid, 4.4)
     # 22,5 - 25  in punta di piedi, un gradino alla volta
     for i, n in enumerate(("E3", "F#3", "G#3", "A3", "B3")): piz.metti(pizz(n, .4), 22.5 + i * B, .85, -.15); piz.metti(pizz(n[:-1] + str(int(n[-1]) + 1), .3), 22.75 + i * B, .40, .25)
     fx.metti(S.soffio(.20, 1200, 3800, 55), W["10"]["parole"][0]["da"] - .12, .5, -.4); fx.metti(risucchio(.52), W["10"]["parole"][0]["da"] - .01, 1.5); fx.metti(S.soffio(.34, 500, 3000, 56), dico("10", "are") - .16, .5)
@@ -248,17 +251,17 @@ def piste(f):
     piz.metti(twang("C3", .9), 30.75, .6, -.3); piz.metti(twang("B2", .9), 31.0, .6, -.3)
     for i, t in enumerate((30.5, 31.0, 31.4)): fx.metti(passo(i), t, (.8, 1.0, 1.15)[i], (.3, .15, 0)[i])
     # 31,7 - 36,5  la notte finta: clic, vento, il suono che trema. Poi silenzio vero
-    c0 = W["12"]["da"] - .12; fx.metti(scatto(3), c0, 2.2, -.2); amb.metti(vento(3.0) * np.minimum(1, S.tempo(3.0) / .4)[:, None] * np.minimum(1, (3.0 - S.tempo(3.0)) / .5)[:, None], c0, 2.0); pad.metti(theremin("E5", "D#5", 1.7), 32.0, .34, .2); pad.metti(theremin("A4", "G#4", 1.1), 33.35, .30, -.2); hit.metti(S.colpo(1.4), 33.0, .5)
+    c0 = W["12"]["da"] - .12; fx.metti(scatto(3), c0, 3.0, -.2); amb.metti(vento(3.0) * np.minimum(1, S.tempo(3.0) / .4)[:, None] * np.minimum(1, (3.0 - S.tempo(3.0)) / .5)[:, None], c0, 2.0); pad.metti(theremin("E5", "D#5", 1.7), 32.0, .34, .2); pad.metti(theremin("A4", "G#4", 1.1), 33.35, .30, -.2); hit.metti(S.colpo(1.4), 33.0, .5)
     # 36,94 - 38,56  Milano: tuono, pioggia, il tema in minore
-    mi = dico("14", "milan") - .06; q = 38.56 - mi; hit.metti(tuono(2.2), mi, 1.0); amb.metti(pioggia(q + .02) * S.busta(int((q + .02) * SR), .02, .03)[:, None], mi, .95)
+    mi = dico("14", "milan") - .06; q = 38.56 - mi; hit.metti(tuono(2.2), mi, 1.4); amb.metti(pioggia(q + .02) * S.busta(int((q + .02) * SR), .02, .03)[:, None], mi, .95)
     for t, n, d in ((37.25, "A4", .5), (37.75, "F4", .25), (38.0, "E4", .25), (38.25, "C4", .30)): pad.metti(fisa([n], d * .96), t, .62, .1)
     for t, a, d in ((37.25, "A2 E3 A3 C4", .72), (38.0, "D3 F3 A3", .54)): pad.metti(fisa(a.split(), d), t, .55, -.1)
     fx.metti(piccione(.46), 37.98, .60, .15)
     # 38,56  la faccia di Fiamma; 39,22 torna il sole
-    hit.metti(orchestra(.75), mi + 1.62, 1.15); fx.metti(scatto(4), 39.22, 1.6, -.2)
+    hit.metti(orchestra(.75), mi + 1.62, 1.65); fx.metti(scatto(4), 39.22, 1.6, -.2)
     # 39,5 - 44  il tempo stringe
-    for i in range(int((41.5 - 39.5) / E8)): fx.metti(tictac(i % 2 == 0), 39.5 + i * E8, .40 + .02 * i, .3)
-    for i in range(int((44 - 41.5) / (E8 / 2))): fx.metti(tictac(i % 2 == 0), 41.5 + i * E8 / 2, .42 + .012 * i, (.3, -.3)[i % 2])
+    for i in range(int((41.5 - 39.5) / E8)): fx.metti(tictac(i % 2 == 0), 39.5 + i * E8, 1.05 + .04 * i, .3)
+    for i in range(int((44 - 41.5) / (E8 / 2))): fx.metti(tictac(i % 2 == 0), 41.5 + i * E8 / 2, 1.0 + .03 * i, (.3, -.3)[i % 2])
     bat.metti(rullo(3.45, .04, .62), 40.5, .60); tre = [dico("15", w) for w in ("three", "two", "one")]
     for i, (t, n) in enumerate(zip((41.5, 42.5, 43.5), ("A2", "B2", "D3"))): hit.metti(timpano(n), t, (.85, .95, 1.1)[i]); hit.metti(ottoni([n, n[:-1] + str(int(n[-1]) + 1)], .28), t, (.24, .32, .42)[i]); fx.metti(S.soffio(.2, 600, 3000, 57 + i), t - .13, .4)
     # 44,5 - 49  libera: rullata, twist con la banda; al rallentatore il nastro si allunga e resta il cuore
@@ -273,7 +276,7 @@ def piste(f):
     for t, n in ((50.5, "A5"), (51.5, "F#5"), (52.0, "E5"), (52.5, "C#5"), (53.5, "E5"), (53.75, "F#5"), (54.0, "A5"), (54.5, "F#5"), (54.75, "E5"), (55.0, "C#5")): C1.metti(carillon(n), t, .60, .1)
     for t, n in zip(np.arange(50.5, 55.3, .25), "A4 E5 C#5 E5 A4 E5 C#5 E5 A4 D5 - - F#4 D5 A4 D5 E4 D5 B4 E5".split()):
         if n != "-": C1.metti(carillon(n, 1.2), t, .24, -.25)
-    pad.b += scarica(C1.b + C1.sala(1.3, 35, 6000) * .25, 54.5, .95); fx.metti(morso(), 53.03, 1.5); [fx.metti(mastica(i), 53.55 + i * B, .75 - .1 * i, .05) for i in range(2)]
+    pad.b += scarica(C1.b + C1.sala(1.3, 35, 6000) * .25, 54.5, .95); fx.metti(morso(), 53.03, 2.5); [fx.metti(mastica(i), 53.40 + i / 3, 1.25 - .15 * i, -.1) for i in range(3)]; fx.metti(gulp(), 55.82, .42, -.1)
     # 55,6  il trombone; 57 lo stesso ferro della scena 2
     hit.metti(trombone([(0, "E4", .24), (.25, "D#4", .24), (.5, "D4", .22), (.75, "C#4", .50)], 1.35), 55.5, .85, -.1); piz.metti(S.basso(hz("A2"), .3, .3), 56.25, .5)
     n20 = dico("20", "two"); [hit.metti(ferro(i), n20 + TAC[i], (.62, .66, .72, 1.05)[i], (-.5, -.17, .17, .5)[i]) for i in range(4)]; fx.metti(S.soffio(.25, 600, 2600, 67), 56.65, .4)
@@ -282,7 +285,7 @@ def piste(f):
     fx.metti(vola * (np.minimum(1, u / .08) * (.85 - .35 * np.sin(np.pi * u / 2)))[:, None], 58.0, 1.0); fx.metti(grilli(.75) * np.sin(np.pi * np.linspace(0, 1, int(.75 * SR)))[:, None], 58.68, 1.0); fx.metti(gallo(), 59.30, .75, .25)
     for i in range(28): fx.metti(tictac(i % 2 == 0), 58.05 + 1.85 * (i / 28) ** .9, .20, (.4, -.4)[i % 2])
     # il mare: sempre sotto; davanti quando la musica tace, zitto nel silenzio di Carla e a Milano
-    vol = np.interp(np.arange(int(D * SR)) / SR, *zip(*[(0, .35), (3.45, .35), (3.7, 1.), (5.9, 1.), (6.3, .5), (11.8, .5), (12.2, 1.), (14.5, .9), (14.9, .3), (15.9, .3), (16.2, .45), (18.4, .45), (18.6, 1.25), (22.4, 1.25), (22.6, .5), (25.0, .5), (25.1, .25), (26.5, .25), (27.0, .4), (31.5, .4), (31.8, .18), (34.3, .10), (34.6, 0.), (39.1, 0.), (39.4, .5), (43.9, .4), (44.1, .15), (44.5, .15), (45.0, .35), (47.4, .35), (47.8, .7), (48.9, .7), (49.1, .9), (50.4, .9), (50.8, .45), (54.4, .45), (54.8, .8), (57.9, .7), (58.2, .3), (59.8, .3), (60, .35)])); mare.b += S.onde(D) * vol[:, None]
+    vol = np.interp(np.arange(int(D * SR)) / SR, *zip(*[(0, .35), (3.45, .35), (3.7, 1.), (5.9, 1.), (6.3, .5), (11.8, .5), (12.2, 1.), (14.5, .9), (14.9, .3), (15.9, .3), (16.2, .45), (18.4, .45), (18.6, 1.25), (22.4, 1.25), (22.6, .5), (25.0, .5), (25.1, .25), (26.5, .25), (27.0, .4), (31.5, .4), (31.8, .18), (34.3, .10), (34.6, 0.), (39.1, 0.), (39.4, .34), (43.9, .3), (44.1, .15), (44.5, .15), (45.0, .35), (47.4, .35), (47.8, .7), (48.9, .7), (49.1, .9), (50.4, .9), (50.8, .45), (54.4, .45), (54.8, .8), (57.9, .7), (58.2, .3), (59.8, .3), (60, .35)])); mare.b += S.onde(D) * vol[:, None]
     return dict(festa=festa, bfesta=bfesta, piz=piz, pad=pad, hit=hit, bat=bat, amb=amb, fx=fx, mare=mare)
 
 

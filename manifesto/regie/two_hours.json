@@ -125,7 +125,7 @@
     [23.4, "Sorriso furbo e un sopracciglio su: forse..."],
     [24.7, "Allunga un piede verso l'acqua."],
     [25.25, "Il dito della Nonna si alza. Il mare scappa."],
-    [26.1, "Dorme ancora: si muovono solo il dito e la bocca."]
+    [26.1, "Dorme ancora, ma il dito fa no."]
    ],
    "testi": [],
    "mostra": 2,
@@ -243,7 +243,7 @@
     [50.45, "La Nonna inclina la testa e ride con gli occhi."],
     [51.6, "Fiamma si scioglie: testa di lato, sopracciglia su."],
     [53.0, "Il morso."],
-    [53.85, "Mastica beata, a occhi chiusi."]
+    [53.85, "Mastica beata, con la guancia piena."]
    ],
    "testi": [],
    "mostra": 0,
@@ -264,7 +264,7 @@
    "gesti": [
     [54.66, "Smette di masticare, gli occhi sulla pesca."],
     [55.35, "Guarda noi: ha capito."],
-    [56.4, "Cerca la Nonna con gli occhi. Non c'è più."],
+    [56.4, "Manda giù. Cerca la Nonna: non c'è più."],
     [57.1, "La Nonna è davanti, con due dita."],
     [57.88, "Di nuovo dietro ai pali."]
    ],

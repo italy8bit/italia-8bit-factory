@@ -1,8 +1,10 @@
 """Montatore di Manifesto: legge la regia (regie/<nome>.json: scene, camera, luce, testi, tempi) e fa il video.
-Uso: python3 -m manifesto.film caffe_sospeso [--bozza] [--scene 1,4] [--muto] [--esci file.mp4]
+Uso: python3 -m manifesto.film caffe_sospeso [--bozza] [--prova] [--scene 1,4] [--muto] [--esci file.mp4]
+  --bozza = disegno piccolo e veloce, 10 fotogrammi al secondo; --prova = la prova animata da far vedere (720x1280, file leggero); senza niente = il render completo.
 I fotogrammi 3D restano in una cartella temporanea: cambiare testi, musica o colori (colori.py) non li ridisegna."""
 from __future__ import annotations
 import argparse, hashlib, json, os, re, subprocess, tempfile, time
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
 from . import colori, sottotitoli
@@ -132,13 +134,16 @@ def contatto(fr, path, ogni, col=10):
     s = fr[::ogni]; s += [np.zeros_like(s[0])] * (-len(s) % col); Image.fromarray(np.vstack([np.hstack(s[i:i + col]) for i in range(0, len(s), col)])).save(path, optimize=True); return path
 
 
+def _colonna(film):
+    from .suono import colonna
+    return colonna(carica(film), os.path.join(CACHE, film + ".wav"))
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("film"); ap.add_argument("--bozza", action="store_true"); ap.add_argument("--scene"); ap.add_argument("--muto", action="store_true"); ap.add_argument("--esci"); ap.add_argument("--processi", type=int, default=4); ap.add_argument("--crf", type=int, default=21); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("film"); ap.add_argument("--bozza", action="store_true"); ap.add_argument("--scene"); ap.add_argument("--muto", action="store_true"); ap.add_argument("--esci"); ap.add_argument("--processi", type=int, default=4); ap.add_argument("--crf", type=int, default=21); ap.add_argument("--prova", action="store_true", help="prova animata: solo un file leggero 720x1280, da guardare prima del render completo"); a = ap.parse_args()
     f = carica(a.film); quali = [int(x) for x in a.scene.split(",")] if a.scene else None; passo = 3 if a.bozza else 1; w, h = (W // 2, H // 2) if a.bozza else (W, H)
-    fr = monta(f, fotogrammi(f, quali, passo, w, h, a.processi), passo); fuori = a.esci or os.path.join(QUI, "clip", a.film + ("_bozza" if a.bozza else "") + ".mp4"); wav = None
-    if not a.muto and not quali:
-        from .suono import colonna
-        wav = colonna(f, os.path.join(CACHE, a.film + ".wav"))
-    print(esporta(fr, fuori, f["fps"] // passo, wav, a.crf), len(fr), "fotogrammi")
-    if passo == 1 and not quali: print(esporta(fr, fuori[:-4] + "_ipad.mp4", f["fps"], wav, 26, 720, "fast"), "copia leggera")
+    lavori = ProcessPoolExecutor(1); audio = None if a.muto or quali else lavori.submit(_colonna, a.film)      # la musica si suona mentre si monta
+    fr = monta(f, fotogrammi(f, quali, passo, w, h, a.processi), passo); fuori = a.esci or os.path.join(QUI, "clip", a.film + ("_bozza" if a.bozza else "_prova" if a.prova else "") + ".mp4"); wav = audio.result() if audio else None
+    print(esporta(fr, fuori, f["fps"] // passo, wav, *((28, 720, "medium") if a.prova else (a.crf,))), len(fr), "fotogrammi")
+    if passo == 1 and not quali and not a.prova: print(esporta(fr, fuori[:-4] + "_ipad.mp4", f["fps"], wav, 26, 720, "fast"), "copia leggera")
     print(contatto(fr, fuori[:-4] + "_contatto.png", max(1, f["fps"] // passo // 2)))
