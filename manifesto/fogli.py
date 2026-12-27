@@ -1,8 +1,8 @@
-"""I fogli di Manifesto. Uso: python3 -m manifesto.fogli [identita|oggetti|strada|case|persone|gesti|font|luci|colori]  (senza nome: tutti)
-Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori (01-05 sono in prima_versione/png/).
+"""I fogli di Manifesto. Uso: python3 -m manifesto.fogli [identita|oggetti|strada|case|persone|gesti|font|luci|colori|giorno]  (senza nome: tutti)
+Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori, 14 il giorno (01-05 sono in prima_versione/png/).
 I movimenti di camera stanno nelle schede di regia (schede.py) e nel filmato "In piazza"."""
 from __future__ import annotations
-import os, re, sys
+import json, os, re, sys
 import numpy as np
 from PIL import Image
 from . import colori, NOME, VERSIONE
@@ -170,6 +170,30 @@ def tavolozza():
     salva(I, f"{OUT}/13_colori.png", 2); return ora
 
 
+FIAMMA = dict(ciglia=1.6, occhi=1.3, sorriso=-.6)
+GIORNO = [("larga", dict(ora="mattina", atto="gala"), "THE *SEA!*"), ("larga", dict(ora="mezzogiorno", atto="esaspera"), "HOUR *TWO.*"), ("larga", dict(ora="pomeriggio", atto="ciao1"), "*TWO HOURS.*"),
+          ("primo", dict(ora="mattina", atto="ciao2", viso=dict(bocca=.9)), "FINALLY!"), ("primo", dict(ora="mezzogiorno", atto="scandalo", x=-.33, ry=.35, ombra=1, nonna=[.36, 1.25, -.5], attoN="sussurra", visoN=dict(bocca=.35), pos=[0, 1.5, 4.0]), "SHE LIVES IN *MILAN*"),
+          ("corsa", dict(ora="mezzogiorno"), "I'M *FREE!*", 104), ("primo", dict(ora="pomeriggio", atto="mostra", cabine=1, pesca=1, gira=-.55, x=.06, pos=[-.05, 1.5, 3.75], guarda=[-.05, 1.36, 1.3], viso=dict(bocca=0, **FIAMMA)), "OH *NO.*", 92)]
+
+
+def giorno():
+    """Prova del giorno (27/12): stessi colori, il cielo chiaro. Tre ore della stessa spiaggia e quattro inquadrature di "The Two-Hour Rule"."""
+    C = colori.ORA.scala; cielo = json.loads(re.sub(r"([\[ ])([VBRA])(?=,)", lambda m: m[1] + str(dict(V=1, B=2, R=3, A=4)[m[2]]), "{" + ",".join(f'"{n}":{c}' for n, c in re.findall(r"(\w+): \{ cielo: (\[\[.*?\]\])", re.sub(r"(?<=[\[ -])\.(?=\d)", "0.", open(os.path.join(QUI, "scene", "giorno.js"), encoding="utf8").read()))) + "}"))
+    I = np.zeros((60 + 2 * 672 + 8, 1520, 3), np.uint8); I[:] = C[0][1]; scrivi(I, "MANIFESTO *DI GIORNO*", 16, 14, 28, 2, 3, glow=9); nota(I, 'PROVA PER "THE TWO-HOUR RULE". NESSUN COLORE NUOVO', 1504, 26, 2, a="d", h=11)
+    for i, ((n, o, t, *yt), (F, _x)) in enumerate(zip(GIORNO, disegna([dict(file="giorno", nome=n, tempi=[.6], opz=o) for n, o, *_t in GIORNO], processi=2))):
+        im = F[0][..., :3].copy(); scrivi_testi(im, [dict(testo=t, da=0, a=9, y=(yt or [466])[0], h=36, entra="fisso", tavolozza="manifesto_giorno")], 3); k = i + (i > 2); x, y = 16 + k % 4 * 376, 60 + k // 4 * 672; posa(I, im, x, y)
+        nota(I, ("MATTINA", "MEZZOGIORNO", "POMERIGGIO", "PRIMO PIANO", "ALL'OMBRA", "IN CORSA", "LA PESCA")[i], x + 180, y + 646, 3 if i < 3 else 2, 3, "c", 13)
+    x, y = 16 + 3 * 376, 60; nota(I, "I CIELI", x, y, 3, h=14)
+    for j, (n, S) in enumerate(cielo.items()):      # gli stessi toni del video: dall'orizzonte (in basso) in su
+        S = [s for s in S if s[0] >= 0]; X = x + j * 122; nota(I, n.upper(), X, y + 24, h=10)
+        for q, s in enumerate(S[::-1]): a, b = round(q * 150 / len(S)), round((q + 1) * 150 / len(S)); I[y + 40 + a:y + 40 + b, X:X + 112] = C[int(s[1])][int(s[2])]
+    for q, r in enumerate(["COSA CAMBIA", "CIELO: *BLUE*, *IVORY* E *TOMATO* CHIARI", "SABBIA: *IVORY*, OMBRE GRIGIO FREDDO", "SOLE: BIANCO, POI *TOMATO* LA SERA", "SCRITTE: OMBRA *NAVY*, NON ALONE", "", "COSA RESTA UGUALE", "COLORI, BORDI, VETRO, PUNTINI", "PERSONE E OGGETTI", "I FILM DI NOTTE GIÀ FATTI"]):
+        if r: nota(I, r, x, y + 216 + q * 24, 3 if q in (0, 6) else 2, 3, h=14 if q in (0, 6) else 10)
+    nota(I, "I SEI COLORI", x, y + 476, 3, h=14)
+    for i, (n, c) in enumerate((("NAVY", colori.NAVY), ("BLUE", colori.BLUE), ("GREEN", colori.GREEN), ("TOMATO", colori.TOMATO), ("IVORY", colori.IVORY), ("SUN", colori.SUN))): X, Y = x + i % 3 * 122, y + 500 + i // 3 * 74; I[Y:Y + 48, X:X + 112] = C[0][5]; I[Y + 1:Y + 47, X + 1:X + 111] = [int(c[k:k + 2], 16) for k in (0, 2, 4)]; nota(I, n, X, Y + 53, h=10)
+    salva(I, f"{OUT}/14_giorno.png", 2)
+
+
 if __name__ == "__main__":
-    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font)
+    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno)
     for n in sys.argv[1:] or F: F[n](); print(n)

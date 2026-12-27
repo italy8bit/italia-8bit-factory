@@ -85,9 +85,9 @@ export function fila(t, m, K) {
 const molleggia = u => u <= 0 ? 0 : u >= 1.6 ? 1 : u < .72 ? 1.09 * Math.pow(Math.sin(u / .72 * Math.PI / 2), 2) : 1 + .09 * Math.cos((u - .72) / .88 * Math.PI) * (1 - (u - .72) / .88) ;
 
 // ------------------------------------------------------------------ l'attrice
-/** La protagonista: caschetto rosso con la fronte libera (cosi' si vedono le sopracciglia), vestito verde, sciarpa bianca. o.cappotto = colore del cappotto. */
+/** La protagonista: caschetto rosso con la fronte libera (cosi' si vedono le sopracciglia), vestito verde, sciarpa bianca. o.cappotto = colore del cappotto, o.costume = colore del costume da bagno a righe, all'antica. */
 export function attrice(o = {}) {
-  const m = persona({ nome: o.nome || 'attrice', seme: 7, capelli: ['nessuno', 'rosso'], sopra: o.cappotto || 'verde', gonna: o.cappotto || 'verde', scarpe: 'rosso', orecchini: 'bianco', sciarpa: 'bianco', ...(o.cappotto ? { bottoni: 'bianco' } : {}) });
+  const m = persona({ nome: o.nome || 'attrice', seme: 7, capelli: ['nessuno', 'rosso'], sopra: o.cappotto || 'verde', gonna: o.cappotto || 'verde', scarpe: 'rosso', orecchini: 'bianco', sciarpa: 'bianco', ...(o.cappotto ? { bottoni: 'bianco' } : {}), ...(o.costume ? { sopra: o.costume, sotto: o.costume, righe: 'bianco', maniche: 'corte', corti: true, gonna: null, sciarpa: null, scarpe: 'bianco' } : {}) });
   const cal = (r, giu, inc) => new T.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, giu).rotateX(inc).scale(r, r * 1.12, r * 1.02);
   m.p('capelli', 'rosso', unisci([cal(.197, 1.5, -.62), telo((u, v) => { const a = .66 + u * (6.2832 - 1.32), k = Math.pow(Math.abs(u - .5) * 2, 3), R = .188 + .02 * Math.sin(v * 2.9) + .006 * Math.sin(a * 6) * v; return [R * Math.sin(a), .12 - (.335 - .03 * k) * v, R * Math.cos(a)]; }, 34, 7), ell(.118, .05, .075, 18).rotateZ(-.36).rotateY(-.2).translate(.052, .152, .108), ell(.07, .042, .06, 16).rotateZ(.62).translate(-.088, .145, .105)]), { su: 'testa', y: Y0, lucido: .5, alfa: .95 });
   return recita(m, { rossetto: 'rosso' });

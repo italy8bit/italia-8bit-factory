@@ -74,7 +74,9 @@ def _neon():
     return dict(scala=K[:6], bordo=K[6], alone=K[7], alone2=K[8], tinte=K[10], velo="0A1130", testo=T)
 
 
-TAVOLOZZE = {"manifesto": Tavolozza("manifesto", **MANIFESTO), "neon": Tavolozza("neon", **_neon())}
+# di giorno le lettere sono le stesse, ma l'alone e' un'ombra Navy: quello luminoso, sul chiaro, sembra sporco
+_GIORNO = dict(MANIFESTO, testo={k: dict(v, alone=f"{NAVY} 213859") for k, v in MANIFESTO["testo"].items()})
+TAVOLOZZE = {"manifesto": Tavolozza("manifesto", **MANIFESTO), "manifesto_giorno": Tavolozza("manifesto_giorno", **_GIORNO), "neon": Tavolozza("neon", **_neon())}
 ORA = TAVOLOZZE[os.environ.get("MANIFESTO_COLORI", "manifesto")]
 
 

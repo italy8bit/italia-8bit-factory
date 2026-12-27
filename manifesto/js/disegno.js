@@ -111,11 +111,13 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),z=textureSize(uI0,0);vec4 a=vec4(1),b
 
 const FRAG_C = COMUNE + `
 out vec4 o; uniform sampler2D uL0,uL1,uL2,uLS,uLR,uN0,uN1,uN2,uNR,uA,uB,uFa; uniform usampler2D uI0,uI1,uI2,uIR;
-uniform float uGlow,uGlowR,uRifl,uAcqua,uTempo,uNebDa,uNebA,uPasso; uniform vec2 uRes; uniform vec3 uRo,uF,uR,uU,uOriz; uniform float uTan;
+uniform float uGlow,uGlowR,uRifl,uAcqua,uTempo,uNebDa,uNebA,uPasso; uniform vec2 uRes; uniform vec3 uRo,uF,uR,uU,uOriz; uniform float uTan; uniform int uGiorno; uniform vec2 uCS[6];   // uGiorno = quante fasce ha il cielo di giorno (0 = notte); uCS = altezza, tono
 ${arr('PAL', RAMPE.flat())} ${arr('BOR', BORDO)} ${arr('GL', GLOW)} ${arr('GF', GLOW2)} ${arr('TIN', TINTE)} ${arr('TMU', TINTE_MURO)}
 const vec3 TINTA[6]=vec3[6](vec3(1),vec3(.16,.95,.52),vec3(.80,.87,1.),vec3(1.,.20,.27),vec3(.20,.72,1.),vec3(.25,.35,.9));
 const vec3 W=vec3(.35,.5,.3);
 vec3 tono(vec3 c){return 255.*pow(1.-exp(-max(c,0.)*1.5),vec3(.8));}
+// cielo di giorno: fasce di toni della tavolozza, dall'orizzonte in su; b < 0 = sfumato (serve dietro ai vetri), altrimenti a puntini
+vec3 cieloG(float y,float b){int i=0;while(i<uGiorno-2&&y>uCS[i+1].x)i++;float u=clamp((y-uCS[i].x)/(uCS[i+1].x-uCS[i].x),0.,1.);vec3 a=PAL[int(uCS[i].y+.5)],c=PAL[int(uCS[i+1].y+.5)];return b<0.?mix(a,c,u):(u>b?c:a);}
 vec3 b0,b1;float e0,e1;void prova(vec3 c,vec3 p){float e=dot((c-p)*(c-p),W);if(e<e0){e1=e0;b1=b0;e0=e;b0=p;}else if(e<e1){e1=e;b1=p;}}
 void inizio(){e0=e1=1e12;b0=b1=vec3(0);}
 void rampa(vec3 c,int f,int da,int a){for(int i=da;i<=a;i++)prova(c,PAL[f*7+i]);}
@@ -136,7 +138,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),R=ivec2(uRes);vec2 qv=(gl_FragCoord.x
   uvec4 i0=texelFetch(uI0,p,0),i1=texelFetch(uI1,p,0),i2=texelFetch(uI2,p,0);vec4 S=texelFetch(uLS,p,0),fa=texelFetch(uFa,p,0);
   float z0=i0.x>0u?texelFetch(uN0,p,0).w:1e6;bool cielo=i0.x==0u&&S.w<=0.;
   // fondo: blu notte + chiarore all'orizzonte + pavimento illuminato
-  vec3 base=PAL[1]+uOriz*exp(-abs(rd.y)*9.)*(S.w>0.?exp(-60./max(S.w,1.)):1.),lucp=S.rgb;vec3 fondo=base;bool tinto=false;
+  vec3 base=PAL[1]+uOriz*exp(-abs(rd.y)*9.)*(S.w>0.?exp(-60./max(S.w,1.)):1.),lucp=S.rgb;if(uGiorno>0)base=cieloG(rd.y,-1.);vec3 fondo=base;bool tinto=false;
   if(uPasso>3.5&&S.w>0.){float n=neb(S.w);fondo=mix(base+tono(S.rgb*.30)*vec3(.62,.62,.74),base,n);float rap=lucp.r/max(lucp.g,1e-6);tinto=(rap>1.1||rap<.5)&&max(lucp.r,max(lucp.g,lucp.b))>1e-4;}
   int fr=0;                                                                        // riflesso sul pavimento lucido o sull'acqua
   if(uRifl>0.&&uPasso>3.5&&S.w>0.){ivec2 k=p;if(uAcqua>.5){vec3 w=uRo+rd*S.w;float am=clamp(26./S.w,.6,3.2);k.x+=int(round(am*sin(w.z*4.2+uTempo*2.+1.7*sin(w.x*.8+uTempo))));k.y+=int(round(am*.5*sin(w.z*7.-uTempo*3.)));}
@@ -146,7 +148,8 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),R=ivec2(uRes);vec2 qv=(gl_FragCoord.x
   int fam=0;vec3 c=fondo;
   if(i2.x>0u&&uPasso>1.5){float d=texelFetch(uN2,p,0).w;c=mix(sopra(c,fam,texelFetch(uL2,p,0),i2),base,neb(d));if(uPasso>2.5)c=linea(c,uI2,uN2,p,i0.x,false);}
   if(i1.x>0u&&uPasso>1.5){float d=texelFetch(uN1,p,0).w;c=mix(sopra(c,fam,texelFetch(uL1,p,0),i1),base,neb(d));if(uPasso>2.5)c=linea(c,uI1,uN1,p,i0.x,false);}
-  if(i0.x>0u){float n=neb(z0);c=mix(sopra(c,fam,texelFetch(uL0,p,0),i0),base,n);c+=em*.8*(1.-float(i0.w>>8)/255.)+fa.rgb*90.;inizio();if(fam>=16){rampa(c,5,0,1);for(int i=0;i<4;i++)prova(c,TMU[(fam-16)*4+i]);}else if(fam>=8){rampa(c,0,0,6);rampa(c,fam-8,0,6);}else if(fam==0){rampa(c,0,0,6);if(tinto||fa.w>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);}else{rampa(c,fam,0,6);if(n>.04)rampa(c,0,1,3);}c=scegli(c,p);}
+  if(i0.x>0u){float n=neb(z0);c=mix(sopra(c,fam,texelFetch(uL0,p,0),i0),base,n);c+=em*.8*(1.-float(i0.w>>8)/255.)+fa.rgb*90.;inizio();if(fam>=16){rampa(c,5,0,1);for(int i=0;i<4;i++)prova(c,TMU[(fam-16)*4+i]);}else if(fam>=8){rampa(c,0,0,6);rampa(c,fam-8,0,6);if(uGiorno>0)rampa(c,4,2,6);}else if(fam==0){rampa(c,0,0,6);if(tinto||fa.w>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);}else{rampa(c,fam,0,6);if(n>.04){if(uGiorno>0){rampa(c,4,3,6);rampa(c,2,4,6);}else rampa(c,0,1,3);}}c=scegli(c,p);}
+  else if(uGiorno>0&&S.w<=0.)c=cieloG(rd.y,bay8(p));
   else{c=fondo+fa.rgb*110.;inizio();rampa(c,0,0,6);if(fr>0){rampa(c,fr,0,4);}if(tinto||fa.w>.5||dot(uOriz,uOriz)>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);c=scegli(c,p);}
   // contorni: 1 px tra le parti, 2 px attorno a ogni elemento (1 px se l'elemento e' lontano)
   int bo=-1;float zb=z0;
@@ -154,10 +157,10 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),R=ivec2(uRes);vec2 qv=(gl_FragCoord.x
     for(int i=0;i<4;i++){ivec2 k=p+D[i];if(k.x<0||k.y<0||k.x>=R.x||k.y>=R.y)continue;uvec4 n=texelFetch(uI0,k,0);if(n.x==0u||i0.x==0u||n.y!=i0.y||n.x==i0.x||(n.z&7u)==0u)continue;if(texelFetch(uN0,k,0).w<z0)bo=int(n.z&7u);}
     for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){int r=x*x+y*y;if(r==0||r>5)continue;ivec2 k=p+ivec2(x,y);if(k.x<0||k.y<0||k.x>=R.x||k.y>=R.y)continue;uvec4 n=texelFetch(uI0,k,0);if(n.x==0u||(n.z&7u)==0u||n.y==0u||(i0.x>0u&&n.y==i0.y))continue;
       int bp=int((n.z>>5)&7u);if(bp==0||(bp==1&&r>1))continue;float z=texelFetch(uN0,k,0).w;if(z<zb-.02){zb=z;bo=int(n.z&7u);}}}
-  if(bo>=0){vec3 b=BOR[bo];float n=neb(zb);if(n>.04){b=mix(b,base,n);inizio();rampa(b,0,1,4);rampa(b,bo,0,1);b=scegli(b,p);}c=b;}
+  if(bo>=0){vec3 b=BOR[bo];float n=neb(zb);if(n>.04){b=mix(b,base,n);inizio();if(uGiorno>0)rampa(b,4,1,6);else rampa(b,0,1,4);rampa(b,bo,0,1);b=scegli(b,p);}c=b;}
   else if(uPasso>4.5&&(i0.x==0u||(i0.z&7u)==0u)){vec4 da=texelFetch(uA,p,0)*64.;int O[4]=int[4](2,1,4,3);float b=bay8(p);
-    for(int j=0;j<4;j++){int f=O[j];float d=da[f-1]-1.5;if(d<uGlowR){float i=uGlow*pow(clamp(1.-d/(uGlowR+1.),0.,1.),1.35);if(i>b)c=GF[f];if(i-.38>b*.75)c=GL[f];}}
-    for(int j=0;j<4;j++){int f=O[j];float d=db[f-1]-1.5;float RR=uGlowR*2.;if(d<RR){float i=1.05*min(uGlow/.62,1.)*pow(clamp(1.-d/(RR+1.),0.,1.),1.35);if(i>b)c=GF[f];if(i-.38>b*.75)c=GL[f];}}}
+    for(int j=0;j<4;j++){int f=O[j];float d=da[f-1]-1.5;if(d<uGlowR){float i=uGlow*pow(clamp(1.-d/(uGlowR+1.),0.,1.),1.35);if(i>b)c=uGiorno>0?PAL[f*7+5]:GF[f];if(i-.38>b*.75)c=uGiorno>0?PAL[f*7+6]:GL[f];}}
+    for(int j=0;j<4;j++){int f=O[j];float d=db[f-1]-1.5;float RR=uGlowR*2.;if(d<RR){float i=1.05*min(uGlow/.62,1.)*pow(clamp(1.-d/(RR+1.),0.,1.),1.35);if(i>b)c=uGiorno>0?PAL[f*7+5]:GF[f];if(i-.38>b*.75)c=uGiorno>0?PAL[f*7+6]:GL[f];}}}
   o=vec4(c/255.,cielo&&bo<0?0.:1.);}`;
 const FRAG_F = COMUNE + `
 in vec3 vN; in vec3 vL; in vec3 vW; flat in int vI; out vec4 o; uniform sampler2D uT,uN0; uniform vec3 uRo;
@@ -209,7 +212,7 @@ export class Disegno {
     const gl = this.gl, fr = new T.Frustum(), m = vp.clone(); fr.setFromProjectionMatrix(m); const s = new T.Sphere(); gl.uniformMatrix4fv(p.u.uVP, false, vp.elements); gl.uniform1f(p.u.uSp, sp);
     this.M.forEach((q, i) => { if (!q.vis || !filtro(q)) return; s.center.set(q.x, q.y * sp, q.z); s.radius = q.R; if (!fr.intersectsSphere(s)) return; gl.uniform1i(p.u.uI, i); gl.drawArrays(gl.TRIANGLES, q.da, q.n); this.chiamate++; });
   }
-  /** stato: {camera:{pos,guarda,fov,rullio}, luci:[], amb, glow, glowR, riflesso, acqua, tempo, nebbia:[da,a], orizzonte:[r,g,b], suolo, passo} */
+  /** stato: {camera:{pos,guarda,fov,rullio}, luci:[], amb, glow, glowR, riflesso, acqua, tempo, nebbia:[da,a], orizzonte:[r,g,b], cielo:[[altezza, famiglia, tono], ...] (di giorno, da 2 a 6 fasce), suolo, passo} */
   fotogramma(S) {
     const gl = this.gl, w = this.w, h = this.h; this.chiamate = 0; this._vivi(S.tempo || 0); this._dati(); const C = S.camera, ro = new T.Vector3(...C.pos), ta = new T.Vector3(...C.guarda), f = ta.clone().sub(ro).normalize(), su = Math.abs(f.y) > .999 ? new T.Vector3(0, 0, -1) : new T.Vector3(0, 1, 0);
     let r = f.clone().cross(su).normalize(), u = r.clone().cross(f); if (C.rullio) { const c = Math.cos(C.rullio), s = Math.sin(C.rullio), r2 = r.clone().multiplyScalar(c).addScaledVector(u, s); u = u.clone().multiplyScalar(c).addScaledVector(r, -s); r = r2; }
@@ -246,7 +249,7 @@ export class Disegno {
     { const p = this.pL; gl.useProgram(p.p); cam(p); gl.uniform1f(p.u.uAmb, S.amb ?? .16); gl.uniform1f(p.u.uSuolo, S.suolo === false ? 0 : 1); gl.uniform1i(p.u.uNL, L.length); gl.uniform4fv(p.u.uLP, LP); gl.uniform4fv(p.u.uLC, LC); gl.uniform4fv(p.u.uLD, LD); gl.uniform4fv(p.u.uLE, LE); gl.uniformMatrix4fv(p.u.uSV, false, SV); gl.uniform4fv(p.u.uST, ST);
       this._lega(p, [['uN0', G[0].ts[0]], ['uN1', G[1].ts[0]], ['uN2', G[2].ts[0]], ['uNR', G[3].ts[0]], ['uI0', G[0].ts[1]], ['uI1', G[1].ts[1]], ['uI2', G[2].ts[1]], ['uIR', G[3].ts[1]], ['uOm', this.O.ts[0]], ['uT', this.tT]]); quad(this.L, p); segna('luce'); }
     { const p = this.pD; gl.useProgram(p.p); gl.uniform1i(p.u.uV, 0); this._lega(p, [['uI0', G[0].ts[1]], ['uA', this.DV.ts[0]], ['uB', this.DV.ts[1]]]); quad(this.DH, p); gl.uniform1i(p.u.uV, 1); this._lega(p, [['uI0', G[0].ts[1]], ['uA', this.DH.ts[0]], ['uB', this.DH.ts[1]]]); quad(this.DV, p); segna('distanze'); }
-    { const p = this.pC; gl.useProgram(p.p); cam(p); gl.uniform1f(p.u.uGlow, S.glow ?? .62); gl.uniform1f(p.u.uGlowR, S.glowR ?? 13); gl.uniform1f(p.u.uRifl, S.riflesso || 0); gl.uniform1f(p.u.uNebDa, S.nebbia ? S.nebbia[0] : 0); gl.uniform1f(p.u.uNebA, S.nebbia ? S.nebbia[1] : 0); gl.uniform1f(p.u.uPasso, S.passo || 5); gl.uniform3fv(p.u.uOriz, S.orizzonte || [0, 0, 0]);
+    { const p = this.pC; gl.useProgram(p.p); cam(p); gl.uniform1f(p.u.uGlow, S.glow ?? .62); gl.uniform1f(p.u.uGlowR, S.glowR ?? 13); gl.uniform1f(p.u.uRifl, S.riflesso || 0); gl.uniform1f(p.u.uNebDa, S.nebbia ? S.nebbia[0] : 0); gl.uniform1f(p.u.uNebA, S.nebbia ? S.nebbia[1] : 0); gl.uniform1f(p.u.uPasso, S.passo || 5); gl.uniform3fv(p.u.uOriz, S.orizzonte || [0, 0, 0]); { const c = S.cielo || []; gl.uniform1i(p.u.uGiorno, c.length); if (c.length) gl.uniform2fv(p.u.uCS, new Float32Array(c.flatMap(([y, fam, tono]) => [y, fam * 7 + tono]))); }
       this._lega(p, [['uL0', this.L.ts[0]], ['uL1', this.L.ts[1]], ['uL2', this.L.ts[2]], ['uLS', this.L.ts[3]], ['uLR', this.L.ts[4]], ['uN0', G[0].ts[0]], ['uN1', G[1].ts[0]], ['uN2', G[2].ts[0]], ['uNR', G[3].ts[0]], ['uA', this.DV.ts[0]], ['uB', this.DV.ts[1]], ['uFa', this.FA.ts[0]], ['uI0', G[0].ts[1]], ['uI1', G[1].ts[1]], ['uI2', G[2].ts[1]], ['uIR', G[3].ts[1]]]); quad(this.U, p); segna('composizione'); }
     gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, this.buf); const e = gl.getError(); if (e) throw new Error('errore gl ' + e);
     const out = new Uint8Array(w * h * 4); for (let y = 0; y < h; y++) out.set(this.buf.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4);

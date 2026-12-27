@@ -95,5 +95,5 @@ def disegna(img, voci, t, fps=30):
             if stato_fine: st, g = (3, max(0, G - 3 * int(fine + 1))) if fine < 2.5 else (0, 0)
             L.append((p, hh, chi if k else col, chi, cx, base + dy, st, g, tg))
         if not L: continue
-        y0 = max(0, v["y"] - DIM - h // 2 - 6); h0 = min(H - y0, h * 2 + 2 * DIM + 12); rgb, a = _strato(tuple(L), W, h0, y0, colori.ORA.nome); z = img[y0:y0 + h0]; z[:] = np.round(rgb * a[..., None] + z * (1 - a[..., None])).astype(np.uint8)
+        y0 = max(0, v["y"] - DIM - h // 2 - 6); h0 = min(H - y0, h * 2 + 2 * DIM + 12); rgb, a = _strato(tuple(L), W, h0, y0, v.get("tavolozza", colori.ORA.nome)); z = img[y0:y0 + h0]; z[:] = np.round(rgb * a[..., None] + z * (1 - a[..., None])).astype(np.uint8)
     return img
