@@ -44,11 +44,31 @@ def impagina(b):
     return out
 
 
+def da_sola(b, h=30, righe=2):
+    """La scritta quando nel copione non c'e': pagine di una o due righe, tagliate dove si respira. Le parole tra *asterischi* nel testo restano in Sun; "!" in fondo = piu' grande."""
+    T = [w for w in b.get("testo_segnato", b["testo"]).upper().split()]; grida = b["testo"].rstrip().endswith("!") and len(T) <= 5; h = 40 if grida else h; pag, ora = [], []; largo = 360 - 2 * MARGINE
+    entra = lambda ps: sum(larghezza(p.replace("*", ""), h) for p in ps) + _spazio(h) * (len(ps) - 1) <= largo
+    def chiudi():
+        if ora: pag.append([" ".join(r) for r in ora]); ora.clear()
+    for i, w in enumerate(T):
+        if not ora: ora.append([w])
+        elif entra(ora[-1] + [w]): ora[-1].append(w)
+        elif len(ora) < righe: ora.append([w])
+        else: chiudi(); ora.append([w])
+        n = sum(len(r) for r in ora)
+        if w.strip("*").endswith((".", "!", "?", ":", ";")) or (w.strip("*").endswith(",") and n >= 3 and len(T) - i > 3): chiudi()
+    chiudi()
+    for p in pag:      # mai una parola piccola da sola in fondo alla riga
+        if len(p) == 2 and " " in p[0] and len(p[1]) < 5 and entra((p[0].split()[-1] + " " + p[1]).split()): a = p[0].split(); p[0], p[1] = " ".join(a[:-1]), a[-1] + " " + p[1]
+    return dict(modo="grida" if grida else "normale", pagine=pag, h=h)
+
+
 def prepara(f):
     """Impagina tutte le battute una volta sola; se due si toccano, la prima lascia il posto alla seconda."""
     v = f.get("_voce");
     if not v: return []
-    B = sorted((dict(b, tavolozza=f.get("testi")) for b in v["battute"].values() if b.get("scritta")), key=lambda b: b["da"]); P = [impagina(b) for b in B]
+    sole = f.get("scene_js") == "regista"      # nei film fatti col regista chi non ha la scritta la riceve da sola; "scritta": false = niente
+    B = sorted((dict(b, tavolozza=f.get("testi"), scritta=b.get("scritta") or da_sola(b)) for b in v["battute"].values() if b.get("scritta") or (sole and b.get("scritta") is not False)), key=lambda b: b["da"]); P = [impagina(b) for b in B]
     for i in range(len(B) - 1):
         for q in P[i]: q["via"] = min(q["via"], P[i + 1][0]["da"] - .115)      # finisce di spegnersi prima che entri la parola nuova
     return [(b, ps) for b, ps in zip(B, P)]

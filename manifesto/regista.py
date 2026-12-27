@@ -46,7 +46,7 @@ def stima(C):
         P = b["testo"].replace("*", "").split(); passo = [.12 + .052 * len(pul(p)) + (.34 if p.endswith((".", "!", "?")) and i < len(P) - 1 else .2 if p.endswith((",", ";", ":")) else 0) for i, p in enumerate(P)]; k = b.get("ritmo", 1); passo = [x / k for x in passo]
         da = secondo(b["da"], dict(battute=B)) if "da" in b else b["batte"][1] - sum(passo[:next(i for i, p in enumerate(P) if pul(p).startswith(b["batte"][0]))]) if "batte" in b else prima + b.get("dopo", .15); t, W = da, []
         for p, d in zip(P, passo): W.append(dict(p=p, da=round(t, 3), a=round(t + min(d, .12 + .052 * len(pul(p))), 3))); t += d
-        prima = W[-1]["a"]; B[b["n"]] = dict(da=round(da, 3), a=round(prima, 3), chi=b.get("chi", "lei"), testo=b["testo"].replace("*", ""), parole=W, scritta=b.get("scritta"))
+        prima = W[-1]["a"]; B[b["n"]] = dict(da=round(da, 3), a=round(prima, 3), chi=b.get("chi", "lei"), testo=b["testo"].replace("*", ""), testo_segnato=b["testo"], parole=W, scritta=b.get("scritta"))
     n = int(C["durata"] * fps) + 1
     for b in B.values():
         m = M.setdefault(b["chi"], dict(a=[0] * n, l=[0] * n, e=[0] * n))
