@@ -83,5 +83,25 @@ def controlla():
         print(nn, "+", nu, {k: f"{v:.1f}/{DURATE[k]}" for k, v in tot.items()}, f"totale {sum(tot.values()):.1f} s")
 
 
+SCELTE = {"A": "ALEX", "N": "NONNO 1", "U": "UOMO 2"}          # approvate da Giulio il 27/12/2026
+
+
+def registra():
+    """Tutto il copione con le voci scelte: audio/voice/vecchio_italiano/NN.wav + durate.json."""
+    out = V.ROOT / "audio" / "voice" / "vecchio_italiano"
+    out.mkdir(parents=True, exist_ok=True)
+    righe = []
+    for i, (sc, chi, t) in enumerate(COPIONE):
+        a = dici(SCELTE[chi], t)
+        sf.write(out / f"{i:02d}.wav", a, SR)
+        righe.append({"n": i, "scena": sc, "chi": chi, "testo": t, "durata": round(len(a) / SR, 2)})
+    (out / "durate.json").write_text(json.dumps(righe, ensure_ascii=False, indent=1))
+    for r in righe:
+        print(r["n"], r["scena"], r["chi"], r["durata"], r["testo"])
+
+
 if __name__ == "__main__":
+    if "registra" in sys.argv:
+        registra()
+        sys.exit()
     controlla() if "controlla" in sys.argv else print(provini())

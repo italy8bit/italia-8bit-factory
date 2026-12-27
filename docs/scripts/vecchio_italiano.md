@@ -1,6 +1,6 @@
 # "Il vecchio italiano" (60 s): copione e prompt
 
-**Stato: IN REVISIONE** (27/12/2026). Testo, durata, finale e IMPACT vengono dalla chat del Progetto con Giulio
+**Stato: copione, ambienti, cappello, musica e voci APPROVATI (27/12/2026); storyboard IN REVISIONE.** Testo, durata, finale e IMPACT vengono dalla chat del Progetto con Giulio
 (conversazione incollata il 27/12). Il file originale `prompt_video_vecchio_italiano.md` non è mai arrivato nel repo:
 camere, gesti e tempi fini di quel file **mancano** e qui sono [PROPOSTA].
 
@@ -29,10 +29,19 @@ Agguato in punta di piedi -> esplosione alla valanga -> stop totale dopo "AI MIE
 ## Controllo con la Bibbia
 - A posto: 60 s (4+8+10+10+8+8+12), lingua unica, IMPACT richiesto e lontano dal primo e ultimo fotogramma, "Capisci?" e occhiolino, niente loghi.
 - Quando Alex parla e non si vede: cerchio parlante (5.4.1).
-- **Serve l'ok di Giulio** (eccezioni solo per questo video): il Nonno è protagonista e in alcune scene sta davanti o da
+- **Eccezioni approvate il 27/12** (solo per questo video): il Nonno è protagonista e in alcune scene sta davanti o da
   solo (gli NPC di regola stanno dietro Alex); Alex alza la voce su "Sempre con quel telefono!" e sull'IMPACT (regola: niente urla).
 - Il cappello è un accessorio: il disegno di Alex non cambia, le orecchie restano fuori (2.13).
 
 ## Prima fase (richiesta da Giulio)
 Solo immagini ferme di cantiere, armadio e cappello, provino musicale di 15 s, campioni delle voci. Poi si aspetta l'ok.
 - `python3 -m tools.vecchio_fermi` | `python3 -m engine.audio.song_vecchio` | `python3 -m tools.voce_vecchio`
+
+## Scelte approvate (27/12/2026, "voce 1 nonno, voce 2 uomo, va tutto bene, ok passa alla storyboard")
+- Voci: Nonno = NONNO 1, Uomo = UOMO 2 (`tools/voce_vecchio.py`, `SCELTE`); registrate in `audio/voice/vecchio_italiano/`.
+
+## Storyboard (IN REVISIONE)
+27 riquadri in `output/vecchio_italiano/storyboard_1.png` e `_2.png`, tempi e camere in `tools/storyboard_vecchio.py` (`R`).
+Ogni battuta registrata sta nel suo riquadro. Alex resta nel cerchio fino a 48 s: si vede in scena solo nel finale [PROPOSTA].
+Nuovo: stanza `bar` in `world/places/interni.js` (tazzine contate con `spec.tazze`).
+- `python3 -m tools.voce_vecchio registra` | `python3 -m tools.storyboard_vecchio`

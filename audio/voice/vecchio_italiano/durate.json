@@ -1,0 +1,156 @@
+[
+ {
+  "n": 0,
+  "scena": 1,
+  "chi": "A",
+  "testo": "Il vecchio italiano. Non sa niente... ma te lo spiega.",
+  "durata": 2.66
+ },
+ {
+  "n": 1,
+  "scena": 2,
+  "chi": "A",
+  "testo": "Vive nel presente. Contro la sua volontà.",
+  "durata": 2.17
+ },
+ {
+  "n": 2,
+  "scena": 2,
+  "chi": "N",
+  "testo": "Una volta sì che si stava bene!",
+  "durata": 1.81
+ },
+ {
+  "n": 3,
+  "scena": 2,
+  "chi": "A",
+  "testo": "Avevano il bagno in cortile.",
+  "durata": 1.59
+ },
+ {
+  "n": 4,
+  "scena": 3,
+  "chi": "N",
+  "testo": "Alla tua età io lavoravo!",
+  "durata": 1.55
+ },
+ {
+  "n": 5,
+  "scena": 3,
+  "chi": "A",
+  "testo": "Infatti è in pensione da trent'anni.",
+  "durata": 1.89
+ },
+ {
+  "n": 6,
+  "scena": 3,
+  "chi": "N",
+  "testo": "Sono distrutto.",
+  "durata": 1.16
+ },
+ {
+  "n": 7,
+  "scena": 4,
+  "chi": "N",
+  "testo": "Di Internet non mi fido!",
+  "durata": 1.53
+ },
+ {
+  "n": 8,
+  "scena": 4,
+  "chi": "A",
+  "testo": "Poi legge che domani spengono il sole... e avvisa trentasette gruppi.",
+  "durata": 3.9
+ },
+ {
+  "n": 9,
+  "scena": 4,
+  "chi": "N",
+  "testo": "Pronto? Pronto?!",
+  "durata": 1.19
+ },
+ {
+  "n": 10,
+  "scena": 4,
+  "chi": "A",
+  "testo": "Quello è il telecomando.",
+  "durata": 1.32
+ },
+ {
+  "n": 11,
+  "scena": 5,
+  "chi": "U",
+  "testo": "Ho la febbre.",
+  "durata": 0.91
+ },
+ {
+  "n": 12,
+  "scena": 5,
+  "chi": "N",
+  "testo": "Non sono un medico, ma... latte e miele.",
+  "durata": 2.22
+ },
+ {
+  "n": 13,
+  "scena": 5,
+  "chi": "U",
+  "testo": "E la macchina non parte.",
+  "durata": 1.55
+ },
+ {
+  "n": 14,
+  "scena": 5,
+  "chi": "N",
+  "testo": "Latte e miele.",
+  "durata": 1.12
+ },
+ {
+  "n": 15,
+  "scena": 6,
+  "chi": "N",
+  "testo": "Non si sa mai!",
+  "durata": 1.11
+ },
+ {
+  "n": 16,
+  "scena": 6,
+  "chi": "A",
+  "testo": "Ha il caricabatterie del novantotto. Il telefono, no.",
+  "durata": 2.89
+ },
+ {
+  "n": 17,
+  "scena": 7,
+  "chi": "A",
+  "testo": "Per fortuna io sono diverso. Io sono moderno.",
+  "durata": 2.68
+ },
+ {
+  "n": 18,
+  "scena": 7,
+  "chi": "A",
+  "testo": "Sempre con quel telefono!",
+  "durata": 1.48
+ },
+ {
+  "n": 19,
+  "scena": 7,
+  "chi": "A",
+  "testo": "Ai miei tempi!",
+  "durata": 0.95
+ },
+ {
+  "n": 20,
+  "scena": 7,
+  "chi": "N",
+  "testo": "Benvenuto.",
+  "durata": 0.87
+ },
+ {
+  "n": 21,
+  "scena": 7,
+  "chi": "A",
+  "testo": "Capisci?",
+  "durata": 0.67
+ }
+]

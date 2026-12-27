@@ -66,6 +66,7 @@ export async function create(spec, { W, H }) {
     trattoria: { floor: M.cotto, wall: tint('#e8b47c'), low: M.mattoni, lowH: 1.0, ceil: tint('#f2dcb8'), beams: true },
     salotto:   { floor: plank, wall: tint('#d9c39a'), low: woodD, lowH: 0.95, ceil: tint('#efe2c6'), beams: false },
     armadio:   { floor: plank, wall: tint('#a9c4a4'), low: woodD, lowH: 0.8, ceil: tint('#efe6d0'), beams: false },
+    bar:       { floor: floorChk, wall: tint('#f0c48c'), low: woodD, lowH: 1.0, ceil: tint('#f4e4c4'), beams: false },
   }[ROOM];
   if (SET.floor.map) SET.floor.map.repeat.set(5, 9);
   box(2 * RW, 0.1, Z1 - Z0, SET.floor, 0, -0.1, (Z0 + Z1) / 2, { cast: false });
@@ -471,6 +472,44 @@ export async function create(spec, { W, H }) {
         q.g.position.set(q.a[0] + (q.b[0] - q.a[0]) * u, y, q.a[2] + (q.b[2] - q.a[2]) * Math.min(1, u * 1.15)); q.g.rotation.set(...q.r0.map((v, k) => v + (q.r1[k] - v) * u)); } };
   }
 
+  // BAR DI PAESE (PROVA 27/12/2026, video "Il vecchio italiano"): bancone con macchina del caffè, bottiglie sullo
+  // specchio, tavolino davanti. spec.tazze = [n, ...] (uno per secondo, come spec.shots): tazzine vuote sul tavolino.
+  let tazze = null;
+  if (ROOM === 'bar') {
+    holes.left = [{ a0: -2.9, a1: -1.5, y0: 0.9, y1: 2.4 }];
+    const viva = (h, e = 0.16) => surf({ color: new THREE.Color(h), emissive: new THREE.Color(h).multiplyScalar(e) });
+    const verde = viva('#2f7a5c'), crema = viva('#f6e8cc'), oro = viva('#d8a840'), acc = viva('#c8d0d4'), porc = viva('#fffaf0', 0.25), caffe = col('#4a2a18');
+    // bancone: pannelli verdi, zoccolo, piano di marmo, corrimano d'ottone
+    box(3.5, 1.02, 0.6, verde, 0.35, 0, -2.85); box(3.6, 0.07, 0.74, M.marmo, 0.35, 1.02, -2.85); box(3.5, 0.12, 0.64, woodD, 0.35, 0, -2.84);
+    for (let i = 0; i < 5; i++) { box(0.54, 0.66, 0.03, crema, -1.05 + i * 0.7, 0.22, -2.54); box(0.44, 0.56, 0.03, verde, -1.05 + i * 0.7, 0.27, -2.525); }
+    cyl(0.02, 0.02, 3.4, oro, 0.35, -0.75, -2.42, 8, { rz: Math.PI / 2 }).position.y = 0.95;
+    // macchina dell'espresso a due gruppi, tazzine sopra, aquila niente: solo una sfera d'ottone
+    box(0.95, 0.12, 0.46, acc, 0.95, 1.09, -2.9); box(0.95, 0.3, 0.3, viva('#d23424'), 0.95, 1.3, -2.98); box(1.0, 0.07, 0.42, acc, 0.95, 1.6, -2.94); ball(0.06, oro, 0.95, 1.74, -2.94);
+    for (const s of [-0.24, 0.24]) { cyl(0.06, 0.06, 0.08, acc, 0.95 + s, 1.27, -2.76, 10); box(0.04, 0.03, 0.2, woodD, 0.95 + s, 1.28, -2.64); cyl(0.04, 0.03, 0.05, porc, 0.95 + s, 1.21, -2.76, 8); }
+    for (let i = 0; i < 6; i++) cyl(0.045, 0.035, 0.06, porc, 0.6 + (i % 3) * 0.12 + (i > 2 ? 0.38 : 0), 1.67, -2.85, 8);
+    const vap = [0, 1, 2].map(() => ball(0.05, new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff8ec'), transparent: true, opacity: 0.5 }), 1.45, 1.5, -2.8, { cast: false }));
+    anim.push((tt) => vap.forEach((v, i) => { const u = (tt / P * 3 + i / 3) % 1; v.position.set(1.45 + 0.05 * Math.sin(u * 6.28 + i), 1.35 + u * 0.55, -2.8); v.scale.setScalar(0.5 + u * 1.3); v.material.opacity = 0.5 * (1 - u); }));
+    // campana dei cornetti e barattolo di caramelle
+    cyl(0.24, 0.24, 0.03, acc, -0.75, 1.09, -2.85, 18); for (let i = 0; i < 5; i++) { const c = put(new THREE.TorusGeometry(0.07, 0.035, 6, 10, 3.9), viva('#d8903c'), -0.75 + 0.11 * Math.cos(i * 1.26), 1.15, -2.85 + 0.11 * Math.sin(i * 1.26), { rx: Math.PI / 2 }); c.rotation.z = i; }
+    put(new THREE.SphereGeometry(0.24, 16, 8, 0, 6.29, 0, 1.57), new THREE.MeshBasicMaterial({ color: new THREE.Color('#e8f4f4'), transparent: true, opacity: 0.22 }), -0.75, 1.12, -2.85, { cast: false }); ball(0.03, oro, -0.75, 1.38, -2.85);
+    // retrobanco: specchio, due mensole di bottiglie senza etichette
+    box(2.9, 1.25, 0.04, viva('#a8c8c4', 0.3), 0.4, 1.3, Z0 + 0.1); box(3.1, 0.1, 0.12, woodD, 0.4, 2.55, Z0 + 0.12); for (const s of [-1, 1]) box(0.1, 1.3, 0.12, woodD, 0.4 + s * 1.5, 1.3, Z0 + 0.12);
+    for (let r = 0; r < 2; r++) { box(2.9, 0.04, 0.26, wood, 0.4, 1.42 + r * 0.55, Z0 + 0.24);
+      for (let i = 0; i < 15; i++) { const h = 0.2 + 0.1 * rnd(i, r + 2), x = -0.92 + i * 0.19, m = viva(['#2f7a3e', '#c8501c', '#e0a030', '#7a1c28', '#f0e0b8', '#3a78b0', '#d23424'][Math.floor(rnd(i, r + 6) * 7)], 0.2);
+        cyl(0.05, 0.05, h, m, x, 1.46 + r * 0.55, Z0 + 0.24, 8); cyl(0.018, 0.03, 0.09, m, x, 1.46 + r * 0.55 + h, Z0 + 0.24, 6); cyl(0.022, 0.022, 0.03, oro, x, 1.55 + r * 0.55 + h, Z0 + 0.24, 6); } }
+    // tavolino tondo di marmo, sedie, tazzine (quante ne chiede il video)
+    const tx = -0.05, tz = -0.75, ty = 0.74;
+    cyl(0.62, 0.62, 0.05, M.marmo, tx, ty - 0.05, tz, 26); cyl(0.64, 0.64, 0.03, oro, tx, ty - 0.055, tz, 26); cyl(0.04, 0.05, 0.66, woodD, tx, 0.03, tz, 8); cyl(0.26, 0.3, 0.04, woodD, tx, 0, tz, 14);
+    const gt = []; for (let i = 0; i < 14; i++) { const g = new THREE.Group(), q = { parent: g }; scene.add(g); const r = i < 1 ? 0.12 : i < 5 ? 0.29 : 0.5, a = i < 1 ? 1.6 : i < 5 ? i * 1.57 + 0.5 : i * 0.7 + 0.2;
+      g.position.set(tx + r * Math.cos(a), ty, tz + r * Math.sin(a) * 0.98); g.rotation.y = i * 2.1;
+      cyl(0.085, 0.06, 0.015, porc, 0, 0, 0, 14, q); cyl(0.05, 0.034, 0.075, porc, 0, 0.015, 0, 12, q); cyl(0.041, 0.041, 0.004, viva('#d8c8ac', 0.1), 0, 0.087, 0, 12, q); cyl(0.02, 0.02, 0.004, caffe, 0.005, 0.089, 0.004, 8, q); put(new THREE.TorusGeometry(0.022, 0.007, 5, 8), porc, 0.06, 0.055, 0, q); box(0.09, 0.006, 0.012, acc, 0.02, 0.016, 0.068, q); gt.push(g); }
+    const lt = spec.tazze || [3]; tazze = (t) => { const n = lt[Math.min(lt.length - 1, Math.max(0, Math.floor(t)))]; gt.forEach((g, i) => { g.visible = i < n; }); };
+    // orologio, quadro, pianta, lampade
+    clock('z', Z0, -1.65, 2.2); frame('x', RW, -1.6, 1.5, 0.7, 0.5, 'mare'); plant(-RW + 0.4, 0, -3.5, 1.6); plant(2.0, 0, -0.6, 1.2, '#d23424');
+    winFrame('x', -RW, -2.9, -1.5, 0.9, 2.4, { curtain: '#fff0d4' });
+    pendant(-0.9, -2.6, RH - 0.55, '#2f7a5c', 7); pendant(1.5, -2.6, RH - 0.55, '#2f7a5c', 7);
+  }
+
   // pareti con i loro buchi
   wall('z', Z0, -RW, RW, holes.back);
   wall('x', -RW, Z0, Z1, holes.left);
@@ -485,6 +524,7 @@ export async function create(spec, { W, H }) {
     const tt = T(tau);
     for (const f of anim) f(tt);
     if (armadio) armadio(t, tau);
+    if (tazze) tazze(t);
   }
   return { scene, camera, anchors: {}, interior: true, update,
     post: { fogColor: [0.9, 0.85, 0.78], fogNear: 60, fogFar: 300, fogSteps: 4, fogMax: 0.2, sat: 1.05, ditherBias: 0.5 } };

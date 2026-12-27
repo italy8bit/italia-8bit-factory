@@ -1,6 +1,6 @@
 # 8BIT ITALY: MASTER PROMPT / PROJECT BIBLE
 
-**Versione 1.11, 23 dicembre 2026 (1.2 chiusa il 10/12, più le eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e Cerchio parlante del 16/12, "Top 10 auto 2026", "La freccia" e voci italiane del 17/12, serie "Italian Artists Explained" del 23/12, approvate da Giulio; sezioni 1-5.2 ripristinate il 17/12).** Base: bozza di Giulio (dicembre 2026) e sue
+**Versione 1.12, 27 dicembre 2026 (1.2 chiusa il 10/12, più le eccezioni "Made in Italy" dell'11/12, "Who is Alex Donghi?" del 12/12, "Columbus" v2 e Cerchio parlante del 16/12, "Top 10 auto 2026", "La freccia" e voci italiane del 17/12, serie "Italian Artists Explained" del 23/12, approvate da Giulio; sezioni 1-5.2 ripristinate il 17/12).** Base: bozza di Giulio (dicembre 2026) e sue
 decisioni del 10/12/2026. Le modifiche future si fanno solo con il suo ok e aggiornano il numero di versione.
 
 Questo documento è la specifica operativa centrale del progetto 8BIT ITALY. La chat Claude e Claude Code lo trattano
@@ -24,6 +24,7 @@ Le parti segnate **[PROPOSTA]** non sono ancora regole: aspettano l'ok di Giulio
 | 1.0 | dicembre 2026 | Bozza di Giulio. |
 | 1.1 | 10/12/2026 (mattina) | Numerazione sistemata. Loop obbligatorio in tutti i verticali brevi; IMPACT MODE solo nei verticali brevi con Alex, solo se richiesto in fase di scrittura (al massimo 1 per video), con la scritta nel font dei titoli. Eccezione: il video di Santa Lucia segue le regole con cui è stato iniziato. Gesti di Alex liberi. Tono: si prendono in giro le abitudini, non le persone. Alex 2.5D: bozza in `docs/ALEX_2_5D.md`; esperimento del lupo 3D chiuso. Aggiunti: gerarchia dei documenti, glossario, colori di Alex, grafica (sottotitoli, HUD, firma, titoli), formato 16:9 a 640x360 x3, metrica audio (LUFS), regole git per le sessioni, mappa del repository e registro degli approvati. |
 | 1.2 | 10/12/2026 | Bibbia chiusa. Alex 2.5D approvato (2.12) con la regola della profondità: ciò che nel mondo 3D è più vicino alla camera passa davanti ad Alex, mai sul muso. Palette V3 fissa per tutto il video. Registro degli approvati confermato. Aggiunti il flusso chat -> prompt video -> Code e il modello del prompt video (sezione 18). |
+| 1.12 | 27/12/2026 | Eccezioni del solo video "Il vecchio italiano": il Nonno è protagonista e può stare da solo o accanto ad Alex; Alex alza la voce in due battute del finale. |
 | 1.11 | 23/12/2026 | Serie "Italian Artists Explained": intro fissa approvata (7 s, ruota come una roulette), IMPACT MODE ammesso in apertura e senza Alex, narratore voce C con nomi in italiano. |
 | 1.10 | 23/12/2026 | Eccezioni della sola serie "Italian Artists Explained in 1 Minute": Alex muto, narratore esterno, sottotitoli normali al posto del cerchio parlante, durata 60-70 s, intro fissa con la ruota di selezione, opere simbolo al posto dei ritratti. |
 | 1.9 | 17/12/2026 | Voci standard dei video in italiano (5.6): Kokoro mescolato, Alex 60% im_nicola + 40% am_michael, Spicchio 60% if_sara + 40% af_nicole, velocità 1,30; parole straniere dette all'italiana. |
@@ -99,6 +100,11 @@ alla regola di Spicchio:
 3. Spicchio è seduto in macchina accanto ad Alex (prova "come viene date le dimensioni"), sempre più piccolo di lui e
    mai sul suo muso; quando non si vede parla nel cerchio parlante rosso.
 4. IMPACT MODE alla comparsa del SUV (scena 4; Giulio valuta anche la scena delle frecce): momento preciso nello storyboard.
+
+### Eccezione: video "Il vecchio italiano" (approvata il 27/12/2026)
+- Il **Nonno** (NPC) è protagonista: può stare da solo in scena, in primo piano o accanto ad Alex, con una voce sua.
+- Alex alza la voce solo su "Sempre con quel telefono!" e "Ai miei tempi!" (IMPACT MODE).
+- Tutto il resto segue la Bibbia. Copione: `docs/scripts/vecchio_italiano.md`.
 
 ### Eccezione: serie "Italian Artists Explained in 1 Minute" (approvata da Giulio il 23/12/2026)
 Vale per tutti gli episodi di questa serie (in inglese, verticale), in deroga a 2.1, 2.2, 5.1, 5.4.1, 6.2 e 8.1:
