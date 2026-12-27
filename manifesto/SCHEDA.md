@@ -44,7 +44,8 @@ Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare
 - 26/12, sul video con la voce: "In inglese, voce femminile con carattere che recita non legge. Voglio sia viva non un robot impostato".
 - 27/12, visto il video: "Tieni la voce di Fiamma e unisci nel main come Manifesto 0.2".
 - 27/12: "Sì, prepara il copione del video di 60 secondi di giorno". Letto il copione di "The Two-Hour Rule": "Va bene così, prepara
-  il foglio del giorno e registra le voci". Visto il foglio: "Il foglio del giorno va bene, mandami le voci".
+  il foglio del giorno e registra le voci". Visto il foglio: "Il foglio del giorno va bene, mandami le voci". Sentite le voci:
+  "Tieni la Nonna roca e prepara le schede di regia".
 
 ## Colori: tavolozza "manifesto"
 | Dove | Nome | Colore |
@@ -113,7 +114,7 @@ indica dietro, esaspera, sollievo...). La bocca segue la voce: aperta col volume
   leggero accento italiano, si chiama **Fiamma** ed è la voce di Manifesto (Giulio, 27/12). Non è la copia di una persona vera: copiarne una richiede il suo permesso scritto.
   Chi ha fatto il modello chiede di dire chiaramente che la voce è fatta con l'AI.
 - **Più personaggi, più voci**: `attrice` nel copione è la voce di tutti, `voci` dà a un personaggio la sua. Per "The Two-Hour Rule" c'è
-  **la Nonna** [PROPOSTA] (`voci/nonna.wav`: donna anziana, bassa, roca, lenta), inventata allo stesso modo.
+  **la Nonna** (`voci/nonna.wav`: donna anziana, bassa, roca, lenta), inventata allo stesso modo e approvata da Giulio il 27/12.
 - **Battute di una o due parole**: la voce si perde (una nonna diventa acuta come una bambina). Si registra una frase più lunga che
   contiene la battuta e se ne tiene un pezzo. E si controlla `chiaro` in `giudica`: un "Peach?" detto male sembra una parolaccia.
 - In `voci/` ci sono i campioni delle tre candidate: `fiamma.wav` (quella del film), `voce_2.wav` (giovane, roca), `voce_3.wav` (calda, americana).

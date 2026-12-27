@@ -8,7 +8,7 @@
  "testi": "manifesto_giorno",
  "presa": {"01": [0.04], "02": [0.1, 0.22, 1, 0.25, 0.5], "03": [0, 0, 0, 0, 0.5], "04": [0, 0, 0, 0, 0, 1], "05": [0, 0, 0, 0, 0, 1], "08": [0, 0, 0, 0, 1, 1], "10": [0.04, 0, 0, 0.18], "12": [0, 0, 0, 0.1, 1, 1], "13": [0, 0, 0, 0, 1], "15": [0, 0, 0, 0, 1, 1], "16": [0.06, 0.1], "19": [0, 0, 0, 0, 0.5]},
  "attrice": {"nome": "Fiamma", "campione": "fiamma.wav", "chi": "voce inventata con VoxCPM2 (Apache-2.0) partendo da una descrizione: donna sui trent'anni, leggero accento italiano. Non e' la copia di una persona vera."},
- "voci": {"nonna": {"nome": "Nonna", "campione": "nonna.wav", "stato": "[PROPOSTA]: decide Giulio se tenerla o far fare la nonna a Fiamma (le sue 6 battute sono in voci/two_hours/prove/NN_fiamma.flac)", "chi": "voce inventata con VoxCPM2 (Apache-2.0) partendo da una descrizione: donna di 78 anni, voce bassa, roca e lenta, accento italiano. Non e' la copia di una persona vera."}},
+ "voci": {"nonna": {"nome": "Nonna", "campione": "nonna.wav", "stato": "APPROVATA da Giulio il 27/12/2026: \"Tieni la Nonna roca\"", "chi": "voce inventata con VoxCPM2 (Apache-2.0) partendo da una descrizione: donna di 78 anni, voce bassa, roca e lenta, accento italiano. Non e' la copia di una persona vera."}},
  "scene": [
   {"titolo": "1 La corsa", "da": 0, "a": 6},
   {"titolo": "2 La regola", "da": 6, "a": 16},
