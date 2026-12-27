@@ -65,6 +65,7 @@ export async function create(spec, { W, H }) {
     barbiere:  { floor: floorChk, wall: tint('#bfe0d8'), low: M.maiolica, lowH: 1.1, ceil: tint('#f0f4f0'), beams: false },
     trattoria: { floor: M.cotto, wall: tint('#e8b47c'), low: M.mattoni, lowH: 1.0, ceil: tint('#f2dcb8'), beams: true },
     salotto:   { floor: plank, wall: tint('#d9c39a'), low: woodD, lowH: 0.95, ceil: tint('#efe2c6'), beams: false },
+    armadio:   { floor: plank, wall: tint('#a9c4a4'), low: woodD, lowH: 0.8, ceil: tint('#efe6d0'), beams: false },
   }[ROOM];
   if (SET.floor.map) SET.floor.map.repeat.set(5, 9);
   box(2 * RW, 0.1, Z1 - Z0, SET.floor, 0, -0.1, (Z0 + Z1) / 2, { cast: false });
@@ -418,6 +419,58 @@ export async function create(spec, { W, H }) {
     plant(-0.6, 0, Z0 - 0.9, 1.2, '#d23424'); plant(0.2, 0, Z0 - 0.9, 1.0, '#f4d13c');
   }
 
+  // CAMERA DEL NONNO CON L'ARMADIO DEI SACCHETTI (PROVA 27/12/2026, video "Il vecchio italiano"). Lo stato viene da
+  // spec.armadio = [{apri: 0..1, cade: 0..1, trema: 0..1}] (uno per secondo, come spec.shots): ante, valanga, tremore.
+  let armadio = null;
+  if (ROOM === 'armadio') {
+    holes.left = [{ a0: -2.6, a1: -1.5, y0: 1.0, y1: 2.4 }];
+    const ax = 0.15, az = Z0 + 0.45, aw = 2.1, ah = 2.45, ad = 0.72, zf = az + ad / 2;
+    const mob = new THREE.Group(); mob.position.set(ax, 0, 0); scene.add(mob);
+    const legnoV = (h) => surf({ color: new THREE.Color(h), emissive: new THREE.Color(h).multiplyScalar(0.18) });
+    const o = { parent: mob }, noce = legnoV('#5c3a26'), noceL = legnoV('#94674a');          // tinta unita: i pannelli si leggono
+    box(aw, 0.12, ad, noce, 0, 0, az, o); box(aw, 0.08, ad, noce, 0, ah, az, o); box(aw, ah, 0.05, col('#3a2116'), 0, 0, az - ad / 2 + 0.03, o);
+    for (const s of [-1, 1]) box(0.07, ah, ad, noce, s * (aw / 2 - 0.035), 0, az, o);
+    box(aw + 0.18, 0.1, ad + 0.1, noceL, 0, ah + 0.08, az, o); box(aw * 0.6, 0.16, 0.08, noceL, 0, ah + 0.18, zf, o); ball(0.1, noceL, 0, ah + 0.4, zf, o);
+    for (const y of [0.85, 1.6]) box(aw - 0.12, 0.04, ad - 0.12, noceL, 0, y, az, o);
+    const ante = [-1, 1].map((s) => { const g = new THREE.Group(); g.position.set(s * (aw / 2 - 0.02), 0.12, zf + 0.02); mob.add(g); const q = { parent: g }, w = aw / 2 - 0.03;
+      box(w, ah - 0.14, 0.05, noceL, -s * w / 2, 0, 0, q); for (const [y, h] of [[0.12, 0.85], [1.12, 1.05]]) { box(w - 0.24, h, 0.02, noce, -s * w / 2, y, 0.03, q); box(w - 0.34, h - 0.1, 0.02, noceL, -s * w / 2, y + 0.05, 0.04, q); }
+      ball(0.04, col('#e0b040'), -s * (w - 0.08), 1.08, 0.06, q); return [g, s]; });
+    // sacchetti della spesa: gonfi, stropicciati, coi due manici annodati a orecchie; tinta unita o a righe, senza scritte
+    const COL = ['#fdfaf2', '#fdfaf2', '#f8dc5a', '#8cc4ee', '#fdfaf2', '#ee6a52', '#8fd08a', '#f8b4c4', '#fdfaf2', '#8cc4ee'];
+    const plast = COL.map((c) => surf({ color: new THREE.Color(c), emissive: new THREE.Color(c).multiplyScalar(0.2) }));
+    const right = ['pomodoro', 'azzurro'].map((r) => stripes(r));
+    const geoS = [0, 1, 2].map((q) => { const g = new THREE.SphereGeometry(0.17, 20, 12), p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), v = y / 0.17, su = Math.max(0, v);
+        const pieghe = 1 + (0.05 + 0.13 * su) * Math.sin(a * (6 + q) + q) + 0.05 * Math.sin(a * 3 + v * 5 + q * 2);      // pieghe che salgono al nodo
+        const r = pieghe * (1 - 0.7 * su ** 1.7) * (v < -0.6 ? 1.12 : 1); p.setXYZ(i, x * r * 1.12, y > 0 ? y * 1.2 : y * 0.78, z * r * 0.95); }
+      g.computeVertexNormals(); return g; });
+    const orec = new THREE.TorusGeometry(0.062, 0.017, 6, 12); orec.scale(0.72, 1.25, 1);                          // i due manici
+    const NS = 96, sacchi = [];
+    for (let i = 0; i < NS; i++) {
+      const g = new THREE.Group(), m = i % 7 === 3 ? right[(i >> 1) % 2] : plast[Math.floor(hash(i, 5, 3) * COL.length)], s = 0.85 + 0.5 * hash(i, 6, 3); scene.add(g);
+      put(geoS[i % 3], m, 0, 0, 0, { parent: g }); for (const q of [-1, 1]) put(orec, m, q * 0.052, 0.255, 0, { parent: g, rz: -q * 0.5 }); g.scale.setScalar(s);
+      const lay = Math.floor(i / 32), rip = [0.14, 0.9, 1.65][lay], j = i % 32;                          // partenza: stipati nei tre ripiani
+      const a = [ax - 0.86 + (j % 8) * 0.246, rip + 0.16 + 0.27 * (Math.floor(j / 8) % 2), az - 0.12 + 0.34 * Math.floor(j / 16)];
+      const ang = (hash(i, 8, 3) - 0.5) * 2.9, r = 0.15 + 1.95 * Math.sqrt(hash(i, 9, 3)), cum = Math.max(0, 1 - r / 2.0);
+      const b = [Math.max(-RW + 0.3, Math.min(RW - 0.3, ax + Math.sin(ang) * r)), 0.13 + cum * 1.05 * hash(i, 10, 3), zf + 0.18 + Math.max(0, Math.cos(ang)) * r];
+      sacchi.push({ g, a, b, t0: (1 - lay / 2) * 0.18 + 0.32 * hash(i, 11, 3), su: 0.25 + 0.5 * hash(i, 12, 3), r0: [hash(i, 13, 3) * 0.5, hash(i, 14, 3) * 6, hash(i, 15, 3) * 0.5 - 0.25], r1: [hash(i, 16, 3) * 1.2 - 0.6, hash(i, 17, 3) * 6, hash(i, 18, 3) * 1.6 - 0.8], resta: i % 6 === 0 });
+    }
+    // resto della camera: letto con coperta, comodino con radio e lampada, sedia, quadro, tappeto
+    box(1.1, 0.38, 2.0, woodD, -1.7, 0, 0.2); box(1.08, 0.2, 1.95, col('#f6efe0'), -1.7, 0.38, 0.2); box(1.14, 0.1, 1.45, checks('azzurro'), -1.7, 0.52, 0.45); box(0.8, 0.14, 0.4, col('#fffaf0'), -1.7, 0.58, -0.5); box(1.14, 0.95, 0.08, woodD, -1.7, 0, -0.85);
+    box(0.5, 0.6, 0.45, wood, -1.85, 0, -1.2); cyl(0.05, 0.08, 0.22, col('#c8a040'), -1.85, 0.6, -1.2); cyl(0.09, 0.17, 0.18, glowM('#f4d8a0'), -1.85, 0.8, -1.2, 12, { cast: false });
+    { const L = new THREE.PointLight(0xffc070, 0, 4, 1.8); L.position.set(-1.8, 0.95, -1.1); L.userData = { practical: 'lamp', base: 5 }; scene.add(L); }
+    chair(1.95, -3.0, -0.6); box(2.4, 0.012, 1.7, ptex((x, y) => 0.5 + ((x % 8 < 1 || y % 8 < 1) ? -0.2 : 0) + ((x + y) % 8 === 4 ? 0.2 : 0), 'azzurro', 16, [2, 2]), 0.2, 0, -1.6, { cast: false });
+    frame('z', Z0, -1.65, 1.45, 0.5, 0.6, 'mare'); plant(1.95, 0, -3.7, 1.5); clock('z', Z0, 1.75, 2.2); pendant(-1.5, -1.7, RH - 0.6, '#f4d8a0', 7);
+    winFrame('x', -RW, -2.6, -1.5, 1.0, 2.4, { curtain: '#f4e0b0' });
+    const em = (u) => u * u * (3 - 2 * u), lista = spec.armadio || [{ apri: 1, cade: 1 }];
+    armadio = (t, tau) => { const st = lista[Math.min(lista.length - 1, Math.max(0, Math.floor(t)))], tr = (st.trema || 0);
+      mob.rotation.z = tr * 0.022 * Math.sin(2 * Math.PI * tau * 7); mob.position.y = tr * 0.012 * Math.abs(Math.sin(2 * Math.PI * tau * 7));
+      const ap = em(Math.min(1, st.apri || 0)); for (const [g, s] of ante) g.rotation.y = s * 1.95 * ap + s * tr * 0.05 * (0.5 + 0.5 * Math.sin(2 * Math.PI * tau * 5 + s));
+      for (const q of sacchi) { const u0 = Math.min(1, Math.max(0, ((st.cade || 0) - q.t0) / 0.5)), u = q.resta ? 0 : u0; q.g.visible = ap > 0.01;
+        const y = q.a[1] + (q.b[1] - q.a[1]) * u * u + q.su * 4 * u * (1 - u) * 0.5;
+        q.g.position.set(q.a[0] + (q.b[0] - q.a[0]) * u, y, q.a[2] + (q.b[2] - q.a[2]) * Math.min(1, u * 1.15)); q.g.rotation.set(...q.r0.map((v, k) => v + (q.r1[k] - v) * u)); } };
+  }
+
   // pareti con i loro buchi
   wall('z', Z0, -RW, RW, holes.back);
   wall('x', -RW, Z0, Z1, holes.left);
@@ -431,6 +484,7 @@ export async function create(spec, { W, H }) {
     aim(camera, shots[Math.min(shots.length - 1, Math.max(0, Math.floor(t)))]);
     const tt = T(tau);
     for (const f of anim) f(tt);
+    if (armadio) armadio(t, tau);
   }
   return { scene, camera, anchors: {}, interior: true, update,
     post: { fogColor: [0.9, 0.85, 0.78], fogNear: 60, fogFar: 300, fogSteps: 4, fogMax: 0.2, sat: 1.05, ditherBias: 0.5 } };
