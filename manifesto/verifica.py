@@ -27,6 +27,7 @@ def regia(f, nome):
         I = z.get("inquadra") or [dict(da=0)]; t0 = s["da"] - s.get("t0", 0)
         for i, p in enumerate(I): a = I[i + 1]["da"] + t0 if i + 1 < len(I) else s["a"]; P.append((max(s["da"], p["da"] + t0), a, p.get("piano", "libera"), str(p.get("chi")), s["n"]))
         di(all(x["da"] < y["da"] for x, y in zip(I, I[1:])), f"scena {s['n']}: i piani sono in ordine di tempo", True)
+    fini = {s["n"]: s["a"] for s in Q}; P = [(b, min(a, fini[p[-1]]), *p) for b, a, *p in P if b < fini[p[-1]]]
     d = [a - b for b, a, *_ in P]; corti = [f"{b:.1f} s" for b, a, *_ in P if a - b < .6]; lunghi = [f"{b:.1f} s ({a - b:.1f})" for b, a, *_ in P if a - b > 6]
     print(f"          {len(P)} piani, durata media {np.mean(d):.1f} s"); di(not corti, "nessun piano sotto 0,6 s" + (": " + ", ".join(corti) if corti else "")); f["scene_js"] == "regista" and di(not lunghi, "nessun piano oltre 6 s" + (": " + ", ".join(lunghi) if lunghi else ""))
     uguali = [f"{y[0]:.1f} s" for x, y in zip(P, P[1:]) if x[2:4] == y[2:4] != ("?", "?") and x[4] == y[4] and x[2] != "libera"]; di(not uguali, "mai due volte di fila lo stesso piano della stessa persona" + (": " + ", ".join(uguali) if uguali else ""))

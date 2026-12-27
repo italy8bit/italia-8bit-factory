@@ -10,44 +10,124 @@
  "idea": "Il nonno racconta la fine di Cesare a modo suo: non fu la politica, fu il conto della cena. Il nipote chiede di ricominciare e il giro riparte.",
  "fatto": "Vero: Cesare fu ucciso in Senato alle Idi di marzo del 44 a.C.; 'veni, vidi, vici' e' una frase sua. Inventato (e si capisce): il conto e il portafoglio.",
  "testi": "manifesto",
+ "suono": {
+  "tono": "D",
+  "tema": "roma",
+  "musica": [
+   {
+    "umore": "roma",
+    "da": 0,
+    "a": "03:still",
+    "esce": "taglio"
+   },
+   {
+    "umore": "duello",
+    "da": 10,
+    "a": "05>+0.4",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": 18,
+    "tema": "roma"
+   }
+  ],
+  "colpi": [
+   [
+    "03:still",
+    "sospesa",
+    -2
+   ],
+   [
+    "07",
+    "orchestra"
+   ]
+  ],
+  "effetti": [
+   [
+    "08:knives+0.1",
+    "spada",
+    -1
+   ],
+   [
+    "09-0.5",
+    "carta",
+    -2
+   ]
+  ],
+  "zitto": [
+   [
+    "05>",
+    "07"
+   ]
+  ]
+ },
  "scene": [
   {
    "n": 1,
    "nome": "scena",
+   "titolo": "Il nonno comincia",
    "da": 0,
-   "a": 3.4,
-   "titolo": "Il nonno",
-   "succede": "Il nonno comincia la storia davanti al camino",
-   "camera": "",
-   "luce": "",
+   "a": 3.2,
+   "succede": "Davanti al camino il nonno comincia una leggenda",
+   "camera": "primo piano che si avvicina, poi il nipote che ascolta",
+   "luce": "solo il fuoco",
    "suono": "",
    "testi": [],
    "opz": {
     "luogo": "salotto",
     "luce": "fuoco",
+    "pelle": 2,
     "chi": {
      "nonno": {
       "attore": "narratore",
-      "dove": "poltronaS"
+      "dove": "poltronaS",
+      "opzioni": {
+       "carnagione": 1
+      },
+      "guarda": "nipote"
      },
      "nipote": {
       "attore": "bimbo",
-      "dove": "poltronaD"
+      "dove": "poltronaD",
+      "opzioni": {
+       "carnagione": 1
+      },
+      "guarda": "nonno"
      }
+    },
+    "facce": {
+     "nonno": [
+      [
+       -9,
+       "complice"
+      ]
+     ],
+     "nipote": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       2.1,
+       "sorpresa"
+      ]
+     ]
     },
     "inquadra": [
      {
       "da": 0,
-      "piano": "mezza",
+      "piano": "primo",
       "chi": "nonno",
-      "lato": 24
+      "lato": 22,
+      "mossa": "avanti"
      },
      {
-      "da": "02+0.55",
-      "piano": "primissimo",
-      "chi": "nonno",
-      "lato": 34,
-      "mossa": "schianto"
+      "da": 1.3,
+      "piano": "primo",
+      "chi": "nipote",
+      "lato": -24,
+      "mossa": "avanti"
      }
     ]
    }
@@ -55,47 +135,104 @@
   {
    "n": 2,
    "nome": "scena",
-   "da": 3.4,
-   "a": 9.6,
-   "titolo": "Roma",
-   "succede": "Cesare, padrone del mondo, cammina nel Foro. Una cosa lo spaventa",
-   "camera": "",
-   "luce": "",
+   "titolo": "Il padrone del mondo",
+   "da": 3.2,
+   "a": 9.9,
+   "succede": "Cesare nel Foro, padrone di tutto. Poi qualcosa lo spaventa",
+   "camera": "gru sul Foro, dal basso come una statua, zoom sugli occhi",
+   "luce": "mattina piena",
    "suono": "",
-   "testi": [],
+   "testi": [
+    {
+     "testo": "*ROME*",
+     "da": 0.15,
+     "a": 1.05,
+     "y": 104,
+     "h": 36,
+     "entra": "neon",
+     "passo": 0.1
+    },
+    {
+     "testo": "44 B.C.",
+     "da": 0.3,
+     "a": 1.05,
+     "y": 152,
+     "h": 20,
+     "entra": "neon",
+     "passo": 0.05,
+     "glow": 7
+    }
+   ],
    "opz": {
     "luogo": "foro",
     "luce": "mattina",
+    "pelle": 2,
     "chi": {
      "cesare": {
-      "attore": "cesare",
       "dove": "centro",
-      "guarda": "noi"
+      "guarda": "noi",
+      "opzioni": {
+       "carnagione": 2
+      }
      }
+    },
+    "facce": {
+     "cesare": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       "03:still",
+       "sorpresa"
+      ],
+      [
+       "03:scares",
+       "spaventata"
+      ]
+     ]
+    },
+    "azioni": {
+     "cesare": [
+      [
+       0,
+       "fianchi"
+      ],
+      [
+       "03:still-0.2",
+       "fermo"
+      ]
+     ]
     },
     "inquadra": [
      {
       "da": 0,
       "piano": "lungo",
-      "chi": "tutti"
+      "chi": "cesare",
+      "mossa": "gru",
+      "gradi": 16
+     },
+     {
+      "da": "02:conquered-0.12",
+      "piano": "figura",
+      "chi": "cesare",
+      "quota": "basso",
+      "mossa": "avanti",
+      "lato": 16
      },
      {
       "da": "03-0.12",
       "piano": "mezza",
       "chi": "cesare",
-      "mossa": "avanti"
+      "lato": -26,
+      "mossa": "orbita",
+      "gradi": 16
      },
      {
-      "da": "04-0.12",
-      "piano": "mezza",
-      "chi": "cesare",
-      "mossa": "avanti"
-     },
-     {
-      "da": "05-0.12",
+      "da": "03:still-0.12",
       "piano": "primissimo",
       "chi": "cesare",
-      "lato": 18,
+      "lato": 6,
       "mossa": "schianto"
      }
     ]
@@ -104,63 +241,138 @@
   {
    "n": 3,
    "nome": "scena",
-   "da": 9.6,
-   "a": 20.2,
    "titolo": "Il conto",
-   "succede": "Bruto presenta il conto",
-   "camera": "",
-   "luce": "",
+   "da": 9.9,
+   "a": 18.25,
+   "succede": "Bruto presenta il conto. Cesare ha dimenticato il portafoglio",
+   "camera": "campo, di spalle, controcampo; silenzio sul viso di Bruto; zoom sull'urlo",
+   "luce": "un raggio dall'alto",
    "suono": "",
    "testi": [],
    "opz": {
     "luogo": "senato",
     "luce": "raggio",
+    "pelle": 2,
     "chi": {
      "cesare": {
-      "attore": "cesare",
-      "dove": "sinistra"
+      "dove": "sinistra",
+      "guarda": "bruto",
+      "opzioni": {
+       "carnagione": 2
+      }
      },
      "bruto": {
-      "attore": "romano",
-      "vestito": "toga",
-      "dove": "destra"
+      "attore": "bruto",
+      "dove": "destra",
+      "guarda": "cesare",
+      "opzioni": {
+       "carnagione": 2
+      }
      }
+    },
+    "facce": {
+     "cesare": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       "04:pays",
+       "spaventata"
+      ],
+      [
+       "05-0.15",
+       "fiera"
+      ],
+      [
+       "05>+0.35",
+       "colpevole"
+      ]
+     ],
+     "bruto": [
+      [
+       -9,
+       "scettica"
+      ],
+      [
+       "07-0.1",
+       "furiosa"
+      ]
+     ]
+    },
+    "azioni": {
+     "cesare": [
+      [
+       "05-0.2",
+       "gala"
+      ],
+      [
+       "06-0.1",
+       "fermo"
+      ]
+     ],
+     "bruto": [
+      [
+       "04-0.1",
+       "chevuoi"
+      ],
+      [
+       "05",
+       "fermo"
+      ],
+      [
+       "07-0.1",
+       "esaspera"
+      ]
+     ]
     },
     "inquadra": [
      {
       "da": 0,
       "piano": "totale",
-      "chi": "tutti"
+      "chi": "tutti",
+      "mossa": "avanti",
+      "quanto": 0.1
      },
      {
-      "da": "06+0.55",
-      "piano": "mezza",
-      "chi": "cesare",
-      "lato": 24
-     },
-     {
-      "da": "07-0.12",
+      "da": "04:who-0.12",
       "piano": "primo",
       "chi": "bruto",
-      "lato": 34
+      "dietro": "cesare"
      },
      {
-      "da": "08-0.12",
+      "da": "05-0.12",
       "piano": "mezza",
-      "chi": "bruto",
+      "chi": "cesare",
+      "quota": -8,
+      "lato": 34,
       "mossa": "avanti"
      },
      {
-      "da": "09-0.12",
-      "piano": "mezza",
+      "da": "05>+0.12",
+      "piano": "primo",
       "chi": "bruto",
+      "lato": -22,
       "mossa": "avanti"
      },
      {
-      "da": "10-0.12",
-      "piano": "mezza",
+      "da": "06-0.12",
+      "piano": "primissimo",
+      "chi": "cesare",
+      "lato": 20
+     },
+     {
+      "da": "07-0.08",
+      "piano": "primissimo",
       "chi": "bruto",
-      "mossa": "avanti"
+      "lato": -14,
+      "mossa": "schianto"
+     },
+     {
+      "da": "07>+0.05",
+      "piano": "totale",
+      "chi": "tutti",
+      "quota": "alto"
      }
     ]
    }
@@ -168,33 +380,193 @@
   {
    "n": 4,
    "nome": "scena",
-   "da": 20.2,
-   "a": 30,
    "titolo": "La morale",
-   "succede": "Il nipote non ci crede. Si ricomincia",
-   "camera": "",
-   "luce": "",
+   "da": 18.25,
+   "a": 28.4,
+   "succede": "Il nipote non ci crede. Il nonno sospira e ricomincia",
+   "camera": "nonno, nipote, nonno: chi ascolta conta quanto chi parla",
+   "luce": "solo il fuoco",
    "suono": "",
    "testi": [],
    "opz": {
     "luogo": "salotto",
     "luce": "fuoco",
+    "pelle": 2,
     "chi": {
      "nonno": {
       "attore": "narratore",
-      "dove": "poltronaS"
+      "dove": "poltronaS",
+      "opzioni": {
+       "carnagione": 1
+      },
+      "guarda": "nipote"
      },
      "nipote": {
       "attore": "bimbo",
-      "dove": "poltronaD"
+      "dove": "poltronaD",
+      "opzioni": {
+       "carnagione": 1
+      },
+      "guarda": "nonno"
      }
+    },
+    "facce": {
+     "nonno": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       "08:knives",
+       "complice"
+      ],
+      [
+       "09:not",
+       "colpevole"
+      ],
+      [
+       "10-0.1",
+       "stanca"
+      ],
+      [
+       "10:From",
+       "complice"
+      ]
+     ],
+     "nipote": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       "08>+0.3",
+       "scettica"
+      ]
+     ]
+    },
+    "azioni": {
+     "nonno": [
+      [
+       "10:From-0.1",
+       "racconta"
+      ]
+     ]
     },
     "inquadra": [
      {
       "da": 0,
-      "piano": "totale",
-      "chi": "tutti",
-      "mossa": "gru"
+      "piano": "mezza",
+      "chi": "nonno",
+      "lato": 26,
+      "mossa": "avanti"
+     },
+     {
+      "da": "08:knives-0.15",
+      "piano": "primissimo",
+      "chi": "nonno",
+      "lato": 8
+     },
+     {
+      "da": "08>+0.15",
+      "piano": "primo",
+      "chi": "nipote",
+      "lato": -24,
+      "mossa": "avanti"
+     },
+     {
+      "da": "09:not-0.12",
+      "piano": "primo",
+      "chi": "nonno",
+      "lato": 30
+     },
+     {
+      "da": "09:book-0.12",
+      "piano": "primissimo",
+      "chi": "nipote",
+      "lato": -10
+     },
+     {
+      "da": "09>+0.15",
+      "piano": "mezza",
+      "chi": "nonno",
+      "dietro": "nipote"
+     },
+     {
+      "da": "10:From-0.12",
+      "piano": "primo",
+      "chi": "nonno",
+      "lato": 22
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "nome": "scena",
+   "titolo": "Si ricomincia",
+   "da": 28.4,
+   "a": 30,
+   "succede": "Stessa inquadratura dell'inizio",
+   "camera": "ferma, pronta a ripartire",
+   "luce": "",
+   "suono": "",
+   "testi": [],
+   "come": 1,
+   "t0": -1.6,
+   "opz": {
+    "luogo": "salotto",
+    "luce": "fuoco",
+    "pelle": 2,
+    "chi": {
+     "nonno": {
+      "attore": "narratore",
+      "dove": "poltronaS",
+      "opzioni": {
+       "carnagione": 1
+      },
+      "guarda": "nipote"
+     },
+     "nipote": {
+      "attore": "bimbo",
+      "dove": "poltronaD",
+      "opzioni": {
+       "carnagione": 1
+      },
+      "guarda": "nonno"
+     }
+    },
+    "facce": {
+     "nonno": [
+      [
+       -9,
+       "complice"
+      ]
+     ],
+     "nipote": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       2.1,
+       "sorpresa"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "primo",
+      "chi": "nonno",
+      "lato": 22,
+      "mossa": "avanti"
+     },
+     {
+      "da": 1.3,
+      "piano": "primo",
+      "chi": "nipote",
+      "lato": -24,
+      "mossa": "avanti"
      }
     ]
    }

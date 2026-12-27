@@ -49,7 +49,7 @@ def giudica(film, solo=None):
     for b in C["battute"]:
         if solo and b["n"] not in solo: continue
         q = campione(C, b); rif.setdefault(q, None); rif[q] = chi(q) if rif[q] is None else rif[q]; print(f"{b['n']}  {b['testo']}   ({b['regia']})")
-        for p in sorted(set(glob.glob(os.path.join(PROVE, film, b["n"] + "_*.wav")) + [os.path.join(PROVE, b["prova"] + ".wav")] * ("prova" in b))):
+        for p in sorted(set(glob.glob(os.path.join(PROVE, film, b["n"] + "_*.wav")) + ([os.path.join(PROVE, b["prova"] + ".wav")] if "prova" in b else []))):
             y, sr = librosa.load(p, sr=24000); f = altezza(y, sr); f = f[f > 0] if (f > 0).sum() > 8 else np.ones(9); st = 12 * np.log2(f / np.median(f)); st = st[np.abs(st) < 16]
             z = librosa.load(p, sr=16000)[0]; t = " ".join(x.text.strip() for x in W.transcribe(z, language=LI, beam_size=5, condition_on_previous_text=False)[0]); print("  %-22s %5.2f s  altezza %3.0f  inton %4.1f  escur %4.1f  stessa %.2f  chiaro %3.0f  | %s" % (os.path.relpath(p, PROVE)[:-4], len(y) / sr, np.median(f), st.std(), np.percentile(st, 97) - np.percentile(st, 3), chi(p) @ rif[q], chiaro(z, b["testo"]), t), flush=True)
 

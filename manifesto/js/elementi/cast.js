@@ -27,6 +27,7 @@ export const VOLTI = {
   vecchio: { pelata: true, in: (m, W) => W.sottoCappello || W.senzaCapelli || coroncina(m, 'bianco'), capelli: 'bianco', base: { seme: 24, capelli: ['nessuno', 'bianco'], barba: 'bianco', baffi: 'bianco', alto: .95 }, ciglia: false, vestito: 'giacca' },
   // personaggi della storia: volto e costume gia' abbinati
   cesare: { base: { seme: 31, capelli: ['corti', 'blu'], naso: .026 }, ciglia: false, vestito: 'togaPorpora', in: (m, W) => W.sottoCappello || alloro(m) },
+  bruto: { pelata: true, in: (m, W) => W.sottoCappello || W.senzaCapelli || coroncina(m, 'blu'), capelli: 'blu', base: { seme: 38, capelli: ['nessuno', 'blu'], larg: 1.1, naso: .03 }, ciglia: false, vestito: 'toga' },
   dante: { base: { seme: 32, capelli: ['nessuno', 'blu'], naso: .032 }, ciglia: false, vestito: 'dante' },
   leonardo: { base: { seme: 33, capelli: ['nessuno', 'bianco'], baffi: 'bianco' }, chioma: paggio(.36), capelli: 'bianco', k: 1.06, ciglia: false, vestito: 'pittore', in: m => barbaLunga(m) },
   colombo: { base: { seme: 34, capelli: ['nessuno', 'bianco'], naso: .025 }, chioma: paggio(.24), capelli: 'bianco', k: 1.06, ciglia: false, vestito: 'navigatore' },

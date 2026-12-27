@@ -32,7 +32,7 @@ Fatto da `python3 -m manifesto.nomi`: non si scrive a mano. Si usano tali e qual
 | `vicolo` | centro, sinistra, destra, fondo, vicino, muroA, muroB, porta | notte, mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo | uccellini |
 
 ## Attori
-`fiamma` `nonna` `zio` `bimbo` `narratore` `uomo` `romano` `donna` `vecchio` `cesare` `dante` `leonardo` `colombo` `galileo` `garibaldi` `verdi`
+`fiamma` `nonna` `zio` `bimbo` `narratore` `uomo` `romano` `donna` `vecchio` `cesare` `bruto` `dante` `leonardo` `colombo` `galileo` `garibaldi` `verdi`
 
 ## Vestiti
 Dei personaggi fissi: `verde` (fiamma), `cappotto` (fiamma), `mare` (fiamma), `righe` (fiamma), `lavoro` (fiamma), `festa` (fiamma), `casa` (nonna), `domenica` (nonna), `notte` (nonna), `camicia` (zio), `cantastorie` (narratore), `gioco` (bimbo), `verdeC` (donna).

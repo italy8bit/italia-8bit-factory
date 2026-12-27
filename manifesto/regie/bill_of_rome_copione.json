@@ -32,42 +32,62 @@
    "chi": "nonno",
    "testo": "Rome. Forty-four B.C.",
    "regia": "slow, theatrical, starting a legend by the fire",
-   "previsto": 0.4
+   "prova": "bill_of_rome/01_3",
+   "dopo": 0.45,
+   "pausa": 0.3
   },
   {
    "n": "02",
    "chi": "nonno",
    "testo": "Caesar has conquered the *world.*",
    "regia": "grand, epic, proud",
-   "previsto": 3.4
+   "prova": "bill_of_rome/02_1",
+   "dopo": 0.55,
+   "pausa": 0.3
   },
   {
    "n": "03",
    "chi": "nonno",
    "testo": "Only one thing... still *scares* him.",
    "regia": "whispering, suspense, leaning in",
-   "previsto": 6.4
+   "prova": "bill_of_rome/03_2",
+   "dopo": 0.55,
+   "pausa": 0.45,
+   "volume": 2
   },
   {
    "n": "04",
    "chi": "bruto",
    "testo": "Caesar... who pays the *bill?*",
    "regia": "sly, slow, suspicious, polite threat",
-   "previsto": 10.0
+   "prova": "bill_of_rome/04_3",
+   "dopo": 1.0,
+   "pausa": 0.3,
+   "gesto": "chevuoi",
+   "faccia": "scettica"
   },
   {
    "n": "05",
    "chi": "cesare",
    "testo": "I came. I saw...",
    "regia": "solemn, heroic, very important",
-   "previsto": 13.2
+   "prova": "bill_of_rome/05_3",
+   "dopo": 0.55,
+   "pausa": 0.3,
+   "faccia": "fiera",
+   "gesto": "conte"
   },
   {
    "n": "06",
    "chi": "cesare",
    "testo": "I forgot my *wallet.*",
    "regia": "small voice, embarrassed, quick, guilty",
-   "previsto": 15.6
+   "prova": "bill_of_rome/06_2",
+   "dopo": 1.15,
+   "pausa": 0.3,
+   "faccia": "colpevole",
+   "gesto": "confida",
+   "volume": -1
   },
   {
    "n": "07",
@@ -75,29 +95,42 @@
    "testo": "AGAIN?!",
    "detto": "Again?!",
    "regia": "exploding, outraged, shouting",
-   "previsto": 18.0,
-   "forte": true
+   "forte": true,
+   "prova": "bill_of_rome/07_2",
+   "dopo": 0.35,
+   "pausa": 0.3,
+   "faccia": "furiosa",
+   "gesto": "esaspera"
   },
   {
    "n": "08",
    "chi": "nonno",
    "testo": "And that... is why they had *knives.*",
    "regia": "dry, deadpan, closing a legend",
-   "previsto": 20.4
+   "prova": "bill_of_rome/08_2",
+   "dopo": 0.75,
+   "pausa": 0.45,
+   "faccia": "complice"
   },
   {
    "n": "09",
    "chi": "nipote",
    "testo": "Grandpa... that's not in my *book.*",
    "regia": "small boy, suspicious, slow",
-   "previsto": 24.0
+   "prova": "bill_of_rome/09_2",
+   "dopo": 0.95,
+   "pausa": 0.3,
+   "faccia": "scettica"
   },
   {
    "n": "10",
    "chi": "nonno",
    "testo": "Fine. From the top.",
    "regia": "sighing, amused, caught",
-   "previsto": 27.4
+   "prova": "bill_of_rome/10_3",
+   "dopo": 1.0,
+   "pausa": 0.3,
+   "faccia": "stanca"
   }
  ],
  "scene": [
@@ -133,7 +166,11 @@
      "guarda": "noi"
     }
    },
-   "succede": "Cesare, padrone del mondo, cammina nel Foro. Una cosa lo spaventa"
+   "succede": "Cesare, padrone del mondo, cammina nel Foro. Una cosa lo spaventa",
+   "cartello": [
+    "*ROME*",
+    "44 B.C."
+   ]
   },
   {
    "titolo": "Il conto",
@@ -175,6 +212,54 @@
  ],
  "suono": {
   "tono": "D",
-  "tema": "roma"
+  "tema": "roma",
+  "musica": [
+   {
+    "umore": "roma",
+    "da": 0,
+    "a": "03:still",
+    "esce": "taglio"
+   },
+   {
+    "umore": "duello",
+    "da": 10,
+    "a": "05>+0.4",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": 18,
+    "tema": "roma"
+   }
+  ],
+  "colpi": [
+   [
+    "03:still",
+    "sospesa",
+    -2
+   ],
+   [
+    "07",
+    "orchestra"
+   ]
+  ],
+  "effetti": [
+   [
+    "08:knives+0.1",
+    "spada",
+    -1
+   ],
+   [
+    "09-0.5",
+    "carta",
+    -2
+   ]
+  ],
+  "zitto": [
+   [
+    "05>",
+    "07"
+   ]
+  ]
  }
 }
