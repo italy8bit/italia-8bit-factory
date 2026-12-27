@@ -8,9 +8,9 @@ export const ORE = {
   mezzogiorno: { cielo: [[-1, A, 6], [.0, A, 6], [.07, A, 5], [.24, A, 4], [.60, A, 3]], sole: [.5, 5, 1.1], col: [2.6, 2.6, 2.6], amb: .50, disco: [[-.10, .33, -1], .05, 'bianco'] },
   pomeriggio: { cielo: [[-1, R, 6], [.0, R, 6], [.09, B, 6], [.24, A, 6], [.44, A, 5], [.80, A, 4]], sole: [2.6, 1.7, 3.0], col: [2.3, 1.85, 1.65], amb: .44, disco: [[-.01, .10, -1], .075, 'rosso'] },
 };
-/** Da chiamare a ogni fotogramma: mette cielo e luce del giorno. centro = dove servono le ombre. */
-export function giorno(p, ora, centro = [0, 0, 1.5], ampiezza = 6) {
-  const o = ORE[ora]; p.stato.cielo = o.cielo; p.stato.suolo = false; p.stato.stelle = null; p.stato.amb = o.amb; p.stato.glow = .5; p.stato.glowR = 7; p.luce({ tipo: 'sole', pos: o.sole, col: o.col, centro, ampiezza, mappa: 3072 }, { tipo: 'sole', pos: [-.4, 1.2, 3], col: o.schiara || [.42, .42, .44], ombra: false }); return o;
+/** Da chiamare a ogni fotogramma: mette cielo e luce del giorno. centro = dove servono le ombre; verso = -1 quando la camera guarda la spiaggia dal mare (il sole resta davanti ai visi). */
+export function giorno(p, ora, centro = [0, 0, 1.5], ampiezza = 6, verso = 1) {
+  const o = ORE[ora]; p.stato.cielo = o.cielo; p.stato.suolo = false; p.stato.stelle = null; p.stato.amb = o.amb; p.stato.glow = .5; p.stato.glowR = 7; p.luce({ tipo: 'sole', pos: o.sole.map((v, i) => i === 1 ? v : v * verso), col: o.col, centro, ampiezza, mappa: 3072 }, { tipo: 'sole', pos: [-.4 * verso, 1.2, 3 * verso], col: o.schiara || [.42, .42, .44], ombra: false }); return o;
 }
 export const disco = (p, d, ora) => { const [v, r] = ORE[ora].disco, c = p.stato.camera.pos, l = Math.hypot(...v), k = 200; d.radice.position.set(...v.map((x, i) => c[i] + x / l * k)); d.radice.scale.setScalar(r * k); };
 export function spiaggia(p, ora) {

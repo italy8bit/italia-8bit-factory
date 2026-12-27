@@ -4,7 +4,8 @@ I tempi delle parole vengono da regie/<film>_voce.json (li prepara voce.py), la 
   pagine  [["RIGA UNO", "RIGA DUE"], ["PAGINA DOPO"]]: le parole seguono l'ordine in cui sono dette; *parola* resta Sun anche dopo
   h, y    altezza delle lettere (o una per riga) e punto in alto del blocco; se y manca il blocco sta in basso, dentro la zona sicura
   sparse  [[x, y, h], ...]: un posto per ogni parola (per i ciao ciao ciao)
-  resta   secondi che la scritta resta dopo l'ultima parola"""
+  resta   secondi che la scritta resta dopo l'ultima parola
+Di giorno: "testi": "manifesto_giorno" nella regia (ombra Navy al posto dell'alone acceso e nessuna fascia scura dietro)."""
 from __future__ import annotations
 import numpy as np
 from . import colori
@@ -47,7 +48,7 @@ def prepara(f):
     """Impagina tutte le battute una volta sola; se due si toccano, la prima lascia il posto alla seconda."""
     v = f.get("_voce");
     if not v: return []
-    B = sorted((b for b in v["battute"].values() if b.get("scritta")), key=lambda b: b["da"]); P = [impagina(b) for b in B]
+    B = sorted((dict(b, tavolozza=f.get("testi")) for b in v["battute"].values() if b.get("scritta")), key=lambda b: b["da"]); P = [impagina(b) for b in B]
     for i in range(len(B) - 1):
         for q in P[i]: q["via"] = min(q["via"], P[i + 1][0]["da"] - .115)      # finisce di spegnersi prima che entri la parola nuova
     return [(b, ps) for b, ps in zip(B, P)]
@@ -78,7 +79,7 @@ def disegna(img, pronte, t, fps=30):
             x = min(max(q["x"] + dx, larghezza(q["p"], h) // 2 + 4), W - larghezza(q["p"], h) // 2 - 4)
             gruppi.setdefault(q["y"] if s.get("modo") != "sparse" else (i, q["y"]), []).append((q["p"], h, col, 3, x, q["y"] + q["h"] + (h - q["h"]) // 2 + dy, st, max(0, g), tg))
         for y, L in gruppi.items():
-            y = y[1] if isinstance(y, tuple) else y; hm = max(l[1] for l in L); y0 = max(0, y - DIM - hm // 2 - 6); h0 = min(H - y0, hm * 2 + 2 * DIM + 12); rgb, a = _strato(tuple(L), W, h0, y0, colori.ORA.nome); z = img[y0:y0 + h0]; z[:] = np.round(rgb * a[..., None] + z * (1 - a[..., None])).astype(np.uint8)
+            y = y[1] if isinstance(y, tuple) else y; hm = max(l[1] for l in L); y0 = max(0, y - DIM - hm // 2 - 6); h0 = min(H - y0, hm * 2 + 2 * DIM + 12); rgb, a = _strato(tuple(L), W, h0, y0, b.get("tavolozza") or colori.ORA.nome); z = img[y0:y0 + h0]; z[:] = np.round(rgb * a[..., None] + z * (1 - a[..., None])).astype(np.uint8)
     return img
 
 
@@ -86,7 +87,7 @@ def veli(pronte, t, forza=.62):
     """Le fasce scure dietro alle parole, nel formato di film.velo."""
     out = []
     for b, ps in pronte:
-        k = b["scritta"].get("velo", forza)
+        k = b["scritta"].get("velo", 0 if b.get("tavolozza") else forza)
         if not k or b["scritta"].get("modo") == "sparse": continue
         for via in sorted({q["via"] for q in ps}):
             g = [q for q in ps if q["via"] == via]; y0, y1 = min(q["y"] for q in g), max(q["y"] + q["h"] for q in g); out.append(dict(da=min(q["da"] for q in g), a=via, y=y0, h=y1 - y0, velo=k))

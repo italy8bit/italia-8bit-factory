@@ -1,186 +1,69 @@
 {
  "film": "two_hours",
  "titolo": "The Two-Hour Rule",
- "stato": "PROPOSTA: copione da approvare",
+ "stato": "APPROVATO da Giulio il 27/12/2026",
  "durata": 60,
- "attrice": {
-  "nome": "Fiamma",
-  "campione": "fiamma.wav",
-  "chi": "voce inventata con VoxCPM2 (Apache-2.0) partendo da una descrizione: donna sui trent'anni, leggero accento italiano. Non e' la copia di una persona vera."
- },
+ "scene_js": "due_ore",
+ "testi": "manifesto_giorno",
+ "attrice": {"nome": "Fiamma", "campione": "fiamma.wav", "chi": "voce inventata con VoxCPM2 (Apache-2.0) partendo da una descrizione: donna sui trent'anni, leggero accento italiano. Non e' la copia di una persona vera."},
  "scene": [
-  {
-   "titolo": "1 La corsa",
-   "da": 0,
-   "a": 6
-  },
-  {
-   "titolo": "2 La regola",
-   "da": 6,
-   "a": 16
-  },
-  {
-   "titolo": "3 Prima ora",
-   "da": 16,
-   "a": 27
-  },
-  {
-   "titolo": "4 Seconda ora",
-   "da": 27,
-   "a": 41
-  },
-  {
-   "titolo": "5 Il conto alla rovescia",
-   "da": 41,
-   "a": 49
-  },
-  {
-   "titolo": "6 La pesca",
-   "da": 49,
-   "a": 60
-  }
+  {"titolo": "1 La corsa", "da": 0, "a": 6},
+  {"titolo": "2 La regola", "da": 6, "a": 16},
+  {"titolo": "3 Prima ora", "da": 16, "a": 27},
+  {"titolo": "4 Seconda ora", "da": 27, "a": 41},
+  {"titolo": "5 Il conto alla rovescia", "da": 41, "a": 49},
+  {"titolo": "6 La pesca", "da": 49, "a": 60}
  ],
  "battute": [
-  {
-   "n": "01",
-   "chi": "lei",
-   "testo": "Finally... the sea!",
-   "regia": "running and laughing, out of breath, pure joy, a child again",
-   "previsto": 0.5
-  },
-  {
-   "n": "02",
-   "chi": "nonna",
-   "testo": "Did you EAT?",
-   "regia": "old grandmother shouting from far away on a beach, loud, raspy, suspicious",
-   "previsto": 3
-  },
-  {
-   "n": "03",
-   "chi": "lei",
-   "testo": "I had a peach.",
-   "regia": "tiny guilty voice, frozen, caught red-handed",
-   "previsto": 4.5
-  },
-  {
-   "n": "04",
-   "chi": "lei",
-   "testo": "In Italy, if you eat, you don't swim.",
-   "regia": "dry, confiding, close to the microphone, amused storyteller",
-   "previsto": 6.5
-  },
-  {
-   "n": "05",
-   "chi": "lei",
-   "testo": "For two hours.",
-   "regia": "flat, grave, like reading a prison sentence",
-   "previsto": 10
-  },
-  {
-   "n": "06",
-   "chi": "lei",
-   "testo": "Is it science? No. It's Nonna.",
-   "detto": "Is it science? No. It's Nohnna.",
-   "regia": "quick innocent question, then deadpan, then almost with fear and respect",
-   "previsto": 12.5
-  },
-  {
-   "n": "07",
-   "chi": "lei",
-   "testo": "Hour one.",
-   "regia": "tired war diary, low, dramatic",
-   "previsto": 16.5
-  },
-  {
-   "n": "08",
-   "chi": "lei",
-   "testo": "The sea is right there. I think it's laughing at me.",
-   "regia": "whispering, a little paranoid, funny",
-   "previsto": 19
-  },
-  {
-   "n": "09",
-   "chi": "lei",
-   "testo": "Maybe... just my feet?",
-   "regia": "sweet, sly, negotiating, rising",
-   "previsto": 23
-  },
-  {
-   "n": "10",
-   "chi": "nonna",
-   "testo": "Feet are swimming!",
-   "regia": "grandmother, instant, sharp, without even looking",
-   "previsto": 25
-  },
-  {
-   "n": "11",
-   "chi": "lei",
-   "testo": "Hour two. I've forgotten my name.",
-   "regia": "croaky, sun-dazed, over-dramatic",
-   "previsto": 28
-  },
-  {
-   "n": "12",
-   "chi": "nonna",
-   "testo": "Carla didn't wait.",
-   "regia": "whispering, ominous, a grandmother telling a ghost story",
-   "previsto": 31.5
-  },
-  {
-   "n": "13",
-   "chi": "lei",
-   "testo": "And?",
-   "regia": "scared, breathless, tiny",
-   "previsto": 34
-  },
-  {
-   "n": "14",
-   "chi": "nonna",
-   "testo": "She lives in Milan now.",
-   "regia": "low, tragic, slow, final",
-   "previsto": 36.5
-  },
-  {
-   "n": "15",
-   "chi": "lei",
-   "testo": "Three... two... one...",
-   "regia": "whispering, trembling with excitement, growing",
-   "previsto": 41.5
-  },
-  {
-   "n": "16",
-   "chi": "lei",
-   "testo": "I'm FREE!",
-   "regia": "explosive, screaming with joy, running",
-   "previsto": 45
-  },
-  {
-   "n": "17",
-   "chi": "nonna",
-   "testo": "Peach?",
-   "regia": "very sweet, loving, innocent grandmother",
-   "previsto": 49.5
-  },
-  {
-   "n": "18",
-   "chi": "lei",
-   "testo": "Aww, grazie!",
-   "regia": "melting, touched, mouth full",
-   "previsto": 51.5
-  },
-  {
-   "n": "19",
-   "chi": "lei",
-   "testo": "Oh no.",
-   "regia": "slow horror, tiny, chewing stops",
-   "previsto": 54.5
-  },
-  {
-   "n": "20",
-   "chi": "nonna",
-   "testo": "Two hours.",
-   "regia": "calm, satisfied, smiling, unstoppable",
-   "previsto": 56.5
-  }
+  {"n": "01", "chi": "lei", "testo": "Finally... the sea!", "regia": "running and laughing, out of breath, pure joy, a child again", "previsto": 0.5, "scritta": {"modo": "grida", "pagine": [["FINALLY..."], ["*THE SEA!*"]], "h": [[38], [50]], "y": 100}},
+  {"n": "02", "chi": "nonna", "testo": "Did you EAT?", "regia": "old grandmother shouting from far away on a beach, loud, raspy, suspicious", "previsto": 3, "scritta": {"modo": "grida", "pagine": [["DID YOU", "*EAT?*"]], "h": [28, 52]}},
+  {"n": "03", "chi": "lei", "testo": "I had a peach.", "regia": "tiny guilty voice, frozen, caught red-handed", "previsto": 4.5, "scritta": {"modo": "sussurra", "pagine": [["I HAD", "A *PEACH.*"]], "h": [22, 26]}},
+  {"n": "04", "chi": "lei", "testo": "In Italy, if you eat, you don't swim.", "regia": "dry, confiding, close to the microphone, amused storyteller", "previsto": 6.5, "scritta": {"modo": "normale", "pagine": [["IN ITALY,", "IF YOU *EAT,*"], ["YOU *DON'T*", "*SWIM.*"]], "h": 30}},
+  {"n": "05", "chi": "lei", "testo": "For two hours.", "regia": "flat, grave, like reading a prison sentence", "previsto": 10, "scritta": {"modo": "piatto", "pagine": [["FOR", "*TWO HOURS.*"]], "h": [26, 38]}},
+  {"n": "06", "chi": "lei", "testo": "Is it science? No. It's Nonna.", "detto": "Is it science? No. It's Nohnna.", "regia": "quick innocent question, then deadpan, then almost with fear and respect", "previsto": 12.5, "scritta": {"modo": "normale", "pagine": [["IS IT", "*SCIENCE?*"], ["NO."], ["IT'S *NONNA.*"]], "h": [[28, 34], [40], [34]]}},
+  {"n": "07", "chi": "lei", "testo": "Hour one.", "regia": "tired war diary, low, dramatic", "previsto": 16.5, "scritta": {"modo": "titolo", "pagine": [["*HOUR ONE.*"]], "h": 44, "y": 450}},
+  {"n": "08", "chi": "lei", "testo": "The sea is right there. I think it's laughing at me.", "regia": "whispering, a little paranoid, funny", "previsto": 19, "scritta": {"modo": "sussurra", "pagine": [["THE SEA IS", "*RIGHT THERE.*"], ["I THINK IT'S", "*LAUGHING*", "AT ME."]], "h": [[22, 26], [22, 28, 22]]}},
+  {"n": "09", "chi": "lei", "testo": "Maybe... just my feet?", "regia": "sweet, sly, negotiating, rising", "previsto": 23, "scritta": {"modo": "normale", "pagine": [["MAYBE..."], ["JUST MY *FEET?*"]], "h": [[28], [32]]}},
+  {"n": "10", "chi": "nonna", "testo": "Feet are swimming!", "regia": "grandmother, instant, sharp, without even looking", "previsto": 25, "scritta": {"modo": "grida", "pagine": [["FEET *ARE*", "*SWIMMING!*"]], "h": [34, 42]}},
+  {"n": "11", "chi": "lei", "testo": "Hour two. I've forgotten my name.", "regia": "croaky, sun-dazed, over-dramatic", "previsto": 28, "scritta": {"modo": "titolo", "pagine": [["*HOUR TWO.*"], ["I'VE FORGOTTEN", "MY *NAME.*"]], "h": [[44], [26, 30]]}},
+  {"n": "12", "chi": "nonna", "testo": "Carla didn't wait.", "regia": "whispering, ominous, a grandmother telling a ghost story", "previsto": 31.5, "scritta": {"modo": "sussurra", "pagine": [["CARLA", "*DIDN'T WAIT.*"]], "h": [26, 28]}},
+  {"n": "13", "chi": "lei", "testo": "And?", "regia": "scared, breathless, tiny", "previsto": 34, "scritta": {"modo": "sussurra", "pagine": [["AND?"]], "h": 34}},
+  {"n": "14", "chi": "nonna", "testo": "She lives in Milan now.", "regia": "low, tragic, slow, final", "previsto": 36.5, "scritta": {"modo": "piatto", "pagine": [["SHE LIVES", "IN *MILAN*"], ["NOW."]], "h": [[28, 34], [34]]}},
+  {"n": "15", "chi": "lei", "testo": "Three... two... one...", "regia": "whispering, trembling with excitement, growing", "previsto": 41.5, "scritta": {"modo": "normale", "pagine": [["*THREE...*"], ["*TWO...*"], ["*ONE...*"]], "h": [[30], [40], [52]]}},
+  {"n": "16", "chi": "lei", "testo": "I'm FREE!", "regia": "explosive, screaming with joy, running", "previsto": 45, "scritta": {"modo": "grida", "pagine": [["I'M", "*FREE!*"]], "h": [30, 60], "y": 100}},
+  {"n": "17", "chi": "nonna", "testo": "Peach?", "regia": "very sweet, loving, innocent grandmother", "previsto": 49.5, "scritta": {"modo": "normale", "pagine": [["*PEACH?*"]], "h": 38}},
+  {"n": "18", "chi": "lei", "testo": "Aww, grazie!", "regia": "melting, touched, mouth full", "previsto": 51.5, "scritta": {"modo": "normale", "pagine": [["AWW, *GRAZIE!*"]], "h": 32}},
+  {"n": "19", "chi": "lei", "testo": "Oh no.", "regia": "slow horror, tiny, chewing stops", "previsto": 54.5, "scritta": {"modo": "piatto", "pagine": [["OH *NO.*"]], "h": 42}},
+  {"n": "20", "chi": "nonna", "testo": "Two hours.", "regia": "calm, satisfied, smiling, unstoppable", "previsto": 56.5, "scritta": {"modo": "piatto", "pagine": [["*TWO HOURS.*"]], "h": 38}}
+ ],
+ "quadri": [
+  {"da": "01", "ora": "mattina", "verso": -1, "centro": [0, 0.6, 1.2], "cose": ["cabine", "ombrelloni"], "cam": {"pos": [0.35, 0.75, -3.3], "guarda": [0, 1.12, 0.9], "fov": 40, "rullio": 3}, "lei": {"z": 0.9, "ry": 3.241592653589793, "atto": "cammina", "q": {"giro": 0.5, "passo": 0.95, "fase": 0.02}, "braccia": "cielo", "busto": 0.12, "viso": {"bocca": 0.9, "ciglia": 1.4, "sorriso": 1, "occhi": 1.1}}},
+  {"da": "02", "ora": "mattina", "verso": -1, "centro": [0, 0.6, 2.2], "largo": 6, "cose": ["cabine", "ombrelloni"], "cam": {"pos": [0, 1.5, -2.5], "guarda": [0.16, 1.4, 1.2], "fov": 42}, "lei": {"x": -0.24, "z": 0.9, "ry": 3.141592653589793, "atto": "fermo", "viso": {"occhi": 1.35, "ciglia": 1.7, "sorriso": -0.35, "bocca": 0.12, "sguardo": [0.9, 0]}}, "nonna": {"x": 0.8, "z": 3.2, "ry": 3.2615926535897932, "atto": "chiama", "viso": {"bocca": 0.95, "occhi": 1.1}}},
+  {"da": "03", "ora": "mattina", "verso": -1, "centro": [0, 0.8, 1], "largo": 4, "cose": ["cabine", "ombrelloni"], "cam": {"pos": [0, 1.5, -0.9999999999999999], "guarda": [0.0, 1.36, 0.9], "fov": 38}, "lei": {"z": 0.9, "ry": 3.141592653589793, "atto": "racconta", "viso": {"bocca": 0.12, "sorriso": -0.15, "storta": 0.6, "ciglia": 1.2, "aggrotta": -0.7, "sguardo": [-0.9, -0.25], "occhi": 1.1}}},
+  {"da": "04", "ora": "mattina", "cose": ["ombrellone", "sdraio", "telo", "secchio"], "cam": {"pos": [0, 1.5, 3.3], "guarda": [0, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "atto": "confida", "viso": {"bocca": 0.3}}},
+  {"da": "05", "ora": "mattina", "cose": ["ombrellone", "sdraio", "telo", "secchio"], "cam": {"pos": [0, 1.46, 3.0], "guarda": [0, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "atto": "fermo", "viso": {"occhi": 0.62, "ciglia": -0.25, "sorriso": -0.35, "bocca": 0.14}}},
+  {"da": "06", "ora": "mattina", "cose": ["ombrellone", "sdraio", "telo", "secchio"], "cam": {"pos": [0, 1.5, 3.4000000000000004], "guarda": [0, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "atto": "boh", "viso": {"ciglia": 1.2, "sorriso": 0.1, "bocca": 0.3}}},
+  {"da": ["06", "no"], "ora": "mattina", "cose": ["ombrellone", "sdraio", "telo", "secchio"], "cam": {"pos": [0, 1.5, 3.3], "guarda": [0, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "atto": "nono", "viso": {"occhi": 0.62, "ciglia": -0.1, "sorriso": -0.3, "bocca": 0.25}}},
+  {"da": ["06", "it's"], "ora": "mattina", "cose": ["ombrellone", "sdraio", "telo", "secchio"], "cam": {"pos": [0.05, 1.5, 4.45], "guarda": [0.05, 1.33, 1.3], "fov": 36}, "lei": {"x": -0.34, "z": 1.45, "atto": "confida", "viso": {"bocca": 0.2, "occhi": 1.25, "ciglia": 1.2, "sorriso": -0.3}}, "nonna": {"x": 0.42, "z": 1.0, "ry": -0.12, "atto": "fianchi", "viso": {"aggrotta": 0.9, "sorriso": -0.4, "sguardo": [-0.7, -0.1]}}},
+  {"da": "07", "ora": "mattina", "cose": ["ombrellone", "sdraio", "telo", "secchio"], "largo": 6, "cam": {"pos": [-0.05, 1.45, 6.5], "guarda": [0.08, 1.02, 1.2], "fov": 42}, "lei": {"x": -0.62, "z": 1.55, "y": 0.05, "ry": 0.25, "atto": "conte", "seduta": 0.1, "viso": {"sorriso": -0.6, "aggrotta": 0.4}}, "nonna": {"x": 0.78, "z": 1.78, "ry": -0.4, "atto": "siede", "seduta": 0.42, "busto": -0.12, "viso": {"sorriso": 0.7}}},
+  {"da": "08", "ora": "mattina", "cose": ["ombrellone", "sdraio", "telo", "secchio"], "cam": {"pos": [0.1, 1.5, 3.1500000000000004], "guarda": [0, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "ry": 0.12, "atto": "sussurra", "viso": {"bocca": 0.25, "sguardo": [-1, 0.05], "ciglia": 0.9, "sorriso": 0.1, "occhi": 1.15}}},
+  {"da": ["08", "i"], "ora": "mattina", "cose": ["ombrellone", "sdraio", "telo", "secchio"], "cam": {"pos": [0.1, 1.48, 2.9000000000000004], "guarda": [0, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "ry": 0.12, "atto": "sussurra", "viso": {"bocca": 0.25, "sguardo": [0.2, 0], "ciglia": 1.4, "aggrotta": -0.6, "sorriso": -0.2, "occhi": 1.3}}},
+  {"da": "09", "ora": "mattina", "cose": ["telo", "secchio"], "centro": [0, 0.3, 0.6], "largo": 4, "cam": {"pos": [-1.25, 0.42, 1.75], "guarda": [0.02, 0.3, 0.12], "fov": 40}, "lei": {"z": 0.55, "ry": 3.4916, "atto": "fermo", "posa": {"pS": {"p": [0.12, 0.13, 0.38], "rx": -0.35}}, "viso": {"sorriso": 0.9, "sguardo": [0.4, -0.6]}}},
+  {"da": "10", "ora": "mattina", "cose": ["ombrellone", "sdraio", "telo", "secchio"], "cam": {"pos": [-0.05, 1.22, 3.95], "guarda": [0.72, 1.1, 1.78], "fov": 38}, "nonna": {"x": 0.78, "z": 1.78, "ry": -0.4, "atto": "nono", "seduta": 0.42, "busto": -0.12, "viso": {"occhi": 0.14, "bocca": 0.6, "sorriso": -0.1, "aggrotta": 0.8}}},
+  {"da": "11", "ora": "mezzogiorno", "cose": ["telo", "secchio"], "cam": {"pos": [0.1, 1.0, 3.5], "guarda": [0, 1.42, 1.3], "fov": 38, "rullio": -3}, "lei": {"z": 1.3, "atto": "esaspera", "viso": {"bocca": 0.2, "occhi": 0.35, "sorriso": -0.5}}},
+  {"da": "12", "ora": "mezzogiorno", "cose": [["ombrellone", {"x": 1.25, "z": -1.6, "rz": -0.05}], "sdraio", "telo", "secchio"], "cam": {"pos": [0.02, 1.45, 4.5], "guarda": [0.02, 1.3, 1.3], "fov": 35}, "lei": {"x": -0.36, "z": 1.3, "ry": 0.38, "atto": "fermo", "viso": {"occhi": 1.25, "ciglia": 1.3, "sorriso": -0.3, "sguardo": [0.6, 0]}}, "nonna": {"x": 0.36, "z": 1.25, "ry": -0.42, "atto": "sussurra", "viso": {"bocca": 0.35, "occhi": 1.15, "ciglia": 1.2, "aggrotta": 0.3, "sorriso": -0.1}}},
+  {"da": "13", "ora": "mezzogiorno", "cose": [["ombrellone", {"x": 1.25, "z": -1.6, "rz": -0.05}], "sdraio", "telo", "secchio"], "cam": {"pos": [-0.05, 1.5, 2.9000000000000004], "guarda": [0, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "ry": 0.15, "atto": "scandalo", "viso": {"bocca": 0.35, "larga": 0.1, "occhi": 1.35, "ciglia": 1.6}}},
+  {"da": "14", "ora": "mezzogiorno", "cose": [["ombrellone", {"x": 1.25, "z": -1.6, "rz": -0.05}], "sdraio", "telo", "secchio"], "cam": {"pos": [0.1, 1.42, 3.25], "guarda": [0.2, 1.32, 1.3], "fov": 36}, "nonna": {"x": 0.2, "z": 1.3, "ry": -0.08, "atto": "sollievo", "viso": {"bocca": 0.25, "occhi": 0.3, "aggrotta": -1, "ciglia": 0.6, "sorriso": -0.7}}},
+  {"da": "15", "ora": "mezzogiorno", "cose": ["telo", "secchio"], "cam": {"pos": [-0.05, 1.5, 3.8499999999999996], "guarda": [-0.05, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "atto": "conta", "q": {"n": 3}, "viso": {"bocca": 0.3, "occhi": 1.15, "ciglia": 1}, "x": 0.1}},
+  {"da": ["15", "two"], "ora": "mezzogiorno", "cose": ["telo", "secchio"], "cam": {"pos": [-0.05, 1.5, 3.6500000000000004], "guarda": [-0.05, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "atto": "conta", "q": {"n": 2}, "viso": {"bocca": 0.3, "occhi": 1.25, "ciglia": 1.3}, "x": 0.1}},
+  {"da": ["15", "one"], "ora": "mezzogiorno", "cose": ["telo", "secchio"], "cam": {"pos": [-0.05, 1.5, 3.4000000000000004], "guarda": [-0.05, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "atto": "conta", "q": {"n": 1}, "viso": {"bocca": 0.35, "occhi": 1.4, "ciglia": 1.7}, "x": 0.1}},
+  {"da": "16", "ora": "mezzogiorno", "verso": -1, "centro": [0, 0.6, 1.2], "cose": ["cabine", "ombrelloni"], "cam": {"pos": [0.2, 0.5, -2.7], "guarda": [0, 1.46, 0.9], "fov": 46, "rullio": -5}, "lei": {"z": 0.9, "ry": 3.141592653589793, "atto": "esulta", "viso": {"bocca": 1.05, "ciglia": 1.6, "sorriso": 1, "occhi": 1.15}}},
+  {"da": 46.4, "nota": "corre verso il mare", "ora": "mezzogiorno", "cose": [], "largo": 6, "centro": [0, 0.4, 0.6], "cam": {"pos": [0.75, 0.95, 4.6], "guarda": [-0.05, 1.05, 0.2], "fov": 42, "rullio": -4}, "lei": {"z": 0.4, "ry": 2.891592653589793, "atto": "cammina", "q": {"giro": 0.5, "passo": 0.95, "fase": 0.02}, "braccia": "cielo", "busto": 0.18}},
+  {"da": "17", "ora": "pomeriggio", "cose": [["ombrellone", {"x": 1.25, "z": -1.6, "rz": -0.05}], "sdraio", "telo", "secchio"], "cam": {"pos": [-0.12, 1.42, 3.6], "guarda": [0.02, 1.22, 1.3], "fov": 38}, "nonna": {"z": 1.3, "ry": 0, "atto": "porge", "pesca": "intera", "q": {"x": 0.06, "y": 1.24, "z": 0.42}, "viso": {"bocca": 0.2, "sorriso": 1, "ciglia": 0.9, "occhi": 1.05}}},
+  {"da": "18", "ora": "pomeriggio", "cose": [["ombrellone", {"x": 1.25, "z": -1.6, "rz": -0.05}], "sdraio", "telo", "secchio"], "cam": {"pos": [0, 1.5, 3.55], "guarda": [0, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "atto": "fermo", "pesca": "intera", "viso": {"bocca": 0.15, "sorriso": 1, "occhi": 0.3, "ciglia": 0.6, "aggrotta": -0.7}, "testa": [0, 0, 0.14], "x": 0.07}},
+  {"da": 53.2, "ora": "pomeriggio", "cose": [["ombrellone", {"x": 1.25, "z": -1.6, "rz": -0.05}], "sdraio", "telo", "secchio"], "cam": {"pos": [0, 1.5, 3.55], "guarda": [0, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "atto": "fermo", "pesca": "morsa", "gira": -0.55, "viso": {"sorriso": 1, "occhi": 0.12, "ciglia": 0.6, "aggrotta": -0.5}, "testa": [0.03, 0, 0.08], "x": 0.07}, "nota": "morde la pesca"},
+  {"da": "19", "ora": "pomeriggio", "cose": [["ombrellone", {"x": 1.25, "z": -1.6, "rz": -0.05}], "sdraio", "telo", "secchio"], "cam": {"pos": [0, 1.5, 3.55], "guarda": [0, 1.36, 1.3], "fov": 38}, "lei": {"z": 1.3, "atto": "fermo", "pesca": "morsa", "gira": -0.55, "viso": {"bocca": 0.14, "sorriso": -0.7, "occhi": 1.35, "ciglia": 1.7, "sguardo": [-0.35, -0.8]}, "testa": [0.08, 0, 0], "x": 0.07}},
+  {"da": "20", "ora": "pomeriggio", "cose": [["ombrellone", {"x": 1.25, "z": -1.6, "rz": -0.05}], "sdraio", "telo", "secchio"], "cam": {"pos": [0.02, 1.45, 4.9], "guarda": [0.02, 1.28, 1.3], "fov": 35}, "lei": {"x": -0.32, "z": 1.3, "ry": 0.1, "atto": "fermo", "pesca": "morsa", "gira": -0.55, "viso": {"sorriso": -0.6, "occhi": 1.3, "ciglia": 1.5}, "mano": [0.12, 1.16, 0.34]}, "nonna": {"x": 0.42, "z": 1.2, "ry": -0.2, "atto": "conte", "viso": {"bocca": 0.2, "sorriso": 1, "occhi": 0.6, "ciglia": 0.4}}},
+  {"da": 58.5, "ora": "pomeriggio", "cose": ["ombrellone", "sdraio", "telo", "secchio"], "largo": 6, "cam": {"pos": [0, 1.45, 5.2], "guarda": [0, 1.15, 0.4], "fov": 40}, "lei": {"z": 0.75, "ry": 3.141592653589793, "atto": "fermo", "testa": [0, 0, 0]}, "nota": "torna a guardare il mare"}
  ]
 }

@@ -21,11 +21,11 @@ def carica(nome):
 
 
 def opzioni(f, s):
-    """Quello che la scena deve sapere della voce: le battute vicine e la bocca di chi parla nei suoi secondi. Vuoto per i film muti."""
-    v = f.get("_voce")
-    if not v: return {}
+    """Quello che la scena deve sapere: le opzioni scritte nella regia ("opz") e la voce, cioe' le battute vicine e la bocca di chi parla nei suoi secondi."""
+    v = f.get("_voce"); z = s.get("opz") or {}
+    if not v: return z
     k = v["fps"]; i0, i1 = max(0, round(s["da"] * k) - 3), round(s["a"] * k) + 3
-    return dict(da=round(s["da"] - s.get("t0", 0), 4), voce=dict(fps=k, battute={n: {c: b[c] for c in ("da", "a", "chi", "parole")} for n, b in v["battute"].items() if b["a"] > s["da"] - .6 and b["da"] < s["a"] + .6}, bocca={c: dict(i=i0, a=b["a"][i0:i1], l=b["l"][i0:i1], e=b["e"][i0:i1]) for c, b in v["bocca"].items()}))
+    return z | dict(da=round(s["da"] - s.get("t0", 0), 4), voce=dict(fps=k, battute={n: {c: b[c] for c in ("da", "a", "chi", "parole")} for n, b in v["battute"].items() if b["a"] > s["da"] - .6 and b["da"] < s["a"] + .6}, bocca={c: dict(i=i0, a=b["a"][i0:i1], l=b["l"][i0:i1], e=b["e"][i0:i1]) for c, b in v["bocca"].items()}))
 
 
 def _legge(*p): return re.sub(r"(?m)^\s*//.*\n", "", open(os.path.join(QUI, *p), encoding="utf8").read())      # senza le righe di commento

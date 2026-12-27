@@ -119,7 +119,54 @@ def ceramica(forte=1.): t = tempo(.32); return (sum(a * np.sin(2 * np.pi * f * t
 def sorso(d=.55): n = int(d * SR); u = np.linspace(0, 1, n); x = rumore(d, 400); return (filtra(x, 700, 1500, 2) * (1 - u) + filtra(x, 1500, 3400, 2) * u) * np.sin(np.pi * u) ** 1.5 * (.7 + .3 * np.sin(2 * np.pi * 27 * np.arange(n) / SR)) * 1.6
 def rincorsa(d=1.): n = int(d * SR); u = np.linspace(0, 1, n); return (filtra(rumore(d, 500), 900, 9000, 1) * u ** 2.6 * .7 + np.sin(2 * np.pi * np.cumsum(220 * 2 ** (2 * u ** 1.5)) / SR) * u ** 3 * .22) * busta(n, .01, .012)
 def colpo(d=1.6): t = tempo(d); return np.sin(2 * np.pi * np.cumsum(38 + 60 * np.exp(-t * 12)) / SR) * np.exp(-t * 3.2) * .9 * busta(len(t), .002, .2)
+def onde(d, seme=0):
+    """Mare calmo, stereo: tre file di onde che arrivano, si rompono e si ritirano. Periodico su d: il loop non si sente."""
+    n = int(round(d * SR)); u = np.arange(n) / n; r = np.random.default_rng(800 + seme); o = np.zeros((n, 2)); giri = max(1, round(d / 7.5))
+    for i, (g, pan) in enumerate(((giri, .3), (max(1, giri - 1), .7), (giri + 2, .5))):
+        p = (g * u + i * .37) % 1; e = np.where(p < .34, (p / .34) ** 2 * (3 - 2 * p / .34), np.clip(1 - (p - .34) / .66, 0, 1) ** 1.7); x = r.uniform(-1, 1, (n, 2)); y = filtra(x, 90, 620, 1) * (.25 + .75 * e)[:, None] * 1.3 + filtra(x, 700, 5200, 1) * (e ** 3)[:, None]
+        o += y * np.array([1.4 - pan, .4 + pan]) * (1, .8, .55)[i]
+    return o / 2
 def onda_piatto(d=2.2): x = filtra(rumore(d, 600), 3500, 14000, 1); return x * np.exp(-tempo(d) * 2.6) * .5 * busta(len(x), .001, .3)
+
+
+# ------------------------------------------------------------------ voce
+QUI = os.path.dirname(os.path.abspath(__file__))
+
+
+def leggi(p):
+    with wave.open(p) as w: return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float) / 32768
+
+
+def comprimi(y, soglia=-22., rapporto=2.6, att=.006, ril=.12):
+    """Compressore dolce: avvicina i sussurri alle urla senza schiacciare la recitazione."""
+    n = int(.002 * SR); k = len(y) // n + 1; p = np.pad(y, (0, k * n - len(y))).reshape(k, n); d = 20 * np.log10(np.sqrt((p ** 2).mean(1)) + 1e-6); e = np.zeros(k); x = -90.
+    ca, cr = np.exp(-.002 / att), np.exp(-.002 / ril)
+    for i, v in enumerate(d): c = ca if v > x else cr; x = c * x + (1 - c) * v; e[i] = x
+    g = -np.maximum(0, e - soglia) * (1 - 1 / rapporto); return y * 10 ** (np.interp(np.arange(len(y)), np.arange(k) * n + n / 2, g) / 20)
+
+
+def dolci_esse(y, tetto=-10.):
+    """De-esser: sopra i 4,5 kHz niente supera le vocali meno 10 dB, cosi' le S non tagliano. Le vocali non si toccano."""
+    alta = filtra(y, 4500, 0, 2); n = int(.001 * SR); k = len(y) // n + 1; liv = lambda x: 10 * np.log10((np.pad(x, (0, k * n - len(x))).reshape(k, n) ** 2).mean(1) + 1e-10)
+    v = liv(filtra(y, 150, 4000, 2)); v = 10 * np.log10(np.convolve(10 ** (v / 10), np.ones(10) / 10, "same")); rif = np.percentile(v[v > v.max() - 40], 85); e = np.convolve(10 ** (liv(alta) / 10), np.ones(5) / 5, "same"); e = 10 * np.log10(e + 1e-10); g = -np.maximum(0, e - rif - tetto) * .85
+    h = np.hanning(17); g = np.convolve(np.minimum(np.minimum(g, np.roll(g, 3)), np.roll(g, -3)), h / h.sum(), "same"); return y - alta + alta * 10 ** (np.interp(np.arange(len(y)), np.arange(k) * n + n / 2, g) / 20)
+
+
+def presenza(y, basso=0.):
+    """Un filo d'aria sulle consonanti e, per le confidenze, piu' corpo in basso (microfono vicino)."""
+    X = np.fft.rfft(y); f = np.fft.rfftfreq(len(y), 1 / SR) + 1e-9; g = 1 / np.sqrt(1 + (85 / f) ** 6) * (1 + .32 * np.exp(-(np.log2(f / 4200) / .8) ** 2)) * (1 + basso * np.exp(-(np.log2(f / 190) / .7) ** 2)) * (1 - .18 * np.exp(-(np.log2(f / 420) / .5) ** 2)); return np.fft.irfft(X * g, n=len(y))
+
+
+def recitata(f, film, presa=None):
+    """Le battute del film al loro posto. presa = {battuta: (stanza, eco, lontano, pan, guadagno, vicino)}: come suona ognuna. Torna (voce asciutta, voce con la sua stanza) e i tratti in cui qualcuno parla."""
+    D = f["durata"]; V = f["_voce"]; asc, stanza, eco = Nastro(D), Nastro(D), Nastro(D); tratti = []
+    for n, b in V["battute"].items():
+        y = leggi(os.path.join(QUI, "voci", film, n + ".wav")); st, ec, lon, pan, g, vic = tuple((presa or {}).get(n, ())) + (0,) * (6 - len((presa or {}).get(n, ()))); y = dolci_esse(comprimi(presenza(y, .5 * vic)));
+        if lon: y = filtra(y, 240, 6500, 1)
+        k = 10 ** (g / 20); asc.metti(y, b["da"], k, pan); stanza.metti(y, b["da"], k * st, pan); eco.metti(y, b["da"], k * ec, pan); W = b["parole"]; ini = W[0]["da"]
+        for w, dopo in zip(W, W[1:] + [None]):
+            if dopo is None or dopo["da"] - w["a"] > .3: tratti.append((ini - .06, w["a"] + .02)); ini = dopo and dopo["da"]
+    r = stanza.sala(.9, 21, 5200) * 1.0 + eco.eco(.25, .5, 3, 3000) + eco.sala(1.9, 22, 3600) * .8; return asc.b, r, tratti
 
 
 # ------------------------------------------------------------------ finitura

@@ -73,11 +73,7 @@ def grilli(d, seme=0):
 
 def voce_ospite(nome, da=0., a=None):
     """Un "Ciao!" di chi sta attorno (voci inventate, manifesto/voci/ospiti)."""
-    y = leggi(os.path.join(QUI, "voci", "ospiti", nome + ".wav"))[int(da * SR):None if a is None else int(a * SR)].copy(); k = int(.03 * SR); y[-k:] *= np.linspace(1, 0, k); return y
-
-
-def leggi(p):
-    with wave.open(p) as w: return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float) / 32768
+    y = S.leggi(os.path.join(QUI, "voci", "ospiti", nome + ".wav"))[int(da * SR):None if a is None else int(a * SR)].copy(); k = int(.03 * SR); y[-k:] *= np.linspace(1, 0, k); return y
 
 
 def frena(x, t0, d=.4):
@@ -161,41 +157,12 @@ def _dentro(D, tratti, sale=.01, scende=.01):
 
 
 # ------------------------------------------------------------------ voce
-#        stanza  eco    lontano  pan   guadagno: come suona ogni battuta
-PRESA = {"01": (.16, 0, 0, 0, 0), "02": (0, 0, 0, 0, 1.0), "03": (.03, 0, 0, 0, .5), "04": (.20, 0, 0, 0, 0), "05": (.20, 0, 0, 0, 0), "06": (.10, 0, 0, 0, 0), "07": (0, 0, 0, 0, 1.5), "08": (.20, 0, 0, 0, 0), "10": (.08, 0, 0, .06, 0),
-         "11": (0, 0, 0, -.28, 1.0), "12": (.14, 0, 0, .05, 0), "13": (.20, 0, 0, 0, 0), "14": (.10, .34, 1, .10, .5), "15": (.03, 0, 0, 0, .5), "17": (.12, .10, 0, 0, 0), "18": (.02, 0, 0, 0, 1.0)}
+#        stanza  eco    lontano  pan   guadagno  vicino al microfono: come suona ogni battuta
+PRESA = {"01": (.16, 0, 0, 0, 0), "02": (0, 0, 0, 0, 1.0, 1), "03": (.03, 0, 0, 0, .5), "04": (.20, 0, 0, 0, 0), "05": (.20, 0, 0, 0, 0), "06": (.10, 0, 0, 0, 0), "07": (0, 0, 0, 0, 1.5, 1), "08": (.20, 0, 0, 0, 0), "10": (.08, 0, 0, .06, 0),
+         "11": (0, 0, 0, -.28, 1.0), "12": (.14, 0, 0, .05, 0), "13": (.20, 0, 0, 0, 0), "14": (.10, .34, 1, .10, .5), "15": (.03, 0, 0, 0, .5), "17": (.12, .10, 0, 0, 0), "18": (.02, 0, 0, 0, 1.0, 1)}
 
 
-def comprimi(y, soglia=-22., rapporto=2.6, att=.006, ril=.12):
-    """Compressore dolce: avvicina i sussurri alle urla senza schiacciare la recitazione."""
-    n = int(.002 * SR); k = len(y) // n + 1; p = np.pad(y, (0, k * n - len(y))).reshape(k, n); d = 20 * np.log10(np.sqrt((p ** 2).mean(1)) + 1e-6); e = np.zeros(k); x = -90.
-    ca, cr = np.exp(-.002 / att), np.exp(-.002 / ril)
-    for i, v in enumerate(d): c = ca if v > x else cr; x = c * x + (1 - c) * v; e[i] = x
-    g = -np.maximum(0, e - soglia) * (1 - 1 / rapporto); return y * 10 ** (np.interp(np.arange(len(y)), np.arange(k) * n + n / 2, g) / 20)
-
-
-def dolci_esse(y, tetto=-10.):
-    """De-esser: sopra i 4,5 kHz niente supera le vocali meno 10 dB, cosi' le S non tagliano. Le vocali non si toccano."""
-    alta = S.filtra(y, 4500, 0, 2); n = int(.001 * SR); k = len(y) // n + 1; liv = lambda x: 10 * np.log10((np.pad(x, (0, k * n - len(x))).reshape(k, n) ** 2).mean(1) + 1e-10)
-    v = liv(S.filtra(y, 150, 4000, 2)); v = 10 * np.log10(np.convolve(10 ** (v / 10), np.ones(10) / 10, "same")); rif = np.percentile(v[v > v.max() - 40], 85); e = np.convolve(10 ** (liv(alta) / 10), np.ones(5) / 5, "same"); e = 10 * np.log10(e + 1e-10); g = -np.maximum(0, e - rif - tetto) * .85
-    h = np.hanning(17); g = np.convolve(np.minimum(np.minimum(g, np.roll(g, 3)), np.roll(g, -3)), h / h.sum(), "same"); return y - alta + alta * 10 ** (np.interp(np.arange(len(y)), np.arange(k) * n + n / 2, g) / 20)
-
-
-def presenza(y, basso=0.):
-    """Un filo d'aria sulle consonanti e, per le confidenze, piu' corpo in basso (microfono vicino)."""
-    X = np.fft.rfft(y); f = np.fft.rfftfreq(len(y), 1 / SR) + 1e-9; g = 1 / np.sqrt(1 + (85 / f) ** 6) * (1 + .32 * np.exp(-(np.log2(f / 4200) / .8) ** 2)) * (1 + basso * np.exp(-(np.log2(f / 190) / .7) ** 2)) * (1 - .18 * np.exp(-(np.log2(f / 420) / .5) ** 2)); return np.fft.irfft(X * g, n=len(y))
-
-
-def recitata(f):
-    """Le battute al loro posto. Torna (voce asciutta, voce con la sua stanza) e i tratti in cui qualcuno parla."""
-    D = f["durata"]; V = f["_voce"]; asc, stanza, eco = S.Nastro(D), S.Nastro(D), S.Nastro(D); tratti = []
-    for n, b in V["battute"].items():
-        y = leggi(os.path.join(QUI, "voci", "italian_goodbye", n + ".wav")); st, ec, lon, pan, g = PRESA[n]; y = dolci_esse(comprimi(presenza(y, .5 if n in ("02", "07", "18") else 0)));
-        if lon: y = S.filtra(y, 240, 6500, 1)
-        k = 10 ** (g / 20); asc.metti(y, b["da"], k, pan); stanza.metti(y, b["da"], k * st, pan); eco.metti(y, b["da"], k * ec, pan); W = b["parole"]; ini = W[0]["da"]
-        for w, dopo in zip(W, W[1:] + [None]):
-            if dopo is None or dopo["da"] - w["a"] > .3: tratti.append((ini - .06, w["a"] + .02)); ini = dopo and dopo["da"]
-    r = stanza.sala(.9, 21, 5200) * 1.0 + eco.eco(.25, .5, 3, 3000) + eco.sala(1.9, 22, 3600) * .8; return asc.b, r, tratti
+def recitata(f): return S.recitata(f, "italian_goodbye", PRESA)
 
 
 def ospiti(D):
