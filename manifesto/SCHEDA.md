@@ -119,7 +119,7 @@ come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia
 bocca vera (labbra, denti, lingua), sopracciglia e sguardo. 16 gesti in più da attrice (confida, orologio, scandalo, racconta,
 indica dietro, esaspera, sollievo...). La bocca segue la voce: aperta col volume, chiusa su M, B e P, tonda su O e U.
 
-**Pelle**: per i film nuovi quella **mediterranea** (Giulio, 27/12: "Pelle ok mediterranea"); in confronto gialla, arancione e azzurra, foglio `png/21_pelli_prova.png`, in attesa della sua scelta. Le altre: bianca (com'era), chiara, scura; fogli `png/19_pelle_colorata.png` e `png/20_tutti_a_colori.png`. Si accende con
+**Pelle**: per i film nuovi quella **mediterranea** (Giulio, 27/12: "Confermo mediterranea", dopo il confronto con gialla, arancione e azzurra, foglio `png/21_pelli_prova.png`). Le altre: bianca (com'era), chiara, scura; fogli `png/19_pelle_colorata.png` e `png/20_tutti_a_colori.png`. Si accende con
 `"pelle": 1|2|3` nella scena (tutti) o `"opzioni": {"carnagione": 1|2|3}` nella persona. Chi non la chiede resta bianco: i film finiti non cambiano di un pixel.
 Statue, capelli bianchi e toghe restano bianchi. Con la scura le labbra rosse si perdono: più luce, labbra più chiare.
 
