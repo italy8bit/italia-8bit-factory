@@ -7,14 +7,31 @@
 import { cap, ell, sfera, toro, unisci, estrudi, poli } from '../forme.js';
 import { persona } from './persone.js';
 import { recita, chiomaFiamma } from './recita.js';
-import { COSTUMI } from './costumi.js';
+import { COSTUMI, alloro, barbaLunga, paggio } from './costumi.js';
 import { FACCE } from './facce.js';
 import { borsa } from './vari.js';
+import { GENTE } from './gente.js';
 
 /** Chi e': quello che non cambia mai. voce = campione in voci/. */
 export const VOLTI = {
-  fiamma: { base: { seme: 7, capelli: ['nessuno', 'rosso'], orecchini: 'bianco' }, rossetto: 'rosso', ciglia: true, chioma: chiomaFiamma, vestito: 'verde', voce: 'fiamma' },
+  fiamma: { base: { seme: 7, capelli: ['nessuno', 'rosso'], orecchini: 'bianco' }, rossetto: 'rosso', ciglia: true, chioma: chiomaFiamma, k: 1.17, vestito: 'verde', voce: 'fiamma' },
   nonna: { base: { seme: 2, capelli: ['chignon', 'bianco'], occhiali: 'azzurro', larg: 1.15, alto: .93 }, ciglia: false, vestito: 'casa', voce: 'nonna' },
+  // [PROPOSTA] facce nuove, da far vedere a Giulio (python3 -m manifesto.cast --proposte)
+  zio: { base: { seme: 9, capelli: ['calvo', 'blu'], baffi: 'blu', pancia: 1.05, larg: 1.14 }, ciglia: false, vestito: 'camicia', voce: 'zio' },
+  bimbo: { base: { seme: 11, bambino: true, capelli: ['ciuffo', 'rosso'] }, ciglia: false, vestito: 'gioco', voce: 'bimbo' },
+  // comparse da vestire: con i costumi storici diventano chi serve
+  uomo: { base: { seme: 21, capelli: ['corti', 'blu'] }, ciglia: false, vestito: 'giacca' },
+  romano: { base: { seme: 22, capelli: ['corti', 'blu'] }, ciglia: false, vestito: 'toga' },
+  donna: { base: { seme: 23, capelli: ['lunghi', 'blu'], orecchini: 'bianco' }, rossetto: 'rosso', ciglia: true, vestito: 'verdeC' },
+  vecchio: { base: { seme: 24, capelli: ['calvo', 'bianco'], barba: 'bianco', baffi: 'bianco', alto: .95 }, ciglia: false, vestito: 'giacca' },
+  // personaggi della storia: volto e costume gia' abbinati
+  cesare: { base: { seme: 31, capelli: ['corti', 'blu'], naso: .026 }, ciglia: false, vestito: 'togaPorpora', in: (m, W) => W.sottoCappello || alloro(m) },
+  dante: { base: { seme: 32, capelli: ['nessuno', 'blu'], naso: .032 }, ciglia: false, vestito: 'dante' },
+  leonardo: { base: { seme: 33, capelli: ['nessuno', 'bianco'], baffi: 'bianco' }, chioma: paggio(.36), capelli: 'bianco', k: 1.06, ciglia: false, vestito: 'pittore', in: m => barbaLunga(m) },
+  colombo: { base: { seme: 34, capelli: ['nessuno', 'bianco'], naso: .025 }, chioma: paggio(.24), capelli: 'bianco', k: 1.06, ciglia: false, vestito: 'navigatore' },
+  galileo: { base: { seme: 35, capelli: ['corti', 'bianco'], baffi: 'bianco' }, ciglia: false, vestito: 'studioso', in: m => barbaLunga(m, 'bianco', .14) },
+  garibaldi: { base: { seme: 36, capelli: ['corti', 'rosso'], barba: 'rosso', baffi: 'rosso' }, ciglia: false, vestito: 'camiciaRossa' },
+  verdi: { base: { seme: 37, capelli: ['corti', 'bianco'], barba: 'bianco', baffi: 'bianco' }, ciglia: false, vestito: 'gentiluomo' },
 };
 
 /** Cravatta stesa sul petto (quella di persona() resta mezza nascosta: va bene sotto un grembiule). */
@@ -34,15 +51,23 @@ export const VESTITI = {
   domenica: { di: 'nonna', sopra: 'verde', gonna: 'verde', bottoni: 'bianco', colletto: 'bianco', scarpe: 'blu', in: m => { m.p('cappellino', 'rosso', unisci([ell(.186, .10, .186, 26).translate(0, .365, -.02), ell(.215, .016, .215, 26).translate(0, .345, -.015)]), { su: 'testa', rx: -.07, alfa: .95 }).p('fiore', 'bianco', unisci([0, 1, 2, 3, 4].map(i => sfera(.022, 10).translate(.034 * Math.cos(i * 1.2566), .034 * Math.sin(i * 1.2566), 0))), { su: 'testa', x: .13, y: .372, z: .152, ry: .75 }).p('spilla', 'rosso', sfera(.024, 12), { su: 'busto', x: .085, y: .33, z: .125 }); m.tieni('S', borsa({ colore: 'rosso' }), { come: 'piatto', y: -.1, z: .03, rz: Math.PI }); } },
   notte: { di: 'nonna', sopra: 'bianco', gonna: 'bianco', fiori: 'azzurro', scarpe: 'rosso', in: m => { m.p('scialle', 'azzurro', ell(.235, .115, .175, 30), { su: 'busto', y: .345, z: -.012, alfa: .9 }).p('nodo', 'azzurro', unisci([ell(.045, .024, .02).rotateZ(.5).translate(-.035, 0, 0), ell(.045, .024, .02).rotateZ(-.5).translate(.035, 0, 0), cap([0, 0, 0], [-.03, -.09, .01], .014, .02, 8), cap([0, 0, 0], [.03, -.085, .01], .014, .02, 8)]), { su: 'busto', y: .31, z: .175 }); } },
 };
+Object.assign(VESTITI, {
+  camicia: { di: 'zio', sopra: 'bianco', sotto: 'azzurro', scarpe: 'blu', colletto: 'bianco', in: m => { m.p('bretelle', 'rosso', unisci([-1, 1].map(s => cap([s * .085, .005, .150], [s * .105, .40, .095], .014, .014, 7))), { su: 'busto' }); } },
+  gioco: { di: 'bimbo', sopra: 'azzurro', maniche: 'corte', sotto: 'bianco', corti: true, scarpe: 'verde' },
+  verdeC: { di: 'donna', sopra: 'bianco', gonna: 'verde', scarpe: 'rosso' },
+});
+const DONNE = new Set(['nonna', 'signora', 'cliente', 'ragazza', 'bimba', 'scooterista']);
 const PULITO = { sopra: 'bianco', sotto: 'blu', gonna: null, fiori: null, grembiule: null, sciarpa: null, foulard: null, cravatta: null, righe: null, bottoni: null, polsini: null, colletto: null, corti: false, maniche: 'lunghe', scarpe: 'blu', cappello: null };
 
 /** Crea un attore. o.vestito = nome in VESTITI o COSTUMI (se manca, il suo di sempre); il resto di o va a persona(). */
 export function attore(chi, o = {}) {
-  const V = VOLTI[chi]; if (!V) throw new Error(`attore sconosciuto: ${chi}. Ci sono: ${Object.keys(VOLTI).join(', ')}`);
+  const V = VOLTI[chi]; if (!V && GENTE[chi]) { const m = recita(GENTE[chi](), { ciglia: DONNE.has(chi) }); return Object.assign(m, { chi, alto: 1.735 * m.scala }); }      // le comparse: persone della libreria, con la bocca che parla
+  if (!V) throw new Error(`attore sconosciuto: ${chi}. Ci sono: ${[...Object.keys(VOLTI), ...Object.keys(GENTE)].join(', ')}`);
   const nome = o.vestito || V.vestito, W = VESTITI[nome] || COSTUMI[nome]; if (!W) throw new Error(`vestito sconosciuto: ${nome}. Ci sono: ${[...Object.keys(VESTITI), ...Object.keys(COSTUMI)].join(', ')}`);
-  const { di, ok, in: cuci, testa, chioma, ...veste } = W, { vestito, ...resto } = o, m = persona({ nome: chi, ...PULITO, ...V.base, ...veste, ...resto });
+  const { di, ok, epoca, in: cuci, testa, chioma, sottoCappello, senzaCapelli, ...veste } = W, { vestito, ...resto } = o, B = { ...V.base, ...(resto.capelli ? { capelli: resto.capelli } : {}) }, corti = ['corti', 'ciuffo', 'ricci', 'chignon', 'frangia', 'codini']; if (senzaCapelli) B.capelli = ['nessuno', B.capelli[1]]; else if (sottoCappello && corti.includes(B.capelli[0])) B.capelli = ['sotto', B.capelli[1]];      // sotto un cappello restano solo i capelli ai lati
+  const { capelli: _c, ...altro } = resto, m = persona({ nome: chi, ...PULITO, ...V.base, ...veste, ...altro, ...(B.capelli ? { capelli: B.capelli } : {}) });
   if (V.chioma && chioma !== false) m.p('capelli', V.capelli || 'rosso', V.chioma(), { su: 'testa', y: .2, lucido: .5, alfa: .95 });
-  if (cuci) cuci(m, V); recita(m, { rossetto: V.rossetto, ciglia: V.ciglia }); return Object.assign(m, { chi, voce: V.voce, vestito: nome, alto: 1.735 * m.scala });
+  if (cuci) cuci(m, V); if (V.in) V.in(m, W); recita(m, { rossetto: V.rossetto, ciglia: V.ciglia }); return Object.assign(m, { chi, voce: V.voce, vestito: nome, alto: 1.735 * m.scala });
 }
 export const fiamma = (o = {}) => attore('fiamma', o), nonna = (o = {}) => attore('nonna', o);
 

@@ -98,7 +98,7 @@ export function caso(seme = 1) { let a = seme >>> 0; return () => { a |= 0; a = 
 
 // ---------------------------------------------------------------- modello = albero di nodi + pezzi colorati
 export const FAM = { suolo: 0, verde: 1, bianco: 2, rosso: 3, azzurro: 4, blu: 5 };
-export const MOTIVI = { nessuno: 0, righeV: 1, righeO: 2, pois: 3, scacchi: 4, tegole: 5, mattoni: 6, doghe: 7, griglia: 8, spicchi: 9, guancia: 10 };
+export const MOTIVI = { nessuno: 0, righeV: 1, righeO: 2, pois: 3, scacchi: 4, tegole: 5, mattoni: 6, doghe: 7, griglia: 8, spicchi: 9, guancia: 10, lastre: 11, assi: 12 };
 /** Modello: m.p(parte, colore, geometria, opzioni). Le opzioni di posizione si applicano alla geometria.
  *  alfa 0..1 opacita' | viso: non prende l'ombra dei pezzi vicinissimi (capelli, naso) | vetro: si vede il colore vero di cio' che sta dietro | luce: emette | motivo, passo, colore2: disegno | su: nodo */
 export class Modello {

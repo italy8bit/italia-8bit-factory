@@ -55,6 +55,7 @@ void main(){
   else if(mo==8)alt=fract(vL.x/pa)<.14||fract(vL.y/pa)<.14;
   else if(mo==9)alt=fract(atan(vL.z,vL.x)/6.28318*pa)<.5;
   else if(mo==10)alt=smoothstep(-.05,.95,dot(vL,vec3(-.72,-.22,.66))/pa)>bay8(px);      // guancia: un lato sfuma a puntini nell'altro colore
+  else if(mo==11||mo==12){vec2 g=mo==11?vL.xz/pa:vec2(vL.z/pa*.16,vL.x/pa),f=fwidth(g),c=g;float r=floor(c.y);c.x+=mo==11?.5*mod(r,2.):fract(r*.618);vec2 b=fract(c);alt=max(f.x,f.y)<.34&&(b.x<max(mo==11?.028:.008,f.x)||b.y<max(mo==11?.028:.05,f.y));}      // 11 lastre di pietra, 12 assi di legno lungo z: righe sempre di un pixel, spariscono da lontano
   uint f2=uint(q.w+.5);vec4 u=texelFetch(uT,ivec2(7,vI),0);bool scuro=u.y>.5;if(alt){if(f2>0u)fam=int(f2);else scuro=true;}
   float lu=m.z;if(k.y>0.&&vW.y>k.x-k.y)lu=1.;                           // riga accesa dove l'oggetto si sta "stampando"
   oN=vec4(n,d);
