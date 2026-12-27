@@ -31,7 +31,7 @@ def regia(f, nome):
     print(f"          {len(P)} piani, durata media {np.mean(d):.1f} s"); di(not corti, "nessun piano sotto 0,6 s" + (": " + ", ".join(corti) if corti else "")); f["scene_js"] == "regista" and di(not lunghi, "nessun piano oltre 6 s" + (": " + ", ".join(lunghi) if lunghi else ""))
     uguali = [f"{y[0]:.1f} s" for x, y in zip(P, P[1:]) if x[2:4] == y[2:4] != ("?", "?") and x[4] == y[4] and x[2] != "libera"]; di(not uguali, "mai due volte di fila lo stesso piano della stessa persona" + (": " + ", ".join(uguali) if uguali else ""))
     if not B: return
-    L = sorted(B.values(), key=lambda b: b["da"]); di(not V.get("finta"), "la voce e' registrata" + (" (adesso e' solo stimata)" if V.get("finta") else "")); di(L[0]["da"] < 1.5, f"la prima parola arriva a {L[0]['da']:.1f} s"); di(L[-1]["a"] < D + .01, f"l'ultima battuta finisce a {L[-1]['a']:.1f} s su {D:g}", True)
+    L = sorted(B.values(), key=lambda b: b["da"]); di(not V.get("finta"), "la voce e' registrata" + (" (adesso e' solo stimata)" if V.get("finta") else "")); di(L[0]["da"] < 1.5, f"la prima parola arriva a {L[0]['da']:.1f} s"); di(D - L[-1]["a"] < 3 or not f.get("loop"), f"il finale non resta vuoto ({D - L[-1]['a']:.1f} s dopo l'ultima battuta)"); di(L[-1]["a"] < D + .01, f"l'ultima battuta finisce a {L[-1]['a']:.1f} s su {D:g}", True)
     sopra = [f"{x['testo'][:18]}/{y['testo'][:18]}" for x, y in zip(L, L[1:]) if y["da"] < x["a"] - .12]; di(not sopra, "nessuno parla sopra un altro" + (": " + "; ".join(sopra) if sopra else ""))
     vuoti = [f"{x['a']:.1f}-{y['da']:.1f} s" for x, y in zip(L, L[1:]) if y["da"] - x["a"] > 3.5]; di(not vuoti, "nessun vuoto di voce oltre 3,5 s" + (": " + ", ".join(vuoti) if vuoti else ""))
     # le scritte
@@ -44,6 +44,13 @@ def regia(f, nome):
     di(not senza, "ogni battuta ha la sua scritta" + (": manca " + ", ".join(senza) if senza else "")); di(not svelte, "le scritte si leggono (meno di 24 lettere al secondo)" + (": " + "; ".join(svelte) if svelte else "")); di(not fuori, "le scritte stanno nella zona sicura" + (": " + ", ".join(fuori) if fuori else ""), True)
 
 
+def proietta(p, c):
+    """Un punto del mondo -> (x, y) sul fotogramma 360x640 e quanti pixel fa un metro li'. c = la camera della scena."""
+    pos, g = np.array(c["pos"], float), np.array(c["guarda"], float); a = g - pos; a /= np.linalg.norm(a); d = np.cross(a, [0, 1, 0]); d /= np.linalg.norm(d); s = np.cross(d, a); r = np.radians(c.get("rullio") or 0); v = np.array(p, float) - pos; z = v @ a
+    if z < .1: return np.array([-9999., -9999.]), 1.
+    k = 320 / np.tan(np.radians(c["fov"] / 2)) / z; x, y = v @ d * k, v @ s * k; return np.array([180 + x * np.cos(r) - y * np.sin(r), 320 - x * np.sin(r) - y * np.cos(r)]), k
+
+
 def visi(f):
     """Dove stanno le facce, due volte al secondo, in piccolo: la scritta non deve coprire gli occhi e chi parla si deve vedere."""
     if f["scene_js"] != "regista": return
@@ -54,17 +61,17 @@ def visi(f):
     for (s, T), (F, X) in zip(dove, R):
         chi = {(v.get("voce") or n): n for n, v in (s.get("opz") or {}).get("chi", {}).items()}
         for t, x, im in zip(T, X, F):
-            G = [(g["nome"], np.array(g["testa"][:2], float) * [360 / 72, 640 / 128]) for g in x["gente"] if g.get("testa") and g.get("vis")]; fov = x["camera"]["fov"]; dentro = [(n, p) for n, p in G if 0 < p[0] < 360 and 0 < p[1] < 640]
+            G = [(g["nome"], *proietta(np.array(g["testa"]) + [0, .30, 0], x["camera"])) for g in x["gente"] if g.get("testa") and g.get("vis")]; dentro = [(n, p, k) for n, p, k in G if -10 < p[0] < 370 and 0 < p[1] < 640]      # .30 = dal collo agli occhi
             if im[..., :3].std() < 6: vuoti.append(f"{t:.1f}")
             for _b, ps in W:
                 g = [q for q in ps if q["da"] <= t < q["via"]]
                 if not g: continue
                 y0, y1 = min(q["y"] for q in g), max(q["y"] + q["h"] for q in g)
-                for n, p in dentro:
-                    pos = next(a for a in x["gente"] if a["nome"] == n); dist = np.linalg.norm(np.array(x["camera"]["pos"])[[0, 2]] - [pos["x"], pos["z"]]); r = .20 / max(dist, .3) / np.tan(np.radians(fov / 2)) * 320      # mezza faccia, in pixel
-                    if y0 < p[1] - r * .1 and y1 > p[1] - r * .9 and min(q["x"] - q.get("largo", 60) / 2 for q in g) < p[0] + r * .6 and max(q["x"] + q.get("largo", 60) / 2 for q in g) > p[0] - r * .6: coperti.append(f"{t:.1f} s ({n})")
+                for n, p, k in dentro:
+                    r = .13 * k      # dagli occhi in su e in giu' quanto non si deve coprire: gli occhi, non il mento
+                    if k > 60 and y0 < p[1] + r * .5 and y1 > p[1] - r * .7 and min(q["x"] - q.get("largo", 60) / 2 for q in g) < p[0] + r and max(q["x"] + q.get("largo", 60) / 2 for q in g) > p[0] - r: coperti.append(f"{t:.1f} s ({n})")
             for b in B.values():
-                if b["da"] + .3 < t < b["a"] - .2 and b["chi"] in chi and len(G) and not any(n == chi[b["chi"]] or n == (s["opz"]["chi"][chi[b["chi"]]] or {}).get("attore") for n, _p in dentro) and b["a"] - b["da"] > 1.2: persi.append(f"{t:.1f} s")
+                if b["da"] + .3 < t < b["a"] - .2 and b["chi"] in chi and len(G) and not any(n == chi[b["chi"]] or n == (s["opz"]["chi"][chi[b["chi"]]] or {}).get("attore") for n, *_p in dentro) and b["a"] - b["da"] > 1.2: persi.append(f"{t:.1f} s")
     di(not coperti, "nessuna scritta copre gli occhi" + (": " + ", ".join(coperti[:8]) if coperti else "")); di(len(persi) < 3, "chi parla si vede" + (": non si vede a " + ", ".join(persi[:8]) if persi else "")); di(not vuoti, "nessun fotogramma vuoto" + (": " + ", ".join(vuoti[:8]) if vuoti else ""), True)
 
 

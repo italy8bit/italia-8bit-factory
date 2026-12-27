@@ -1,0 +1,123 @@
+{
+ "_nota": "Traccia da completare: qui ci sono solo le battute chiave. Per 30 s servono 55-65 parole (guida: GUIDA.md, nomi: NOMI.md).",
+ "film": "NOME",
+ "titolo": "...",
+ "stato": "PROVA",
+ "lingua": "en",
+ "durata": 30,
+ "loop": true,
+ "testi": "manifesto",
+ "idea": "una frase",
+ "fatto": "VERO: ... (fonte). INVENTATO: ...",
+ "attrice": {
+  "campione": "fiamma.wav"
+ },
+ "scene": [
+  {
+   "titolo": "La frase che sembra sbagliata",
+   "da": 0,
+   "a": 9,
+   "luogo": "nero",
+   "luce": "faro",
+   "chi": {
+    "fiamma": {
+     "dove": "centro",
+     "guarda": "noi",
+     "voce": "lei"
+    }
+   }
+  },
+  {
+   "titolo": "Si guarda il fatto",
+   "da": 9,
+   "a": 21,
+   "luogo": "bottega",
+   "luce": "giorno",
+   "aperto": true,
+   "chi": {
+    "leonardo": {
+     "dove": "cavalletto"
+    },
+    "dama": {
+     "attore": "donna",
+     "vestito": "dama",
+     "dove": "modella"
+    }
+   }
+  },
+  {
+   "titolo": "La stessa frase, adesso vera",
+   "da": 21,
+   "a": 30,
+   "luogo": "nero",
+   "luce": "faro",
+   "chi": {
+    "fiamma": {
+     "dove": "centro",
+     "guarda": "noi",
+     "voce": "lei"
+    }
+   }
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "lei",
+   "testo": "This painting is *unfinished.*",
+   "regia": "confiding a scandal, amused",
+   "dopo": 0.3,
+   "faccia": "complice"
+  },
+  {
+   "n": "02",
+   "chi": "lei",
+   "testo": "He carried it around for *sixteen years.*",
+   "regia": "incredulous, building",
+   "dopo": 0.5
+  },
+  {
+   "n": "03",
+   "chi": "lei",
+   "testo": "He never gave it to the *client.*",
+   "regia": "whispering gossip",
+   "dopo": 0.4
+  },
+  {
+   "n": "04",
+   "chi": "lei",
+   "testo": "So next time your boss says 'is it *done?*'",
+   "regia": "sly, slow",
+   "dopo": 0.7
+  },
+  {
+   "n": "05",
+   "chi": "lei",
+   "testo": "Say: it's a *Leonardo.*",
+   "regia": "triumphant, dry",
+   "dopo": 0.4,
+   "forte": true,
+   "faccia": "fiera"
+  }
+ ],
+ "suono": {
+  "tono": "A",
+  "tema": "viaggio",
+  "musica": [
+   {
+    "umore": "racconto",
+    "da": 0,
+    "a": 9
+   },
+   {
+    "umore": "rinascimento",
+    "da": 9,
+    "a": 21
+   },
+   {
+    "umore": "racconto",
+    "da": 21
+   }
+  ]
+ }
+}

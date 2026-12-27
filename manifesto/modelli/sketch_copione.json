@@ -1,0 +1,112 @@
+{
+ "_nota": "Traccia da completare: qui ci sono solo le battute chiave. Per 30 s servono 55-65 parole (guida: GUIDA.md, nomi: NOMI.md).",
+ "film": "NOME",
+ "titolo": "...",
+ "stato": "PROVA",
+ "lingua": "en",
+ "durata": 30,
+ "loop": true,
+ "testi": "manifesto",
+ "idea": "una frase",
+ "fatto": "VERO: ... (fonte). INVENTATO: ...",
+ "attrice": {
+  "campione": "fiamma.wav"
+ },
+ "voci": {
+  "nonna": {
+   "campione": "nonna.wav"
+  }
+ },
+ "scene": [
+  {
+   "titolo": "Siamo gia' dentro",
+   "da": 0,
+   "a": 30,
+   "luogo": "cucina",
+   "luce": "giorno",
+   "chi": {
+    "fiamma": {
+     "dove": "tavoloS",
+     "voce": "lei"
+    },
+    "nonna": {
+     "dove": "tavoloD"
+    }
+   }
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "nonna",
+   "testo": "You didn't *finish.*",
+   "regia": "stern, slow, disappointed",
+   "dopo": 0.3,
+   "faccia": "scettica"
+  },
+  {
+   "n": "02",
+   "chi": "lei",
+   "testo": "Nonna, it's my *third* plate.",
+   "regia": "begging, exhausted",
+   "dopo": 0.4,
+   "faccia": "stanca"
+  },
+  {
+   "n": "03",
+   "chi": "nonna",
+   "testo": "So you don't *like* it.",
+   "regia": "quiet, wounded, dangerous",
+   "dopo": 0.8,
+   "faccia": "triste"
+  },
+  {
+   "n": "04",
+   "chi": "lei",
+   "testo": "I *love* it!",
+   "regia": "panicking, too fast",
+   "dopo": 0.2,
+   "faccia": "spaventata"
+  },
+  {
+   "n": "05",
+   "chi": "nonna",
+   "testo": "*Good.*",
+   "regia": "warm, victorious",
+   "dopo": 0.9,
+   "forte": true,
+   "faccia": "contenta"
+  },
+  {
+   "n": "06",
+   "chi": "nonna",
+   "testo": "I made *more.*",
+   "regia": "sweet, final",
+   "dopo": 0.5,
+   "gesto": "porge"
+  }
+ ],
+ "suono": {
+  "tono": "A",
+  "tema": "casa",
+  "musica": [
+   {
+    "umore": "furbo",
+    "da": 0,
+    "a": "03>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "tenerezza",
+    "da": "05"
+   }
+  ],
+  "colpi": [
+   [
+    "06>+0.1",
+    "sbadabum"
+   ]
+  ],
+  "zitto": []
+ }
+}

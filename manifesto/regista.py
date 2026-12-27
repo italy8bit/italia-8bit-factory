@@ -62,6 +62,14 @@ def stima(C):
 def _griglia(t, passo=.25, tira=.11): g = round(t / passo) * passo; return g if abs(g - t) <= tira else t
 
 
+def cartello(c, da=.35, a=2.6):
+    """Luogo e data, come al cinema: ["*ROME*", "44 B.C."]. Sta in alto, livello separato dalla scena."""
+    if not c: return []
+    c = [c] if isinstance(c, str) else c; out = [dict(testo=c[0], da=da, a=a, y=104, h=36, entra="neon", passo=.12, velo=.5)]
+    if len(c) > 1: out.append(dict(testo=c[1], da=da + .3, a=a, y=154, h=20, entra="neon", passo=.1, velo=.5, glow=7))
+    return out
+
+
 def primo_montaggio(C, V):
     """Dal copione (scene con luogo e persone, battute) alla regia: campo largo per capire dove siamo, chi parla in viso, chi ascolta nelle pause, sempre piu' vicino verso la battuta forte.
     I tagli sono agganciati alle battute. E' una base onesta, non la regia finale: poi si ritocca piano per piano."""
@@ -99,8 +107,8 @@ def primo_montaggio(C, V):
                 if c and righe[n].get(campo): x = righe[n][campo]; opz.setdefault(dove, {}).setdefault(c, []).append([f"{n}-0.15"] + (x if isinstance(x, list) else [x]))
         for g in ("azioni", "facce"):
             for l in opz.get(g, {}).values(): l.sort(key=lambda x: secondo(x[0], V, inizio))
-        out.append(dict(n=k + 1, nome="scena", da=da, a=a, **({"t0": s["t0"]} if "t0" in s else {}), titolo=s.get("titolo", f"Scena {k + 1}"), succede=s.get("succede", ""), camera=s.get("camera", ""), luce=s.get("luce_nota", ""), suono=s.get("suono", ""), testi=[], opz=opz))
-    f = dict(titolo=C["titolo"], stato="PROVA", lingua=C.get("lingua", "en"), scene_js="regista", durata=C["durata"], fps=30, bpm=120, loop=C.get("loop", True)) | {c: C[c] for c in ("idea", "fatto", "testi", "musica", "suoni", "cartelli") if c in C} | dict(scene=out)
+        out.append(dict(n=k + 1, nome="scena", da=da, a=a, **({"t0": s["t0"]} if "t0" in s else {}), titolo=s.get("titolo", f"Scena {k + 1}"), succede=s.get("succede", ""), camera=s.get("camera", ""), luce=s.get("luce_nota", ""), suono=s.get("suono", ""), testi=cartello(s.get("cartello")), opz=opz))
+    f = dict(titolo=C["titolo"], stato="PROVA", lingua=C.get("lingua", "en"), scene_js="regista", durata=C["durata"], fps=30, bpm=120, loop=C.get("loop", True)) | {c: C[c] for c in ("idea", "fatto", "testi", "musica", "suono") if c in C} | dict(scene=out)
     return f
 
 
