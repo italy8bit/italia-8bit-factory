@@ -12,6 +12,7 @@ from .testi import disegna as scrivi_testi
 from .video import disegna, QUI
 OUT = os.path.join(QUI, "png"); PROC = 4
 BLU = colori.ORA.scala[0]
+BAGNI = len(re.findall(r"(?m)^  \w+(?=\(t|:)", open(os.path.join(QUI, "js", "elementi", "bagnanti.js"), encoding="utf8").read()))
 GESTI = len(re.findall(r"(?m)^  \w+(?=\(t|:)", open(os.path.join(QUI, "js", "elementi", "persone.js"), encoding="utf8").read().partition("export const ANIME = {")[2].partition("\n};")[0]))
 
 
@@ -149,11 +150,12 @@ def scene(voci):
 
 def identita():
     """Un foglio solo: nome, versione, tavolozza, scene, oggetti e persone."""
+    from .guarda import quadri
     I = np.zeros((1436, 1520, 3), np.uint8); I[:] = BLU[1]; x = 16 + scrivi(I, NOME.upper(), 16, 16, 44, 2, 3, glow=12); nota(I, "MOTORE GRAFICO", x + 22, 20, 2, h=13); nota(I, f"VERSIONE {VERSIONE}", x + 22, 42, 3, h=13); campioni(I, 16, 86)
     nota(I, "COSA C'È DENTRO", 850, 86, 3, h=12)
-    for i, (n, t) in enumerate(((len(OGGETTI), "OGGETTI"), (len(STRADA), "STRADA E NATURA"), (len(CASE), "CASE E MONUMENTI"), (len(PERSONE), "PERSONE CON BRACCIA E MANI"), (GESTI + 16, "GESTI A TEMPO"), (len(LUCI), "LUCI"), (8, "MOVIMENTI DI CAMERA"), (3, "FILMATI DI PROVA"))):
+    for i, (n, t) in enumerate(((len(OGGETTI), "OGGETTI"), (len(STRADA), "STRADA E NATURA"), (len(CASE), "CASE E MONUMENTI"), (len(PERSONE), "PERSONE CON BRACCIA E MANI"), (GESTI + 16 + BAGNI, "GESTI A TEMPO"), (len(LUCI) + 3, "LUCI, NOTTE E GIORNO"), (2, "VOCI CHE RECITANO"), (4, "FILMATI DI PROVA"))):
         x, y = 850 + i // 4 * 340, 110 + i % 4 * 28; scrivi(I, str(n), x + 30, y, 17, 3, 3, "d", glow=5); nota(I, t, x + 42, y + 3, 2, h=12)
-    for i, p in enumerate(scene([SCENE[i] for i in (0, 5, 3, 6)])()): posa(I, p, 16 + i * 376, 232)
+    for i, p in enumerate(quadri([("caffe_sospeso", 5.4), ("two_hours", 24.6), ("italian_goodbye", 12.2), ("two_hours", 45.4)])): posa(I, p, 16 + i * 376, 232)
     E = [e for e in OGGETTI + STRADA + CASE if e[0] in ("MOKA", "PIZZA", "MANDOLINO", "GONDOLA", "MOTOCARRO", "COLOSSEO", "PISA", "DUOMO")]; griglia(I, E, 8, 176, 176, 892, 0)
     F = disegna([dict(file="mani", nome="fila", w=1520, h=332, tempi=[0], opz=dict(gente=[[c, a, t] for _n, c, a, t in PERSONE[:9]], passo=1.2))], processi=1)[0][0][0][..., :3]; posa(I, F, 0, 1104)
     salva(I, f"{OUT}/00_manifesto.png", 2)

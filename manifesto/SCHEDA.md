@@ -1,6 +1,6 @@
 # MANIFESTO (motore grafico a parte)
 
-Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare: `png/00_manifesto.png`.
+Stato: **versione 0.3, in lavorazione** (Giulio, 27/12/2026). I video fatti finora sono test: non si pubblicano. Foglio da guardare: `png/00_manifesto.png`.
 
 > "Ok salva motore grafico e palette attuale con un nome. Non va a modificare nulla di quello che abbiamo bibbiato fino ad
 > oggi. Diventa un altro motore grafico, da usare in futuro e su cui voglio continuare a portare modifiche in futuro fino a
@@ -17,7 +17,8 @@ Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare
 | Neon Tricolore | 25/12/2026 | La prima idea: 5 fogli e la clip della moka. In `prima_versione/`, coi colori di allora |
 | **0.1** | 26/12/2026 | Il nome Manifesto. Motore veloce, tavolozza "manifesto", libreria, persone con le mani, font, 8 luci, 8 movimenti di camera, 2 filmati |
 | **0.2** | 27/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Disegno e colori della 0.1 non sono cambiati |
-| in corso | dal 27/12/2026 | Il giorno (foglio 14, approvato), la spiaggia e i suoi gesti, il provino delle voci, le schede di regia larghe. Si lavora a "The Two-Hour Rule" (60 s): voci, regia e prova animata approvate |
+| **0.3** | 27/12/2026 | Il giorno (mattina, mezzogiorno, pomeriggio), la spiaggia e i suoi gesti, la voce della Nonna, il provino delle voci, le schede di regia larghe, la prova animata leggera (`--prova`), un attrezzo per guardare i film (`guarda.py`). Film "The Two-Hour Rule", 60 s, chiuso come test. Il disegno e i colori della 0.2 non sono cambiati |
+| in corso | dal 27/12/2026 | Le basi per i video cinematografici: personaggi fissi, inquadrature pronte, costumi e luoghi, voci, musiche, controlli e guida |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).

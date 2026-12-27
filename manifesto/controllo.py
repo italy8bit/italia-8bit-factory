@@ -1,4 +1,4 @@
-"""Controllo di Manifesto: ridisegna dieci fotogrammi campione e li confronta con quelli dell'ultima versione salvata (riferimento/).
+"""Controllo di Manifesto: ridisegna sedici fotogrammi campione, di notte e di giorno, e li confronta con quelli dell'ultima versione salvata (riferimento/).
 Uso: python3 -m manifesto.controllo            dice quanti pixel sono cambiati; se e' cambiato qualcosa fa il foglio prima/dopo in output/
      python3 -m manifesto.controllo --salva    i fotogrammi di adesso diventano il riferimento: solo quando Giulio approva una versione nuova"""
 from __future__ import annotations
@@ -8,14 +8,18 @@ from PIL import Image
 from . import VERSIONE, colori
 from .fogli import PERSONE, SCENE, foglio, posa, scene
 from .base import salva
+from .guarda import quadri
 from .video import disegna, QUI
 DOVE = os.path.join(QUI, "riferimento"); FUORI = os.path.join(QUI, "..", "output", "manifesto_prima_dopo.png")
 
 
+VOCE = [("italian_goodbye", 12.2), ("italian_goodbye", 16.4), ("two_hours", 16.9), ("two_hours", 24.6), ("two_hours", 34.0), ("two_hours", 45.4)]      # film con voce e giorno (dalla 0.3)
+
+
 def campioni():
-    """Otto scene finite, con testi e firma, e i diciotto personaggi in due file."""
+    """Otto scene finite, con testi e firma, sei quadri dei film con la voce e i diciotto personaggi in due file."""
     P = disegna([dict(file="mani", nome="fila", w=1408, h=316, tempi=[0], opz=dict(gente=[[c, a, t] for _n, c, a, t in PERSONE[i:i + 9]], passo=1.19)) for i in (0, 9)], processi=2)
-    return {f"{f}_{n}": im for (f, n, _t), im in zip(SCENE, scene(SCENE)())} | {f"persone_{i + 1}": F[0][..., :3] for i, (F, _x) in enumerate(P)}
+    return {f"{f}_{n}": im for (f, n, _t), im in zip(SCENE, scene(SCENE)())} | {f"{f}_{t:g}s": im for (f, t), im in zip(VOCE, quadri(VOCE))} | {f"persone_{i + 1}": F[0][..., :3] for i, (F, _x) in enumerate(P)}
 
 
 def scrivi_png(im, path):
@@ -25,7 +29,7 @@ def scrivi_png(im, path):
 
 
 def confronto(nuovi):
-    vecchi = {n: np.asarray(Image.open(os.path.join(DOVE, n + ".png")).convert("RGB")) for n in nuovi}
+    vecchi = {n: np.asarray(Image.open(os.path.join(DOVE, n + ".png")).convert("RGB")) if os.path.exists(os.path.join(DOVE, n + ".png")) else np.zeros((1, 1, 3), np.uint8) for n in nuovi}      # chi non ha ancora un riferimento risulta tutto cambiato
     diversi = {n: (vecchi[n] != nuovi[n]).any(-1) if vecchi[n].shape == nuovi[n].shape else np.ones(nuovi[n].shape[:2], bool) for n in nuovi}
     for n, d in diversi.items(): print(f"{n:18s} pixel cambiati {d.mean():7.2%}")
     return vecchi, [n for n, d in diversi.items() if d.any()]

@@ -18,7 +18,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | `scenes/` | Scene 2D del primo motore (video pizza 2D, Italia 2D) |
 | `tools/` | Script di prova e di produzione (storyboard, fogli orari, prove di Alex e NPC, IMPACT) |
 | `serie/artisti/` | Serie "Italian Artists Explained": dati degli artisti, opere in pixel, intro con la ruota, voce, schede degli episodi (`episodi/`) |
-| `manifesto/` | **Manifesto**, secondo motore grafico in lavorazione (versione 0.2), separato dalla V3 che resta ufficiale: scheda, fogli e codice |
+| `manifesto/` | **Manifesto**, secondo motore grafico in lavorazione (versione 0.3), separato dalla V3 che resta ufficiale: scheda, fogli e codice |
 | `tests/` | Test (Alex, NPC, rig, jitter, movimento) |
 | `reference/` | Foto e immagini di riferimento di Giulio: solo ispirazione, mai copiate |
 | `audio/` | Voce (campione di Alex in `voice/alex/`) |
