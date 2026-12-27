@@ -65,7 +65,7 @@ def npc(fr, nome, p, cam, depth, vista="davanti", talk=0, lid=0.0, scala=1.0, ho
     return dietro(F.rgb.copy(), fr, m, depth, zcam(cam, (p[0], p[1] + 0.8, p[2])))
 
 
-def alex(fr, p, cam, depth, cappello=True, expr="capisci", vista="davanti", cade=0.0, storto=-6.0, **kw):
+def alex(fr, p, cam, depth, cappello=True, expr="capisci", vista="davanti", cade=0.0, storto=-6.0, f=0, **kw):
     sx, sy, pxm = proietta(cam, p)
     k, x, g = ALTEZZA_M * pxm / PX_K1, int(round(sx)), int(round(sy))
     prima = fr.copy()
@@ -76,8 +76,10 @@ def alex(fr, p, cam, depth, cappello=True, expr="capisci", vista="davanti", cade
     F = B.Fig(W, H, PAL)
     F.rgb[:] = fr
     extra = {"cade": cade, "storto": storto} if cappello else {}
-    (CA if cappello else A).draw(F, x, g, k, vista, posa=AA.posa(vista, 0, k), expr=expr, opzioni=kw, **extra)
+    (CA if cappello else A).draw(F, x, g, k, vista, posa=AA.posa(vista, f, k), expr=expr, opzioni=kw.pop("opz", kw), **extra)
     out = LU.grade(F.rgb, F.alpha, "giorno")
+    if depth is None:
+        return out
     return dietro(out, prima, np.any(out != prima, axis=-1), depth, zcam(cam, (p[0], p[1] + 0.9, p[2])))
 
 

@@ -238,7 +238,7 @@ def rifinisci(b, dur):
     return np.tanh(1.5 * b) / np.tanh(1.5) * 0.7
 
 
-def parte1(dur=22.0):
+def parte1(dur=22.0, coda=0.0):
     """0-22 s: agguato, soggiorno, pausa comica, passo di paese, le ore al bar, crollo."""
     b = np.zeros((int(dur * SR) + SR, 2))
     A = _mano(b)
@@ -275,7 +275,95 @@ def parte1(dur=22.0):
         A(basso(S.note(r), 0.45, 340 + i), bt, 0.95, -0.1)
     A(mandolino(S.note("G#4"), 0.2, seme=401), 43.5, 0.4, 0.35)
     A(mandolino(S.note("B4"), 0.2, seme=402), 43.75, 0.45, 0.35)
-    return rifinisci(stanza(b), dur)
+    return rifinisci(stanza(b), dur + coda)
+
+
+def parte2(dur=18.0, coda=0.0):
+    """22-40 s: sospetto, le 37 bustine, il telecomando, il consulto medico (corale solenne). Battiti da 0."""
+    b = np.zeros((int(dur * SR) + SR, 2))
+    A = _mano(b)
+    for i, nt in enumerate(("A1", "A#1", "A1", "G#1", "A1")):                     # 22-24,5 sospetto: semitoni
+        A(basso(S.note(nt), 0.40, 500 + i), i, 0.95, -0.1)
+        A(spazzola(500 + i), i + 0.5, 0.18, 0.3)
+    for i, (bt, nt) in enumerate(((0.5, "E5"), (0.75, "F5"), (2.5, "E5"), (2.75, "D#5"), (4.0, "E5"), (4.5, "G#5"))):
+        A(mandolino(S.note(nt), 0.2, seme=510 + i), bt, 0.42, 0.35)
+    for i in range(9):                                                            # 24,5-29 la notizia corre: tutto sale
+        r = ("A1", "A1", "C2", "D2", "D#2", "E2", "F2", "G2", "G#2")[i]
+        A(basso(S.note(r), 0.40, 530 + i), 5 + i, 1.0, -0.1)
+        A(spazzola(530 + i), 5.5 + i, 0.2 + 0.03 * i, 0.3)
+        if i >= 3:
+            n = S.note(("A4", "B4", "C5", "D5", "E5", "F5")[i - 3])
+            A(mandolino(n, 0.48, tremolo=True, seme=540 + i), 5 + i, 0.22 + 0.05 * (i - 3), 0.35)
+            A(_accordo((("A3", "C4", "E4"), ("B3", "D4", "F4"), ("C4", "E4", "A4"), ("D4", "F4", "A4"), ("D4", "F4", "B4"),
+                        ("E4", "G#4", "D5"))[i - 3], 0.2), 5.5 + i, 0.18 + 0.03 * i, -0.35)
+    for i in range(3):                                                            # 29-30,5 "Pronto?": squillo di mandolino
+        A(basso(S.note("A1"), 0.40, 560 + i), 14 + i, 0.95, -0.1)
+        for q in range(4):
+            A(mandolino(S.note("A5" if q % 2 else "E5"), 0.1, seme=570 + 4 * i + q), 14 + i + q / 8, 0.28, 0.35)
+    for bt, nt in ((17, "E1"), (18, "E1"), (19, "D#1"), (20, "E1")):               # 30,5-32,5 gelo
+        A(basso(S.note(nt), 0.42, int(600 + bt)), bt, 0.95, -0.1)
+    for bt, nt in ((21, "A1"), (22, "C2"), (23, "B1"), (29, "A1"), (30, "C2"), (31, "D2"), (32, "D#2")):   # l'Uomo
+        A(basso(S.note(nt), 0.42, int(620 + bt)), bt, 0.9, -0.1)
+        A(spazzola(620 + bt), bt + 0.5, 0.14, 0.3)
+    amen = [(24, 2, ("A3", "D4", "F4"), "D2"), (26, 1.5, ("G#3", "D4", "E4"), "E2"), (27.5, 1.5, ("A3", "C#4", "E4"), "A1"),
+            (33, 1.5, ("A3", "D4", "F4"), "D2"), (34.5, 1.5, ("A3", "C#4", "E4"), "A1")]   # il Nonno: accordi da chiesa
+    for bt, d, ac, r in amen:
+        A(_accordo(ac, d * BEAT * 0.98), bt, 0.34, -0.2)
+        A(_accordo([x[:-1] + str(int(x[-1]) - 1) for x in ac[:1]], d * BEAT * 0.98), bt, 0.16, 0.2)
+    for bt, r in ((24, "D2"), (25, "D2"), (26, "E2"), (27, "E2"), (28, "A1"), (33, "D2"), (34, "D2"), (35, "A1")):
+        A(basso(S.note(r), 0.45, int(650 + bt)), bt, 0.95, -0.1)
+    return rifinisci(stanza(b), dur + coda)
+
+
+def parte3(dur=20.0, coda=0.0):
+    """40-60 s: rullo, valanga (tarantella), passo da gradasso, IMPACT, stop totale, fischiettio che torna all'inizio."""
+    b = np.zeros((int(dur * SR) + SR, 2))
+    A = _mano(b)
+    for q in range(24):                                                           # 40-41,5 rullo che cresce
+        A(spazzola(700 + q), q / 8, 0.12 + 0.03 * q, 0.2)
+    for i in range(3):
+        A(grancassa(), i, 0.3 + 0.12 * i)
+        A(mandolino(S.note(("E4", "G#4", "B4")[i]), 0.48, tremolo=True, seme=730 + i), i, 0.25 + 0.1 * i, 0.35)
+    giro = [("A1", "E2", ("A3", "C4", "E4")), ("D2", "A1", ("A3", "D4", "F4")), ("E2", "B1", ("G#3", "D4", "E4")), ("A1", "E2", ("A3", "C4", "E4"))]
+    for j in range(13):                                                           # 41,5-48 la banda
+        r1, r2, ac = giro[(j // 2) % 4]
+        forte = 1.0 if j < 7 else 0.62
+        A(basso(S.note(r2 if j % 2 else r1), 0.42, 750 + j), 3 + j, 1.05, -0.1)
+        A(grancassa(), 3 + j, 0.55 * forte)
+        A(_accordo(ac, 0.17), 3.5 + j, 0.33 * forte, -0.35)
+        A(spazzola(780 + j), 3.5 + j, 0.35 * forte, 0.3)
+    A(piatti(1, 0.9), 3, 0.42); A(piatti(2), 7, 0.28)
+    mel = [(0, .5, "E5"), (.5, .25, "D#5"), (.75, .25, "E5"), (1, .5, "A5"), (1.5, .5, "E5"), (2, .5, "F5"), (2.5, .25, "E5"), (2.75, .25, "D5"),
+           (3, 1, "A5"), (4, .5, "G#5"), (4.5, .25, "F5"), (4.75, .25, "E5"), (5, .5, "D5"), (5.5, .5, "B4"), (6, .5, "C5"), (6.5, .5, "E5"),
+           (7, 1, "A4"), (9, .5, "D5"), (9.5, .5, "F5"), (11, .5, "E5"), (11.5, .5, "B4"), (12, .5, "C5"), (12.5, .5, "A4")]
+    for i, (bt, d, nt) in enumerate(mel):
+        A(mandolino(S.note(nt), d * BEAT, tremolo=d >= .5 and bt < 7, seme=800 + i), 3 + bt, 0.62 if bt < 7 else 0.42, 0.35)
+        if bt < 7:
+            A(fisarmonica([S.note(nt)], d * BEAT * 0.95), 3 + bt, 0.20, -0.3)
+    for j, r in enumerate(("A1", "C#2", "E2", "A1", "D2", "E2", "A1", "E2", "F2", "G2", "G#2")):     # 48-53,5 gradasso, in maggiore
+        A(basso(S.note(r), 0.42, 830 + j), 16 + j, 1.0, -0.1)
+        A(spazzola(830 + j), 16.5 + j, 0.24, 0.3)
+        if j < 7:
+            A(_accordo(("A3", "C#4", "E4") if j % 3 != 1 else ("B3", "D4", "E4"), 0.14), 16.5 + j, 0.24, -0.35)
+        else:
+            A(mandolino(S.note(("E5", "F5", "G5", "G#5")[j - 7]), 0.48, tremolo=True, seme=850 + j), 16 + j, 0.3 + 0.08 * (j - 7), 0.35)
+            A(grancassa(), 16 + j, 0.3 + 0.08 * (j - 7))
+    for i, (bt, d, nt) in enumerate(((16.5, .5, "C#5"), (17, .75, "E5"), (18.5, .5, "C#5"), (19, .75, "A4"), (20.5, .5, "D5"), (21, .75, "F#5"), (22, .75, "E5"))):
+        A(mandolino(S.note(nt), d * BEAT, seme=860 + i), bt, 0.42, 0.35)
+    for bt in (26.25, 27.0):                                                      # "AI MIEI" ... "TEMPI!"
+        A(_accordo(("A3", "C4", "E4", "A4"), 0.34), bt, 0.55, 0.0)
+        A(grancassa(), bt, 0.8); A(piatti(int(bt), 0.6), bt, 0.5)
+        A(basso(S.note("A1"), 0.42, int(880 + bt)), bt, 1.05, 0.0)
+    b = stanza(b)
+    i0, f = int(28.4 * BEAT * SR), int(0.05 * SR)                                 # 54,2 s: stop totale
+    b[i0:i0 + f] *= np.linspace(1, 0, f)[:, None]
+    b[i0 + f:] = 0
+    c = np.zeros_like(b)
+    seq = [(0, .5, "E5"), (.5, .5, "A5"), (1, .5, "B5"), (1.5, .5, "C6"), (2, .75, "B5"), (3, .5, "G#5"), (3.5, .5, "B5"), (4, .85, "E5")]
+    S.add(c, fischio(seq), 35 * BEAT, 0.26, 0.1)                                  # 57,5-60 fischiettio
+    for i, nt in enumerate(("E2", "D2", "E2", "B1")):
+        S.add(c, basso(S.note(nt), 0.40, 890 + i), (36 + i) * BEAT, 0.7, -0.1)
+    return rifinisci(b + stanza(c), dur + coda)
 
 
 if __name__ == "__main__":
