@@ -196,6 +196,15 @@ def giorno():
     salva(I, f"{OUT}/14_giorno.png", 2)
 
 
+def pelle():
+    """[PROPOSTA] Le ombre della pelle di giorno: grigie come nei film (A) o calde (B). Nessun colore nuovo: B usa il tono piu' chiaro del Tomato."""
+    due = [dict(chi="fiamma", vestito="mare", x=-.34, giro=14, gesto="racconta"), dict(chi="nonna", x=.36, z=-.05, giro=-16, gesto="fianchi", faccia="scettica")]
+    R = [F[0][..., :3] for F, _x in disegna([dict(file="cast", nome="ombre", w=360, h=440, tempi=[.3], opz=dict(ora=o, gente=due, pelle=k)) for o in ("mezzogiorno", "pomeriggio") for k in (0, .01)], processi=4)]
+    I = np.zeros((560, 1520, 3), np.uint8); I[:] = colori.ORA.scala[0][1]; scrivi(I, "LE OMBRE *SULLA PELLE*", 16, 14, 28, 2, 3, glow=9); nota(I, "*PROPOSTA* PER LE SCENE DI GIORNO. DI NOTTE NON CAMBIA NIENTE", 1504, 26, 2, 3, a="d", h=11)
+    for i, im in enumerate(R): posa(I, im, 16 + i * 376, 64); nota(I, ("A. COM'È ORA: OMBRA GRIGIA", "*B. OMBRA CALDA*")[i % 2], 16 + i * 376 + 180, 514, 2, 3, "c", 13); nota(I, ("MEZZOGIORNO", "POMERIGGIO")[i // 2], 16 + i * 376 + 180, 536, a="c", h=10)
+    salva(I, f"{OUT}/15_pelle.png", 2)
+
+
 if __name__ == "__main__":
-    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno)
+    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno, pelle=pelle)
     for n in sys.argv[1:] or F: F[n](); print(n)

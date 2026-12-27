@@ -58,7 +58,7 @@ void main(){
   uint f2=uint(q.w+.5);vec4 u=texelFetch(uT,ivec2(7,vI),0);bool scuro=u.y>.5;if(alt){if(f2>0u)fam=int(f2);else scuro=true;}
   float lu=m.z;if(k.y>0.&&vW.y>k.x-k.y)lu=1.;                           // riga accesa dove l'oggetto si sta "stampando"
   oN=vec4(n,d);
-  oI=uvec4(parte,uint(q.x+.5),uint(fam)|(s.y>.5?8u:0u)|(scuro?16u:0u)|(uint(s.z+.5)<<5)|(uint(clamp(s.w,0.,1.)*15.+.5)<<8)|(uint(clamp(s.x,0.,1.)*7.+.5)<<12)|(u.z>.5?32768u:0u),uint(clamp(m.y,0.,1.)*255.+.5)|(uint(clamp(lu,0.,1.)*255.+.5)<<8));
+  oI=uvec4(parte,uint(q.x+.5),uint(fam)|(s.y>.5?8u:0u)|(scuro?16u:0u)|(uint(s.z+.5)<<5)|(uint(clamp(s.w,0.,1.)*15.+.5)<<8)|(uint(clamp(s.x,0.,1.)*7.+.5)<<12)|(u.z>.5?32768u:0u)|(u.w>.5?128u:0u),uint(clamp(m.y,0.,1.)*255.+.5)|(uint(clamp(lu,0.,1.)*255.+.5)<<8));
 }`;
 const FRAG_O = COMUNE + `
 in vec3 vW; flat in int vI; out vec2 o; uniform vec4 uL; uniform sampler2D uT;
@@ -112,7 +112,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),z=textureSize(uI0,0);vec4 a=vec4(1),b
 
 const FRAG_C = COMUNE + `
 out vec4 o; uniform sampler2D uL0,uL1,uL2,uLS,uLR,uN0,uN1,uN2,uNR,uA,uB,uFa; uniform usampler2D uI0,uI1,uI2,uIR;
-uniform float uGlow,uGlowR,uRifl,uAcqua,uTempo,uNebDa,uNebA,uPasso; uniform vec2 uRes; uniform vec3 uRo,uF,uR,uU,uOriz; uniform float uTan; uniform int uGiorno; uniform vec2 uCS[9];   // uGiorno = quante fasce ha il cielo di giorno (0 = notte); uCS = altezza, tono
+uniform float uGlow,uGlowR,uRifl,uAcqua,uTempo,uNebDa,uNebA,uPasso,uPelle; uniform vec2 uRes; uniform vec3 uRo,uF,uR,uU,uOriz; uniform float uTan; uniform int uGiorno; uniform vec2 uCS[9];   // uGiorno = quante fasce ha il cielo di giorno (0 = notte); uCS = altezza, tono
 ${arr('PAL', RAMPE.flat())} ${arr('BOR', BORDO)} ${arr('GL', GLOW)} ${arr('GF', GLOW2)} ${arr('TIN', TINTE)} ${arr('TMU', TINTE_MURO)}
 const vec3 TINTA[6]=vec3[6](vec3(1),vec3(.16,.95,.52),vec3(.80,.87,1.),vec3(1.,.20,.27),vec3(.20,.72,1.),vec3(.25,.35,.9));
 const vec3 W=vec3(.35,.5,.3);
@@ -123,6 +123,8 @@ vec3 b0,b1;float e0,e1;void prova(vec3 c,vec3 p){float e=dot((c-p)*(c-p),W);if(e
 void inizio(){e0=e1=1e12;b0=b1=vec3(0);}
 void rampa(vec3 c,int f,int da,int a){for(int i=da;i<=a;i++)prova(c,PAL[f*7+i]);}
 vec3 scegli(vec3 c,ivec2 p){vec3 e=b1-b0;float t=dot((c-b0)*e,W)/max(dot(e*e,W),1e-6);t=(clamp(t,0.,.5)-.5)*2.4+.5;return t>bay4(p)?b1:b0;}
+// pelle calda: le ombre della pelle bianca usano i toni piu' chiari del rosso al posto dei grigi (solo se stato.pelle > 0)
+vec3 pelle(vec3 c,ivec2 p){for(int i=0;i<5;i++)if(all(lessThan(abs(c-PAL[14+i]),vec3(.5))))return i==4?PAL[27]:i==3?(bay4(p)<uPelle?PAL[26]:PAL[27]):i==2?PAL[26]:PAL[25];return c;}
 float neb(float d){return uNebA>uNebDa?smoothstep(uNebDa,uNebA,d):0.;}
 // uno strato sopra cio' che sta dietro; fam torna la famiglia di colore del risultato
 vec3 sopra(vec3 dietro,inout int fam,vec4 lit,uvec4 q){int f=int(q.z&7u);float lu=float(q.w>>8)/255.;float a=uPasso<1.5?1.:mix(float(q.w&255u)/255.,.97,smoothstep(.5,1.,lu));   // fino a meta' luce resta trasparente (vetro luminoso)
@@ -149,7 +151,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),R=ivec2(uRes);vec2 qv=(gl_FragCoord.x
   int fam=0;vec3 c=fondo;
   if(i2.x>0u&&uPasso>1.5){float d=texelFetch(uN2,p,0).w;c=mix(sopra(c,fam,texelFetch(uL2,p,0),i2),base,neb(d));if(uPasso>2.5)c=linea(c,uI2,uN2,p,i0.x,false);}
   if(i1.x>0u&&uPasso>1.5){float d=texelFetch(uN1,p,0).w;c=mix(sopra(c,fam,texelFetch(uL1,p,0),i1),base,neb(d));if(uPasso>2.5)c=linea(c,uI1,uN1,p,i0.x,false);}
-  if(i0.x>0u){float n=neb(z0);c=mix(sopra(c,fam,texelFetch(uL0,p,0),i0),base,n);c+=em*.8*(1.-float(i0.w>>8)/255.)+fa.rgb*90.;inizio();if(fam>=16){rampa(c,5,0,1);for(int i=0;i<4;i++)prova(c,TMU[(fam-16)*4+i]);}else if(fam>=8){rampa(c,0,0,6);rampa(c,fam-8,0,6);if(uGiorno>0)rampa(c,4,2,6);}else if(fam==0){rampa(c,0,0,6);if(tinto||fa.w>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);}else{rampa(c,fam,0,6);if(n>.04){if(uGiorno>0){rampa(c,4,3,6);rampa(c,2,4,6);}else rampa(c,0,1,3);}}c=scegli(c,p);}
+  if(i0.x>0u){float n=neb(z0);c=mix(sopra(c,fam,texelFetch(uL0,p,0),i0),base,n);c+=em*.8*(1.-float(i0.w>>8)/255.)+fa.rgb*90.;inizio();if(fam>=16){rampa(c,5,0,1);for(int i=0;i<4;i++)prova(c,TMU[(fam-16)*4+i]);}else if(fam>=8){rampa(c,0,0,6);rampa(c,fam-8,0,6);if(uGiorno>0)rampa(c,4,2,6);}else if(fam==0){rampa(c,0,0,6);if(tinto||fa.w>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);}else{rampa(c,fam,0,6);if(n>.04){if(uGiorno>0){rampa(c,4,3,6);rampa(c,2,4,6);}else rampa(c,0,1,3);}}c=scegli(c,p);if(uPelle>0.&&fam==2&&(i0.z&128u)>0u)c=pelle(c,p);}
   else if(uGiorno>0&&S.w<=0.)c=cieloG(rd.y,bay8(p));
   else{c=fondo+fa.rgb*110.;inizio();rampa(c,0,0,6);if(fr>0){rampa(c,fr,0,4);}if(tinto||fa.w>.5||dot(uOriz,uOriz)>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);c=scegli(c,p);}
   // contorni: 1 px tra le parti, 2 px attorno a ogni elemento (1 px se l'elemento e' lontano)
@@ -157,7 +159,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),R=ivec2(uRes);vec2 qv=(gl_FragCoord.x
   if(uPasso>2.5){ivec2 D[4]=ivec2[4](ivec2(1,0),ivec2(-1,0),ivec2(0,1),ivec2(0,-1));
     for(int i=0;i<4;i++){ivec2 k=p+D[i];if(k.x<0||k.y<0||k.x>=R.x||k.y>=R.y)continue;uvec4 n=texelFetch(uI0,k,0);if(n.x==0u||i0.x==0u||n.y!=i0.y||n.x==i0.x||(n.z&7u)==0u)continue;if(texelFetch(uN0,k,0).w<z0)bo=int(n.z&7u);}
     for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){int r=x*x+y*y;if(r==0||r>5)continue;ivec2 k=p+ivec2(x,y);if(k.x<0||k.y<0||k.x>=R.x||k.y>=R.y)continue;uvec4 n=texelFetch(uI0,k,0);if(n.x==0u||(n.z&7u)==0u||n.y==0u||(i0.x>0u&&n.y==i0.y))continue;
-      int bp=int((n.z>>5)&7u);if(bp==0||(bp==1&&r>1))continue;float z=texelFetch(uN0,k,0).w;if(z<zb-.02){zb=z;bo=int(n.z&7u);}}}
+      int bp=int((n.z>>5)&3u);if(bp==0||(bp==1&&r>1))continue;float z=texelFetch(uN0,k,0).w;if(z<zb-.02){zb=z;bo=int(n.z&7u);}}}
   if(bo>=0){vec3 b=BOR[bo];float n=neb(zb);if(n>.04){b=mix(b,base,n);inizio();if(uGiorno>0)rampa(b,4,1,6);else rampa(b,0,1,4);rampa(b,bo,0,1);b=scegli(b,p);}c=b;}
   else if(uPasso>4.5&&(i0.x==0u||(i0.z&7u)==0u)){vec4 da=texelFetch(uA,p,0)*64.;int O[4]=int[4](2,1,4,3);float b=bay8(p);
     for(int j=0;j<4;j++){int f=O[j];float d=da[f-1]-1.5;if(d<uGlowR){float i=uGlow*pow(clamp(1.-d/(uGlowR+1.),0.,1.),1.35);if(i>b)c=uGiorno>0?PAL[f*7+5]:GF[f];if(i-.38>b*.75)c=uGiorno>0?PAL[f*7+6]:GL[f];}}
@@ -188,7 +190,7 @@ export class Disegno {
       const gr = new Map(), parti = new Map(); m.mesh = [];
       for (const q of m.pezzi) { const k = [q.su, q.parte, q.fam, q.alfa, q.vetro, q.luce, q.motivo, q.passo, q.fam2, q.lucido, q.ombra, q.scuro, q.viso, q.solo || '', q.vivo ? 'v' + (vv++) : ''].join('|'); (gr.get(k) || gr.set(k, []).get(k)).push(q); }
       for (const [, l] of gr) { const q = l[0], g = unisci(l.map(x => x.g)); if (!parti.has(q.parte)) parti.set(q.parte, ++parte); const n = g.attributes.position.count; g.computeBoundingSphere();
-        const r = { nodo: m.nodi[q.su], da: conta, n, c: g.boundingSphere.center.clone(), r: g.boundingSphere.radius, fam: q.fam, alfa: q.alfa, vetro: q.vetro, luce: q.luce, motivo: q.motivo, passo: q.passo, fam2: q.fam2, scuro: q.scuro, viso: q.viso, lucido: q.lucido, ombra: q.ombra && !q.vetro, parte: parti.get(q.parte), nomeParte: q.parte, nome: q.solo || q.parte, ogg: q.fam === 0 ? 0 : ogg, est, fascio: q.parte === 'fascio', lung: g.boundingSphere.radius * 2, vivo: q.vivo };
+        const r = { nodo: m.nodi[q.su], da: conta, n, c: g.boundingSphere.center.clone(), r: g.boundingSphere.radius, fam: q.fam, alfa: q.alfa, vetro: q.vetro, luce: q.luce, motivo: q.motivo, passo: q.passo, fam2: q.fam2, scuro: q.scuro, viso: q.viso, pelle: !!q.pelle, lucido: q.lucido, ombra: q.ombra && !q.vetro, parte: parti.get(q.parte), nomeParte: q.parte, nome: q.solo || q.parte, ogg: q.fam === 0 ? 0 : ogg, est, fascio: q.parte === 'fascio', lung: g.boundingSphere.radius * 2, vivo: q.vivo };
         if (r.fascio) { g.computeBoundingBox(); r.lung = Math.max(Math.abs(g.boundingBox.min.y), Math.abs(g.boundingBox.max.y)); r.ombra = false; }
         P.push(g.attributes.position.array); N.push(g.attributes.normal.array); conta += n; M.push(r); m.mesh.push(r); }
       for (const f of m.figli) visita(f, f.separato ? ++this.nOgg : ogg, f.separato ? f : est);
@@ -205,7 +207,7 @@ export class Disegno {
     const D = this.D, v = new T.Vector3(); this.M.forEach((m, i) => { const e = m.nodo.matrixWorld.elements, o = i * 32, E = m.est; let vis = true; for (let n = m.nodo; n; n = n.parent) if (!n.visible) { vis = false; break; }
       m.vis = vis && !(m.nascosto); if (!m.vis) return; const s = Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[4], e[5], e[6]), Math.hypot(e[8], e[9], e[10])); if (s < 1e-4) { m.vis = false; return; }
       v.copy(m.c).applyMatrix4(m.nodo.matrixWorld); m.x = v.x; m.y = v.y; m.z = v.z; m.R = m.r * s;
-      D.set([e[0], e[4], e[8], e[12], e[1], e[5], e[9], e[13], e[2], e[6], e[10], e[14], m.fam, m.alfa ?? [1, .62, .74, .64, .62, .92][m.fam], m.luce, m.parte, m.ogg, m.motivo, m.passo, m.fam2, m.lucido, m.vetro ? 1 : 0, E.bordo ?? 2, m.glow ?? E.glow ?? 1, E.taglio ?? 1e6, E.riga ?? 0, 0, 0, m.lung, m.scuro ? 1 : 0, m.viso ? 1 : 0, 0], o); });
+      D.set([e[0], e[4], e[8], e[12], e[1], e[5], e[9], e[13], e[2], e[6], e[10], e[14], m.fam, m.alfa ?? [1, .62, .74, .64, .62, .92][m.fam], m.luce, m.parte, m.ogg, m.motivo, m.passo, m.fam2, m.lucido, m.vetro ? 1 : 0, E.bordo ?? 2, m.glow ?? E.glow ?? 1, E.taglio ?? 1e6, E.riga ?? 0, 0, 0, m.lung, m.scuro ? 1 : 0, m.viso ? 1 : 0, m.pelle ? 1 : 0], o); });
     const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, this.tT); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 8, this.M.length, gl.RGBA, gl.FLOAT, D);
   }
   _lega(p, l) { const gl = this.gl; l.forEach(([n, t], i) => { if (p.u[n] === undefined) return; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(p.u[n], i); }); }
@@ -213,7 +215,7 @@ export class Disegno {
     const gl = this.gl, fr = new T.Frustum(), m = vp.clone(); fr.setFromProjectionMatrix(m); const s = new T.Sphere(); gl.uniformMatrix4fv(p.u.uVP, false, vp.elements); gl.uniform1f(p.u.uSp, sp);
     this.M.forEach((q, i) => { if (!q.vis || !filtro(q)) return; s.center.set(q.x, q.y * sp, q.z); s.radius = q.R; if (!fr.intersectsSphere(s)) return; gl.uniform1i(p.u.uI, i); gl.drawArrays(gl.TRIANGLES, q.da, q.n); this.chiamate++; });
   }
-  /** stato: {camera:{pos,guarda,fov,rullio}, luci:[], amb, glow, glowR, riflesso, acqua, tempo, nebbia:[da,a], orizzonte:[r,g,b], cielo:[[altezza, famiglia, tono], ...] (di giorno, da 2 a 9 fasce), suolo, passo} */
+  /** stato: {camera:{pos,guarda,fov,rullio}, luci:[], amb, glow, glowR, riflesso, acqua, tempo, nebbia:[da,a], orizzonte:[r,g,b], cielo:[[altezza, famiglia, tono], ...] (di giorno, da 2 a 9 fasce), suolo, passo, pelle (0 = ombre grigie; da .01 a 1 = ombre calde sulla pelle)} */
   fotogramma(S) {
     const gl = this.gl, w = this.w, h = this.h; this.chiamate = 0; this._vivi(S.tempo || 0); this._dati(); const C = S.camera, ro = new T.Vector3(...C.pos), ta = new T.Vector3(...C.guarda), f = ta.clone().sub(ro).normalize(), su = Math.abs(f.y) > .999 ? new T.Vector3(0, 0, -1) : new T.Vector3(0, 1, 0);
     let r = f.clone().cross(su).normalize(), u = r.clone().cross(f); if (C.rullio) { const c = Math.cos(C.rullio), s = Math.sin(C.rullio), r2 = r.clone().multiplyScalar(c).addScaledVector(u, s); u = u.clone().multiplyScalar(c).addScaledVector(r, -s); r = r2; }
@@ -250,7 +252,7 @@ export class Disegno {
     { const p = this.pL; gl.useProgram(p.p); cam(p); gl.uniform1f(p.u.uAmb, S.amb ?? .16); gl.uniform1f(p.u.uSuolo, S.suolo === false ? 0 : 1); gl.uniform1i(p.u.uNL, L.length); gl.uniform4fv(p.u.uLP, LP); gl.uniform4fv(p.u.uLC, LC); gl.uniform4fv(p.u.uLD, LD); gl.uniform4fv(p.u.uLE, LE); gl.uniformMatrix4fv(p.u.uSV, false, SV); gl.uniform4fv(p.u.uST, ST);
       this._lega(p, [['uN0', G[0].ts[0]], ['uN1', G[1].ts[0]], ['uN2', G[2].ts[0]], ['uNR', G[3].ts[0]], ['uI0', G[0].ts[1]], ['uI1', G[1].ts[1]], ['uI2', G[2].ts[1]], ['uIR', G[3].ts[1]], ['uOm', this.O.ts[0]], ['uT', this.tT]]); quad(this.L, p); segna('luce'); }
     { const p = this.pD; gl.useProgram(p.p); gl.uniform1i(p.u.uV, 0); this._lega(p, [['uI0', G[0].ts[1]], ['uA', this.DV.ts[0]], ['uB', this.DV.ts[1]]]); quad(this.DH, p); gl.uniform1i(p.u.uV, 1); this._lega(p, [['uI0', G[0].ts[1]], ['uA', this.DH.ts[0]], ['uB', this.DH.ts[1]]]); quad(this.DV, p); segna('distanze'); }
-    { const p = this.pC; gl.useProgram(p.p); cam(p); gl.uniform1f(p.u.uGlow, S.glow ?? .62); gl.uniform1f(p.u.uGlowR, S.glowR ?? 13); gl.uniform1f(p.u.uRifl, S.riflesso || 0); gl.uniform1f(p.u.uNebDa, S.nebbia ? S.nebbia[0] : 0); gl.uniform1f(p.u.uNebA, S.nebbia ? S.nebbia[1] : 0); gl.uniform1f(p.u.uPasso, S.passo || 5); gl.uniform3fv(p.u.uOriz, S.orizzonte || [0, 0, 0]); { const c = S.cielo || []; gl.uniform1i(p.u.uGiorno, c.length); if (c.length) gl.uniform2fv(p.u.uCS, new Float32Array(c.flatMap(([y, fam, tono]) => [y, fam * 7 + tono]))); }
+    { const p = this.pC; gl.useProgram(p.p); cam(p); gl.uniform1f(p.u.uGlow, S.glow ?? .62); gl.uniform1f(p.u.uGlowR, S.glowR ?? 13); gl.uniform1f(p.u.uRifl, S.riflesso || 0); gl.uniform1f(p.u.uNebDa, S.nebbia ? S.nebbia[0] : 0); gl.uniform1f(p.u.uNebA, S.nebbia ? S.nebbia[1] : 0); gl.uniform1f(p.u.uPasso, S.passo || 5); gl.uniform1f(p.u.uPelle, S.pelle || 0); gl.uniform3fv(p.u.uOriz, S.orizzonte || [0, 0, 0]); { const c = S.cielo || []; gl.uniform1i(p.u.uGiorno, c.length); if (c.length) gl.uniform2fv(p.u.uCS, new Float32Array(c.flatMap(([y, fam, tono]) => [y, fam * 7 + tono]))); }
       this._lega(p, [['uL0', this.L.ts[0]], ['uL1', this.L.ts[1]], ['uL2', this.L.ts[2]], ['uLS', this.L.ts[3]], ['uLR', this.L.ts[4]], ['uN0', G[0].ts[0]], ['uN1', G[1].ts[0]], ['uN2', G[2].ts[0]], ['uNR', G[3].ts[0]], ['uA', this.DV.ts[0]], ['uB', this.DV.ts[1]], ['uFa', this.FA.ts[0]], ['uI0', G[0].ts[1]], ['uI1', G[1].ts[1]], ['uI2', G[2].ts[1]], ['uIR', G[3].ts[1]]]); quad(this.U, p); segna('composizione'); }
     gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, this.buf); const e = gl.getError(); if (e) throw new Error('errore gl ' + e);
     const out = new Uint8Array(w * h * 4); for (let y = 0; y < h; y++) out.set(this.buf.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4);
