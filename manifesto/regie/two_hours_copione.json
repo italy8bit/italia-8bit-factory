@@ -1,0 +1,185 @@
+{
+ "film": "two_hours",
+ "titolo": "The Two-Hour Rule",
+ "stato": "PROPOSTA: copione da approvare",
+ "durata": 60,
+ "attrice": {
+  "nome": "Fiamma",
+  "campione": "fiamma.wav",
+  "chi": "voce inventata con VoxCPM2 (Apache-2.0) partendo da una descrizione: donna sui trent'anni, leggero accento italiano. Non e' la copia di una persona vera."
+ },
+ "scene": [
+  {
+   "titolo": "1 La corsa",
+   "da": 0,
+   "a": 6
+  },
+  {
+   "titolo": "2 La regola",
+   "da": 6,
+   "a": 16
+  },
+  {
+   "titolo": "3 Prima ora",
+   "da": 16,
+   "a": 27
+  },
+  {
+   "titolo": "4 Seconda ora",
+   "da": 27,
+   "a": 41
+  },
+  {
+   "titolo": "5 Il conto alla rovescia",
+   "da": 41,
+   "a": 49
+  },
+  {
+   "titolo": "6 La pesca",
+   "da": 49,
+   "a": 60
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "lei",
+   "testo": "Finally... the sea!",
+   "regia": "running and laughing, out of breath, pure joy, a child again",
+   "previsto": 0.5
+  },
+  {
+   "n": "02",
+   "chi": "nonna",
+   "testo": "Did you EAT?",
+   "regia": "old grandmother shouting from far away on a beach, loud, raspy, suspicious",
+   "previsto": 3
+  },
+  {
+   "n": "03",
+   "chi": "lei",
+   "testo": "I had a peach.",
+   "regia": "tiny guilty voice, frozen, caught red-handed",
+   "previsto": 4.5
+  },
+  {
+   "n": "04",
+   "chi": "lei",
+   "testo": "In Italy, if you eat, you don't swim.",
+   "regia": "dry, confiding, close to the microphone, amused storyteller",
+   "previsto": 6.5
+  },
+  {
+   "n": "05",
+   "chi": "lei",
+   "testo": "For two hours.",
+   "regia": "flat, grave, like reading a prison sentence",
+   "previsto": 10
+  },
+  {
+   "n": "06",
+   "chi": "lei",
+   "testo": "Is it science? No. It's Nonna.",
+   "regia": "quick innocent question, then deadpan, then almost with fear and respect",
+   "previsto": 12.5
+  },
+  {
+   "n": "07",
+   "chi": "lei",
+   "testo": "Hour one.",
+   "regia": "tired war diary, low, dramatic",
+   "previsto": 16.5
+  },
+  {
+   "n": "08",
+   "chi": "lei",
+   "testo": "The sea is right there. I think it's laughing at me.",
+   "regia": "whispering, a little paranoid, funny",
+   "previsto": 19
+  },
+  {
+   "n": "09",
+   "chi": "lei",
+   "testo": "Maybe... just my feet?",
+   "regia": "sweet, sly, negotiating, rising",
+   "previsto": 23
+  },
+  {
+   "n": "10",
+   "chi": "nonna",
+   "testo": "Feet are swimming!",
+   "regia": "grandmother, instant, sharp, without even looking",
+   "previsto": 25
+  },
+  {
+   "n": "11",
+   "chi": "lei",
+   "testo": "Hour two. I've forgotten my name.",
+   "regia": "croaky, sun-dazed, over-dramatic",
+   "previsto": 28
+  },
+  {
+   "n": "12",
+   "chi": "nonna",
+   "testo": "Carla didn't wait.",
+   "regia": "whispering, ominous, a grandmother telling a ghost story",
+   "previsto": 31.5
+  },
+  {
+   "n": "13",
+   "chi": "lei",
+   "testo": "And?",
+   "regia": "scared, breathless, tiny",
+   "previsto": 34
+  },
+  {
+   "n": "14",
+   "chi": "nonna",
+   "testo": "She lives in Milan now.",
+   "regia": "low, tragic, slow, final",
+   "previsto": 36.5
+  },
+  {
+   "n": "15",
+   "chi": "lei",
+   "testo": "Three... two... one...",
+   "regia": "whispering, trembling with excitement, growing",
+   "previsto": 41.5
+  },
+  {
+   "n": "16",
+   "chi": "lei",
+   "testo": "I'm FREE!",
+   "regia": "explosive, screaming with joy, running",
+   "previsto": 45
+  },
+  {
+   "n": "17",
+   "chi": "nonna",
+   "testo": "Peach?",
+   "regia": "very sweet, loving, innocent grandmother",
+   "previsto": 49.5
+  },
+  {
+   "n": "18",
+   "chi": "lei",
+   "testo": "Aww, grazie!",
+   "regia": "melting, touched, mouth full",
+   "previsto": 51.5
+  },
+  {
+   "n": "19",
+   "chi": "lei",
+   "testo": "Oh no.",
+   "regia": "slow horror, tiny, chewing stops",
+   "previsto": 54.5
+  },
+  {
+   "n": "20",
+   "chi": "nonna",
+   "testo": "Two hours.",
+   "regia": "calm, satisfied, smiling, unstoppable",
+   "previsto": 56.5
+  }
+ ]
+}
