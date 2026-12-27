@@ -112,7 +112,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),z=textureSize(uI0,0);vec4 a=vec4(1),b
 
 const FRAG_C = COMUNE + `
 out vec4 o; uniform sampler2D uL0,uL1,uL2,uLS,uLR,uN0,uN1,uN2,uNR,uA,uB,uFa; uniform usampler2D uI0,uI1,uI2,uIR;
-uniform float uGlow,uGlowR,uRifl,uAcqua,uTempo,uNebDa,uNebA,uPasso; uniform vec2 uRes; uniform vec3 uRo,uF,uR,uU,uOriz; uniform float uTan; uniform int uGiorno; uniform vec2 uCS[6];   // uGiorno = quante fasce ha il cielo di giorno (0 = notte); uCS = altezza, tono
+uniform float uGlow,uGlowR,uRifl,uAcqua,uTempo,uNebDa,uNebA,uPasso; uniform vec2 uRes; uniform vec3 uRo,uF,uR,uU,uOriz; uniform float uTan; uniform int uGiorno; uniform vec2 uCS[9];   // uGiorno = quante fasce ha il cielo di giorno (0 = notte); uCS = altezza, tono
 ${arr('PAL', RAMPE.flat())} ${arr('BOR', BORDO)} ${arr('GL', GLOW)} ${arr('GF', GLOW2)} ${arr('TIN', TINTE)} ${arr('TMU', TINTE_MURO)}
 const vec3 TINTA[6]=vec3[6](vec3(1),vec3(.16,.95,.52),vec3(.80,.87,1.),vec3(1.,.20,.27),vec3(.20,.72,1.),vec3(.25,.35,.9));
 const vec3 W=vec3(.35,.5,.3);
@@ -213,7 +213,7 @@ export class Disegno {
     const gl = this.gl, fr = new T.Frustum(), m = vp.clone(); fr.setFromProjectionMatrix(m); const s = new T.Sphere(); gl.uniformMatrix4fv(p.u.uVP, false, vp.elements); gl.uniform1f(p.u.uSp, sp);
     this.M.forEach((q, i) => { if (!q.vis || !filtro(q)) return; s.center.set(q.x, q.y * sp, q.z); s.radius = q.R; if (!fr.intersectsSphere(s)) return; gl.uniform1i(p.u.uI, i); gl.drawArrays(gl.TRIANGLES, q.da, q.n); this.chiamate++; });
   }
-  /** stato: {camera:{pos,guarda,fov,rullio}, luci:[], amb, glow, glowR, riflesso, acqua, tempo, nebbia:[da,a], orizzonte:[r,g,b], cielo:[[altezza, famiglia, tono], ...] (di giorno, da 2 a 6 fasce), suolo, passo} */
+  /** stato: {camera:{pos,guarda,fov,rullio}, luci:[], amb, glow, glowR, riflesso, acqua, tempo, nebbia:[da,a], orizzonte:[r,g,b], cielo:[[altezza, famiglia, tono], ...] (di giorno, da 2 a 9 fasce), suolo, passo} */
   fotogramma(S) {
     const gl = this.gl, w = this.w, h = this.h; this.chiamate = 0; this._vivi(S.tempo || 0); this._dati(); const C = S.camera, ro = new T.Vector3(...C.pos), ta = new T.Vector3(...C.guarda), f = ta.clone().sub(ro).normalize(), su = Math.abs(f.y) > .999 ? new T.Vector3(0, 0, -1) : new T.Vector3(0, 1, 0);
     let r = f.clone().cross(su).normalize(), u = r.clone().cross(f); if (C.rullio) { const c = Math.cos(C.rullio), s = Math.sin(C.rullio), r2 = r.clone().multiplyScalar(c).addScaledVector(u, s); u = u.clone().multiplyScalar(c).addScaledVector(r, -s); r = r2; }
