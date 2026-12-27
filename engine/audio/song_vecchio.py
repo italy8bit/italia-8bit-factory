@@ -289,7 +289,7 @@ def parte2(dur=18.0, coda=0.0):
         A(mandolino(S.note(nt), 0.2, seme=510 + i), bt, 0.42, 0.35)
     for i in range(9):                                                            # 24,5-29 la notizia corre: tutto sale
         r = ("A1", "A1", "C2", "D2", "D#2", "E2", "F2", "G2", "G#2")[i]
-        A(basso(S.note(r), 0.40, 530 + i), 5 + i, 1.0, -0.1)
+        A(basso(S.note(r), 0.40, 530 + i), 5 + i, 0.35 if i == 0 else 1.0, -0.1)   # piano: attacca "Poi legge"
         A(spazzola(530 + i), 5.5 + i, 0.2 + 0.03 * i, 0.3)
         if i >= 3:
             n = S.note(("A4", "B4", "C5", "D5", "E5", "F5")[i - 3])

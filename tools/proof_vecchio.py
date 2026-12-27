@@ -418,7 +418,7 @@ def scena23(s, i, fr, dep, t, c, idd, tk):
         return T.alex(fr, P_ALEX, c, dep, expr=e if isinstance(e, dict) else e, f=i if t > 55.9 else 0, cade=max(0.0, cade), storto=storto, opz=opz)
     # 7f: ...Capisci? con l'occhiolino
     fr = nonno(fr, P_NONNO, c, dep, i, t, lid=0.35 if t < 57.7 else ciglia(t, 58.3))
-    g = miscela(M.RIPOSO, M.Arm(28, -20, "aperta", wrist=-40), (t - 57.6) / 0.25)
+    g = miscela(M.RIPOSO, M.Arm(62, -95, "aperta", wrist=-20), (t - 57.6) / 0.25)
     e = "capisci" if t < 58.05 else "occhiolino"
     return T.alex(fr, P_ALEX, c, dep, expr=e, f=i, opz={"talk": ta, "braccio destro": g})
 

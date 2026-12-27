@@ -332,3 +332,4 @@ La data è quella dei fogli orari.
 
 - **APPROVATO** (27/12: "va bene mi fido di te, dividiamo il video in 3 parti, vai con la prima"): **storyboard** (compresi il bar e Alex solo nel cerchio fino al finale). Prova animata in 3 parti: 0-22, 22-40, 40-60 s (`tools/proof_vecchio.py`).
 - **IN REVISIONE**: prova animata, **parte 1** (0-22 s), `output/vecchio_italiano/parte1.mp4` (non in git), foglio `parte1_contatto.png`.
+- **IN REVISIONE**: **prova completa** di 60 s (parti 1-3 unite): `output/vecchio_italiano/prova_completa.mp4` (non in git: si rifà con `python3 -m tools.proof_vecchio`), foglio `prova_completa_contatto.png`. QA: tutto ok tranne i BPM (legge 37: il silenzio totale dopo l'IMPACT falsa la misura; la sola musica delle parti 2 e 3 misura 120). Da decidere con Giulio.
