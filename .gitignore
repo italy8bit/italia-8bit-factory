@@ -39,4 +39,6 @@ output/artisti/_cache/
 output/artisti/_prova.png
 output/artisti/*.mp4
 manifesto/clip/*.mp4
+manifesto/clip/*_prova_contatto.png
+manifesto/clip/*_prova_qa.*
 output/manifesto_prima_dopo.png
