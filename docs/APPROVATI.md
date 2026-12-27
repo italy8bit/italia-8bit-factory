@@ -330,3 +330,5 @@ La data è quella dei fogli orari.
 - **APPROVATO** (Giulio, 27/12: "Sketch the bill of Rome PERFETTO"): Manifesto, sketch **"The Bill of Rome"**, prova animata di 30 s, loop, in inglese (`manifesto/regie/bill_of_rome.json`). Chiuso come test, non si pubblica.
 - **APPROVATO** (Giulio, 27/12: "Unisci tutto nel main come manifesto 0.4"): **Manifesto 0.4**. Lo stile ufficiale resta la V3.
 
+- **APPROVATO** (27/12: "va bene mi fido di te, dividiamo il video in 3 parti, vai con la prima"): **storyboard** (compresi il bar e Alex solo nel cerchio fino al finale). Prova animata in 3 parti: 0-22, 22-40, 40-60 s (`tools/proof_vecchio.py`).
+- **IN REVISIONE**: prova animata, **parte 1** (0-22 s), `output/vecchio_italiano/parte1.mp4` (non in git), foglio `parte1_contatto.png`.
