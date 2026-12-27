@@ -2,7 +2,7 @@
 per fare il film bastano i file gia' pronti (voci/<film>/*.wav e regie/<film>_voce.json).
 
 Voce: VoxCPM2 (licenza Apache-2.0), una voce inventata con le parole, non la copia di una persona vera. Gira sul computer, gratis, circa 5 volte piu' lento del parlato.
-Ambiente a parte (non serve al motore): Python 3.12 con torch CPU, voxcpm, transformers, praat-parselmouth, librosa, soundfile, faster-whisper. Pesi da Hugging Face, circa 6 GB, nella cartella VOCI_PESI:
+Ambiente a parte (non serve al motore): Python 3.12 con torch CPU, voxcpm, transformers, praat-parselmouth, librosa, soundfile, faster-whisper, torchaudio, onnxruntime. Pesi da Hugging Face, circa 6 GB, nella cartella VOCI_PESI:
 voxcpm2 = openbmb/VoxCPM2 | w2v2 = facebook/wav2vec2-base-960h | wespeaker = Wespeaker/wespeaker-voxceleb-resnet34-LM (il file .onnx) | whisper_small = Systran/faster-whisper-small
 Chi parla: "attrice" nel copione e' la voce di tutti; se un personaggio ha la sua, sta in "voci": {"nonna": {"campione": "nonna.wav"}}.
 
