@@ -568,7 +568,7 @@ def mescola(parte):
             X *= 1 / np.sqrt(1 + (90 / np.maximum(np.fft.rfftfreq(len(x), 1 / sr), 1e-3)) ** 8)
             x = np.fft.irfft(X, len(x))
             x *= 0.13 / np.sqrt(np.mean(x[np.abs(x) > 0.02 * np.abs(x).max()] ** 2))      # tutte le voci alla stessa altezza
-            S.add(voce, x * (0.8 if v["n"] == 0 else {18: 1.12, 19: 1.25, 21: 0.8}.get(v["n"], 1.0)), v["a"] - a0, 1.0)              # l'hook è sottovoce
+            S.add(voce, x * (0.8 if v["n"] == 0 else {18: 1.12, 19: 1.25, 21: 0.95}.get(v["n"], 1.0)), v["a"] - a0, 1.0)              # l'hook è sottovoce
             spans.append((v["a"] - a0, v["b"] - a0))
     voce = voce[:int(dur * sr)]
     coda = 0.0 if parte == 3 else 0.6

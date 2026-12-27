@@ -359,10 +359,10 @@ def parte3(dur=20.0, coda=0.0):
     b[i0:i0 + f] *= np.linspace(1, 0, f)[:, None]
     b[i0 + f:] = 0
     c = np.zeros_like(b)
-    seq = [(0, .5, "E5"), (.5, .5, "A5"), (1, .5, "B5"), (1.5, .5, "C6"), (2, .75, "B5"), (3, .5, "G#5"), (3.5, .5, "B5"), (4, .85, "E5")]
-    S.add(c, fischio(seq), 35 * BEAT, 0.26, 0.1)                                  # 57,5-60 fischiettio
-    for i, nt in enumerate(("E2", "D2", "E2", "B1")):
-        S.add(c, basso(S.note(nt), 0.40, 890 + i), (36 + i) * BEAT, 0.7, -0.1)
+    seq = [(0, .5, "E5"), (.5, .5, "A5"), (1, .5, "C6"), (1.5, .5, "B5"), (2, .85, "E5")]
+    S.add(c, fischio(seq), 37.25 * BEAT, 0.26, 0.1)                               # 58,6-60: fischia solo dopo "Capisci?"
+    for i, nt in enumerate(("E2", "B1")):
+        S.add(c, basso(S.note(nt), 0.40, 890 + i), (38 + i) * BEAT, 0.7, -0.1)
     return rifinisci(b + stanza(c), dur + coda)
 
 
