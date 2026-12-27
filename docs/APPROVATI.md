@@ -321,3 +321,5 @@ La data è quella dei fogli orari.
 - **APPROVATO** (Giulio, 27/12: "Musiche, luoghi, costumi e volti nuovi salva tutto da usare in futuro"): Manifesto, 22 musiche, 25 luoghi, costumi e volti nuovi (fogli `manifesto/png/16`-`18`, elenco `manifesto/NOMI.md`).
 - **APPROVATO** (Giulio, 27/12: "Narratore n.1, Zio n.4, Nipote n.7"): Manifesto, voci del narratore, dello zio e del nipote (`manifesto/voci/narratore.wav`, `zio.wav`, `bimbo.wav`).
 - **APPROVATO** (Giulio, 27/12: "Pelle ok mediterranea"): Manifesto, pelle mediterranea per i film nuovi. Confrontata con gialla, arancione e azzurra (`manifesto/png/21_pelli_prova.png`), scartate: "Confermo mediterranea".
+- **APPROVATO** (Giulio, 27/12: "Sketch the bill of Rome PERFETTO"): Manifesto, sketch **"The Bill of Rome"**, prova animata di 30 s, loop, in inglese (`manifesto/regie/bill_of_rome.json`). Chiuso come test, non si pubblica.
+- **APPROVATO** (Giulio, 27/12: "Unisci tutto nel main come manifesto 0.4"): **Manifesto 0.4**. Lo stile ufficiale resta la V3.

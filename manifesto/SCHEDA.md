@@ -1,6 +1,6 @@
 # MANIFESTO (motore grafico a parte)
 
-Stato: **versione 0.3, in lavorazione** (Giulio, 27/12/2026). I video fatti finora sono test: non si pubblicano. Foglio da guardare: `png/00_manifesto.png`.
+Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video fatti finora sono test: non si pubblicano. Foglio da guardare: `png/00_manifesto.png`.
 
 > "Ok salva motore grafico e palette attuale con un nome. Non va a modificare nulla di quello che abbiamo bibbiato fino ad
 > oggi. Diventa un altro motore grafico, da usare in futuro e su cui voglio continuare a portare modifiche in futuro fino a
@@ -18,7 +18,7 @@ Stato: **versione 0.3, in lavorazione** (Giulio, 27/12/2026). I video fatti fino
 | **0.1** | 26/12/2026 | Il nome Manifesto. Motore veloce, tavolozza "manifesto", libreria, persone con le mani, font, 8 luci, 8 movimenti di camera, 2 filmati |
 | **0.2** | 27/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Disegno e colori della 0.1 non sono cambiati |
 | **0.3** | 27/12/2026 | Il giorno (mattina, mezzogiorno, pomeriggio), la spiaggia e i suoi gesti, la voce della Nonna, il provino delle voci, le schede di regia larghe, la prova animata leggera (`--prova`), un attrezzo per guardare i film (`guarda.py`). Film "The Two-Hour Rule", 60 s, chiuso come test. Il disegno e i colori della 0.2 non sono cambiati |
-| in corso | dal 27/12/2026 | Le basi per i video cinematografici: personaggi fissi, inquadrature pronte, 16 volti, 31 costumi, 25 luoghi, voci nuove, 22 musiche, effetti, pelle a colori, controlli, `GUIDA.md` e `NOMI.md`. Volti, costumi, luoghi, musiche e voci (narratore, zio, bimbo) salvati da Giulio il 27/12. Sketch di prova "The Bill of Rome" |
+| **0.4** | 27/12/2026 | Le basi per i video cinematografici: personaggi fissi, inquadrature pronte, 16 volti, 31 costumi, 25 luoghi, voci nuove, 22 musiche, effetti, pelle a colori, controlli, `GUIDA.md` e `NOMI.md`. Volti, costumi, luoghi, musiche e voci (narratore, zio, bimbo) salvati da Giulio il 27/12. Pelle mediterranea per i film nuovi. Sketch "The Bill of Rome", approvato come test |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).
@@ -52,6 +52,8 @@ Stato: **versione 0.3, in lavorazione** (Giulio, 27/12/2026). I video fatti fino
 - 27/12, sulla pelle: "bianco forse troppo piatto"; e "le modifiche attuali non vanno retroattivate sugli esperimenti già terminati".
 - 27/12, vista la prova animata: "Tutto perfetto. Ti ricordo che siamo solo in fase di test. Attualmente non pubblichiamo alcun video con lo
   stile manifesto".
+
+- 27/12, sulla pelle, visto il confronto: "Confermo mediterranea". Sullo sketch: "Sketch the bill of Rome PERFETTO". "Unisci tutto nel main come manifesto 0.4".
 
 ## Colori: tavolozza "manifesto"
 | Dove | Nome | Colore |
@@ -165,7 +167,7 @@ python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bo
 | `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera (i "tagli" segnati dal QA sono movimenti molto veloci, non stacchi) |
 | `italian_goodbye` | 30 s, loop, in inglese | Voce che recita, labiale, sottotitoli, 6 scene in tre atti. L'azzurro è "casa sua", la via d'uscita |
 | `two_hours` | 60 s, loop, in inglese | "The Two-Hour Rule", di giorno, in spiaggia. Copione, giorno, voci, regia (`png/regia_two_hours_0..4.png`) e prova animata approvati il 27/12. Chiuso come test: niente render completo, non si pubblica |
-| `bill_of_rome` | 30 s, loop, in inglese | Lo sketch fatto solo coi pezzi pronti: storia, narrazione e battuta. Pelle a colori. PROVA animata, 27/12 |
+| `bill_of_rome` | 30 s, loop, in inglese | Lo sketch fatto solo coi pezzi pronti: storia, narrazione e battuta. Pelle mediterranea. Prova animata approvata il 27/12 ("PERFETTO"): niente render completo, non si pubblica |
 | `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.
