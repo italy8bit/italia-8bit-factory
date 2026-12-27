@@ -18,7 +18,7 @@ Stato: **versione 0.3, in lavorazione** (Giulio, 27/12/2026). I video fatti fino
 | **0.1** | 26/12/2026 | Il nome Manifesto. Motore veloce, tavolozza "manifesto", libreria, persone con le mani, font, 8 luci, 8 movimenti di camera, 2 filmati |
 | **0.2** | 27/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Disegno e colori della 0.1 non sono cambiati |
 | **0.3** | 27/12/2026 | Il giorno (mattina, mezzogiorno, pomeriggio), la spiaggia e i suoi gesti, la voce della Nonna, il provino delle voci, le schede di regia larghe, la prova animata leggera (`--prova`), un attrezzo per guardare i film (`guarda.py`). Film "The Two-Hour Rule", 60 s, chiuso come test. Il disegno e i colori della 0.2 non sono cambiati |
-| in corso | dal 27/12/2026 | Le basi per i video cinematografici: personaggi fissi, inquadrature pronte, 16 volti, 31 costumi, 25 luoghi, voci nuove, 22 musiche, effetti, pelle a colori, controlli, `GUIDA.md` e `NOMI.md`. Sketch di prova "The Bill of Rome". Tutto **[PROPOSTA]** |
+| in corso | dal 27/12/2026 | Le basi per i video cinematografici: personaggi fissi, inquadrature pronte, 16 volti, 31 costumi, 25 luoghi, voci nuove, 22 musiche, effetti, pelle a colori, controlli, `GUIDA.md` e `NOMI.md`. Volti, costumi, luoghi, musiche e voci (narratore, zio, bimbo) salvati da Giulio il 27/12. Sketch di prova "The Bill of Rome" |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).
@@ -119,7 +119,7 @@ come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia
 bocca vera (labbra, denti, lingua), sopracciglia e sguardo. 16 gesti in più da attrice (confida, orologio, scandalo, racconta,
 indica dietro, esaspera, sollievo...). La bocca segue la voce: aperta col volume, chiusa su M, B e P, tonda su O e U.
 
-**Pelle [PROPOSTA]**: bianca (com'era), chiara, mediterranea, scura; fogli `png/19_pelle_colorata.png` e `png/20_tutti_a_colori.png`. Si accende con
+**Pelle**: per i film nuovi quella **mediterranea** (Giulio, 27/12: "Pelle ok mediterranea"); in confronto gialla, arancione e azzurra, foglio `png/21_pelli_prova.png`, in attesa della sua scelta. Le altre: bianca (com'era), chiara, scura; fogli `png/19_pelle_colorata.png` e `png/20_tutti_a_colori.png`. Si accende con
 `"pelle": 1|2|3` nella scena (tutti) o `"opzioni": {"carnagione": 1|2|3}` nella persona. Chi non la chiede resta bianco: i film finiti non cambiano di un pixel.
 Statue, capelli bianchi e toghe restano bianchi. Con la scura le labbra rosse si perdono: più luce, labbra più chiare.
 

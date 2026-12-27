@@ -252,6 +252,19 @@ def pelle_colorata():
     salva(I, f"{OUT}/20_tutti_a_colori.png", 2)
 
 
+def pelli_prova(chi=None):
+    """Lo stesso fotogramma con quattro pelli (Giulio, 27/12): mediterranea, gialla, arancione, azzurra. Si disegna una volta sola, cambiano solo i colori: il confronto e' alla pari."""
+    P = lambda **k: [dict(da=0, a=4) | k]; Z = [("giorno", dict(luogo="piazza", luce="mattina", chi=dict(fiamma=dict(dove="centro", guarda="noi", faccia="complice")), azioni=dict(fiamma=[[-1, "mostra"]]), inquadra=P(piano="mezza", chi="fiamma", lato=-18))),
+        ("sera", dict(luogo="bar", luce="sera", chi=dict(zio=dict(dove="centro", guarda="noi", faccia="scettica")), azioni=dict(zio=[[-1, "chevuoi"]]), inquadra=P(piano="mezza", chi="zio", lato=18)))]
+    R = [F[0][..., :3] for F, _x in disegna([dict(file="regista", nome="scena", tempi=[1.2], opz=dict(durata=4, pelle=2, **z)) for _n, z in Z], processi=PROC, grezzi=True)]
+    I = np.zeros((1400, 1520, 3), np.uint8); I[:] = colori.ORA.scala[0][1]; scrivi(I, "QUALE *PELLE*?", 16, 14, 28, 2, 3, glow=9); nota(I, "STESSO SOGGETTO, STESSO SFONDO, STESSA LUCE", 1504, 26, 2, 3, a="d", h=11)
+    for i, (n, p) in enumerate(colori.PELLI_PROVA.items()):
+        T = colori.Tavolozza("prova", **colori.MANIFESTO, pelli=[p] * 3)
+        for j, r in enumerate(R):
+            im = T.scambia(r); posa(I, im, 16 + i * 376, 60 + j * 668); nota(I, f"{i + 1}. *{n.upper()}*", 196 + i * 376, 706 + j * 668, 2, 3, "c", 13); salva(im, f"{OUT}/21_{i + 1}_{n}_{Z[j][0]}.png", 3)
+    salva(I, f"{OUT}/21_pelli_prova.png", 2)
+
+
 def luoghi():
     w, h, col = 216, 384, 7; I = foglio("I LUOGHI PRONTI", "25 POSTI, MODERNI E STORICI: SI CHIAMANO PER NOME, *LA LUCE SI SCEGLIE*", 32 + col * (w + 8) - 8, 44 + 4 * (h + 28) + 8)
     R = disegna([dict(file="regista", nome="scena", w=w, h=h, tempi=[1.0], opz=dict(durata=4) | z) for _n, _l, z in FILM], processi=PROC)
@@ -294,5 +307,5 @@ def volti():
 
 
 if __name__ == "__main__":
-    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno, pelle=pelle, pelle_colorata=pelle_colorata, luoghi=luoghi, costumi=costumi, volti=volti)
+    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno, pelle=pelle, pelle_colorata=pelle_colorata, pelli_prova=pelli_prova, luoghi=luoghi, costumi=costumi, volti=volti)
     for n in sys.argv[1:] or F: F[n](); print(n)

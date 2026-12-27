@@ -318,3 +318,6 @@ La data è quella dei fogli orari.
 - IN REVISIONE (27/12): Manifesto, basi per i video cinematografici, tutte **[PROPOSTA]**: volti, costumi e luoghi (`manifesto/png/16`-`18`), voci in `manifesto/voci/proposte/`, 22 musiche ed effetti, `manifesto/GUIDA.md` e `NOMI.md`.
 - IN REVISIONE (Giulio, 27/12: "bianco forse troppo piatto"): Manifesto, pelle a colori come opzione, `manifesto/png/19_pelle_colorata.png` e `20_tutti_a_colori.png`. I film già finiti restano com'erano.
 - PROVA (27/12): Manifesto, sketch **"The Bill of Rome"**, 30 s, loop, in inglese, fatto solo coi pezzi pronti (`manifesto/regie/bill_of_rome.json`). Non si pubblica.
+- **APPROVATO** (Giulio, 27/12: "Musiche, luoghi, costumi e volti nuovi salva tutto da usare in futuro"): Manifesto, 22 musiche, 25 luoghi, costumi e volti nuovi (fogli `manifesto/png/16`-`18`, elenco `manifesto/NOMI.md`).
+- **APPROVATO** (Giulio, 27/12: "Narratore n.1, Zio n.4, Nipote n.7"): Manifesto, voci del narratore, dello zio e del nipote (`manifesto/voci/narratore.wav`, `zio.wav`, `bimbo.wav`).
+- **APPROVATO** (Giulio, 27/12: "Pelle ok mediterranea"): Manifesto, pelle mediterranea per i film nuovi. In confronto, su sua richiesta: gialla, arancione, azzurra (`manifesto/png/21_pelli_prova.png`), IN REVISIONE.

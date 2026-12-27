@@ -36,6 +36,9 @@ MANIFESTO = dict(
 # [PROPOSTA] pelle colorata, dal piu' scuro al piu' chiaro: chiara, mediterranea, scura. Le ombre vanno verso il viola-Navy, le luci verso l'Ivory; lontana dal Sun (scritte) e dal Tomato (labbra, capelli).
 PELLI = ["2F2740 5C4356 966A70 C99484 E8BDA0 F3D6BC FAEBD8", "2E233A 5B3A4A 8F5A58 BF7F67 DFA681 EEC39D F7DDBC", "231D30 432C3A 68423F 8C5C49 AE7A58 C79870 DDB88F"]
 
+# Prove di pelle chieste da Giulio il 27/12: stessa scala di sette toni. Solo per il foglio 21, nessun film le usa
+PELLI_PROVA = {"mediterranea": PELLI[1], "gialla": "2E2A38 5C4B3B 96793A CFA940 F4D35C F9E48C FCF3C6", "arancione": "2F2036 65333B A3523A D47840 F29A50 F8BB82 FBDFBC", "azzurra": "1B2B4C 2D4F7A 4781A8 6FB0CE 9CD7E6 C2E8EF E6F5F3"}
+
 
 def _toni(s): return np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in s.split()], float)
 

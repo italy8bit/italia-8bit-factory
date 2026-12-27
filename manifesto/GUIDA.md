@@ -29,6 +29,7 @@ Dopo il passo 4 il passo 2 si rifà: i tagli si agganciano alle voci vere. Atten
  "battute": [{"n": "01", "chi": "nonna", "testo": "You are *late.*", "regia": "cold, slow, quiet", "dopo": 0.6, "faccia": "scettica", "gesto": "fianchi"}],
  "suono": {"tono": "A", "tema": "casa", "musica": [{"umore": "furbo"}]}}
 ```
+- Voci pronte: `fiamma.wav`, `nonna.wav`, `narratore.wav`, `zio.wav`, `bimbo.wav`. La pelle mediterranea si mette da sola.
 - `chi` nella battuta è il nome della persona in scena. Se non è in scena, è un narratore: la voce resta fuori campo.
 - `dopo` = secondi di pausa prima della battuta. Il silenzio prima di una battuta comica vale più della battuta: 0,5-0,9 s.
 - `*parola*` = in Sun nei sottotitoli. Una per battuta. I sottotitoli si fanno da soli; `"scritta"` serve solo per i casi speciali.
@@ -89,4 +90,4 @@ una frase più lunga e se ne tiene un pezzo. In `giudica` contano `chiaro` (si c
 - **Un oggetto**: `python3 -m manifesto.catalogo` per vedere se c'è già. Se no, una funzione in `js/elementi/`, col nome mai usato (`verifica` trova i doppioni).
 - **Un luogo**: si copia `js/luoghi/bar.js` e si guarda con `python3 -m manifesto.luoghi <nome> --tutto`.
 - **Un vestito**: una riga in `js/elementi/costumi.js`. **Una faccia**: una riga in `facce.js`. **Una musica**: una funzione in `umori.py`.
-- Poi `python3 -m manifesto.nomi` aggiorna l'elenco. Volti, voci, luoghi e vestiti nuovi sono **[PROPOSTA]** finché Giulio non li approva.
+- Poi `python3 -m manifesto.nomi` aggiorna l'elenco. Quello che c'è oggi è approvato (27/12/2026); ogni volto, voce, luogo o vestito aggiunto dopo è **[PROPOSTA]** finché Giulio non lo approva.

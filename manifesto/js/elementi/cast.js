@@ -16,7 +16,7 @@ import { GENTE } from './gente.js';
 export const VOLTI = {
   fiamma: { base: { seme: 7, capelli: ['nessuno', 'rosso'], orecchini: 'bianco' }, rossetto: 'rosso', ciglia: true, chioma: chiomaFiamma, k: 1.17, vestito: 'verde', voce: 'fiamma' },
   nonna: { base: { seme: 2, capelli: ['chignon', 'bianco'], occhiali: 'azzurro', larg: 1.15, alto: .93 }, ciglia: false, vestito: 'casa', voce: 'nonna' },
-  // [PROPOSTA] facce nuove, da far vedere a Giulio (python3 -m manifesto.fogli volti)
+  // volti nuovi, salvati da Giulio il 27/12/2026 (python3 -m manifesto.fogli volti)
   zio: { pelata: true, in: (m, W) => W.sottoCappello || W.senzaCapelli || coroncina(m, 'blu'), capelli: 'blu', base: { seme: 9, capelli: ['nessuno', 'blu'], baffi: 'blu', pancia: 1.05, larg: 1.14 }, ciglia: false, vestito: 'camicia', voce: 'zio' },
   bimbo: { chioma: spettinati, capelli: 'rosso', k: 1.12, base: { seme: 11, bambino: true, capelli: ['nessuno', 'rosso'] }, ciglia: false, vestito: 'gioco', voce: 'bimbo' },
   narratore: { pelata: true, in: (m, W) => { if (!W.sottoCappello && !W.senzaCapelli) coroncina(m, 'bianco'); barbaLunga(m, 'bianco', .10); }, capelli: 'bianco', base: { seme: 12, capelli: ['nessuno', 'bianco'], baffi: 'bianco', alto: .97 }, ciglia: false, vestito: 'cantastorie', voce: 'narratore' },
