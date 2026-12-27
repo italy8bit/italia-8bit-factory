@@ -4,6 +4,8 @@ import { MANI, ANIME, fondi } from './persone.js';
 const sin = (t, giro = 2, f = 0) => Math.sin((t / giro + f) * 2 * Math.PI), vivo = (t, m) => ANIME.fermo(t, m, {}), metti = (p, l, x) => Object.assign(p[l], x);
 /** Curva morbida e chiusa per i punti K = [[u, valore], ...], u da 0 a 1 (l'ultimo ricomincia dal primo). */
 const giro = (u, K) => { const n = K.length; u = ((u % 1) + 1) % 1; let i = 0; while (i + 1 < n && u >= K[i + 1][0]) i++; const P = k => { const q = ((k % n) + n) % n, g = Math.floor(k / n); return [K[q][0] + g, K[q][1]]; }, [a, b, c, d] = [P(i - 1), P(i), P(i + 1), P(i + 2)], h = c[0] - b[0], x = (u - b[0]) / h, m0 = (c[1] - a[1]) / (c[0] - a[0]) * h, m1 = (d[1] - b[1]) / (d[0] - b[0]) * h, x2 = x * x, x3 = x2 * x; return (2 * x3 - 3 * x2 + 1) * b[1] + (x3 - 2 * x2 + x) * m0 + (-2 * x3 + 3 * x2) * c[1] + (x3 - x2) * m1; };
+/** "Piccolo cosi'": pollice e indice quasi chiusi, con un dito di spazio in mezzo; le altre dita nel pugno. */
+export const PIZZICO = [[.60, .70, -.04], [1.45, 1.6, 0], [1.5, 1.6, 0], [1.45, 1.6, 0], [.50, .10, .55]];
 export const BAGNI = {
   /** Corsa: due passi ogni q.giro secondi (.5 = un passo ogni ottavo a 120 BPM), con un attimo in volo fra un passo e l'altro. A giro .5 fa 3,4 m al secondo. q.su 0..1 = braccia al cielo. */
   corre(t, m, q = {}) {
@@ -14,10 +16,10 @@ export const BAGNI = {
     for (const [l, s] of [['S', -1], ['D', 1]]) { const w = s * c, u = .5 + .5 * w, corsa = { p: [mix(.31, .17, u), mix(1.0, 1.26, u), mix(-.20, .32, u)], gomito: [mix(.8, .5, u), -.55, -1], dita: [mix(-.1, -.45, u), mix(-.9, .85, u), .6], palmo: [-1, 0, .1], forma: MANI.tesa }, alto = { p: [.42 + .05 * w, 1.62 + .05 * w, .10 + .05 * w], gomito: [1, -.6, 0], dita: [.35 + .3 * w, 1, .05], palmo: [.05, 0, 1], forma: MANI.aperta }; metti(p, l, fondi(corsa, alto, su)); }
     p.ciglia = 1.2; p.sorriso = 1; p.occhi = 1.08; p.bocca = .7; return p;
   },
-  /** Si blocca con un piede per aria, a un passo dall'acqua. q.u 0..1 = quanto torna giu' composta. */
+  /** Si blocca con un piede per aria, a un passo dall'acqua. q.u 0..1 = quanto torna giu' composta; q.alte 0..1 = mani in alto invece che larghe. */
   bloccata(t, m, q = {}) {
     const p = vivo(t, m), w = sin(t, .16) * (q.trema ?? 1), u = q.u || 0; p.pS = { p: [.09, .08, -.02], rx: 0 }; p.pD = { p: [.10, mix(.34, .08, u), mix(.36, .06, u)], rx: mix(-.45, 0, u) }; p.bacino.x = mix(.05, 0, u); p.busto.rx = mix(-.10, 0, u); p.busto.rz = mix(-.05, 0, u);
-    for (const [l, s] of [['S', 1], ['D', -1]]) metti(p, l, fondi({ p: [.55 + .006 * w, 1.50 + .02 * s + .008 * w * s, .10], gomito: [.6, -1, -.2], dita: [.75, .65 + .04 * w, .1], palmo: [0, -.2, 1], forma: MANI.aperta }, p[l], u)); p.spalle = mix(.9, .3, u); p.occhi = 1.35; p.ciglia = 1.7; p.sorriso = -.35; p.bocca = 0; p.testa.rx = -.03; return p;
+    for (const [l, s] of [['S', 1], ['D', -1]]) metti(p, l, fondi({ p: [mix(.55, .37, q.alte || 0) + .006 * w, mix(1.50, 1.58, q.alte || 0) + .02 * s + .008 * w * s, .10], gomito: [.6, -1, -.2], dita: [mix(.75, .25, q.alte || 0), mix(.65, 1, q.alte || 0) + .04 * w, .1], palmo: [0, -.2, 1], forma: MANI.aperta }, p[l], u)); p.spalle = mix(.9, .3, u); p.occhi = 1.35; p.ciglia = 1.7; p.sorriso = -.35; p.bocca = 0; p.testa.rx = -.03; return p;
   },
   /** "Se mangi": le dita a pigna vanno alla bocca due volte. */
   mangia(t, m, q = {}) { const p = vivo(t, m), w = .5 + .5 * sin(t, .5); metti(p, 'D', { p: [.085, 1.41 + .012 * w, .285 - .035 * w], gomito: [1, -.75, 0], dita: [-.16, .9, -.42], palmo: [-.1, -.3, -1], forma: MANI.pigna }); p.testa.rx = .03 * w; p.testa.rz = .06; p.ciglia = .9; p.sorriso = .4; return p; },
