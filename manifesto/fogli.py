@@ -1,5 +1,5 @@
-"""I fogli di Manifesto. Uso: python3 -m manifesto.fogli [identita|oggetti|strada|case|persone|gesti|font|luci|colori|giorno|pelle|pelle_colorata|luoghi|costumi|volti]  (senza nome: tutti)
-Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori, 14 il giorno, 15 le ombre sulla pelle, 16 i luoghi pronti, 17 i costumi, 18 le facce nuove, 19 e 20 la pelle a colori (01-05 sono in prima_versione/png/).
+"""I fogli di Manifesto. Uso: python3 -m manifesto.fogli [identita|oggetti|strada|case|persone|gesti|font|luci|colori|giorno|pelle|pelle_colorata|luoghi|costumi|volti|alex|alex_facce]  (senza nome: tutti)
+Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori, 14 il giorno, 15 le ombre sulla pelle, 16 i luoghi pronti, 17 i costumi, 18 le facce nuove, 19 e 20 la pelle a colori, 22 e 23 Alex in 3D (01-05 sono in prima_versione/png/).
 I movimenti di camera stanno nelle schede di regia (schede.py) e nel filmato "In piazza"."""
 from __future__ import annotations
 import json, os, re, sys
@@ -310,6 +310,39 @@ def volti():
     posa(I, next(R), 16, H - 326); nota(I, "TUTTI INSIEME, ALLE ALTEZZE VERE", 16, H - 22, 2, h=10); salva(I, f"{OUT}/18_volti.png", 2)
 
 
+FACCE_ALEX = ["sicuro", "capisci", "ma che fai", "odio amo", "sorriso vero", "occhiolino", "risata", "arrabbiato", "imbronciato", "sorpreso", "spaventato", "preoccupato", "determinato", "tenero", "scettico"]
+
+
+def alex():
+    """Alex in 3D, in attesa di Giulio: accanto al disegno approvato, i gesti, le luci (foglio 22)."""
+    fig = lambda w, h, **o: dict(file="alex", nome="figura", w=w, h=h, tempi=[o.pop("t", .35)], opz=o)
+    chi = lambda d, **k: dict(attore="alex", dove=d) | k; sc = lambda luogo, luce, C, piano, chi="tutti", w=228, h=304, **k: dict(file="regista", nome="scena", w=w, h=h, tempi=[.6], opz=dict(luogo=luogo, luce=luce, pelle=2, chi=C, inquadra=[dict(da=0, piano=piano, chi=chi)], durata=4) | k)
+    GE = [("LA SUA POSA", "fianco", "sicuro"), ("SI SISTEMA IL FOULARD", "foulard", "scettico"), ("INDICA", "indica", "sicuro"), ("SALUTA", "saluta", "sorriso vero"), ("CHE VUOI", "chevuoi", "ma che fai"), ("BRACCIA CONSERTE", "conte", "imbronciato"), ("BOH", "boh", "preoccupato"), ("PAROLA MIA", "giuro", "tenero")]
+    LU = [("MATTINA, CON FIAMMA", sc("piazza", "mattina", {"alex": chi([-.55, 1, 60]), "fiamma": dict(dove=[.5, 1, -60], faccia="contenta")}, "figura")), ("TRAMONTO, CON LA NONNA", sc("piazza", "tramonto", {"alex": chi([-.6, 1, 60], faccia="tenero"), "nonna": dict(dove=[.5, 1, -60], faccia="scettica")}, "mezza")),
+          ("NOTTE", sc("piazza", "notte", {"alex": chi("centro", guarda="noi", faccia="capisci")}, "mezza", "alex")), ("AL BUIO, CON UN FARO", sc("nero", "faro", {"alex": chi("centro", guarda="noi", faccia="occhiolino")}, "mezza", "alex"))]
+    J = [fig(228, 316, giro=g, gesto="fermo", altezza=2.3, y=.98) for g in (0, -40, -90, 180)] + [fig(228, 260, gesto=g, faccia=f, altezza=2.3, y=1.0, t=.9 if g == "foulard" else .35) for _n, g, f in GE] + [v for _n, v in LU]
+    R = iter([F[0][..., :3] for F, _x in disegna(J, processi=PROC)]); L = 32 + 4 * 232 - 4; I = foglio("ALEX IN 3D", "*PROPOSTA*. IL LUPO UFFICIALE DELLA V3 NON CAMBIA", L, 1800); D = Image.open(os.path.join(QUI, "..", "reference", "lupo_base", "lupo_base_v2_3viste.png")).convert("RGB").crop((40, 170, 1910, 960)); D = np.asarray(D.resize((L - 32, round(790 * (L - 32) / 1870)), Image.LANCZOS)); y = 44
+    posa(I, D, 16, y); y += D.shape[0]; nota(I, "SOPRA: IL DISEGNO APPROVATO. SOTTO: IL MODELLO 3D, GIRA DA OGNI LATO", 16, y + 8, 3); y += 30
+    for i in range(4): posa(I, next(R), 16 + i * 232, y)
+    y += 326; nota(I, "GESTI PICCOLI, DA BOSS", 16, y, 3); y += 20
+    for i, (n, _g, _f) in enumerate(GE): posa(I, next(R), 16 + i % 4 * 232, y + i // 4 * 282); nota(I, n, 16 + i % 4 * 232 + 114, y + i // 4 * 282 + 264, a="c")
+    y += 2 * 282 + 6; nota(I, "NEI LUOGHI DI MANIFESTO, ALLE ALTEZZE VERE", 16, y, 3); y += 20
+    for i, (n, _v) in enumerate(LU): posa(I, next(R), 16 + i * 232, y); nota(I, n, 16 + i * 232 + 114, y + 308, a="c")
+    salva(I[:y + 330], f"{OUT}/22_alex.png", 2)
+
+
+def alex_facce():
+    """Tutte le facce di Alex, di fronte e di tre quarti, e la bocca che parla."""
+    vis = lambda w, h, **o: dict(file="alex", nome="viso", w=w, h=h, tempi=[.35], opz=dict(dritto=1) | o)
+    BO = [("CHIUSA", [0, 0]), ("M-B-P", [.04, .1]), ("E", [.3, .8]), ("A", [1, .2]), ("O", [.7, -.7]), ("U", [.35, -1])]; w = 176; J = [vis(w, w, giro=g, faccia=f) for f in FACCE_ALEX for g in (0, -38)] + [vis(w, w, giro=g, bocca=b, x=.12 if g else 0) for _n, b in BO for g in (0, -90)]
+    R = iter([F[0][..., :3] for F, _x in disegna(J, processi=PROC)]); L = 32 + 6 * (w + 6) - 6; I = foglio("LE FACCE DI ALEX", "OGNI FACCIA DI FRONTE E DI TRE QUARTI", L, 44 + 5 * (w + 26) + 24 + 2 * (w + 6) + 30); y = 44
+    for i, f in enumerate(FACCE_ALEX):
+        x, yy = 16 + i % 3 * 2 * (w + 6), y + i // 3 * (w + 26); posa(I, next(R), x, yy); posa(I, next(R), x + w, yy); nota(I, f.upper(), x + w, yy + w + 6, a="c")
+    y += 5 * (w + 26) + 4; nota(I, "LA BOCCA QUANDO PARLA, DI FRONTE E DI PROFILO", 16, y, 3); y += 20
+    for i, (n, _b) in enumerate(BO): x = 16 + i * (w + 6); posa(I, next(R), x, y); posa(I, next(R), x, y + w + 4); nota(I, n, x + w // 2, y + 2 * w + 10, a="c")
+    salva(I, f"{OUT}/23_alex_facce.png", 2)
+
+
 if __name__ == "__main__":
-    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno, pelle=pelle, pelle_colorata=pelle_colorata, pelli_prova=pelli_prova, luoghi=luoghi, costumi=costumi, volti=volti)
+    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno, pelle=pelle, pelle_colorata=pelle_colorata, pelli_prova=pelli_prova, luoghi=luoghi, costumi=costumi, volti=volti, alex=alex, alex_facce=alex_facce)
     for n in sys.argv[1:] or F: F[n](); print(n)

@@ -24,6 +24,8 @@ function trama(P, nu, nv, da = 0, a = nv, giro = false, r0 = 0, r1 = nv) {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3)); return g;
 }
 const punti = (f, nu, nv) => { const P = new Float32Array((nu + 1) * (nv + 1) * 3); let o = 0; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const p = f(i / nu, j / nv, i, j); P[o++] = p[0]; P[o++] = p[1]; P[o++] = p[2]; } return P; };
+/** Chiude tondo un tubo ai due capi: 0 in punta, 1 dopo il tratto k (0..1 della lunghezza). */
+const tondo = (u, k) => { const x = min(1, min(u, 1 - u) / k); return sqrt(max(0, 1 - (1 - x) * (1 - x))); };
 const pezza = (f, nu, nv, giro) => trama(punti(f, nu, nv), nu, nv, 0, nv, giro);
 /** Un tubo morbido lungo i punti C, con raggi R (numero o [largo, spesso]). su = da che parte sta il "sopra". */
 function budello(C, R, lati = 12, su = [0, 1, 0], sch = 1) {
@@ -67,7 +69,9 @@ function viso(m) {
     let r = raggio(1, f, l) + h; const d = dir(f, l), g = abs(f) / G, y = l / G, sm = max(0, F.s - .35) * 1.2 + F.gu;
     if (sm > 0) r += .016 * sm * Math.exp(-pow((g - 40) / 15, 2) - pow((y + 5) / 10, 2)); const o = max(0, -F.l) * min(1, F.a * 2 + .4); if (o > 0) r += .022 * o * Math.exp(-pow(g / 13, 2) - pow((y + 14) / 9, 2));
     const p = [d[0] * r, d[1] * r, d[2] * r]; if (giu < 0 || F.a <= 0) return p;
-    const q = abs(f) / larga(), lp = q >= 1 ? 0 : pow(1 - pow(q, 2.6), .42), w = mix(lp, 1 - sfuma(.75, 2.0, q), sfuma(0, .42, giu)) * (1 - sfuma(.38, .97, giu)), a = .27 * F.a * w, Y = p[1] - cern[0], Z = p[2] - cern[1]; p[1] = cern[0] + Y * cos(a) - Z * sin(a); p[2] = cern[1] + Y * sin(a) + Z * cos(a); p[1] -= .052 * F.a * w; return p;
+    const q = abs(f) / larga(), lp = q >= 1 ? 0 : pow(1 - pow(q, 2.6), .42), w = mix(lp, 1 - sfuma(.75, 2.0, q), sfuma(0, .42, giu)) * (1 - sfuma(.38, .97, giu)), a = .27 * F.a * w, Y = p[1] - cern[0], Z = p[2] - cern[1]; p[1] = cern[0] + Y * cos(a) - Z * sin(a); p[2] = cern[1] + Y * sin(a) + Z * cos(a); p[1] -= .052 * F.a * w;
+    // il mento: aprendo, sotto il labbro resta un po' di mandibola, sennò di profilo si vede solo il rosso
+    p[1] -= .040 * min(1, F.a * 2.2) * sfuma(0, .11, giu) * (1 - sfuma(.24, .75, giu)) * (1 - sfuma(.7, 1.7, q)); return p;
   };
   const bocca = q => { const f = q * larga(); return [f, labbro(q)]; };
   const riga = f => { const q = f / larga(), c = confine(f / G) * G, b = abs(q) <= 1 ? labbro(q) : mix(labbro(sign(q)), -1.25, sfuma(1, 3.2, abs(q)) * .55); return [c, min(b, c - .004)]; };
@@ -85,8 +89,8 @@ function viso(m) {
   const lingua = () => pezza((u, v) => { if (F.a < .12) return CHIUSA; const q = mix(.56, -.56, u), [A, B] = coppia(q), c = 1 - pow(1 - 2 * u, 2), k = .95 - .30 * v, t = .10 + (.26 + F.li * .3) * sqrt(max(0, c)) * sin(PI * min(1, .25 + v * .6)); return dentro(m3(B, A, t), k); }, 14, 6);
   m.p('gola', 'rosso', cavo(), { ...D, vivo: cavo, scuro: true }).p('lingua', 'rosso', lingua(), { ...D, vivo: lingua, luce: .35 }).p('denti', 'bianco', denti(1)(), { ...D, vivo: denti(1), luce: .46 }).p('denti2', 'bianco', denti(-1)(), { ...D, vivo: denti(-1), luce: .45 });
   // la riga scura della bocca, col ricciolo dalla parte del sorriso storto, e il filo sotto il naso
-  const filo = () => { const n = 34, C = [], R = [], g = F.a > .05 ? .0058 : .0076; for (let i = 0; i <= n; i++) { const u = i / n, q = mix(-1.0, 1.0, u), [f, l] = bocca(q), e = abs(q); C.push(pelle(f, l, -1, .003)); R.push(g * (e > .97 ? .75 : 1)); } return tuboG(C, R, 7, [0, 0, 1]); };
-  const ricci = () => unisci([1, -1].map(s => { const [f, l] = bocca(s), k = clamp(.35 + .8 * F.k * s, 0, 1) * (F.a > .3 ? .5 : 1), C = []; for (let i = 0; i <= 5; i++) { const u = i / 5; C.push(pelle(f + s * (.045 * k * (u - .35)), l + (.085 * k) * (.55 - u), -1, .003)); } return tuboG(C, C.map((_, i) => .0085 * (k < .05 ? .05 : 1) * (1 - .3 * abs(i / 5 - .5))), 7, [0, 0, 1]); }));
+  const filo = () => { const n = 34, C = [], R = [], g = F.a > .05 ? .0058 : .0076; for (let i = 0; i <= n; i++) { const u = i / n, q = mix(-1.0, 1.0, u), [f, l] = bocca(q), e = abs(q); C.push(pelle(f, l, -1, .003)); R.push(i % n ? g * (e > .97 ? .8 : 1) : .001); } return tuboG(C, R, 7, [0, 0, 1]); };
+  const ricci = () => unisci([1, -1].map(s => { const [f, l] = bocca(s), k = clamp(.35 + .8 * F.k * s, 0, 1) * (F.a > .3 ? .5 : 1), C = []; for (let i = 0; i <= 8; i++) { const u = .5 - .5 * cos(PI * i / 8); C.push(pelle(f + s * (.030 * k * (1 - pow(2 * u - 1, 2)) - .006 * k), l + (.105 * k) * (.55 - u), -1, .003)); } return tuboG(C, C.map((_, i) => .0085 * (k < .05 ? .05 : 1) * tondo(.5 - .5 * cos(PI * i / 8), .2) + .0004), 7, [0, 0, 1]); }));
   const solco = () => tuboG(Array.from({ length: 6 }, (_, i) => pelle(0, mix(-4 * G, bocca(0)[1], i / 5), -1, .002)), Array(6).fill(.0068), 7, [1, 0, 0]);
   const N = { ...D, scuro: true }; m.p('bocca', 'blu', filo(), { ...N, vivo: filo }).p('bocca', 'blu', ricci(), { ...N, vivo: ricci }).p('bocca', 'blu', solco(), { ...N, vivo: solco });
 
@@ -113,7 +117,7 @@ function viso(m) {
     const ciglio = () => { const n = 16, C = [], R = [], [a] = mis(); for (let i = 0; i <= n; i++) { const u = i / n, x = mix(-.97, 1.05, u) * a, t = fess(clamp(x, -a * .985, a * .985))[1] + (x > a * .985 ? (x - a * .985) * .5 : 0); C.push(sul(x, t, gob(clamp(x, -a, a), t) + .006)); R.push(mix(.0085, .0125, sfuma(0, .5, u)) * (u > .93 ? .55 : 1)); } return tuboG(C, R, 8, [0, 0, 1]); };
     m.p(sf + 'c', 'blu', ciglio(), { ...O, vivo: ciglio, scuro: true });
     // sopracciglio: spesso verso il naso, sottile fuori. alt = quanto sale, inc = quanto si inclina (positivo = arrabbiato), arc = quanto e' curvo
-    const ARCO = () => { const n = 14, C = [], R = [], a = -(o.inc || 0), y0 = .148 + .040 * (o.alt || 0), cur = .030 + .022 * (o.arc || 0); for (let i = 0; i <= n; i++) { const u = i / n, x = mix(-.112, .108, u), y = cur * (1 - pow(u * 1.7 - .95, 2)) - .012, X = x * cos(a) + y * sin(a) * -1, Y = x * -sin(a) + y * cos(a); C.push(sul(X, y0 + Y, .012)); R.push(.0215 * pow(max(0, 1 - pow(abs(u * 1.04 - .30) / .76, 2.6)), .55) + .001); } return tuboG(C, R, 9, [0, 0, 1]); };
+    const ARCO = () => { const n = 18, C = [], R = [], a = -(o.inc || 0), y0 = .148 + .040 * (o.alt || 0), cur = .030 + .022 * (o.arc || 0); for (let i = 0; i <= n; i++) { const u = .5 - .5 * cos(PI * i / n), x = mix(-.116, .108, u), y = cur * (1 - pow(u * 1.7 - .95, 2)) - .012, X = x * cos(a) + y * sin(a) * -1, Y = x * -sin(a) + y * cos(a); C.push(sul(X, y0 + Y, .012)); R.push(.0215 * pow(max(0, 1 - pow(abs(u * 1.04 - .30) / .76, 2.6)), .55) * tondo(u, .11) + .0004); } return tuboG(C, R, 9, [0, 0, 1]); };
     m.p('ciglio' + s, 'blu', ARCO(), { ...O, vivo: ARCO, scuro: true, lucido: .1 });
   }
   m.nodo('naso', { su: 'cranio', y: -.006, z: .462 }); m.p('naso', 'blu', ell(.066, .050, .046, 22), { su: 'naso', scuro: true, alfa: 1, lucido: 0, viso: true }).p('nasoL', 'bianco', ell(.019, .010, .010, 12).rotateZ(-.12), { su: 'naso', x: -.022, y: .030, z: .034, luce: .46, alfa: 1, ombra: false });
@@ -153,7 +157,7 @@ function corpo(m) {
 }
 function pelo(m) {
   // orecchie: foglie concave, crema dentro. Ognuna si muove da sola
-  const larg = u => .118 * pow(max(0, 1 - pow(u, 1.75)), .92) * (.86 + .5 * u * (1 - u)), H = .395;
+  const larg = u => .142 * pow(max(0, 1 - pow(u, 1.75)), .92) * (.86 + .5 * u * (1 - u)), H = .395;
   for (const [l, s] of [['S', 1], ['D', -1]]) { m.nodo('orecchio' + l, { su: 'cranio', x: s * .205, y: .165, z: -.010 }); const base = (a, u, r, av) => { const w = larg(u) * r, c = cos(a), z = sin(a); return [w * c + s * .034 * u * u, H * u * (r < 1 ? .93 : 1) - .03, (z > 0 ? .30 * w * z - .42 * w * (1 - c * c) * (1 - u) * .6 : .62 * w * z) + av]; }, O = { su: 'orecchio' + l, alfa: 1, lucido: .25 };
     m.p('orecchio' + l, 'azzurro', pezza((u, v) => base(u * 2 * PI, v, 1, 0), 24, 14, true), O).p('orecchio' + l, 'bianco', pezza((u, v) => { const a = mix(.02, PI - .02, u), q = base(a, mix(.05, 1, v), .66, .010); return q; }, 12, 12), O); }
   // ciuffo sul capo e ciuffi delle guance
@@ -180,20 +184,20 @@ function applicaAlex(m, p) {
   }
   // la faccia
   const F = m.F, oc = p.occhi ?? 1, gz = p.sguardo || [0, 0], c0 = p.ciglia || 0; F.a = clamp(p.bocca || 0, 0, 1.15); if (F.a < .04) F.a = 0; F.l = clamp(p.larga || 0, -1, 1); F.s = clamp(p.sorriso ?? .5, -1, 1.2); F.k = .62 + (p.storta || 0); F.ds = clamp(p.ds || 0); F.gu = p.gu || 0; F.li = p.lingua || 0;
-  for (const [s, l] of [[1, 'S'], [-1, 'D']]) { const o = F.occ[s], chiude = clamp(p['o' + l] || 0); o.ap = (1 - chiude) * sfuma(.10, .62, oc); o.gr = max(0, oc - 1) * 2.6 + (p.gr || 0); o.pal = clamp(.09 + (p.pal || 0) + .22 * (1 - sfuma(.6, 1, oc)) - .3 * o.gr, 0, .8); o.tag = (o.gr > .3 ? .2 : 1.0) + (p.tag || 0) + (p.aggrotta || 0) * .8; o.sot = clamp((p.sot || 0) + max(0, F.s - .75) * .35, 0, .8); o.fel = p.fel || 0; o.gx = clamp(gz[0], -1, 1) ; o.gy = clamp(gz[1], -1, 1); o.ir = 1 - .30 * clamp(o.gr); o.pu = 1 + (p.pu || 0);
+  for (const [s, l] of [[1, 'S'], [-1, 'D']]) { const o = F.occ[s], chiude = clamp(p['o' + l] || 0); o.ap = (1 - chiude) * sfuma(.10, .62, oc); o.gr = max(0, oc - 1) * 2.6 + (p.gr || 0); o.pal = clamp(.14 + (p.pal || 0) + .22 * (1 - sfuma(.6, 1, oc)) - .3 * o.gr, 0, .8); o.tag = (o.gr > .3 ? .2 : 1.0) + (p.tag || 0) + (p.aggrotta || 0) * .8; o.sot = clamp((p.sot || 0) + max(0, F.s - .75) * .35, 0, .8); o.fel = p.fel || 0; o.gx = clamp(gz[0], -1, 1) ; o.gy = clamp(gz[1], -1, 1); o.ir = 1 - .30 * clamp(o.gr); o.pu = 1 + (p.pu || 0);
     o.alt = c0 * .75 + (s > 0 ? p.cS || 0 : p.cD || 0) + (s > 0 ? .30 : -.18); o.inc = (s > 0 ? .16 : .30) + (p.aggrotta || 0) * .42 - .07 * c0 + (p['in' + l] || 0); o.arc = (p.arc || 0) + .3 * c0; const e = N['orecchio' + l], giu = (p.or || 0) + (p['or' + l] || 0); e.rotation.set(-.10 * giu - (p.orG || 0) * .5, s * (.62 + (p.orG || 0) * .8), -s * (.04 + .62 * giu), 'ZYX'); }
   const sc = p.scia || 0; N.cranio.scale.set(1 - .35 * sc, 1 + .7 * sc, 1 - .35 * sc); N.naso.position.y = -.006 + .010 * (p.nas || 0); N.naso.scale.set(1 + .08 * (p.nas || 0), 1 - .06 * (p.nas || 0), 1); m.coda = { su: p.codaSu || 0, su2: p.codaSu2 || 0, su3: p.codaSu3 || 0, lato: 46 + (p.codaLato || 0), onda: 1 + (p.codaOnda || 0) }; m.vento = p.vento || 0; N.lembo1.rotation.z = .1 + .3 * m.vento; N['lembo-1'].rotation.z = -.1 - .3 * m.vento; if (m.dopoPosa) m.dopoPosa(p);
 }
 
 /** Alex. o.alto = metri fino alla punta delle orecchie (2). Colori ufficiali: pelo blu, crema, occhi verdi, foulard rosso. */
 export function alex(o = {}) {
-  const m = new Modello(o.nome || 'alex'); m.carnagione = 4; m.scala = (o.alto || 2) / 1.735; m.seme = o.seme || 1; m.fase = 0; m.chi = 'alex'; m.voce = null; m.alto = o.alto || 2; m.atti = ATTI_ALEX; m.viso = facciaAlex; m.occhiY = 1.20; m.capo = 1.62 * m.scala; m.falcata = .30 / .54 * m.scala; m.velocita = .80; m.vento = 0; m.coda = {}; for (const k of ['gomiti', 'polsi', 'ginocchia', 'caviglie']) m[k] = { S: V(0, 0, 0), D: V(0, 0, 0) };
+  const m = new Modello(o.nome || 'alex'); m.carnagione = 4; m.scala = (o.alto || 2) / 1.735; m.seme = o.seme || 1; m.fase = 0; m.chi = 'alex'; m.voce = null; m.alto = o.alto || 2; m.atti = ATTI_ALEX; m.viso = facciaAlex; m.occhiY = 1.20; m.capo = 1.08 * m.scala; m.falcata = .30 / .54 * m.scala; m.velocita = .80; m.vento = 0; m.coda = {}; for (const k of ['gomiti', 'polsi', 'ginocchia', 'caviglie']) m[k] = { S: V(0, 0, 0), D: V(0, 0, 0) };
   m.nodo('corpo'); m.nodo('bacino', { su: 'corpo', y: S0.bacino }); m.nodo('busto', { su: 'bacino', y: S0.vita }); m.nodo('testa', { su: 'busto', y: S0.collo }); m.nodo('cranio', { su: 'testa', x: TC[0], y: TC[1], z: TC[2] }); for (const l of ['S', 'D']) { m.nodo('spalla' + l, { su: 'busto' }); m.nodo('mano' + l, { su: 'busto' }); m.nodo('piede' + l, { su: 'bacino' }); }
   for (const [l, s] of [['S', 1], ['D', -1]]) { m.nodi['spalla' + l].position.set(s * S0.spalla[0], S0.spalla[1], 0); m.gomiti[l].set(s * .22, .12, 0); m.polsi[l].set(s * .25, -.05, 0); m.ginocchia[l].set(s * .112, -.17, .02); m.caviglie[l].set(s * .112, -.33, 0); }
   m.F = { occ: { 1: {}, [-1]: {} } }; viso(m); corpo(m); pelo(m);
   for (const q of m.pezzi) q.pelle = [2, 3, 4, 5].includes(q.fam) && !/^(occhio.*[bl]$|nasoL|lingua|foulard|nodo|lembi)/.test(q.parte);
   m.nodi.corpo.scale.setScalar(m.scala); m.posa = p => applicaAlex(m, p); m.anima = (n, t, q) => { m.posa((ATTI_ALEX[n] || ATTI[n] || ANIME[n] || ATTI_ALEX.fermo)(t, m, q || {})); return m; };
-  m.tieni = (l, ogg, x = {}) => { const s = l === 'S' ? 1 : -1, c = x.come || 'pugno', b = c === 'palmo' ? { y: -.09, z: .055, rx: PI / 2 } : c === 'piatto' ? { y: -.07, z: .065, rz: PI } : { y: -.10, z: .072, rz: -s * PI / 2 }, n = 'ogg' + l + (x.id || ''), e = m.nodo(n, { su: 'mano' + l, x: s * (x.x || 0), y: x.y ?? b.y, z: x.z ?? b.z }); e.rotation.set(b.rx || 0, 0, b.rz || 0); m.nodo(n + 'r', { su: n, x: x.dx || 0, y: x.dy || 0, z: x.dz || 0, rx: x.rx || 0, ry: x.ry || 0, rz: x.rz || 0 }); return m.metti(ogg, { su: n + 'r', s: (x.s || 1) / 1.0 }); };
+  m.tieni = (l, ogg, x = {}) => { const s = l === 'S' ? 1 : -1, c = x.come || 'pugno', b = c === 'palmo' ? { y: -.09, z: .055, rx: PI / 2 } : c === 'piatto' ? { y: -.07, z: .065, rz: PI } : { y: -.10, z: .072, rz: -s * PI / 2 }, n = 'ogg' + l + (x.id || ''), e = m.nodo(n, { su: 'mano' + l, x: s * (x.x || 0), y: x.y ?? b.y, z: x.z ?? b.z }); e.rotation.set(b.rx || 0, 0, b.rz || 0); m.nodo(n + 'r', { su: n, x: x.dx || 0, y: x.dy || 0, z: x.dz || 0, rx: x.rx || 0, ry: x.ry || 0, rz: x.rz || 0 }); return m.metti(ogg, { su: n + 'r', s: (x.s || 1) * 1.25 }); };
   m.posa(ATTI_ALEX.fermo(0, m, {})); return m;
 }
 
@@ -210,7 +214,7 @@ export const FACCE_ALEX = {
   imbronciato: { pal: .25, tag: .6, aggrotta: .75, ciglia: -.4, cS: -.4, sorriso: -.75, storta: -.62, sguardo: [-.7, -.1], or: .45, gu: .2 },
   sorpreso: { occhi: 1.30, ciglia: 1.5, inS: -.35, inD: -.48, cS: -.4, bocca: .62, larga: -.9, sorriso: 0, storta: -.62, or: -.15, arc: .7 },
   spaventato: { occhi: 1.36, ciglia: 1.5, inS: -.62, inD: -.75, cS: -.4, bocca: .5, larga: .1, sorriso: -.6, storta: -.62, or: 1.1, orG: .5, pu: -.35, codaSu: -40, ds: .7 },
-  preoccupato: { pal: .10, tag: -2.2, ciglia: .5, inS: -.62, inD: -.75, cS: -.45, sorriso: -.35, storta: -.62, sguardo: [.4, .25], or: .95, codaSu: -30 },
+  preoccupato: { pal: .0, tag: -1.9, ciglia: .9, inS: -.62, inD: -.75, cS: -.45, sorriso: -.35, storta: -.62, sguardo: [.4, .25], or: .95, codaSu: -30 },
   determinato: { pal: .20, tag: .8, aggrotta: .85, ciglia: -.4, cS: -.4, bocca: .24, larga: .9, sorriso: .35, ds: 1, storta: -.3, or: .35 },
   tenero: { pal: .02, tag: -1.3, ciglia: .6, inS: -.45, inD: -.58, cS: -.35, sorriso: .75, storta: -.62, pu: .28, sguardo: [0, .1], or: .5, gu: .4 },
   scettico: { pal: .26, tag: .1, cS: 1.35, inS: -.12, cD: -.55, inD: .15, sorriso: -.1, storta: -.25, sguardo: [.55, 0] },
@@ -241,6 +245,12 @@ export const ATTI_ALEX = {
   boh(t, m) { const u = curva.morbida(clamp(.5 + .75 * onda(t, 2, -.2))), p = nuova(t, m); for (const l of ['S', 'D']) br(p, l, { qui: [.395, .66 + .055 * u, .20], gomito: [.2, -1, -.5], dita: [.80, .20, .50], palmo: [.05, 1, .10], forma: MANI.aperta }); p.spalle = .2 + 1.1 * u; p.testa.rz = .13 * u; p.ciglia = .8 * u; p.sorriso = -.1; p.or = .25 * u; return p; },
   /** La mano italiana: dita raccolte a punta. Senza pollice si legge perche' la zampa va su e giu' davanti al petto. */
   chevuoi(t, m) { const p = nuova(t, m), w = onda(t, .5); br(p, 'D', { qui: [.200, .735 + .030 * w, .285], gomito: [.9, -1, -.1], dita: [-.10, 1, .20 - .16 * w], palmo: [-.35, .2, -1], forma: [[.62, .55, -.34], [.55, .50, -.12], [.55, .50, .12], [.62, .55, .34], [0, 0, 0]] }); p.testa.rx = -.03 + .03 * w; p.testa.rz = .09; p.busto.rx = .05; p.aggrotta = .25; p.cS = .6; return p; },
+  /** Alza il bicchiere, di lato: davanti gli coprirebbe l'occhio. */
+  brinda(t, m) { const p = nuova(t, m), w = onda(t, 2); br(p, 'D', { qui: [.40, .80 + .014 * w, .24], gomito: [.7, -1, 0], dita: [-.85, .20, .40], palmo: [-.35, .05, -1], forma: MANI.presa }); p.testa.rx = -.04; p.testa.rz = -.04; p.cS = .4; p.sorriso = .8; return p; },
+  /** Tazzina davanti al petto: la zampa non arriva al muso, quindi annusa e abbassa la testa. */
+  beve(t, m) { const p = nuova(t, m), u = curva.morbida(clamp(.5 + .85 * onda(t, 4, -.25))); br(p, 'D', { qui: [mix(.17, .13, u), mix(.70, .82, u), mix(.31, .37, u)], gomito: [.9, -.9, 0], dita: [-.90, .15, .35], palmo: [-.25, 0, -1], forma: MANI.presa }); p.testa.rx = .26 * u; p.busto.rx = .05 * u; if (u > .7) p.occhi = min(p.occhi ?? 1, .12); return p; },
+  /** Guarda il telefono, tenuto basso: piu' su gli coprirebbe gli occhi. */
+  telefono(t, m) { const p = nuova(t, m); br(p, 'D', { qui: [.07, .565, .32], gomito: [.8, -1, -.1], dita: [-.15, .60, .65], palmo: [-.1, .6, -1], forma: MANI.presa }); br(p, 'S', { qui: [.085, .585 + .005 * onda(t, .5), .37], gomito: [.8, -1, -.1], dita: [-.6, .5, .2], palmo: [-.4, -.3, -1], forma: MANI.punta }); p.testa.rx = .20; p.sguardo = [0, -.6]; p.pal = .12; return p; },
   /** Braccia conserte. */
   conte(t, m) { const p = nuova(t, m); br(p, 'S', { qui: [-.035, .655, .285], gomito: [1, -.45, .2], dita: [-1, .10, -.05], palmo: [.1, 0, -1], forma: MANI.rilassata }); br(p, 'D', { qui: [-.020, .600, .300], gomito: [1, -.55, .2], dita: [-1, .18, -.05], palmo: [.1, 0, -1], forma: MANI.rilassata }); p.busto.rx = -.04; p.testa.rx = .02; p.pal = .12; return p; },
   /** Zampa sul petto: "parola mia". */

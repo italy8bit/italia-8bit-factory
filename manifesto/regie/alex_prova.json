@@ -1,0 +1,18 @@
+{"titolo": "Alex, prova del modello 3D", "stato": "PROVA [PROPOSTA], non si pubblica", "lingua": "nessuna (senza voce)", "scene_js": "regista", "durata": 20, "fps": 30, "bpm": 120, "loop": false,
+ "idea": "Alex arriva in piazza, si sistema il foulard, passa da una faccia all'altra, la Nonna lo sgonfia, chiude con l'occhiolino.", "testi": "manifesto",
+ "suono": {"tono": "A", "tema": "casa", "musica": [{"umore": "furbo"}]},
+ "scene": [
+  {"n": 1, "nome": "scena", "titolo": "L'arrivo", "da": 0, "a": 6, "succede": "Entra camminando, si gira verso di noi, si sistema il foulard", "camera": "segue, poi si avvicina", "luce": "mattina", "suono": "passi", "testi": [],
+   "opz": {"luogo": "piazza", "luce": "mattina", "pelle": 2, "chi": {"alex": {"dove": [-2.3, 2.2, 90], "faccia": "sicuro"}}, "va": {"alex": [[0.0, 3.1, [0.1, 2.0, 8]]]}, "guarda": {"alex": [[-9, "libero"], [2.9, "noi"]]},
+    "azioni": {"alex": [[3.9, "foulard", {"da": 1}]]}, "facce": {"alex": [[-9, "sicuro"], [4.0, "scettico"], [5.4, "sicuro"]]},
+    "inquadra": [{"da": 0, "piano": "figura", "chi": "alex", "mossa": "ferma", "lato": -24, "segue": true}, {"da": 3.5, "piano": "mezza", "chi": "alex", "mossa": "avanti", "lato": 12}]}},
+  {"n": 2, "nome": "scena", "titolo": "Le facce", "da": 6, "a": 13, "succede": "Sette facce, una al secondo, senza stacchi: si vede come si passa dall'una all'altra", "camera": "primo piano che gira piano intorno", "luce": "mattina", "suono": "", "testi": [],
+   "opz": {"luogo": "piazza", "luce": "mattina", "pelle": 2, "chi": {"alex": {"dove": [0.1, 1.2, 0], "guarda": "noi"}},
+    "facce": {"alex": [[-9, "sicuro"], [0.6, "scettico"], [1.6, "sorpreso", 0.14], [2.6, "ma che fai", 0.16], [3.6, "odio amo"], [4.6, "sorriso vero"], [5.5, "risata"], [6.4, "sicuro"]]},
+    "inquadra": [{"da": 0, "piano": "primo", "chi": "alex", "mossa": "orbita", "gradi": 40, "lato": 0}, {"da": 3.5, "piano": "primissimo", "chi": "alex", "mossa": "orbita", "gradi": 30, "lato": -28}]}},
+  {"n": 3, "nome": "scena", "titolo": "La Nonna", "da": 13, "a": 16.5, "succede": "Fa il boss, la Nonna lo guarda, lui si sgonfia", "camera": "totale, poi il suo viso", "luce": "pomeriggio", "suono": "", "testi": [],
+   "opz": {"luogo": "piazza", "luce": "pomeriggio", "pelle": 2, "chi": {"alex": {"dove": [-0.62, 1.0, 60]}, "nonna": {"dove": [0.52, 1.0, -65], "faccia": "scettica"}}, "azioni": {"alex": [[-9, "boss"], [1.5, "fermo"]], "nonna": [[-9, "fianchi"]]},
+    "facce": {"alex": [[-9, "sicuro"], [1.5, "preoccupato"], [2.6, "tenero"]]}, "inquadra": [{"da": 0, "piano": "figura", "chi": "tutti"}, {"da": 1.4, "piano": "primo", "chi": "alex", "mossa": "avanti", "lato": 30}]}},
+  {"n": 4, "nome": "scena", "titolo": "Capisci", "da": 16.5, "a": 20, "succede": "Pausa, sguardo in camera, occhiolino", "camera": "mezza figura che si avvicina", "luce": "tramonto", "suono": "", "testi": [],
+   "opz": {"luogo": "piazza", "luce": "tramonto", "pelle": 2, "chi": {"alex": {"dove": [0.1, 1.2, 0], "guarda": "noi"}}, "azioni": {"alex": [[-9, "fianco"], [0.7, "capisci", {"da": 1}]]}, "inquadra": [{"da": 0, "piano": "mezza", "chi": "alex", "mossa": "avanti", "lato": 8}]}}
+ ]}

@@ -30,7 +30,7 @@ Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video fatti fino
 **Cosa manca per dirlo pronto [PROPOSTA]**
 1. Un video vero, con voce e sottotitoli: fatto con "The Italian Goodbye", approvato il 27/12.
 2. Il giorno: fatto, foglio `png/14_giorno.png` e video "The Two-Hour Rule" approvati il 27/12.
-3. Alex: qui non c'è. Se deve entrare, va deciso come (il suo disegno approvato non si tocca).
+3. Alex: **modello 3D in prova [PROPOSTA]** dal 27/12, scheda e rischi in `ALEX.md`. Il suo disegno approvato (V3) non si tocca. Manca la voce, che si rifarà più avanti.
 4. Il formato orizzontale: mai provato in un video (le inquadrature col nome sono già scritte anche per il 16:9).
 5. Una prova su un telefono vero: i puntini pesano (circa 65 MB per 30 secondi) e i social ricomprimono.
 
@@ -53,6 +53,7 @@ Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video fatti fino
 - 27/12, vista la prova animata: "Tutto perfetto. Ti ricordo che siamo solo in fase di test. Attualmente non pubblichiamo alcun video con lo
   stile manifesto".
 
+- 27/12, su Alex: "valuterei porting in 3D. Partiamo da una valutazione dei rischi e complicanze. Proseguiamo poi con la modellazione [...] il modello deve essere animato bene in ogni sua parte, soprattutto le espressioni facciali". La voce: "lo vedremo successivamente".
 - 27/12, sulla pelle, visto il confronto: "Confermo mediterranea". Sullo sketch: "Sketch the bill of Rome PERFETTO". "Unisci tutto nel main come manifesto 0.4".
 
 ## Colori: tavolozza "manifesto"
@@ -168,13 +169,14 @@ python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bo
 | `italian_goodbye` | 30 s, loop, in inglese | Voce che recita, labiale, sottotitoli, 6 scene in tre atti. L'azzurro è "casa sua", la via d'uscita |
 | `two_hours` | 60 s, loop, in inglese | "The Two-Hour Rule", di giorno, in spiaggia. Copione, giorno, voci, regia (`png/regia_two_hours_0..4.png`) e prova animata approvati il 27/12. Chiuso come test: niente render completo, non si pubblica |
 | `bill_of_rome` | 30 s, loop, in inglese | Lo sketch fatto solo coi pezzi pronti: storia, narrazione e battuta. Pelle mediterranea. Prova animata approvata il 27/12 ("PERFETTO"): niente render completo, non si pubblica |
+| `alex_prova` | 20 s, senza voce | Alex in 3D [PROPOSTA]: camminata, foulard, passaggi fra le facce, scena con la Nonna, occhiolino |
 | `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.
 
 ## Fogli (`png/`)
 00 la carta d'identità, 06 oggetti, 07 strada e natura, 08 case e monumenti, 09 persone, 10 mani e gesti, 11 font, 12 luci,
-13 prova dei colori (prima e dopo), 14 il giorno, 15 le ombre sul viso, 16 luoghi, 17 costumi, 18 volti nuovi, 19-20 pelle a colori, `regia_*` le schede di regia. 01-05, i fogli del 25/12, sono in `prima_versione/png/`.
+13 prova dei colori (prima e dopo), 14 il giorno, 15 le ombre sul viso, 16 luoghi, 17 costumi, 18 volti nuovi, 19-20 pelle a colori, 21 prova delle pelli, 22-23 Alex in 3D [PROPOSTA], `regia_*` le schede di regia. 01-05, i fogli del 25/12, sono in `prima_versione/png/`.
 
 ## File e comandi
 - `js/disegno.js` disegna; `js/palco.js` scena, camera, curve di movimento; `js/elementi/` la libreria; `scene/` le scene;

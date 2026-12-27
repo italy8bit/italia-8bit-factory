@@ -323,3 +323,4 @@ La data è quella dei fogli orari.
 - **APPROVATO** (Giulio, 27/12: "Pelle ok mediterranea"): Manifesto, pelle mediterranea per i film nuovi. Confrontata con gialla, arancione e azzurra (`manifesto/png/21_pelli_prova.png`), scartate: "Confermo mediterranea".
 - **APPROVATO** (Giulio, 27/12: "Sketch the bill of Rome PERFETTO"): Manifesto, sketch **"The Bill of Rome"**, prova animata di 30 s, loop, in inglese (`manifesto/regie/bill_of_rome.json`). Chiuso come test, non si pubblica.
 - **APPROVATO** (Giulio, 27/12: "Unisci tutto nel main come manifesto 0.4"): **Manifesto 0.4**. Lo stile ufficiale resta la V3.
+- PROVA (Giulio, 27/12: "valuterei porting in 3D [...] Va convertito da v3 a manifesto"): **Alex in 3D dentro Manifesto**, [PROPOSTA]: valutazione dei rischi `manifesto/ALEX.md`, fogli `manifesto/png/22_alex.png` e `23_alex_facce.png`, clip `alex_prova`. L'Alex ufficiale 2.5D della V3 non cambia.
