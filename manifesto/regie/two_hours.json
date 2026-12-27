@@ -8,6 +8,12 @@
  "bpm": 120,
  "loop": true,
  "testi": "manifesto_giorno",
+ "idea": "In Italia, se mangi, per due ore non fai il bagno. Non è scienza: è la Nonna. Un minuto di attesa raccontato come una condanna.",
+ "fatto": "«Is it science? No.» è vero secondo la voce inglese di Wikipedia sui luoghi comuni (letta il 27/12/2026). Prima di pubblicare: aprire le pagine di Croce Rossa americana e Altroconsumo.",
+ "codice_colore": "È il mare, la libertà. Ce l'hanno solo il mare, il cielo e gli occhiali della Nonna: lei la libertà la controlla.",
+ "sole_ombra": "Sole = libertà. Ombra = regola. Quando comanda la Nonna, Fiamma è all'ombra.",
+ "mare": 0.1,
+ "ritorni": "I pali della cella (scene 2 e 11), l'orologio solare (4 e 8), il mare che reagisce (4 e 5), la Nonna che è dappertutto.",
  "scene": [
   {
    "n": 1,
@@ -15,12 +21,23 @@
    "da": 0,
    "a": 6,
    "t0": 0,
-   "titolo": "corsa",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "La corsa",
+   "succede": "Mattina. Fiamma vede il mare, ci sorride e parte di corsa. A un passo dall'acqua la voce della Nonna la blocca. Lei confessa: ha mangiato una pesca.",
+   "camera": "Parte ferma alle sue spalle, tra due cabine. Poi la insegue, la supera, le gira attorno e si ferma sull'acqua, davanti a lei. Sulla confessione si avvicina al viso.",
+   "luce": "Sole basso del mattino, tutto chiaro e pulito. È il momento più felice: il mare è a due secondi.",
+   "suono": "Twist da spiaggia, musica nostra. Su «EAT?» il disco graffia e si ferma: restano le onde.",
+   "gesti": [
+    [0.0, "Di spalle, ferma: è uguale all'ultimo fotogramma."],
+    [0.6, "Si volta a guardarci e sorride."],
+    [2.05, "Corre a grandi passi, le braccia che spingono."],
+    [3.7, "Si blocca con un piede in aria e le mani aperte."],
+    [5.72, "«Piccola così», con due dita. Dietro, la Nonna ha le mani sui fianchi."]
+   ],
+   "testi": [],
+   "mosso": [1.5, 3.2],
+   "mostra": 3,
+   "ora": "mattina",
+   "musica": "Twist"
   },
   {
    "n": 2,
@@ -28,12 +45,23 @@
    "da": 6,
    "a": 12,
    "t0": 0,
-   "titolo": "regola",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "La regola",
+   "succede": "L'ombrellone si apre di scatto e la mette all'ombra. Lei ci spiega la legge: in Italia se mangi non nuoti. Per due ore. Cadono quattro pali: è una cella.",
+   "camera": "Arriva con una frustata di lato, poi si avvicina piano, come a un'amica che dice un segreto. Sulle due ore scatta indietro e si vede la prigione.",
+   "luce": "Da qui in poi il sole è la libertà e l'ombra è la regola. Lei è all'ombra, il mare dietro è in pieno sole.",
+   "suono": "Clac dell'ombrellone, archi pizzicati e furbi. Quattro colpi di ferro, uno per palo.",
+   "gesti": [
+    [6.62, "Salta per lo spavento, le mani alle guance."],
+    [7.2, "La mano accanto alla bocca: ce lo dice in segreto."],
+    [8.3, "Le dita unite alla bocca: mangiare."],
+    [9.1, "Il dito fa no."],
+    [11.6, "Si aggrappa ai pali, viso da carcerata."]
+   ],
+   "testi": [],
+   "mosso": [0, 0.27],
+   "mostra": 4,
+   "ora": "mattina",
+   "musica": "Pizzicato, ferro"
   },
   {
    "n": 3,
@@ -41,12 +69,22 @@
    "da": 12,
    "a": 16,
    "t0": 0,
-   "titolo": "nonna",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "È scienza?",
+   "succede": "Domanda innocente, risposta secca: no. È la Nonna. Che spunta dietro di lei, enorme, con l'ombrellone per aureola, come una santa.",
+   "camera": "Mezzo busto. Sul «No» scatta sul viso e non si muove più. Su «Nonna» scende fino a terra e guarda in su.",
+   "luce": "Sole di lato, cielo pulito. L'ombrellone bianco e rosso gira piano dietro la testa della Nonna.",
+   "suono": "La domanda senza musica. Su «Nonna» un accordo d'organo, da chiesa.",
+   "gesti": [
+    [12.6, "Spalle su e mani aperte: boh."],
+    [13.95, "Immobile, occhi a metà. Niente scuse."],
+    [14.6, "Dietro di lei spunta uno chignon."],
+    [14.79, "È la Nonna, enorme, mani sui fianchi."],
+    [15.35, "L'ombrellone si apre: aureola. Fiamma prega."]
+   ],
+   "testi": [],
+   "mostra": 4,
+   "ora": "mattina",
+   "musica": "Organo"
   },
   {
    "n": 4,
@@ -54,12 +92,22 @@
    "da": 16,
    "a": 22.5,
    "t0": 0,
-   "titolo": "ora1",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "Prima ora",
+   "succede": "Dall'alto l'ombrellone è un orologio solare: a ogni battito l'ombra fa uno scatto e lei salta dietro. Il mare è lì, a due passi. Secondo lei la prende in giro. Ha ragione.",
+   "camera": "A picco dall'alto, ferma come un orologio. Poi davanti a lei, col mare che si avvicina da solo alle spalle. Alla fine sale e mostra la faccia nell'acqua.",
+   "luce": "Il sole gira a scatti e l'ombra fa da lancetta. È ancora mattina: manca tantissimo.",
+   "suono": "Tic tac a tempo, un plop per ogni salto. Poi solo onde, e una risata fatta di schiuma.",
+   "gesti": [
+    [16.35, "Sdraiata all'ombra, braccia larghe."],
+    [17.16, "Salta con l'asciugamano per restare all'ombra."],
+    [19.0, "Sussurra dietro la mano: non vuole farsi sentire."],
+    [20.05, "Il pollice indica il mare dietro di lei."],
+    [21.9, "Il mare ride davvero: due occhi e una bocca di schiuma."]
+   ],
+   "testi": [],
+   "mostra": 4,
+   "ora": "mattina",
+   "musica": "Tic tac, onde"
   },
   {
    "n": 5,
@@ -67,12 +115,22 @@
    "da": 22.5,
    "a": 27,
    "t0": 0,
-   "titolo": "piedi",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "Solo i piedi?",
+   "succede": "La Nonna dorme e Fiamma prova a trattare: solo i piedi? La Nonna alza un dito senza svegliarsi. E il mare, per paura, scappa.",
+   "camera": "Dall'acqua verso la spiaggia: Fiamma davanti, la Nonna dietro. Tutto in una sola inquadratura, poi uno scatto fino al viso della Nonna.",
+   "luce": "Fiamma al sole e la Nonna all'ombra: da una parte la libertà, dall'altra la regola.",
+   "suono": "Archi in punta di piedi. Sulla Nonna silenzio di colpo e il risucchio dell'acqua che scappa.",
+   "gesti": [
+    [22.85, "Controlla la Nonna con la coda dell'occhio."],
+    [23.4, "Sorriso furbo e un sopracciglio su: forse..."],
+    [24.7, "Allunga un piede verso l'acqua."],
+    [25.25, "Il dito della Nonna si alza. Il mare scappa."],
+    [26.1, "Dorme ancora: si muovono solo il dito e la bocca."]
+   ],
+   "testi": [],
+   "mostra": 2,
+   "ora": "mattina",
+   "musica": "In punta di piedi"
   },
   {
    "n": 6,
@@ -80,12 +138,24 @@
    "da": 27,
    "a": 31.5,
    "t0": 0,
-   "titolo": "ora2",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "Seconda ora",
+   "succede": "Crollata sulla sabbia come nel deserto, col mare a due passi. Non ricorda più il suo nome. Poi arriva un'ombra, e ha le mani sui fianchi.",
+   "camera": "Coricata sulla sabbia insieme a lei: il mondo è storto. Poi si raddrizza, sale e si vede tutta l'ombra.",
+   "luce": "Mezzogiorno: luce bianca e aria che trema. L'unico fresco è l'ombra della Nonna.",
+   "suono": "Fischio da film western, scritto da noi, e cicale. Poi passi lenti nella sabbia.",
+   "gesti": [
+    [27.3, "La guancia sulla sabbia, le palpebre pesanti."],
+    [28.45, "Muove solo la bocca."],
+    [29.95, "Le sopracciglia fanno il dramma, il corpo resta giù."],
+    [30.95, "Spalanca gli occhi: arriva qualcosa."],
+    [31.42, "L'ombra della Nonna le copre il viso."]
+   ],
+   "testi": [],
+   "in_pianta": ["nonna"],
+   "caldo": [1.6, 0, 3.7],
+   "mostra": 4,
+   "ora": "mezzogiorno",
+   "musica": "Western, cicale"
   },
   {
    "n": 7,
@@ -93,12 +163,23 @@
    "da": 31.5,
    "a": 39.5,
    "t0": 0,
-   "titolo": "carla",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "La storia di Carla",
+   "succede": "La Nonna spegne il giorno e racconta una storia di paura: Carla non ha aspettato. Adesso vive a Milano. E per un secondo e mezzo la vediamo: pioggia, salvagente e un piccione in testa.",
+   "camera": "Le due vicine, come attorno a un fuoco. Poi un avanzare lentissimo verso gli occhiali della Nonna. Lampo, Milano, e di colpo la faccia di Fiamma.",
+   "luce": "Il giorno si spegne con un clic: notte blu e una torcia sotto il mento. Gli occhiali diventano due dischi bianchi. Dopo Milano torna il sole.",
+   "suono": "Vento e un suono che trema. Due secondi di silenzio vero. Tuono su «Milan» e una fisarmonica triste.",
+   "gesti": [
+    [32.9, "La torcia sotto il mento. Fiamma si stringe le mani."],
+    [34.15, "Un filo di voce: e...?"],
+    [36.3, "La Nonna non si muove. Gli occhiali si accendono."],
+    [37.35, "Carla: immobile sotto l'acqua, col secchiello."],
+    [39.3, "Mani alle guance: orrore puro. È tornato il sole."]
+   ],
+   "testi": [],
+   "proposta": "Carla a Milano si sente nella voce, ma vederla è un'idea mia. Se non ti piace restiamo sul viso della Nonna.",
+   "mostra": 0,
+   "ora": "notte",
+   "musica": "Vento, silenzio, tuono"
   },
   {
    "n": 8,
@@ -106,12 +187,22 @@
    "da": 39.5,
    "a": 44.5,
    "t0": 0,
-   "titolo": "conto",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "Tre, due, uno",
+   "succede": "L'ombra è quasi all'ultima tacca. Fiamma è ai blocchi di partenza sulla riva e conta sottovoce, tremando di voglia.",
+   "camera": "Dall'alto, scende piano sull'orologio solare. Poi tre scatti, uno per numero: tutta lei, il busto, gli occhi.",
+   "luce": "A ogni numero la luce cambia: da mezzogiorno al pomeriggio caldo. Il tempo passa davvero.",
+   "suono": "Tic tac sempre più fitto, rullo di tamburo, un colpo per ogni numero. Poi niente.",
+   "gesti": [
+    [39.75, "In posizione, piccola come una lancetta."],
+    [41.0, "L'ombra fa uno scatto, lei no."],
+    [41.8, "Mani sulla riga, un ginocchio giù."],
+    [42.8, "Trema: non ce la fa più."],
+    [44.15, "Restano gli occhi, fissi sul mare. Pronti."]
+   ],
+   "testi": [],
+   "mostra": 2,
+   "ora": ["mezzogiorno", "pomeriggio"],
+   "musica": "Tic tac, rullo"
   },
   {
    "n": 9,
@@ -119,12 +210,23 @@
    "da": 44.5,
    "a": 49,
    "t0": 0,
-   "titolo": "libera",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "Libera!",
+   "succede": "Due ore sono passate. Salta davanti al sole, corre fra gli ombrelloni e al rallentatore sta per toccare l'acqua. Finalmente.",
+   "camera": "Dal basso e ferma: è lei che sale davanti al sole. Poi corre di fianco a lei, con la spiaggia che sfreccia davanti. Poi a pelo d'acqua.",
+   "luce": "Pomeriggio: un sole rosso enorme dietro di lei, luce calda su tutto.",
+   "suono": "Torna il twist, a tutta forza. Al rallentatore la musica si allunga e resta il battito del cuore.",
+   "gesti": [
+    [44.72, "Si piega e si carica."],
+    [45.2, "Salto a stella, mani aperte."],
+    [46.75, "Corre con le braccia al cielo."],
+    [47.7, "Al rallentatore: un ginocchio su."],
+    [48.85, "Il piede scende. Manca un dito all'acqua."]
+   ],
+   "testi": [],
+   "mosso": [1.75, 3.0],
+   "mostra": 1,
+   "ora": "pomeriggio",
+   "musica": "Twist forte"
   },
   {
    "n": 10,
@@ -132,12 +234,22 @@
    "da": 49,
    "a": 54.5,
    "t0": 0,
-   "titolo": "pesca",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "La pesca",
+   "succede": "Accanto a lei c'è la Nonna, dolcissima, con una pesca in mano. Fiamma si scioglie, ringrazia e morde.",
+   "camera": "Le due insieme. Scatto sul sorriso della Nonna e sulla pesca. Poi il viso di Fiamma, sempre più vicino mentre mastica.",
+   "luce": "Calda e morbida, da cartolina. È la scena più dolce del video, per questo è una trappola.",
+   "suono": "La musica si ferma su «Peach?». Carillon tenero. Un morso grosso e succoso.",
+   "gesti": [
+    [49.8, "Fiamma mani in alto, come colta sul fatto. La Nonna porge la pesca."],
+    [50.45, "La Nonna inclina la testa e ride con gli occhi."],
+    [51.6, "Fiamma si scioglie: testa di lato, sopracciglia su."],
+    [53.0, "Il morso."],
+    [53.85, "Mastica beata, a occhi chiusi."]
+   ],
+   "testi": [],
+   "mostra": 0,
+   "ora": "pomeriggio",
+   "musica": "Carillon"
   },
   {
    "n": 11,
@@ -145,12 +257,22 @@
    "da": 54.5,
    "a": 58,
    "t0": 5.5,
-   "titolo": "dueore",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "Oh, no.",
+   "succede": "Smette di masticare: ha appena mangiato. Si ricomincia da capo. La Nonna è già lì con due dita alzate, e cadono di nuovo i pali.",
+   "camera": "Il viso resta fermo e la spiaggia dietro si allontana, come quando ti manca la terra sotto i piedi. Poi stacco largo sulla cella.",
+   "luce": "La stessa luce dolce di prima: non è cambiato niente, ha solo capito lei.",
+   "suono": "Il carillon si scarica, un trombone scende. Gli stessi quattro colpi di ferro della scena 2.",
+   "gesti": [
+    [54.66, "Smette di masticare, gli occhi sulla pesca."],
+    [55.35, "Guarda noi: ha capito."],
+    [56.4, "Cerca la Nonna con gli occhi. Non c'è più."],
+    [57.1, "La Nonna è davanti, con due dita."],
+    [57.88, "Di nuovo dietro ai pali."]
+   ],
+   "testi": [],
+   "mostra": 4,
+   "ora": "pomeriggio",
+   "musica": "Trombone, ferro"
   },
   {
    "n": 12,
@@ -158,12 +280,23 @@
    "da": 58,
    "a": 60,
    "t0": -2,
-   "titolo": "corsa",
-   "succede": "",
-   "camera": "",
-   "luce": "",
-   "suono": "",
-   "testi": []
+   "titolo": "Domani",
+   "succede": "Fiamma aspetta seduta. In due secondi il sole cade in mare, passa la notte e torna mattina. Si alza: siamo di nuovo al primo fotogramma.",
+   "camera": "Ferma, la stessa della scena 1. Si muove solo il cielo, che scende tutto verso il mare.",
+   "luce": "Tramonto rosso, luna e stelle, alba rosa, mattina. Le ombre girano attorno a lei.",
+   "suono": "Un nastro che corre veloce, con dentro grilli e un gallo. Finisce sulla prima nota del twist.",
+   "gesti": [
+    [58.1, "Seduta di spalle. Aspetta."],
+    [58.45, "Il sole tocca il mare."],
+    [58.95, "Notte: tramonta anche la luna."],
+    [59.4, "Alba. La Nonna si è addormentata."],
+    [59.95, "Si alza, pronta a correre. E il video riparte."]
+   ],
+   "testi": [],
+   "proposta": "Il cielo che corre è un'idea mia per chiudere il giro: due ore per la Nonna diventano un giorno intero.",
+   "mostra": 2,
+   "ora": ["pomeriggio", "notte", "mattina"],
+   "musica": "Nastro"
   }
  ]
 }

@@ -17,7 +17,7 @@ Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare
 | Neon Tricolore | 25/12/2026 | La prima idea: 5 fogli e la clip della moka. In `prima_versione/`, coi colori di allora |
 | **0.1** | 26/12/2026 | Il nome Manifesto. Motore veloce, tavolozza "manifesto", libreria, persone con le mani, font, 8 luci, 8 movimenti di camera, 2 filmati |
 | **0.2** | 27/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Disegno e colori della 0.1 non sono cambiati |
-| in corso | dal 27/12/2026 | Il giorno (foglio 14, approvato), la spiaggia, il provino delle voci. Si lavora a "The Two-Hour Rule" (60 s) |
+| in corso | dal 27/12/2026 | Il giorno (foglio 14, approvato), la spiaggia e i suoi gesti, il provino delle voci, le schede di regia larghe. Si lavora a "The Two-Hour Rule" (60 s): voci approvate, regia da guardare |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).
@@ -81,8 +81,12 @@ Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare
 
 ## Come si dirige una scena
 Ogni scena ha una riga in `regie/<film>.json`: **cosa succede, camera, luce, suono, testi, da quando a quando**.
-Da lì escono sia il video sia la scheda di regia (`png/regia_<film>_N.png`): tre fotogrammi, la piantina vista dall'alto
-con il percorso della camera, e le quattro righe di descrizione. Si approva la scheda, poi si fa il video.
+Da lì escono sia il video sia la scheda di regia (`png/regia_<film>_N.png`): i fotogrammi, la piantina vista dall'alto
+con il percorso della camera, e le righe di descrizione. Si approva la scheda, poi si fa il video.
+- Scheda normale: tre fotogrammi per scena.
+- Scheda larga (dal 27/12, con "The Two-Hour Rule"): la scena ha `"gesti": [[secondo del film, "cosa fa"], ...]`, un fotogramma per
+  gesto con il gesto scritto sotto e le camere numerate nella piantina. In più c'è il foglio `_0`: tutto il film in un colpo
+  d'occhio, con la striscia di luce, voci e musica. Le idee che aspettano l'ok stanno nella riga `"proposta"`.
 
 **Per fare un video nuovo**
 1. Idea e script come sempre, con l'ok di Giulio.
@@ -97,6 +101,7 @@ vertigine, volo.
 **Luci, otto** (foglio 12): finestra (il giorno che entra), lampadina (casa, intimità), controluce (arriva qualcuno), taglio
 (un dubbio), candela (la sera a due), neon (la notte, il guaio), azzurra (il mare, l'attesa), tricolore (la festa).
 **Scie**: per una frustata si scrive `"mosso": [da, a]` nella scena; le righe di pixel si allungano come nei fumetti.
+**Aria che trema** (mezzogiorno, asfalto, forno): `"caldo": [pixel, da, a]` nella scena. Nessun colore nuovo.
 
 ## Persone
 18 personaggi con braccia, mani con 5 dita, ginocchia e gomiti che si piegano; 31 gesti a tempo di musica (che vuoi, boh, bacio,
@@ -143,7 +148,7 @@ python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bo
 | `caffe_sospeso` | 30 s, loop | Una storia senza voce: 8 scene, testi, musica, codice dei colori |
 | `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera (i "tagli" segnati dal QA sono movimenti molto veloci, non stacchi) |
 | `italian_goodbye` | 30 s, loop, in inglese | Voce che recita, labiale, sottotitoli, 6 scene in tre atti. L'azzurro è "casa sua", la via d'uscita |
-| `two_hours` | 60 s, loop, in inglese | "The Two-Hour Rule", di giorno, in spiaggia. **In preparazione**: copione e giorno approvati, voci da ascoltare (`two_hours_voci.mp4`) |
+| `two_hours` | 60 s, loop, in inglese | "The Two-Hour Rule", di giorno, in spiaggia. **In preparazione**: copione, giorno e voci approvati, schede di regia da guardare (`png/regia_two_hours_0..4.png`). Mancano musica, prova animata e video |
 | `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.
@@ -155,6 +160,8 @@ I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia legg
 ## File e comandi
 - `js/disegno.js` disegna; `js/palco.js` scena, camera, curve di movimento; `js/elementi/` la libreria; `scene/` le scene;
   `regie/` le regie e le musiche.
+- Per la spiaggia: `js/elementi/spiaggia.js` (mare, sabbia, cabine, ombrelloni, orologio solare, pali della cella, torcia), `bagnanti.js`
+  (i gesti di chi aspetta: `E.BAGNI`), `milano.js` (guglie, pioggia, piccione, Carla). Persone vere e gesti: `persone.js`, `recita.js`.
 - `colori.py` tutti i colori, testi compresi. `testi.py`, `font.py`, `suono.py`, `base.py` (attrezzi per i pixel), `film.py`
   (montaggio), `schede.py` (schede di regia), `fogli.py` (fogli), `controllo.py` (cosa è cambiato), `riferimento/` (i
   fotogrammi della versione salvata).

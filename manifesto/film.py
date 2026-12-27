@@ -91,6 +91,12 @@ def velo(img, voci, t):
     b = bayer(h, w); q = K[:, None] > b * .98 + .01; img[q] = np.round(img[q] * .30 + colori.ORA.velo * .55).astype(np.uint8)
 
 
+def caldo(img, t, c):
+    """L'aria che trema a mezzogiorno: ogni riga scivola di un pixel o due. Nessun colore nuovo. c = [quanti pixel, da, a] in secondi della scena."""
+    k = c[0] * max(0, min(1, (t - c[1]) / .3 + 1e-6, (c[2] - t) / .3)); h, w = img.shape[:2]; y = np.arange(h); d = np.round(k * (.65 * np.sin(y * .10 + t * 4.2) + .35 * np.sin(y * .037 - t * 2.3))).astype(int)
+    return img[y[:, None], np.clip(np.arange(w) + d[:, None], 0, w - 1)] if k > 0 else img
+
+
 def monta(f, F, passo=1, testi=True):
     """Testi e firma sopra le scene. Torna la lista dei fotogrammi nativi in ordine."""
     out = []; pronte = sottotitoli.prepara(f)
@@ -99,6 +105,7 @@ def monta(f, F, passo=1, testi=True):
         fr = colori.ORA.scambia(F[s["n"]]); fr = stabilizza(fr, False) if passo == 1 else fr.copy()
         for i in range(len(fr)):
             t = i * passo / f["fps"]; img = fr[i]
+            if s.get("caldo"): img[:] = caldo(img, t, s["caldo"])
             if testi and img.shape[1] == W:
                 velo(img, s.get("testi", []), t); T = s["da"] + t
                 if pronte: velo(img, sottotitoli.veli(pronte, T), T)

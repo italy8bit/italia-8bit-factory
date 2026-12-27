@@ -88,6 +88,9 @@ def riga(testo, h, sp=None):
 def scrivi(img, testo, x, y, h, col=2, chiave=3, ancora="s", glow=0, contorno=2, sp=None, alfa=None):
     """Scrive su img. x,y = angolo alto della riga (ancora s/c/d). col/chiave = famiglia. contorno 2 px, glow in dithering."""
     m, su = riga(testo, h, sp); W = m.shape[1]; x = int(x - (W // 2 if ancora == "c" else W if ancora == "d" else 0)); y = int(y - su)
+    # si lavora solo attorno alla scritta (a passi di 8 px, cosi' i puntini dell'alone cadono negli stessi posti): stesso disegno, molto piu' in fretta
+    g = glow + contorno + 1; ya, xa = max(0, y - g) // 8 * 8, max(0, x - g) // 8 * 8; img = img[ya:max(ya, y + m.shape[0] + g), xa:max(xa, x + W + g)]; y -= ya; x -= xa
+    if not img.size: return W
     F = np.zeros(img.shape[:2], int); a, b = max(0, y), max(0, x); r = m[a - y:, b - x:][:F.shape[0] - a, :F.shape[1] - b]
     F[a:a + r.shape[0], b:b + r.shape[1]] = np.where(r == 1, col, np.where(r == 2, chiave, 0))
     B = np.zeros_like(F)

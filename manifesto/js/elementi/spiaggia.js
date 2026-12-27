@@ -16,6 +16,12 @@ export function mare(o = {}) {
   const g = t => { const P = []; for (const q of L) { const k = Math.max(0, Math.sin(W0 * t * (1 + (q.f * 2 | 0)) + q.f * 40)), w = q.w * k, h = q.h * Math.min(1, k * 2), y = .10; P.push(q.x - w, y - h, -q.d, q.x + w, y - h, -q.d, q.x, y + h, -q.d, q.x - w, y - h, -q.d + .001, q.x, y - 2.2 * h, -q.d + .001, q.x + w, y - h, -q.d + .001); } const b = new T.BufferGeometry(); b.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); b.computeVertexNormals(); return b; };
   m.p('luce', 'bianco', g(0), { vivo: g, luce: 1, alfa: 1, ombra: false, lucido: 0 }); return m;
 }
+/** Luccichii vicini a riva, stesi sull'acqua: per quando la camera sta a pelo del mare e guarda la spiaggia. o.da, o.a = fra quali z (da = vicino alla camera, dove sono piu' stretti e piu' grossi); o.w = quanto larghi in fondo. */
+export function riflessi(o = {}) {
+  const m = new Modello('riflessi'), W0 = G / (o.giro || 4), r = caso(17), n = o.n || 60, z0 = o.da ?? -1.9, z1 = o.a ?? -.2, L = Array.from({ length: n }, (_, i) => { const k = (i + r()) / n; return { x: (o.x || 0) + (r() - .5) * (o.w || 3) * (.35 + .65 * k), z: z0 + (z1 - z0) * k, w: .035 + .075 * r(), d: .010 + .018 * r() + .016 * k, f: r() }; }); m.bordo = 0; m.glow = 0;
+  const g = t => { const P = []; for (const q of L) { const k = Math.max(0, Math.sin(W0 * t * (1 + (q.f * 2 | 0)) + q.f * 40)), w = q.w * k, d = q.d * Math.min(1, k * 2), x = q.x + .05 * Math.sin(W0 * t + q.f * 9); P.push(x - w, 0, q.z, x, 0, q.z + d, x + w, 0, q.z, x - w, 0, q.z, x + w, 0, q.z, x, 0, q.z - d); } const b = new T.BufferGeometry(); b.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); b.computeVertexNormals(); return b; };
+  m.p('luce', 'bianco', g(0), { vivo: g, luce: 1, alfa: 1, ombra: false, lucido: 0 }); return m;
+}
 /** Cabina a righe, come negli stabilimenti di una volta. */
 export function cabina(o = {}) {
   const m = new Modello('cabina'), c = o.colore || 'rosso', w = 1.3, h = 2.05; m.p('muri', 'bianco', box(w, h, 1.3), { y: .12, motivo: 'righeV', passo: .32, colore2: c }).p('basi', 'bianco', unisci([-.5, .5].flatMap(x => [-.5, .5].map(z => box(.12, .14, .12).translate(x, 0, z)))));

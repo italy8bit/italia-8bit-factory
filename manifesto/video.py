@@ -13,7 +13,7 @@ def disegna(lavori, processi=3, dice=False, grezzi=False):
     base = tempfile.mkdtemp(prefix="manifesto_"); pezzi = []
     for k, l in enumerate(lavori):
         l = dict(w=360, h=640, opz={}) | l; l["out"] = os.path.join(base, str(k)); os.makedirs(l["out"]); n = len(l["tempi"])
-        for i in range(0, n, 24): pezzi.append(l | dict(fotogrammi=list(range(i, min(n, i + 24)))))
+        q = n if l.get("dati") else 24; [pezzi.append(l | dict(fotogrammi=list(range(i, min(n, i + q))))) for i in range(0, n, q)]
     gruppi = [pezzi[i::processi] for i in range(processi) if pezzi[i::processi]]
 
     def corri(g):
@@ -29,6 +29,6 @@ def disegna(lavori, processi=3, dice=False, grezzi=False):
             w, h = l.get("w", 360), l.get("h", 640); F, X = [], []
             for i in range(len(l["tempi"])):
                 b = os.path.join(base, str(k), f"{i:05d}"); F.append(np.fromfile(b + ".rgba", np.uint8).reshape(h, w, 4)); X.append(json.load(open(b + ".json")))
-            F = np.stack(F); out.append((F if grezzi else colori.ORA.scambia(F), X))
+            F = np.stack(F); out.append((F if grezzi or l.get("dati") else colori.ORA.scambia(F), X))
         return out
     finally: shutil.rmtree(base, ignore_errors=True)
