@@ -29,6 +29,7 @@ def opzioni(f, s):
     if f["scene_js"] == "regista": from .regista import risolvi; z = risolvi(f, s)      # la regia senza codice: "03:peach" diventa un numero
     if not v: return z
     k = v["fps"]; i0, i1 = max(0, round(s["da"] * k) - 3), round(s["a"] * k) + 3
+    if "come" in s and f["scene_js"] == "regista": s = next(x for x in f["scene"] if x["n"] == s["come"])      # la ripresa che chiude il giro vede le stesse battute della scena che copia: cosi' l'ultimo fotogramma continua nel primo
     return z | dict(da=round(s["da"] - s.get("t0", 0), 4), voce=dict(fps=k, battute={n: {c: b[c] for c in ("da", "a", "chi", "parole")} for n, b in v["battute"].items() if b["a"] > s["da"] - .6 and b["da"] < s["a"] + .6}, bocca={c: dict(i=i0, a=b["a"][i0:i1], l=b["l"][i0:i1], e=b["e"][i0:i1]) for c, b in v["bocca"].items()}))
 
 
