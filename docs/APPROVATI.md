@@ -316,6 +316,17 @@ La data è quella dei fogli orari.
 - **APPROVATO** (Giulio, 27/12: "Ok unisci tutto nel main come manifesto 0.3"): **Manifesto 0.3**, con il giorno, la spiaggia, la voce della Nonna e "The Two-Hour Rule" come test. Lo stile ufficiale resta la V3.
 - **DECISO** (Giulio, 27/12: "Idea è di creare video cinematografici come nei test realizzati. Video storici, narrazione, schetch comici, il dialogo, le voci e le inquadrature ne faranno da protagonisti"): direzione di Manifesto. Fiamma e la Nonna sono personaggi fissi. **Alex resta fermo**: il suo passaggio al motore 3D si valuta insieme ("Alex lo guardiamo assieme, quindi hold").
 
+
 ## Il vecchio italiano (27/12/2026)
 - **APPROVATO** (27/12: "voce 1 nonno, voce 2 uomo, va tutto bene, ok passa alla storyboard"): copione e le due eccezioni (`docs/scripts/vecchio_italiano.md`); ambiente **cantiere** (`world/places/cantiere.js`); stanza **armadio** con la valanga di sacchetti (`world/places/interni.js`, stanza `armadio`); **cappello di paglia di Alex** (`characters/alex_cappello.py`, disegno di Alex invariato); **provino musicale** di 15 s (`engine/audio/song_vecchio.py`); voci **Nonno 1** e **Uomo 2** (`tools/voce_vecchio.py`). Immagini in `output/vecchio_italiano/01-06`.
 - **IN REVISIONE**: storyboard di 27 riquadri (`output/vecchio_italiano/storyboard_1.png`, `_2.png`) e stanza **bar** (`interni.js`, stanza `bar`).
+
+- IN REVISIONE (27/12): Manifesto, basi per i video cinematografici, tutte **[PROPOSTA]**: volti, costumi e luoghi (`manifesto/png/16`-`18`), voci in `manifesto/voci/proposte/`, 22 musiche ed effetti, `manifesto/GUIDA.md` e `NOMI.md`.
+- IN REVISIONE (Giulio, 27/12: "bianco forse troppo piatto"): Manifesto, pelle a colori come opzione, `manifesto/png/19_pelle_colorata.png` e `20_tutti_a_colori.png`. I film già finiti restano com'erano.
+- PROVA (27/12): Manifesto, sketch **"The Bill of Rome"**, 30 s, loop, in inglese, fatto solo coi pezzi pronti (`manifesto/regie/bill_of_rome.json`). Non si pubblica.
+- **APPROVATO** (Giulio, 27/12: "Musiche, luoghi, costumi e volti nuovi salva tutto da usare in futuro"): Manifesto, 22 musiche, 25 luoghi, costumi e volti nuovi (fogli `manifesto/png/16`-`18`, elenco `manifesto/NOMI.md`).
+- **APPROVATO** (Giulio, 27/12: "Narratore n.1, Zio n.4, Nipote n.7"): Manifesto, voci del narratore, dello zio e del nipote (`manifesto/voci/narratore.wav`, `zio.wav`, `bimbo.wav`).
+- **APPROVATO** (Giulio, 27/12: "Pelle ok mediterranea"): Manifesto, pelle mediterranea per i film nuovi. Confrontata con gialla, arancione e azzurra (`manifesto/png/21_pelli_prova.png`), scartate: "Confermo mediterranea".
+- **APPROVATO** (Giulio, 27/12: "Sketch the bill of Rome PERFETTO"): Manifesto, sketch **"The Bill of Rome"**, prova animata di 30 s, loop, in inglese (`manifesto/regie/bill_of_rome.json`). Chiuso come test, non si pubblica.
+- **APPROVATO** (Giulio, 27/12: "Unisci tutto nel main come manifesto 0.4"): **Manifesto 0.4**. Lo stile ufficiale resta la V3.
+

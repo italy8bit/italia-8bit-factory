@@ -19,14 +19,17 @@ def carica(nome):
     """La regia; se il film ha una voce (regie/<nome>_voce.json, fatta da voce.py) la attacca in f["_voce"]."""
     f = json.load(open(os.path.join(QUI, "regie", nome + ".json"), encoding="utf8")); v = os.path.join(QUI, "regie", nome + "_voce.json")
     if os.path.exists(v): f["_voce"] = json.load(open(v, encoding="utf8"))
+    elif os.path.exists(c := os.path.join(QUI, "regie", nome + "_copione.json")): from .regista import stima; f["_voce"] = stima(json.load(open(c, encoding="utf8")))      # niente registrazioni: tempi stimati, per la prova muta
     return f
 
 
 def opzioni(f, s):
     """Quello che la scena deve sapere: le opzioni scritte nella regia ("opz") e la voce, cioe' le battute vicine e la bocca di chi parla nei suoi secondi."""
     v = f.get("_voce"); z = s.get("opz") or {}
+    if f["scene_js"] == "regista": from .regista import risolvi; z = risolvi(f, s)      # la regia senza codice: "03:peach" diventa un numero
     if not v: return z
     k = v["fps"]; i0, i1 = max(0, round(s["da"] * k) - 3), round(s["a"] * k) + 3
+    if "come" in s and f["scene_js"] == "regista": s = next(x for x in f["scene"] if x["n"] == s["come"])      # la ripresa che chiude il giro vede le stesse battute della scena che copia: cosi' l'ultimo fotogramma continua nel primo
     return z | dict(da=round(s["da"] - s.get("t0", 0), 4), voce=dict(fps=k, battute={n: {c: b[c] for c in ("da", "a", "chi", "parole")} for n, b in v["battute"].items() if b["a"] > s["da"] - .6 and b["da"] < s["a"] + .6}, bocca={c: dict(i=i0, a=b["a"][i0:i1], l=b["l"][i0:i1], e=b["e"][i0:i1]) for c, b in v["bocca"].items()}))
 
 
@@ -37,6 +40,7 @@ def impronta(f, s):
     """Cambia solo se cambia qualcosa che questa scena usa: il motore, gli elementi che chiama (E.nome) o il suo pezzo di file. I commenti non contano."""
     testa, _x, corpo = _legge("scene", f["scene_js"] + ".js").partition("export const scene = {"); mio = testa + {b.split(":")[0].strip(): b for b in re.split(r"(?m)^  (?=\w+: \{ durata)", corpo)}.get(s["nome"], corpo)
     el = {x: _legge("js", "elementi", x) for x in sorted(os.listdir(os.path.join(QUI, "js", "elementi"))) if x.endswith(".js") and x != "tutti.js"}; nomi = set(re.findall(r"\bE\.(\w+)", mio))
+    if f["scene_js"] == "regista": q = opzioni(f, s); posto = _legge("js", "luoghi", q.get("luogo", "nero") + ".js"); mio += posto + _legge("js", "inquadra.js") + _legge("js", "luoghi", "_base.js") + "".join(_legge("scene", x) for x in re.findall(r"from '/scene/(\w+\.js)'", posto + _legge("js", "luoghi", "_base.js"))); nomi |= {"attore", "gente", "persona", "recita", "FACCE", "COSTUMI", "prendi"} | set(re.findall(r"\bE\.(\w+)", posto)) | set(re.findall(r"\w+", json.dumps({k: v for k, v in q.items() if k != "voce"})))      # qui i pezzi si chiamano per nome nella regia
     usati = [x for x, t in el.items() if nomi & set(re.findall(r"(?m)^export (?:function|const) (\w+)", t))]
     for x in usati: usati += [q for q in re.findall(r"from '\./(\w+\.js)'", el[x]) if q not in usati]      # anche i file da cui questi prendono pezzi
     z = opzioni(f, s); voce = [_legge("js", "voce.js"), json.dumps(z, sort_keys=True)] if z else []

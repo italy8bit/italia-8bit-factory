@@ -24,7 +24,17 @@ from tools import vecchio_fermi as T
 from tools.storyboard_who_is_alex import ALTEZZA_M, PAL, PX_K1, firma, proietta, sottotitolo
 
 OUT = os.path.join(T.OUT, "storyboard")
-CP.AC = CA.A                                                # nel cerchio Alex com'è, senza il costume di Colombo
+
+
+class _AlexNelCerchio:
+    """Nel cerchio Alex com'è: senza il costume di Colombo e senza la punta della coda, che da sola sembra una macchia."""
+
+    @staticmethod
+    def draw(F, x, g, k, vista, **kw):
+        return CA.A.draw(F, x, g, k, vista, solo={n for n, *_ in CA.A.STRATI[vista] if n != "coda"}, **kw)
+
+
+CP.AC = _AlexNelCerchio
 W, H = 360, 640
 
 # id: (inizio, fine, titolo, camera, voce, nota)

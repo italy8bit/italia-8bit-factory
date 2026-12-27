@@ -106,8 +106,9 @@ export async function create(spec, { W, H }) {
   for (const s of [-1, 1]) { box(0.4, 9, 26, tint(s < 0 ? '#ecac7e' : '#f2d088'), s * 12, -0.2, 0); }
 
   const shots = spec.camShots || [{ eye: [0, 1.7, 5.2], target: [0, 1.3, -3], mm: 24 }];
+  const CF = spec.camFrames;                                  // una camera per fotogramma (video animato)
   function update(t, tau) {
-    aim(camera, shots[Math.min(shots.length - 1, Math.max(0, Math.floor(t)))]);
+    aim(camera, CF ? CF[Math.min(CF.length - 1, Math.max(0, Math.round(t * 30)))] : shots[Math.min(shots.length - 1, Math.max(0, Math.floor(t)))]);
     const a = 2 * Math.PI * (((tau % P) + P) % P) / P, s = Math.sin(a), c = Math.cos(a);
     tor.rotation.y = 0.10 * s; b1.rotation.x = 0.62 + 0.10 * c; b2.rotation.x = 1.75 + 0.22 * s; b3.rotation.x = 0.35 + 0.35 * c;
     tam.rotation.y = 2 * a; lampi.forEach((l, i) => l.material.color.set(Math.floor((tau * 2 + i) % 2) ? '#ffe08a' : '#c85a14'));

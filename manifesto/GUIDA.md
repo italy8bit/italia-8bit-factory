@@ -1,0 +1,93 @@
+# Come si fa un video in Manifesto, passo per passo
+
+Per chi lavora (Claude) in una sessione normale: si parte dai pezzi pronti e si scrive **un solo file**, il copione. Niente codice nuovo se non
+manca davvero qualcosa. I nomi da usare stanno in **`NOMI.md`**. Le regole di stile in `SCHEDA.md`, i personaggi in `CAST.md`.
+Ricorda: Manifesto è in prova, i video non si pubblicano; dopo ogni passo segnato **[OK]** ci si ferma e si aspetta Giulio.
+
+## I passi
+| | Cosa | Comando | Si consegna |
+|---|---|---|---|
+| 1 | Idea e copione **[OK]** | si copia un modello da `modelli/` in `regie/<film>_copione.json` | le battute, nel messaggio |
+| 2 | Primo montaggio, senza voce | `python3 -m manifesto.regista <film> --rifai` | niente, serve a noi |
+| 3 | Controllo della regia | `python3 -m manifesto.verifica <film>` | niente |
+| 4 | Voci | `voce_studio.py registra`, `giudica`, si scrive `"prova"` accanto alle battute, `prepara` | |
+| 5 | Provino delle voci **[OK]** | `python3 -m manifesto.provino <film>` | MP4 da ascoltare |
+| 6 | Regia vera | si ritocca `regie/<film>.json` (sotto), poi `--leggi` e `verifica` | |
+| 7 | Schede di regia **[OK]** | `python3 -m manifesto.schede <film>` | PNG |
+| 8 | Prova animata **[OK]** | `python3 -m manifesto.film <film> --prova` e `verifica <film> --video` | MP4 leggero |
+| 9 | Render completo, solo se lo chiede Giulio | `python3 -m manifesto.film <film>` | MP4 |
+
+Dopo il passo 4 il passo 2 si rifà: i tagli si agganciano alle voci vere. Attenzione: `--rifai` cancella i ritocchi fatti a mano, quindi si usa solo prima del passo 6.
+
+## Il copione
+```json
+{"film": "nome", "titolo": "...", "lingua": "en", "durata": 30, "loop": true, "testi": "manifesto",
+ "idea": "una frase", "fatto": "che cosa e' vero, con la fonte, e che cosa e' inventato",
+ "attrice": {"campione": "fiamma.wav"}, "voci": {"nonna": {"campione": "nonna.wav"}},
+ "scene": [{"da": 0, "a": 8, "luogo": "cucina", "luce": "giorno", "cartello": ["*NAPLES*", "1889"],
+            "chi": {"fiamma": {"dove": "tavoloS"}, "nonna": {"dove": "tavoloD"}}}],
+ "battute": [{"n": "01", "chi": "nonna", "testo": "You are *late.*", "regia": "cold, slow, quiet", "dopo": 0.6, "faccia": "scettica", "gesto": "fianchi"}],
+ "suono": {"tono": "A", "tema": "casa", "musica": [{"umore": "furbo"}]}}
+```
+- Voci pronte: `fiamma.wav`, `nonna.wav`, `narratore.wav`, `zio.wav`, `bimbo.wav`. La pelle mediterranea si mette da sola.
+- `chi` nella battuta è il nome della persona in scena. Se non è in scena, è un narratore: la voce resta fuori campo.
+- `dopo` = secondi di pausa prima della battuta. Il silenzio prima di una battuta comica vale più della battuta: 0,5-0,9 s.
+- `*parola*` = in Sun nei sottotitoli. Una per battuta. I sottotitoli si fanno da soli; `"scritta"` serve solo per i casi speciali.
+- `"forte": true` = la battuta che chiude: la camera va sul viso. Al massimo due in un minuto.
+- `"attore"` e `"vestito"` cambiano chi la interpreta: `"bruto": {"attore": "romano", "vestito": "toga", "dove": "destra"}`.
+
+**Quanto si può dire:** circa 2,3 parole al secondo, pause comprese. 30 s = 55-65 parole, 60 s = 120-135.
+
+## I tre generi
+| | Storia | Narrazione | Sketch |
+|---|---|---|---|
+| Modello | `modelli/storia_copione.json` | `modelli/narrazione_copione.json` | `modelli/sketch_copione.json` |
+| Chi parla | narratore fuori campo + una o due battute dei personaggi | una persona, guardando noi | due persone, frasi corte |
+| Come comincia | il momento peggiore, non la data di nascita | una frase che sembra sbagliata | siamo già dentro il litigio |
+| Inquadrature | dal lungo al primo piano; un dettaglio per scena | primo piano, guarda noi, pochi stacchi ma camera che si muove | campo, controcampo, di spalle; silenzio sul viso di chi ascolta |
+| Musica | `roma` `epico` `tragico` `rinascimento`... | `racconto` `mistero` `meraviglia` | `furbo` `duello` `fuga`, e spenta prima della battuta |
+| Come finisce | un fatto vero che sorprende | si torna alla prima frase, ora ha un altro senso | la frase che fa ricominciare tutto |
+
+## La regia: `regie/<film>.json`
+Ogni scena ha `inquadra`: un elenco di piani. I tempi si agganciano alla voce, così se una battuta cambia i tagli la seguono:
+`"03"` quando comincia, `"03>"` quando finisce, `"03:peach"` quando dice quella parola, `"03-0.12"` un attimo prima (il taglio giusto sta quasi sempre lì).
+```json
+"inquadra": [{"da": 0, "piano": "totale", "chi": "tutti", "mossa": "avanti"},
+             {"da": "02-0.12", "piano": "primo", "chi": "nonna", "dietro": "fiamma"},
+             {"da": "02>+0.1", "piano": "primissimo", "chi": "fiamma", "mossa": "schianto"}],
+"facce":  {"fiamma": [["02>", "colpevole"]]},  "azioni": {"nonna": [["02-0.2", "fianchi"]]},
+"va":     {"nonna": [[0.2, 1.6, "tavoloD"]]},   "guarda": {"fiamma": [["03", "noi"]]},
+"luce":   [[0, "giorno"], ["04>", "sera"]],     "solo": [["05", "05>", "fiamma"]]
+```
+**Regole che funzionano sempre**
+1. All'inizio di ogni luogo si vede dove siamo, anche solo per mezzo secondo.
+2. Mai due piani uguali di fila sulla stessa persona: si cambia grandezza o persona.
+3. Dopo la battuta si guarda **chi l'ha ricevuta**. È lì che si ride.
+4. Più il momento è importante, più la camera è vicina. Il primissimo piano si usa una o due volte.
+5. Una mossa per piano, e piano: `avanti` va bene quasi sempre. `schianto`, `frusta`, `vertigine` al massimo una volta l'una.
+6. Un gesto per battuta, mai due. Se la faccia basta, niente gesto.
+7. In piedi vicini: segni `sinistra` e `destra`. Chi parla a noi: `"guarda": "noi"`.
+
+## Il suono
+Si scrive in `"suono"` (spiegazione completa in cima a `partitura.py`). Il banco tiene da solo voce > musica > effetti. Ambiente e passi si mettono da soli.
+- Un film, **un tema**: lo stesso motivo cambia vestito con l'umore. Meglio 2 o 3 umori in 30 secondi che sei.
+- `"zitto": [["06>", "07"]]` spegne la musica: usarlo prima della battuta migliore.
+- Un colpo comico (`sbadabum`, `trombone`, `orchestra`) al massimo ogni 15 secondi.
+- Per ascoltare: `python3 -m manifesto.umori furbo casa A 8`, `python3 -m manifesto.effetti spade`.
+
+## Le voci
+Serve lo studio (`bash manifesto/studio/installa.sh`, solo se si registra qualcosa di nuovo; circa 10 GB). Il campione dice **chi** parla, la nota `regia` dice
+**come**: scrivere emozioni e azioni ("small voice, caught, guilty"), non aggettivi vaghi ("good, natural"). Una o due parole sole escono male: in `"detto"` si scrive
+una frase più lunga e se ne tiene un pezzo. In `giudica` contano `chiaro` (si capisce?) e `stessa` (è la stessa persona?); fra due prove buone vince la più viva.
+
+## Prima di consegnare
+1. `python3 -m manifesto.verifica <film> --video`: nessun `BLOCCA`; ogni `GUARDA` va guardato davvero.
+2. Il foglio di contatto `clip/<film>_prova_contatto.png`: visi coperti, persone di spalle, scene troppo simili.
+3. `python3 -m manifesto.controllo` se si è toccato il motore: i film finiti devono restare identici.
+4. Commit (`PROVA`, `IN REVISIONE`, `APPROVATO`) e push. Nel messaggio a Giulio: il file, che cosa guardare, **le criticità vere**, una domanda sola.
+
+## Se manca un pezzo
+- **Un oggetto**: `python3 -m manifesto.catalogo` per vedere se c'è già. Se no, una funzione in `js/elementi/`, col nome mai usato (`verifica` trova i doppioni).
+- **Un luogo**: si copia `js/luoghi/bar.js` e si guarda con `python3 -m manifesto.luoghi <nome> --tutto`.
+- **Un vestito**: una riga in `js/elementi/costumi.js`. **Una faccia**: una riga in `facce.js`. **Una musica**: una funzione in `umori.py`.
+- Poi `python3 -m manifesto.nomi` aggiorna l'elenco. Quello che c'è oggi è approvato (27/12/2026); ogni volto, voce, luogo o vestito aggiunto dopo è **[PROPOSTA]** finché Giulio non lo approva.

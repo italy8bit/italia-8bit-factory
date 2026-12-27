@@ -18,7 +18,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | `scenes/` | Scene 2D del primo motore (video pizza 2D, Italia 2D) |
 | `tools/` | Script di prova e di produzione (storyboard, fogli orari, prove di Alex e NPC, IMPACT) |
 | `serie/artisti/` | Serie "Italian Artists Explained": dati degli artisti, opere in pixel, intro con la ruota, voce, schede degli episodi (`episodi/`) |
-| `manifesto/` | **Manifesto**, secondo motore grafico in lavorazione (versione 0.3), separato dalla V3 che resta ufficiale: scheda, fogli e codice |
+| `manifesto/` | **Manifesto**, secondo motore grafico in lavorazione (versione 0.4), separato dalla V3 che resta ufficiale: scheda, fogli e codice |
 | `tests/` | Test (Alex, NPC, rig, jitter, movimento) |
 | `reference/` | Foto e immagini di riferimento di Giulio: solo ispirazione, mai copiate |
 | `audio/` | Voce (campione di Alex in `voice/alex/`) |
@@ -38,7 +38,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | Italian Artists 02: Caravaggio (ARCHIVIATO) | video, thumbnail, caption: `archive/italian_artists_02_caravaggio/`; prove `output/artisti/`; codice `serie/artisti/scene_caravaggio_*.py`, `luce.py` |
 | Italian Artists 03: Michelangelo (ARCHIVIATO) | video, thumbnail, caption: `archive/italian_artists_03_michelangelo/`; prove `output/artisti/`; codice `serie/artisti/scene_michelangelo_*.py`, `marmo.py` |
 | Italian Artists 04: Bernini (ARCHIVIATO) | video, thumbnail, caption: `archive/italian_artists_04_bernini/`; prove `output/artisti/`; codice `serie/artisti/scene_bernini_*.py` |
-| Motore "Manifesto" (in lavorazione, a parte dalla V3; ex "Neon Tricolore") | scheda e comandi `manifesto/SCHEDA.md`; foglio riassuntivo `manifesto/png/00_manifesto.png`; altri fogli `manifesto/png/` (06-14, più `regia_*` = schede di regia); colori in `manifesto/colori.py`; regie `manifesto/regie/`; controllo delle modifiche `python3 -m manifesto.controllo`; voci recitate `manifesto/voci/` e studio di registrazione `manifesto/voce_studio.py`; filmati di prova in `manifesto/clip/` (MP4 non nei commit) |
+| Motore "Manifesto" (in lavorazione, a parte dalla V3; ex "Neon Tricolore") | scheda e comandi `manifesto/SCHEDA.md`; **per fare un video `manifesto/GUIDA.md`**, nomi usabili `manifesto/NOMI.md`, personaggi `manifesto/CAST.md`; foglio riassuntivo `manifesto/png/00_manifesto.png`; altri fogli `manifesto/png/` (06-14, più `regia_*` = schede di regia); colori in `manifesto/colori.py`; regie `manifesto/regie/`; controllo delle modifiche `python3 -m manifesto.controllo`; voci recitate `manifesto/voci/` e studio di registrazione `manifesto/voce_studio.py`; filmati di prova in `manifesto/clip/` (MP4 non nei commit) |
 | Video ufficiale pizza30 | `archive/pizza30/pizza30_final.mp4` |
 
 ## I vecchi rami (riuniti il 10/12/2026)

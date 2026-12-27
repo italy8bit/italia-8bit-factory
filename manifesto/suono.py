@@ -257,5 +257,7 @@ def finisci(x, path, lufs=-14.):
 
 
 def colonna(f, path):
-    """Colonna sonora del film: la partitura sta in regie/<nome>_musica.py (funzione suona(f) -> stereo)."""
-    nome = f.get("musica") or os.path.basename(path)[:-4]; m = importlib.import_module("manifesto.regie." + nome + "_musica"); return finisci(m.suona(f), path)
+    """Colonna sonora del film: la partitura sta in regie/<nome>_musica.py (funzione suona(f) -> stereo); se non c'e', la fa partitura.py dalla voce "suono" della regia."""
+    nome = f.get("musica") or os.path.basename(path)[:-4]
+    if not os.path.exists(os.path.join(QUI, "regie", nome + "_musica.py")): from .partitura import suona; return finisci(suona(f, nome), path)      # niente partitura scritta a mano: la voce "suono" della regia
+    m = importlib.import_module("manifesto.regie." + nome + "_musica"); return finisci(m.suona(f), path)

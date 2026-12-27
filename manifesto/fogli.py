@@ -1,5 +1,5 @@
-"""I fogli di Manifesto. Uso: python3 -m manifesto.fogli [identita|oggetti|strada|case|persone|gesti|font|luci|colori|giorno]  (senza nome: tutti)
-Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori, 14 il giorno (01-05 sono in prima_versione/png/).
+"""I fogli di Manifesto. Uso: python3 -m manifesto.fogli [identita|oggetti|strada|case|persone|gesti|font|luci|colori|giorno|pelle|pelle_colorata|luoghi|costumi|volti]  (senza nome: tutti)
+Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori, 14 il giorno, 15 le ombre sulla pelle, 16 i luoghi pronti, 17 i costumi, 18 le facce nuove, 19 e 20 la pelle a colori (01-05 sono in prima_versione/png/).
 I movimenti di camera stanno nelle schede di regia (schede.py) e nel filmato "In piazza"."""
 from __future__ import annotations
 import json, os, re, sys
@@ -151,13 +151,17 @@ def scene(voci):
 def identita():
     """Un foglio solo: nome, versione, tavolozza, scene, oggetti e persone."""
     from .guarda import quadri
+    from . import catalogo, umori
+    from .luoghi import nomi as nomi_luoghi
+    conta = lambda f, n: (lambda s: len(re.findall(r"(?m)^  \w+: \{", s[s.index(f"export const {n} = {{"):].split("\n};")[0])))(open(os.path.join(QUI, "js", "elementi", f + ".js"), encoding="utf8").read())
     I = np.zeros((1436, 1520, 3), np.uint8); I[:] = BLU[1]; x = 16 + scrivi(I, NOME.upper(), 16, 16, 44, 2, 3, glow=12); nota(I, "MOTORE GRAFICO", x + 22, 20, 2, h=13); nota(I, f"VERSIONE {VERSIONE}", x + 22, 42, 3, h=13); campioni(I, 16, 86)
     nota(I, "COSA C'È DENTRO", 850, 86, 3, h=12)
-    for i, (n, t) in enumerate(((len(OGGETTI), "OGGETTI"), (len(STRADA), "STRADA E NATURA"), (len(CASE), "CASE E MONUMENTI"), (len(PERSONE), "PERSONE CON BRACCIA E MANI"), (GESTI + 16 + BAGNI, "GESTI A TEMPO"), (len(LUCI) + 3, "LUCI, NOTTE E GIORNO"), (2, "VOCI CHE RECITANO"), (4, "FILMATI DI PROVA"))):
+    for i, (n, t) in enumerate((({n: len(v) for n, v in [("o", [y for x in catalogo.elenco().values() for y in x])]}["o"], "OGGETTI E CASE"), (len(nomi_luoghi()), "LUOGHI"), (conta("cast", "VOLTI"), "VOLTI FISSI"), (conta("costumi", "COSTUMI"), "COSTUMI"), (GESTI + 16 + BAGNI, "GESTI A TEMPO"), (len(umori.UMORI), "MUSICHE"), (5, "VOCI CHE RECITANO"), (5, "FILMATI DI PROVA"))):
         x, y = 850 + i // 4 * 340, 110 + i % 4 * 28; scrivi(I, str(n), x + 30, y, 17, 3, 3, "d", glow=5); nota(I, t, x + 42, y + 3, 2, h=12)
-    for i, p in enumerate(quadri([("caffe_sospeso", 5.4), ("two_hours", 24.6), ("italian_goodbye", 12.2), ("two_hours", 45.4)])): posa(I, p, 16 + i * 376, 232)
+    for i, p in enumerate(quadri([("bill_of_rome", 5.7), ("bill_of_rome", 16.0), ("italian_goodbye", 12.2), ("two_hours", 45.4)])): posa(I, p, 16 + i * 376, 232)
     E = [e for e in OGGETTI + STRADA + CASE if e[0] in ("MOKA", "PIZZA", "MANDOLINO", "GONDOLA", "MOTOCARRO", "COLOSSEO", "PISA", "DUOMO")]; griglia(I, E, 8, 176, 176, 892, 0)
-    F = disegna([dict(file="mani", nome="fila", w=1520, h=332, tempi=[0], opz=dict(gente=[[c, a, t] for _n, c, a, t in PERSONE[:9]], passo=1.2))], processi=1)[0][0][0][..., :3]; posa(I, F, 0, 1104)
+    G = [("fiamma", None), ("nonna", None), ("zio", None), ("bimbo", None), ("narratore", None), ("cesare", None), ("romano", "centurione"), ("leonardo", None), ("donna", "dama"), ("uomo", "veneziano"), ("garibaldi", None)]
+    F = disegna([dict(file="cast", nome="fila", w=1520, h=332, tempi=[.4], opz=dict(pelle=2, passo=.84, y=1.0, altezza=2.15, gente=[dict(chi=c, vestito=v, giro=(18, -14)[i % 2]) for i, (c, v) in enumerate(G)]))], processi=1)[0][0][0][..., :3]; posa(I, F, 0, 1104)
     salva(I, f"{OUT}/00_manifesto.png", 2)
 
 
@@ -196,6 +200,116 @@ def giorno():
     salva(I, f"{OUT}/14_giorno.png", 2)
 
 
+def pelle():
+    """[PROPOSTA] Le ombre della pelle di giorno: grigie come nei film (A) o calde (B). Nessun colore nuovo: B usa il tono piu' chiaro del Tomato."""
+    due = [dict(chi="fiamma", vestito="mare", x=-.34, giro=14, gesto="racconta"), dict(chi="nonna", x=.36, z=-.05, giro=-16, gesto="fianchi", faccia="scettica")]
+    R = [F[0][..., :3] for F, _x in disegna([dict(file="cast", nome="ombre", w=360, h=440, tempi=[.3], opz=dict(ora=o, gente=due, pelle=k)) for o in ("mezzogiorno", "pomeriggio") for k in (0, .01)], processi=4)]
+    I = np.zeros((560, 1520, 3), np.uint8); I[:] = colori.ORA.scala[0][1]; scrivi(I, "LE OMBRE *SULLA PELLE*", 16, 14, 28, 2, 3, glow=9); nota(I, "*PROPOSTA* PER LE SCENE DI GIORNO. DI NOTTE NON CAMBIA NIENTE", 1504, 26, 2, 3, a="d", h=11)
+    for i, im in enumerate(R): posa(I, im, 16 + i * 376, 64); nota(I, ("A. COM'È ORA: OMBRA GRIGIA", "*B. OMBRA CALDA*")[i % 2], 16 + i * 376 + 180, 514, 2, 3, "c", 13); nota(I, ("MEZZOGIORNO", "POMERIGGIO")[i // 2], 16 + i * 376 + 180, 536, a="c", h=10)
+    salva(I, f"{OUT}/15_pelle.png", 2)
+
+
+FILM = [      # nome, sotto, scena: un fotogramma "da film" per ogni luogo pronto (le parole sono quelle della regia)
+    ("BAR", "SERA", dict(luogo="bar", chi=dict(barista=dict(dove="barista2", guarda="fiamma"), fiamma=dict(dove="banco2", guarda="noi")), azioni=dict(fiamma=[[0, "confida"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("CUCINA", "GIORNO", dict(luogo="cucina", luce="giorno", chi=dict(nonna=dict(dove="fornelloVoltata"), bimbo=dict(dove="tavoloS")), azioni=dict(nonna=[[0, "fianchi"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("UFFICIO", "GIORNO", dict(luogo="ufficio", chi=dict(impiegato=dict(dove="impiegato"), zio=dict(dove="sportello"), nonna=dict(dove="fila1")), azioni=dict(zio=[[0, "chevuoi"]]), facce=dict(zio=[[0, "furiosa"]], impiegato=[[0, "annoiata"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("TRENO", "TRAMONTO", dict(luogo="treno", luce="tramonto", chi=dict(donna=dict(dove="finestraS", guarda="libero"), uomo=dict(dove="finestraD", vestito="completo")), facce=dict(donna=[[0, "pensa"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("AUTO", "NOTTE", dict(luogo="auto", luce="notte", chi=dict(zio=dict(dove="guida", guarda="noi"), nonna=dict(dove="passeggero", guarda="zio")), azioni=dict(zio=[[0, "guida"]]), facce=dict(zio=[[0, "colpevole"]], nonna=[[0, "scettica"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("SOGGIORNO", "TV", dict(luogo="soggiorno", luce="tv", chi=dict(zio=dict(dove="divanoS", guarda="noi"), nonna=dict(dove="divanoC", guarda="noi"), bimbo=dict(dove="divanoD", guarda="noi")), facce=dict(zio=[[0, "spaventata"]], nonna=[[0, "dorme"]], bimbo=[[0, "ride"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("STRADA", "NOTTE", dict(luogo="strada", luce="notte", chi=dict(fiamma=dict(dove="sinistra"), uomo=dict(dove="destra")), azioni=dict(uomo=[[0, "indica"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("PIAZZA", "TRAMONTO", dict(luogo="piazza", luce="tramonto", chi=dict(fiamma=dict(dove="tavoloS"), uomo=dict(dove="tavoloD")), facce=dict(fiamma=[[0, "complice"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("MERCATO", "MATTINA", dict(luogo="mercato", chi=dict(contadino=dict(dove="banco"), nonna=dict(dove="cliente", guarda="contadino")), azioni=dict(nonna=[[0, "nono"]]), facce=dict(nonna=[[0, "scettica"]]), inquadra=[dict(piano="totale", chi="tutti", lato=32)])),
+    ("VICOLO", "NOTTE", dict(luogo="vicolo", luce="notte", chi=dict(fiamma=dict(dove=[-1.2, 5.4, -28], guarda="noi", vestito="cappotto")), facce=dict(fiamma=[[0, "scettica"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("SALA DELLA NONNA", "SERA", dict(luogo="sala", chi=dict(nonna=dict(dove="sinistra"), fiamma=dict(dove="destra", vestito="cappotto")), azioni=dict(nonna=[[0, "fianchi"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("SPIAGGIA", "MEZZOGIORNO", dict(luogo="spiaggia", luce="mezzogiorno", chi=dict(fiamma=dict(dove="sinistra", vestito="mare"), nonna=dict(dove="destra")), azioni=dict(nonna=[[0, "orologio"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("CAMPAGNA", "POMERIGGIO", dict(luogo="campagna", chi=dict(nonna=dict(dove="murettoS"), bimbo=dict(dove="murettoD")), facce=dict(nonna=[[0, "contenta"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("MONTAGNA", "ALBA", dict(luogo="montagna", luce="alba", chi=dict(zio=dict(dove="centro", guarda="noi")), azioni=dict(zio=[[0, "sollievo"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("VIA ANNI '50", "NOTTE", dict(luogo="via50", luce="notte", chi=dict(donna=dict(dove="sinistra", vestito="dolcevita"), uomo=dict(dove="destra", vestito="completo")), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("TEATRO", "OCCHIO DI BUE", dict(luogo="teatro", chi=dict(fiamma=dict(dove="centro", guarda="noi", vestito="festa")), azioni=dict(fiamma=[[0, "gala"]]), facce=dict(fiamma=[[0, "fiera"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("FORO ROMANO", "MATTINA", dict(luogo="foro", luce="mattina", chi=dict(cesare=dict(dove="sinistra"), romano=dict(dove="destra", vestito="centurione")), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("SENATO", "RAGGIO", dict(luogo="senato", luce="raggio", chi=dict(cesare=dict(dove="oratore", guarda="noi")), azioni=dict(cesare=[[0, "racconta"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("ACCAMPAMENTO", "FUOCO", dict(luogo="accampamento", chi=dict(romano=dict(dove="fuocoS", vestito="centurione"), uomo=dict(dove="fuocoD", vestito="legionario")), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("BORGO", "TORCE", dict(luogo="borgo", luce="torce", chi=dict(dante=dict(dove="sinistra"), uomo=dict(dove="destra", vestito="popolano")), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("BOTTEGA", "GIORNO", dict(luogo="bottega", luce="giorno", chi=dict(leonardo=dict(dove="cavalletto", guarda="donna"), donna=dict(dove="modella", vestito="dama", guarda="noi")), facce=dict(donna=[[0, "complice"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("VENEZIA", "CARNEVALE", dict(luogo="venezia", luce="carnevale", chi=dict(uomo=dict(dove="sinistra", vestito="veneziano"), donna=dict(dove="destra", vestito="damaVeneziana")), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("NAVE", "ALBA", dict(luogo="nave", luce="alba", chi=dict(colombo=dict(dove="timone", guarda="orizzonte")), facce=dict(colombo=[[0, "fiera"]]), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("PIROSCAFO", "TRAMONTO", dict(luogo="nave", luce="tramonto", set=dict(tipo="piroscafo"), chi=dict(uomo=dict(dove="sinistra", vestito="emigrante"), bimbo=dict(dove="destra")), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("SALOTTO", "FUOCO", dict(luogo="salotto", luce="fuoco", chi=dict(verdi=dict(dove="poltronaS"), donna=dict(dove="poltronaD", vestito="ottocento")), inquadra=[dict(piano="totale", chi="tutti")])),
+    ("NERO", "FUOCO", dict(luogo="nero", luce="fuoco", chi=dict(narratore=dict(dove="centro", guarda="noi")), azioni=dict(narratore=[[0, "racconta"]]), inquadra=[dict(piano="mezza", chi="narratore")])),
+    ("CAMPAGNA", "NOTTE", dict(luogo="campagna", luce="notte", chi=dict(fiamma=dict(dove=[-.5, .5, 170], vestito="festa", guarda="casale"), uomo=dict(dove=[.1, .5, 190], guarda="fiamma")), inquadra=[dict(piano="lungo", chi="tutti")])),
+    ("FORO ROMANO", "NOTTE", dict(luogo="foro", luce="notte", chi=dict(cesare=dict(dove=[0, -1.6, 180], guarda="tempio")), inquadra=[dict(piano="lungo", chi="tutti")])),
+]
+
+
+def pelle_colorata():
+    """[PROPOSTA] La pelle colorata per tutti: quattro toni di giorno e di sera, poi il cast con la carnagione di ognuno, poi le scene difficili prima e dopo."""
+    w, h = 360, 440; due = [dict(chi="fiamma", vestito="mare", x=-.34, giro=14, gesto="racconta"), dict(chi="nonna", x=.36, z=-.05, giro=-16, gesto="fianchi", faccia="scettica")]; Z = {n: z for n, _l, z in reversed(FILM)}; G = [("fiamma", None, 1), ("nonna", None, 2), ("zio", None, 2), ("bimbo", None, 1), ("narratore", None, 1), ("cesare", None, 2), ("romano", "centurione", 3), ("donna", "matrona", 2), ("leonardo", None, 1), ("garibaldi", None, 1), ("uomo", "cuoco", 3), ("donna", "dottore", 3)]
+    J = [dict(file="cast", nome="ombre", w=w, h=h, tempi=[.3], opz=dict(ora="mezzogiorno", gente=due, pelle=k)) for k in range(4)] + [dict(file="regista", nome="scena", w=w, h=h, tempi=[1.], opz=dict(durata=4) | Z["BAR"] | dict(pelle=k)) for k in range(4)]
+    J += [dict(file="cast", nome="fila", w=1504, h=300, tempi=[.4], opz=dict(pelle=k, passo=.80, y=1.0, altezza=2.05, gente=[dict(chi=c, vestito=v, giro=(18, -14)[i % 2], carnagione=x if k else 0) for i, (c, v, x) in enumerate(G)])) for k in (0, 1)] + [dict(file="regista", nome="scena", w=w, h=h, tempi=[1.], opz=dict(durata=4) | Z[n] | dict(pelle=k)) for n in ("SENATO", "NERO", "NAVE", "TEATRO") for k in (0, 2)]
+    R = [F[0][..., :3] for F, _x in disegna(J, processi=PROC)]; T = ["COM'È ORA: BIANCA", "1. *CHIARA*", "2. *MEDITERRANEA*", "3. *SCURA*"]
+    I = np.zeros((1012, 1520, 3), np.uint8); I[:] = colori.ORA.scala[0][1]; scrivi(I, "LA PELLE *A COLORI*", 16, 14, 28, 2, 3, glow=9); nota(I, "*PROPOSTA*: I FILM GIÀ FINITI RESTANO COM'ERANO", 1504, 26, 2, 3, a="d", h=11)
+    for i in range(8): posa(I, R[i], 16 + i % 4 * 376, 64 + i // 4 * 472); nota(I, T[i % 4], 196 + i % 4 * 376, 512 + i // 4 * 472, 2, 3, "c", 13)
+    salva(I, f"{OUT}/19_pelle_colorata.png", 2)
+    I = np.zeros((1200, 1536, 3), np.uint8); I[:] = colori.ORA.scala[0][1]; scrivi(I, "TUTTI *A COLORI*", 16, 14, 28, 2, 3, glow=9); nota(I, "OGNUNO PUÒ AVERE LA SUA. CAPELLI, BARBE, TOGHE E STATUE RESTANO BIANCHI", 1520, 26, 2, 3, a="d", h=11)
+    for i in (0, 1): posa(I, R[8 + i], 16, 60 + i * 330); nota(I, ("ORA", "*PROPOSTA*")[i], 768, 364 + i * 330, 2, 3, "c", 12)
+    for i in range(8): j = i // 2; x = 16 + j * 380 + (i % 2) * 184; posa(I, R[10 + i][:, 90:270], x, 722); nota(I, ("ORA", "*PROPOSTA*")[i % 2], x + 90, 1168, 2, 3, "c", 11)
+    salva(I, f"{OUT}/20_tutti_a_colori.png", 2)
+
+
+def pelli_prova(chi=None):
+    """Lo stesso fotogramma con quattro pelli (Giulio, 27/12): mediterranea, gialla, arancione, azzurra. Si disegna una volta sola, cambiano solo i colori: il confronto e' alla pari."""
+    P = lambda **k: [dict(da=0, a=4) | k]; Z = [("giorno", dict(luogo="piazza", luce="mattina", chi=dict(fiamma=dict(dove="centro", guarda="noi", faccia="complice")), azioni=dict(fiamma=[[-1, "mostra"]]), inquadra=P(piano="mezza", chi="fiamma", lato=-18))),
+        ("sera", dict(luogo="bar", luce="sera", chi=dict(zio=dict(dove="centro", guarda="noi", faccia="scettica")), azioni=dict(zio=[[-1, "chevuoi"]]), inquadra=P(piano="mezza", chi="zio", lato=18)))]
+    R = [F[0][..., :3] for F, _x in disegna([dict(file="regista", nome="scena", tempi=[1.2], opz=dict(durata=4, pelle=2, **z)) for _n, z in Z], processi=PROC, grezzi=True)]
+    I = np.zeros((1400, 1520, 3), np.uint8); I[:] = colori.ORA.scala[0][1]; scrivi(I, "QUALE *PELLE*?", 16, 14, 28, 2, 3, glow=9); nota(I, "STESSO SOGGETTO, STESSO SFONDO, STESSA LUCE", 1504, 26, 2, 3, a="d", h=11)
+    for i, (n, p) in enumerate(colori.PELLI_PROVA.items()):
+        T = colori.Tavolozza("prova", **colori.MANIFESTO, pelli=[p] * 3)
+        for j, r in enumerate(R):
+            im = T.scambia(r); posa(I, im, 16 + i * 376, 60 + j * 668); nota(I, f"{i + 1}. *{n.upper()}*", 196 + i * 376, 706 + j * 668, 2, 3, "c", 13); salva(im, f"{OUT}/21_{i + 1}_{n}_{Z[j][0]}.png", 3)
+    salva(I, f"{OUT}/21_pelli_prova.png", 2)
+
+
+def luoghi():
+    w, h, col = 216, 384, 7; I = foglio("I LUOGHI PRONTI", "25 POSTI, MODERNI E STORICI: SI CHIAMANO PER NOME, *LA LUCE SI SCEGLIE*", 32 + col * (w + 8) - 8, 44 + 4 * (h + 28) + 8)
+    R = disegna([dict(file="regista", nome="scena", w=w, h=h, tempi=[1.0], opz=dict(durata=4) | z) for _n, _l, z in FILM], processi=PROC)
+    for i, ((n, l, _z), (F, _x)) in enumerate(zip(FILM, R)): x, y = 16 + i % col * (w + 8), 44 + i // col * (h + 28); posa(I, F[0][..., :3], x, y); nota(I, f"{n}: *{l}*", x + w // 2, y + h + 5, a="c")
+    salva(I, f"{OUT}/16_luoghi.png", 2)
+
+
+COSTUMI = [("ROMA", [("romano", "toga"), ("cesare", None), ("romano", "cittadino"), ("donna", "matrona"), ("romano", "legionario"), ("romano", "centurione")]), ("MEDIOEVO", [("uomo", "popolano"), ("vecchio", "frate"), ("dante", None), ("uomo", "re")]),
+           ("RINASCIMENTO", [("leonardo", None), ("uomo", "nobile"), ("donna", "dama"), ("colombo", None), ("galileo", None)]), ("VENEZIA", [("uomo", "veneziano"), ("donna", "damaVeneziana")]),
+           ("OTTOCENTO", [("garibaldi", None), ("romano", "garibaldino"), ("verdi", None), ("donna", "ottocento"), ("uomo", "emigrante")]), ("NOVECENTO", [("uomo", "soldato"), ("uomo", "completo"), ("donna", "dolcevita"), ("uomo", "giacca")]),
+           ("MASCHERE E MESTIERI", [("uomo", "pulcinella"), ("uomo", "arlecchino"), ("uomo", "cuoco"), ("donna", "dottore"), ("nonna", "pigiama"), ("fiamma", "centurione")])]
+
+
+def costumi():
+    V = [(e, c, v) for e, L in COSTUMI for c, v in L]; w, h, col = 184, 300, 8; I = foglio("I COSTUMI", "DA ROMA ANTICA AGLI ANNI CINQUANTA. *PROPOSTA* DA VEDERE CON GIULIO", 32 + col * (w + 6) - 6, 44 + 4 * (h + 38) + 4)
+    R = disegna([dict(file="cast", nome="figura", w=w, h=h, tempi=[.4], opz=dict(chi=c, giro=22 if i % 2 else -22, altezza=2.36, y=1.03) | (dict(vestito=v) if v else {})) for i, (_e, c, v) in enumerate(V)], processi=PROC)
+    for i, ((e, c, v), (F, _x)) in enumerate(zip(V, R)): x, y = 16 + i % col * (w + 6), 44 + i // col * (h + 38); posa(I, F[0][..., :3], x, y); nota(I, (v or c).upper() if v else f"*{c.upper()}*", x + w // 2, y + h + 4, a="c", h=11); nota(I, e, x + w // 2, y + h + 20, 2, a="c", h=8)
+    salva(I, f"{OUT}/17_costumi.png", 2)
+
+
+def volti():
+    """Le facce nuove, in attesa di Giulio."""
+    G = [("zio", "LO ZIO", ["SA TUTTO LUI", "PIÙ PARLA, PIÙ SBAGLIA", "MANI SEMPRE IN MOVIMENTO"], ["neutra", "fiera", "furiosa", "colpevole", "spaventata", "ride"], ["chevuoi", "racconta", "boh"]),
+         ("bimbo", "IL NIPOTE", ["FA LE DOMANDE SCOMODE", "SERIO QUANDO GLI ALTRI RIDONO", "UNA PAROLA E CROLLA TUTTO"], ["neutra", "sorpresa", "scettica", "ride", "triste", "complice"], ["indica", "boh", "esulta"]),
+         ("narratore", "IL CANTASTORIE", ["RACCONTA LA STORIA AL FUOCO", "SI VEDE ALL'INIZIO E ALLA FINE", "IN MEZZO RESTA SOLO LA VOCE"], ["neutra", "pensa", "complice", "fiera", "triste", "contenta"], ["racconta", "sussurra", "cielo"])]
+    L, R1 = 1216, 412; H = 44 + 3 * R1 + 336; I = foglio("TRE FACCE NUOVE", "*PROPOSTA*: DECIDE GIULIO SE ENTRANO NEL CAST", L, H); J = []; p = lambda c: c == "bimbo"
+    for c, _n, _r, F, A in G:
+        J += [("figura", 150, 388, dict(chi=c, giro=g, altezza=2.3, y=.98)) for g in (0, -40, 180)] + [("viso", 112, 112, dict(chi=c, faccia=f, altezza=.76 if p(c) else .86, y=1.50 if p(c) else 1.445)) for f in F]
+        J += [("figura", 232, 174, dict(chi=c, gesto=a, altezza=1.12 if p(c) else 1.24, y=.90 if p(c) else 1.20)) for a in A]
+    J.append(("fila", L - 32, 296, dict(gente=[dict(chi="narratore"), dict(chi="zio", gesto="chevuoi"), dict(chi="fiamma", gesto="fianchi"), dict(chi="nonna", gesto="conte"), dict(chi="bimbo", gesto="indica")], altezza=1.95, y=.93, passo=1.12)))
+    R = iter([F[0][..., :3] for F, _x in disegna([dict(file="cast", nome=a, w=w, h=h, tempi=[.35], opz=o) for a, w, h, o in J], processi=PROC)])
+    for k, (_c, n, righe, F, A) in enumerate(G):
+        y = 44 + k * R1
+        for i in range(3): posa(I, next(R), 16 + i * 154, y)
+        nota(I, n, 490, y + 2, 3, h=16)
+        for i, r in enumerate(righe): nota(I, r, 490, y + 28 + i * 17, h=10)
+        for i, f in enumerate(F): posa(I, next(R), 490 + i * 118, y + 88); nota(I, f.upper(), 490 + i * 118 + 56, y + 203, a="c", h=8)
+        for i in range(len(A)): posa(I, next(R), 490 + i * 236, y + 216)
+    posa(I, next(R), 16, H - 326); nota(I, "TUTTI INSIEME, ALLE ALTEZZE VERE", 16, H - 22, 2, h=10); salva(I, f"{OUT}/18_volti.png", 2)
+
+
 if __name__ == "__main__":
-    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno)
+    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno, pelle=pelle, pelle_colorata=pelle_colorata, pelli_prova=pelli_prova, luoghi=luoghi, costumi=costumi, volti=volti)
     for n in sys.argv[1:] or F: F[n](); print(n)

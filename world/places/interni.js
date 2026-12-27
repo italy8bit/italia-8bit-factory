@@ -422,6 +422,7 @@ export async function create(spec, { W, H }) {
 
   // CAMERA DEL NONNO CON L'ARMADIO DEI SACCHETTI (PROVA 27/12/2026, video "Il vecchio italiano"). Lo stato viene da
   // spec.armadio = [{apri: 0..1, cade: 0..1, trema: 0..1}] (uno per secondo, come spec.shots): ante, valanga, tremore.
+  const quando = (t) => spec.camFrames ? Math.round(t * 30) : Math.floor(t);
   let armadio = null;
   if (ROOM === 'armadio') {
     holes.left = [{ a0: -2.6, a1: -1.5, y0: 1.0, y1: 2.4 }];
@@ -464,7 +465,7 @@ export async function create(spec, { W, H }) {
     frame('z', Z0, -1.65, 1.45, 0.5, 0.6, 'mare'); plant(1.95, 0, -3.7, 1.5); clock('z', Z0, 1.75, 2.2); pendant(-1.5, -1.7, RH - 0.6, '#f4d8a0', 7);
     winFrame('x', -RW, -2.6, -1.5, 1.0, 2.4, { curtain: '#f4e0b0' });
     const em = (u) => u * u * (3 - 2 * u), lista = spec.armadio || [{ apri: 1, cade: 1 }];
-    armadio = (t, tau) => { const st = lista[Math.min(lista.length - 1, Math.max(0, Math.floor(t)))], tr = (st.trema || 0);
+    armadio = (t, tau) => { const st = lista[Math.min(lista.length - 1, Math.max(0, quando(t)))], tr = (st.trema || 0);
       mob.rotation.z = tr * 0.022 * Math.sin(2 * Math.PI * tau * 7); mob.position.y = tr * 0.012 * Math.abs(Math.sin(2 * Math.PI * tau * 7));
       const ap = em(Math.min(1, st.apri || 0)); for (const [g, s] of ante) g.rotation.y = s * 1.95 * ap + s * tr * 0.05 * (0.5 + 0.5 * Math.sin(2 * Math.PI * tau * 5 + s));
       for (const q of sacchi) { const u0 = Math.min(1, Math.max(0, ((st.cade || 0) - q.t0) / 0.5)), u = q.resta ? 0 : u0; q.g.visible = ap > 0.01;
@@ -503,7 +504,7 @@ export async function create(spec, { W, H }) {
     const gt = []; for (let i = 0; i < 14; i++) { const g = new THREE.Group(), q = { parent: g }; scene.add(g); const r = i < 1 ? 0.12 : i < 5 ? 0.29 : 0.5, a = i < 1 ? 1.6 : i < 5 ? i * 1.57 + 0.5 : i * 0.7 + 0.2;
       g.position.set(tx + r * Math.cos(a), ty, tz + r * Math.sin(a) * 0.98); g.rotation.y = i * 2.1;
       cyl(0.085, 0.06, 0.015, porc, 0, 0, 0, 14, q); cyl(0.05, 0.034, 0.075, porc, 0, 0.015, 0, 12, q); cyl(0.041, 0.041, 0.004, viva('#d8c8ac', 0.1), 0, 0.087, 0, 12, q); cyl(0.02, 0.02, 0.004, caffe, 0.005, 0.089, 0.004, 8, q); put(new THREE.TorusGeometry(0.022, 0.007, 5, 8), porc, 0.06, 0.055, 0, q); box(0.09, 0.006, 0.012, acc, 0.02, 0.016, 0.068, q); gt.push(g); }
-    const lt = spec.tazze || [3]; tazze = (t) => { const n = lt[Math.min(lt.length - 1, Math.max(0, Math.floor(t)))]; gt.forEach((g, i) => { g.visible = i < n; }); };
+    const lt = spec.tazze || [3]; tazze = (t) => { const n = lt[Math.min(lt.length - 1, Math.max(0, quando(t)))]; gt.forEach((g, i) => { g.visible = i < n; }); };
     // orologio, quadro, pianta, lampade
     clock('z', Z0, -1.65, 2.2); frame('x', RW, -1.6, 1.5, 0.7, 0.5, 'mare'); plant(-RW + 0.4, 0, -3.5, 1.6); plant(2.0, 0, -0.6, 1.2, '#d23424');
     winFrame('x', -RW, -2.9, -1.5, 0.9, 2.4, { curtain: '#fff0d4' });
@@ -519,8 +520,9 @@ export async function create(spec, { W, H }) {
 
   const shots = (spec.shots || [SHOT]).map(s => Object.assign({}, s));
   const T = (t) => ((t % P) + P) % P;
+  const CF = spec.camFrames;                                  // facoltativo: una camera per fotogramma (video animato)
   function update(t, tau) {
-    aim(camera, shots[Math.min(shots.length - 1, Math.max(0, Math.floor(t)))]);
+    aim(camera, CF ? CF[Math.min(CF.length - 1, Math.max(0, Math.round(t * 30)))] : shots[Math.min(shots.length - 1, Math.max(0, Math.floor(t)))]);
     const tt = T(tau);
     for (const f of anim) f(tt);
     if (armadio) armadio(t, tau);

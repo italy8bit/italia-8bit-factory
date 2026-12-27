@@ -1,0 +1,9 @@
+// Il mercato: bancarelle a righe, cassette di frutta, bilancia, gente che urla i prezzi (muta: la voce la mette il copione).
+import * as E from '/js/elementi/tutti.js';
+import { Modello, box, boxR } from '/js/forme.js';
+import { giorno } from './_base.js';
+export function luogo(p, o = {}) {
+  const s = p.metti(new Modello('selciato')); s.bordo = 0; s.p('strada', 'bianco', box(60, .02, 50), { y: -.02, z: -4, motivo: 'lastre', passo: .7, colore2: 'azzurro', alfa: 1, lucido: .15, scuro: true }); p.metti(E.bancarella({}), { x: 0, z: -.6 }); p.metti(E.bancarella({ colore: 'verde' }), { x: -3.4, z: -1.5, ry: .35 }); p.metti(E.bancarella({}), { x: 3.4, z: -1.6, ry: -.35 });
+  [['arance', -1.05, .55, 0], ['insalata', -.35, .62, 0], ['mele', 1.45, .5, -.2], ['pomodori', 1.45, .5, -.2, .2], ['limoni', -1.75, .35, .3]].forEach(([di, x, z, ry, y], i) => p.metti(E.cassetta({ di, seme: i + 2 }), { x, z, ry, y: y || 0 })); p.metti(E.burano({ colore: 'azzurro', infissi: 'bianco', seme: 6 }), { x: -4.6, z: -7.2, ry: .2 }); p.metti(E.casa({ muro: 'bianco', infissi: 'rosso', w: 5, piani: 3, seme: 8 }), { x: .2, z: -8.6 }); p.metti(E.casa({ muro: 'rosso', infissi: 'verde', w: 4.8, piani: 2, seme: 4 }), { x: 5.4, z: -7.4, ry: -.2 }); p.metti(E.campanile(), { x: -1.9, z: -14, s: 1.2 });
+  return { nome: 'mercato', segni: { banco: { x: 0, z: -1.15, gira: 0 }, cliente: { x: .05, z: .75, gira: 180 }, clienteS: { x: -.42, z: .95, gira: 60 }, clienteD: { x: .52, z: .95, gira: -60 }, banco2: { x: -3.3, z: -2.0, gira: 20 }, banco3: { x: 3.3, z: -2.1, gira: -20 }, centro: { x: 0, z: 1.6, gira: 0 }, lontano: { x: 4, z: 1.6, gira: -90 } }, prova: ['clienteS', 'clienteD'], limiti: { x: [-6, 6], y: [.12, 7], z: [-2.2, 14], mobili: [[-1.4, 1.4, -.95, -.1, 1.0]] }, luci: giorno({ centro: [0, .8, 0], ampiezza: 6 }), luce: 'mattina' };
+}

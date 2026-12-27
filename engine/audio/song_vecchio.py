@@ -203,5 +203,80 @@ def provino():
     return b
 
 
+# ---------------------------------------------------------------- musica del video, a parti
+PASSI = ["A1", "E2", "A1", "G#1", "A1", "C2", "D2", "D#2", "E2", "B1", "G#1", "E1"]
+RISPOSTE = [(1.5, "A4"), (1.75, "C5"), (2.5, "B4"), (3.5, "A4"), (5.5, "D5"), (5.75, "F5"), (6.5, "E5"), (7.5, "D5"),
+            (9.5, "G#4"), (9.75, "B4"), (10.5, "D5"), (10.75, "C5"), (11.0, "B4")]
+
+
+def _mano(b):
+    return lambda s, bt, g, p=0.0: S.add(b, s, max(0.0, bt * BEAT + _rng_t(bt * 3.1)), g, p)
+
+
+def _accordo(ac, dur):
+    return fisarmonica([S.note(x) for x in ac], dur)
+
+
+def agguato(A, b0, n, spia=True):
+    """Il tema approvato in punta di piedi, n battiti da b0."""
+    for i in range(n):
+        A(basso(S.note(PASSI[i % 12]), 0.40, i), b0 + i, 0.95, -0.1)
+        A(spazzola(i), b0 + i + 0.5, 0.16, 0.3)
+    for i, (bt, nt) in enumerate(RISPOSTE):
+        if bt < n:
+            A(mandolino(S.note(nt), 0.30, seme=i), b0 + bt, 0.5, 0.35)
+    if spia:
+        for bt, ac in ((3, ("A3", "C4", "E4")), (7, ("D4", "F4", "A4"))):
+            if bt < n:
+                A(_accordo(ac, 0.14), b0 + bt, 0.20, -0.35)
+                A(_accordo(ac, 0.14), b0 + bt + 0.5, 0.15, -0.35)
+
+
+def rifinisci(b, dur):
+    b = S.band_limit(b[:int(dur * SR)], 14000)
+    b = b / np.abs(b).max()
+    return np.tanh(1.5 * b) / np.tanh(1.5) * 0.7
+
+
+def parte1(dur=22.0):
+    """0-22 s: agguato, soggiorno, pausa comica, passo di paese, le ore al bar, crollo."""
+    b = np.zeros((int(dur * SR) + SR, 2))
+    A = _mano(b)
+    agguato(A, 0, 8, spia=False)                             # 0-4 cantiere
+    agguato(A, 8, 11)                                        # 4-9,5 soggiorno
+    for bt, nt in ((19, "E1"), (21, "E1"), (23, "E1")):      # 9,5-12 "il bagno in cortile": resta solo il contrabbasso
+        A(basso(S.note(nt), 0.42, int(bt)), bt, 0.95, -0.1)
+    A(mandolino(S.note("E5"), 0.3, seme=77), 23.5, 0.45, 0.35)
+    giro = [("D2", "A1", ("A3", "D4", "F4")), ("A1", "E2", ("A3", "C4", "E4")), ("E2", "B1", ("G#3", "D4", "E4")),
+            ("A1", "E2", ("A3", "C4", "E4")), ("D2", "A1", ("A3", "D4", "F4")), ("E2", None, ("G#3", "D4", "E4"))]
+    for m, (r1, r2, ac) in enumerate(giro):                  # 12-17,5 passo di paese
+        for j, r in enumerate((r1, r2)):
+            if r:
+                bt = 24 + 2 * m + j
+                A(basso(S.note(r), 0.42, 50 + bt), bt, 1.0, -0.1)
+                A(_accordo(ac, 0.13), bt + 0.5, 0.22, -0.35)
+                A(spazzola(80 + bt), bt + 0.5, 0.25, 0.3)
+    mel = [(24, .5, "D5"), (24.5, .5, "F5"), (25, .75, "A5"), (26, .5, "E5"), (26.5, .5, "C5"), (27, .75, "A4"),
+           (28.5, .25, "B4"), (28.75, .25, "C5"), (29, .5, "D5"), (29.5, .5, "B4"), (30, .5, "C5"), (30.5, .5, "E5"),
+           (31, .75, "A5"), (32, .5, "F5"), (32.5, .5, "E5"), (33, .5, "D5"), (33.5, .5, "C5"), (34, .75, "B4")]
+    for i, (bt, d, nt) in enumerate(mel):
+        A(mandolino(S.note(nt), d * BEAT, seme=200 + i), bt, 0.5, 0.35)
+    su = [("A3", "C4", "E4"), ("B3", "D4", "F4"), ("C4", "E4", "A4"), ("D4", "F4", "B4")]       # 17,5-19,5: le ore passano
+    for i, ac in enumerate(su):
+        bt = 35 + i
+        A(basso(S.note(("A1", "B1", "C2", "D2")[i]), 0.42, 300 + i), bt, 1.0, -0.1)
+        A(_accordo(ac, 0.2), bt, 0.30 + 0.04 * i, -0.35)
+        for q in range(4):
+            A(mandolino(S.note(ac[(q + i) % 3]) * 2, 0.12, seme=320 + 4 * i + q), bt + q / 4, 0.34, 0.35)
+    giu = [(39, 1.0, ("G#3", "D4", "E4"), "E2"), (40, 1.0, ("G3", "C4", "E4"), "C2"), (41, 1.0, ("F3", "A3", "D4"), "D2"),
+           (42, 1.0, ("E3", "A3", "C4"), "A1"), (43, 0.6, ("E3", "G#3", "B3"), "E1")]            # 19,5-22: si sgonfia
+    for i, (bt, d, ac, r) in enumerate(giu):
+        A(_accordo(ac, d * BEAT * 0.97), bt, 0.27 - 0.03 * i, -0.3)
+        A(basso(S.note(r), 0.45, 340 + i), bt, 0.95, -0.1)
+    A(mandolino(S.note("G#4"), 0.2, seme=401), 43.5, 0.4, 0.35)
+    A(mandolino(S.note("B4"), 0.2, seme=402), 43.75, 0.45, 0.35)
+    return rifinisci(stanza(b), dur)
+
+
 if __name__ == "__main__":
     print(S.write_wav("output/vecchio_italiano/_musica.wav", provino()))

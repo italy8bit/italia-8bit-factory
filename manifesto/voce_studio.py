@@ -3,7 +3,8 @@ per fare il film bastano i file gia' pronti (voci/<film>/*.wav e regie/<film>_vo
 
 Voce: VoxCPM2 (licenza Apache-2.0), una voce inventata con le parole, non la copia di una persona vera. Gira sul computer, gratis, circa 5 volte piu' lento del parlato.
 Ambiente a parte (non serve al motore): Python 3.12 con torch CPU, voxcpm, transformers, praat-parselmouth, librosa, soundfile, faster-whisper, torchaudio, onnxruntime. Pesi da Hugging Face, circa 6 GB, nella cartella VOCI_PESI:
-voxcpm2 = openbmb/VoxCPM2 | w2v2 = facebook/wav2vec2-base-960h | wespeaker = Wespeaker/wespeaker-voxceleb-resnet34-LM (il file .onnx) | whisper_small = Systran/faster-whisper-small
+voxcpm2 = openbmb/VoxCPM2 | w2v2 = facebook/wav2vec2-base-960h | wespeaker = Wespeaker/wespeaker-voxceleb-resnet34-LM (il file .onnx) | whisper_small = Systran/faster-whisper-small.en
+Italiano: "lingua": "it" nel copione. Per ascoltare le prove serve anche whisper_multi = Systran/faster-whisper-small. Per rimettere in piedi lo studio: bash manifesto/studio/installa.sh
 Chi parla: "attrice" nel copione e' la voce di tutti; se un personaggio ha la sua, sta in "voci": {"nonna": {"campione": "nonna.wav"}}.
 
   python voce_studio.py registra <film> [--prove 3] [--battute 01,04]    registra: ogni battuta ha la sua nota di regia (regie/<film>_copione.json)
@@ -14,7 +15,11 @@ import sys, os, json, subprocess, tempfile, warnings
 import numpy as np, soundfile as sf
 warnings.filterwarnings("ignore")
 QUI = os.path.dirname(os.path.abspath(__file__)); PESI = os.environ.get("VOCI_PESI", "/home/user/voci/modelli"); PROVE = os.environ.get("VOCI_PROVE", "/home/user/voci/prove"); SR = 48000
-apri = lambda n, c: json.load(open(os.path.join(QUI, "regie", f"{n}_{c}.json"), encoding="utf8"))
+def apri(n, c):
+    """Nel copione *parola* vuol dire "scritta in Sun": la voce non deve saperlo."""
+    C = json.load(open(os.path.join(QUI, "regie", f"{n}_{c}.json"), encoding="utf8"))
+    for b in C.get("battute", []) if c == "copione" else []: b["testo_segnato"] = b["testo"]; b["testo"] = b["testo"].replace("*", "")
+    return C
 campione = lambda C, b: os.path.join(QUI, "voci", (C.get("voci", {}).get(b.get("chi")) or C["attrice"])["campione"])
 
 
@@ -32,11 +37,11 @@ def registra(film, prove=3, solo=None):
 def giudica(film, solo=None):
     """Una riga per prova. inton = quanto si muove la voce (semitoni; un lettore piatto sta sotto 3), escur = dalla nota piu' bassa alla piu' alta, stessa = somiglianza con la voce campione: due persone diverse stanno sotto .2, la stessa sopra .35 (meno quando sussurra, urla o dice una parola sola). chiaro = quanto si sente proprio il testo del copione, da 0 a 100: le parole sole sono le piu' traditrici (un "Peach?" poco chiaro diventa una parolaccia)."""
     import glob, torch, librosa, parselmouth, onnxruntime; from faster_whisper import WhisperModel; from faster_whisper.tokenizer import Tokenizer; from torchaudio.compliance.kaldi import fbank
-    C = apri(film, "copione"); W = WhisperModel(PESI + "/whisper_small", device="cpu", compute_type="int8", cpu_threads=4); X = onnxruntime.InferenceSession(PESI + "/wespeaker/voxceleb_resnet34_LM.onnx", providers=["CPUExecutionProvider"]); rif = {}
+    C = apri(film, "copione"); LI = C.get("lingua", "en"); W = WhisperModel(PESI + ("/whisper_small" if LI == "en" else "/whisper_multi"), device="cpu", compute_type="int8", cpu_threads=4); X = onnxruntime.InferenceSession(PESI + "/wespeaker/voxceleb_resnet34_LM.onnx", providers=["CPUExecutionProvider"]); rif = {}
     def chi(p):
         y = librosa.effects.trim(librosa.load(p, sr=16000)[0], top_db=35)[0]; y = np.tile(y, int(np.ceil(32000 / len(y)))) if len(y) < 32000 else y
         s = fbank(torch.tensor(y * 32768)[None], num_mel_bins=80, dither=0., sample_frequency=16000, window_type="hamming").numpy(); e = X.run(None, {X.get_inputs()[0].name: (s - s.mean(0))[None].astype(np.float32)})[0][0]; return e / np.linalg.norm(e)
-    tk = Tokenizer(W.hf_tokenizer, True, task="transcribe", language="en")
+    tk = Tokenizer(W.hf_tokenizer, True, task="transcribe", language=LI)
 
     def chiaro(y, testo):
         """Non "che cosa trascrivi" ma "quanto ci credi" a quelle parole."""
@@ -44,9 +49,15 @@ def giudica(film, solo=None):
     for b in C["battute"]:
         if solo and b["n"] not in solo: continue
         q = campione(C, b); rif.setdefault(q, None); rif[q] = chi(q) if rif[q] is None else rif[q]; print(f"{b['n']}  {b['testo']}   ({b['regia']})")
-        for p in sorted(set(glob.glob(os.path.join(PROVE, film, b["n"] + "_*.wav")) + [os.path.join(PROVE, b["prova"] + ".wav")] * ("prova" in b))):
-            y, sr = librosa.load(p, sr=24000); f = parselmouth.Sound(y.astype(np.float64), sr).to_pitch_ac(time_step=.01, pitch_floor=110, pitch_ceiling=600, voicing_threshold=.5).selected_array["frequency"]; f = f[f > 0] if (f > 0).sum() > 8 else np.ones(9); st = 12 * np.log2(f / np.median(f)); st = st[np.abs(st) < 16]
-            z = librosa.load(p, sr=16000)[0]; t = " ".join(x.text.strip() for x in W.transcribe(z, language="en", beam_size=5, condition_on_previous_text=False)[0]); print("  %-22s %5.2f s  altezza %3.0f  inton %4.1f  escur %4.1f  stessa %.2f  chiaro %3.0f  | %s" % (os.path.relpath(p, PROVE)[:-4], len(y) / sr, np.median(f), st.std(), np.percentile(st, 97) - np.percentile(st, 3), chi(p) @ rif[q], chiaro(z, b["testo"]), t), flush=True)
+        for p in sorted(set(glob.glob(os.path.join(PROVE, film, b["n"] + "_*.wav")) + ([os.path.join(PROVE, b["prova"] + ".wav")] if "prova" in b else []))):
+            y, sr = librosa.load(p, sr=24000); f = altezza(y, sr); f = f[f > 0] if (f > 0).sum() > 8 else np.ones(9); st = 12 * np.log2(f / np.median(f)); st = st[np.abs(st) < 16]
+            z = librosa.load(p, sr=16000)[0]; t = " ".join(x.text.strip() for x in W.transcribe(z, language=LI, beam_size=5, condition_on_previous_text=False)[0]); print("  %-22s %5.2f s  altezza %3.0f  inton %4.1f  escur %4.1f  stessa %.2f  chiaro %3.0f  | %s" % (os.path.relpath(p, PROVE)[:-4], len(y) / sr, np.median(f), st.std(), np.percentile(st, 97) - np.percentile(st, 3), chi(p) @ rif[q], chiaro(z, b["testo"]), t), flush=True)
+
+
+def altezza(y, sr):
+    """La nota della voce ogni 10 ms. Due giri: il primo capisce se parla un uomo, una donna o un bambino, il secondo cerca solo li' attorno."""
+    import parselmouth; g = lambda a, b: parselmouth.Sound(y.astype(np.float64), sr).to_pitch_ac(time_step=.01, pitch_floor=a, pitch_ceiling=b, voicing_threshold=.5).selected_array["frequency"]
+    f = g(60, 700); f = f[f > 0]; m = np.median(f) if len(f) > 8 else 200.; return g(max(55., m * .45), min(800., m * 2.6))
 
 
 def livello(y, passo=.01):
@@ -83,9 +94,10 @@ def tempo(y, k, st=0):
         sf.write(d + "/a.wav", y, SR, subtype="FLOAT"); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", d + "/a.wav", "-af", f"rubberband=tempo={k}:pitch={2 ** (st / 12)}:formant=preserved:pitchq=quality:transients=smooth:window=short", "-c:a", "pcm_f32le", d + "/b.wav"], check=True); return sf.read(d + "/b.wav")[0]
 
 
-SUONI = {"ciao": "chow", "okay": "okay", "nonna": "nonna"}; pul = lambda w: "".join(c for c in w.lower() if c.isalpha() or c == "'")
+SUONI = {"ciao": "chow", "okay": "okay", "nonna": "nonna", "bc": "beesee"}; pul = lambda w: "".join(c for c in w.lower() if c.isalpha() or c == "'")
 
 
+ACCENTI = str.maketrans("àèéìòóù", "aeeioou")
 def parole(y, testo, m=[None]):
     """Allineamento forzato: si sa gia' che cosa dice, si cerca quando dice ogni lettera (wav2vec2 + Viterbi, passo di 20 ms). Torna [[parola, da, a]] e [(lettera, secondo)]."""
     import torch, librosa; from transformers import Wav2Vec2ForCTC
@@ -93,7 +105,7 @@ def parole(y, testo, m=[None]):
     voc = json.load(open(PESI + "/w2v2/vocab.json")); x = librosa.resample(y.astype(np.float32), orig_sr=SR, target_sr=16000); x = (x - x.mean()) / (x.std() + 1e-7)
     with torch.no_grad(): L = torch.log_softmax(m[0](torch.tensor(x)[None]).logits[0], -1).numpy()
     P = testo.split(); lett = []
-    for k, p in enumerate(P): lett += [(voc[c], k, c) for c in SUONI.get(pul(p), pul(p)).upper() if c in voc] + ([(voc["|"], -1, "|")] if k < len(P) - 1 else [])
+    for k, p in enumerate(P): lett += [(voc[c], k, c) for c in SUONI.get(pul(p), pul(p)).translate(ACCENTI).upper() if c in voc] + ([(voc["|"], -1, "|")] if k < len(P) - 1 else [])
     z = [0] + [v for q in lett for v in (q[0], 0)]; n, N = len(L), len(z); D = np.full((n, N), -1e9); B = np.zeros((n, N), int); D[0, 0], D[0, 1] = L[0, 0], L[0, z[1]]
     for i in range(1, n):
         for j in range(N):
@@ -156,7 +168,7 @@ def prepara(film):
         for i in range(nf):
             t = i / FPS - b["da"]
             if 0 <= t < T: q = lambda v: float(np.interp(t * 100 - .5, np.arange(len(v)), v)); m["a"][i], m["l"][i], m["e"][i] = max(m["a"][i], q(a)), q(l), max(m["e"][i], q(e))
-        B[b["n"]] = dict(da=round(b["da"], 3), a=round(b["da"] + T - .06, 3), chi=chi, testo=b["testo"], parole=[dict(p=p, da=round(b["da"] + x, 3), a=round(b["da"] + z, 3)) for p, (_w, x, z) in zip(P, w)], scritta=b.get("scritta")); print(b["n"], "pausa %4.2f  %5.2f -> %5.2f (%.2f)  %.1f " % (pausa, b["da"] + w[0][1], prima, w[-1][2] - w[0][1], sicuro), " ".join("%s@%.2f" % (p["p"], p["da"]) for p in B[b["n"]]["parole"]), flush=True)
+        B[b["n"]] = dict(da=round(b["da"], 3), a=round(b["da"] + T - .06, 3), chi=chi, testo=b["testo"], testo_segnato=b["testo_segnato"], parole=[dict(p=p, da=round(b["da"] + x, 3), a=round(b["da"] + z, 3)) for p, (_w, x, z) in zip(P, w)], scritta=b.get("scritta")); print(b["n"], "pausa %4.2f  %5.2f -> %5.2f (%.2f)  %.1f " % (pausa, b["da"] + w[0][1], prima, w[-1][2] - w[0][1], sicuro), " ".join("%s@%.2f" % (p["p"], p["da"]) for p in B[b["n"]]["parole"]), flush=True)
     out = dict(fps=FPS, battute=B, bocca={c: {k: [int(round(100 * x)) for x in v] for k, v in m.items()} for c, m in M.items()}); json.dump(out, open(os.path.join(QUI, "regie", film + "_voce.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 
 

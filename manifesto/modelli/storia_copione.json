@@ -1,0 +1,132 @@
+{
+ "_nota": "Traccia da completare: qui ci sono solo le battute chiave. Per 30 s servono 55-65 parole (guida: GUIDA.md, nomi: NOMI.md).",
+ "film": "NOME",
+ "titolo": "...",
+ "stato": "PROVA",
+ "lingua": "en",
+ "durata": 30,
+ "loop": true,
+ "testi": "manifesto",
+ "idea": "una frase",
+ "fatto": "VERO: ... (fonte). INVENTATO: ...",
+ "attrice": {
+  "campione": "narratore.wav"
+ },
+ "voci": {
+  "cesare": {
+   "campione": "proposte/zio_6.wav"
+  }
+ },
+ "scene": [
+  {
+   "titolo": "Il momento peggiore",
+   "da": 0,
+   "a": 7,
+   "luogo": "senato",
+   "luce": "raggio",
+   "cartello": [
+    "*ROME*",
+    "44 B.C."
+   ],
+   "chi": {
+    "cesare": {
+     "attore": "cesare",
+     "dove": "centro"
+    }
+   }
+  },
+  {
+   "titolo": "Come ci siamo arrivati",
+   "da": 7,
+   "a": 18,
+   "luogo": "foro",
+   "luce": "mattina",
+   "aperto": true,
+   "chi": {
+    "cesare": {
+     "attore": "cesare",
+     "dove": "centro"
+    },
+    "soldato": {
+     "attore": "romano",
+     "vestito": "centurione",
+     "dove": "statua"
+    }
+   }
+  },
+  {
+   "titolo": "Il fatto che sorprende",
+   "da": 18,
+   "a": 30,
+   "luogo": "senato",
+   "luce": "congiura",
+   "chi": {
+    "cesare": {
+     "attore": "cesare",
+     "dove": "centro",
+     "guarda": "noi"
+    }
+   }
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "narratore",
+   "testo": "In one minute, this man will be a *legend.*",
+   "regia": "low, suspense, close",
+   "dopo": 0.4
+  },
+  {
+   "n": "02",
+   "chi": "narratore",
+   "testo": "He has no *idea.*",
+   "regia": "dry, whispering",
+   "dopo": 0.5
+  },
+  {
+   "n": "03",
+   "chi": "narratore",
+   "testo": "A month ago, he was a *god.*",
+   "regia": "grand, warm, epic",
+   "dopo": 0.6
+  },
+  {
+   "n": "04",
+   "chi": "cesare",
+   "testo": "Nobody would *dare.*",
+   "regia": "proud, slow, smiling",
+   "dopo": 0.6,
+   "faccia": "fiera",
+   "gesto": "conte"
+  },
+  {
+   "n": "05",
+   "chi": "narratore",
+   "testo": "Sixty men *dared.*",
+   "regia": "quiet, cold, every word heavy",
+   "dopo": 0.7,
+   "forte": true
+  }
+ ],
+ "suono": {
+  "tono": "D",
+  "tema": "roma",
+  "musica": [
+   {
+    "umore": "tensione",
+    "da": 0,
+    "a": 7
+   },
+   {
+    "umore": "roma",
+    "da": 7,
+    "a": 18
+   },
+   {
+    "umore": "tragico",
+    "da": 18
+   }
+  ]
+ }
+}

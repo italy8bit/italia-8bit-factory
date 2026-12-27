@@ -54,12 +54,14 @@ def dietro(nuovo, prima, m, depth, z, marg=0.12):
     return nuovo
 
 
-def npc(fr, nome, p, cam, depth, vista="davanti", talk=0, lid=0.0, scala=1.0):
+def npc(fr, nome, p, cam, depth, vista="davanti", talk=0, lid=0.0, scala=1.0, hover=0.0):
     sx, sy, pxm = proietta(cam, p)
     F = NB.Fig(W, H)
     F.rgb[:] = fr
-    N.draw(F, nome, int(round(sx)), int(round(sy)), NPC_M * pxm * scala, vista, lid, talk, 0)
+    N.draw(F, nome, int(round(sx)), int(round(sy)), NPC_M * pxm * scala, vista, lid, talk, hover)
     m = np.any(F.rgb != fr, axis=-1)
+    if depth is None:                                       # niente davanti al personaggio in questa inquadratura
+        return F.rgb.copy()
     return dietro(F.rgb.copy(), fr, m, depth, zcam(cam, (p[0], p[1] + 0.8, p[2])))
 
 

@@ -1,6 +1,6 @@
 # MANIFESTO (motore grafico a parte)
 
-Stato: **versione 0.3, in lavorazione** (Giulio, 27/12/2026). I video fatti finora sono test: non si pubblicano. Foglio da guardare: `png/00_manifesto.png`.
+Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video fatti finora sono test: non si pubblicano. Foglio da guardare: `png/00_manifesto.png`.
 
 > "Ok salva motore grafico e palette attuale con un nome. Non va a modificare nulla di quello che abbiamo bibbiato fino ad
 > oggi. Diventa un altro motore grafico, da usare in futuro e su cui voglio continuare a portare modifiche in futuro fino a
@@ -18,7 +18,7 @@ Stato: **versione 0.3, in lavorazione** (Giulio, 27/12/2026). I video fatti fino
 | **0.1** | 26/12/2026 | Il nome Manifesto. Motore veloce, tavolozza "manifesto", libreria, persone con le mani, font, 8 luci, 8 movimenti di camera, 2 filmati |
 | **0.2** | 27/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Disegno e colori della 0.1 non sono cambiati |
 | **0.3** | 27/12/2026 | Il giorno (mattina, mezzogiorno, pomeriggio), la spiaggia e i suoi gesti, la voce della Nonna, il provino delle voci, le schede di regia larghe, la prova animata leggera (`--prova`), un attrezzo per guardare i film (`guarda.py`). Film "The Two-Hour Rule", 60 s, chiuso come test. Il disegno e i colori della 0.2 non sono cambiati |
-| in corso | dal 27/12/2026 | Le basi per i video cinematografici: personaggi fissi, inquadrature pronte, costumi e luoghi, voci, musiche, controlli e guida |
+| **0.4** | 27/12/2026 | Le basi per i video cinematografici: personaggi fissi, inquadrature pronte, 17 volti, 31 costumi, 25 luoghi, voci nuove, 22 musiche, effetti, pelle a colori, controlli, `GUIDA.md` e `NOMI.md`. Volti, costumi, luoghi, musiche e voci (narratore, zio, bimbo) salvati da Giulio il 27/12. Pelle mediterranea per i film nuovi. Sketch "The Bill of Rome", approvato come test |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).
@@ -31,7 +31,7 @@ Stato: **versione 0.3, in lavorazione** (Giulio, 27/12/2026). I video fatti fino
 1. Un video vero, con voce e sottotitoli: fatto con "The Italian Goodbye", approvato il 27/12.
 2. Il giorno: fatto, foglio `png/14_giorno.png` e video "The Two-Hour Rule" approvati il 27/12.
 3. Alex: qui non c'è. Se deve entrare, va deciso come (il suo disegno approvato non si tocca).
-4. Il formato orizzontale: mai provato.
+4. Il formato orizzontale: mai provato in un video (le inquadrature col nome sono già scritte anche per il 16:9).
 5. Una prova su un telefono vero: i puntini pesano (circa 65 MB per 30 secondi) e i social ricomprimono.
 
 ## Cosa ha detto Giulio
@@ -47,8 +47,13 @@ Stato: **versione 0.3, in lavorazione** (Giulio, 27/12/2026). I video fatti fino
 - 27/12: "Sì, prepara il copione del video di 60 secondi di giorno". Letto il copione di "The Two-Hour Rule": "Va bene così, prepara
   il foglio del giorno e registra le voci". Visto il foglio: "Il foglio del giorno va bene, mandami le voci". Sentite le voci:
   "Tieni la Nonna roca e prepara le schede di regia". Viste le schede: "Sì, tieni Carla e il cielo, passa alla prova animata".
+- 27/12, sulla direzione: "Idea è di creare video cinematografici come nei test realizzati. Video storici, narrazione, schetch comici, il
+  dialogo, le voci e le inquadrature ne faranno da protagonisti." Alex: "lo guardiamo assieme, quindi hold".
+- 27/12, sulla pelle: "bianco forse troppo piatto"; e "le modifiche attuali non vanno retroattivate sugli esperimenti già terminati".
 - 27/12, vista la prova animata: "Tutto perfetto. Ti ricordo che siamo solo in fase di test. Attualmente non pubblichiamo alcun video con lo
   stile manifesto".
+
+- 27/12, sulla pelle, visto il confronto: "Confermo mediterranea". Sullo sketch: "Sketch the bill of Rome PERFETTO". "Unisci tutto nel main come manifesto 0.4".
 
 ## Colori: tavolozza "manifesto"
 | Dove | Nome | Colore |
@@ -91,7 +96,7 @@ con il percorso della camera, e le righe di descrizione. Si approva la scheda, p
   gesto con il gesto scritto sotto e le camere numerate nella piantina. In più c'è il foglio `_0`: tutto il film in un colpo
   d'occhio, con la striscia di luce, voci e musica. Le idee che aspettano l'ok stanno nella riga `"proposta"`.
 
-**Per fare un video nuovo**
+**Per fare un video nuovo coi pezzi pronti: `GUIDA.md`** (un solo file da scrivere, i nomi in `NOMI.md`, tre modelli in `modelli/`). La strada lunga, per scene speciali:
 1. Idea e script come sempre, con l'ok di Giulio.
 2. `regie/<film>_copione.json` le battute con la loro nota di regia, poi le voci e il **provino** (`python3 -m manifesto.provino <film>`): tutto il film con la
    voce al suo posto, i sottotitoli e un quadro fermo per battuta, senza musica. Giulio ascolta e approva.
@@ -115,6 +120,10 @@ come il marmo. **Valgono solo qui**: gli abitanti della V3 restano senza braccia
 **Chi parla** (`js/elementi/recita.js`): `E.attrice()` è la protagonista del film di prova, `E.recita(persona)` dà a chiunque
 bocca vera (labbra, denti, lingua), sopracciglia e sguardo. 16 gesti in più da attrice (confida, orologio, scandalo, racconta,
 indica dietro, esaspera, sollievo...). La bocca segue la voce: aperta col volume, chiusa su M, B e P, tonda su O e U.
+
+**Pelle**: per i film nuovi quella **mediterranea** (Giulio, 27/12: "Confermo mediterranea", dopo il confronto con gialla, arancione e azzurra, foglio `png/21_pelli_prova.png`). Le altre: bianca (com'era), chiara, scura; fogli `png/19_pelle_colorata.png` e `png/20_tutti_a_colori.png`. Si accende con
+`"pelle": 1|2|3` nella scena (tutti) o `"opzioni": {"carnagione": 1|2|3}` nella persona. Chi non la chiede resta bianco: i film finiti non cambiano di un pixel.
+Statue, capelli bianchi e toghe restano bianchi. Con la scura le labbra rosse si perdono: più luce, labbra più chiare.
 
 ## Voce e sottotitoli
 - **La voce si recita, non si legge.** In `regie/<film>_copione.json` ogni battuta ha la sua nota di regia ("sussurra un segreto",
@@ -149,6 +158,8 @@ python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bo
 - **Musica sotto la voce**: ogni film ha la sua partitura in `regie/<film>_musica.py`, con gli strumenti comuni in `suono.py`. Mentre si
   parla la musica sta circa 17 dB sotto la voce e gli effetti ancora più sotto; i silenzi voluti restano silenzi veri.
 
+- **Suono senza scrivere codice**: la chiave `"suono"` della regia (`partitura.py`) mette umori (`umori.py`), colpi, effetti e ambienti (`effetti.py`) e fa il mixaggio.
+
 ## Filmati di prova
 | Film | Durata | Cosa prova |
 |---|---|---|
@@ -156,13 +167,14 @@ python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bo
 | `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera (i "tagli" segnati dal QA sono movimenti molto veloci, non stacchi) |
 | `italian_goodbye` | 30 s, loop, in inglese | Voce che recita, labiale, sottotitoli, 6 scene in tre atti. L'azzurro è "casa sua", la via d'uscita |
 | `two_hours` | 60 s, loop, in inglese | "The Two-Hour Rule", di giorno, in spiaggia. Copione, giorno, voci, regia (`png/regia_two_hours_0..4.png`) e prova animata approvati il 27/12. Chiuso come test: niente render completo, non si pubblica |
+| `bill_of_rome` | 30 s, loop, in inglese | Lo sketch fatto solo coi pezzi pronti: storia, narrazione e battuta. Pelle mediterranea. Prova animata approvata il 27/12 ("PERFETTO"): niente render completo, non si pubblica |
 | `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.
 
 ## Fogli (`png/`)
 00 la carta d'identità, 06 oggetti, 07 strada e natura, 08 case e monumenti, 09 persone, 10 mani e gesti, 11 font, 12 luci,
-13 prova dei colori (prima e dopo), 14 il giorno, `regia_*` le schede di regia. 01-05, i fogli del 25/12, sono in `prima_versione/png/`.
+13 prova dei colori (prima e dopo), 14 il giorno, 15 le ombre sul viso, 16 luoghi, 17 costumi, 18 volti nuovi, 19-20 pelle a colori, `regia_*` le schede di regia. 01-05, i fogli del 25/12, sono in `prima_versione/png/`.
 
 ## File e comandi
 - `js/disegno.js` disegna; `js/palco.js` scena, camera, curve di movimento; `js/elementi/` la libreria; `scene/` le scene;
@@ -182,6 +194,9 @@ python3 -m manifesto.film piazza --scene 3    # una scena sola
 python3 -m manifesto.schede piazza            # schede di regia
 python3 -m manifesto.provino two_hours        # provino delle voci: si ascolta prima di dirigere
 python3 -m manifesto.fogli luci               # un foglio (identita oggetti strada case persone gesti font luci colori giorno)
+python3 -m manifesto.regista <film> --rifai  # dal copione al primo montaggio (cancella i ritocchi a mano)
+python3 -m manifesto.verifica <film> --video  # tutti i controlli: regia, scritte, visi, video, suono
+python3 -m manifesto.nomi                     # aggiorna NOMI.md
 python3 -m manifesto.controllo                # cosa è cambiato rispetto alla versione salvata
 python3 -m engine.qa manifesto/clip/piazza.mp4
 ```
