@@ -8,42 +8,10 @@ import numpy as np
 from manifesto import suono as S
 SR, B, T3 = S.SR, S.BATT, S.BATT / 3
 QUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-hz = S.hz
+from manifesto.suono import hz, pizz, fisa, ottoni, orchestra, tictac, plop, schiocco, scatto, grilli, frena, dentro as _dentro, rms
 
 
 # ------------------------------------------------------------------ strumenti di questo film
-def pizz(n, d=.5, g=1.): return S.corda(hz(n), d, .72, .19, 2.6) * g
-
-
-def fisa(note, d, forte=1.):
-    """Organetto: ance un po' scordate tra loro, attacco morbido, mantice che respira."""
-    t = S.tempo(d); y = np.zeros(len(t))
-    for j, n in enumerate(note):
-        for det, a in ((.9955, .8), (1., 1.), (1.0052, .8)): f = hz(n) * det; y += a * sum(np.sin(2 * np.pi * f * k * t + j * 1.7 + k) * c for k, c in ((1, 1), (2, .62), (3, .5), (4, .28), (5, .2), (6, .12), (8, .06)) if f * k < 9000)
-    return y / (len(note) * 3.4) * S.busta(len(t), .012, min(.06, d * .4)) * (1 + .06 * np.sin(2 * np.pi * 5.6 * t)) * forte
-
-
-def ottoni(note, d, forte=1.):
-    """Ottoni di cartone: si aprono in un attimo e poi calano."""
-    t = S.tempo(d); y = np.zeros(len(t))
-    for j, n in enumerate(note):
-        f = hz(n)
-        for k in range(1, 15):
-            if f * k < 10000: y += np.sin(2 * np.pi * f * k * t * (1 + .0012 * (j % 3 - 1)) + j) / k * np.clip((t * 26 - k * .09) * 1.1, 0, 1) * np.exp(-t * (.8 + .28 * k))
-    return np.tanh(y / len(note) * 1.5) * S.busta(len(t), .006, .09) * forte
-
-
-def orchestra(d=1.1):
-    """Il colpo d'orchestra delle telenovele: accordo diminuito su cinque ottave, timpano e piatto."""
-    y = ottoni("F#2 C3 F#3 A3 C4 D#4 F#4 A4 C5 D#5".split(), d, 1.2); t = S.tempo(d); y += .8 * np.sin(2 * np.pi * np.cumsum(66 + 34 * np.exp(-t * 20)) / SR) * np.exp(-t * 4.2); return (y + S.filtra(S.rumore(d, 31), 2500, 11000, 1) * np.exp(-t * 7) * .3) * S.busta(len(t), .002, .2)
-
-
-def tictac(alto=True): t = S.tempo(.09); f = 2100 if alto else 1500; return (np.sin(2 * np.pi * f * t) * np.exp(-t * 95) + .6 * np.sin(2 * np.pi * f * 1.52 * t) * np.exp(-t * 130) + S.filtra(S.rumore(.09, 7), 2500, 9000, 2) * np.exp(-t * 320) * .7) * S.busta(len(t), .0006, .02)
-def plop(n): t = S.tempo(.16); f = hz(n) * (.62 + .38 * np.clip(t / .035, 0, 1) ** .6); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 26) * S.busta(len(t), .003, .03)
-def schiocco(seme=0): t = S.tempo(.12); return (S.filtra(S.rumore(.12, 60 + seme), 1400, 3600, 2) * np.exp(-t * 70) * 1.5 + np.sin(2 * np.pi * 1750 * t) * np.exp(-t * 90) * .35) * S.busta(len(t), .0008, .02)
-def scatto(seme=0): t = S.tempo(.05); return (S.filtra(S.rumore(.05, 80 + seme), 1800, 9000, 2) * np.exp(-t * 260) + np.sin(2 * np.pi * 900 * t) * np.exp(-t * 170) * .5) * S.busta(len(t), .0004, .01)
-
-
 def sbatte(d=.9, forte=1.):
     """Porta di legno che sbatte: aria, colpo, legno che risuona, serratura."""
     t = S.tempo(d); y = np.tanh(1.7 * np.sin(2 * np.pi * np.cumsum(52 + 75 * np.exp(-t * 32)) / SR) * np.exp(-t * 11)); y += S.filtra(S.rumore(d, 11), 90, 1500, 1) * np.exp(-t * 34) * 1.5
@@ -60,25 +28,9 @@ def mazzo_chiavi(d=.6, colpi=9, seme=0, cade=False):
     return y * .45
 
 
-def grilli(d, seme=0):
-    """Notte d'estate: due grilli che si rispondono."""
-    r = np.random.default_rng(700 + seme); y = np.zeros((int(d * SR), 2))
-    for f, giro, sf, pan in ((4350, .5, .06, .25), (4790, .75, .31, .8)):
-        a = sf
-        while a < d - .15:
-            for k in range(3): t = S.tempo(.028); x = np.sin(2 * np.pi * f * t) * np.sin(np.pi * t / .028) ** 1.5; i = int((a + k * .043) * SR); y[i:i + len(x), 0] += x * (1 - pan); y[i:i + len(x), 1] += x * pan
-            a += giro + r.uniform(-.012, .012)
-    return y
-
-
 def voce_ospite(nome, da=0., a=None):
     """Un "Ciao!" di chi sta attorno (voci inventate, manifesto/voci/ospiti)."""
     y = S.leggi(os.path.join(QUI, "voci", "ospiti", nome + ".wav"))[int(da * SR):None if a is None else int(a * SR)].copy(); k = int(.03 * SR); y[-k:] *= np.linspace(1, 0, k); return y
-
-
-def frena(x, t0, d=.4):
-    """Il disco che si inceppa: dal secondo t0 il nastro rallenta fino a fermarsi, il suono scivola giu'."""
-    n = len(x); y = x.copy(); i0, k = int(t0 * SR), int(d * SR); u = np.arange(k) / k; pos = i0 + k * (u - u * u / 2) / 1.; j = pos.astype(int); q = (pos - j)[:, None]; y[i0:i0 + k] = (x[j] * (1 - q) + x[j + 1] * q) * (1 - u[:, None] ** 3); return y
 
 
 # ------------------------------------------------------------------ partitura
@@ -148,14 +100,6 @@ def piste(f):
     return dict(festa=festa, bfesta=bfesta, piz=piz, pad=pad, hit=hit, bat=bat, amb=amb, fx=fx)
 
 
-def _dentro(D, tratti, sale=.01, scende=.01):
-    """1 dentro i tratti [(da, a)], 0 fuori, con salita e discesa in secondi."""
-    t = np.arange(int(round(D * SR))) / SR; o = np.zeros(len(t))
-    for a, b in tratti:
-        for g in (-D, 0, D): o = np.maximum(o, np.clip(np.minimum((t + g - a + sale) / sale, (b + scende - t - g) / scende), 0, 1))
-    return o
-
-
 # ------------------------------------------------------------------ voce
 #        stanza  eco    lontano  pan   guadagno  vicino al microfono: come suona ogni battuta
 PRESA = {"01": (.16, 0, 0, 0, 0), "02": (0, 0, 0, 0, 1.0, 1), "03": (.03, 0, 0, 0, .5), "04": (.20, 0, 0, 0, 0), "05": (.20, 0, 0, 0, 0), "06": (.10, 0, 0, 0, 0), "07": (0, 0, 0, 0, 1.5, 1), "08": (.20, 0, 0, 0, 0), "10": (.08, 0, 0, .06, 0),
@@ -175,11 +119,6 @@ def ospiti(D):
 
 
 # ------------------------------------------------------------------ banco
-def rms(x, dove=None):
-    """Volume in dB di quello che si sente, solo dove serve."""
-    y = S.filtra(x, 180, 9000, 1); y = y if dove is None else y[dove]; return 10 * np.log10((y ** 2).mean() * 2 + 1e-12)
-
-
 def banco(f):
     """Le piste gia' pesate: voce, musica, effetti. Musica 9 dB sotto la voce (17 quando si parla), effetti sotto la musica."""
     D = f["durata"]; p = piste(f); asc, stz, tratti = recitata(f); parla = _dentro(D, tratti, .09, .22); a = _dentro(D, tratti, .001, .001) > .5

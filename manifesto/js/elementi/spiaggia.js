@@ -76,5 +76,7 @@ export function facciaMare(o = {}) {
 }
 /** Torcia da campeggio: tenuta nel pugno fa luce verso l'alto (la luce vera la mette la scena). */
 export function torcia(o = {}) { const m = new Modello('torcia'); m.p('corpo', o.colore || 'rosso', unisci([cil(.026, .026, .17, 16).translate(0, -.06, 0), cil(.026, .044, .05, 18).translate(0, .11, 0)])).p('vetro', 'bianco', cil(.038, .038, .012, 18), { y: .157, luce: 1, alfa: 1, ombra: false }); return m; }
-/** Il riflesso bianco sugli occhiali, da attaccare davanti alle lenti di chi li porta (solo la forma). */
-export const lenti = () => unisci([-1, 1].map(s => cil(.041, .041, .006, 22).rotateX(Math.PI / 2).translate(s * .064, 0, 0)));
+/** Una guancia piena, da attaccare al viso di chi mastica (solo la forma). */
+export const guancia = () => ell(.058, .054, .050, 22);
+/** Il riflesso bianco sugli occhiali, da attaccare davanti alle lenti di chi li porta (solo la forma). q.v 0..1 = quanta lente e' coperta: la luce sale dal basso, un po' in diagonale. */
+export const lenti = (q = {}) => { const r = .041, a = -.42, c = Math.cos(a), s = Math.sin(a), k = Math.max(.02, q.v ?? 1); return unisci([-1, 1].map(l => telo((u, v) => { const y = r * (2 * k * v - 1), x = (u * 2 - 1) * Math.sqrt(Math.max(0, r * r - y * y)); return [l * .064 + x * c - y * s, x * s + y * c, .003]; }, 14, 10))); };
