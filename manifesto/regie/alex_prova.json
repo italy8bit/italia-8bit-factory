@@ -5,7 +5,7 @@
   {"n": 1, "nome": "scena", "titolo": "L'arrivo", "da": 0, "a": 6, "succede": "Entra camminando, si gira verso di noi, si sistema il foulard", "camera": "segue, poi si avvicina", "luce": "mattina", "suono": "passi", "testi": [],
    "opz": {"luogo": "piazza", "luce": "mattina", "pelle": 2, "chi": {"alex": {"dove": [-2.3, 2.2, 90], "faccia": "sicuro"}}, "va": {"alex": [[0.0, 3.1, [0.1, 2.0, 8]]]}, "guarda": {"alex": [[-9, "libero"], [2.9, "noi"]]},
     "azioni": {"alex": [[3.9, "foulard", {"da": 1}]]}, "facce": {"alex": [[-9, "sicuro"], [4.0, "scettico"], [5.4, "sicuro"]]},
-    "inquadra": [{"da": 0, "piano": "figura", "chi": "alex", "mossa": "ferma", "lato": -24, "segue": true}, {"da": 3.5, "piano": "mezza", "chi": "alex", "mossa": "avanti", "lato": 12}]}},
+    "inquadra": [{"da": 0, "piano": "figura", "chi": "alex", "mossa": "ferma", "lato": 42, "scena": true, "segue": true}, {"da": 3.5, "piano": "mezza", "chi": "alex", "mossa": "avanti", "lato": 12}]}},
   {"n": 2, "nome": "scena", "titolo": "Le facce", "da": 6, "a": 13, "succede": "Sette facce, una al secondo, senza stacchi: si vede come si passa dall'una all'altra", "camera": "primo piano che gira piano intorno", "luce": "mattina", "suono": "", "testi": [],
    "opz": {"luogo": "piazza", "luce": "mattina", "pelle": 2, "chi": {"alex": {"dove": [0.1, 1.2, 0], "guarda": "noi"}},
     "facce": {"alex": [[-9, "sicuro"], [0.6, "scettico"], [1.6, "sorpreso", 0.14], [2.6, "ma che fai", 0.16], [3.6, "odio amo"], [4.6, "sorriso vero"], [5.5, "risata"], [6.4, "sicuro"]]},
