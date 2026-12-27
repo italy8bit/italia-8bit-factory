@@ -151,7 +151,7 @@ def identita():
     """Un foglio solo: nome, versione, tavolozza, scene, oggetti e persone."""
     I = np.zeros((1436, 1520, 3), np.uint8); I[:] = BLU[1]; x = 16 + scrivi(I, NOME.upper(), 16, 16, 44, 2, 3, glow=12); nota(I, "MOTORE GRAFICO", x + 22, 20, 2, h=13); nota(I, f"VERSIONE {VERSIONE}", x + 22, 42, 3, h=13); campioni(I, 16, 86)
     nota(I, "COSA C'È DENTRO", 850, 86, 3, h=12)
-    for i, (n, t) in enumerate(((len(OGGETTI), "OGGETTI"), (len(STRADA), "STRADA E NATURA"), (len(CASE), "CASE E MONUMENTI"), (len(PERSONE), "PERSONE CON BRACCIA E MANI"), (GESTI, "GESTI A TEMPO"), (len(LUCI), "LUCI"), (8, "MOVIMENTI DI CAMERA"), (2, "FILMATI DI PROVA"))):
+    for i, (n, t) in enumerate(((len(OGGETTI), "OGGETTI"), (len(STRADA), "STRADA E NATURA"), (len(CASE), "CASE E MONUMENTI"), (len(PERSONE), "PERSONE CON BRACCIA E MANI"), (GESTI + 16, "GESTI A TEMPO"), (len(LUCI), "LUCI"), (8, "MOVIMENTI DI CAMERA"), (3, "FILMATI DI PROVA"))):
         x, y = 850 + i // 4 * 340, 110 + i % 4 * 28; scrivi(I, str(n), x + 30, y, 17, 3, 3, "d", glow=5); nota(I, t, x + 42, y + 3, 2, h=12)
     for i, p in enumerate(scene([SCENE[i] for i in (0, 5, 3, 6)])()): posa(I, p, 16 + i * 376, 232)
     E = [e for e in OGGETTI + STRADA + CASE if e[0] in ("MOKA", "PIZZA", "MANDOLINO", "GONDOLA", "MOTOCARRO", "COLOSSEO", "PISA", "DUOMO")]; griglia(I, E, 8, 176, 176, 892, 0)
