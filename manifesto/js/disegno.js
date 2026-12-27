@@ -16,6 +16,8 @@ export const BORDO = hx('0A1130 0B5236 44528A 780D28 0D4270 2A44A0');
 const GLOW = hx('24409A 12804E 7288C4 A81C40 1E78BE 24409A'), GLOW2 = hx('18296A 0C4A44 32458A 521640 14427E 18296A');
 const TINTE = hx('0A2740 0C4048 0F6A58 2A1040 541640 8C1C42 0C2C5C');   // pavimento toccato da luce colorata
 const TINTE_MURO = hx('0A2740 0C4048 0F6A58 1C9A74 2A1040 541640 8C1C42 C4304E 0C2C5C 125089 1B7CC4 43AEEE');   // muri blu toccati da luce verde, rossa, azzurra (4 toni l'una)
+// [PROPOSTA] pelle colorata: tre carnagioni di sette toni (chiara, mediterranea, scura). Sono chiavi come le altre: i colori veri stanno in colori.py
+const PELLI = [hx('30203F 5E3D55 97646F CA8E83 E9B79F F4D0BB FBE5D7'), hx('31213E 5F3E54 98656E CB8F82 EAB89E F5D1BA FCE6D6'), hx('32223D 603F53 99666D CC9081 EBB99D F6D2B9 FDE7D5')];
 const vec = a => `vec3(${a.map(v => v.toFixed(1)).join(',')})`, arr = (n, l) => `const vec3 ${n}[${l.length}]=vec3[${l.length}](${l.map(vec).join(',')});`;
 
 const COMUNE = `#version 300 es
@@ -114,7 +116,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),z=textureSize(uI0,0);vec4 a=vec4(1),b
 const FRAG_C = COMUNE + `
 out vec4 o; uniform sampler2D uL0,uL1,uL2,uLS,uLR,uN0,uN1,uN2,uNR,uA,uB,uFa; uniform usampler2D uI0,uI1,uI2,uIR;
 uniform float uGlow,uGlowR,uRifl,uAcqua,uTempo,uNebDa,uNebA,uPasso,uPelle; uniform vec2 uRes; uniform vec3 uRo,uF,uR,uU,uOriz; uniform float uTan; uniform int uGiorno; uniform vec2 uCS[9];   // uGiorno = quante fasce ha il cielo di giorno (0 = notte); uCS = altezza, tono
-${arr('PAL', RAMPE.flat())} ${arr('BOR', BORDO)} ${arr('GL', GLOW)} ${arr('GF', GLOW2)} ${arr('TIN', TINTE)} ${arr('TMU', TINTE_MURO)}
+${arr('PAL', RAMPE.flat())} ${arr('PEL', PELLI.flat())} ${arr('BOR', BORDO)} ${arr('GL', GLOW)} ${arr('GF', GLOW2)} ${arr('TIN', TINTE)} ${arr('TMU', TINTE_MURO)}
 const vec3 TINTA[6]=vec3[6](vec3(1),vec3(.16,.95,.52),vec3(.80,.87,1.),vec3(1.,.20,.27),vec3(.20,.72,1.),vec3(.25,.35,.9));
 const vec3 W=vec3(.35,.5,.3);
 vec3 tono(vec3 c){return 255.*pow(1.-exp(-max(c,0.)*1.5),vec3(.8));}
@@ -124,8 +126,9 @@ vec3 b0,b1;float e0,e1;void prova(vec3 c,vec3 p){float e=dot((c-p)*(c-p),W);if(e
 void inizio(){e0=e1=1e12;b0=b1=vec3(0);}
 void rampa(vec3 c,int f,int da,int a){for(int i=da;i<=a;i++)prova(c,PAL[f*7+i]);}
 vec3 scegli(vec3 c,ivec2 p){vec3 e=b1-b0;float t=dot((c-b0)*e,W)/max(dot(e*e,W),1e-6);t=(clamp(t,0.,.5)-.5)*2.4+.5;return t>bay4(p)?b1:b0;}
+// pelle: 0 = bianca come nei film gia' fatti; fra 0 e 1 = solo ombre calde; 1, 2, 3 = la carnagione di tutti (chi ha la sua, opzione "carnagione" del volto, la tiene).
 // pelle calda: le ombre della pelle bianca usano i toni piu' chiari del rosso al posto dei grigi (solo se stato.pelle > 0)
-vec3 pelle(vec3 c,ivec2 p){for(int i=0;i<5;i++)if(all(lessThan(abs(c-PAL[14+i]),vec3(.5))))return i==4?PAL[27]:i==3?(bay4(p)<uPelle?PAL[26]:PAL[27]):i==2?PAL[26]:PAL[25];return c;}
+vec3 pelle(vec3 c,ivec2 p,uint chi){if(uPelle>.99){int k=int(chi>>13);k=k==0?int(uPelle+.5)-1:k-1;for(int i=0;i<7;i++)if(all(lessThan(abs(c-PAL[14+i]),vec3(.5))))return PEL[clamp(k,0,2)*7+i];return c;}for(int i=0;i<5;i++)if(all(lessThan(abs(c-PAL[14+i]),vec3(.5))))return i==4?PAL[27]:i==3?(bay4(p)<uPelle?PAL[26]:PAL[27]):i==2?PAL[26]:PAL[25];return c;}
 float neb(float d){return uNebA>uNebDa?smoothstep(uNebDa,uNebA,d):0.;}
 // uno strato sopra cio' che sta dietro; fam torna la famiglia di colore del risultato
 vec3 sopra(vec3 dietro,inout int fam,vec4 lit,uvec4 q){int f=int(q.z&7u);float lu=float(q.w>>8)/255.;float a=uPasso<1.5?1.:mix(float(q.w&255u)/255.,.97,smoothstep(.5,1.,lu));   // fino a meta' luce resta trasparente (vetro luminoso)
@@ -152,7 +155,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),R=ivec2(uRes);vec2 qv=(gl_FragCoord.x
   int fam=0;vec3 c=fondo;
   if(i2.x>0u&&uPasso>1.5){float d=texelFetch(uN2,p,0).w;c=mix(sopra(c,fam,texelFetch(uL2,p,0),i2),base,neb(d));if(uPasso>2.5)c=linea(c,uI2,uN2,p,i0.x,false);}
   if(i1.x>0u&&uPasso>1.5){float d=texelFetch(uN1,p,0).w;c=mix(sopra(c,fam,texelFetch(uL1,p,0),i1),base,neb(d));if(uPasso>2.5)c=linea(c,uI1,uN1,p,i0.x,false);}
-  if(i0.x>0u){float n=neb(z0);c=mix(sopra(c,fam,texelFetch(uL0,p,0),i0),base,n);c+=em*.8*(1.-float(i0.w>>8)/255.)+fa.rgb*90.;inizio();if(fam>=16){rampa(c,5,0,1);for(int i=0;i<4;i++)prova(c,TMU[(fam-16)*4+i]);}else if(fam>=8){rampa(c,0,0,6);rampa(c,fam-8,0,6);if(uGiorno>0)rampa(c,4,2,6);}else if(fam==0){rampa(c,0,0,6);if(tinto||fa.w>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);}else{rampa(c,fam,0,6);if(n>.04){if(uGiorno>0){rampa(c,4,3,6);rampa(c,2,4,6);}else rampa(c,0,1,3);}}c=scegli(c,p);if(uPelle>0.&&fam==2&&(i0.z&128u)>0u)c=pelle(c,p);}
+  if(i0.x>0u){float n=neb(z0);c=mix(sopra(c,fam,texelFetch(uL0,p,0),i0),base,n);c+=em*.8*(1.-float(i0.w>>8)/255.)+fa.rgb*90.;inizio();if(fam>=16){rampa(c,5,0,1);for(int i=0;i<4;i++)prova(c,TMU[(fam-16)*4+i]);}else if(fam>=8){rampa(c,0,0,6);rampa(c,fam-8,0,6);if(uGiorno>0)rampa(c,4,2,6);}else if(fam==0){rampa(c,0,0,6);if(tinto||fa.w>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);}else{rampa(c,fam,0,6);if(n>.04){if(uGiorno>0){rampa(c,4,3,6);rampa(c,2,4,6);}else rampa(c,0,1,3);}}c=scegli(c,p);if(uPelle>0.&&fam==2&&(i0.z&128u)>0u)c=pelle(c,p,i0.y);}
   else if(uGiorno>0&&S.w<=0.)c=cieloG(rd.y,bay8(p));
   else{c=fondo+fa.rgb*110.;inizio();rampa(c,0,0,6);if(fr>0){rampa(c,fr,0,4);}if(tinto||fa.w>.5||dot(uOriz,uOriz)>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);c=scegli(c,p);}
   // contorni: 1 px tra le parti, 2 px attorno a ogni elemento (1 px se l'elemento e' lontano)
@@ -196,7 +199,7 @@ export class Disegno {
         P.push(g.attributes.position.array); N.push(g.attributes.normal.array); conta += n; M.push(r); m.mesh.push(r); }
       for (const f of m.figli) visita(f, f.separato ? ++this.nOgg : ogg, f.separato ? f : est);
     };
-    this.nOgg = 0; for (const m of modelli) visita(m, ++this.nOgg, m);
+    this.nOgg = 0; for (const m of modelli) visita(m, ++this.nOgg + 8192 * (m.carnagione || 0), m);      // nei bit alti: la carnagione di chi ne ha una sua (1, 2, 3)
     const uno = l => { const a = new Float32Array(conta * 3); let k = 0; for (const x of l) { a.set(x, k); k += x.length; } return a; };
     if (this.vao) { gl.deleteVertexArray(this.vao); this.vb.forEach(b => gl.deleteBuffer(b)); gl.deleteTexture(this.tT); }
     this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao); this.vb = [uno(P), uno(N)].map((a, i) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 0, 0); return b; });

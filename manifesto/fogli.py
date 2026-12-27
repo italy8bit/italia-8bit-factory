@@ -1,5 +1,5 @@
-"""I fogli di Manifesto. Uso: python3 -m manifesto.fogli [identita|oggetti|strada|case|persone|gesti|font|luci|colori|giorno|pelle|luoghi|costumi|volti]  (senza nome: tutti)
-Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori, 14 il giorno, 15 le ombre sulla pelle, 16 i luoghi pronti, 17 i costumi, 18 le facce nuove (01-05 sono in prima_versione/png/).
+"""I fogli di Manifesto. Uso: python3 -m manifesto.fogli [identita|oggetti|strada|case|persone|gesti|font|luci|colori|giorno|pelle|pelle_colorata|luoghi|costumi|volti]  (senza nome: tutti)
+Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori, 14 il giorno, 15 le ombre sulla pelle, 16 i luoghi pronti, 17 i costumi, 18 le facce nuove, 19 e 20 la pelle a colori (01-05 sono in prima_versione/png/).
 I movimenti di camera stanno nelle schede di regia (schede.py) e nel filmato "In piazza"."""
 from __future__ import annotations
 import json, os, re, sys
@@ -237,6 +237,21 @@ FILM = [      # nome, sotto, scena: un fotogramma "da film" per ogni luogo pront
 ]
 
 
+def pelle_colorata():
+    """[PROPOSTA] La pelle colorata per tutti: quattro toni di giorno e di sera, poi il cast con la carnagione di ognuno, poi le scene difficili prima e dopo."""
+    w, h = 360, 440; due = [dict(chi="fiamma", vestito="mare", x=-.34, giro=14, gesto="racconta"), dict(chi="nonna", x=.36, z=-.05, giro=-16, gesto="fianchi", faccia="scettica")]; Z = {n: z for n, _l, z in reversed(FILM)}; G = [("fiamma", None, 1), ("nonna", None, 2), ("zio", None, 2), ("bimbo", None, 1), ("narratore", None, 1), ("cesare", None, 2), ("romano", "centurione", 3), ("donna", "matrona", 2), ("leonardo", None, 1), ("garibaldi", None, 1), ("uomo", "cuoco", 3), ("donna", "dottore", 3)]
+    J = [dict(file="cast", nome="ombre", w=w, h=h, tempi=[.3], opz=dict(ora="mezzogiorno", gente=due, pelle=k)) for k in range(4)] + [dict(file="regista", nome="scena", w=w, h=h, tempi=[1.], opz=dict(durata=4) | Z["BAR"] | dict(pelle=k)) for k in range(4)]
+    J += [dict(file="cast", nome="fila", w=1504, h=300, tempi=[.4], opz=dict(pelle=k, passo=.80, y=1.0, altezza=2.05, gente=[dict(chi=c, vestito=v, giro=(18, -14)[i % 2], carnagione=x if k else 0) for i, (c, v, x) in enumerate(G)])) for k in (0, 1)] + [dict(file="regista", nome="scena", w=w, h=h, tempi=[1.], opz=dict(durata=4) | Z[n] | dict(pelle=k)) for n in ("SENATO", "NERO", "NAVE", "TEATRO") for k in (0, 2)]
+    R = [F[0][..., :3] for F, _x in disegna(J, processi=PROC)]; T = ["COM'È ORA: BIANCA", "1. *CHIARA*", "2. *MEDITERRANEA*", "3. *SCURA*"]
+    I = np.zeros((1012, 1520, 3), np.uint8); I[:] = colori.ORA.scala[0][1]; scrivi(I, "LA PELLE *A COLORI*", 16, 14, 28, 2, 3, glow=9); nota(I, "*PROPOSTA*: I FILM GIÀ FINITI RESTANO COM'ERANO", 1504, 26, 2, 3, a="d", h=11)
+    for i in range(8): posa(I, R[i], 16 + i % 4 * 376, 64 + i // 4 * 472); nota(I, T[i % 4], 196 + i % 4 * 376, 512 + i // 4 * 472, 2, 3, "c", 13)
+    salva(I, f"{OUT}/19_pelle_colorata.png", 2)
+    I = np.zeros((1200, 1536, 3), np.uint8); I[:] = colori.ORA.scala[0][1]; scrivi(I, "TUTTI *A COLORI*", 16, 14, 28, 2, 3, glow=9); nota(I, "OGNUNO PUÒ AVERE LA SUA. CAPELLI, BARBE, TOGHE E STATUE RESTANO BIANCHI", 1520, 26, 2, 3, a="d", h=11)
+    for i in (0, 1): posa(I, R[8 + i], 16, 60 + i * 330); nota(I, ("ORA", "*PROPOSTA*")[i], 768, 364 + i * 330, 2, 3, "c", 12)
+    for i in range(8): j = i // 2; x = 16 + j * 380 + (i % 2) * 184; posa(I, R[10 + i][:, 90:270], x, 722); nota(I, ("ORA", "*PROPOSTA*")[i % 2], x + 90, 1168, 2, 3, "c", 11)
+    salva(I, f"{OUT}/20_tutti_a_colori.png", 2)
+
+
 def luoghi():
     w, h, col = 216, 384, 7; I = foglio("I LUOGHI PRONTI", "25 POSTI, MODERNI E STORICI: SI CHIAMANO PER NOME, *LA LUCE SI SCEGLIE*", 32 + col * (w + 8) - 8, 44 + 4 * (h + 28) + 8)
     R = disegna([dict(file="regista", nome="scena", w=w, h=h, tempi=[1.0], opz=dict(durata=4) | z) for _n, _l, z in FILM], processi=PROC)
@@ -279,5 +294,5 @@ def volti():
 
 
 if __name__ == "__main__":
-    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno, pelle=pelle, luoghi=luoghi, costumi=costumi, volti=volti)
+    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno, pelle=pelle, pelle_colorata=pelle_colorata, luoghi=luoghi, costumi=costumi, volti=volti)
     for n in sys.argv[1:] or F: F[n](); print(n)

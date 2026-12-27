@@ -1,0 +1,203 @@
+{
+ "titolo": "The Bill of Rome",
+ "stato": "PROVA",
+ "lingua": "en",
+ "scene_js": "regista",
+ "durata": 30,
+ "fps": 30,
+ "bpm": 120,
+ "loop": true,
+ "idea": "Il nonno racconta la fine di Cesare a modo suo: non fu la politica, fu il conto della cena. Il nipote chiede di ricominciare e il giro riparte.",
+ "fatto": "Vero: Cesare fu ucciso in Senato alle Idi di marzo del 44 a.C.; 'veni, vidi, vici' e' una frase sua. Inventato (e si capisce): il conto e il portafoglio.",
+ "testi": "manifesto",
+ "scene": [
+  {
+   "n": 1,
+   "nome": "scena",
+   "da": 0,
+   "a": 3.4,
+   "titolo": "Il nonno",
+   "succede": "Il nonno comincia la storia davanti al camino",
+   "camera": "",
+   "luce": "",
+   "suono": "",
+   "testi": [],
+   "opz": {
+    "luogo": "salotto",
+    "luce": "fuoco",
+    "chi": {
+     "nonno": {
+      "attore": "narratore",
+      "dove": "poltronaS"
+     },
+     "nipote": {
+      "attore": "bimbo",
+      "dove": "poltronaD"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "mezza",
+      "chi": "nonno",
+      "lato": 24
+     },
+     {
+      "da": "02+0.55",
+      "piano": "primissimo",
+      "chi": "nonno",
+      "lato": 34,
+      "mossa": "schianto"
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "nome": "scena",
+   "da": 3.4,
+   "a": 9.6,
+   "titolo": "Roma",
+   "succede": "Cesare, padrone del mondo, cammina nel Foro. Una cosa lo spaventa",
+   "camera": "",
+   "luce": "",
+   "suono": "",
+   "testi": [],
+   "opz": {
+    "luogo": "foro",
+    "luce": "mattina",
+    "chi": {
+     "cesare": {
+      "attore": "cesare",
+      "dove": "centro",
+      "guarda": "noi"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "lungo",
+      "chi": "tutti"
+     },
+     {
+      "da": "03-0.12",
+      "piano": "mezza",
+      "chi": "cesare",
+      "mossa": "avanti"
+     },
+     {
+      "da": "04-0.12",
+      "piano": "mezza",
+      "chi": "cesare",
+      "mossa": "avanti"
+     },
+     {
+      "da": "05-0.12",
+      "piano": "primissimo",
+      "chi": "cesare",
+      "lato": 18,
+      "mossa": "schianto"
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "nome": "scena",
+   "da": 9.6,
+   "a": 20.2,
+   "titolo": "Il conto",
+   "succede": "Bruto presenta il conto",
+   "camera": "",
+   "luce": "",
+   "suono": "",
+   "testi": [],
+   "opz": {
+    "luogo": "senato",
+    "luce": "raggio",
+    "chi": {
+     "cesare": {
+      "attore": "cesare",
+      "dove": "sinistra"
+     },
+     "bruto": {
+      "attore": "romano",
+      "vestito": "toga",
+      "dove": "destra"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "totale",
+      "chi": "tutti"
+     },
+     {
+      "da": "06+0.55",
+      "piano": "mezza",
+      "chi": "cesare",
+      "lato": 24
+     },
+     {
+      "da": "07-0.12",
+      "piano": "primo",
+      "chi": "bruto",
+      "lato": 34
+     },
+     {
+      "da": "08-0.12",
+      "piano": "mezza",
+      "chi": "bruto",
+      "mossa": "avanti"
+     },
+     {
+      "da": "09-0.12",
+      "piano": "mezza",
+      "chi": "bruto",
+      "mossa": "avanti"
+     },
+     {
+      "da": "10-0.12",
+      "piano": "mezza",
+      "chi": "bruto",
+      "mossa": "avanti"
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "nome": "scena",
+   "da": 20.2,
+   "a": 30,
+   "titolo": "La morale",
+   "succede": "Il nipote non ci crede. Si ricomincia",
+   "camera": "",
+   "luce": "",
+   "suono": "",
+   "testi": [],
+   "opz": {
+    "luogo": "salotto",
+    "luce": "fuoco",
+    "chi": {
+     "nonno": {
+      "attore": "narratore",
+      "dove": "poltronaS"
+     },
+     "nipote": {
+      "attore": "bimbo",
+      "dove": "poltronaD"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "totale",
+      "chi": "tutti",
+      "mossa": "gru"
+     }
+    ]
+   }
+  }
+ ]
+}

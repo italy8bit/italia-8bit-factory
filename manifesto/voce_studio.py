@@ -15,7 +15,11 @@ import sys, os, json, subprocess, tempfile, warnings
 import numpy as np, soundfile as sf
 warnings.filterwarnings("ignore")
 QUI = os.path.dirname(os.path.abspath(__file__)); PESI = os.environ.get("VOCI_PESI", "/home/user/voci/modelli"); PROVE = os.environ.get("VOCI_PROVE", "/home/user/voci/prove"); SR = 48000
-apri = lambda n, c: json.load(open(os.path.join(QUI, "regie", f"{n}_{c}.json"), encoding="utf8"))
+def apri(n, c):
+    """Nel copione *parola* vuol dire "scritta in Sun": la voce non deve saperlo."""
+    C = json.load(open(os.path.join(QUI, "regie", f"{n}_{c}.json"), encoding="utf8"))
+    for b in C.get("battute", []) if c == "copione" else []: b["testo_segnato"] = b["testo"]; b["testo"] = b["testo"].replace("*", "")
+    return C
 campione = lambda C, b: os.path.join(QUI, "voci", (C.get("voci", {}).get(b.get("chi")) or C["attrice"])["campione"])
 
 
@@ -90,7 +94,7 @@ def tempo(y, k, st=0):
         sf.write(d + "/a.wav", y, SR, subtype="FLOAT"); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", d + "/a.wav", "-af", f"rubberband=tempo={k}:pitch={2 ** (st / 12)}:formant=preserved:pitchq=quality:transients=smooth:window=short", "-c:a", "pcm_f32le", d + "/b.wav"], check=True); return sf.read(d + "/b.wav")[0]
 
 
-SUONI = {"ciao": "chow", "okay": "okay", "nonna": "nonna"}; pul = lambda w: "".join(c for c in w.lower() if c.isalpha() or c == "'")
+SUONI = {"ciao": "chow", "okay": "okay", "nonna": "nonna", "bc": "beesee"}; pul = lambda w: "".join(c for c in w.lower() if c.isalpha() or c == "'")
 
 
 ACCENTI = str.maketrans("àèéìòóù", "aeeioou")
@@ -164,7 +168,7 @@ def prepara(film):
         for i in range(nf):
             t = i / FPS - b["da"]
             if 0 <= t < T: q = lambda v: float(np.interp(t * 100 - .5, np.arange(len(v)), v)); m["a"][i], m["l"][i], m["e"][i] = max(m["a"][i], q(a)), q(l), max(m["e"][i], q(e))
-        B[b["n"]] = dict(da=round(b["da"], 3), a=round(b["da"] + T - .06, 3), chi=chi, testo=b["testo"], parole=[dict(p=p, da=round(b["da"] + x, 3), a=round(b["da"] + z, 3)) for p, (_w, x, z) in zip(P, w)], scritta=b.get("scritta")); print(b["n"], "pausa %4.2f  %5.2f -> %5.2f (%.2f)  %.1f " % (pausa, b["da"] + w[0][1], prima, w[-1][2] - w[0][1], sicuro), " ".join("%s@%.2f" % (p["p"], p["da"]) for p in B[b["n"]]["parole"]), flush=True)
+        B[b["n"]] = dict(da=round(b["da"], 3), a=round(b["da"] + T - .06, 3), chi=chi, testo=b["testo"], testo_segnato=b["testo_segnato"], parole=[dict(p=p, da=round(b["da"] + x, 3), a=round(b["da"] + z, 3)) for p, (_w, x, z) in zip(P, w)], scritta=b.get("scritta")); print(b["n"], "pausa %4.2f  %5.2f -> %5.2f (%.2f)  %.1f " % (pausa, b["da"] + w[0][1], prima, w[-1][2] - w[0][1], sicuro), " ".join("%s@%.2f" % (p["p"], p["da"]) for p in B[b["n"]]["parole"]), flush=True)
     out = dict(fps=FPS, battute=B, bocca={c: {k: [int(round(100 * x)) for x in v] for k, v in m.items()} for c, m in M.items()}); json.dump(out, open(os.path.join(QUI, "regie", film + "_voce.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 
 
