@@ -17,7 +17,7 @@ Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare
 | Neon Tricolore | 25/12/2026 | La prima idea: 5 fogli e la clip della moka. In `prima_versione/`, coi colori di allora |
 | **0.1** | 26/12/2026 | Il nome Manifesto. Motore veloce, tavolozza "manifesto", libreria, persone con le mani, font, 8 luci, 8 movimenti di camera, 2 filmati |
 | **0.2** | 27/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Disegno e colori della 0.1 non sono cambiati |
-| in corso | dal 27/12/2026 | Il giorno (foglio 14, approvato), la spiaggia e i suoi gesti, il provino delle voci, le schede di regia larghe. Si lavora a "The Two-Hour Rule" (60 s): voci approvate, regia da guardare |
+| in corso | dal 27/12/2026 | Il giorno (foglio 14, approvato), la spiaggia e i suoi gesti, il provino delle voci, le schede di regia larghe. Si lavora a "The Two-Hour Rule" (60 s): voci e regia approvate, prova animata in lavorazione |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).
@@ -45,7 +45,7 @@ Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare
 - 27/12, visto il video: "Tieni la voce di Fiamma e unisci nel main come Manifesto 0.2".
 - 27/12: "Sì, prepara il copione del video di 60 secondi di giorno". Letto il copione di "The Two-Hour Rule": "Va bene così, prepara
   il foglio del giorno e registra le voci". Visto il foglio: "Il foglio del giorno va bene, mandami le voci". Sentite le voci:
-  "Tieni la Nonna roca e prepara le schede di regia".
+  "Tieni la Nonna roca e prepara le schede di regia". Viste le schede: "Sì, tieni Carla e il cielo, passa alla prova animata".
 
 ## Colori: tavolozza "manifesto"
 | Dove | Nome | Colore |
@@ -148,7 +148,7 @@ python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bo
 | `caffe_sospeso` | 30 s, loop | Una storia senza voce: 8 scene, testi, musica, codice dei colori |
 | `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera (i "tagli" segnati dal QA sono movimenti molto veloci, non stacchi) |
 | `italian_goodbye` | 30 s, loop, in inglese | Voce che recita, labiale, sottotitoli, 6 scene in tre atti. L'azzurro è "casa sua", la via d'uscita |
-| `two_hours` | 60 s, loop, in inglese | "The Two-Hour Rule", di giorno, in spiaggia. **In preparazione**: copione, giorno e voci approvati, schede di regia da guardare (`png/regia_two_hours_0..4.png`). Mancano musica, prova animata e video |
+| `two_hours` | 60 s, loop, in inglese | "The Two-Hour Rule", di giorno, in spiaggia. **In preparazione**: copione, giorno, voci e regia approvati (`png/regia_two_hours_0..4.png`). In lavorazione: musica e prova animata |
 | `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.

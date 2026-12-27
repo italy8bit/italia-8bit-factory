@@ -176,7 +176,6 @@
     [39.3, "Mani alle guance: orrore puro. È tornato il sole."]
    ],
    "testi": [],
-   "proposta": "Carla a Milano si sente nella voce, ma vederla è un'idea mia. Se non ti piace restiamo sul viso della Nonna.",
    "mostra": 0,
    "ora": "notte",
    "musica": "Vento, silenzio, tuono"
@@ -293,7 +292,6 @@
     [59.95, "Si alza, pronta a correre. E il video riparte."]
    ],
    "testi": [],
-   "proposta": "Il cielo che corre è un'idea mia per chiudere il giro: due ore per la Nonna diventano un giorno intero.",
    "mostra": 2,
    "ora": ["pomeriggio", "notte", "mattina"],
    "musica": "Nastro"
