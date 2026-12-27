@@ -17,6 +17,7 @@ Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare
 | Neon Tricolore | 25/12/2026 | La prima idea: 5 fogli e la clip della moka. In `prima_versione/`, coi colori di allora |
 | **0.1** | 26/12/2026 | Il nome Manifesto. Motore veloce, tavolozza "manifesto", libreria, persone con le mani, font, 8 luci, 8 movimenti di camera, 2 filmati |
 | **0.2** | 27/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Disegno e colori della 0.1 non sono cambiati |
+| in corso | dal 27/12/2026 | Il giorno (foglio 14, approvato), la spiaggia, il provino delle voci. Si lavora a "The Two-Hour Rule" (60 s) |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).
@@ -27,7 +28,7 @@ Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare
 
 **Cosa manca per dirlo pronto [PROPOSTA]**
 1. Un video vero, con voce e sottotitoli: fatto con "The Italian Goodbye", approvato il 27/12.
-2. Il giorno: lo sfondo è sempre Navy, quindi sembra sempre notte. Va bene così o serve un modo per dire che è mattina?
+2. Il giorno: fatto, foglio `png/14_giorno.png` approvato il 27/12. Manca vederlo in un video intero.
 3. Alex: qui non c'è. Se deve entrare, va deciso come (il suo disegno approvato non si tocca).
 4. Il formato orizzontale: mai provato.
 5. Una prova su un telefono vero: i puntini pesano (circa 65 MB per 30 secondi) e i social ricomprimono.
@@ -42,6 +43,8 @@ Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare
   "Per caption base bianca e evidenzia in giallo (Sun)". Visto il foglio `png/13_colori.png`: "Ok salva".
 - 26/12, sul video con la voce: "In inglese, voce femminile con carattere che recita non legge. Voglio sia viva non un robot impostato".
 - 27/12, visto il video: "Tieni la voce di Fiamma e unisci nel main come Manifesto 0.2".
+- 27/12: "Sì, prepara il copione del video di 60 secondi di giorno". Letto il copione di "The Two-Hour Rule": "Va bene così, prepara
+  il foglio del giorno e registra le voci". Visto il foglio: "Il foglio del giorno va bene, mandami le voci".
 
 ## Colori: tavolozza "manifesto"
 | Dove | Nome | Colore |
@@ -68,6 +71,9 @@ Stato: **versione 0.2, in lavorazione** (Giulio, 27/12/2026). Foglio da guardare
 - Tutte le sfumature sono a puntini (dithering): alone attorno alle cose, bordi delle ombre, ombra dietro ai testi.
 - Griglia nativa 360x640, poi x3 = 1080x1920, 30 fotogrammi al secondo.
 - Pochi elementi per inquadratura: se la scena è piena, la luce sceglie cosa guardare.
+- **Di giorno** (`giorno(p, ora)` in `scene/giorno.js`: mattina, mezzogiorno, pomeriggio) il cielo prende i toni chiari di Blue e Ivory, le ombre
+  restano Navy, nessun colore nuovo. Il sole arriva sempre da davanti, sennò i visi diventano grigi. I testi hanno un'ombra Navy al posto
+  dell'alone acceso (`"testi": "manifesto_giorno"` nella regia). Chi non chiama `giorno` resta di notte, identico a prima.
 - **Codice dei colori [PROPOSTA]**: verde, bianco e rosso raccontano persone e luoghi; l'azzurro ha un solo significato per
   video, deciso prima di cominciare. Nel "Caffè sospeso" è solo il caffè lasciato pagato; "In piazza" lo usa libero (acqua,
   vestiti, piatti): i due filmati servono anche a confrontare le due strade.
@@ -79,9 +85,11 @@ con il percorso della camera, e le quattro righe di descrizione. Si approva la s
 
 **Per fare un video nuovo**
 1. Idea e script come sempre, con l'ok di Giulio.
-2. `regie/<film>.json` la regia scena per scena, `scene/<film>.js` cosa si muove (da copiare: `piazza`), `regie/<film>_musica.py` la musica.
-3. `python3 -m manifesto.schede <film>`: Giulio guarda e approva le schede di regia.
-4. `python3 -m manifesto.film <film> --bozza` per il movimento, poi il video intero, il QA e la consegna.
+2. `regie/<film>_copione.json` le battute con la loro nota di regia, poi le voci e il **provino** (`python3 -m manifesto.provino <film>`): tutto il film con la
+   voce al suo posto, i sottotitoli e un quadro fermo per battuta, senza musica. Giulio ascolta e approva.
+3. `regie/<film>.json` la regia scena per scena, `scene/<film>.js` cosa si muove (da copiare: `piazza`), `regie/<film>_musica.py` la musica.
+4. `python3 -m manifesto.schede <film>`: Giulio guarda e approva le schede di regia.
+5. `python3 -m manifesto.film <film> --bozza` per il movimento, poi il video intero, il QA e la consegna.
 
 **Camera, otto movimenti** (li mostra il filmato "In piazza"): orbita, insegue, schiaffo, gru, dall'alto, attraversa,
 vertigine, volo.
@@ -104,6 +112,10 @@ indica dietro, esaspera, sollievo...). La bocca segue la voce: aperta col volume
 - È una **voce inventata** da una descrizione con VoxCPM2 (gratis, gira sul computer, licenza Apache-2.0): donna sui trent'anni,
   leggero accento italiano, si chiama **Fiamma** ed è la voce di Manifesto (Giulio, 27/12). Non è la copia di una persona vera: copiarne una richiede il suo permesso scritto.
   Chi ha fatto il modello chiede di dire chiaramente che la voce è fatta con l'AI.
+- **Più personaggi, più voci**: `attrice` nel copione è la voce di tutti, `voci` dà a un personaggio la sua. Per "The Two-Hour Rule" c'è
+  **la Nonna** [PROPOSTA] (`voci/nonna.wav`: donna anziana, bassa, roca, lenta), inventata allo stesso modo.
+- **Battute di una o due parole**: la voce si perde (una nonna diventa acuta come una bambina). Si registra una frase più lunga che
+  contiene la battuta e se ne tiene un pezzo. E si controlla `chiaro` in `giudica`: un "Peach?" detto male sembra una parolaccia.
 - In `voci/` ci sono i campioni delle tre candidate: `fiamma.wav` (quella del film), `voce_2.wav` (giovane, roca), `voce_3.wav` (calda, americana).
   Per cambiare attrice si cambia il `campione` nel copione e si registra di nuovo. Le prove scelte restano in `voci/<film>/prove/`.
 - Vale solo qui: le voci ufficiali di Alex e Spicchio restano quelle della Bibbia (5.6).
@@ -115,7 +127,7 @@ indica dietro, esaspera, sollievo...). La bocca segue la voce: aperta col volume
 ```bash
 # lo studio serve solo per registrare o ritoccare una voce (ambiente a parte: le istruzioni sono in cima al file)
 python manifesto/voce_studio.py registra <film>    # le prove
-python manifesto/voce_studio.py giudica <film>     # quanto sono vive, cosa si capisce, se è la stessa persona
+python manifesto/voce_studio.py giudica <film>     # quanto sono vive, quanto si capiscono, se è la stessa persona
 python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bocca: fa voci/<film>/ e regie/<film>_voce.json
 ```
 
@@ -130,13 +142,14 @@ python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bo
 | `caffe_sospeso` | 30 s, loop | Una storia senza voce: 8 scene, testi, musica, codice dei colori |
 | `piazza` | 24 s, loop | Un solo piano sequenza con gli 8 movimenti di camera (i "tagli" segnati dal QA sono movimenti molto veloci, non stacchi) |
 | `italian_goodbye` | 30 s, loop, in inglese | Voce che recita, labiale, sottotitoli, 6 scene in tre atti. L'azzurro è "casa sua", la via d'uscita |
+| `two_hours` | 60 s, loop, in inglese | "The Two-Hour Rule", di giorno, in spiaggia. **In preparazione**: copione e giorno approvati, voci da ascoltare (`two_hours_voci.mp4`) |
 | `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.
 
 ## Fogli (`png/`)
 00 la carta d'identità, 06 oggetti, 07 strada e natura, 08 case e monumenti, 09 persone, 10 mani e gesti, 11 font, 12 luci,
-13 prova dei colori (prima e dopo), `regia_*` le schede di regia. 01-05, i fogli del 25/12, sono in `prima_versione/png/`.
+13 prova dei colori (prima e dopo), 14 il giorno, `regia_*` le schede di regia. 01-05, i fogli del 25/12, sono in `prima_versione/png/`.
 
 ## File e comandi
 - `js/disegno.js` disegna; `js/palco.js` scena, camera, curve di movimento; `js/elementi/` la libreria; `scene/` le scene;
@@ -144,14 +157,15 @@ I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia legg
 - `colori.py` tutti i colori, testi compresi. `testi.py`, `font.py`, `suono.py`, `base.py` (attrezzi per i pixel), `film.py`
   (montaggio), `schede.py` (schede di regia), `fogli.py` (fogli), `controllo.py` (cosa è cambiato), `riferimento/` (i
   fotogrammi della versione salvata).
-- `voce_studio.py` (registrare e preparare le voci), `sottotitoli.py`, `js/voce.js` (la scena legge i tempi della voce), `voci/` (le battute pronte).
+- `provino.py` (il provino delle voci), `voce_studio.py` (registrare e preparare le voci), `sottotitoli.py`, `js/voce.js` (la scena legge i tempi della voce), `voci/` (le battute pronte).
 - `prima_versione/` è il disegno originale del 25/12, lento: serve solo come riferimento.
 ```bash
 python3 -m manifesto.film piazza              # video intero (circa 4 minuti)
 python3 -m manifesto.film piazza --bozza      # bozza piccola e veloce
 python3 -m manifesto.film piazza --scene 3    # una scena sola
 python3 -m manifesto.schede piazza            # schede di regia
-python3 -m manifesto.fogli luci               # un foglio (identita oggetti strada case persone gesti font luci colori)
+python3 -m manifesto.provino two_hours        # provino delle voci: si ascolta prima di dirigere
+python3 -m manifesto.fogli luci               # un foglio (identita oggetti strada case persone gesti font luci colori giorno)
 python3 -m manifesto.controllo                # cosa è cambiato rispetto alla versione salvata
 python3 -m engine.qa manifesto/clip/piazza.mp4
 ```

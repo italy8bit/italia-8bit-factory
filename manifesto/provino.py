@@ -5,11 +5,11 @@ Ognuno comincia un attimo prima della sua battuta, o della sua parola, e dura fi
 from __future__ import annotations
 import argparse, json, os
 import numpy as np
-from . import colori, suono
-from .film import CACHE, contatto, esporta, fotogrammi, monta
+from . import suono
+from .film import CACHE, contatto, esporta, monta, opzioni
 from .font import scrivi
-from .video import QUI
-PRIMA = .12      # il quadro nuovo arriva un attimo prima della voce
+from .video import QUI, disegna
+PRIMA = .05      # il quadro nuovo arriva un attimo prima della voce, quando il sottotitolo di prima si e' gia' spento
 
 
 def leggi(film):
@@ -30,6 +30,16 @@ def etichetta(img, f, t):
     if s["nota"] or chi: scrivi(img, (s["nota"] or chi[-1]).upper(), 180, 58, 13, 2 if s["nota"] else 3, 3, "c", glow=0)
 
 
+def quadri(f, processi=4, passo=2):
+    """Un'immagine ferma per quadro; dove qualcuno parla se ne disegnano 15 al secondo, perche' si muovono viso e bocca. Torna le scene una per volta, a 30 fotogrammi al secondo."""
+    J, I = [], []
+    for s in f["scene"]:
+        i0, i1 = round(s["da"] * f["fps"]), round(s["a"] * f["fps"]); parla = [any(b["e"][i] or b["a"][i] for b in f["_voce"]["bocca"].values()) for i in range(i0, i1)]
+        quale = [i // passo * passo if p else -1 for i, p in enumerate(parla)]; T = sorted(set(quale) | {-1}); I.append([T.index(q) for q in quale]); J.append(dict(file=f["scene_js"], nome=s["nome"], tempi=[q / f["fps"] if q >= 0 else -999. for q in T], opz=opzioni(f, s)))
+    print(sum(len(j["tempi"]) for j in J), "disegni", flush=True)
+    for s, i, (F, _x) in zip(f["scene"], I, disegna(J, processi=processi, grezzi=True)): yield s, F[i][..., :3]
+
+
 def voce(f, C, film):
     """Solo la voce, col suo posto nello spazio, e un filo di mare 32 dB sotto: le pause si sentono per quello che sono."""
     asc, stanza, tratti = suono.recitata(f, film, C.get("presa")); x = asc + stanza; t = np.arange(len(x)) / suono.SR; parla = np.zeros(len(x), bool)
@@ -40,7 +50,6 @@ def voce(f, C, film):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("film"); ap.add_argument("--processi", type=int, default=4); ap.add_argument("--esci"); a = ap.parse_args()
     C, f = leggi(a.film); fuori = a.esci or os.path.join(QUI, "clip", a.film + "_voci.mp4"); wav = suono.finisci(voce(f, C, a.film), os.path.join(CACHE, a.film + "_voci.wav")); fr = []
-    F = fotogrammi(f, None, 1, processi=a.processi)
-    for s in f["scene"]:      # una scena per volta: un minuto intero di fotogrammi non sta in memoria due volte
-        z = monta(f, {s["n"]: F.pop(s["n"])}); [etichetta(im, f, s["da"] + i / f["fps"]) for i, im in enumerate(z)]; fr += z
+    for s, F in quadri(f, a.processi):
+        z = monta(f, {s["n"]: F}); [etichetta(im, f, s["da"] + i / f["fps"]) for i, im in enumerate(z)]; fr += z
     print(esporta(fr, fuori, f["fps"], wav, 24, 720, "fast"), len(fr), "fotogrammi"); print(contatto(fr, fuori[:-4] + "_contatto.png", 30, 15))

@@ -54,6 +54,7 @@ void main(){
   else if(mo==7)alt=fract((abs(n.x)>.6?vL.z:vL.x)/pa)<.14;
   else if(mo==8)alt=fract(vL.x/pa)<.14||fract(vL.y/pa)<.14;
   else if(mo==9)alt=fract(atan(vL.z,vL.x)/6.28318*pa)<.5;
+  else if(mo==10)alt=smoothstep(-.05,.95,dot(vL,vec3(-.72,-.22,.66))/pa)>bay8(px);      // guancia: un lato sfuma a puntini nell'altro colore
   uint f2=uint(q.w+.5);vec4 u=texelFetch(uT,ivec2(7,vI),0);bool scuro=u.y>.5;if(alt){if(f2>0u)fam=int(f2);else scuro=true;}
   float lu=m.z;if(k.y>0.&&vW.y>k.x-k.y)lu=1.;                           // riga accesa dove l'oggetto si sta "stampando"
   oN=vec4(n,d);
