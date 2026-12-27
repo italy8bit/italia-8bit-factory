@@ -4,10 +4,10 @@
 //   E.nonna()                        la Nonna dei due film
 //   E.attore('fiamma', { vestito: 'toga' })   lo stesso volto in un altro secolo
 // Ogni attore ha gia' la bocca che parla (recita.js) e m.chi, m.voce, m.alto (altezza in metri).
-import { cap, ell, sfera, toro, unisci, estrudi, poli } from '../forme.js';
+import { cap, ell, sfera, toro, tubo, unisci, estrudi, poli } from '../forme.js';
 import { persona } from './persone.js';
 import { recita, chiomaFiamma } from './recita.js';
-import { COSTUMI, alloro, barbaLunga, paggio } from './costumi.js';
+import { COSTUMI, alloro, barbaLunga, paggio, coroncina, spettinati, coppola, sul, raggio } from './costumi.js';
 import { FACCE } from './facce.js';
 import { borsa } from './vari.js';
 import { GENTE } from './gente.js';
@@ -16,21 +16,22 @@ import { GENTE } from './gente.js';
 export const VOLTI = {
   fiamma: { base: { seme: 7, capelli: ['nessuno', 'rosso'], orecchini: 'bianco' }, rossetto: 'rosso', ciglia: true, chioma: chiomaFiamma, k: 1.17, vestito: 'verde', voce: 'fiamma' },
   nonna: { base: { seme: 2, capelli: ['chignon', 'bianco'], occhiali: 'azzurro', larg: 1.15, alto: .93 }, ciglia: false, vestito: 'casa', voce: 'nonna' },
-  // [PROPOSTA] facce nuove, da far vedere a Giulio (python3 -m manifesto.cast --proposte)
-  zio: { base: { seme: 9, capelli: ['calvo', 'blu'], baffi: 'blu', pancia: 1.05, larg: 1.14 }, ciglia: false, vestito: 'camicia', voce: 'zio' },
-  bimbo: { base: { seme: 11, bambino: true, capelli: ['ciuffo', 'rosso'] }, ciglia: false, vestito: 'gioco', voce: 'bimbo' },
+  // [PROPOSTA] facce nuove, da far vedere a Giulio (python3 -m manifesto.fogli volti)
+  zio: { pelata: true, in: (m, W) => W.sottoCappello || W.senzaCapelli || coroncina(m, 'blu'), capelli: 'blu', base: { seme: 9, capelli: ['nessuno', 'blu'], baffi: 'blu', pancia: 1.05, larg: 1.14 }, ciglia: false, vestito: 'camicia', voce: 'zio' },
+  bimbo: { chioma: spettinati, capelli: 'rosso', k: 1.12, base: { seme: 11, bambino: true, capelli: ['nessuno', 'rosso'] }, ciglia: false, vestito: 'gioco', voce: 'bimbo' },
+  narratore: { pelata: true, in: (m, W) => { if (!W.sottoCappello && !W.senzaCapelli) coroncina(m, 'bianco'); barbaLunga(m, 'bianco', .10); }, capelli: 'bianco', base: { seme: 12, capelli: ['nessuno', 'bianco'], baffi: 'bianco', alto: .97 }, ciglia: false, vestito: 'cantastorie', voce: 'narratore' },
   // comparse da vestire: con i costumi storici diventano chi serve
   uomo: { base: { seme: 21, capelli: ['corti', 'blu'] }, ciglia: false, vestito: 'giacca' },
   romano: { base: { seme: 22, capelli: ['corti', 'blu'] }, ciglia: false, vestito: 'toga' },
   donna: { base: { seme: 23, capelli: ['lunghi', 'blu'], orecchini: 'bianco' }, rossetto: 'rosso', ciglia: true, vestito: 'verdeC' },
-  vecchio: { base: { seme: 24, capelli: ['calvo', 'bianco'], barba: 'bianco', baffi: 'bianco', alto: .95 }, ciglia: false, vestito: 'giacca' },
+  vecchio: { pelata: true, in: (m, W) => W.sottoCappello || W.senzaCapelli || coroncina(m, 'bianco'), capelli: 'bianco', base: { seme: 24, capelli: ['nessuno', 'bianco'], barba: 'bianco', baffi: 'bianco', alto: .95 }, ciglia: false, vestito: 'giacca' },
   // personaggi della storia: volto e costume gia' abbinati
   cesare: { base: { seme: 31, capelli: ['corti', 'blu'], naso: .026 }, ciglia: false, vestito: 'togaPorpora', in: (m, W) => W.sottoCappello || alloro(m) },
   dante: { base: { seme: 32, capelli: ['nessuno', 'blu'], naso: .032 }, ciglia: false, vestito: 'dante' },
   leonardo: { base: { seme: 33, capelli: ['nessuno', 'bianco'], baffi: 'bianco' }, chioma: paggio(.36), capelli: 'bianco', k: 1.06, ciglia: false, vestito: 'pittore', in: m => barbaLunga(m) },
   colombo: { base: { seme: 34, capelli: ['nessuno', 'bianco'], naso: .025 }, chioma: paggio(.24), capelli: 'bianco', k: 1.06, ciglia: false, vestito: 'navigatore' },
   galileo: { base: { seme: 35, capelli: ['corti', 'bianco'], baffi: 'bianco' }, ciglia: false, vestito: 'studioso', in: m => barbaLunga(m, 'bianco', .14) },
-  garibaldi: { base: { seme: 36, capelli: ['corti', 'rosso'], barba: 'rosso', baffi: 'rosso' }, ciglia: false, vestito: 'camiciaRossa' },
+  garibaldi: { base: { seme: 36, capelli: ['corti', 'rosso'], baffi: 'rosso' }, rossetto: 'blu', ciglia: false, vestito: 'camiciaRossa', in: m => barbaLunga(m, 'rosso', .045) },
   verdi: { base: { seme: 37, capelli: ['corti', 'bianco'], barba: 'bianco', baffi: 'bianco' }, ciglia: false, vestito: 'gentiluomo' },
 };
 
@@ -52,8 +53,9 @@ export const VESTITI = {
   notte: { di: 'nonna', sopra: 'bianco', gonna: 'bianco', fiori: 'azzurro', scarpe: 'rosso', in: m => { m.p('scialle', 'azzurro', ell(.235, .115, .175, 30), { su: 'busto', y: .345, z: -.012, alfa: .9 }).p('nodo', 'azzurro', unisci([ell(.045, .024, .02).rotateZ(.5).translate(-.035, 0, 0), ell(.045, .024, .02).rotateZ(-.5).translate(.035, 0, 0), cap([0, 0, 0], [-.03, -.09, .01], .014, .02, 8), cap([0, 0, 0], [.03, -.085, .01], .014, .02, 8)]), { su: 'busto', y: .31, z: .175 }); } },
 };
 Object.assign(VESTITI, {
-  camicia: { di: 'zio', sopra: 'bianco', sotto: 'azzurro', scarpe: 'blu', colletto: 'bianco', in: m => { m.p('bretelle', 'rosso', unisci([-1, 1].map(s => cap([s * .085, .005, .150], [s * .105, .40, .095], .014, .014, 7))), { su: 'busto' }); } },
-  gioco: { di: 'bimbo', sopra: 'azzurro', maniche: 'corte', sotto: 'bianco', corti: true, scarpe: 'verde' },
+  camicia: { di: 'zio', sopra: 'bianco', sotto: 'azzurro', scarpe: 'blu', colletto: 'bianco', in: m => { m.p('bretelle', 'rosso', unisci([-1, 1].map(s => tubo([-.03, .02, .07, .12, .17, .22, .27, .33, .37, .40].map(y => { const q = sul(s * Math.asin(Math.min(.97, (.088 - .012 * y) / (raggio(y) + .008))), y, .008), b = 1 - Math.pow((y - .09) / .166, 2) - Math.pow(q[0] / .188, 2); return [q[0], y, Math.max(q[2], b > 0 ? .05 + .153 * Math.sqrt(b) + .006 : 0)]; }), .013, 44, 7))), { su: 'busto' }); } },
+  cantastorie: { di: 'narratore', sopra: 'blu', sotto: 'blu', scarpe: 'rosso', sciarpa: 'rosso', bottoni: 'bianco', in: (m, V) => coppola(m, 'verde', V.k || 1) },
+  gioco: { di: 'bimbo', sopra: 'bianco', righe: 'azzurro', maniche: 'corte', sotto: 'verde', corti: true, scarpe: 'rosso' },
   verdeC: { di: 'donna', sopra: 'bianco', gonna: 'verde', scarpe: 'rosso' },
 });
 const DONNE = new Set(['nonna', 'signora', 'cliente', 'ragazza', 'bimba', 'scooterista']);
