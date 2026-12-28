@@ -100,6 +100,7 @@ Da vedere con `python3 -m manifesto.catalogo <file>`.
 - **arredo**: fornello, frigo, lavello, mensola, pentola, mestoli, treccia, finestra, tavolo, poltrona, letto, abatjour, telefonoFisso, pianta, sportello, transenna, cassetta, sedile, paesaggio, cruscotto
 - **case**: casa, burano, palazzo, casale, trullo, chiesa, campanile, bar, torre, rifugio, ponte, tempio, acquedotto, panni
 - **citta**: lampione, panchina, tavolino, sedia, ombrellone, semaforo, fontana, colonna, bancarella, edicola, scooter, auto, motocarro, barca, gondola, treno, binari, bici, jet
+- **conto**: conto
 - **interni**: macchina, interno, gatto, filo2
 - **milano**: guglie, pioggia, piccione, carla
 - **monumenti**: colosseo, pisa, duomo, faro
