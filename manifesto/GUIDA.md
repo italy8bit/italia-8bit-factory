@@ -108,6 +108,9 @@ una frase più lunga e se ne tiene un pezzo. In `giudica` contano `chiaro` (si c
 3. `python3 -m manifesto.controllo` se si è toccato il motore: i film finiti devono restare identici.
 4. Commit (`PROVA`, `IN REVISIONE`, `APPROVATO`) e push. Nel messaggio a Giulio: il file, che cosa guardare, **le criticità vere**, una domanda sola.
 
+## Archiviare un video finito
+Sempre in `archive/manifesto/<film>/`, mai insieme a quelli della V3. Prima riga del LEGGIMI: `MOTORE: MANIFESTO (non V3)`, seconda: lo stato. Poi una riga in `archive/REGISTRO.md`.
+
 ## Se manca un pezzo
 - **Un oggetto**: `python3 -m manifesto.catalogo` per vedere se c'è già. Se no, una funzione in `js/elementi/`, col nome mai usato (`verifica` trova i doppioni).
 - **Un luogo**: si copia `js/luoghi/bar.js` e si guarda con `python3 -m manifesto.luoghi <nome> --tutto`.

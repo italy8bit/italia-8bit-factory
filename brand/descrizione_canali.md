@@ -1,4 +1,4 @@
-# Descrizione dei canali [PROPOSTA, 28/12/2026]
+# Descrizione dei canali (28/12/2026)
 
 Prima: "🇮🇹 Italy in AI Pixel Art / History • Culture • Landscapes • Traditions • Fun"
 

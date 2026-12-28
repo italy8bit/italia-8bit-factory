@@ -1,7 +1,7 @@
 # Pacchetto pubblicazione: "The Bill of Rome" (28/12/2026)
 
 Video: 60 s, 1080x1920, 30 fps, inglese, loop perfetto. Primo video dello stile Manifesto a uscire.
-Giulio, 28/12: "Controllato da telefono OK, pubblico oggi OK". La pubblicazione la fa lui.
+Giulio, 28/12: "Controllato da telefono OK, pubblico oggi OK". **MOTORE: MANIFESTO (non V3). STATO: PUBBLICATO il 28/12/2026.**
 Originale a piena qualita' (102 MB, non nel repo): `manifesto/clip/bill_of_rome_2.mp4`, si rifa' con `python3 -m manifesto.film bill_of_rome_2`.
 Copertina: `bill_of_rome_2_thumbnail.png`.
 

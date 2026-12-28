@@ -16,14 +16,14 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 - **Pubblicare:** lo decide e lo fa Giulio. Fino a quel momento vale "non si pubblica".
 - Per registrare battute nuove serve lo studio delle voci (`bash manifesto/studio/installa.sh`: circa 12 GB, 5 minuti, provato da zero il 28/12). I campioni delle voci e le battute registrate sono gia' nel repository.
 
-### FINITO il 28/12: `bill_of_rome_2`, 60 s. Lo pubblica Giulio lo stesso giorno ("Controllato da telefono OK, pubblico oggi OK")
+### FINITO il 28/12: `bill_of_rome_2`, 60 s. PUBBLICATO lo stesso giorno (Giulio: "Controllato da telefono OK, pubblico oggi OK")
 > "Dirigi tu, dialogo, scene, camera e tutto quello che pensi possa migliorare." (Giulio, 28/12/2026)
 
 - Copione `regie/bill_of_rome_2_copione.json`, regia `regie/bill_of_rome_2_regia.py` (da rilanciare quando cambiano le voci: riaggancia i tagli). Nato sul ramo `claude/bill-of-rome-2`, unito nel `main` il 28/12 (Giulio: "Salva tutto nel main").
 - **Dialogo APPROVATO** (Giulio, 28/12: "Battute approvate, genera voci"). **Voci registrate e montate**, APPROVATE con la prova animata (Giulio, 28/12: "Tutto perfetto"). Come rifarne una: `voci/bill_of_rome_2/REGISTRA.md`.
-- **Viaggio nel tempo** fra il camino e il Foro (11,0-12,8 s): APPROVATO (Giulio, 28/12: "Ok confermo tutto"). **Render finale fatto** (`python3 -m manifesto.film bill_of_rome_2`): PRONTO, 37 controlli su 40; copia leggera e testi in `archive/bill_of_rome_2/`.
+- **Viaggio nel tempo** fra il camino e il Foro (11,0-12,8 s): APPROVATO (Giulio, 28/12: "Ok confermo tutto"). **Render finale fatto** (`python3 -m manifesto.film bill_of_rome_2`): PRONTO, 37 controlli su 40; copia leggera e testi in `archive/manifesto/bill_of_rome_2/`.
 - **Prova animata con le voci vere:** `python3 -m manifesto.film bill_of_rome_2 --prova`.
-- **Copertina APPROVATA** (Giulio, 28/12: "scelgo la n.1"): `python3 -m manifesto.copertina bill_of_rome_2_solo`. Per i prossimi film: `GUIDA.md`, "La copertina". Caption in `archive/bill_of_rome_2/bill_of_rome_2_caption.txt`.
+- **Copertina APPROVATA** (Giulio, 28/12: "scelgo la n.1"): `python3 -m manifesto.copertina bill_of_rome_2_solo`. Per i prossimi film: `GUIDA.md`, "La copertina". Caption in `archive/manifesto/bill_of_rome_2/bill_of_rome_2_caption.txt`.
 - Se un giorno si ripubblica, il contatore degli anni parte dal 2026 (`ANNI` nella regia).
 - **Pezzi nuovi [PROPOSTA]:** il conto che si srotola (`js/elementi/conto.js`), i senatori che si alzano (`"set": {"inpiedi": "19"}` nel luogo `senato`), un oggetto che segue una mano (`"mano": ["bruto", "D"]` in `cose`).
 
