@@ -23,6 +23,7 @@ Aggiornata il 10/12/2026. La tiene aggiornata Claude Code: Giulio non deve conse
 | `reference/` | Foto e immagini di riferimento di Giulio: solo ispirazione, mai copiate |
 | `audio/` | Voce (campione di Alex in `voice/alex/`) |
 | `archive/` | Video finiti e consegnati (oggi: `pizza30/`, video ufficiale n.1) |
+| `brand/` | **Logo ufficiale** di 8BIT ITALY (colori, fondi chiari, un colore, SVG) e foto profilo; si rifa' con `python3 -m manifesto.logo` |
 | `output/` | Tutto ciò che si guarda: PNG, fogli di contatto, MP4 di prova (gli MP4 non vanno nei commit, salvo dove indicato) |
 
 ## Dove guardare per...

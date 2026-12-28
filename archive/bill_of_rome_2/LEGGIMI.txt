@@ -1,8 +1,8 @@
 ARCHIVIO: "THE BILL OF ROME" 2 (60 s, 9:16, inglese, stile MANIFESTO, loop perfetto)
-VIDEO TERMINATO il 28/12/2026. Giulio: "Ok confermo tutto. Genera render finale". NON PUBBLICATO: lo decide e lo fa Giulio.
+VIDEO TERMINATO il 28/12/2026. Giulio: "Ok confermo tutto. Genera render finale". Pubblicazione: Giulio, 28/12, "Controllato da telefono OK, pubblico oggi OK".
 Primo video finito nello stile Manifesto (lo stile ufficiale resta la V3).
 - bill_of_rome_2_final.mp4: video finale (copia leggera 1080p, H.264 CRF 29, stesso audio)
-- bill_of_rome_2_caption.txt: titolo, caption, descrizione, hashtag, piattaforme [PROPOSTA]
+- bill_of_rome_2_caption.txt: titolo, caption, descrizione, hashtag, piattaforme
 - bill_of_rome_2_qa.txt: controlli sull'originale
 - bill_of_rome_2_contatto.jpg: un fotogramma ogni 0,5 s
 - bill_of_rome_2_thumbnail.png: copertina scelta da Giulio il 28/12 (schema SOLO, "WHO PAID?")

@@ -2,7 +2,7 @@
 
 Per chi lavora (Claude) in una sessione normale: si parte dai pezzi pronti e si scrive **un solo file**, il copione. Niente codice nuovo se non
 manca davvero qualcosa. I nomi da usare stanno in **`NOMI.md`**. Le regole di stile in `SCHEDA.md`, i personaggi in `CAST.md`.
-Ricorda: Manifesto è in prova, i video non si pubblicano; dopo ogni passo segnato **[OK]** ci si ferma e si aspetta Giulio.
+Ricorda: Manifesto è in prova, un video si pubblica solo se Giulio lo dice per quel video (il primo: "The Bill of Rome" 2, 28/12); dopo ogni passo segnato **[OK]** ci si ferma e si aspetta Giulio.
 
 ## I passi
 | | Cosa | Comando | Si consegna |
