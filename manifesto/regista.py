@@ -15,7 +15,7 @@ def secondo(x, voce, inizio=0.):
     m = TEMPO.match(x); b = (voce or {}).get("battute", {}).get(m[1]) if m else None
     if not b: raise ValueError(f'tempo "{x}": non trovo la battuta')
     if m[2]:
-        w = next((w for w in b["parole"] if pul(w["p"]).startswith(m[2].lower())), None)
+        q = m[2].lower(); w = next((w for w in b["parole"] if pul(w["p"]) == q), None) or next((w for w in b["parole"] if pul(w["p"]).startswith(q)), None)      # prima la parola intera ("to" non e' "took"), poi l'inizio
         if not w: raise ValueError(f'tempo "{x}": la battuta {m[1]} non dice "{m[2]}" ({b["testo"]})')
         b = w
     return round((b["a"] if m[3] else b["da"]) + float(m[4] or 0) - inizio, 3)
