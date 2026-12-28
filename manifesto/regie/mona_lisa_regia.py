@@ -79,7 +79,7 @@ scene = [
  dict(titolo="Dietro il vetro", da=S14, a=S15, succede="Oggi. Di nuovo sul muro, dietro un vetro spesso. Tutti le chiedono ancora perche' sorride. Lei lo sa, e adesso anche noi", camera="mezza figura col vetro, poi il viso; la luce si spegne e torna la notte dell'inizio", luce="giorno, poi resta solo il faro",
   testi=[dict(testo="*TODAY*", da=.15, a=round(T("27:behind") - S14, 2), y=104, h=28, entra="neon", passo=.08)],
   opz=dict(luogo="louvre", luce=[[-9, "giorno"], ["28:ask-0.2", "notte", .9]], pelle=2, chi=dict(lisa=lisa("quadro", opzioni=dict(vetro=True), guarda="noi")), facce=dict(lisa=[[-9, "contenta"], ["27:behind", "annoiata"], ["28-0.2", "scettica"], ["28:smiling-0.35", "gioconda", .6]]), azioni=dict(lisa=[[-9, "fermo"], ["27:behind-0.1", "boh"], ["27>+0.1", "fermo"]]),
-   inquadra=[L(0, [.45, 1.60, 1.5], [0, 1.52, -2.4], 34, mossa="avanti", quanto=.12), P("28-0.2", "primissimo", "lisa", lato=6, mossa="avanti", quanto=.16)])),
+   inquadra=[L(0, [.45, 1.60, 1.5], [0, 1.52, -2.4], 34, mossa="avanti", quanto=.26), P("28-0.2", "primissimo", "lisa", lato=6, mossa="avanti", quanto=.16)])),
  dict(titolo="Si ricomincia", da=S15, a=FINE, come=1, t0=-PRIMA, succede="Di nuovo il quadro immobile nel buio: la risposta e' la prima frase del video", camera="la stessa ripresa dell'inizio, presa prima", luce=""),
 ]
 for i, s in enumerate(scene): s.update(n=i + 1, nome="scena"); s.setdefault("testi", []); s.setdefault("suono", ""); s.get("opz", {}).update(calmo=True)

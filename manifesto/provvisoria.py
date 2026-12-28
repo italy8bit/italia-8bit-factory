@@ -25,6 +25,11 @@ def bip(P, da, fine, nota):
     return y
 
 
+def morbida(x):
+    """La forza della voce sale e scende in un quinto di secondo, come nelle registrazioni: se scatta da zero a cento la testa trema."""
+    f = np.hanning(9)[1:-1]; return [int(v) for v in np.round(np.convolve(x, f / f.sum(), "same"))]
+
+
 def fai(film):
     C = json.load(open(os.path.join(QUI, "regie", film + "_copione.json"), encoding="utf8")); dove = os.path.join(QUI, "voci", film); os.makedirs(dove + "/prove", exist_ok=True); n = int(C["durata"] * FPS); B, M, prima, finte = {}, {}, 0., []
     for b in C["battute"]:
@@ -38,7 +43,7 @@ def fai(film):
                     for k in "ale": m[k][i] = q[k][j]
         else:
             s = stima(dict(durata=C["durata"], battute=[dict(ritmo=C.get("ritmo", 1)) | b | dict(da=prima + b["dopo"])])); v = s["battute"][b["n"]]; P, da, fine = v["parole"], v["da"], v["a"] + .06; finte.append(b["n"]); scrivi(f"{dove}/{b['n']}.wav", bip(P, da, fine, NOTE.get(chi, 200)))
-            for k in "ale": m[k] = [y or x for x, y in zip(m[k], s["bocca"][chi][k])]
+            for k in "ale": m[k] = [y or x for x, y in zip(m[k], s["bocca"][chi][k] if k == "a" else morbida(s["bocca"][chi][k]))]
         B[b["n"]] = dict(da=round(da, 3), a=round(fine, 3), chi=chi, testo=testo, testo_segnato=b["testo"], parole=P, scritta=b.get("scritta")); prima = P[-1]["a"]; print(f"{b['n']} {chi:9s} {P[0]['da']:6.2f} -> {prima:6.2f}  {'bip ' if b['n'] in finte else 'vera'}  {testo}")
     json.dump(dict(fps=FPS, battute=B, bocca=M, provvisorie=finte), open(os.path.join(QUI, "regie", film + "_voce.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":")); print("da registrare:", ", ".join(finte))
 
