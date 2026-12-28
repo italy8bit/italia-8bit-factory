@@ -50,4 +50,5 @@ Vincenzo parla inglese con accento italiano; guardia, agente e idraulico possono
 5. `python manifesto/voce_studio.py prepara mona_lisa`: riscrive i WAV, `prove/*.flac` e `regie/mona_lisa_voce.json`. **E' il passo che serve al video**: dice quando parte ogni parola e come si muove la bocca.
    L'ultima battuta (28) deve finire entro **89,0 s**. Se sfora si abbassa qualche `"dopo"`: prima 11, 12, 13, 18, 20. Mai quelli di 08, 10, 15, 22 e 24: sono i silenzi che fanno ridere.
 6. `python3 manifesto/regie/mona_lisa_regia.py` e `python3 -m manifesto.verifica mona_lisa`: i tagli si riagganciano da soli.
+   **Prima del push** unire gli aggiornamenti del ramo: `git fetch origin claude/lucid-bell-u6gsjo && git merge --no-edit FETCH_HEAD`. La regia (`mona_lisa_regia.py`), le scene e i personaggi valgono come sono sul ramo; copione, WAV e `mona_lisa_voce.json` valgono come li ha fatti lo studio. Se si scontra `regie/mona_lisa.json` non si corregge a mano: si rilancia `python3 manifesto/regie/mona_lisa_regia.py` e lo riscrive.
 7. Commit `PROVA: voci di The Man Who Stole the Mona Lisa` e push sullo stesso ramo. Niente render, niente `main`.
