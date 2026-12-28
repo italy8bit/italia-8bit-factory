@@ -101,7 +101,7 @@ def firma(img, y=588):
 
 def posa_di(c):
     """Dallo schema alla posa completa: dove stanno, dove guardano, da dove li prende la camera."""
-    due = c["schema"] == "duello"; L = lambda k, no=None: [c.get(k, no)] if not due else c.get(k, [no, no]); N = ["a", "b"][:1 + due]; zoom = c.get("zoom", 1.); t = c["tinta"]
+    due = c["schema"] == "duello"; L = lambda k, no=None: [c.get(k, no)] if not due else c.get(k, [no, no]); N = ["a", "b"][:1 + due]; zoom = c.get("zoom", 1.); t = c["tinta"]; t = [t, t] if due and isinstance(t, str) else t      # duello su un colore solo: niente taglio
     chi = {n: dict(attore=a, opzioni=dict(carnagione=2), dove=[(-.40, .40)[i], 0, (34, -34)[i]] if due else [.20, -.4, -16] if c["schema"] == "cosa" else "centro", guarda=[(.5, -.5)[i], 1.40, 1.1] if due else "noi") | (dict(vestito=v) if v else {}) for i, (n, a, v) in enumerate(zip(N, L("chi"), L("vestito")))}
     cam = dict(solo=dict(pos=[.16, 1.55, 2.72], guarda=[0, 1.58, 0], fov=34.5), duello=dict(pos=[0, 1.55, 3.7], guarda=[0, 1.60, 0], fov=34), cosa=dict(pos=[-.12, .78, 2.15], guarda=[-.02, 1.47, -.4], fov=48))[c["schema"]]; cam["pos"] = [g + (p - g) / zoom for p, g in zip(cam["pos"], cam["guarda"])]
     gesti = {n: [[-9, *g]] if isinstance(g, list) else [[-9, g]] for n, g in zip(N, L("gesto", "fermo"))}; q = dict(chi=chi, facce={n: [[-9, f]] for n, f in zip(N, L("faccia", "neutra"))}, azioni=gesti, set=dict(dietro=LUCE.get(t[0], t[0]), dietro2=LUCE.get(t[1], t[1])) if due else dict(dietro=LUCE.get(t, t)), cam=cam)

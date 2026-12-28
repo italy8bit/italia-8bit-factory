@@ -1,0 +1,41 @@
+# Pacchetto pubblicazione: "The Man Who Stole the Mona Lisa" (28/12/2026)
+
+Video: 90 s, 1080x1920, 30 fps, inglese, loop perfetto. **MOTORE: MANIFESTO (non V3). STATO: FINITO, NON PUBBLICATO (decide Giulio).**
+Originale a piena qualita' (non nel repo): `manifesto/clip/mona_lisa.mp4`, si rifa' con `python3 -m manifesto.film mona_lisa`.
+
+## Instagram Reels
+He stole the Mona Lisa. Then he got stuck behind a locked door. A plumber let him out. 🔧🖼️
+
+The museum needed a whole day to notice she was gone.
+
+✅ True: the plumber, Picasso questioned by the police, thousands of people staring at an empty wall, two years in a trunk.
+❌ Not true: the socks. (We think.)
+
+Tag the friend who would need a plumber to finish a heist. 👇🇮🇹
+
+#history #monalisa #arthistory #italianhumor #pixelart
+
+## TikTok
+He stole the Mona Lisa... and a plumber had to let him out. 🔧🖼️ Tag the friend with no plan B. #history #monalisa #arthistory #italianhumor #pixelart
+
+## YouTube Shorts
+Titolo: The Man Who Stole the Mona Lisa 🖼️ #shorts
+Descrizione:
+Paris, 1911. A handyman walks out of the Louvre with the Mona Lisa. The museum needs a whole day to notice.
+True: the plumber, Picasso questioned by the police, thousands of people staring at an empty wall, two years in a trunk. Not true: the socks. (We think.)
+#history #monalisa #pixelart
+
+## Primo commento, da fissare in alto
+Be honest: did you also think Napoleon stole her? 👀
+
+## Varianti della prima riga
+1. "Best career move she ever made. 🖼️"
+2. "Two years in a trunk. With his socks. 🧦"
+
+## Se qualcuno contesta nei commenti
+- "Seven months?" -> First sentence: one year and 15 days. On appeal it became seven months and a few days, and he walked free.
+- "The policeman and the table?" -> That detail is told about the case, but we can't prove it. The police visit to his home is real.
+- "Leonardo sold it to France?" -> Leonardo most likely brought it with him to France in 1516. Napoleon did not steal it.
+
+## Fatti ricontrollati il 28/12/2026
+Tabella e fonti in `docs/fonti/gioconda_furto.md`. La notizia piu' debole e' il verbale firmato sul tavolo (solo Wikipedia).

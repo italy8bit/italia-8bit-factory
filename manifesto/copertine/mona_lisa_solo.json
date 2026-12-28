@@ -1,0 +1,24 @@
+{
+ "schema": "solo",
+ "tinta": "azzurro",
+ "cartellino": "PARIS, 1911",
+ "titolo": [
+  "I WAS",
+  "*KIDNAPPED!*"
+ ],
+ "chi": "monnalisa",
+ "faccia": "scandalizzata",
+ "gesto": "boh",
+ "zoom": 1.22,
+ "copre": -10,
+ "cose": [
+  {
+   "e": "calzinoInTesta",
+   "nome": "calzino",
+   "addosso": [
+    "a",
+    "capo"
+   ]
+  }
+ ]
+}

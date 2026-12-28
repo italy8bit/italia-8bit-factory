@@ -1,0 +1,46 @@
+{
+ "schema": "duello",
+ "tinta": "verde",
+ "cartellino": "PARIS, 1911",
+ "titolo": [
+  "STOLEN BY",
+  "*THIS GUY*"
+ ],
+ "chi": [
+  "vincenzo",
+  "monnalisa"
+ ],
+ "faccia": [
+  "colpevole",
+  "annoiata"
+ ],
+ "gesto": [
+  "boh",
+  "fermo"
+ ],
+ "posa": {
+  "chi": {
+   "a": {
+    "attore": "vincenzo",
+    "opzioni": {
+     "carnagione": 2
+    },
+    "dove": [
+     -0.36,
+     0,
+     14
+    ],
+    "guarda": "noi"
+   },
+   "b": {
+    "attore": "monnalisa",
+    "dove": "quadroD",
+    "guarda": [
+     -0.5,
+     1.6,
+     0.5
+    ]
+   }
+  }
+ }
+}
