@@ -20,8 +20,9 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 > "Dirigi tu, dialogo, scene, camera e tutto quello che pensi possa migliorare." (Giulio, 28/12/2026)
 
 - Copione `regie/bill_of_rome_2_copione.json`, regia `regie/bill_of_rome_2_regia.py` (da rilanciare quando cambiano le voci: riaggancia i tagli). Ramo `claude/bill-of-rome-2`.
-- **Dialogo APPROVATO** (Giulio, 28/12: "Battute approvate, genera voci"). **Voci registrate e montate**, prove scelte da Claude: aspettano l'orecchio di Giulio. Come rifarne una: `voci/bill_of_rome_2/REGISTRA.md`.
-- **Prova animata con le voci vere:** `python3 -m manifesto.film bill_of_rome_2 --prova`. Dopo l'ok di Giulio: render completo, poi copertina, titolo, descrizione.
+- **Dialogo APPROVATO** (Giulio, 28/12: "Battute approvate, genera voci"). **Voci registrate e montate**, APPROVATE con la prova animata (Giulio, 28/12: "Tutto perfetto"). Come rifarne una: `voci/bill_of_rome_2/REGISTRA.md`.
+- **Viaggio nel tempo** fra il camino e il Foro (11,0-12,8 s): stacchetto mandato a Giulio il 28/12, aspetta il suo ok; poi render completo (`python3 -m manifesto.film bill_of_rome_2`) e `verifica --video`.
+- **Prova animata con le voci vere:** `python3 -m manifesto.film bill_of_rome_2 --prova`. Dopo il render: copertina, titolo, descrizione.
 - **Pezzi nuovi [PROPOSTA]:** il conto che si srotola (`js/elementi/conto.js`), i senatori che si alzano (`"set": {"inpiedi": "19"}` nel luogo `senato`), un oggetto che segue una mano (`"mano": ["bruto", "D"]` in `cose`).
 
 ## 2. Alex in 3D (Andrei)

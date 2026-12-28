@@ -25,6 +25,14 @@ def modi(d, f, P, n=0., q0=60, fa=200, fz=3000, seme=0):
 
 
 # ------------------------------------------------------------------ rumori
+@_e(EFFETTI, "riavvolge", "il viaggio nel tempo: il nastro si riavvolge, il ticchettio corre e tutto si ferma di colpo; dura = secondi fino all'arrivo", 1.)
+def riavvolge(dura=1.5):
+    d = dura + .35; t = tempo(d); u = np.clip(t / dura, 0, 1); via = np.where(t < dura, 1., np.exp(-(t - dura) * 22)); r = rumore(d, 77)
+    aria = (filtra(r, 250, 1100, 1) * (1 - u) * 1.3 + filtra(r, 1200, 6500, 1) * u ** 1.6 * .8) * (.25 + .75 * u ** 1.3) * (1 + .35 * np.sin(P2 * np.cumsum(7 + 16 * u) / SR))
+    f = 1250 * (110 / 1250) ** (u ** .8) * (1 + .05 * np.sin(P2 * np.cumsum(9 + 12 * u) / SR)); nastro = (np.sin(P2 * np.cumsum(f) / SR) + .4 * np.sin(P2 * 1.5 * np.cumsum(f) / SR)) * .17 * np.sin(np.pi * np.clip(u, .02, .98)) ** .6; o = (aria * .8 + nastro) * via * busta(len(t), .05, .05)
+    q, k, tic = 0., .17, []
+    while q < dura - .03: tic.append((q, modi(.05, 2500 if len(tic) % 2 else 1900, ((1, 1, 95), (2.7, .4, 130)), .8, 160, 1500, 8000, len(tic) % 7), .55)); q += k; k = max(.036, k * .86)
+    return o + somma(d, tic)
 SUOLI = dict(legno=(130, .9, 90, 1400, 45), pietra=(210, .5, 500, 5200, 80), marmo=(260, .6, 900, 7000, 70), erba=(90, .25, 300, 2600, 34), sabbia=(85, .35, 260, 3200, 26), piastrelle=(240, .5, 700, 6000, 85))
 @_e(EFFETTI, "passo", "un passo; suolo = legno pietra marmo erba sabbia piastrelle", .8)
 def passo(suolo="pietra", seme=0):

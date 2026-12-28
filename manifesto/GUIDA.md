@@ -69,6 +69,13 @@ Ogni scena ha `inquadra`: un elenco di piani. I tempi si agganciano alla voce, c
    chi tiene un oggetto usa `tieni` (braccio fermo) e, quando serve, `["03:parola", "tieni", {"scuoti": 1, "da": 1}]`; chi parla senza gesto scritto muove le mani da solo: con `"calmo": true` nella scena seguono la frase e non la sillaba (metterlo sempre); `racconta` smette di sfregare le mani con `{"per": 0.8, "da": 1}`.
 7. In piedi vicini: segni `sinistra` e `destra`. Chi parla a noi: `"guarda": "noi"`.
 
+### Viaggio nel tempo (da oggi a una storia di ieri)
+Tre pezzi pronti, l'esempio e' in `regie/bill_of_rome_2_regia.py`:
+1. la camera si tuffa in qualcosa della scena di oggi (camino, finestra, libro): due piani con `pos`, il secondo con `"passa": 0.4, "come": "entra"`;
+2. una scena di circa un secondo nel luogo `tempo` (tunnel di quadranti d'orologio): `"set": {"dura": 1.1, "cose": [["scooter", 0.6, 165, 0.8, {...}], ...]}` = oggetto, quando ci passa accanto, angolo, distanza dal centro. Gli oggetti vanno dal piu' recente al piu' antico; il contatore degli anni sono testi con `"secco": true`;
+3. `"varco": {"dura": 0.27, "centro": [180, 322], "colore": "azzurro"}` su una scena: si apre a cerchio da quel punto mentre quella prima si avvita. Vale fra due scene qualsiasi.
+Il suono e' `riavvolge` (`dura` = secondi fino all'arrivo) con un `colpo` all'arrivo. Una volta per film: se torna spesso non sorprende piu'.
+
 ## Il suono
 Si scrive in `"suono"` (spiegazione completa in cima a `partitura.py`). Il banco tiene da solo voce > musica > effetti. Ambiente e passi si mettono da soli.
 - Un film, **un tema**: lo stesso motivo cambia vestito con l'umore. Meglio 2 o 3 umori in 30 secondi che sei.

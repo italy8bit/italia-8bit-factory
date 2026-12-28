@@ -23,19 +23,19 @@
    {
     "umore": "furbo",
     "da": 6.133333333333334,
-    "a": 11.366666666666667,
+    "a": 11.066666666666666,
     "volume": -2,
     "esce": "taglio"
    },
    {
     "umore": "roma",
-    "da": 11.366666666666667,
+    "da": 12.5,
     "a": "07:still",
     "esce": "taglio"
    },
    {
     "umore": "duello",
-    "da": 20.799999999999997,
+    "da": 21.73333333333333,
     "a": "09>+0.4",
     "esce": "taglio"
    },
@@ -66,7 +66,7 @@
    },
    {
     "umore": "tensione",
-    "da": 58.266666666666666,
+    "da": 58.56666666666667,
     "a": 60
    }
   ],
@@ -75,6 +75,19 @@
     "02:bill",
     "colpo",
     1
+   ],
+   [
+    11.066666666666666,
+    "riavvolge",
+    1,
+    {
+     "dura": 1.433
+    }
+   ],
+   [
+    12.5,
+    "colpo",
+    0
    ],
    [
     "07:still",
@@ -96,7 +109,7 @@
     -3
    ],
    [
-    57.266666666666666,
+    57.56666666666667,
     "sale",
     -4
    ]
@@ -364,9 +377,9 @@
   {
    "titolo": "Il nipote non ci crede",
    "da": 5.733333333333333,
-   "a": 11.366666666666667,
-   "succede": "Eravamo dentro un racconto: il nonno e il nipote davanti al camino",
-   "camera": "campo largo, nipote, nonno, faccia del nipote",
+   "a": 11.466666666666667,
+   "succede": "Eravamo dentro un racconto: il nonno e il nipote davanti al camino. Poi si parte: dentro il fuoco",
+   "camera": "campo largo, nipote, nonno, faccia del nipote, tuffo nel camino",
    "luce": "solo il fuoco",
    "opz": {
     "luogo": "salotto",
@@ -443,6 +456,38 @@
       "piano": "primissimo",
       "chi": "nipote",
       "lato": -12
+     },
+     {
+      "da": "04>+0.21",
+      "pos": [
+       0,
+       1.34,
+       4.1
+      ],
+      "guarda": [
+       0,
+       0.95,
+       -2.3
+      ],
+      "fov": 52,
+      "trema": 0
+     },
+     {
+      "da": "04>+0.244",
+      "pos": [
+       0,
+       0.56,
+       -1.45
+      ],
+      "guarda": [
+       0,
+       0.5,
+       -2.4
+      ],
+      "fov": 52,
+      "trema": 0,
+      "passa": 0.4,
+      "come": "entra"
      }
     ],
     "calmo": true
@@ -453,9 +498,269 @@
    "suono": ""
   },
   {
+   "titolo": "Indietro nel tempo",
+   "da": 11.466666666666667,
+   "a": 12.5,
+   "succede": "Dal fuoco si cade in un tunnel di quadranti che girano all'indietro: volano via il libro del nipote, la tv, lo scooter, la sfera armillare, lo scudo romano. Gli anni scorrono fino al 44 a.C.",
+   "camera": "dritta dentro il tunnel, sempre piu' veloce",
+   "luce": "i quadranti si accendono da soli, in fondo c'e' il giorno",
+   "varco": {
+    "dura": 0.2,
+    "centro": [
+     180,
+     330
+    ],
+    "colore": "rosso",
+    "giro": 0.8
+   },
+   "testi": [
+    {
+     "testo": "*2026*",
+     "da": 0.0,
+     "a": 0.0667,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*2018*",
+     "da": 0.0667,
+     "a": 0.1333,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*2011*",
+     "da": 0.1333,
+     "a": 0.2,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*2003*",
+     "da": 0.2,
+     "a": 0.2667,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*1995*",
+     "da": 0.2667,
+     "a": 0.3333,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*1985*",
+     "da": 0.3333,
+     "a": 0.4,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*1970*",
+     "da": 0.4,
+     "a": 0.4667,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*1959*",
+     "da": 0.4667,
+     "a": 0.5333,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*1953*",
+     "da": 0.5333,
+     "a": 0.6,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*1948*",
+     "da": 0.6,
+     "a": 0.6667,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*1778*",
+     "da": 0.6667,
+     "a": 0.7333,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*1538*",
+     "da": 0.7333,
+     "a": 0.8,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*954*",
+     "da": 0.8,
+     "a": 0.8667,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*304*",
+     "da": 0.8667,
+     "a": 0.9333,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*44 B.C.*",
+     "da": 0.9333,
+     "a": 1.0333,
+     "y": 136,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    }
+   ],
+   "opz": {
+    "luogo": "tempo",
+    "set": {
+     "dura": 1.033,
+     "cose": [
+      [
+       "libro",
+       0.3,
+       215,
+       0.72,
+       {
+        "s": 0.62,
+        "o": {
+         "colore": "verde"
+        },
+        "da": [
+         1.1,
+         0.3,
+         0
+        ],
+        "gira": [
+         1.5,
+         1.2,
+         2.2
+        ]
+       }
+      ],
+      [
+       "televisore",
+       0.44,
+       40,
+       0.85,
+       {
+        "s": 0.6,
+        "y": -0.45
+       }
+      ],
+      [
+       "scooter",
+       0.6,
+       165,
+       0.8,
+       {
+        "s": 0.8,
+        "y": -0.5,
+        "da": [
+         0,
+         -0.5,
+         0
+        ],
+        "gira": [
+         0.3,
+         1.2,
+         0.5
+        ]
+       }
+      ],
+      [
+       "armillare",
+       0.78,
+       330,
+       0.78,
+       {
+        "s": 1.9,
+        "y": -0.8
+       }
+      ],
+      [
+       "scudo",
+       0.95,
+       120,
+       0.75,
+       {
+        "s": 1.2,
+        "y": -0.6,
+        "gira": [
+         0.4,
+         0.9,
+         0.8
+        ]
+       }
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "guarda": [
+       0,
+       0,
+       -10
+      ],
+      "fov": 74,
+      "trema": 0
+     }
+    ],
+    "calmo": true
+   },
+   "n": 3,
+   "nome": "scena",
+   "suono": ""
+  },
+  {
    "titolo": "Il padrone del mondo",
-   "da": 11.366666666666667,
-   "a": 20.4,
+   "da": 12.5,
+   "a": 21.333333333333332,
    "succede": "Cesare nel Foro, padrone di tutto. Poi qualcosa lo spaventa",
    "camera": "gru sul Foro, dal basso come una statua, giro intorno, zoom sugli occhi",
    "luce": "mattina piena",
@@ -463,7 +768,7 @@
     {
      "testo": "*ROME*",
      "da": 0.12,
-     "a": 2.43,
+     "a": 2.27,
      "y": 104,
      "h": 36,
      "entra": "neon",
@@ -471,15 +776,24 @@
     },
     {
      "testo": "44 B.C.",
-     "da": 1.13,
-     "a": 2.43,
+     "da": 0,
+     "a": 2.27,
      "y": 152,
      "h": 20,
-     "entra": "neon",
-     "passo": 0.05,
+     "entra": "fisso",
      "glow": 7
     }
    ],
+   "varco": {
+    "dura": 0.27,
+    "centro": [
+     180,
+     322
+    ],
+    "colore": "azzurro",
+    "giro": 1.3,
+    "parte": 26
+   },
    "opz": {
     "luogo": "foro",
     "luce": "mattina",
@@ -555,14 +869,14 @@
     ],
     "calmo": true
    },
-   "n": 3,
+   "n": 4,
    "nome": "scena",
    "suono": ""
   },
   {
    "titolo": "Il litigio",
-   "da": 20.4,
-   "a": 47.666666666666664,
+   "da": 21.333333333333332,
+   "a": 48.13333333333333,
    "succede": "Il conto, la scusa, l'insalata, i sette dolci. Un gradino alla volta, finche' si alza tutto il Senato",
    "camera": "campo e controcampo sempre piu' vicini; raso terra quando il conto si srotola; dall'alto nel silenzio; dal basso quando si alzano",
    "luce": "un raggio dall'alto, poi restano solo i bracieri",
@@ -969,7 +1283,7 @@
       "quanto": 0.14
      },
      {
-      "da": "19>+0.35",
+      "da": "19>+0.28",
       "piano": "primissimo",
       "chi": "cesare",
       "lato": 8,
@@ -985,15 +1299,15 @@
     ],
     "calmo": true
    },
-   "n": 4,
+   "n": 5,
    "nome": "scena",
    "testi": [],
    "suono": ""
   },
   {
    "titolo": "La morale",
-   "da": 47.666666666666664,
-   "a": 58.766666666666666,
+   "da": 48.13333333333333,
+   "a": 59.06666666666667,
    "succede": "Il nonno chiude la leggenda. Il nipote fa due domande: la prima ha una risposta terribile, la seconda fa ricominciare il video",
    "camera": "nonno, nipote, nonno: chi ascolta conta quanto chi parla",
    "luce": "solo il fuoco",
@@ -1118,21 +1432,21 @@
     ],
     "calmo": true
    },
-   "n": 5,
+   "n": 6,
    "nome": "scena",
    "testi": [],
    "suono": ""
   },
   {
    "titolo": "Si ricomincia",
-   "da": 58.766666666666666,
+   "da": 59.06666666666667,
    "a": 60,
    "come": 1,
-   "t0": -1.2333,
+   "t0": -0.9333,
    "succede": "Di nuovo gli occhi di Cesare: la risposta alla domanda e' la prima frase del video",
    "camera": "la stessa ripresa dell'inizio, presa prima",
    "luce": "",
-   "n": 6,
+   "n": 7,
    "nome": "scena",
    "testi": [],
    "suono": ""
