@@ -12,7 +12,7 @@ import { FACCE } from './facce.js';
 import { borsa } from './vari.js';
 import { GENTE } from './gente.js';
 import { alex } from './alex.js';
-import { chiomaLisa, incornicia, baffiManubrio } from './rapimento.js';
+import { chiomaLisa, incornicia, baffiManubrio, gestiVincenzo } from './rapimento.js';
 
 /** Chi e': quello che non cambia mai. voce = campione in voci/. */
 export const VOLTI = {
@@ -37,7 +37,7 @@ export const VOLTI = {
   garibaldi: { base: { seme: 36, capelli: ['corti', 'rosso'], baffi: 'rosso' }, rossetto: 'blu', ciglia: false, vestito: 'camiciaRossa', in: m => barbaLunga(m, 'rosso', .045) },
   // il furto della Gioconda [PROPOSTA]
   gioconda: { base: { seme: 41, capelli: ['nessuno', 'blu'], alto: .60 }, chioma: chiomaLisa, capelli: 'blu', rossetto: 'rosso', ciglia: true, vestito: 'gioconda', voce: 'fiamma', dopo: (m, o) => incornicia(m, o) },
-  vincenzo: { base: { seme: 42, capelli: ['corti', 'blu'], alto: .95, naso: .026 }, ciglia: false, vestito: 'camice', in: m => baffiManubrio(m) },
+  vincenzo: { base: { seme: 42, capelli: ['corti', 'blu'], alto: .95, naso: .026 }, ciglia: false, vestito: 'camice', in: m => baffiManubrio(m), dopo: m => gestiVincenzo(m) },
   verdi: { base: { seme: 37, capelli: ['corti', 'bianco'], barba: 'bianco', baffi: 'bianco' }, ciglia: false, vestito: 'gentiluomo' },
 };
 

@@ -14,7 +14,7 @@ import numpy as np
 from . import effetti as F, suono as S, umori as U
 from .regista import risolvi, secondo
 SR = S.SR
-STANZA = dict(senato=.30, teatro=.24, foro=.10, salotto=.10, cucina=.12, bar=.12, bottega=.14, ufficio=.12, soggiorno=.10, treno=.10, auto=.08, nero=.05)      # quanto rimbomba la voce in ogni luogo
+STANZA = dict(senato=.30, teatro=.24, foro=.10, salotto=.10, cucina=.12, bar=.12, bottega=.14, ufficio=.12, soggiorno=.10, treno=.10, auto=.08, nero=.05, louvre=.20, scala=.24, tribunale=.20, mansarda=.08)      # quanto rimbomba la voce in ogni luogo
 
 
 class Pista:

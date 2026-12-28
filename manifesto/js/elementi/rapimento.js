@@ -4,6 +4,7 @@ import { T, Modello, box, boxR, cil, sfera, ell, toro, cap, tubo, poli, rett, di
 import { mix, clamp, tra, curva } from '../palco.js';
 import { ANIME, MANI } from './persone.js';
 import { ATTI } from './recita.js';
+import { BAGNI } from './bagnanti.js';
 const Q = Math.PI / 2, W = .80, H = 1.02, Y = .885, F = .035;      // finestra della cornice (metri della persona a grandezza naturale), dove comincia, fin dove sporge in avanti
 
 /** I capelli: riga in mezzo, lisci sulla fronte, ciocche ondulate fin sulle spalle. */
@@ -33,7 +34,8 @@ export function incornicia(m, o = {}) {
   const via = /^(bacino|busto|gonna|gamba|scarpa|corti|colletto)/; m.pezzi = m.pezzi.filter(q => !via.test(q.parte)); const S = m.nodo('quadro'); S.scale.setScalar(m.scala);
   m.p('vestito', 'verde', tornio([[0, .145], [.186, .145], [.186, .2], [.184, .3], [.164, .372], [.118, .405], [0, .405]], 30).scale(1, 1, .82), { su: 'busto', scuro: true, alfa: 1, lucido: .3 }).p('pettoL', 'bianco', telo((u, v) => { const a = (u - .5) * 1.9, y = mix(.418, .300 + .035 * Math.pow(Math.abs(u - .5) * 2, 2), v), r = mix(.098, .180, Math.pow(v, .75)); return [r * Math.sin(a), y, .82 * r * Math.cos(a) + .008]; }, 16, 7), { su: 'busto', alfa: 1, lucido: .3 }).p('scolloL', 'rosso', tubo(Array.from({ length: 15 }, (_, i) => { const u = i / 14, a = (u - .5) * 1.9, y = .300 + .035 * Math.pow(Math.abs(u - .5) * 2, 2); return [.186 * Math.sin(a), y, .82 * .186 * Math.cos(a) + .008]; }), .009, 40, 6), { su: 'busto', alfa: 1 });
   m.pezzi.filter(q => q.parte === 'pettoL').forEach(q => { q.pelle = true; }); m.pezzi.filter(q => q.parte === 'arcoC').forEach(q => q.g.scale(.92, .62, .7));      // sopracciglia sottili: nel quadro quasi non ci sono, ma servono a recitare
-  paesaggio(m, 'quadro'); if (o.cornice !== false) cornice(m, 'quadro', o.colore); if (o.vetro) m.p('teca', 'azzurro', box(W + .30, H + .30, .012).translate(0, Y - .15, 0), { su: 'quadro', z: .42, alfa: .10, vetro: true, ombra: false });
+  paesaggio(m, 'quadro'); if (o.cornice !== false) cornice(m, 'quadro', o.colore); if (o.vetro) { const x = W / 2 + .19, y0 = Y - .19, y1 = Y + H + .19, z = .40; m.p('teca', 'azzurro', unisci([[-x, y0, x, y0], [x, y0, x, y1], [x, y1, -x, y1], [-x, y1, -x, y0]].map(([a, b, c, d]) => cap([a, b, z], [c, d, z], .011))), { su: 'quadro', luce: .5, ombra: false, alfa: 1 }).p('perniT', 'bianco', unisci([[-x, y0], [x, y0], [x, y1], [-x, y1]].map(([a, b]) => unisci([sfera(.030, 12).translate(a, b, z), cap([a, b, z], [a, b, -.25], .010)]))), { su: 'quadro', lucido: .9, ombra: false });      // il vetro e' solo bordo e riflessi: una lastra piena toglierebbe il colore della pelle
+    m.p('riflessiT', 'bianco', unisci([[-.52, .30, .030], [-.44, .30, .012], [.30, -.46, .022]].map(([a, b, g]) => estrudi(poli([[a, Y + H * .5 + b], [a + g, Y + H * .5 + b], [a + g + .20, Y + H * .5 + b + .30], [a + .20, Y + H * .5 + b + .30]]), .003))), { su: 'quadro', z, luce: .8, ombra: false, alfa: .5, lucido: 0 }); }
   m.atti = { ...ANIME, ...ATTI, fermo: composta, cammina: (t, n, q) => { const p = composta(t, n, q), f = (q.fase ?? t) * 6.2832; p.corpo.y = 0; p.testa.rz = .05 * Math.sin(f); p.testa.rx = .03 * Math.cos(f * 2); return p; } }; m.velocita = 1.1; m.posa(composta(0, m, {})); return m;
 }
 
@@ -65,3 +67,32 @@ export function cordone(o = {}) { const m = new Modello('cordone'), L = o.l || 1
 
 /** I baffi di Vincenzo: a manubrio, con le punte in su. E' la sua firma. */
 export const baffiManubrio = (m, c = 'blu') => m.p('manubrio', c, unisci([-1, 1].flatMap(s => [cap([s * .006, .004, .002], [s * .052, -.012, -.004], .0165, .0135, 12), tubo([[s * .050, -.012, -.004], [s * .078, -.010, -.016], [s * .098, .010, -.030], [s * .100, .034, -.032], [s * .086, .043, -.024]], .0085, 18, 7)])), { su: 'testa', y: .142, z: .172, scuro: c === 'blu', lucido: .5, alfa: 1 });
+
+/** Un calzino solo (quello che finisce in testa alla Gioconda). Appeso per la punta: y 0 e' in cima. */
+export function calzino(o = {}) { const m = new Modello('calzino'), S = poli([[-.055, 0], [.055, 0], [.052, -.19], [.075, -.235], [.165, -.255], [.170, -.315], [.02, -.330], [-.050, -.27]]); m.p('calzaU', o.colore || 'verde', estrudi(S, .032, [disco(.112, -.288, .017)], .008), { alfa: 1, motivo: 'righeO', passo: .075, colore2: 'bianco' }); return m; }
+
+/** Un ritratto cubista qualunque, sul cavalletto: naso di profilo, occhi di fronte. Nessuna persona vera. */
+export function cubista(o = {}) {
+  const m = new Modello('cubista'), y = .95, G = (n, c, g, z, q = {}) => m.p(n, c, g, { z: z * .008, y, alfa: 1, lucido: 0, luce: .22, ombra: false, ...q }), P = (...a) => estrudi(poli(a), .006); m.p('gambeK', 'rosso', unisci([cap([-.16, 1.95, -.06], [-.42, 0, .10], .024), cap([.16, 1.95, -.06], [.42, 0, .10], .024), cap([0, 1.9, -.10], [0, 0, -.55], .024), box(.78, .045, .09).translate(0, y - .05, .02)]), { scuro: true }).p('telaK', 'bianco', box(.80, 1.0, .03), { y, z: -.012, alfa: 1 });
+  G('sfK1', 'azzurro', P([-.38, .02], [.05, .02], [-.12, .98], [-.38, .98]), 1); G('sfK2', 'rosso', P([.05, .02], [.38, .02], [.38, .60], [.02, .42]), 1); G('sfK3', 'verde', P([.38, .60], [.38, .98], [-.12, .98], [.02, .42]), 1); G('bustoK', 'blu', P([-.30, .02], [.30, .02], [.16, .28], [-.18, .24]), 2, { scuro: true }); G('righeK', 'bianco', unisci([.06, .12, .18].map(q => box(.36, .018, .005).translate(0, q, 0))), 3); G('colloK', 'bianco', P([-.08, .22], [.09, .22], [.07, .38], [-.05, .38]), 3);
+  G('visoK1', 'bianco', P([-.20, .40], [.02, .33], [.03, .86], [-.14, .84], [-.23, .66]), 4, { luce: .4 }); G('visoK2', 'azzurro', P([.02, .33], [.17, .42], [.24, .60], [.15, .82], [.03, .86]), 4, { luce: .35 }); G('nasoK', 'rosso', P([.03, .74], [.20, .52], [.04, .50]), 5.5); G('chiomaK', 'blu', P([-.23, .66], [-.21, .86], [-.02, .95], [.17, .86], [.15, .80], [-.12, .80]), 5, { scuro: true });
+  G('occhioK1', 'blu', cil(.034, .034, .006, 18).rotateX(Q).scale(1.5, 1, 1).translate(-.10, .67, 0), 6, { scuro: true, luce: 0 }); G('occhioK2', 'blu', cil(.030, .030, .006, 18).rotateX(Q).scale(1, 1.5, 1).translate(.145, .72, 0), 6, { scuro: true, luce: 0 }); G('luceK', 'bianco', unisci([sfera(.012, 8).translate(-.088, .682, 0), sfera(.012, 8).translate(.152, .738, 0)]), 7, { luce: .8 }); G('boccaK', 'rosso', P([-.09, .46], [.06, .43], [.09, .47], [.0, .455], [-.07, .485]), 6); return m;
+}
+
+/** La cassetta di ferro dell'idraulico, con la chiave inglese che spunta. */
+export function attrezzi(o = {}) { const m = new Modello('attrezzi'); m.p('cassettaF', 'rosso', boxR(.44, .20, .22, .02)).p('manicoF', 'bianco', tubo([[-.15, .20, 0], [-.15, .32, 0], [.15, .32, 0], [.15, .20, 0]], .014, 24, 7), { lucido: .9 }).p('chiaveF', 'bianco', unisci([box(.034, .30, .02).rotateZ(-.5).translate(.10, .12, .03), toro(.042, .017, 4.4, 18).rotateZ(-1.2).translate(.225, .395, .04)]), { lucido: .9 }); return m; }
+
+/** Il banco del giudice: alto, di legno, con lo stemma tondo. */
+export function bancoGiudice(o = {}) { const m = new Modello('bancoGiudice'), w = o.w || 2.3; m.p('corpoB', 'rosso', box(w, 1.42, .62), { scuro: true, alfa: 1 }).p('pianoB', 'bianco', boxR(w + .16, .07, .78, .02), { y: 1.42 }).p('basamentoB', 'bianco', boxR(w + .10, .14, .72, .02)).p('riquadriB', 'rosso', unisci([-.76, .76].map(x => estrudi(rett(x - .29, .28, .58, .98), .03))), { z: .315, alfa: 1 }).p('bilanciaB', 'bianco', unisci([toro(.27, .022, 6.2832, 34).translate(0, .80, 0), cap([0, .60, 0], [0, .97, 0], .014), cap([-.15, .92, 0], [.15, .92, 0], .012), ...[-1, 1].flatMap(s => [cap([s * .15, .92, 0], [s * .20, .76, 0], .005), cap([s * .15, .92, 0], [s * .10, .76, 0], .005), ell(.062, .024, .02, 14).translate(s * .15, .75, 0)]), box(.13, .025, .03).translate(0, .60, 0)]), { z: .335, lucido: .9 }); return m; }
+
+/** Il martelletto: cose + mano = [chi, 'D'] lo tiene la persona. */
+export function martelletto(o = {}) { const m = new Modello('martelletto'); m.p('testaM', 'rosso', unisci([cil(.052, .052, .15, 18).rotateZ(Q).translate(.075, .20, 0), ...[-1, 1].map(s => cil(.060, .060, .02, 18).rotateZ(Q).translate(s * .068 + .01, .20, 0))]), { scuro: true }).p('manicoM', 'bianco', cil(.014, .018, .24, 10).translate(0, -.03, 0)); return m; }
+
+/** Il recinto dell'imputato: parapetto di legno e sbarre. */
+export function recinto(o = {}) { const m = new Modello('recinto'), w = o.w || 1.15, h = 2.15; m.p('parapettoR', 'rosso', unisci([box(w, .78, .06), box(.06, .78, .7).translate(-w / 2, 0, -.35), box(.06, .78, .7).translate(w / 2, 0, -.35)]), { scuro: true, alfa: 1 }).p('corrimanoR', 'bianco', unisci([box(w + .08, .05, .12).translate(0, .78, 0), box(w + .08, .05, .08).translate(0, h, 0)])); if (o.sbarre !== false) m.p('sbarreR', 'bianco', unisci(Array.from({ length: 7 }, (_, i) => cil(.014, .014, h - .8, 8).translate(-w / 2 + .05 + i * (w - .10) / 6, .82, 0))), { lucido: .9 }); return m; }
+
+/** I gesti in piu' di Vincenzo: "sbarre" (le mani strette attorno alle sbarre, o contro una porta). */
+export const gestiVincenzo = m => { m.atti = { ...ANIME, ...ATTI, sbarre: BAGNI.sbarre }; };
+
+/** Il verbale: un foglio steso sul tavolo con le righe scritte, la firma e la penna. */
+export function verbale(o = {}) { const m = new Modello('verbale'); m.p('foglioV', 'bianco', box(.27, .006, .37), { alfa: 1, luce: .25 }).p('righeV', 'blu', unisci([-.13, -.09, -.05, -.01, .03].map((z, i) => box(i % 2 ? .17 : .21, .003, .011).translate(i % 2 ? -.02 : 0, .006, z))), { scuro: true, ombra: false }).p('firmaV', 'rosso', tubo(Array.from({ length: 14 }, (_, i) => [-.02 + i * .0085, .009, .115 + .018 * Math.sin(i * 1.9) * (1 - i / 16)]), .0045, 40, 5), { ombra: false }).p('pennaV', 'verde', unisci([cap([.10, .012, .10], [.17, .17, -.02], .0085, .011, 8)]), {}); return m; }

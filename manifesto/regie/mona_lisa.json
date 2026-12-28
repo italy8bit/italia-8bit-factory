@@ -1,0 +1,2778 @@
+{
+ "titolo": "The Man Who Stole the Mona Lisa",
+ "stato": "PROVA",
+ "lingua": "en",
+ "scene_js": "regista",
+ "durata": 90,
+ "fps": 30,
+ "bpm": 120,
+ "loop": true,
+ "stacco": 0.15,
+ "idea": "Il furto della Gioconda raccontato dalla rapita: e' lei che parla con noi, dalla cornice. L'ultima frase chiede perche' sorride, la prima frase del video risponde: il giro si chiude.",
+ "fatto": "Vero e controllato in docs/fonti/gioconda_furto.md: il furto del 21 agosto 1911, scoperto il giorno dopo; Peruggia aveva lavorato alla teca; l'idraulico che apre la porta; le guardie che la credono dal fotografo; Picasso interrogato; la folla davanti al muro vuoto; due anni in un baule; l'arresto a Firenze nel 1913; la scusa di Napoleone; sette mesi scontati. Inventato (e si capisce): che il quadro parli, i calzini, le parole esatte di tutti.",
+ "testi": "manifesto",
+ "suono": {
+  "tono": "A",
+  "tema": "segreto",
+  "musica": [
+   {
+    "umore": "mistero",
+    "da": 0,
+    "a": "02:notice>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": 6.833333333333333,
+    "a": "05-0.4",
+    "esce": "taglio"
+   },
+   {
+    "umore": "serenata",
+    "da": "05-0.3",
+    "a": 20.133333333333333,
+    "volume": 1,
+    "esce": "taglio"
+   },
+   {
+    "umore": "tensione",
+    "da": 20.333333333333332,
+    "a": "07>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": "09-0.5",
+    "a": "12>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "noir",
+    "da": 38.833333333333336,
+    "a": "14>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "tensione",
+    "da": "15>+0.2",
+    "a": "16>+0.2",
+    "esce": "taglio"
+   },
+   {
+    "umore": "malinconia",
+    "da": 49.63333333333333,
+    "a": "17:with",
+    "esce": "taglio"
+   },
+   {
+    "umore": "dolcevita",
+    "da": 53.43333333333333,
+    "a": "19>+0.3",
+    "esce": "taglio"
+   },
+   {
+    "umore": "trionfo",
+    "da": 59.9,
+    "a": "20>+0.2",
+    "esce": "taglio"
+   },
+   {
+    "umore": "tensione",
+    "da": "21>",
+    "a": 66.7,
+    "esce": "taglio"
+   },
+   {
+    "umore": "marcia",
+    "da": "23-0.2",
+    "a": "23>+0.1",
+    "esce": "taglio"
+   },
+   {
+    "umore": "tenerezza",
+    "da": "24-0.3",
+    "a": "25",
+    "esce": "taglio"
+   },
+   {
+    "umore": "rinascimento",
+    "da": 78.0,
+    "a": 79.3,
+    "volume": 2,
+    "esce": "taglio"
+   },
+   {
+    "umore": "mistero",
+    "da": 81.4,
+    "a": 90
+   }
+  ],
+  "colpi": [
+   [
+    "01:kidnapped",
+    "colpo",
+    -2
+   ],
+   [
+    "06>+0.2",
+    "luccichio",
+    -3
+   ],
+   [
+    "08>+0.15",
+    "trombone",
+    -5
+   ],
+   [
+    "13:picasso",
+    "orchestra",
+    -3
+   ],
+   [
+    66.7,
+    "colpo",
+    1
+   ],
+   [
+    "22>+0.5",
+    "rullo",
+    -8
+   ],
+   [
+    "26>+0.15",
+    "sbadabum",
+    -3
+   ]
+  ],
+  "effetti": [
+   [
+    20.433333333333334,
+    "chiavi",
+    -4
+   ],
+   [
+    20.983333333333334,
+    "porta_chiude",
+    -2
+   ],
+   [
+    "09-0.75",
+    "passo",
+    0,
+    {
+     "suolo": "pietra"
+    }
+   ],
+   [
+    "09>+0.42",
+    "porta_apre",
+    0
+   ],
+   [
+    "12>+0.35",
+    "mosca",
+    -3
+   ],
+   [
+    41.31666666666666,
+    "bussa",
+    2
+   ],
+   [
+    "15>+0.15",
+    "gulp",
+    0
+   ],
+   [
+    "16-0.2",
+    "penna",
+    0
+   ],
+   [
+    49.43333333333333,
+    "porta_chiude",
+    -3
+   ],
+   [
+    "17:socks",
+    "plop",
+    0
+   ],
+   [
+    "18>-0.1",
+    "ooh",
+    -5
+   ],
+   [
+    59.9,
+    "persiana",
+    -2
+   ],
+   [
+    "21>+0.75",
+    "porta_chiude",
+    0
+   ],
+   [
+    "21>+1.15",
+    "fischietto",
+    -4
+   ],
+   [
+    66.7,
+    "porta_sbatte",
+    1
+   ],
+   [
+    "26:seven-0.25",
+    "porta_chiude",
+    1
+   ],
+   [
+    81.2,
+    "interruttore",
+    -4
+   ],
+   [
+    "28:ask",
+    "interruttore",
+    -3
+   ]
+  ],
+  "zitto": [
+   [
+    "07>",
+    "09-0.5"
+   ],
+   [
+    "12>",
+    38.833333333333336
+   ],
+   [
+    "23>+0.1",
+    "24-0.3"
+   ]
+  ]
+ },
+ "scene": [
+  {
+   "titolo": "Rapita",
+   "da": 0,
+   "a": 6.533333333333333,
+   "succede": "Il Louvre di notte. La Gioconda e' immobile, come nel quadro. Poi gli occhi si muovono, e parla con noi",
+   "camera": "da lontano al viso, piano; poi mezza figura quando allarga le mani",
+   "luce": "un faro sul quadro, il resto al buio",
+   "testi": [
+    {
+     "testo": "*PARIS*",
+     "da": 0.25,
+     "a": 2.73,
+     "y": 100,
+     "h": 32,
+     "entra": "neon",
+     "passo": 0.1
+    },
+    {
+     "testo": "1911",
+     "da": 0.25,
+     "a": 2.73,
+     "y": 146,
+     "h": 20,
+     "entra": "fisso",
+     "glow": 7
+    }
+   ],
+   "opz": {
+    "luogo": "louvre",
+    "luce": "notte",
+    "pelle": 2,
+    "chi": {
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": "quadro"
+     }
+    },
+    "guarda": {
+     "lisa": [
+      [
+       -9,
+       [
+        0,
+        1.62,
+        6
+       ]
+      ],
+      [
+       0.38,
+       "noi"
+      ]
+     ]
+    },
+    "facce": {
+     "lisa": [
+      [
+       -9,
+       "gioconda"
+      ],
+      [
+       "01:kidnapped",
+       "complice"
+      ],
+      [
+       "02-0.1",
+       "scettica"
+      ],
+      [
+       "02:day",
+       "scandalizzata"
+      ],
+      [
+       "02:notice",
+       "annoiata"
+      ]
+     ]
+    },
+    "azioni": {
+     "lisa": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "02:whole-0.1",
+       "boh"
+      ],
+      [
+       "02:notice-0.1",
+       "fermo"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": -3,
+      "pos": [
+       0.12,
+       1.6,
+       1.15
+      ],
+      "guarda": [
+       0,
+       1.52,
+       -2.4
+      ],
+      "fov": 30,
+      "mossa": "avanti",
+      "quanto": 0.34
+     },
+     {
+      "da": "02-0.15",
+      "piano": "mezza",
+      "chi": "lisa",
+      "lato": -14,
+      "mossa": "avanti",
+      "quanto": 0.12
+     }
+    ],
+    "calmo": true
+   },
+   "n": 1,
+   "nome": "scena",
+   "suono": ""
+  },
+  {
+   "titolo": "Un uomo con un piano",
+   "da": 6.533333333333333,
+   "a": 20.133333333333333,
+   "succede": "Lunedi', museo chiuso. Entra Vincenzo, camice bianco come il personale. Aveva lavorato lui alla teca: sa come si apre. Le parla come un innamorato, lei ci casca",
+   "camera": "lui che arriva, il viso, le mani; poi campo e controcampo sempre piu' vicini, come in un film d'amore",
+   "luce": "mattina presto, luce dal lucernario",
+   "opz": {
+    "luogo": "louvre",
+    "luce": "mattina",
+    "pelle": 2,
+    "set": {
+     "cordone": false
+    },
+    "chi": {
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": "quadro"
+     },
+     "vincenzo": {
+      "attore": "vincenzo",
+      "dove": [
+       -1.22,
+       -0.42,
+       130
+      ]
+     }
+    },
+    "va": {
+     "vincenzo": [
+      [
+       0.05,
+       1.1,
+       [
+        -0.62,
+        -1.05,
+        140
+       ]
+      ],
+      [
+       "04:so-0.2",
+       "04:open>",
+       [
+        -0.36,
+        -1.52,
+        155
+       ]
+      ]
+     ]
+    },
+    "guarda": {
+     "lisa": [
+      [
+       -9,
+       "noi"
+      ],
+      [
+       "04-0.2",
+       "vincenzo"
+      ],
+      [
+       "04:so-0.1",
+       "noi"
+      ],
+      [
+       "05-0.6",
+       "vincenzo"
+      ]
+     ],
+     "vincenzo": [
+      [
+       -9,
+       "libero"
+      ],
+      [
+       "03:italian",
+       "noi"
+      ],
+      [
+       "03>+0.1",
+       "lisa"
+      ]
+     ]
+    },
+    "facce": {
+     "vincenzo": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       "03:italian",
+       "complice"
+      ],
+      [
+       "03:handyman",
+       "fiera"
+      ],
+      [
+       "04",
+       "contenta"
+      ],
+      [
+       "05-0.5",
+       "innamorata"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "scettica"
+      ],
+      [
+       "04:so",
+       "complice"
+      ],
+      [
+       "05",
+       "sorpresa"
+      ],
+      [
+       "05:home",
+       "innamorata"
+      ]
+     ]
+    },
+    "azioni": {
+     "vincenzo": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "03:italian-0.15",
+       "chevuoi"
+      ],
+      [
+       "03:handyman-0.1",
+       "fianchi"
+      ],
+      [
+       "04-0.2",
+       "fermo"
+      ],
+      [
+       "05:taking-0.2",
+       "porge"
+      ],
+      [
+       "06-0.2",
+       "fermo"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "06:finally-0.1",
+       "sollievo"
+      ],
+      [
+       "06:plan>",
+       "fermo"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0.75,
+       1.4,
+       2.6
+      ],
+      "guarda": [
+       -0.45,
+       1.12,
+       -1.2
+      ],
+      "fov": 44,
+      "mossa": "avanti",
+      "quanto": 0.12
+     },
+     {
+      "da": "03:italian-0.1",
+      "piano": "primo",
+      "chi": "vincenzo",
+      "lato": 16
+     },
+     {
+      "da": "03:handyman-0.1",
+      "piano": "figura",
+      "chi": "vincenzo",
+      "quota": "basso",
+      "lato": -16
+     },
+     {
+      "da": "04-0.3",
+      "piano": "mezza",
+      "chi": "lisa",
+      "lato": -22,
+      "mossa": "avanti"
+     },
+     {
+      "da": "04:so-0.1",
+      "pos": [
+       1.0,
+       1.55,
+       0.75
+      ],
+      "guarda": [
+       -0.2,
+       1.38,
+       -2.0
+      ],
+      "fov": 40,
+      "mossa": "avanti",
+      "quanto": 0.1
+     },
+     {
+      "da": "05-0.45",
+      "piano": "primissimo",
+      "chi": "vincenzo",
+      "lato": 16,
+      "mossa": "avanti"
+     },
+     {
+      "da": "05>+0.12",
+      "piano": "primissimo",
+      "chi": "lisa",
+      "lato": -10,
+      "mossa": "avanti",
+      "quanto": 0.2
+     }
+    ],
+    "calmo": true
+   },
+   "n": 2,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "Un uomo senza un piano",
+   "da": 20.133333333333333,
+   "a": 30.2,
+   "succede": "La scala di servizio. La porta e' chiusa. Lei, appoggiata al muro, ha gia' capito. Poi arriva un idraulico e apre lui: e' successo davvero",
+   "camera": "lui contro la porta, il viso di lei; poi la porta che si spalanca e la luce che entra",
+   "luce": "una lampadina; quando si apre entra il giorno",
+   "opz": {
+    "luogo": "scala",
+    "luce": "sera",
+    "pelle": 2,
+    "set": {
+     "apre": [
+      6.9,
+      7.333
+     ]
+    },
+    "chi": {
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": "quadro"
+     },
+     "vincenzo": {
+      "attore": "vincenzo",
+      "dove": "porta"
+     },
+     "idraulico": {
+      "attore": "zio",
+      "vestito": "operaio",
+      "dove": [
+       0.75,
+       1.6,
+       180
+      ]
+     }
+    },
+    "presenti": {
+     "idraulico": [
+      [
+       "08>-0.2"
+      ]
+     ]
+    },
+    "va": {
+     "idraulico": [
+      [
+       "09-0.95",
+       "09-0.15",
+       [
+        0.62,
+        0.1,
+        200
+       ]
+      ],
+      [
+       "09>+0.05",
+       "09>+0.5",
+       [
+        0.7,
+        -0.62,
+        185
+       ]
+      ]
+     ],
+     "vincenzo": [
+      [
+       "07-0.45",
+       "07-0.05",
+       [
+        0.3,
+        -0.98,
+        62
+       ]
+      ],
+      [
+       "09-0.35",
+       "09:some",
+       [
+        -0.28,
+        -0.62,
+        60
+       ]
+      ]
+     ]
+    },
+    "guarda": {
+     "vincenzo": [
+      [
+       -9,
+       [
+        0.1,
+        1.05,
+        -1.7
+       ]
+      ],
+      [
+       "07-0.25",
+       "lisa"
+      ],
+      [
+       "07>+0.35",
+       "noi"
+      ],
+      [
+       "09-0.3",
+       "idraulico"
+      ],
+      [
+       "10:let",
+       "noi"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "vincenzo"
+      ],
+      [
+       "08-0.35",
+       "noi"
+      ],
+      [
+       "09-0.2",
+       "idraulico"
+      ],
+      [
+       "10-0.25",
+       "noi"
+      ]
+     ],
+     "idraulico": [
+      [
+       -9,
+       "vincenzo"
+      ],
+      [
+       "09>",
+       [
+        0.4,
+        1.2,
+        -2
+       ]
+      ]
+     ]
+    },
+    "facce": {
+     "vincenzo": [
+      [
+       -9,
+       "pensa"
+      ],
+      [
+       "07-0.3",
+       "spaventata"
+      ],
+      [
+       "07>+0.3",
+       "colpevole"
+      ],
+      [
+       "09",
+       "spaventata"
+      ],
+      [
+       "09>+0.5",
+       "contenta"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "innamorata"
+      ],
+      [
+       "07:locked",
+       "neutra"
+      ],
+      [
+       "08-0.35",
+       "annoiata"
+      ],
+      [
+       "09",
+       "sorpresa"
+      ],
+      [
+       "10-0.2",
+       "scettica"
+      ]
+     ],
+     "idraulico": [
+      [
+       -9,
+       "contenta"
+      ]
+     ]
+    },
+    "azioni": {
+     "vincenzo": [
+      [
+       -9,
+       "sbarre",
+       {
+        "x": 0.1,
+        "y": 1.02,
+        "z": 0.42
+       }
+      ],
+      [
+       "07-0.2",
+       "fermo"
+      ],
+      [
+       "07:locked",
+       "boh"
+      ],
+      [
+       "08",
+       "fermo"
+      ]
+     ],
+     "idraulico": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "09>+0.3",
+       "indica"
+      ],
+      [
+       "10",
+       "fermo"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "10:plumber-0.1",
+       "boh"
+      ],
+      [
+       "10:let",
+       "fermo"
+      ]
+     ]
+    },
+    "cose": [
+     {
+      "e": "attrezzi",
+      "x": 1.05,
+      "z": 0.34,
+      "gira": -20,
+      "da": "09-0.1"
+     }
+    ],
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0.05,
+       1.3,
+       3.3
+      ],
+      "guarda": [
+       0.55,
+       0.98,
+       -1.2
+      ],
+      "fov": 44,
+      "mossa": "avanti",
+      "quanto": 0.1
+     },
+     {
+      "da": "07-0.2",
+      "pos": [
+       1.32,
+       1.32,
+       0.62
+      ],
+      "guarda": [
+       0.34,
+       1.36,
+       -0.98
+      ],
+      "fov": 36
+     },
+     {
+      "da": "07>+0.45",
+      "pos": [
+       0.86,
+       0.55,
+       1.05
+      ],
+      "guarda": [
+       1.08,
+       0.5,
+       -0.72
+      ],
+      "fov": 38,
+      "mossa": "avanti",
+      "quanto": 0.16
+     },
+     {
+      "da": "09-0.75",
+      "pos": [
+       -0.2,
+       1.45,
+       3.15
+      ],
+      "guarda": [
+       0.28,
+       1.12,
+       -1
+      ],
+      "fov": 50
+     },
+     {
+      "da": "09-0.12",
+      "piano": "primo",
+      "chi": "idraulico",
+      "lato": 16
+     },
+     {
+      "da": "09>+0.12",
+      "pos": [
+       -0.1,
+       1.4,
+       2.6
+      ],
+      "guarda": [
+       0.35,
+       1.12,
+       -1.2
+      ],
+      "fov": 50,
+      "mossa": "avanti",
+      "quanto": 0.12
+     },
+     {
+      "da": "10-0.15",
+      "pos": [
+       0.92,
+       0.52,
+       0.75
+      ],
+      "guarda": [
+       1.1,
+       0.5,
+       -0.72
+      ],
+      "fov": 36,
+      "mossa": "avanti",
+      "quanto": 0.2
+     }
+    ],
+    "calmo": true
+   },
+   "n": 3,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "E' dal fotografo",
+   "da": 30.2,
+   "a": 38.833333333333336,
+   "succede": "Il giorno dopo. Sul muro quattro chiodi. Un pittore chiede dov'e' il quadro, la guardia non si volta nemmeno",
+   "camera": "campo largo sul vuoto, il pittore, la guardia, i quattro chiodi",
+   "luce": "giorno pieno",
+   "testi": [
+    {
+     "testo": "*THE NEXT DAY*",
+     "da": 0.12,
+     "a": 2.3,
+     "y": 104,
+     "h": 24,
+     "entra": "neon",
+     "passo": 0.06
+    }
+   ],
+   "opz": {
+    "luogo": "louvre",
+    "luce": "giorno",
+    "pelle": 2,
+    "set": {
+     "vuoto": true
+    },
+    "chi": {
+     "pittore": {
+      "attore": "vecchio",
+      "vestito": "parigino",
+      "dove": [
+       -0.42,
+       -0.8,
+       165
+      ]
+     },
+     "guardia": {
+      "attore": "uomo",
+      "vestito": "custode",
+      "dove": "guardia"
+     }
+    },
+    "guarda": {
+     "pittore": [
+      [
+       -9,
+       "muro"
+      ],
+      [
+       "11-0.35",
+       "guardia"
+      ]
+     ],
+     "guardia": [
+      [
+       -9,
+       [
+        0.6,
+        1.5,
+        3
+       ]
+      ],
+      [
+       "12:picture>",
+       "noi"
+      ]
+     ]
+    },
+    "facce": {
+     "pittore": [
+      [
+       -9,
+       "pensa"
+      ],
+      [
+       "11",
+       "scettica"
+      ],
+      [
+       "12:picture",
+       "sorpresa"
+      ],
+      [
+       "12>",
+       "neutra"
+      ]
+     ],
+     "guardia": [
+      [
+       -9,
+       "annoiata"
+      ],
+      [
+       "12:she's",
+       "fiera"
+      ]
+     ]
+    },
+    "azioni": {
+     "pittore": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "11:where's-0.15",
+       "indica"
+      ],
+      [
+       "12-0.2",
+       "fermo"
+      ]
+     ],
+     "guardia": [
+      [
+       -9,
+       "dietro"
+      ],
+      [
+       "12:she's-0.15",
+       "gala"
+      ],
+      [
+       "12:taken",
+       "dietro"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "totale",
+      "chi": "tutti",
+      "mossa": "avanti",
+      "quanto": 0.12
+     },
+     {
+      "da": "11:where's-0.15",
+      "piano": "primo",
+      "chi": "pittore",
+      "lato": -20
+     },
+     {
+      "da": "12-0.15",
+      "piano": "mezza",
+      "chi": "guardia",
+      "lato": 18,
+      "mossa": "avanti"
+     },
+     {
+      "da": "12>-0.12",
+      "pos": [
+       0,
+       1.58,
+       0.4
+      ],
+      "guarda": [
+       0,
+       1.58,
+       -2.6
+      ],
+      "fov": 24,
+      "mossa": "avanti",
+      "quanto": 0.18
+     }
+    ],
+    "calmo": true
+   },
+   "n": 4,
+   "nome": "scena",
+   "suono": ""
+  },
+  {
+   "titolo": "Persino Picasso",
+   "da": 38.833333333333336,
+   "a": 41.266666666666666,
+   "succede": "La polizia interroga tutti. Un gendarme punta il lume su un ritratto cubista: occhi davanti, naso di lato. Non sa da che parte guardarlo",
+   "camera": "dal quadro al gendarme, che piega la testa",
+   "luce": "un faro da interrogatorio",
+   "opz": {
+    "luogo": "nero",
+    "luce": "faro",
+    "pelle": 2,
+    "chi": {
+     "agente": {
+      "attore": "romano",
+      "vestito": "gendarme",
+      "dove": [
+       0.4,
+       0.1,
+       -72
+      ],
+      "guarda": [
+       -0.4,
+       1.55,
+       -0.2
+      ]
+     }
+    },
+    "cose": [
+     {
+      "e": "cubista",
+      "x": -0.4,
+      "z": -0.25,
+      "gira": 24
+     }
+    ],
+    "facce": {
+     "agente": [
+      [
+       -9,
+       "arrabbiata"
+      ],
+      [
+       "13>-0.1",
+       "scettica"
+      ],
+      [
+       "13>+0.45",
+       "sorpresa"
+      ]
+     ]
+    },
+    "azioni": {
+     "agente": [
+      [
+       -9,
+       "fianchi"
+      ],
+      [
+       "13>-0.1",
+       "chevuoi"
+      ],
+      [
+       "13>+0.45",
+       "fermo"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       -0.15,
+       1.5,
+       1.55
+      ],
+      "guarda": [
+       -0.38,
+       1.44,
+       -0.25
+      ],
+      "fov": 40,
+      "mossa": "avanti",
+      "quanto": 0.1
+     },
+     {
+      "da": "13:picasso-0.1",
+      "pos": [
+       0.1,
+       1.45,
+       3.3
+      ],
+      "guarda": [
+       0.05,
+       1.26,
+       0
+      ],
+      "fov": 40,
+      "mossa": "avanti",
+      "quanto": 0.1
+     }
+    ],
+    "calmo": true
+   },
+   "n": 5,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "Il verbale",
+   "da": 41.266666666666666,
+   "a": 49.43333333333333,
+   "succede": "La polizia bussa anche da Vincenzo. Lui dice di no troppo in fretta. L'agente firma il verbale sul tavolo; sotto il tavolo c'e' lei",
+   "camera": "la porta, i due visi; poi si scende dalla mano che scrive a lei, sotto",
+   "luce": "sera, l'abat-jour",
+   "opz": {
+    "luogo": "mansarda",
+    "pelle": 2,
+    "luce": "sera",
+    "set": {
+     "tavolo": true
+    },
+    "chi": {
+     "agente": {
+      "attore": "romano",
+      "vestito": "gendarme",
+      "dove": "tavolo"
+     },
+     "vincenzo": {
+      "attore": "vincenzo",
+      "dove": "tavoloD"
+     },
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": "sotto"
+     }
+    },
+    "presenti": {
+     "lisa": [
+      [
+       "15>+0.1"
+      ]
+     ]
+    },
+    "cose": [
+     {
+      "e": "ritratto",
+      "nome": "foto",
+      "mano": [
+       "agente",
+       "D"
+      ],
+      "x": 0.02,
+      "y": -0.12,
+      "z": 0.05,
+      "s": 1.05,
+      "a": "16-0.35"
+     },
+     {
+      "e": "verbale",
+      "x": -0.06,
+      "y": 0.842,
+      "z": 0.4,
+      "gira": -8,
+      "da": "16-0.35",
+      "s": 1.1
+     }
+    ],
+    "guarda": {
+     "agente": [
+      [
+       -9,
+       "vincenzo"
+      ],
+      [
+       "16-0.3",
+       [
+        -0.1,
+        0.85,
+        0.45
+       ]
+      ]
+     ],
+     "vincenzo": [
+      [
+       -9,
+       "agente"
+      ],
+      [
+       "15>+0.2",
+       "noi"
+      ],
+      [
+       "16:top",
+       [
+        -0.12,
+        0.3,
+        0.7
+       ]
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "facce": {
+     "agente": [
+      [
+       -9,
+       "arrabbiata"
+      ],
+      [
+       "15>",
+       "scettica"
+      ],
+      [
+       "16-0.3",
+       "neutra"
+      ]
+     ],
+     "vincenzo": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       "14:seen",
+       "spaventata"
+      ],
+      [
+       "15>+0.1",
+       "colpevole"
+      ],
+      [
+       "16:top",
+       "spaventata"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "scandalizzata"
+      ],
+      [
+       "16:top",
+       "annoiata"
+      ]
+     ]
+    },
+    "azioni": {
+     "agente": [
+      [
+       -9,
+       "mostra"
+      ],
+      [
+       "16-0.35",
+       "tieni",
+       {
+        "x": 0.1,
+        "y": 1.0,
+        "z": 0.4
+       }
+      ]
+     ],
+     "vincenzo": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "15-0.1",
+       "nono",
+       {
+        "da": 1
+       }
+      ],
+      [
+       "15>+0.3",
+       "fermo"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "16:top-0.15",
+       "chevuoi"
+      ],
+      [
+       "16>+0.1",
+       "fermo"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0.35,
+       1.55,
+       3.6
+      ],
+      "guarda": [
+       0.22,
+       1.3,
+       -0.2
+      ],
+      "fov": 40,
+      "mossa": "avanti",
+      "quanto": 0.1
+     },
+     {
+      "da": "14:seen-0.1",
+      "piano": "mezza",
+      "chi": "agente",
+      "lato": 14
+     },
+     {
+      "da": "14>+0.15",
+      "piano": "primissimo",
+      "chi": "vincenzo",
+      "lato": -18,
+      "mossa": "avanti"
+     },
+     {
+      "da": "16-0.3",
+      "pos": [
+       -0.02,
+       1.25,
+       1.9
+      ],
+      "guarda": [
+       -0.1,
+       1.02,
+       0.1
+      ],
+      "fov": 42
+     },
+     {
+      "da": "16:on-0.25",
+      "pos": [
+       -0.1,
+       0.46,
+       2.0
+      ],
+      "guarda": [
+       -0.12,
+       0.4,
+       0.6
+      ],
+      "fov": 34,
+      "passa": 0.55,
+      "come": "morbida",
+      "mossa": "avanti",
+      "quanto": 0.12
+     }
+    ],
+    "calmo": true
+   },
+   "n": 6,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "Due anni",
+   "da": 49.43333333333333,
+   "a": 53.43333333333333,
+   "succede": "Dentro il baule, al buio, gli anni passano. Le cade un calzino in testa",
+   "camera": "ferma sul baule aperto: a muoversi sono gli anni e il calzino",
+   "luce": "notte, solo la finestra",
+   "testi": [
+    {
+     "testo": "*1911*",
+     "da": 0.0,
+     "a": 1.333,
+     "y": 112,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*1912*",
+     "da": 1.333,
+     "a": 2.667,
+     "y": 112,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    },
+    {
+     "testo": "*1913*",
+     "da": 2.667,
+     "a": 4.0,
+     "y": 112,
+     "h": 38,
+     "entra": "fisso",
+     "secco": true
+    }
+   ],
+   "opz": {
+    "luogo": "mansarda",
+    "pelle": 2,
+    "luce": "notte",
+    "set": {
+     "baule": {
+      "aperto": 1
+     }
+    },
+    "chi": {
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": "dentro"
+     }
+    },
+    "guarda": {
+     "lisa": [
+      [
+       -9,
+       "noi"
+      ],
+      [
+       "17:socks-0.1",
+       [
+        0.62,
+        2.4,
+        0.2
+       ]
+      ],
+      [
+       "17:socks>+0.15",
+       "noi"
+      ]
+     ]
+    },
+    "facce": {
+     "lisa": [
+      [
+       -9,
+       "stanca"
+      ],
+      [
+       "17:with",
+       "annoiata"
+      ],
+      [
+       "17:socks",
+       "sorpresa"
+      ],
+      [
+       "17:socks>+0.1",
+       "annoiata"
+      ]
+     ]
+    },
+    "cose": [
+     {
+      "e": "calzino",
+      "nome": "calzino",
+      "x": 0.69,
+      "y": 2.2,
+      "z": -0.31,
+      "s": 0.85,
+      "gira": -8,
+      "rz": -7,
+      "o": {
+       "colore": "rosso"
+      },
+      "da": "17:with-0.05",
+      "va": [
+       [
+        "17:with-0.05",
+        [
+         0.69,
+         2.2,
+         -0.31
+        ]
+       ],
+       [
+        "17:socks",
+        [
+         0.69,
+         0.945,
+         -0.31
+        ],
+        "entra"
+       ]
+      ]
+     }
+    ],
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "mezza",
+      "chi": "lisa",
+      "lato": 6,
+      "mossa": "avanti",
+      "quanto": 0.1
+     },
+     {
+      "da": "17:with-0.1",
+      "piano": "primo",
+      "chi": "lisa",
+      "lato": -10,
+      "limiti": false
+     }
+    ],
+    "calmo": true
+   },
+   "n": 7,
+   "nome": "scena",
+   "suono": ""
+  },
+  {
+   "titolo": "Il muro piu' famoso del mondo",
+   "da": 53.43333333333333,
+   "a": 57.233333333333334,
+   "succede": "Intanto al Louvre c'e' la fila: tutti a guardare il muro vuoto. Qualcuno applaude",
+   "camera": "da dietro la folla, poi i loro visi incantati davanti a niente",
+   "luce": "giorno pieno",
+   "opz": {
+    "luogo": "louvre",
+    "luce": "giorno",
+    "pelle": 2,
+    "set": {
+     "vuoto": true
+    },
+    "chi": {
+     "uno": {
+      "attore": "uomo",
+      "vestito": "emigrante",
+      "dove": [
+       -0.8,
+       -0.42,
+       165
+      ],
+      "guarda": "muro"
+     },
+     "due": {
+      "attore": "donna",
+      "vestito": "ottocento",
+      "dove": [
+       -0.32,
+       -0.66,
+       175
+      ],
+      "guarda": "muro"
+     },
+     "tre": {
+      "attore": "vecchio",
+      "vestito": "parigino",
+      "dove": [
+       0.28,
+       -0.66,
+       185
+      ],
+      "guarda": "muro"
+     },
+     "quattro": {
+      "attore": "narratore",
+      "vestito": "gentiluomo",
+      "dove": [
+       0.84,
+       -0.4,
+       195
+      ],
+      "guarda": "muro"
+     }
+    },
+    "facce": {
+     "uno": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       "18:empty",
+       "innamorata"
+      ]
+     ],
+     "due": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       "18:empty",
+       "innamorata"
+      ]
+     ],
+     "tre": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       "18:empty",
+       "fiera"
+      ]
+     ],
+     "quattro": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       "18:empty",
+       "sorpresa"
+      ]
+     ]
+    },
+    "azioni": {
+     "due": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "18:empty",
+       "applaude"
+      ]
+     ],
+     "tre": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "18:see",
+       "bacio"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0.35,
+       1.85,
+       3.2
+      ],
+      "guarda": [
+       0,
+       1.4,
+       -2.4
+      ],
+      "fov": 42,
+      "mossa": "avanti",
+      "quanto": 0.12
+     },
+     {
+      "da": "18:empty-0.12",
+      "pos": [
+       0,
+       1.6,
+       -2.45
+      ],
+      "guarda": [
+       0.0,
+       1.42,
+       -0.6
+      ],
+      "fov": 74,
+      "limiti": false,
+      "mossa": "avanti",
+      "quanto": 0.06
+     }
+    ],
+    "calmo": true
+   },
+   "n": 8,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "La carriera",
+   "da": 57.233333333333334,
+   "a": 59.9,
+   "succede": "Nel baule, col calzino ancora in testa, la Gioconda e' una diva",
+   "camera": "primissimo piano, lei ci fa l'occhiolino",
+   "luce": "notte",
+   "opz": {
+    "luogo": "mansarda",
+    "pelle": 2,
+    "luce": "notte",
+    "set": {
+     "baule": {
+      "aperto": 1
+     }
+    },
+    "chi": {
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": "dentro",
+      "guarda": "noi"
+     }
+    },
+    "facce": {
+     "lisa": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       "19:made",
+       "complice"
+      ]
+     ]
+    },
+    "azioni": {
+     "lisa": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "19:career-0.1",
+       "gala"
+      ],
+      [
+       "19:made>",
+       "fermo"
+      ]
+     ]
+    },
+    "cose": [
+     {
+      "e": "calzino",
+      "x": 0.69,
+      "y": 0.945,
+      "z": -0.31,
+      "s": 0.85,
+      "gira": -8,
+      "rz": -7,
+      "o": {
+       "colore": "rosso"
+      }
+     }
+    ],
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "primo",
+      "chi": "lisa",
+      "lato": 12,
+      "mossa": "avanti",
+      "quanto": 0.16
+     }
+    ],
+    "calmo": true
+   },
+   "n": 9,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "Finalmente a casa",
+   "da": 59.9,
+   "a": 66.7,
+   "succede": "Firenze: la cupola fuori dalla finestra. Vincenzo si sente un eroe. L'antiquario e' gentilissimo. Troppo",
+   "camera": "la finestra, l'abbraccio di Vincenzo al mondo, il sorriso dell'antiquario; poi restano loro due ad aspettare",
+   "luce": "giorno, sole dalla finestra",
+   "testi": [
+    {
+     "testo": "*FLORENCE*",
+     "da": 0.1,
+     "a": 1.7,
+     "y": 100,
+     "h": 32,
+     "entra": "neon",
+     "passo": 0.1
+    },
+    {
+     "testo": "1913",
+     "da": 0.1,
+     "a": 1.7,
+     "y": 146,
+     "h": 20,
+     "entra": "fisso",
+     "glow": 7
+    }
+   ],
+   "opz": {
+    "luogo": "mansarda",
+    "pelle": 2,
+    "luce": "giorno",
+    "set": {
+     "citta": "firenze"
+    },
+    "chi": {
+     "vincenzo": {
+      "attore": "vincenzo",
+      "dove": "finestra"
+     },
+     "antiquario": {
+      "attore": "narratore",
+      "vestito": "gentiluomo",
+      "dove": [
+       -1.0,
+       0.95,
+       60
+      ]
+     },
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": "sulBaule"
+     }
+    },
+    "presenti": {
+     "antiquario": [
+      [
+       "20:they'll"
+      ]
+     ]
+    },
+    "va": {
+     "vincenzo": [
+      [
+       "20:they'll-0.35",
+       "20:hero",
+       [
+        0.02,
+        0.3,
+        -40
+       ]
+      ]
+     ],
+     "antiquario": [
+      [
+       "21>+0.05",
+       "21>+0.9",
+       [
+        -1.35,
+        2.7,
+        0
+       ]
+      ]
+     ]
+    },
+    "guarda": {
+     "vincenzo": [
+      [
+       -9,
+       "finestra"
+      ],
+      [
+       "20:they'll-0.2",
+       "antiquario"
+      ],
+      [
+       "21>+0.75",
+       "noi"
+      ]
+     ],
+     "antiquario": [
+      [
+       -9,
+       "vincenzo"
+      ],
+      [
+       "21:here",
+       "noi"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "vincenzo"
+      ],
+      [
+       "21",
+       "antiquario"
+      ],
+      [
+       "21>+0.1",
+       "noi"
+      ]
+     ]
+    },
+    "facce": {
+     "vincenzo": [
+      [
+       -9,
+       "ride"
+      ],
+      [
+       "20:hero",
+       "fiera"
+      ],
+      [
+       "21",
+       "contenta"
+      ]
+     ],
+     "antiquario": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       "21:wait",
+       "complice"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       "21:wait",
+       "scettica"
+      ],
+      [
+       "21>+0.2",
+       "annoiata"
+      ]
+     ]
+    },
+    "azioni": {
+     "vincenzo": [
+      [
+       0,
+       "gala"
+      ],
+      [
+       "20:they'll-0.3",
+       "fermo"
+      ],
+      [
+       "20:hero-0.15",
+       "abbraccio"
+      ],
+      [
+       "21-0.1",
+       "fermo"
+      ]
+     ],
+     "antiquario": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "21-0.15",
+       "abbraccio"
+      ],
+      [
+       "21:wait-0.05",
+       "stop"
+      ],
+      [
+       "21>",
+       "fermo"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0.28,
+       1.6,
+       1.3
+      ],
+      "guarda": [
+       -0.46,
+       1.52,
+       -1.8
+      ],
+      "fov": 46,
+      "mossa": "avanti",
+      "quanto": 0.12
+     },
+     {
+      "da": "20:they'll-0.15",
+      "pos": [
+       -0.45,
+       1.25,
+       2.9
+      ],
+      "guarda": [
+       -0.05,
+       1.28,
+       -0.2
+      ],
+      "fov": 40,
+      "mossa": "avanti",
+      "quanto": 0.08
+     },
+     {
+      "da": "21-0.15",
+      "piano": "primo",
+      "chi": "antiquario",
+      "lato": 22,
+      "mossa": "avanti"
+     },
+     {
+      "da": "21>+0.12",
+      "pos": [
+       0.1,
+       1.18,
+       3.3
+      ],
+      "guarda": [
+       0.26,
+       1.02,
+       -0.3
+      ],
+      "fov": 38,
+      "mossa": "avanti",
+      "quanto": 0.14
+     }
+    ],
+    "calmo": true
+   },
+   "n": 10,
+   "nome": "scena",
+   "suono": ""
+  },
+  {
+   "titolo": "Perche'?",
+   "da": 66.7,
+   "a": 78.0,
+   "succede": "Taglio secco: Vincenzo e' dietro le sbarre. Il giudice chiede perche'. Lui recita la sua verita': Napoleone. Nessuno ha il cuore di dirglielo",
+   "camera": "dalle sbarre al giudice dal basso, il comizio di Vincenzo, il silenzio dell'aula, lei che si confida con noi",
+   "luce": "giorno, finestre alte",
+   "opz": {
+    "luogo": "tribunale",
+    "luce": "giorno",
+    "pelle": 2,
+    "chi": {
+     "giudice": {
+      "attore": "vecchio",
+      "vestito": "giudice",
+      "dove": "giudice"
+     },
+     "vincenzo": {
+      "attore": "vincenzo",
+      "dove": "imputato"
+     },
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": "prova"
+     }
+    },
+    "guarda": {
+     "vincenzo": [
+      [
+       -9,
+       "noi"
+      ],
+      [
+       "22-0.3",
+       "giudice"
+      ],
+      [
+       "23:brought",
+       "noi"
+      ]
+     ],
+     "giudice": [
+      [
+       -9,
+       "vincenzo"
+      ],
+      [
+       "23>+0.1",
+       "lisa"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "vincenzo"
+      ],
+      [
+       "23>+0.25",
+       "giudice"
+      ],
+      [
+       "24-0.2",
+       "noi"
+      ]
+     ]
+    },
+    "facce": {
+     "vincenzo": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       0.45,
+       "spaventata"
+      ],
+      [
+       "23-0.2",
+       "fiera"
+      ],
+      [
+       "23>+0.1",
+       "contenta"
+      ]
+     ],
+     "giudice": [
+      [
+       -9,
+       "arrabbiata"
+      ],
+      [
+       "22",
+       "stanca"
+      ],
+      [
+       "23:stole",
+       "sorpresa"
+      ],
+      [
+       "23>",
+       "stanca"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       "23>+0.2",
+       "triste"
+      ],
+      [
+       "24:tell",
+       "triste"
+      ],
+      [
+       "25-0.1",
+       "neutra"
+      ],
+      [
+       "25:napoleon",
+       "scettica"
+      ]
+     ]
+    },
+    "azioni": {
+     "vincenzo": [
+      [
+       -9,
+       "sbarre",
+       {
+        "x": 0.16,
+        "y": 1.12,
+        "z": 0.34
+       }
+      ],
+      [
+       "23-0.2",
+       "indica"
+      ],
+      [
+       "23:brought-0.15",
+       "bacio"
+      ],
+      [
+       "23>+0.2",
+       "sbarre",
+       {
+        "x": 0.16,
+        "y": 1.12,
+        "z": 0.34
+       }
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "24:heart-0.2",
+       "sussurra"
+      ],
+      [
+       "24>+0.1",
+       "fermo"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "primo",
+      "chi": "vincenzo",
+      "lato": 10,
+      "mossa": "indietro",
+      "quanto": 0.35
+     },
+     {
+      "da": "22-0.2",
+      "piano": "mezza",
+      "chi": "giudice",
+      "quota": "basso",
+      "lato": -8
+     },
+     {
+      "da": "23-0.15",
+      "piano": "primo",
+      "chi": "vincenzo",
+      "lato": -14,
+      "mossa": "avanti"
+     },
+     {
+      "da": "23>+0.1",
+      "pos": [
+       0,
+       1.95,
+       5.2
+      ],
+      "guarda": [
+       0,
+       1.2,
+       -0.6
+      ],
+      "fov": 74
+     },
+     {
+      "da": "24-0.15",
+      "piano": "primo",
+      "chi": "lisa",
+      "lato": 16,
+      "mossa": "avanti"
+     },
+     {
+      "da": "25-0.12",
+      "piano": "primissimo",
+      "chi": "lisa",
+      "lato": -6,
+      "mossa": "avanti"
+     }
+    ],
+    "calmo": true
+   },
+   "n": 11,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "Era stato Leonardo",
+   "da": 78.0,
+   "a": 79.3,
+   "succede": "Il colpo di scena: Leonardo in viaggio verso la Francia, la Gioconda sottobraccio, tutto contento",
+   "camera": "una cartolina: due facce soddisfatte, guardano noi",
+   "luce": "mattina",
+   "opz": {
+    "luogo": "campagna",
+    "luce": "mattina",
+    "pelle": 2,
+    "chi": {
+     "leonardo": {
+      "dove": [
+       -0.28,
+       0,
+       8
+      ],
+      "guarda": "noi"
+     },
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": [
+       0.46,
+       0.16,
+       -8
+      ],
+      "guarda": "noi"
+     }
+    },
+    "facce": {
+     "leonardo": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       0.5,
+       "contenta"
+      ]
+     ],
+     "lisa": [
+      [
+       -9,
+       "gioconda"
+      ]
+     ]
+    },
+    "azioni": {
+     "leonardo": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.18,
+       "ciao1",
+       {
+        "da": 1
+       }
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "mezza",
+      "chi": "tutti",
+      "mossa": "avanti",
+      "quanto": 0.12
+     }
+    ],
+    "calmo": true
+   },
+   "n": 12,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "La sentenza",
+   "da": 79.3,
+   "a": 81.2,
+   "succede": "Il giudice sospira: sette mesi. Vincenzo esulta come se avesse vinto",
+   "camera": "il giudice dal basso, poi Vincenzo",
+   "luce": "giorno",
+   "opz": {
+    "luogo": "tribunale",
+    "luce": "giorno",
+    "pelle": 2,
+    "chi": {
+     "giudice": {
+      "attore": "vecchio",
+      "vestito": "giudice",
+      "dove": "giudice"
+     },
+     "vincenzo": {
+      "attore": "vincenzo",
+      "dove": "imputato"
+     },
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": "prova"
+     }
+    },
+    "guarda": {
+     "giudice": [
+      [
+       -9,
+       "vincenzo"
+      ]
+     ],
+     "vincenzo": [
+      [
+       -9,
+       "giudice"
+      ],
+      [
+       "26>+0.1",
+       "noi"
+      ]
+     ]
+    },
+    "facce": {
+     "giudice": [
+      [
+       -9,
+       "stanca"
+      ],
+      [
+       "26>",
+       "complice"
+      ]
+     ],
+     "vincenzo": [
+      [
+       -9,
+       "spaventata"
+      ],
+      [
+       "26>",
+       "contenta"
+      ]
+     ]
+    },
+    "cose": [
+     {
+      "e": "martelletto",
+      "nome": "martello",
+      "mano": [
+       "giudice",
+       "D"
+      ],
+      "x": 0.0,
+      "y": 0.02,
+      "z": 0.05
+     }
+    ],
+    "azioni": {
+     "giudice": [
+      [
+       -9,
+       "tieni",
+       {
+        "x": 0.34,
+        "y": 1.04,
+        "z": 0.3
+       }
+      ],
+      [
+       "26:seven-0.1",
+       "tieni",
+       {
+        "x": 0.34,
+        "y": 1.04,
+        "z": 0.3,
+        "scuoti": 1,
+        "da": 1
+       }
+      ]
+     ],
+     "vincenzo": [
+      [
+       -9,
+       "sbarre",
+       {
+        "x": 0.16,
+        "y": 1.12,
+        "z": 0.34
+       }
+      ],
+      [
+       "26>+0.05",
+       "ok"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "mezza",
+      "chi": "giudice",
+      "quota": "basso",
+      "lato": 10,
+      "mossa": "avanti"
+     },
+     {
+      "da": "26>+0.02",
+      "piano": "primo",
+      "chi": "vincenzo",
+      "lato": 12
+     }
+    ],
+    "calmo": true
+   },
+   "n": 13,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "Dietro il vetro",
+   "da": 81.2,
+   "a": 89.36666666666666,
+   "succede": "Oggi. Di nuovo sul muro, dietro un vetro spesso. Tutti le chiedono ancora perche' sorride. Lei lo sa, e adesso anche noi",
+   "camera": "mezza figura col vetro, poi il viso; la luce si spegne e torna la notte dell'inizio",
+   "luce": "giorno, poi resta solo il faro",
+   "testi": [
+    {
+     "testo": "*TODAY*",
+     "da": 0.15,
+     "a": 1.67,
+     "y": 104,
+     "h": 28,
+     "entra": "neon",
+     "passo": 0.08
+    }
+   ],
+   "opz": {
+    "luogo": "louvre",
+    "luce": [
+     [
+      -9,
+      "giorno"
+     ],
+     [
+      "28:ask-0.2",
+      "notte",
+      0.9
+     ]
+    ],
+    "pelle": 2,
+    "chi": {
+     "lisa": {
+      "attore": "gioconda",
+      "voce": "lisa",
+      "dove": "quadro",
+      "opzioni": {
+       "vetro": true
+      },
+      "guarda": "noi"
+     }
+    },
+    "facce": {
+     "lisa": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       "27:behind",
+       "annoiata"
+      ],
+      [
+       "28-0.2",
+       "scettica"
+      ],
+      [
+       "28:smiling-0.35",
+       "gioconda",
+       0.6
+      ]
+     ]
+    },
+    "azioni": {
+     "lisa": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       "27:behind-0.1",
+       "boh"
+      ],
+      [
+       "27>+0.1",
+       "fermo"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0.45,
+       1.6,
+       1.5
+      ],
+      "guarda": [
+       0,
+       1.52,
+       -2.4
+      ],
+      "fov": 34,
+      "mossa": "avanti",
+      "quanto": 0.12
+     },
+     {
+      "da": "28-0.2",
+      "piano": "primissimo",
+      "chi": "lisa",
+      "lato": 6,
+      "mossa": "avanti",
+      "quanto": 0.16
+     }
+    ],
+    "calmo": true
+   },
+   "n": 14,
+   "nome": "scena",
+   "suono": ""
+  },
+  {
+   "titolo": "Si ricomincia",
+   "da": 89.36666666666666,
+   "a": 90,
+   "come": 1,
+   "t0": -0.6333,
+   "succede": "Di nuovo il quadro immobile nel buio: la risposta e' la prima frase del video",
+   "camera": "la stessa ripresa dell'inizio, presa prima",
+   "luce": "",
+   "n": 15,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  }
+ ]
+}

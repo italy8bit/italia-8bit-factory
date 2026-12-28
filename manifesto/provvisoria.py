@@ -1,13 +1,14 @@
 """Voce provvisoria: per vedere la regia di un copione nuovo prima di registrare, tenendo le battute gia' approvate di un altro film.
 Uso: python3 -m manifesto.provvisoria <film>
 Le battute con "riusa": "09" prendono voce, parole e bocca vere dal film scritto in "prova" (es. bill_of_rome/09_2); le altre hanno tempi stimati e, al posto della voce, i bip dei vecchi videogiochi (uno per sillaba, un tono per personaggio).
+"ritmo": 0.9 nel copione allunga i tempi stimati: le voci vere sono piu' lente dei bip di circa il 12%.
 Scrive voci/<film>/NN.wav, voci/<film>/prove/NN.flac (solo quelle vere) e regie/<film>_voce.json, con "provvisorie": [battute da registrare].
 Quando le voci sono pronte si lancia voce_studio.py prepara <film>: riscrive tutto con quelle vere, stessi nomi, e la regia le segue da sola."""
 from __future__ import annotations
 import json, os, re, shutil, sys, wave
 import numpy as np
 from .regista import QUI, pul, stima
-SR, FPS = 48000, 30; NOTE = dict(nonno=150, nipote=460, cesare=250, bruto=190, senatore=110)
+SR, FPS = 48000, 30; NOTE = dict(nonno=150, nipote=460, cesare=250, bruto=190, senatore=110, lisa=330, vincenzo=215, idraulico=250, pittore=135, guardia=115, agente=180, antiquario=155, giudice=95)
 
 
 def scrivi(p, y):
@@ -36,7 +37,7 @@ def fai(film):
                 if v["da"] <= x <= v["a"] + .06 and j < len(q["a"]):
                     for k in "ale": m[k][i] = q[k][j]
         else:
-            s = stima(dict(durata=C["durata"], battute=[b | dict(da=prima + b["dopo"])])); v = s["battute"][b["n"]]; P, da, fine = v["parole"], v["da"], v["a"] + .06; finte.append(b["n"]); scrivi(f"{dove}/{b['n']}.wav", bip(P, da, fine, NOTE.get(chi, 200)))
+            s = stima(dict(durata=C["durata"], battute=[dict(ritmo=C.get("ritmo", 1)) | b | dict(da=prima + b["dopo"])])); v = s["battute"][b["n"]]; P, da, fine = v["parole"], v["da"], v["a"] + .06; finte.append(b["n"]); scrivi(f"{dove}/{b['n']}.wav", bip(P, da, fine, NOTE.get(chi, 200)))
             for k in "ale": m[k] = [y or x for x, y in zip(m[k], s["bocca"][chi][k])]
         B[b["n"]] = dict(da=round(da, 3), a=round(fine, 3), chi=chi, testo=testo, testo_segnato=b["testo"], parole=P, scritta=b.get("scritta")); prima = P[-1]["a"]; print(f"{b['n']} {chi:9s} {P[0]['da']:6.2f} -> {prima:6.2f}  {'bip ' if b['n'] in finte else 'vera'}  {testo}")
     json.dump(dict(fps=FPS, battute=B, bocca=M, provvisorie=finte), open(os.path.join(QUI, "regie", film + "_voce.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":")); print("da registrare:", ", ".join(finte))
