@@ -5,9 +5,9 @@ Primo video finito nello stile Manifesto (lo stile ufficiale resta la V3).
 - bill_of_rome_2_caption.txt: titolo, caption, descrizione, hashtag, piattaforme [PROPOSTA]
 - bill_of_rome_2_qa.txt: controlli sull'originale
 - bill_of_rome_2_contatto.jpg: un fotogramma ogni 0,5 s
-- copertina: tre proposte in manifesto/png/copertine/, Giulio sceglie quale
+- bill_of_rome_2_thumbnail.png: copertina scelta da Giulio il 28/12 (schema SOLO, "WHO PAID?")
 Rigenerare l'originale (circa 15 minuti, 103 MB):
   python3 -m manifesto.film bill_of_rome_2        (le voci sono gia' in manifesto/voci/bill_of_rome_2/)
   python3 -m manifesto.verifica bill_of_rome_2 --video
-  python3 -m manifesto.copertina bill_of_rome_2_solo bill_of_rome_2_duello bill_of_rome_2_cosa
+  python3 -m manifesto.copertina bill_of_rome_2_solo
 Codice: manifesto/regie/bill_of_rome_2_regia.py, manifesto/regie/bill_of_rome_2_copione.json, manifesto/js/luoghi/ (senato, foro, salotto, tempo).
