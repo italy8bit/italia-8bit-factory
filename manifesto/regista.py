@@ -110,7 +110,7 @@ def primo_montaggio(C, V):
         for g in ("azioni", "facce"):
             for l in opz.get(g, {}).values(): l.sort(key=lambda x: secondo(x[0], V, inizio))
         out.append(dict(n=k + 1, nome="scena", da=da, a=a, **({"t0": s["t0"]} if "t0" in s else {}), titolo=s.get("titolo", f"Scena {k + 1}"), succede=s.get("succede", ""), camera=s.get("camera", ""), luce=s.get("luce_nota", ""), suono=s.get("suono", ""), testi=cartello(s.get("cartello")), opz=opz))
-    f = dict(titolo=C["titolo"], stato="PROVA", lingua=C.get("lingua", "en"), scene_js="regista", durata=C["durata"], fps=30, bpm=120, loop=C.get("loop", True)) | {c: C[c] for c in ("idea", "fatto", "testi", "musica", "suono") if c in C} | dict(scene=out)
+    f = dict(titolo=C["titolo"], stato="PROVA", lingua=C.get("lingua", "en"), scene_js="regista", durata=C["durata"], fps=30, bpm=120, loop=C.get("loop", True), stacco=C.get("stacco", .15)) | {c: C[c] for c in ("idea", "fatto", "testi", "musica", "suono") if c in C} | dict(scene=out)
     return f
 
 

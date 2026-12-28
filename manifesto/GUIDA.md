@@ -98,6 +98,7 @@ una frase più lunga e se ne tiene un pezzo. In `giudica` contano `chiaro` (si c
 - **Titolo:** due righe, al massimo 4 parole, mai la risposta: una domanda o una promessa. La parola che conta in giallo (`*cosi'*`).
 - **Faccia:** una emozione sola e forte. La testa si mette da sola sotto la scritta; `"copre"` dice di quanti pixel la copre.
 - **Ritaglio:** le griglie di Instagram e TikTok mostrano solo il centro 3:4. Scritta, viso e cartellino ci stanno dentro da soli: non spostarli piu' in alto.
+- Il cartellino dice dove e quando, o la regola del gioco: mai piu' di 20 lettere.
 - Una serie = una tinta fissa, cosi' nel profilo si riconosce.
 
 ## Prima di consegnare

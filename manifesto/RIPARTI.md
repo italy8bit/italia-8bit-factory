@@ -21,8 +21,10 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 
 - Copione `regie/bill_of_rome_2_copione.json`, regia `regie/bill_of_rome_2_regia.py` (da rilanciare quando cambiano le voci: riaggancia i tagli). Ramo `claude/bill-of-rome-2`.
 - **Dialogo APPROVATO** (Giulio, 28/12: "Battute approvate, genera voci"). **Voci registrate e montate**, APPROVATE con la prova animata (Giulio, 28/12: "Tutto perfetto"). Come rifarne una: `voci/bill_of_rome_2/REGISTRA.md`.
-- **Viaggio nel tempo** fra il camino e il Foro (11,0-12,8 s): stacchetto mandato a Giulio il 28/12, aspetta il suo ok; poi render completo (`python3 -m manifesto.film bill_of_rome_2`) e `verifica --video`.
-- **Prova animata con le voci vere:** `python3 -m manifesto.film bill_of_rome_2 --prova`. Dopo il render: copertina, titolo, descrizione.
+- **Viaggio nel tempo** fra il camino e il Foro (11,0-12,8 s): APPROVATO (Giulio, 28/12: "Ok confermo tutto"). **Render finale fatto** (`python3 -m manifesto.film bill_of_rome_2`): PRONTO, 37 controlli su 40; copia leggera e testi in `archive/bill_of_rome_2/`.
+- **Prova animata con le voci vere:** `python3 -m manifesto.film bill_of_rome_2 --prova`.
+- **Copertina [PROPOSTA]:** preset in tre schemi (`python3 -m manifesto.copertina bill_of_rome_2_solo`, `_duello`, `_cosa`), Giulio sceglie. Titolo, descrizione e hashtag proposti in `archive/bill_of_rome_2/bill_of_rome_2_caption.txt`.
+- **Prima di pubblicare (lo decide Giulio):** guardarlo su un telefono vero; se esce nel 2027 il contatore degli anni parte ancora dal 2026 (`ANNI` nella regia).
 - **Pezzi nuovi [PROPOSTA]:** il conto che si srotola (`js/elementi/conto.js`), i senatori che si alzano (`"set": {"inpiedi": "19"}` nel luogo `senato`), un oggetto che segue una mano (`"mano": ["bruto", "D"]` in `cose`).
 
 ## 2. Alex in 3D (Andrei)

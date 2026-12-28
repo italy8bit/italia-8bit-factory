@@ -7,6 +7,7 @@
  "fps": 30,
  "bpm": 120,
  "loop": true,
+ "stacco": 0.15,
  "idea": "Si apre dal finale: Cesare non e' morto per il potere, ma per il conto della cena. Il litigio sale di un gradino alla volta finche' si alza tutto il Senato. L'ultima domanda del nipote fa ricominciare il video.",
  "fatto": "Vero: Cesare fu ucciso durante una seduta del Senato alle Idi di marzo del 44 a.C.; le ferite furono 23 (Svetonio, Vita di Cesare 82; Plutarco, Cesare 66); 'veni, vidi, vici' e' sua. Falso e voluto: il conto, il portafoglio, i dolci. 'Et tu, Brute' e' di Shakespeare. La Caesar salad non e' sua: si attribuisce a Cesare Cardini, Tijuana, anni Venti (chi lo sa corre a scriverlo nei commenti).",
  "testi": "manifesto",
