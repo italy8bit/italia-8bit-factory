@@ -1,4 +1,4 @@
-// La Gioconda rifatta guardando il quadro vero (foto di Giulio, 28/12). [PROPOSTA] Per ora sta solo nel foglio 24: nel film c'e' ancora quella di rapimento.js.
+// La Gioconda rifatta guardando il quadro vero (foto di Giulio, 28/12). APPROVATA da Giulio il 28/12/2026 coi colori della foto ("Scelgo A"): e' lei la Gioconda del film. Quella di prima resta in rapimento.js solo per il confronto del foglio 24.
 //   E.attore('monnalisa')                          con i colori della foto (carnagione 5: le dieci scale DIPINTO di colori.py)
 //   E.attore('monnalisa', { tinte: 'manifesto' })  lo stesso modello con la tavolozza Manifesto
 // Il viso e' una pelle sola con naso, orbite e zigomi scolpiti; palpebre, iride e bocca si ridisegnano a ogni fotogramma. Le misure sono quelle del quadro: 1 = un metro nella finestra della cornice (.80 x 1.02).
@@ -6,6 +6,7 @@ import { T, box, sfera, ell, cap, tubo, poli, rett, estrudi, telo, unisci, caso 
 import { mix, clamp } from '../palco.js';
 import { ANIME, MANI, fondi } from './persone.js';
 import { ATTI } from './recita.js';
+import { teca } from './rapimento.js';
 const W = .80, H = 1.02, Y = .885, F = .035, K = 1.28, KT = 1.15, G = (x, c, s) => Math.exp(-Math.pow((x - c) / s, 2)), sm = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 const qx = px => (px / 1488 - .5) * W, qy = py => Y + H - py / 1939 * H;      // dal punto della foto (pixel) alla finestra
 /** Linea morbida che passa per i punti [[t, valore o [x,y,z]], ...]. */
@@ -24,6 +25,9 @@ const rilievi = (x, y) => { const a = Math.abs(x), n = sm(.03, -.066, y) * sm(-.
     + .0070 * G(x, 0, .032) * G(y, -.100, .018) - .0030 * G(x, 0, .005) * G(y, -.085, .006) - .0045 * G(x, 0, .022) * G(y, -.1205, .006) + .0095 * G(x, 0, .022) * G(y, -.141, .014); };      // muso, solco, fossetta e mento
 const sup = (x, y) => { const [w, d] = ovale(y), r = clamp(Math.abs(x) / Math.max(w, 1e-4), 0, .999); return d * Math.pow(1 - r * r, .46) + rilievi(x, y); };
 const viso = () => telo((u, v) => { const t = Math.sin((v - .5) * Math.PI), y = MZ + HZ * t * .9995, [w, d] = ovale(y), a = (u - .5) * 3.5, x = w * Math.sin(a), c = Math.cos(a); return [x, y, c > 0 ? d * Math.pow(c, .92) + rilievi(x, y) * sm(0, .35, c) : d * c * .8]; }, 72, 74);
+
+/** Lo sfumato: con la luce dall'alto le guance non devono sembrare una barba, quindi cio' che guarda in giu' si scurisce meno. Il naso invece tiene la sua ombra. */
+const sfumato = g => { const n = g.attributes.normal, p = g.attributes.position, v = new T.Vector3(); for (let i = 0; i < n.count; i++) { const k = G(p.getX(i), 0, .024) * G(p.getY(i), -.066, .034); v.set(n.getX(i) * (.92 + .35 * k), n.getY(i) * (n.getY(i) < 0 ? .30 + .85 * k : .85), n.getZ(i) + .12 * (1 - k)).normalize(); n.setXYZ(i, v.x, v.y, v.z); } return g; };
 
 // ------------------------------------------------------------------ capelli: due tende dalla riga in mezzo alle spalle. Per ogni altezza tre punti: bordo sul viso, fuori, dietro
 const TENDA = s => { const A = curva([[0, [s * -.001, .120, .087]], [.10, [s * .046, .114, .079]], [.20, [s * .082, .086, .062]], [.33, [s * .098, .036, .044]], [.50, [s * .101, -.040, .034]], [.66, [s * .092, -.125, .034]], [.82, [s * .083, -.215, .060]], [1, [s * .098, -.315, .082]]]),
@@ -48,7 +52,8 @@ const scialle = (da, a) => { const P = curva([[0, [1.95, .490]], [.14, [1.42, .4
 // ------------------------------------------------------------------ il paesaggio: strati piatti, macchiati come una pittura
 /** Una cresta: spezza la linea fra i punti con gobbe sempre uguali. */
 const cresta = (pts, ruvido, seme) => { const R = caso(seme), out = []; for (let i = 0; i + 1 < pts.length; i++) { const [a, b] = [pts[i], pts[i + 1]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 22)); for (let k = 0; k < n; k++) { const u = k / n, q = k ? ruvido : 0; out.push([mix(a[0], b[0], u) + (R() - .5) * q * .6, mix(a[1], b[1], u) + (R() - .5) * q * 1.5]); } } out.push(pts[pts.length - 1]); return out; };
-const area = pts => estrudi(poli(pts.map(([x, y]) => [qx(x), qy(y)])), .001);
+/** Una macchia di colore piatta, senza spessore: i bordi sottilissimi di uno strato estruso bucavano con dei puntini quello che sta davanti. */
+const area = pts => { const g = new T.ShapeGeometry(poli(pts.map(([x, y]) => [qx(x), qy(y)]))).toNonIndexed(), p = g.attributes.position, P = []; for (let i = 0; i < p.count; i += 3) { const [a, b, c] = [0, 1, 2].map(k => [p.getX(i + k), p.getY(i + k)]), l = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1]), A = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])); if (A / Math.max(l(a, b), l(b, c), l(a, c)) > 1e-5) for (const q of [a, b, c]) P.push(q[0], q[1], 0); } const o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); o.setAttribute('normal', new T.BufferAttribute(new Float32Array(P.map((_, i) => i % 3 === 2 ? 1 : 0)), 3)); return o; };
 function paesaggio(P, z0) {
   let k = 0; const S = (tinta, luce, pts, o = {}) => P('fondoQ', tinta, area(pts), { su: 'quadro', z: z0 + (++k) * .0009, luce, motivo: o.motivo || 'pennello', passo: o.passo || .10, ombra: false, lucido: 0, viso: true }), su = (pts, r, s, fondo = 1939) => { const c = cresta(pts, r, s); return [...c, [c[c.length - 1][0], fondo], [c[0][0], fondo]]; };
   const N = 28; for (let i = 0; i < N; i++) { const a = i * 700 / N, u = i / (N - 1); P('fondoQ', 'cielo', area([[-60, a - (i ? 0 : 60)], [1548, a - (i ? 0 : 60)], [1548, a + 700 / N + 2], [-60, a + 700 / N + 2]]), { su: 'quadro', z: z0, luce: mix(.38, .66, sm(.0, .75, u)) - .10 * G(u, .12, .15), motivo: 'velatura', passo: .22, ombra: false, lucido: 0, viso: true }); }
@@ -75,11 +80,16 @@ function cornice(P, z0) {
 }
 
 /** Le mani una sull'altra: la destra riposa sul polso sinistro, il busto e' girato di tre quarti. */
-const composta = (t, m, q = {}) => { const p = ANIME.fermo(t, m, q); p.pS = { p: [.1, .08, 0], rx: 0 }; p.pD = { p: [.1, .08, 0], rx: 0 }; p.bacino.x = p.bacino.rz = 0; p.spalle = -1.15 + p.spalle * .4; p.busto.ry = -.20; p.testa.ry = (p.testa.ry || 0) * .35 - .07; p.sguardo = [.62, .05];
+const composta = (t, m, q = {}) => { const p = ANIME.fermo(t, m, q); p.pS = { p: [.1, .08, 0], rx: 0 }; p.pD = { p: [.1, .08, 0], rx: 0 }; p.bacino.x = p.bacino.rz = 0; p.busto.ry = -.20; p.testa.ry = (p.testa.ry || 0) * .35 - .07; p.sguardo = [.62, .05];
   Object.assign(p.S, { p: [.055, .985, .185], gomito: [.8, -.75, -.25], dita: [-1, -.10, .10], palmo: [0, -.9, -.45], forma: MANI.rilassata }); Object.assign(p.D, { p: [.150, 1.040, .215], gomito: [.8, -.75, -.25], dita: [-.95, -.34, .10], palmo: [.05, -.50, -.86], forma: [[.10, .22, .05], [.14, .28, .0], [.20, .34, -.03], [.28, .38, -.07], [.25, .30, .15]] }); p.sorriso = .55; p.storta = .3; p.occhi = Math.min(p.occhi, .80); return p; };
 
+/** Le mani contro il vetro della teca: una resta appoggiata, l'altra bussa due volte. */
+const alVetro = (t, m, q = {}) => { const p = composta(t, m, q), b = u => u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0, k = b((t - .30) / .22) + b((t - .58) / .22); Object.assign(p.S, { p: [.27, 1.16, .445], gomito: [.9, -1, -.1], dita: [.10, 1, .02], palmo: [0, 0, 1], forma: MANI.aperta }); Object.assign(p.D, { p: [.24, 1.24, .440 - .075 * k], gomito: [.9, -1, -.1], dita: [.10, 1, .02 - .3 * k], palmo: [0, 0, 1], forma: MANI.aperta }); p.spalle = .15; p.testa.rx = -.03; p.testa.rz = .05; return p; };
+
 /** Le mani lasciate giu' uscirebbero sotto la cornice: chi non le usa le appoggia al bordo del quadro. */
-const appoggia = p => { const R = composta(0, { fase: 0, seme: 1 }), o = { ...p }; for (const l of ['S', 'D']) { const b = p[l]; if (b.mondo) continue; const k = 1 - sm(.93, 1.0, b.p[1]); if (k > 0) o[l] = fondi(b, R[l], k); } return o; };
+const appoggia = p => { const R = composta(0, { fase: 0, seme: 1 }), o = { ...p }; for (const l of ['S', 'D']) { const b = p[l]; if (b.mondo) continue; const k = 1 - sm(.93, 1.0, b.p[1]); if (k > 0) o[l] = fondi(b, R[l], k); }   // e' un quadro: spalle sempre basse, e la testa non va mai di profilo pieno (il resto dello sguardo lo fanno gli occhi)
+  o.spalle = -1.15 + (p.spalle || 0) * .4; const y = p.testa.ry || 0, tot = y + (p.busto.ry || 0), lim = clamp(tot, -.72, .72); if (tot !== lim) { const g = p.sguardo || [0, 0]; o.testa = { ...p.testa, ry: lim - (p.busto.ry || 0) }; o.sguardo = [clamp(g[0] + (tot - lim) * 1.3, -1, 1), g[1]]; }
+  return o; };
 
 /** Veste una persona da Gioconda e la mette nella cornice. o.tinte = 'manifesto' per la nostra tavolozza, o.cornice = false senza cornice. */
 export function monnalisa(m, o = {}) {
@@ -93,7 +103,7 @@ export function monnalisa(m, o = {}) {
   P('petto', 'pelle', petto(), { su: 'torso' }); P('veste', 'veste', veste(), { su: 'torso', luce: .38, luceN: 0 }); P('orlo', 'seta', orlo(.002, .0034), { su: 'torso', luce: .46, luceN: 0 }); P('orlo', 'seta', orlo(.032, .0022), { su: 'torso', luce: .36, luceN: 0 }); P('orlo', 'seta', nodi(), { su: 'torso', luce: .46, luceN: 0 }); P('scialle', 'colli', scialle(0, .52), { su: 'torso', luce: .40, luceN: 0 }); P('scialle', nostre ? 'colli' : 'veste', scialle(.50, 1), { su: 'torso', luce: .46, luceN: 0 });
   for (const [l, s] of [['S', 1], ['D', -1]]) { P('veste', 'veste', manica(.056, .062, .265, .0022, s), { su: 'spalla' + l, luce: .38, luceN: 0 }); P('veste', 'veste', ell(.105, .058, .080, 22).rotateZ(-s * .50).translate(s * .178, .378, -.012), { su: 'torso', luce: .38, luceN: 0 }); P('veste', 'veste', ell(.054, .054, .066, 18), { su: 'gomito' + l, luce: .38, luceN: 0 }); P('seta' + l, 'seta', manica(.058, .036, .214, .0038, s * 2), { su: 'gomito' + l, luce: .40, luceN: 0, lucido: .35 }); P('seta' + l, 'seta', new T.TorusGeometry(.034, .006, 7, 20).rotateX(Math.PI / 2).translate(0, -.194, 0), { su: 'gomito' + l, luce: .44, luceN: 0 }); }
   // testa: pelle, capelli, ricci, velo
-  const su = 'capo'; P('viso', 'pelle', viso(), { su, viso: true }); P('capelli', 'capelli', chioma(), { su, lucido: .15, luce: .42, luceN: 0 }); P('capelli', 'capelli', nuca(), { su, lucido: 0, luce: .12, luceN: 0 });
+  const su = 'capo'; P('viso', 'pelle', sfumato(viso()), { su, viso: true }); P('capelli', 'capelli', chioma(), { su, lucido: .15, luce: .42, luceN: 0 }); P('capelli', 'capelli', nuca(), { su, lucido: 0, luce: .12, luceN: 0 });
   P('velo', 'capelli', unisci([-1, 1].map(s => { const f = TENDA(s); return telo((u, v) => f(s > 0 ? 1 - u : u, 1 - v, .018), 20, 36); })), { su, alfa: .60, luce: .12, luceN: 0, lucido: 0, ombra: false }); P('bordoV', nostre ? 'cielo' : 'pelle', tubo(Array.from({ length: 17 }, (_, i) => { const u = i / 16, a = (u - .5) * 2, x = a * .097, y = .110 - .062 * a * a; return [x, y, sup(x, y) + .0015]; }), .0008, 50, 5), { su, luce: .30, luceN: 0, ombra: false, viso: true });
   // ---- occhi, sopracciglia, bocca: si rifanno a ogni fotogramma
   const B = { a: 0, l: 0, s: .5, k: 0, o: [1, 1], g: [0, 0], c: [0, 0], ag: 0 }, vivo = (tinta, f0, x = {}) => { const f = () => unisci([f0()]); return P('viso', tinta, f(), { su, vivo: f, viso: true, ombra: false, lucido: 0, ...x }); };
@@ -112,7 +122,8 @@ export function monnalisa(m, o = {}) {
   vivo('capelli', () => telo((u, v) => { const p = lab(1 - u * 2); return B.a < .05 ? V0 : pb(p.x, mix(p.giu, p.su, v), .0008); }, 14, 4), { luce: nostre ? 0 : .25 }); vivo('labbra', () => telo((u, v) => { const p = lab((1 - u * 2) * .74), h = p.su - p.giu; return B.a < .16 ? V0 : pb(p.x, p.giu + h * mix(.05, .42 - .1 * Math.pow(1 - u * 2, 2), v), .0016); }, 10, 3), { luce: nostre ? 0 : .34 }); vivo(nostre ? 'bianco' : 'pelle', () => telo((u, v) => { const p = lab((1 - u * 2) * .82), h = p.su - p.giu, d = Math.min(h * .40, .0105); return B.a < .13 || B.l < -.45 ? V0 : pb(p.x, p.su - d * v, .0022); }, 10, 2), { luce: nostre ? .35 : .72 });
   const labbro = giu => () => telo((u, v) => { const q = 1 - u * 2, p = lab(q), c = Math.pow(Math.max(0, 1 - q * q), .7), y0 = giu ? p.giu : p.su, t = giu ? -.0105 * c * (1 - .15 * B.a) : (.0070 - .0022 * G(q, 0, .16)) * c; return pb(p.x, y0 + t * (giu ? 1 - v : v) + (giu ? 0 : 0), .0012 + .0040 * Math.sin(Math.PI * mix(.12, .95, giu ? 1 - v : v)) * c); }, 20, 5);
   vivo('labbra', labbro(false), { luce: nostre ? 0 : .36 }); vivo('labbra', labbro(true), { luce: nostre ? 0 : .50 }); vivo(nostre ? 'terra' : 'labbra', () => tubo(Array.from({ length: 13 }, (_, i) => { const q = -1.06 + i * .1767, p = lab(clamp(q, -1, 1)), e = Math.max(0, Math.abs(q) - 1) * 12; return B.a >= .05 ? [V0[0] + i * 1e-5, V0[1], V0[2]] : pb(p.x + Math.sign(q) * e * .004, p.su + e * .0030 * (.4 + B.s), .0046 * Math.sqrt(Math.max(0, 1 - q * q)) + .0012); }), .0013, 26, 5), { luce: nostre ? 0 : .16 });
-  paesaggio(P, Z0); if (o.cornice !== false) cornice(P, Z0);
+  paesaggio(P, Z0); if (o.cornice !== false) cornice(P, Z0); if (o.vetro) teca(m);
+  for (const s of [1, -1]) { const e = N['occhio' + s]; N.capo.add(e); e.position.set(s * EX, 0, .10); }      // la regia inquadra i suoi occhi veri
   m.dopoPosa = p => { B.a = clamp(p.bocca || 0, 0, 1.15); if (B.a < .05) B.a = 0; B.l = clamp(p.larga || 0, -1, 1); B.s = p.sorriso ?? .5; B.k = p.storta || 0; B.g = p.sguardo || [0, 0]; const c = p.ciglia || 0; B.c = [c + (p.cS || 0), c + (p.cD || 0)]; B.ag = p.aggrotta || 0; const e = clamp(p.occhi ?? 1, .0, 1.35); B.o = B.c.map(v => Math.max(0, e < .2 ? 0 : e + .06 * (v - c))); };
-  m.atti = { ...ANIME, ...ATTI, fermo: composta }; m.velocita = 1.1; const posa = m.posa; m.posa = p => posa(appoggia(p)); m.posa(composta(0, m, {})); return m;
+  m.atti = { ...ANIME, ...ATTI, fermo: composta, vetro: alVetro }; m.velocita = 1.1; const posa = m.posa; m.posa = p => posa(appoggia(p)); m.posa(composta(0, m, {})); m.radice.updateMatrixWorld(true); m.occhiY = N.occhio1.getWorldPosition(new T.Vector3()).y / m.scala; return m;
 }

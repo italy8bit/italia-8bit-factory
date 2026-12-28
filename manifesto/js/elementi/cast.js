@@ -37,7 +37,7 @@ export const VOLTI = {
   galileo: { base: { seme: 35, capelli: ['corti', 'bianco'], baffi: 'bianco' }, ciglia: false, vestito: 'studioso', in: m => barbaLunga(m, 'bianco', .14) },
   garibaldi: { base: { seme: 36, capelli: ['corti', 'rosso'], baffi: 'rosso' }, rossetto: 'blu', ciglia: false, vestito: 'camiciaRossa', in: m => barbaLunga(m, 'rosso', .045) },
   // il furto della Gioconda [PROPOSTA]
-  monnalisa: { base: { seme: 41, capelli: ['nessuno', 'blu'], alto: .60 }, ciglia: false, vestito: 'gioconda', voce: 'fiamma', dopo: (m, o) => monnalisa(m, o) },      // [PROPOSTA] rifatta dal quadro vero: solo nel foglio 24, il film usa ancora "gioconda"
+  monnalisa: { base: { seme: 41, capelli: ['nessuno', 'blu'], alto: .60 }, ciglia: false, vestito: 'gioconda', voce: 'fiamma', dopo: (m, o) => monnalisa(m, o) },      // rifatta dal quadro vero, coi colori della foto: APPROVATA (Giulio, 28/12/2026)
   gioconda: { base: { seme: 41, capelli: ['nessuno', 'blu'], alto: .60 }, chioma: chiomaLisa, capelli: 'blu', rossetto: 'rosso', ciglia: true, vestito: 'gioconda', voce: 'fiamma', dopo: (m, o) => incornicia(m, o) },
   vincenzo: { base: { seme: 42, capelli: ['corti', 'blu'], alto: .95, naso: .026 }, ciglia: false, vestito: 'camice', in: m => baffiManubrio(m), dopo: m => gestiVincenzo(m) },
   verdi: { base: { seme: 37, capelli: ['corti', 'bianco'], barba: 'bianco', baffi: 'bianco' }, ciglia: false, vestito: 'gentiluomo' },

@@ -332,20 +332,20 @@ def alex():
 
 
 def gioconda():
-    """[PROPOSTA] La Gioconda rifatta dal quadro vero (foglio 24): accanto alla foto, coi suoi colori e coi nostri, le facce, e le inquadrature del film con lei al posto di quella di prima. Il film non cambia."""
+    """La Gioconda rifatta dal quadro vero (foglio 24): accanto alla foto, coi suoi colori (A, scelta da Giulio il 28/12/2026) e coi nostri (B), le facce, e le inquadrature del film prima e dopo."""
     import copy
     from . import film
     from .guarda import scena_di
-    f0 = film.carica("mona_lisa"); f1 = copy.deepcopy(f0)
-    for s in f1["scene"]:
+    f1 = film.carica("mona_lisa"); f0 = copy.deepcopy(f1)      # nel film c'e' gia' la nuova: per il confronto si rimette quella di prima
+    for s in f0["scene"]:
         for c in s.get("opz", {}).get("chi", {}).values():
-            if c.get("attore") == "gioconda": c["attore"] = "monnalisa"
+            if c.get("attore") == "monnalisa": c["attore"] = "gioconda"
     def dal(f, t): s = scena_di(f, t); return dict(file=f["scene_js"], nome=s["nome"], tempi=[s.get("t0", 0) + t - s["da"]], opz=film.opzioni(f, s))
     q = lambda w, h, **o: dict(file="gioconda", nome="quadro", w=w, h=h, tempi=[.3], opz=o); W = 488; H = round(W * 1939 / 1488)
     FA = [("IL SUO SORRISO", dict(faccia="gioconda", sguardo=[.5, .05])), ("COMPLICE", dict(faccia="complice")), ("SCETTICA", dict(faccia="scettica")), ("SCANDALIZZATA", dict(faccia="scandalizzata")), ("ANNOIATA", dict(faccia="annoiata")), ("PARLA", dict(faccia="contenta", bocca=[.75, .2]))]
-    PR = [("ADESSO", f0, 1.5), ("NUOVA", f1, 1.5), ("ADESSO", f0, 17.5), ("NUOVA", f1, 17.5)]; SC = [("PRESENTA VINCENZO", 10.2), ("NEL BAULE", 52.6), ("IN TRIBUNALE", 73.5), ("OGGI, DIETRO IL VETRO", 83.5)]
+    PR = [("PRIMA", f0, 1.5), ("NUOVA", f1, 1.5), ("PRIMA", f0, 17.5), ("NUOVA", f1, 17.5)]; SC = [("PRESENTA VINCENZO", 10.2), ("NEL BAULE", 52.6), ("IN TRIBUNALE", 73.5), ("OGGI, DIETRO IL VETRO", 83.5)]
     J = [q(W, H, altezza=1.0, cornice=False), q(W, H, altezza=1.0, cornice=False, tinte="manifesto")] + [q(240, 240, y=1.612, altezza=.50, cornice=False, **({"sguardo": [0, 0]} | o)) for _n, o in FA] + [dal(f, t) for _n, f, t in PR] + [dal(f1, t) for _n, t in SC]
-    R = iter([F[0][..., :3] for F, _x in disegna(J, processi=PROC)]); I = foglio("LA GIOCONDA, DAL QUADRO VERO", "*PROPOSTA*. NEL FILM C'E' ANCORA QUELLA DI PRIMA", 1520, 2700); y = 46
+    R = iter([F[0][..., :3] for F, _x in disegna(J, processi=PROC)]); I = foglio("LA GIOCONDA, DAL QUADRO VERO", "SCELTA DA GIULIO: *LA A*, COI COLORI DELLA FOTO", 1520, 2700); y = 46
     foto = np.asarray(Image.open(os.path.join(QUI, "..", "reference", "gioconda", "leonardo_gioconda.jpg")).convert("RGB").resize((W, H), Image.LANCZOS))
     for i, (n, im) in enumerate((("IL QUADRO DI LEONARDO", foto), ("*A* I COLORI DELLA FOTO", next(R)), ("*B* I COLORI DI MANIFESTO", next(R)))): posa(I, im, 16 + i * (W + 12), y); nota(I, n, 16 + i * (W + 12) + W // 2, y + H + 6, a="c", h=14)
     y += H + 34; nota(I, "LE FACCE: RECITA COME PRIMA", 16, y, 3, h=14); y += 24

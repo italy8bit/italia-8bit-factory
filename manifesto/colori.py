@@ -39,7 +39,7 @@ PELLI = ["2F2740 5C4356 966A70 C99484 E8BDA0 F3D6BC FAEBD8", "2E233A 5B3A4A 8F5A
 # [PROPOSTA] il manto di Alex in Manifesto: pelo blu, crema, nero (naso, pupille, sopracciglia), dentro della bocca, bordo del pelo e della crema. I toni centrali sono quelli ufficiali del 2.5D (Bibbia 2.4); occhi, foulard e naso usano gia' verde, rosso e blu scuro della tavolozza.
 MANTO = ["10142C 1A2244 263160 35447C 495B98 6C7FBE A9B8E6", "3A3140 6A5A62 9A8A86 C4B2A4 E0D0BE F0E6D6 FCF4E6", "070A14 090D1A 0C1122 10172C 171F3A 2A355E 8E9BC4", "14060C 2A0A14 44101C 5C1826 722030 8C2C38 AE4A50", "121A3A 584A54"]
 
-# [PROPOSTA] i colori del quadro della Gioconda, presi dalla foto mandata da Giulio il 28/12: colli, veste, pelle, capelli, seta, terra, cielo, monti, labbra, oro, poi i contorni. Li usa solo lei (gioconda.js): il resto del mondo resta nella tavolozza Manifesto.
+# I colori del quadro della Gioconda, presi dalla foto mandata da Giulio e APPROVATI il 28/12/2026 ("Scelgo A"): colli, veste, pelle, capelli, seta, terra, cielo, monti, labbra, oro, poi i contorni. Li usa solo lei (gioconda.js): il resto del mondo resta nella tavolozza Manifesto.
 DIPINTO = ["1D1418 33251F 50402A 6B5B34 867443 A49258 C4B479", "0B0718 161022 231B28 353029 4C4732 6D663C 978E54", "3A2019 6A4526 966C38 BC9450 D8B768 EACD82 F7E6A6", "0E0710 1C0F16 301A1C 4A281F 6B3C24 8E5B32 B98D52", "1A0D1A 351B1E 56301F 7C4A24 A56C2E CB9745 E8C873", "2D1A22 4C2A28 6E3C2E 8C5434 A8703F C49158 DDB882", "4F5B41 68744F 7F8A5E 96A06C ACB47D C1C593 D8D6AE", "1E2A2A 2E3F3B 41554D 566D60 6F8674 8DA08A AEBB9F", "3A1818 5A2820 7C3C28 9C5636 B87348 D09463 E4B888", "24130F 47270F 754713 A87321 D3A03C EFC96A FBEBB0", "33251F 0B0718 6A4526 0E0710 351B1E 4C2A28 68744F 2E3F3B 5A2820 47270F"]
 
 

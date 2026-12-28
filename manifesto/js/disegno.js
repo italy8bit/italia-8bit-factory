@@ -20,7 +20,7 @@ const TINTE_MURO = hx('0A2740 0C4048 0F6A58 1C9A74 2A1040 541640 8C1C42 C4304E 0
 const PELLI = [hx('30203F 5E3D55 97646F CA8E83 E9B79F F4D0BB FBE5D7'), hx('31213E 5F3E54 98656E CB8F82 EAB89E F5D1BA FCE6D6'), hx('32223D 603F53 99666D CC9081 EBB99D F6D2B9 FDE7D5')];
 // [PROPOSTA] il manto di Alex (carnagione 4): pelo blu e crema, il nero di naso, pupille e sopracciglia e il dentro della bocca, sette toni l'uno, poi il bordo del pelo e quello della crema. Vale solo per i pezzi segnati "pelle" di chi ha quella carnagione
 const MANTO = [hx('0F132B 192142 25305E 34437B 485A97 6B7EBD A8B7E5'), hx('3B3241 6B5B63 998985 C3B1A3 DFCFBD EFE5D5 FBF3E5'), hx('070B17 0A0F1F 0E1429 141B35 1E2746 333F6A 8D9AC3'), hx('13070D 290B13 43111B 5D1925 73212D 8D2D37 AF4B4F'), hx('111839 594B55')];
-// [PROPOSTA] i colori del quadro (carnagione 5): dieci scale di sette toni prese dalla foto della Gioconda, poi i dieci contorni. Valgono solo per i pezzi segnati "pelle" del modello con quella carnagione (gioconda.js):
+// i colori del quadro (carnagione 5, APPROVATI da Giulio il 28/12/2026 solo per la Gioconda): dieci scale di sette toni prese dalla foto della Gioconda, poi i dieci contorni. Valgono solo per i pezzi segnati "pelle" del modello con quella carnagione (gioconda.js):
 // la famiglia del pezzo (1-5) e "scuro" scelgono la scala: colli, veste | pelle, capelli | seta, terra | cielo, monti | labbra, oro. La luce si calcola come sul bianco, "luce" dice quanto e' chiaro il pezzo (.5 = normale)
 const DIPINTO = [hx('1D1418 33251F 50402A 6B5B34 867443 A49258 C4B479'),
   hx('0B0718 161022 231B28 353029 4C4732 6D663C 978E54'),

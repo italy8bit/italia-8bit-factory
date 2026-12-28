@@ -266,7 +266,7 @@
     {
      "testo": "*PARIS*",
      "da": 0.25,
-     "a": 2.73,
+     "a": 1.77,
      "y": 100,
      "h": 32,
      "entra": "neon",
@@ -275,7 +275,7 @@
     {
      "testo": "1911",
      "da": 0.25,
-     "a": 2.73,
+     "a": 1.77,
      "y": 146,
      "h": 20,
      "entra": "fisso",
@@ -288,7 +288,7 @@
     "pelle": 2,
     "chi": {
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": "quadro"
      }
@@ -397,7 +397,7 @@
     },
     "chi": {
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": "quadro"
      },
@@ -645,7 +645,7 @@
     },
     "chi": {
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": "quadro"
      },
@@ -983,7 +983,10 @@
       ],
       "fov": 36,
       "mossa": "avanti",
-      "quanto": 0.2
+      "quanto": 0.2,
+      "nascondi": [
+       "idraulico"
+      ]
      }
     ],
     "calmo": true
@@ -1297,7 +1300,7 @@
       "dove": "tavoloD"
      },
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": "sotto"
      }
@@ -1582,7 +1585,7 @@
     },
     "chi": {
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": "dentro"
      }
@@ -1629,33 +1632,28 @@
     },
     "cose": [
      {
-      "e": "calzino",
+      "e": "calzinoInTesta",
       "nome": "calzino",
-      "x": 0.69,
-      "y": 2.2,
-      "z": -0.31,
-      "s": 0.85,
-      "gira": -8,
-      "rz": -7,
-      "o": {
-       "colore": "rosso"
-      },
+      "addosso": [
+       "lisa",
+       "capo"
+      ],
       "da": "17:with-0.05",
       "va": [
        [
         "17:with-0.05",
         [
-         0.69,
-         2.2,
-         -0.31
+         0,
+         2.6,
+         0
         ]
        ],
        [
         "17:socks",
         [
-         0.69,
-         0.945,
-         -0.31
+         0,
+         0,
+         0
         ],
         "entra"
        ]
@@ -1668,6 +1666,7 @@
       "piano": "mezza",
       "chi": "lisa",
       "lato": 6,
+      "sy": 0.1,
       "mossa": "avanti",
       "quanto": 0.1
      },
@@ -1676,6 +1675,9 @@
       "piano": "primo",
       "chi": "lisa",
       "lato": -10,
+      "sy": 0.085,
+      "sx": -0.09,
+      "stringi": 1.16,
       "limiti": false
      }
     ],
@@ -1865,7 +1867,7 @@
     },
     "chi": {
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": "dentro",
       "guarda": "noi"
@@ -1901,16 +1903,12 @@
     },
     "cose": [
      {
-      "e": "calzino",
-      "x": 0.69,
-      "y": 0.945,
-      "z": -0.31,
-      "s": 0.85,
-      "gira": -8,
-      "rz": -7,
-      "o": {
-       "colore": "rosso"
-      }
+      "e": "calzinoInTesta",
+      "nome": "calzino",
+      "addosso": [
+       "lisa",
+       "capo"
+      ]
      }
     ],
     "inquadra": [
@@ -1919,8 +1917,11 @@
       "piano": "primo",
       "chi": "lisa",
       "lato": 12,
+      "sx": -0.115,
+      "sy": 0.03,
+      "stringi": 1.22,
       "mossa": "avanti",
-      "quanto": 0.16
+      "quanto": 0.1
      }
     ],
     "calmo": true
@@ -1979,7 +1980,7 @@
       ]
      },
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": "sulBaule"
      }
@@ -2222,7 +2223,7 @@
       "dove": "imputato"
      },
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": "prova"
      }
@@ -2451,7 +2452,7 @@
       "guarda": "noi"
      },
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": [
        0.46,
@@ -2532,7 +2533,7 @@
       "dove": "imputato"
      },
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": "prova"
      }
@@ -2686,7 +2687,7 @@
     "pelle": 2,
     "chi": {
      "lisa": {
-      "attore": "gioconda",
+      "attore": "monnalisa",
       "voce": "lisa",
       "dove": "quadro",
       "opzioni": {
@@ -2724,10 +2725,13 @@
       ],
       [
        "27:behind-0.1",
-       "boh"
+       "vetro",
+       {
+        "da": 1
+       }
       ],
       [
-       "27>+0.1",
+       "28-0.35",
        "fermo"
       ]
      ]
@@ -2736,18 +2740,18 @@
      {
       "da": 0,
       "pos": [
-       0.45,
+       0.36,
        1.6,
-       1.5
+       0.72
       ],
       "guarda": [
        0,
-       1.52,
+       1.5,
        -2.4
       ],
       "fov": 34,
       "mossa": "avanti",
-      "quanto": 0.26
+      "quanto": 0.17
      },
      {
       "da": "28-0.2",

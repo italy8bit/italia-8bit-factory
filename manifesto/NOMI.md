@@ -113,7 +113,7 @@ Da vedere con `python3 -m manifesto.catalogo <file>`.
 - **monumenti**: colosseo, pisa, duomo, faro
 - **natura**: pino, cipresso, abete, ulivo, arancio, vite, montagna, vesuvio, sbuffi, vapore, nuvola, luna, sole, scoglio, papavero, collina, onda
 - **piazza**: forno, tavolata, sottoportico, parapetto
-- **rapimento**: chiomaLisa, incornicia, ritratto, baule, calzini, cordone, baffiManubrio, calzino, cubista, attrezzi, bancoGiudice, martelletto, recinto, gestiVincenzo, verbale
+- **rapimento**: chiomaLisa, teca, incornicia, ritratto, baule, calzini, cordone, baffiManubrio, calzino, calzinoInTesta, cubista, attrezzi, bancoGiudice, martelletto, recinto, gestiVincenzo, verbale
 - **sala**: porta, orologio, cappotto, lampada, mazzo, sala, tavolaLunga, sipario, ribalta, stanzetta, finestraViva, facciata, balcone, treAtti, strada
 - **spiaggia**: sabbia, mare, riflessi, cabina, sdraio, asciugamano, pesca, secchiello, gabbiano, ombrelloneVivo, passerella, meridiana, pali, salvagente, torcia
 - **tavola**: moka, tazzina, calice, gelato, pizza, pizzaTonda, basilico, pomodoro, anguria, peperoncino, fiasco, spaghetti, forchetta, parmigiano, cannolo, cornetto, bottigliaOlio
