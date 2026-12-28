@@ -159,7 +159,7 @@ def prepara(film):
     for b in C["battute"]:
         orig, copia = os.path.join(PROVE, b["prova"] + ".wav"), os.path.join(dove, "prove", b["n"] + ".flac"); y, sr = sf.read(orig if os.path.exists(orig) else copia); y = y if y.ndim == 1 else y.mean(1)
         if os.path.exists(orig): os.makedirs(os.path.dirname(copia), exist_ok=True); sf.write(copia, y, sr)      # la prova scelta resta nel progetto: si puo' ritoccare anche senza lo studio di quel giorno
-        for a, z in sorted(b.get("togli", []), reverse=True): i, j = int(a * SR), int(z * SR); x = int(.008 * SR); y[i - x:i] *= np.linspace(1, 0, x); y[j:j + x] *= np.linspace(0, 1, x); y = np.concatenate([y[:i], y[j:]])      # secondi della prova da buttare
+        for a, z in sorted(b.get("togli", []), reverse=True): i, j = int(a * SR), int(z * SR); x = int(.008 * SR); y[max(0, i - x):i] *= np.linspace(1, 0, min(x, i)); y[j:j + x] *= np.linspace(0, 1, len(y[j:j + x])); y = np.concatenate([y[:i], y[j:]])      # secondi della prova da buttare
         mu = pul(b["testo"]).endswith(("t", "p", "d", "k", "b", "g", "ch")); y = rifila(y, b.get("soglia", -38), muta=mu); y = stringi_pause(y, b.get("pausa", .18)); y = tempo(y, b.get("tempo", 1), b.get("tono", 0)); y = rifila(y, b.get("soglia", -38), muta=mu); P = b["testo"].split(); bt = b.get("battiti")
         if bt: y = su_misura(y, parole(y, b["testo"])[0], {next(i for i, p in enumerate(P) if pul(p).startswith(k)): s - b["batte"][1] for k, s in bt.items()})
         d = livello(y); y *= 10 ** ((-20 + b.get("volume", 0) - 10 * np.log10(np.mean(10 ** (d[d > d.max() - 25] / 10)))) / 20); y = np.tanh(y * 1.02) / 1.02

@@ -325,3 +325,4 @@ La data è quella dei fogli orari.
 - **APPROVATO** (Giulio, 27/12: "Unisci tutto nel main come manifesto 0.4"): **Manifesto 0.4**. Lo stile ufficiale resta la V3.
 - PROVA (Giulio, 27/12: "valuterei porting in 3D [...] Va convertito da v3 a manifesto"): **Alex in 3D dentro Manifesto**, [PROPOSTA]: valutazione dei rischi `manifesto/ALEX.md`, fogli `manifesto/png/22_alex.png` e `23_alex_facce.png`, clip `alex_prova`. L'Alex ufficiale 2.5D della V3 non cambia.
 - IN REVISIONE (Giulio, 28/12: "Andrei lavorerà nei prossimi giorni Alex per ora salva tutto nel main. Siamo già ad un buon livello, ma c'è da sistemare qualcosa"): Alex in 3D dentro Manifesto, unito nel `main` come prova, non ancora approvato. Da dove si riparte: `manifesto/RIPARTI.md`.
+- **APPROVATO** (Giulio, 28/12: "Battute approvate, genera voci"): dialogo di **"The Bill of Rome" 2**, 60 s, in inglese (`manifesto/regie/bill_of_rome_2_copione.json`). Voci nuove e prova animata IN REVISIONE.

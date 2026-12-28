@@ -1,3 +1,9 @@
+> **FATTO il 28/12/2026.** Dialogo approvato da Giulio ("Battute approvate, genera voci"), le 14 battute sono registrate e montate. Prove scelte: campo `"prova"` del copione.
+> Per cambiarne una: si registra di nuovo, si scrive la prova nuova nel copione, poi i passi 5 e 6. Due cose imparate:
+> - **Bruto** si registra con `zio_4_pulito.wav`: il campione di prima aveva un fruscio e finiva in tutte le battute (`studio/pulisci.py`, stessa voce).
+> - **"Et tu, Brute?"** riesce con la frase lunga "No... not you. Et too... Brootay?" tagliata con `"togli"`; scritta normale dice "brut".
+> - Una registrazione alla volta: due insieme non stanno in memoria.
+
 # Voci da registrare per "The Bill of Rome" 2 (sessione con lo studio delle voci)
 
 **Ramo:** `claude/bill-of-rome-2`. Si lavora qui e si rimanda qui. Non toccare regia, scene, `bill_of_rome` (la prova approvata) e le battute non elencate: hanno gia' la voce vera.
