@@ -1,0 +1,39 @@
+# Pacchetto pubblicazione: "The Bill of Rome" (28/12/2026)
+
+Video: 60 s, 1080x1920, 30 fps, inglese, loop perfetto. Primo video dello stile Manifesto a uscire.
+Giulio, 28/12: "Controllato da telefono OK, pubblico oggi OK". **MOTORE: MANIFESTO (non V3). STATO: PUBBLICATO il 28/12/2026.**
+Originale a piena qualita' (102 MB, non nel repo): `manifesto/clip/bill_of_rome_2.mp4`, si rifa' con `python3 -m manifesto.film bill_of_rome_2`.
+Copertina: `bill_of_rome_2_thumbnail.png`.
+
+## Instagram Reels
+44 B.C. One dinner. One bill. One forgotten wallet. 🧾🔪
+
+Grandpa tells it better than your history book.
+
+✅ True: Caesar was killed at a Senate meeting on the Ides of March, with 23 stab wounds.
+❌ Not true: the bill. (We think.)
+
+Tag the friend who always "forgets" the wallet. 👇🇮🇹
+
+#history #ancientrome #juliuscaesar #italianhumor #pixelart
+
+## TikTok
+Caesar wasn't killed for power. He was killed for the bill. 🧾🔪 Tag who always forgets the wallet. #history #ancientrome #juliuscaesar #italianhumor #pixelart
+
+## YouTube Shorts
+Titolo: Caesar wasn't killed for power 🧾 #shorts
+Descrizione:
+44 B.C. One dinner. One bill. One forgotten wallet.
+True: Caesar was killed at a Senate meeting on the Ides of March, with 23 stab wounds. Not true: the bill. (We think.)
+#history #ancientrome #pixelart
+
+## Primo commento, da fissare in alto
+Who pays in your group: the one who invites, or the one who ate seven desserts? 🍰
+
+## Varianti della prima riga
+1. "Et tu, Brute? Then you pay. 🧾"
+2. "Never split the bill with 60 senators. 🔪"
+
+## Fatti ricontrollati il 28/12/2026 (Wikipedia in inglese: Assassination of Julius Caesar, Caesar salad, Et tu Brute, Veni vidi vici)
+- 23 pugnalate, 44 a.C., circa 60 congiurati: vero. "Veni, vidi, vici" e' attribuita a Cesare: vero.
+- "Et tu, Brute?" viene dal Giulio Cesare di Shakespeare. L'insalata si attribuisce a Cesare Cardini, Tijuana, 1924: la battuta e' falsa apposta.

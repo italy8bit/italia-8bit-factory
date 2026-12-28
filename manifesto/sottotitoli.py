@@ -5,6 +5,7 @@ I tempi delle parole vengono da regie/<film>_voce.json (li prepara voce.py), la 
   h, y    altezza delle lettere (o una per riga) e punto in alto del blocco; se y manca il blocco sta in basso, dentro la zona sicura
   sparse  [[x, y, h], ...]: un posto per ogni parola (per i ciao ciao ciao)
   resta   secondi che la scritta resta dopo l'ultima parola
+"stacco": .15 nella regia (i film nuovi ce l'hanno da soli): la scritta vecchia e' gia' sparita quando entra la nuova; con .115, il valore dei film chiusi, si potevano toccare per un fotogramma.
 Di giorno: "testi": "manifesto_giorno" nella regia (ombra Navy al posto dell'alone acceso e nessuna fascia scura dietro)."""
 from __future__ import annotations
 import numpy as np
@@ -37,7 +38,7 @@ def impagina(b):
             for p, l in zip(ps, lar):
                 w = W[min(k, len(W) - 1)]; pezzi.append(dict(p=p.replace("*", ""), x=x + l // 2, y=y, h=h, da=w["da"], a=w["a"], chiave="*" in p)); x += l + _spazio(h); k += 1
             y += h + 12
-        via = W[k]["da"] - .115 if k < len(W) else b["a"] + s.get("resta", .3)
+        via = W[k]["da"] - b.get("stacco", .115) if k < len(W) else b["a"] + s.get("resta", .3)
         for q, dopo in zip(pezzi, pezzi[1:] + [None]): q["via"] = via; q["a"] = min(q["a"], dopo["da"] - .05) if dopo else q["a"]      # una parola accesa per volta
         for q in pezzi: q["largo"] = larghezza(q["p"], q["h"]) + (.6 * _spazio(q["h"]) if len([z for z in pezzi if z["y"] == q["y"]]) > 1 else 40)      # quanto puo' allargarsi quando entra, senza toccare le vicine
         out += pezzi
@@ -68,9 +69,9 @@ def prepara(f):
     v = f.get("_voce");
     if not v: return []
     sole = f.get("scene_js") == "regista"      # nei film fatti col regista chi non ha la scritta la riceve da sola; "scritta": false = niente
-    B = sorted((dict(b, tavolozza=f.get("testi"), scritta=b.get("scritta") or da_sola(b)) for b in v["battute"].values() if b.get("scritta") or (sole and b.get("scritta") is not False)), key=lambda b: b["da"]); P = [impagina(b) for b in B]
+    B = sorted((dict(b, stacco=f.get("stacco", .115), tavolozza=f.get("testi"), scritta=b.get("scritta") or da_sola(b)) for b in v["battute"].values() if b.get("scritta") or (sole and b.get("scritta") is not False)), key=lambda b: b["da"]); P = [impagina(b) for b in B]
     for i in range(len(B) - 1):
-        for q in P[i]: q["via"] = min(q["via"], P[i + 1][0]["da"] - .115)      # finisce di spegnersi prima che entri la parola nuova
+        for q in P[i]: q["via"] = min(q["via"], P[i + 1][0]["da"] - B[i].get("stacco", .115))      # finisce di spegnersi prima che entri la parola nuova
     return [(b, ps) for b, ps in zip(B, P)]
 
 

@@ -71,7 +71,7 @@ def disegna(img, voci, t, fps=30):
     """Disegna sull'immagine nativa (h,w,3 uint8) i testi attivi al tempo t."""
     H, W = img.shape[:2]
     for v in voci:
-        if not (v["da"] <= t < v["a"] + .17): continue
+        if not (v["da"] <= t < v["a"] + (0 if v.get("secco") else .17)): continue      # secco = sparisce di colpo (i numeri di un contatore)
         h = v.get("h", 30); col, chi = v.get("col", 2), v.get("chiave", 3); entra = v.get("entra", "neon"); G = v.get("glow", 11); passo = v.get("passo", .125); base = v["y"] + h
         ps = _parole(v["testo"])
         while True:                                      # se la riga non sta nel fotogramma si rimpicciolisce da sola

@@ -1,0 +1,51 @@
+
+REGIA
+  ok      le scene coprono esattamente 0-60 s
+  ok      durata 60 s (verticali 30, 60, 90)
+  ok      scena 1: i piani sono in ordine di tempo
+  ok      scena 2: i piani sono in ordine di tempo
+  ok      scena 3: i piani sono in ordine di tempo
+  ok      scena 4: i piani sono in ordine di tempo
+  ok      scena 5: i piani sono in ordine di tempo
+  ok      scena 6: i piani sono in ordine di tempo
+  ok      scena 7: i piani sono in ordine di tempo
+          44 piani, durata media 1.4 s
+  GUARDA  nessun piano sotto 0,6 s: 10.7 s, 11.1 s, 11.1 s
+  ok      nessun piano oltre 6 s
+  ok      mai due volte di fila lo stesso piano della stessa persona
+  ok      la voce e' registrata
+  ok      la prima parola arriva a 0.2 s
+  ok      il finale non resta vuoto (1.2 s dopo l'ultima battuta)
+  ok      l'ultima battuta finisce a 58.8 s su 60
+  ok      nessuno parla sopra un altro
+  ok      nessun vuoto di voce oltre 3,5 s
+  ok      ogni battuta ha la sua scritta
+  GUARDA  le scritte si leggono (meno di 24 lettere al secondo): 9.4 s "YOUR BOOK WASN'T"; 34.2 s "THAT SALAD IS NAMED"; 38.9 s "THEY WERE FOR"
+  ok      le scritte stanno nella zona sicura
+  ok      nessun elemento con lo stesso nome in due file
+  ok      nessuna scritta copre gli occhi
+  ok      chi parla si vede: non si vede a 57.8 s, 58.3 s
+  ok      nessun fotogramma vuoto
+
+file: /home/user/italia-8bit-factory/manifesto/clip/bill_of_rome_2.mp4
+
+VIDEO
+  ok      H.264 yuv420p a 30 fotogrammi (1080x1920)
+  ok      formato 9:16 o 16:9
+  ok      dura 60.00 s
+  ok      ha l'audio
+  ok      pesa 102 MB
+  GUARDA  nessun fotogramma che lampeggia (uno zoom rapido voluto va bene): 9.77 s, 19.70 s, 34.13 s, 40.93 s, 43.07 s, 43.10 s, 54.90 s
+  ok      l'immagine non si ferma mai piu' di 0.0 s
+  ok      loop: ultimo e primo fotogramma vicini (3.3, obiettivo sotto 6)
+  ok      compresso come sui social resta leggibile (somiglianza 0.91, obiettivo sopra 0,80)
+
+AUDIO
+  ok      volume -14.1 LUFS (-14, piu' o meno 1)
+  ok      picco reale -2.1 dBTP (al massimo -1,5)
+  ok      destra e sinistra pari (+0.0 dB)
+  ok      col telefono in mono non sparisce niente
+  ok      nessuno schiocco (se c'e' un colpo secco voluto va bene)
+  ok      nessun buco di silenzio totale
+
+ESITO: PRONTO, con 3 cose da guardare  (37 controlli su 40 a posto)

@@ -38,8 +38,8 @@ BASE = {"À": "A`", "È": "E`", "É": "E´", "Ì": "I`", "Ò": "O`", "Ù": "U`"}
 def misure(h):
     s = 1 if h < 8 else max(2, round(h * .23)); return s, max(4, round(h * .74))   # spessore del tratto, larghezza
 
-def glifo(ch, h):
-    s, w = misure(h); su = s + 2; giu = max(3, round(h * .22)); acc = None   # su = spazio per l'accento, giu = per le code (virgola, Q)
+def glifo(ch, h, mis=None):
+    s, w = mis or misure(h); su = s + 2; giu = max(3, round(h * .22)); acc = None   # su = spazio per l'accento, giu = per le code (virgola, Q)
     if ch in BASE: ch, acc = BASE[ch]
     if ch == " ": return np.zeros((su + h + giu, max(2, w // 2)), bool), su
     lw, tr, ang = G.get(ch, G["?"]); W = max(s, round((w - s) * lw) + s); W += (W - s) % 2 if ch in "TMWY" else 0
@@ -74,12 +74,12 @@ def glifo(ch, h):
             x = cx - n // 2 + i - (s // 2) if acc == "`" else cx + n // 2 - i - (s // 2); o[i, max(0, x):x + s] = 1
     return o, su
 
-def riga(testo, h, sp=None):
-    """Maschera della riga; *parola* cambia gruppo. Torna (gruppo per pixel, spazio sopra)."""
-    s, _w = misure(h); sp = sp or max(2, round(s * .8) + (1 if h > 12 else 0)); parti = []; g = 1; su = s + 2; prima = ""
+def riga(testo, h, sp=None, mis=None):
+    """Maschera della riga; *parola* cambia gruppo. Torna (gruppo per pixel, spazio sopra). mis = (tratto, larghezza) per lettere piu' larghe o piu' strette del solito (copertine)."""
+    s, _w = mis or misure(h); sp = sp or max(2, round(s * .8) + (1 if h > 12 else 0)); parti = []; g = 1; su = s + 2; prima = ""
     for ch in testo.upper():
         if ch == "*": g = 3 - g; continue
-        m, su = glifo(ch, h)
+        m, su = glifo(ch, h, mis)
         if prima + BASE.get(ch, ch)[0] in COPPIE and h > 13 and parti:   # coppie larghe (LT, TA, AV...): si avvicinano
             parti[-1] = parti[-1][:, :max(1, sp - max(1, round(h * .07)))]
         parti += [m * g, np.zeros((m.shape[0], sp), int)]; prima = BASE.get(ch, ch)[0]

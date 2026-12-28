@@ -2,7 +2,7 @@
 
 Per chi lavora (Claude) in una sessione normale: si parte dai pezzi pronti e si scrive **un solo file**, il copione. Niente codice nuovo se non
 manca davvero qualcosa. I nomi da usare stanno in **`NOMI.md`**. Le regole di stile in `SCHEDA.md`, i personaggi in `CAST.md`.
-Ricorda: Manifesto è in prova, i video non si pubblicano; dopo ogni passo segnato **[OK]** ci si ferma e si aspetta Giulio.
+Ricorda: Manifesto è in prova, un video si pubblica solo se Giulio lo dice per quel video (il primo: "The Bill of Rome" 2, 28/12); dopo ogni passo segnato **[OK]** ci si ferma e si aspetta Giulio.
 
 ## I passi
 | | Cosa | Comando | Si consegna |
@@ -65,8 +65,16 @@ Ogni scena ha `inquadra`: un elenco di piani. I tempi si agganciano alla voce, c
 3. Dopo la battuta si guarda **chi l'ha ricevuta**. È lì che si ride.
 4. Più il momento è importante, più la camera è vicina. Il primissimo piano si usa una o due volte.
 5. Una mossa per piano, e piano: `avanti` va bene quasi sempre. `schianto`, `frusta`, `vertigine` al massimo una volta l'una.
-6. Un gesto per battuta, mai due. Se la faccia basta, niente gesto.
+6. Un gesto per battuta, mai due. Se la faccia basta, niente gesto. Un gesto si fa una volta e poi ci si ferma (Giulio, 28/12: "solo come gesto non come animazione fissa"):
+   chi tiene un oggetto usa `tieni` (braccio fermo) e, quando serve, `["03:parola", "tieni", {"scuoti": 1, "da": 1}]`; chi parla senza gesto scritto muove le mani da solo: con `"calmo": true` nella scena seguono la frase e non la sillaba (metterlo sempre); `racconta` smette di sfregare le mani con `{"per": 0.8, "da": 1}`.
 7. In piedi vicini: segni `sinistra` e `destra`. Chi parla a noi: `"guarda": "noi"`.
+
+### Viaggio nel tempo (da oggi a una storia di ieri)
+Tre pezzi pronti, l'esempio e' in `regie/bill_of_rome_2_regia.py`:
+1. la camera si tuffa in qualcosa della scena di oggi (camino, finestra, libro): due piani con `pos`, il secondo con `"passa": 0.4, "come": "entra"`;
+2. una scena di circa un secondo nel luogo `tempo` (tunnel di quadranti d'orologio): `"set": {"dura": 1.1, "cose": [["scooter", 0.6, 165, 0.8, {...}], ...]}` = oggetto, quando ci passa accanto, angolo, distanza dal centro. Gli oggetti vanno dal piu' recente al piu' antico; il contatore degli anni sono testi con `"secco": true`;
+3. `"varco": {"dura": 0.27, "centro": [180, 322], "colore": "azzurro"}` su una scena: si apre a cerchio da quel punto mentre quella prima si avvita. Vale fra due scene qualsiasi.
+Il suono e' `riavvolge` (`dura` = secondi fino all'arrivo) con un `colpo` all'arrivo. Una volta per film: se torna spesso non sorprende piu'.
 
 ## Il suono
 Si scrive in `"suono"` (spiegazione completa in cima a `partitura.py`). Il banco tiene da solo voce > musica > effetti. Ambiente e passi si mettono da soli.
@@ -76,15 +84,32 @@ Si scrive in `"suono"` (spiegazione completa in cima a `partitura.py`). Il banco
 - Per ascoltare: `python3 -m manifesto.umori furbo casa A 8`, `python3 -m manifesto.effetti spade`.
 
 ## Le voci
-Serve lo studio (`bash manifesto/studio/installa.sh`, solo se si registra qualcosa di nuovo; circa 10 GB). Il campione dice **chi** parla, la nota `regia` dice
+Serve lo studio (`bash manifesto/studio/installa.sh`, solo se si registra qualcosa di nuovo; circa 12 GB, 5 minuti). Il campione dice **chi** parla, la nota `regia` dice
 **come**: scrivere emozioni e azioni ("small voice, caught, guilty"), non aggettivi vaghi ("good, natural"). Una o due parole sole escono male: in `"detto"` si scrive
 una frase più lunga e se ne tiene un pezzo. In `giudica` contano `chiaro` (si capisce?) e `stessa` (è la stessa persona?); fra due prove buone vince la più viva.
+
+## La copertina (thumbnail) [OK di Giulio, 28/12]
+`python3 -m manifesto.copertina <nome>` legge `copertine/<nome>.json` e fa `png/copertine/<nome>.png` (1080x1920, circa 10 secondi). Un file sono sei righe (il colore lo sceglie il preset):
+```json
+{"schema": "solo", "cartellino": "ROME, 44 B.C.", "titolo": ["WHO", "*PAID?*"], "chi": "cesare", "faccia": "colpevole", "gesto": "boh"}
+```
+- **Sempre uguali:** raggi di un solo colore, personaggio a colori pieni col bordo avorio, scritta gigante avorio e gialla con lo spessore, cartellino giallo, targhetta `@8BITITALY` con la bandierina.
+- **Cambiano:** `schema` (`solo` un viso, `duello` due visi e due colori, `cosa` chi tiene un oggetto), colore dello sfondo, titolo, faccia, gesto. Nomi di attori, facce e gesti in `NOMI.md`.
+- **Titolo:** due righe, al massimo 4 parole, mai la risposta: una domanda o una promessa. La parola che conta in giallo (`*cosi'*`).
+- **Faccia:** una emozione sola e forte. La testa si mette da sola sotto la scritta; `"copre"` dice di quanti pixel la copre.
+- **Ritaglio:** le griglie di Instagram e TikTok mostrano solo il centro 3:4. Scritta, viso e cartellino ci stanno dentro da soli: non spostarli piu' in alto.
+- Il cartellino dice dove e quando, o la regola del gioco: mai piu' di 20 lettere.
+- **Colore dello sfondo: cambia a ogni video** (Giulio, 28/12: "Cosi' da non avere un feed monoscromatico"). Cinque colori della palette in giro fisso: rosso, azzurro, giallo, verde, notte. Senza `"tinta"` nel file il preset prende quello che nel profilo manca da piu' tempo; per sceglierlo a mano si scrive `"tinta": "verde"`.
+- **Quando Giulio approva una copertina** si aggiunge il suo nome in fondo a `copertine/feed.json` e si scrive la tinta nel suo file, poi `python3 -m manifesto.copertina --feed`: disegna la griglia del profilo e avvisa se due vicine hanno lo stesso colore.
 
 ## Prima di consegnare
 1. `python3 -m manifesto.verifica <film> --video`: nessun `BLOCCA`; ogni `GUARDA` va guardato davvero.
 2. Il foglio di contatto `clip/<film>_prova_contatto.png`: visi coperti, persone di spalle, scene troppo simili.
 3. `python3 -m manifesto.controllo` se si è toccato il motore: i film finiti devono restare identici.
 4. Commit (`PROVA`, `IN REVISIONE`, `APPROVATO`) e push. Nel messaggio a Giulio: il file, che cosa guardare, **le criticità vere**, una domanda sola.
+
+## Archiviare un video finito
+Sempre in `archive/manifesto/<film>/`, mai insieme a quelli della V3. Prima riga del LEGGIMI: `MOTORE: MANIFESTO (non V3)`, seconda: lo stato. Poi una riga in `archive/REGISTRO.md`.
 
 ## Se manca un pezzo
 - **Un oggetto**: `python3 -m manifesto.catalogo` per vedere se c'è già. Se no, una funzione in `js/elementi/`, col nome mai usato (`verifica` trova i doppioni).

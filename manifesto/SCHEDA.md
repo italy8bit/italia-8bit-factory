@@ -2,7 +2,7 @@
 
 **Da dove si riparte: `RIPARTI.md`** (il video di Cesare con Giulio, Alex in 3D con Andrei).
 
-Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video fatti finora sono test: non si pubblicano. Foglio da guardare: `png/00_manifesto.png`.
+Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video sono test e non si pubblicano, tranne quelli che Giulio approva uno per uno (il primo: "The Bill of Rome" 2, 28/12). Foglio da guardare: `png/00_manifesto.png`.
 
 > "Ok salva motore grafico e palette attuale con un nome. Non va a modificare nulla di quello che abbiamo bibbiato fino ad
 > oggi. Diventa un altro motore grafico, da usare in futuro e su cui voglio continuare a portare modifiche in futuro fino a

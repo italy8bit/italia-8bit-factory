@@ -32,7 +32,9 @@ def risolvi(f, s):
     for n, l in (z.get("presenti") or {}).items(): z["presenti"][n] = [[q(y) for y in x] for x in l]
     for c in z.get("cose", []):
         c.update({k: q(c[k]) for k in ("da", "a") if k in c})
+        if isinstance((c.get("o") or {}).get("da"), str): c["o"]["da"] = q(c["o"]["da"])
         if "va" in c: c["va"] = [[q(x[0])] + x[1:] for x in c["va"]]
+    if isinstance((z.get("set") or {}).get("inpiedi"), str): z["set"]["inpiedi"] = q(z["set"]["inpiedi"])      # senato: quando si alzano tutti
     if isinstance(z.get("luce"), list): z["luce"] = [[q(x[0])] + x[1:] for x in z["luce"]]
     if "solo" in z: z["solo"] = [[q(x[0]), q(x[1])] + x[2:] for x in z["solo"]]
     z["durata"] = round(s0["a"] - s0["da"] + s0.get("t0", 0), 3); return z
@@ -108,7 +110,7 @@ def primo_montaggio(C, V):
         for g in ("azioni", "facce"):
             for l in opz.get(g, {}).values(): l.sort(key=lambda x: secondo(x[0], V, inizio))
         out.append(dict(n=k + 1, nome="scena", da=da, a=a, **({"t0": s["t0"]} if "t0" in s else {}), titolo=s.get("titolo", f"Scena {k + 1}"), succede=s.get("succede", ""), camera=s.get("camera", ""), luce=s.get("luce_nota", ""), suono=s.get("suono", ""), testi=cartello(s.get("cartello")), opz=opz))
-    f = dict(titolo=C["titolo"], stato="PROVA", lingua=C.get("lingua", "en"), scene_js="regista", durata=C["durata"], fps=30, bpm=120, loop=C.get("loop", True)) | {c: C[c] for c in ("idea", "fatto", "testi", "musica", "suono") if c in C} | dict(scene=out)
+    f = dict(titolo=C["titolo"], stato="PROVA", lingua=C.get("lingua", "en"), scene_js="regista", durata=C["durata"], fps=30, bpm=120, loop=C.get("loop", True), stacco=C.get("stacco", .15)) | {c: C[c] for c in ("idea", "fatto", "testi", "musica", "suono") if c in C} | dict(scene=out)
     return f
 
 

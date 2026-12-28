@@ -103,14 +103,22 @@ def caldo(img, t, c):
     return img[y[:, None], np.clip(np.arange(w) + d[:, None], 0, w - 1)] if k > 0 else img
 
 
+def varco(prima, dopo, u, c):
+    """Si passa da una scena all'altra attraversandola: quella vecchia si avvita attorno a un punto e da li' si apre quella nuova. u da 0 a 1; c = {"centro": [x, y], "colore": famiglia del bordo}. Gli stessi pixel, spostati: nessun ingrandimento."""
+    h, w = dopo.shape[:2]; cx, cy = c.get("centro", [w // 2, h // 2]); y, x = np.mgrid[:h, :w]; dx, dy = x - cx, y - cy; r = np.hypot(dx, dy); fuori = float(np.hypot(max(cx, w - cx), max(cy, h - cy))) + 16; R = c.get("parte", 10) + (fuori - c.get("parte", 10)) * u ** 1.5
+    k = c.get("giro", 1.5) * (.25 + u) * np.clip(1 - (r - R) / 330, 0, 1) ** 2; ca, sa = np.cos(k), np.sin(k); img = prima[np.clip(np.round(cy + dx * sa + dy * ca).astype(int), 0, h - 1), np.clip(np.round(cx + dx * ca - dy * sa).astype(int), 0, w - 1)].copy()
+    S = colori.ORA.scala; T = S[{"verde": 1, "bianco": 2, "rosso": 3, "azzurro": 4}[c.get("colore", "bianco")]]; b = bayer(h, w); g = 1 - (r - R) / 26; img[(g > b) & (r > R)] = T[3]; img[(g - .4 > b * .7) & (r > R)] = T[5]; img[(r > R - 3) & (r <= R)] = S[2][6]; d = r <= R - 3; img[d] = dopo[d]; return img
+
+
 def monta(f, F, passo=1, testi=True):
     """Testi e firma sopra le scene. Torna la lista dei fotogrammi nativi in ordine."""
-    out = []; pronte = sottotitoli.prepara(f)
+    out = []; pronte = sottotitoli.prepara(f); coda = None
     for s in f["scene"]:
         if s["n"] not in F: continue
-        fr = colori.ORA.scambia(F[s["n"]]); fr = stabilizza(fr, False) if passo == 1 else fr.copy()
+        fr = colori.ORA.scambia(F[s["n"]]); fr = stabilizza(fr, False) if passo == 1 else fr.copy(); prima, coda = coda, fr[-1].copy(); vc = s.get("varco")
         for i in range(len(fr)):
             t = i * passo / f["fps"]; img = fr[i]
+            if vc and prima is not None and t < vc["dura"] - 1e-6: img[:] = varco(prima, img, (t + 1 / f["fps"]) / (vc["dura"] + 1 / f["fps"]), vc)
             if s.get("caldo"): img[:] = caldo(img, t, s["caldo"])
             if testi and img.shape[1] == W:
                 velo(img, s.get("testi", []), t); T = s["da"] + t
