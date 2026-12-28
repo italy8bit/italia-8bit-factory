@@ -76,7 +76,7 @@ Si scrive in `"suono"` (spiegazione completa in cima a `partitura.py`). Il banco
 - Per ascoltare: `python3 -m manifesto.umori furbo casa A 8`, `python3 -m manifesto.effetti spade`.
 
 ## Le voci
-Serve lo studio (`bash manifesto/studio/installa.sh`, solo se si registra qualcosa di nuovo; circa 10 GB). Il campione dice **chi** parla, la nota `regia` dice
+Serve lo studio (`bash manifesto/studio/installa.sh`, solo se si registra qualcosa di nuovo; circa 12 GB, 5 minuti). Il campione dice **chi** parla, la nota `regia` dice
 **come**: scrivere emozioni e azioni ("small voice, caught, guilty"), non aggettivi vaghi ("good, natural"). Una o due parole sole escono male: in `"detto"` si scrive
 una frase più lunga e se ne tiene un pezzo. In `giudica` contano `chiaro` (si capisce?) e `stessa` (è la stessa persona?); fra due prove buone vince la più viva.
 

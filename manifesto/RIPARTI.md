@@ -14,7 +14,7 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 - **Da non toccare:** la prova approvata. Se si cambia qualcosa si lavora su una copia con un altro nome (es. `bill_of_rome_2`).
 - **Mancano per pubblicare:** copertina, titolo, descrizione e hashtag; una prova su un telefono vero (il file intero pesa molto e i social ricomprimono).
 - **Pubblicare:** lo decide e lo fa Giulio. Fino a quel momento vale "non si pubblica".
-- Per registrare battute nuove serve lo studio delle voci (`studio/installa.sh`, circa 10 GB, mai riprovato da zero). Con le battute di oggi non serve.
+- Per registrare battute nuove serve lo studio delle voci (`bash manifesto/studio/installa.sh`: circa 12 GB, 5 minuti, provato da zero il 28/12). I campioni delle voci e le battute registrate sono gia' nel repository.
 
 ## 2. Alex in 3D (Andrei)
 > "Andrei lavorerà nei prossimi giorni Alex [...] Siamo già ad un buon livello, ma c'è da sistemare qualcosa." (Giulio, 28/12/2026)

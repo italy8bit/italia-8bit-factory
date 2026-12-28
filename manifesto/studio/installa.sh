@@ -1,7 +1,7 @@
 #!/bin/bash
-# Rimette in piedi lo studio voci (serve solo per REGISTRARE voci nuove, non per fare i film). Circa 10 GB e 15 minuti, tutto gratis e sul computer.
+# Rimette in piedi lo studio voci (serve solo per REGISTRARE voci nuove, non per fare i film). Circa 12 GB e 5 minuti, tutto gratis e sul computer.
 # Uso: bash manifesto/studio/installa.sh            poi:  /home/user/voci/mamba/root/envs/recita/bin/python manifesto/voce_studio.py registra <film>
-# Passaggi gia' usati uno per uno il 26-27/12/2026; la sequenza intera non e' ancora stata riprovata da zero.
+# Sequenza intera provata da zero il 28/12/2026: 5 minuti, poi una battuta di prova col campione del narratore.
 set -e
 QUI=$(cd "$(dirname "$0")" && pwd); V=${VOCI:-/home/user/voci}; export VOCI_PESI=$V/modelli; mkdir -p $V/mamba $V/modelli $V/prove; cd $V
 [ -x mamba/mm/bin/micromamba ] || { curl -fsSL -o mamba/mm.tar.bz2 https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.10.0-1.tar.bz2; mkdir -p mamba/mm; tar -xjf mamba/mm.tar.bz2 -C mamba/mm; }      # versione fissa: niente ricerca, niente zstd
