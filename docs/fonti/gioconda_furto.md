@@ -25,3 +25,13 @@
 **Inventato, e si capisce:** il quadro che parla, i calzini, le parole esatte di tutti, il giudice che chiede "Why?", il ritratto cubista in commissariato (nessuna somiglianza con Picasso).
 
 **NON usare (non confermati):** 500.000 lire, regali e lettere d'amore in carcere, l'albergo che cambia nome, Kafka davanti al muro, il nome dell'idraulico, il quadro nascosto sotto il camice (era un pannello grande, lui alto 1,60).
+
+## Secondo controllo (28/12/2026, sera, prima della prova con le voci)
+
+Ancora riassunti dei motori di ricerca, ma con piu' fonti che dicono la stessa cosa:
+
+- **Sette mesi: confermato.** Prima condanna un anno e 15 giorni (giugno 1914), in appello sette mesi e otto (o nove) giorni, libero subito perche' li aveva gia' fatti (RSI, Finestre sull'Arte, History.com). Smithsonian scrive "otto mesi": e' l'unica diversa. Nel video la prima condanna non si dice.
+- **L'idraulico: confermato.** Smithsonian: il lunedi' mattina un idraulico trova un uomo fermo davanti a una porta chiusa.
+- **"She's having her picture taken": confermato.** Il pittore Louis Beroud, la mattina dopo, trova quattro ganci di ferro; col guardiano pensano che sia dai fotografi (Wikipedia "Louis Beroud", The Eclectic Light Company).
+- **La folla davanti al muro: confermata.** Il Louvre riapre dopo una settimana, con la fila fuori e migliaia di persone nel Salon Carre' (Slate, Smithsonian, History.com).
+- **Il tavolo dell'agente** resta la notizia piu' debole (solo Wikipedia): e' una battuta, ma se qualcuno la contesta nei commenti va detto.
