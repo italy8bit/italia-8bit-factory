@@ -6,6 +6,7 @@ Giulio, 28/12/2026: "mi interessa che sia flag differente da v3 per non confonde
 | Video | Cartella | Stato |
 |---|---|---|
 | The Bill of Rome 2 | `manifesto/bill_of_rome_2/` | PUBBLICATO il 28/12/2026 |
+| The Man Who Stole the Mona Lisa | `manifesto/mona_lisa/` | FINITO il 28/12/2026, non pubblicato |
 
 ## 🟦 MOTORE UFFICIALE, V3 e precedenti (`archive/`)
 Lo stato di pubblicazione di questi non e' segnato qui: lo conferma Giulio.

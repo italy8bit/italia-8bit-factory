@@ -1,0 +1,14 @@
+MOTORE: MANIFESTO (non V3)
+STATO: FINITO il 28/12/2026, NON PUBBLICATO (decide Giulio)
+
+ARCHIVIO: "THE MAN WHO STOLE THE MONA LISA" (90 s, 9:16, inglese, stile MANIFESTO, loop perfetto)
+Giulio, 28/12: "Ok render finale, copertina e captions".
+- mona_lisa_final.mp4: video finale (copia leggera 1080p, stesso audio)
+- mona_lisa_caption.txt: titolo, caption, descrizione, hashtag, primo commento, risposte pronte
+- mona_lisa_qa.txt: controlli sull'originale
+- mona_lisa_contatto.jpg: un fotogramma ogni 0,5 s
+- mona_lisa_thumbnail.png: arriva quando Giulio sceglie la copertina (tre proposte in manifesto/png/copertine/proposte_mona_lisa.png)
+Rigenerare l'originale (circa 15 minuti):
+  python3 -m manifesto.film mona_lisa        (le voci sono gia' in manifesto/voci/mona_lisa/)
+  python3 -m manifesto.verifica mona_lisa --video
+Codice: manifesto/regie/mona_lisa_regia.py, manifesto/regie/mona_lisa_copione.json, manifesto/js/elementi/gioconda.js, manifesto/js/luoghi/ (louvre, scala, mansarda, tribunale). Fonti: docs/fonti/gioconda_furto.md.

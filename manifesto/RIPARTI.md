@@ -31,13 +31,14 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 > "Procediamo con la numero 1. Parti pure. Stiamo sui 90 secondi poi vediamo se sistemarlo. Le voci le genero dalla sessione con il tts installato, qui facciamo tutto il resto" (Giulio, 28/12/2026)
 
 - Ramo `claude/lucid-bell-u6gsjo`. Copione `regie/mona_lisa_copione.json`, regia `regie/mona_lisa_regia.py` (si rilancia quando cambiano le voci), fonti `docs/fonti/gioconda_furto.md`.
-- **Dialogo e prova animata APPROVATI** (Giulio, 28/12: "Per il resto ok, poi vado a registrare le voci"). Voci vere registrate il 28/12 **[PROPOSTA]**, aspettano l'ascolto di Giulio: scelte in fondo a `voci/mona_lisa/REGISTRA.md`. Poi prova animata con le voci e, dopo il suo ok, render finale.
+- **Dialogo e prova animata APPROVATI** (Giulio, 28/12: "Per il resto ok, poi vado a registrare le voci"). Voci vere registrate e approvate il 28/12: scelte in fondo a `voci/mona_lisa/REGISTRA.md`.
 - **Prova animata:** `python3 -m manifesto.film mona_lisa --prova`.
-- **Con le voci vere (28/12, IN REVISIONE):** stacco stretto su "to notice", volantino intero su "Seen this woman?", mano del sussurro gia' su, `scritte_via` nella regia (la scritta esce prima del cambio scena). Fatti ricontrollati in `docs/fonti/gioconda_furto.md`. Mancano: ok di Giulio alla prova, render finale, copertina (sfondo non rosso: l'ultima, `bill_of_rome_2_solo`, e' rossa), testi per la pubblicazione, domanda sul `main`.
+- **Voci vere e prova APPROVATE** (Giulio, 28/12: "Ok render finale, copertina e captions"). Render finale: `python3 -m manifesto.film mona_lisa`; copia leggera, testi e controlli in `archive/manifesto/mona_lisa/`. `scritte_via` nella regia = la scritta esce prima del cambio scena.
+- **Copertine [PROPOSTA], da scegliere:** `mona_lisa_solo` (azzurro, "I was kidnapped!"), `mona_lisa_duello` (verde, "Stolen by this guy"), `mona_lisa_cosa` (notte, "He stole this smile"); foglio `png/copertine/proposte_mona_lisa.png`. Quando Giulio sceglie: nome in `copertine/feed.json`, `--feed`, copia in archivio.
+- **Poi:** chiedere a Giulio se unire nel `main`; pubblicare lo decide lui.
 - **Pezzi nuovi [PROPOSTA]:** attori `gioconda` (il quadro che parla) e `vincenzo`; vestiti `camice`, `operaio`, `parigino`, `custode`, `gendarme`, `giudice`; luoghi `louvre`, `scala`, `mansarda` (anche Firenze), `tribunale`; faccia `gioconda`; oggetti in `js/elementi/rapimento.js`.
 - **Gioconda nuova APPROVATA** (Giulio, 28/12: "Scelgo A"): attore `monnalisa` (`js/elementi/gioconda.js`), rifatta dal quadro vero coi colori della foto (`colori.DIPINTO`: valgono solo per lei). E' gia' in tutte le scene del film; foglio `png/24_gioconda.png`. La vecchia `gioconda` resta solo per il confronto del foglio.
 - **Cambiato con lei:** le sue inquadrature strette (la bocca resta sopra le scritte), il gesto `vetro` (mani contro la teca, bussa), il calzino steso in testa (`calzinoInTesta`), e gli oggetti che seguono una parte del corpo: `"addosso": ["lisa", "capo"]` in `cose`.
-- **Mancano:** voci vere, render finale (solo se lo chiede Giulio), copertina di un colore diverso dall'ultima, testi per pubblicare.
 
 ## 2. Alex in 3D (Andrei)
 > "Andrei lavorerà nei prossimi giorni Alex [...] Siamo già ad un buon livello, ma c'è da sistemare qualcosa." (Giulio, 28/12/2026)

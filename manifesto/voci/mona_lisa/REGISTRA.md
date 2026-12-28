@@ -1,6 +1,6 @@
 # Voci da registrare per "The Man Who Stole the Mona Lisa" (sessione con lo studio delle voci)
 
-> **Battute APPROVATE da Giulio il 28/12/2026** ("Per il resto ok, poi vado a registrare le voci"): si registrano cosi' come sono. **Voci vere registrate il 28/12/2026, [PROPOSTA]:** nei WAV non ci sono piu' i bip. Aspettano l'ascolto di Giulio.
+> **Battute APPROVATE da Giulio il 28/12/2026** ("Per il resto ok, poi vado a registrare le voci"): si registrano cosi' come sono. **Voci vere registrate e APPROVATE il 28/12/2026** (Giulio: "Ok render finale, copertina e captions").
 
 **Ramo:** `claude/lucid-bell-u6gsjo`. Si lavora qui e si rimanda qui. Non toccare regia, scene, luoghi e personaggi.
 
@@ -53,7 +53,7 @@ Vincenzo parla inglese con accento italiano; guardia, agente e idraulico possono
    **Prima del push** unire gli aggiornamenti del ramo: `git fetch origin claude/lucid-bell-u6gsjo && git merge --no-edit FETCH_HEAD`. La regia (`mona_lisa_regia.py`), le scene e i personaggi valgono come sono sul ramo; copione, WAV e `mona_lisa_voce.json` valgono come li ha fatti lo studio. Se si scontra `regie/mona_lisa.json` non si corregge a mano: si rilancia `python3 manifesto/regie/mona_lisa_regia.py` e lo riscrive.
 7. Commit `PROVA: voci di The Man Who Stole the Mona Lisa` e push sullo stesso ramo. Niente render, niente `main`.
 
-## Scelte dello studio (28/12/2026) [PROPOSTA]
+## Scelte dello studio (28/12/2026), approvate
 
 148 prove. Prova scelta per ogni battuta: 01=5, 02=4, 03=2, 04=4, 05=4, 06=3, 07=4, 08=3, 09=8, 10=6, 11=1, 12=3, 13=2, 14=1, 15=2, 16=3, 17=2, 18=4, 19=3, 20=6, 21=3, 22=2, 23=5, 24=4, 25=1, 26=3, 27=2, 28=2. Le copie stanno in `prove/*.flac`, quindi si ritoccano anche senza lo studio di quel giorno.
 
