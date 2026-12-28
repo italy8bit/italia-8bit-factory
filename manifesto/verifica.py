@@ -62,7 +62,7 @@ def visi(f):
     for (s, T), (F, X) in zip(dove, R):
         chi = {(v.get("voce") or n): n for n, v in (s.get("opz") or {}).get("chi", {}).items()}
         for t, x, im in zip(T, X, F):
-            G = [(g["nome"], *proietta(np.array(g["testa"]) + [0, .30, 0], x["camera"])) for g in x["gente"] if g.get("testa") and g.get("vis")]; dentro = [(n, p, k) for n, p, k in G if -10 < p[0] < 370 and 0 < p[1] < 640]      # .30 = dal collo agli occhi
+            G = [(g["nome"], *(lambda p, k: (p, k * g.get("scala", 1)))(*proietta(np.array(g.get("occhi") or np.array(g["testa"]) + [0, .30, 0]), x["camera"]))) for g in x["gente"] if g.get("testa") and g.get("vis")]; dentro = [(n, p, k) for n, p, k in G if -10 < p[0] < 370 and 0 < p[1] < 640]      # gli occhi veri; per chi non ce li ha, .30 sopra il collo
             if im[..., :3].std() < 6: vuoti.append(f"{t:.1f}")
             for _b, ps in W:
                 g = [q for q in ps if q["da"] <= t < q["via"]]

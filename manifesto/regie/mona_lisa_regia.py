@@ -56,7 +56,7 @@ scene = [
    facce={k: [[-9, "sorpresa"], ["18:empty", f]] for k, f in dict(uno="innamorata", due="innamorata", tre="fiera", quattro="sorpresa").items()}, azioni=dict(due=[[-9, "fermo"], ["18:empty", "applaude"]], tre=[[-9, "fermo"], ["18:see", "bacio"]]),
    inquadra=[L(0, [.35, 1.85, 3.2], [0, 1.40, -2.4], 42, mossa="avanti", quanto=.12), L("18:empty-0.12", [0, 1.60, -2.45], [.0, 1.42, -.6], 74, limiti=False, mossa="avanti", quanto=.06)])),
  dict(titolo="La carriera", da=S9, a=S10, succede="Nel baule, col calzino ancora in testa, la Gioconda e' una diva", camera="primissimo piano, lei ci fa l'occhiolino", luce="notte",
-  opz=soffitta | dict(luce="notte", set=dict(baule=dict(aperto=1)), chi=dict(lisa=lisa("dentro", guarda="noi")), facce=dict(lisa=[[-9, "fiera"], ["19:made", "complice"]]), azioni=dict(lisa=[[-9, "fermo"], ["19:career-0.1", "gala"], ["19:made>", "fermo"]]), cose=[dict(e="calzinoInTesta", nome="calzino", addosso=["lisa", "capo"])],
+  opz=soffitta | dict(luce="notte", set=dict(baule=dict(aperto=1)), chi=dict(lisa=lisa("dentro", guarda="noi")), facce=dict(lisa=[[-9, "fiera"], ["19:made", "complice"]]), azioni=dict(lisa=[[-9, "fermo"]]), cose=[dict(e="calzinoInTesta", nome="calzino", addosso=["lisa", "capo"])],
    inquadra=[P(0, "primo", "lisa", lato=12, sx=-.115, sy=.03, stringi=1.22, mossa="avanti", quanto=.10)])),
  dict(titolo="Finalmente a casa", da=S10, a=S11, succede="Firenze: la cupola fuori dalla finestra. Vincenzo si sente un eroe. L'antiquario e' gentilissimo. Troppo", camera="la finestra, l'abbraccio di Vincenzo al mondo, il sorriso dell'antiquario; poi restano loro due ad aspettare", luce="giorno, sole dalla finestra",
   testi=CART("*FLORENCE*", "1913", .1, round(T("20:they'll") - S10, 2)),
