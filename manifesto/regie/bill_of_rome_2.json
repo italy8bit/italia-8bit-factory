@@ -353,7 +353,8 @@
       "mossa": "avanti",
       "quanto": 0.08
      }
-    ]
+    ],
+    "calmo": true
    },
    "n": 1,
    "nome": "scena",
@@ -443,7 +444,8 @@
       "chi": "nipote",
       "lato": -12
      }
-    ]
+    ],
+    "calmo": true
    },
    "n": 2,
    "nome": "scena",
@@ -550,7 +552,8 @@
       "lato": 6,
       "mossa": "schianto"
      }
-    ]
+    ],
+    "calmo": true
    },
    "n": 3,
    "nome": "scena",
@@ -979,7 +982,8 @@
       "quota": "terra",
       "mossa": "indietro"
      }
-    ]
+    ],
+    "calmo": true
    },
    "n": 4,
    "nome": "scena",
@@ -1111,7 +1115,8 @@
       "lato": 14,
       "mossa": "avanti"
      }
-    ]
+    ],
+    "calmo": true
    },
    "n": 5,
    "nome": "scena",

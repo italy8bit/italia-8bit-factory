@@ -35,7 +35,7 @@ scene = [
    inquadra=[P(0, "primo", "nonno", lato=26, mossa="avanti"), P("20:knives-0.15", "primissimo", "nonno", lato=8), P("20>+0.2", "primo", "nipote", lato=-24, mossa="avanti"), P("22-0.15", "primo", "nonno", lato=30, mossa="avanti"), P("22:twenty-0.12", "primissimo", "nonno", lato=6), P("22>-0.22", "totale", "tutti", mossa="avanti", quanto=.1), P("23-0.15", "primissimo", "nipote", lato=-12), P("23:really-0.1", "primissimo", "nonno", lato=14, mossa="avanti")])),
  dict(titolo="Si ricomincia", da=F, a=FINE, come=1, t0=-PRIMA, succede="Di nuovo gli occhi di Cesare: la risposta alla domanda e' la prima frase del video", camera="la stessa ripresa dell'inizio, presa prima", luce=""),
 ]
-for i, s in enumerate(scene): s.update(n=i + 1, nome="scena"); s.setdefault("testi", []); s.setdefault("suono", "")
+for i, s in enumerate(scene): s.update(n=i + 1, nome="scena"); s.setdefault("testi", []); s.setdefault("suono", ""); s.get("opz", {}).update(calmo=True)
 suono = dict(tono="D", tema="roma",
  musica=[dict(umore="tensione", da=0, a="02:for", esce="taglio"), dict(umore="furbo", da=A + .4, a=B, volume=-2, esce="taglio"), dict(umore="roma", da=B, a="07:still", esce="taglio"), dict(umore="duello", da=D + .4, a="09>+0.4", esce="taglio"), dict(umore="furbo", da="12-0.4", a="15", tema="roma"), dict(umore="duello", da="15", a="16>+0.2", esce="taglio"), dict(umore="tensione", da="17-0.3", a="19>+0.4", esce="taglio"), dict(umore="furbo", da="21-0.4", a="23:really", tema="roma", volume=-2), dict(umore="tensione", da=F - .5, a=60)],
  colpi=[["02:bill", "colpo", 1], ["07:still", "sospesa", -2], ["11", "orchestra"], ["19-0.2", "colpo", 1], ["22:times>+0.15", "sbadabum", -3], [F - 1.5, "sale", -4]],
