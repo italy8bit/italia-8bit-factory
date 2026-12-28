@@ -94,7 +94,8 @@ def tempo(y, k, st=0):
         sf.write(d + "/a.wav", y, SR, subtype="FLOAT"); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", d + "/a.wav", "-af", f"rubberband=tempo={k}:pitch={2 ** (st / 12)}:formant=preserved:pitchq=quality:transients=smooth:window=short", "-c:a", "pcm_f32le", d + "/b.wav"], check=True); return sf.read(d + "/b.wav")[0]
 
 
-SUONI = {"ciao": "chow", "okay": "okay", "nonna": "nonna", "bc": "beesee"}; pul = lambda w: "".join(c for c in w.lower() if c.isalpha() or c == "'")
+SUONI = {"ciao": "chow", "okay": "okay", "nonna": "nonna", "bc": "beesee"}; NUMERI = {"1911": "nineteeneleven"}      # numeri scritti in cifre: come si dicono, tutto attaccato
+pul = lambda w: "".join(c for c in w.lower() if c.isalpha() or c == "'")
 
 
 ACCENTI = str.maketrans("àèéìòóù", "aeeioou")
@@ -105,7 +106,7 @@ def parole(y, testo, m=[None]):
     voc = json.load(open(PESI + "/w2v2/vocab.json")); x = librosa.resample(y.astype(np.float32), orig_sr=SR, target_sr=16000); x = (x - x.mean()) / (x.std() + 1e-7)
     with torch.no_grad(): L = torch.log_softmax(m[0](torch.tensor(x)[None]).logits[0], -1).numpy()
     P = testo.split(); lett = []
-    for k, p in enumerate(P): lett += [(voc[c], k, c) for c in SUONI.get(pul(p), pul(p)).translate(ACCENTI).upper() if c in voc] + ([(voc["|"], -1, "|")] if k < len(P) - 1 else [])
+    for k, p in enumerate(P): lett += [(voc[c], k, c) for c in SUONI.get(pul(p), pul(p) or NUMERI.get("".join(c for c in p if c.isdigit()), "")).translate(ACCENTI).upper() if c in voc] + ([(voc["|"], -1, "|")] if k < len(P) - 1 else [])
     z = [0] + [v for q in lett for v in (q[0], 0)]; n, N = len(L), len(z); D = np.full((n, N), -1e9); B = np.zeros((n, N), int); D[0, 0], D[0, 1] = L[0, 0], L[0, z[1]]
     for i in range(1, n):
         for j in range(N):

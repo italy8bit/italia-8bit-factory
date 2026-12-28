@@ -23,20 +23,20 @@
    },
    {
     "umore": "furbo",
-    "da": 6.833333333333333,
+    "da": 8.566666666666668,
     "a": "05-0.4",
     "esce": "taglio"
    },
    {
     "umore": "serenata",
     "da": "05-0.3",
-    "a": 20.133333333333333,
+    "a": 20.433333333333334,
     "volume": 1,
     "esce": "taglio"
    },
    {
     "umore": "tensione",
-    "da": 20.333333333333332,
+    "da": 20.633333333333333,
     "a": "07>",
     "esce": "taglio"
    },
@@ -48,7 +48,7 @@
    },
    {
     "umore": "noir",
-    "da": 38.833333333333336,
+    "da": 38.43333333333333,
     "a": "14>",
     "esce": "taglio"
    },
@@ -60,26 +60,26 @@
    },
    {
     "umore": "malinconia",
-    "da": 49.63333333333333,
+    "da": 48.56666666666667,
     "a": "17:with",
     "esce": "taglio"
    },
    {
     "umore": "dolcevita",
-    "da": 53.43333333333333,
+    "da": 52.8,
     "a": "19>+0.3",
     "esce": "taglio"
    },
    {
     "umore": "trionfo",
-    "da": 59.9,
+    "da": 59.43333333333333,
     "a": "20>+0.2",
     "esce": "taglio"
    },
    {
     "umore": "tensione",
     "da": "21>",
-    "a": 66.7,
+    "a": 65.93333333333334,
     "esce": "taglio"
    },
    {
@@ -96,14 +96,14 @@
    },
    {
     "umore": "rinascimento",
-    "da": 78.0,
-    "a": 79.3,
+    "da": 76.1,
+    "a": 77.93333333333334,
     "volume": 2,
     "esce": "taglio"
    },
    {
     "umore": "mistero",
-    "da": 81.4,
+    "da": 80.66666666666667,
     "a": 90
    }
   ],
@@ -129,7 +129,7 @@
     -3
    ],
    [
-    66.7,
+    65.93333333333334,
     "colpo",
     1
    ],
@@ -146,12 +146,12 @@
   ],
   "effetti": [
    [
-    20.433333333333334,
+    20.733333333333334,
     "chiavi",
     -4
    ],
    [
-    20.983333333333334,
+    21.283333333333335,
     "porta_chiude",
     -2
    ],
@@ -174,7 +174,7 @@
     -3
    ],
    [
-    41.31666666666666,
+    40.48333333333333,
     "bussa",
     2
    ],
@@ -189,7 +189,7 @@
     0
    ],
    [
-    49.43333333333333,
+    48.36666666666667,
     "porta_chiude",
     -3
    ],
@@ -204,7 +204,7 @@
     -5
    ],
    [
-    59.9,
+    59.43333333333333,
     "persiana",
     -2
    ],
@@ -219,7 +219,7 @@
     -4
    ],
    [
-    66.7,
+    65.93333333333334,
     "porta_sbatte",
     1
    ],
@@ -229,7 +229,7 @@
     1
    ],
    [
-    81.2,
+    80.46666666666667,
     "interruttore",
     -4
    ],
@@ -246,7 +246,7 @@
    ],
    [
     "12>",
-    38.833333333333336
+    38.43333333333333
    ],
    [
     "23>+0.1",
@@ -258,7 +258,7 @@
   {
    "titolo": "Rapita",
    "da": 0,
-   "a": 6.533333333333333,
+   "a": 8.266666666666667,
    "succede": "Il Louvre di notte. La Gioconda e' immobile, come nel quadro. Poi gli occhi si muovono, e parla con noi",
    "camera": "da lontano al viso, piano; poi mezza figura quando allarga le mani",
    "luce": "un faro sul quadro, il resto al buio",
@@ -266,7 +266,7 @@
     {
      "testo": "*PARIS*",
      "da": 0.25,
-     "a": 1.77,
+     "a": 2.3,
      "y": 100,
      "h": 32,
      "entra": "neon",
@@ -275,7 +275,7 @@
     {
      "testo": "1911",
      "da": 0.25,
-     "a": 1.77,
+     "a": 2.3,
      "y": 146,
      "h": 20,
      "entra": "fisso",
@@ -383,8 +383,8 @@
   },
   {
    "titolo": "Un uomo con un piano",
-   "da": 6.533333333333333,
-   "a": 20.133333333333333,
+   "da": 8.266666666666667,
+   "a": 20.433333333333334,
    "succede": "Lunedi', museo chiuso. Entra Vincenzo, camice bianco come il personale. Aveva lavorato lui alla teca: sa come si apre. Le parla come un innamorato, lei ci casca",
    "camera": "lui che arriva, il viso, le mani; poi campo e controcampo sempre piu' vicini, come in un film d'amore",
    "luce": "mattina presto, luce dal lucernario",
@@ -628,8 +628,8 @@
   },
   {
    "titolo": "Un uomo senza un piano",
-   "da": 20.133333333333333,
-   "a": 30.2,
+   "da": 20.433333333333334,
+   "a": 29.633333333333333,
    "succede": "La scala di servizio. La porta e' chiusa. Lei, appoggiata al muro, ha gia' capito. Poi arriva un idraulico e apre lui: e' successo davvero",
    "camera": "lui contro la porta, il viso di lei; poi la porta che si spalanca e la luce che entra",
    "luce": "una lampadina; quando si apre entra il giorno",
@@ -639,8 +639,8 @@
     "pelle": 2,
     "set": {
      "apre": [
-      6.9,
-      7.333
+      6.433,
+      6.867
      ]
     },
     "chi": {
@@ -998,8 +998,8 @@
   },
   {
    "titolo": "E' dal fotografo",
-   "da": 30.2,
-   "a": 38.833333333333336,
+   "da": 29.633333333333333,
+   "a": 38.43333333333333,
    "succede": "Il giorno dopo. Sul muro quattro chiodi. Un pittore chiede dov'e' il quadro, la guardia non si volta nemmeno",
    "camera": "campo largo sul vuoto, il pittore, la guardia, i quattro chiodi",
    "luce": "giorno pieno",
@@ -1007,7 +1007,7 @@
     {
      "testo": "*THE NEXT DAY*",
      "da": 0.12,
-     "a": 2.3,
+     "a": 3.03,
      "y": 104,
      "h": 24,
      "entra": "neon",
@@ -1169,8 +1169,8 @@
   },
   {
    "titolo": "Persino Picasso",
-   "da": 38.833333333333336,
-   "a": 41.266666666666666,
+   "da": 38.43333333333333,
+   "a": 40.43333333333333,
    "succede": "La polizia interroga tutti. Un gendarme punta il lume su un ritratto cubista: occhi davanti, naso di lato. Non sa da che parte guardarlo",
    "camera": "dal quadro al gendarme, che piega la testa",
    "luce": "un faro da interrogatorio",
@@ -1277,8 +1277,8 @@
   },
   {
    "titolo": "Il verbale",
-   "da": 41.266666666666666,
-   "a": 49.43333333333333,
+   "da": 40.43333333333333,
+   "a": 48.36666666666667,
    "succede": "La polizia bussa anche da Vincenzo. Lui dice di no troppo in fretta. L'agente firma il verbale sul tavolo; sotto il tavolo c'e' lei",
    "camera": "la porta, i due visi; poi si scende dalla mano che scrive a lei, sotto",
    "luce": "sera, l'abat-jour",
@@ -1540,8 +1540,8 @@
   },
   {
    "titolo": "Due anni",
-   "da": 49.43333333333333,
-   "a": 53.43333333333333,
+   "da": 48.36666666666667,
+   "a": 52.8,
    "succede": "Dentro il baule, al buio, gli anni passano. Le cade un calzino in testa",
    "camera": "ferma sul baule aperto: a muoversi sono gli anni e il calzino",
    "luce": "notte, solo la finestra",
@@ -1549,7 +1549,7 @@
     {
      "testo": "*1911*",
      "da": 0.0,
-     "a": 1.333,
+     "a": 1.478,
      "y": 112,
      "h": 38,
      "entra": "fisso",
@@ -1557,8 +1557,8 @@
     },
     {
      "testo": "*1912*",
-     "da": 1.333,
-     "a": 2.667,
+     "da": 1.478,
+     "a": 2.956,
      "y": 112,
      "h": 38,
      "entra": "fisso",
@@ -1566,8 +1566,8 @@
     },
     {
      "testo": "*1913*",
-     "da": 2.667,
-     "a": 4.0,
+     "da": 2.956,
+     "a": 4.433,
      "y": 112,
      "h": 38,
      "entra": "fisso",
@@ -1689,8 +1689,8 @@
   },
   {
    "titolo": "Il muro piu' famoso del mondo",
-   "da": 53.43333333333333,
-   "a": 57.233333333333334,
+   "da": 52.8,
+   "a": 56.3,
    "succede": "Intanto al Louvre c'e' la fila: tutti a guardare il muro vuoto. Qualcuno applaude",
    "camera": "da dietro la folla, poi i loro visi incantati davanti a niente",
    "luce": "giorno pieno",
@@ -1851,8 +1851,8 @@
   },
   {
    "titolo": "La carriera",
-   "da": 57.233333333333334,
-   "a": 59.9,
+   "da": 56.3,
+   "a": 59.43333333333333,
    "succede": "Nel baule, col calzino ancora in testa, la Gioconda e' una diva",
    "camera": "primissimo piano, lei ci fa l'occhiolino",
    "luce": "notte",
@@ -1925,8 +1925,8 @@
   },
   {
    "titolo": "Finalmente a casa",
-   "da": 59.9,
-   "a": 66.7,
+   "da": 59.43333333333333,
+   "a": 65.93333333333334,
    "succede": "Firenze: la cupola fuori dalla finestra. Vincenzo si sente un eroe. L'antiquario e' gentilissimo. Troppo",
    "camera": "la finestra, l'abbraccio di Vincenzo al mondo, il sorriso dell'antiquario; poi restano loro due ad aspettare",
    "luce": "giorno, sole dalla finestra",
@@ -2195,8 +2195,8 @@
   },
   {
    "titolo": "Perche'?",
-   "da": 66.7,
-   "a": 78.0,
+   "da": 65.93333333333334,
+   "a": 76.1,
    "succede": "Taglio secco: Vincenzo e' dietro le sbarre. Il giudice chiede perche'. Lui recita la sua verita': Napoleone. Nessuno ha il cuore di dirglielo",
    "camera": "dalle sbarre al giudice dal basso, il comizio di Vincenzo, il silenzio dell'aula, lei che si confida con noi",
    "luce": "giorno, finestre alte",
@@ -2425,8 +2425,8 @@
   },
   {
    "titolo": "Era stato Leonardo",
-   "da": 78.0,
-   "a": 79.3,
+   "da": 76.1,
+   "a": 77.93333333333334,
    "succede": "Il colpo di scena: Leonardo in viaggio verso la Francia, la Gioconda sottobraccio, tutto contento",
    "camera": "una cartolina: due facce soddisfatte, guardano noi",
    "luce": "mattina",
@@ -2505,8 +2505,8 @@
   },
   {
    "titolo": "La sentenza",
-   "da": 79.3,
-   "a": 81.2,
+   "da": 77.93333333333334,
+   "a": 80.46666666666667,
    "succede": "Il giudice sospira: sette mesi. Vincenzo esulta come se avesse vinto",
    "camera": "il giudice dal basso, poi Vincenzo",
    "luce": "giorno",
@@ -2647,8 +2647,8 @@
   },
   {
    "titolo": "Dietro il vetro",
-   "da": 81.2,
-   "a": 89.36666666666666,
+   "da": 80.46666666666667,
+   "a": 89.23333333333333,
    "succede": "Oggi. Di nuovo sul muro, dietro un vetro spesso. Tutti le chiedono ancora perche' sorride. Lei lo sa, e adesso anche noi",
    "camera": "mezza figura col vetro, poi il viso; la luce si spegne e torna la notte dell'inizio",
    "luce": "giorno, poi resta solo il faro",
@@ -2656,7 +2656,7 @@
     {
      "testo": "*TODAY*",
      "da": 0.15,
-     "a": 1.67,
+     "a": 1.43,
      "y": 104,
      "h": 28,
      "entra": "neon",
@@ -2762,10 +2762,10 @@
   },
   {
    "titolo": "Si ricomincia",
-   "da": 89.36666666666666,
+   "da": 89.23333333333333,
    "a": 90,
    "come": 1,
-   "t0": -0.6333,
+   "t0": -0.7667,
    "succede": "Di nuovo il quadro immobile nel buio: la risposta e' la prima frase del video",
    "camera": "la stessa ripresa dell'inizio, presa prima",
    "luce": "",

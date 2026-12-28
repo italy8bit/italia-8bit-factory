@@ -1,6 +1,6 @@
 # Voci da registrare per "The Man Who Stole the Mona Lisa" (sessione con lo studio delle voci)
 
-> **Battute APPROVATE da Giulio il 28/12/2026** ("Per il resto ok, poi vado a registrare le voci"): si registrano cosi' come sono. Nei WAV di questa cartella ci sono ancora i bip provvisori: si riscrivono da soli al passo 5.
+> **Battute APPROVATE da Giulio il 28/12/2026** ("Per il resto ok, poi vado a registrare le voci"): si registrano cosi' come sono. **Voci vere registrate il 28/12/2026, [PROPOSTA]:** nei WAV non ci sono piu' i bip. Aspettano l'ascolto di Giulio.
 
 **Ramo:** `claude/lucid-bell-u6gsjo`. Si lavora qui e si rimanda qui. Non toccare regia, scene, luoghi e personaggi.
 
@@ -52,3 +52,13 @@ Vincenzo parla inglese con accento italiano; guardia, agente e idraulico possono
 6. `python3 manifesto/regie/mona_lisa_regia.py` e `python3 -m manifesto.verifica mona_lisa`: i tagli si riagganciano da soli.
    **Prima del push** unire gli aggiornamenti del ramo: `git fetch origin claude/lucid-bell-u6gsjo && git merge --no-edit FETCH_HEAD`. La regia (`mona_lisa_regia.py`), le scene e i personaggi valgono come sono sul ramo; copione, WAV e `mona_lisa_voce.json` valgono come li ha fatti lo studio. Se si scontra `regie/mona_lisa.json` non si corregge a mano: si rilancia `python3 manifesto/regie/mona_lisa_regia.py` e lo riscrive.
 7. Commit `PROVA: voci di The Man Who Stole the Mona Lisa` e push sullo stesso ramo. Niente render, niente `main`.
+
+## Scelte dello studio (28/12/2026) [PROPOSTA]
+
+148 prove. Prova scelta per ogni battuta: 01=5, 02=4, 03=2, 04=4, 05=4, 06=3, 07=4, 08=3, 09=8, 10=6, 11=1, 12=3, 13=2, 14=1, 15=2, 16=3, 17=2, 18=4, 19=3, 20=6, 21=3, 22=2, 23=5, 24=4, 25=1, 26=3, 27=2, 28=2. Le copie stanno in `prove/*.flac`, quindi si ritoccano anche senza lo studio di quel giorno.
+
+- Tagli (`"togli"`): 15 tiene l'ultimo "Never", 22 l'ultimo "Why?", 26 solo "Seven months".
+- Ultima battuta finita a 88,8 s. Piu' respiro ai silenzi di 08, 24, 26 e 28 e alla pausa dentro la 02; un filo piu' stretti 11, 12 e 13.
+- Pittore e guardia parlano uno dopo l'altro e all'inizio sembravano la stessa persona (somiglianza 0,93): con le prove 11_1 e 12_3 si scende a 0,70.
+- Agente e idraulico hanno lo stesso campione (0,92), ma parlano a 15 secondi di distanza. Per separarli serve un campione nuovo.
+- `"tono"` e `"tempo"` rovinano la naturalezza su queste voci (misurata: da 4,0 a 2,0): non usarli, meglio un'altra prova.
