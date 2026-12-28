@@ -10,7 +10,7 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
   regia `regie/bill_of_rome.json`, voci `voci/bill_of_rome/` (narratore e nipote), musica ed effetti dentro la regia.
 - **Rivedere la prova:** `python3 -m manifesto.film bill_of_rome --prova`. I video non sono nel repository: si rifanno col comando.
 - **Render completo:** `python3 -m manifesto.film bill_of_rome`, poi `python3 -m manifesto.verifica bill_of_rome --video`.
-- **Da decidere con Giulio prima di cominciare:** finire questo stesso video, oppure farne uno nuovo nello stesso stile.
+- **Deciso (Giulio, 28/12):** si parte da questa base e si costruisce un dialogo "per creare un video finito che racconta qualcosa". Copione di 60 s [PROPOSTA], aspetta il suo ok: `regie/bill_of_rome_2_copione.json` (`gia_registrata` = battuta che ha gia' la voce nel primo film; le altre 16 vanno registrate).
 - **Da non toccare:** la prova approvata. Se si cambia qualcosa si lavora su una copia con un altro nome (es. `bill_of_rome_2`).
 - **Mancano per pubblicare:** copertina, titolo, descrizione e hashtag; una prova su un telefono vero (il file intero pesa molto e i social ricomprimono).
 - **Pubblicare:** lo decide e lo fa Giulio. Fino a quel momento vale "non si pubblica".
