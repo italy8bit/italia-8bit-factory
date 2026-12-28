@@ -16,6 +16,13 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 - **Pubblicare:** lo decide e lo fa Giulio. Fino a quel momento vale "non si pubblica".
 - Per registrare battute nuove serve lo studio delle voci (`studio/installa.sh`, circa 10 GB, mai riprovato da zero). Con le battute di oggi non serve.
 
+### In corso dal 28/12: `bill_of_rome_2`, 60 s [PROPOSTA]
+> "Dirigi tu, dialogo, scene, camera e tutto quello che pensi possa migliorare." (Giulio, 28/12/2026)
+
+- Copione `regie/bill_of_rome_2_copione.json`, regia `regie/bill_of_rome_2_regia.py` (da rilanciare quando cambiano le voci: riaggancia i tagli). Ramo `claude/bill-of-rome-2`.
+- **Voci:** 9 battute sono quelle approvate, 14 da registrare nella sessione con lo studio. Istruzioni: `voci/bill_of_rome_2/REGISTRA.md`. Fino ad allora ci sono i bip (`provvisoria.py`).
+- **Pezzi nuovi [PROPOSTA]:** il conto che si srotola (`js/elementi/conto.js`), i senatori che si alzano (`"set": {"inpiedi": "19"}` nel luogo `senato`), un oggetto che segue una mano (`"mano": ["bruto", "D"]` in `cose`).
+
 ## 2. Alex in 3D (Andrei)
 > "Andrei lavorerà nei prossimi giorni Alex [...] Siamo già ad un buon livello, ma c'è da sistemare qualcosa." (Giulio, 28/12/2026)
 

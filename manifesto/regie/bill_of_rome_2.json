@@ -1,0 +1,1069 @@
+{
+ "titolo": "The Bill of Rome",
+ "stato": "PROVA",
+ "lingua": "en",
+ "scene_js": "regista",
+ "durata": 60,
+ "fps": 30,
+ "bpm": 120,
+ "loop": true,
+ "idea": "Si apre dal finale: Cesare non e' morto per il potere, ma per il conto della cena. Il litigio sale di un gradino alla volta finche' si alza tutto il Senato. L'ultima domanda del nipote fa ricominciare il video.",
+ "fatto": "Vero: Cesare fu ucciso durante una seduta del Senato alle Idi di marzo del 44 a.C.; le ferite furono 23 (Svetonio, Vita di Cesare 82; Plutarco, Cesare 66); 'veni, vidi, vici' e' sua. Falso e voluto: il conto, il portafoglio, i dolci. 'Et tu, Brute' e' di Shakespeare. La Caesar salad non e' sua: si attribuisce a Cesare Cardini, Tijuana, anni Venti (chi lo sa corre a scriverlo nei commenti).",
+ "testi": "manifesto",
+ "suono": {
+  "tono": "D",
+  "tema": "roma",
+  "musica": [
+   {
+    "umore": "tensione",
+    "da": 0,
+    "a": "02:for",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": 5.6000000000000005,
+    "a": 11.133333333333333,
+    "volume": -2,
+    "esce": "taglio"
+   },
+   {
+    "umore": "roma",
+    "da": 11.133333333333333,
+    "a": "07:still",
+    "esce": "taglio"
+   },
+   {
+    "umore": "duello",
+    "da": 20.7,
+    "a": "09>+0.4",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": "12-0.4",
+    "a": "15",
+    "tema": "roma"
+   },
+   {
+    "umore": "duello",
+    "da": "15",
+    "a": "16>+0.2",
+    "esce": "taglio"
+   },
+   {
+    "umore": "tensione",
+    "da": "17-0.3",
+    "a": "19>+0.4",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": "21-0.4",
+    "a": "23:really",
+    "tema": "roma",
+    "volume": -2
+   },
+   {
+    "umore": "tensione",
+    "da": 58.266666666666666,
+    "a": 60
+   }
+  ],
+  "colpi": [
+   [
+    "02:bill",
+    "colpo",
+    1
+   ],
+   [
+    "07:still",
+    "sospesa",
+    -2
+   ],
+   [
+    "11",
+    "orchestra"
+   ],
+   [
+    "19-0.2",
+    "colpo",
+    1
+   ],
+   [
+    "22:times>+0.15",
+    "sbadabum",
+    -3
+   ],
+   [
+    57.266666666666666,
+    "sale",
+    -4
+   ]
+  ],
+  "effetti": [
+   [
+    "02:for",
+    "carta",
+    1
+   ],
+   [
+    "02:bill",
+    "carta",
+    -1,
+    {
+     "pan": 0.3
+    }
+   ],
+   [
+    "08-0.3",
+    "carta",
+    -4
+   ],
+   [
+    "08>+0.6",
+    "gulp",
+    -1
+   ],
+   [
+    "15:seven",
+    "carta",
+    1
+   ],
+   [
+    "15:desserts",
+    "carta",
+    0
+   ],
+   [
+    "16>+0.4",
+    "carta",
+    -2
+   ],
+   [
+    "17>+0.2",
+    "cuore",
+    -4
+   ],
+   [
+    "19-0.15",
+    "passo",
+    2,
+    {
+     "suolo": "marmo",
+     "pan": -0.4
+    }
+   ],
+   [
+    "19-0.05",
+    "passo",
+    2,
+    {
+     "suolo": "marmo",
+     "pan": 0.4
+    }
+   ],
+   [
+    "19+0.08",
+    "passo",
+    1,
+    {
+     "suolo": "marmo"
+    }
+   ],
+   [
+    "19>+0.6",
+    "gulp",
+    0
+   ],
+   [
+    "19>+1.0",
+    "cuore",
+    -2
+   ],
+   [
+    "20:knives+0.1",
+    "spada",
+    -1
+   ]
+  ],
+  "zitto": [
+   [
+    "02:for-0.1",
+    "02>+0.3"
+   ],
+   [
+    "09>",
+    "11"
+   ],
+   [
+    "16>+0.2",
+    "17"
+   ],
+   [
+    "19>+0.4",
+    "20>"
+   ]
+  ],
+  "voci": {
+   "19": "eco"
+  }
+ },
+ "scene": [
+  {
+   "titolo": "Gancio: il finale",
+   "da": 0,
+   "a": 5.2,
+   "succede": "Senato, buio. Tutti in piedi intorno a Cesare, le mani dietro la schiena. Bruto lascia cadere il conto: si srotola fino a noi",
+   "camera": "occhi di Cesare, i senatori dal basso, poi raso terra col conto che ci viene addosso",
+   "luce": "solo i bracieri",
+   "opz": {
+    "luogo": "senato",
+    "pelle": 2,
+    "chi": {
+     "cesare": {
+      "dove": "sinistra",
+      "guarda": "bruto",
+      "opzioni": {
+       "carnagione": 2
+      }
+     },
+     "bruto": {
+      "attore": "bruto",
+      "dove": "destra",
+      "guarda": "cesare",
+      "opzioni": {
+       "carnagione": 2
+      }
+     }
+    },
+    "luce": "congiura",
+    "set": {
+     "inpiedi": -9,
+     "opaco": true
+    },
+    "cose": [
+     {
+      "e": "conto",
+      "nome": "conto",
+      "mano": [
+       "bruto",
+       "D"
+      ],
+      "x": 0,
+      "y": -0.03,
+      "z": 0.05,
+      "o": {
+       "da": "02:for-0.05",
+       "dura": 1.25,
+       "lungo": 4.6
+      }
+     }
+    ],
+    "facce": {
+     "cesare": [
+      [
+       -9,
+       "spaventata"
+      ]
+     ],
+     "bruto": [
+      [
+       -9,
+       "scettica"
+      ],
+      [
+       "02:for",
+       "furiosa"
+      ]
+     ]
+    },
+    "azioni": {
+     "bruto": [
+      [
+       -9,
+       "mostra",
+       {
+        "x": 0.24,
+        "y": 1.16,
+        "z": 0.4
+       }
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": -1.3,
+      "piano": "primissimo",
+      "chi": "cesare",
+      "lato": 14,
+      "mossa": "avanti",
+      "quanto": 0.12
+     },
+     {
+      "da": "01:killed-0.1",
+      "pos": [
+       -0.95,
+       1.36,
+       1.0
+      ],
+      "guarda": [
+       0.8,
+       1.22,
+       -1.6
+      ],
+      "fov": 52,
+      "mossa": "avanti",
+      "quanto": 0.16
+     },
+     {
+      "da": "02-0.1",
+      "piano": "primissimo",
+      "chi": "bruto",
+      "lato": -10,
+      "mossa": "avanti"
+     },
+     {
+      "da": "02:for-0.1",
+      "pos": [
+       0.36,
+       0.34,
+       2.75
+      ],
+      "guarda": [
+       0.22,
+       0.98,
+       -0.6
+      ],
+      "fov": 47,
+      "mossa": "avanti",
+      "quanto": 0.08
+     }
+    ]
+   },
+   "n": 1,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "Il nipote non ci crede",
+   "da": 5.2,
+   "a": 11.133333333333333,
+   "succede": "Eravamo dentro un racconto: il nonno e il nipote davanti al camino",
+   "camera": "campo largo, nipote, nonno, faccia del nipote",
+   "luce": "solo il fuoco",
+   "opz": {
+    "luogo": "salotto",
+    "luce": "fuoco",
+    "pelle": 2,
+    "chi": {
+     "nonno": {
+      "attore": "narratore",
+      "dove": "poltronaS",
+      "opzioni": {
+       "carnagione": 1
+      },
+      "guarda": "nipote"
+     },
+     "nipote": {
+      "attore": "bimbo",
+      "dove": "poltronaD",
+      "opzioni": {
+       "carnagione": 1
+      },
+      "guarda": "nonno"
+     }
+    },
+    "facce": {
+     "nonno": [
+      [
+       -9,
+       "complice"
+      ],
+      [
+       "03:not",
+       "scettica"
+      ],
+      [
+       "04:invited",
+       "complice"
+      ]
+     ],
+     "nipote": [
+      [
+       -9,
+       "scettica"
+      ],
+      [
+       "04:invited",
+       "sorpresa"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "totale",
+      "chi": "tutti",
+      "mossa": "avanti",
+      "quanto": 0.1
+     },
+     {
+      "da": "03:that's-0.12",
+      "piano": "primo",
+      "chi": "nipote",
+      "lato": -24,
+      "mossa": "avanti"
+     },
+     {
+      "da": "04-0.3",
+      "piano": "primo",
+      "chi": "nonno",
+      "lato": 26,
+      "mossa": "avanti"
+     },
+     {
+      "da": "04:invited>+0.08",
+      "piano": "primissimo",
+      "chi": "nipote",
+      "lato": -12
+     }
+    ]
+   },
+   "n": 2,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "Il padrone del mondo",
+   "da": 11.133333333333333,
+   "a": 20.3,
+   "succede": "Cesare nel Foro, padrone di tutto. Poi qualcosa lo spaventa",
+   "camera": "gru sul Foro, dal basso come una statua, giro intorno, zoom sugli occhi",
+   "luce": "mattina piena",
+   "testi": [
+    {
+     "testo": "*ROME*",
+     "da": 0.12,
+     "a": 2.43,
+     "y": 104,
+     "h": 36,
+     "entra": "neon",
+     "passo": 0.1
+    },
+    {
+     "testo": "44 B.C.",
+     "da": 1.17,
+     "a": 2.43,
+     "y": 152,
+     "h": 20,
+     "entra": "neon",
+     "passo": 0.05,
+     "glow": 7
+    }
+   ],
+   "opz": {
+    "luogo": "foro",
+    "luce": "mattina",
+    "pelle": 2,
+    "chi": {
+     "cesare": {
+      "dove": "centro",
+      "guarda": "noi",
+      "opzioni": {
+       "carnagione": 2
+      }
+     }
+    },
+    "facce": {
+     "cesare": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       "07:still",
+       "sorpresa"
+      ],
+      [
+       "07:scares",
+       "spaventata"
+      ]
+     ]
+    },
+    "azioni": {
+     "cesare": [
+      [
+       0,
+       "fianchi"
+      ],
+      [
+       "07:still-0.2",
+       "fermo"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "lungo",
+      "chi": "cesare",
+      "mossa": "gru",
+      "gradi": 16
+     },
+     {
+      "da": "06-0.12",
+      "piano": "figura",
+      "chi": "cesare",
+      "quota": "basso",
+      "mossa": "avanti",
+      "lato": 16
+     },
+     {
+      "da": "07-0.12",
+      "piano": "mezza",
+      "chi": "cesare",
+      "lato": -26,
+      "mossa": "orbita",
+      "gradi": 16
+     },
+     {
+      "da": "07:still-0.12",
+      "piano": "primissimo",
+      "chi": "cesare",
+      "lato": 6,
+      "mossa": "schianto"
+     }
+    ]
+   },
+   "n": 3,
+   "nome": "scena",
+   "suono": ""
+  },
+  {
+   "titolo": "Il litigio",
+   "da": 20.3,
+   "a": 48.3,
+   "succede": "Il conto, la scusa, l'insalata, i sette dolci. Un gradino alla volta, finche' si alza tutto il Senato",
+   "camera": "campo e controcampo sempre piu' vicini; raso terra quando il conto si srotola; dall'alto nel silenzio; dal basso quando si alzano",
+   "luce": "un raggio dall'alto, poi restano solo i bracieri",
+   "opz": {
+    "luogo": "senato",
+    "pelle": 2,
+    "chi": {
+     "cesare": {
+      "dove": "sinistra",
+      "guarda": "bruto",
+      "opzioni": {
+       "carnagione": 2
+      }
+     },
+     "bruto": {
+      "attore": "bruto",
+      "dove": "destra",
+      "guarda": "cesare",
+      "opzioni": {
+       "carnagione": 2
+      }
+     }
+    },
+    "luce": [
+     [
+      -9,
+      "raggio"
+     ],
+     [
+      "19-0.1",
+      "congiura",
+      0.5
+     ]
+    ],
+    "set": {
+     "inpiedi": "19-0.2",
+     "opaco": true
+    },
+    "cose": [
+     {
+      "e": "conto",
+      "nome": "conto",
+      "mano": [
+       "bruto",
+       "D"
+      ],
+      "x": 0,
+      "y": -0.03,
+      "z": 0.05,
+      "o": {
+       "da": "15:seven-0.1",
+       "dura": 1.5,
+       "lungo": 4.6
+      }
+     }
+    ],
+    "facce": {
+     "cesare": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       "08:pays",
+       "spaventata"
+      ],
+      [
+       "09-0.15",
+       "fiera"
+      ],
+      [
+       "09>+0.35",
+       "colpevole"
+      ],
+      [
+       "11",
+       "spaventata"
+      ],
+      [
+       "12-0.3",
+       "contenta"
+      ],
+      [
+       "13:salad",
+       "neutra"
+      ],
+      [
+       "14-0.15",
+       "fiera"
+      ],
+      [
+       "15:seven",
+       "sorpresa"
+      ],
+      [
+       "16-0.1",
+       "scandalizzata"
+      ],
+      [
+       "16>+0.3",
+       "colpevole"
+      ],
+      [
+       "17-0.2",
+       "triste"
+      ],
+      [
+       "19",
+       "spaventata"
+      ]
+     ],
+     "bruto": [
+      [
+       -9,
+       "scettica"
+      ],
+      [
+       "11-0.1",
+       "furiosa"
+      ],
+      [
+       "12-0.1",
+       "scettica"
+      ],
+      [
+       "13-0.1",
+       "annoiata"
+      ],
+      [
+       "14>",
+       "annoiata"
+      ],
+      [
+       "15-0.2",
+       "arrabbiata"
+      ],
+      [
+       "16>",
+       "scettica"
+      ],
+      [
+       "18-0.1",
+       "stanca"
+      ],
+      [
+       "19",
+       "arrabbiata"
+      ]
+     ]
+    },
+    "azioni": {
+     "cesare": [
+      [
+       "09-0.2",
+       "gala"
+      ],
+      [
+       "10-0.1",
+       "fermo"
+      ],
+      [
+       "12-0.2",
+       "racconta"
+      ],
+      [
+       "13",
+       "fermo"
+      ],
+      [
+       "14-0.1",
+       "gala"
+      ],
+      [
+       "15-0.1",
+       "fermo"
+      ],
+      [
+       "16-0.1",
+       "boh"
+      ],
+      [
+       "17-0.3",
+       "sollievo"
+      ],
+      [
+       "18>",
+       "fermo"
+      ]
+     ],
+     "bruto": [
+      [
+       -9,
+       "mostra",
+       {
+        "x": 0.24,
+        "y": 1.16,
+        "z": 0.4
+       }
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "totale",
+      "chi": "tutti",
+      "mossa": "avanti",
+      "quanto": 0.1
+     },
+     {
+      "da": "08:who-0.12",
+      "piano": "primo",
+      "chi": "bruto",
+      "dietro": "cesare"
+     },
+     {
+      "da": "08>+0.15",
+      "piano": "primo",
+      "chi": "cesare",
+      "lato": 26,
+      "mossa": "avanti"
+     },
+     {
+      "da": "09-0.12",
+      "piano": "mezza",
+      "chi": "cesare",
+      "quota": -8,
+      "lato": 34,
+      "mossa": "avanti"
+     },
+     {
+      "da": "09>+0.12",
+      "piano": "primo",
+      "chi": "bruto",
+      "lato": -22,
+      "mossa": "avanti"
+     },
+     {
+      "da": "10-0.12",
+      "piano": "primissimo",
+      "chi": "cesare",
+      "lato": 20
+     },
+     {
+      "da": "11-0.08",
+      "piano": "primissimo",
+      "chi": "bruto",
+      "lato": -14,
+      "mossa": "schianto"
+     },
+     {
+      "da": "11>+0.05",
+      "piano": "totale",
+      "chi": "tutti",
+      "quota": "alto"
+     },
+     {
+      "da": "12-0.15",
+      "piano": "mezza",
+      "chi": "cesare",
+      "lato": 22,
+      "mossa": "avanti"
+     },
+     {
+      "da": "13-0.2",
+      "piano": "primissimo",
+      "chi": "bruto",
+      "lato": -10
+     },
+     {
+      "da": "14-0.15",
+      "piano": "primo",
+      "chi": "cesare",
+      "lato": 28,
+      "quota": -6,
+      "mossa": "avanti"
+     },
+     {
+      "da": "14>+0.12",
+      "piano": "primo",
+      "chi": "bruto",
+      "lato": -24,
+      "mossa": "avanti"
+     },
+     {
+      "da": "15:seven-0.15",
+      "pos": [
+       0.3,
+       0.32,
+       2.9
+      ],
+      "guarda": [
+       0.16,
+       0.98,
+       -0.6
+      ],
+      "fov": 47,
+      "mossa": "avanti",
+      "quanto": 0.06
+     },
+     {
+      "da": "16-0.12",
+      "piano": "primo",
+      "chi": "cesare",
+      "lato": 20
+     },
+     {
+      "da": "16>+0.15",
+      "pos": [
+       0.05,
+       5.3,
+       1.9
+      ],
+      "guarda": [
+       0.05,
+       0,
+       0.15
+      ],
+      "fov": 50,
+      "mossa": "avanti",
+      "quanto": 0.1
+     },
+     {
+      "da": "17-0.2",
+      "piano": "primissimo",
+      "chi": "cesare",
+      "lato": 14,
+      "mossa": "avanti"
+     },
+     {
+      "da": "18-0.12",
+      "piano": "primissimo",
+      "chi": "bruto",
+      "lato": -12,
+      "mossa": "avanti"
+     },
+     {
+      "da": "19-0.25",
+      "pos": [
+       -0.95,
+       1.3,
+       1.0
+      ],
+      "guarda": [
+       0.8,
+       1.22,
+       -1.6
+      ],
+      "fov": 54,
+      "mossa": "avanti",
+      "quanto": 0.14
+     },
+     {
+      "da": "19>+0.35",
+      "piano": "primissimo",
+      "chi": "cesare",
+      "lato": 8,
+      "mossa": "avanti"
+     },
+     {
+      "da": "20-0.12",
+      "piano": "totale",
+      "chi": "tutti",
+      "quota": "terra",
+      "mossa": "indietro"
+     }
+    ]
+   },
+   "n": 4,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "La morale",
+   "da": 48.3,
+   "a": 58.766666666666666,
+   "succede": "Il nonno chiude la leggenda. Il nipote fa due domande: la prima ha una risposta terribile, la seconda fa ricominciare il video",
+   "camera": "nonno, nipote, nonno: chi ascolta conta quanto chi parla",
+   "luce": "solo il fuoco",
+   "opz": {
+    "luogo": "salotto",
+    "luce": "fuoco",
+    "pelle": 2,
+    "chi": {
+     "nonno": {
+      "attore": "narratore",
+      "dove": "poltronaS",
+      "opzioni": {
+       "carnagione": 1
+      },
+      "guarda": "nipote"
+     },
+     "nipote": {
+      "attore": "bimbo",
+      "dove": "poltronaD",
+      "opzioni": {
+       "carnagione": 1
+      },
+      "guarda": "nonno"
+     }
+    },
+    "facce": {
+     "nonno": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       "20:knives",
+       "complice"
+      ],
+      [
+       "21>",
+       "neutra"
+      ],
+      [
+       "22:times",
+       "complice"
+      ],
+      [
+       "23:really",
+       "complice"
+      ]
+     ],
+     "nipote": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       "20:knives",
+       "spaventata"
+      ],
+      [
+       "22:times",
+       "sorpresa"
+      ],
+      [
+       "23-0.3",
+       "scettica"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "primo",
+      "chi": "nonno",
+      "lato": 26,
+      "mossa": "avanti"
+     },
+     {
+      "da": "20:knives-0.15",
+      "piano": "primissimo",
+      "chi": "nonno",
+      "lato": 8
+     },
+     {
+      "da": "20>+0.2",
+      "piano": "primo",
+      "chi": "nipote",
+      "lato": -24,
+      "mossa": "avanti"
+     },
+     {
+      "da": "22-0.15",
+      "piano": "primo",
+      "chi": "nonno",
+      "lato": 30,
+      "mossa": "avanti"
+     },
+     {
+      "da": "22:twenty-0.12",
+      "piano": "primissimo",
+      "chi": "nonno",
+      "lato": 6
+     },
+     {
+      "da": "22>+0.1",
+      "piano": "totale",
+      "chi": "tutti",
+      "mossa": "avanti",
+      "quanto": 0.1
+     },
+     {
+      "da": "23-0.15",
+      "piano": "primissimo",
+      "chi": "nipote",
+      "lato": -12
+     },
+     {
+      "da": "23:really-0.1",
+      "piano": "primissimo",
+      "chi": "nonno",
+      "lato": 14,
+      "mossa": "avanti"
+     }
+    ]
+   },
+   "n": 5,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "Si ricomincia",
+   "da": 58.766666666666666,
+   "a": 60,
+   "come": 1,
+   "t0": -1.2333,
+   "succede": "Di nuovo gli occhi di Cesare: la risposta alla domanda e' la prima frase del video",
+   "camera": "la stessa ripresa dell'inizio, presa prima",
+   "luce": "",
+   "n": 6,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  }
+ ]
+}
