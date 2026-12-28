@@ -11,6 +11,10 @@
  "idea": "Il furto della Gioconda raccontato dalla rapita: e' lei che parla con noi, dalla cornice. L'ultima frase chiede perche' sorride, la prima frase del video risponde: il giro si chiude.",
  "fatto": "Vero e controllato in docs/fonti/gioconda_furto.md: il furto del 21 agosto 1911, scoperto il giorno dopo; Peruggia aveva lavorato alla teca; l'idraulico che apre la porta; le guardie che la credono dal fotografo; Picasso interrogato; la folla davanti al muro vuoto; due anni in un baule; l'arresto a Firenze nel 1913; la scusa di Napoleone; sette mesi scontati. Inventato (e si capisce): che il quadro parli, i calzini, le parole esatte di tutti.",
  "testi": "manifesto",
+ "scritte_via": {
+  "10": 29.833,
+  "19": 59.533
+ },
  "suono": {
   "tono": "A",
   "tema": "segreto",
@@ -48,7 +52,7 @@
    },
    {
     "umore": "noir",
-    "da": 38.43333333333333,
+    "da": 38.53333333333333,
     "a": "14>",
     "esce": "taglio"
    },
@@ -72,7 +76,7 @@
    },
    {
     "umore": "trionfo",
-    "da": 59.43333333333333,
+    "da": 59.63333333333333,
     "a": "20>+0.2",
     "esce": "taglio"
    },
@@ -204,7 +208,7 @@
     -5
    ],
    [
-    59.43333333333333,
+    59.63333333333333,
     "persiana",
     -2
    ],
@@ -246,7 +250,7 @@
    ],
    [
     "12>",
-    38.43333333333333
+    38.53333333333333
    ],
    [
     "23>+0.1",
@@ -373,6 +377,14 @@
       "lato": -14,
       "mossa": "avanti",
       "quanto": 0.12
+     },
+     {
+      "da": "02:to-0.12",
+      "piano": "primo",
+      "chi": "lisa",
+      "lato": 12,
+      "mossa": "avanti",
+      "quanto": 0.08
      }
     ],
     "calmo": true
@@ -629,7 +641,7 @@
   {
    "titolo": "Un uomo senza un piano",
    "da": 20.433333333333334,
-   "a": 29.633333333333333,
+   "a": 29.933333333333334,
    "succede": "La scala di servizio. La porta e' chiusa. Lei, appoggiata al muro, ha gia' capito. Poi arriva un idraulico e apre lui: e' successo davvero",
    "camera": "lui contro la porta, il viso di lei; poi la porta che si spalanca e la luce che entra",
    "luce": "una lampadina; quando si apre entra il giorno",
@@ -934,7 +946,7 @@
       "quanto": 0.16
      },
      {
-      "da": "09-0.75",
+      "da": "09-0.68",
       "pos": [
        -0.2,
        1.45,
@@ -948,7 +960,7 @@
       "fov": 50
      },
      {
-      "da": "09-0.12",
+      "da": "09-0.05",
       "piano": "primo",
       "chi": "idraulico",
       "lato": 16
@@ -998,8 +1010,8 @@
   },
   {
    "titolo": "E' dal fotografo",
-   "da": 29.633333333333333,
-   "a": 38.43333333333333,
+   "da": 29.933333333333334,
+   "a": 38.53333333333333,
    "succede": "Il giorno dopo. Sul muro quattro chiodi. Un pittore chiede dov'e' il quadro, la guardia non si volta nemmeno",
    "camera": "campo largo sul vuoto, il pittore, la guardia, i quattro chiodi",
    "luce": "giorno pieno",
@@ -1007,7 +1019,7 @@
     {
      "testo": "*THE NEXT DAY*",
      "da": 0.12,
-     "a": 3.03,
+     "a": 2.73,
      "y": 104,
      "h": 24,
      "entra": "neon",
@@ -1145,7 +1157,7 @@
       "mossa": "avanti"
      },
      {
-      "da": "12>-0.12",
+      "da": "12:taken>",
       "pos": [
        0,
        1.58,
@@ -1169,7 +1181,7 @@
   },
   {
    "titolo": "Persino Picasso",
-   "da": 38.43333333333333,
+   "da": 38.53333333333333,
    "a": 40.43333333333333,
    "succede": "La polizia interroga tutti. Un gendarme punta il lume su un ritratto cubista: occhi davanti, naso di lato. Non sa da che parte guardarlo",
    "camera": "dal quadro al gendarme, che piega la testa",
@@ -1472,16 +1484,16 @@
      {
       "da": 0,
       "pos": [
-       0.35,
+       0.24,
        1.55,
        3.6
       ],
       "guarda": [
-       0.22,
+       0.11,
        1.3,
        -0.2
       ],
-      "fov": 40,
+      "fov": 43,
       "mossa": "avanti",
       "quanto": 0.1
      },
@@ -1489,7 +1501,9 @@
       "da": "14:seen-0.1",
       "piano": "mezza",
       "chi": "agente",
-      "lato": 14
+      "lato": 14,
+      "sx": 0.17,
+      "stringi": 1.12
      },
      {
       "da": "14>+0.15",
@@ -1852,7 +1866,7 @@
   {
    "titolo": "La carriera",
    "da": 56.3,
-   "a": 59.43333333333333,
+   "a": 59.63333333333333,
    "succede": "Nel baule, col calzino ancora in testa, la Gioconda e' una diva",
    "camera": "primissimo piano, lei ci fa l'occhiolino",
    "luce": "notte",
@@ -1925,7 +1939,7 @@
   },
   {
    "titolo": "Finalmente a casa",
-   "da": 59.43333333333333,
+   "da": 59.63333333333333,
    "a": 65.93333333333334,
    "succede": "Firenze: la cupola fuori dalla finestra. Vincenzo si sente un eroe. L'antiquario e' gentilissimo. Troppo",
    "camera": "la finestra, l'abbraccio di Vincenzo al mondo, il sorriso dell'antiquario; poi restano loro due ad aspettare",
@@ -1934,7 +1948,7 @@
     {
      "testo": "*FLORENCE*",
      "da": 0.1,
-     "a": 1.7,
+     "a": 1.5,
      "y": 100,
      "h": 32,
      "entra": "neon",
@@ -1943,7 +1957,7 @@
     {
      "testo": "1913",
      "da": 0.1,
-     "a": 1.7,
+     "a": 1.5,
      "y": 146,
      "h": 20,
      "entra": "fisso",
@@ -2355,7 +2369,7 @@
        "fermo"
       ],
       [
-       "24:heart-0.2",
+       "23>+0.3",
        "sussurra"
       ],
       [

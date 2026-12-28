@@ -69,9 +69,11 @@ def prepara(f):
     v = f.get("_voce");
     if not v: return []
     sole = f.get("scene_js") == "regista"      # nei film fatti col regista chi non ha la scritta la riceve da sola; "scritta": false = niente
-    B = sorted((dict(b, stacco=f.get("stacco", .115), tavolozza=f.get("testi"), scritta=b.get("scritta") or da_sola(b)) for b in v["battute"].values() if b.get("scritta") or (sole and b.get("scritta") is not False)), key=lambda b: b["da"]); P = [impagina(b) for b in B]
+    B = sorted((dict(b, n=n, stacco=f.get("stacco", .115), tavolozza=f.get("testi"), scritta=b.get("scritta") or da_sola(b)) for n, b in v["battute"].items() if b.get("scritta") or (sole and b.get("scritta") is not False)), key=lambda b: b["da"]); P = [impagina(b) for b in B]
     for i in range(len(B) - 1):
         for q in P[i]: q["via"] = min(q["via"], P[i + 1][0]["da"] - B[i].get("stacco", .115))      # finisce di spegnersi prima che entri la parola nuova
+    for b, ps in zip(B, P):      # "scritte_via" nella regia: {battuta: secondo} = la scritta esce prima di un cambio scena
+        for q in ps: q["via"] = min(q["via"], f.get("scritte_via", {}).get(b["n"], 1e9))
     return [(b, ps) for b, ps in zip(B, P)]
 
 
