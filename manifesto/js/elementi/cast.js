@@ -12,6 +12,7 @@ import { FACCE } from './facce.js';
 import { borsa } from './vari.js';
 import { GENTE } from './gente.js';
 import { alex } from './alex.js';
+import { chiomaLisa, incornicia, baffiManubrio } from './rapimento.js';
 
 /** Chi e': quello che non cambia mai. voce = campione in voci/. */
 export const VOLTI = {
@@ -34,6 +35,9 @@ export const VOLTI = {
   colombo: { base: { seme: 34, capelli: ['nessuno', 'bianco'], naso: .025 }, chioma: paggio(.24), capelli: 'bianco', k: 1.06, ciglia: false, vestito: 'navigatore' },
   galileo: { base: { seme: 35, capelli: ['corti', 'bianco'], baffi: 'bianco' }, ciglia: false, vestito: 'studioso', in: m => barbaLunga(m, 'bianco', .14) },
   garibaldi: { base: { seme: 36, capelli: ['corti', 'rosso'], baffi: 'rosso' }, rossetto: 'blu', ciglia: false, vestito: 'camiciaRossa', in: m => barbaLunga(m, 'rosso', .045) },
+  // il furto della Gioconda [PROPOSTA]
+  gioconda: { base: { seme: 41, capelli: ['nessuno', 'blu'], alto: .60 }, chioma: chiomaLisa, capelli: 'blu', rossetto: 'rosso', ciglia: true, vestito: 'gioconda', voce: 'fiamma', dopo: (m, o) => incornicia(m, o) },
+  vincenzo: { base: { seme: 42, capelli: ['corti', 'blu'], alto: .95, naso: .026 }, ciglia: false, vestito: 'camice', in: m => baffiManubrio(m) },
   verdi: { base: { seme: 37, capelli: ['corti', 'bianco'], barba: 'bianco', baffi: 'bianco' }, ciglia: false, vestito: 'gentiluomo' },
 };
 
@@ -72,7 +76,7 @@ export function attore(chi, o = {}) {
   const { di, ok, epoca, in: cuci, testa, chioma, sottoCappello, senzaCapelli, ...veste } = W, { vestito, ...resto } = o, B = { ...V.base, ...(resto.capelli ? { capelli: resto.capelli } : {}) }, corti = ['corti', 'ciuffo', 'ricci', 'chignon', 'frangia', 'codini']; if (senzaCapelli) B.capelli = ['nessuno', B.capelli[1]]; else if (sottoCappello && corti.includes(B.capelli[0])) B.capelli = ['sotto', B.capelli[1]];      // sotto un cappello restano solo i capelli ai lati
   const { capelli: _c, ...altro } = resto, m = persona({ nome: chi, ...PULITO, ...V.base, ...veste, ...altro, ...(B.capelli ? { capelli: B.capelli } : {}) });
   if (V.chioma && chioma !== false) m.p('capelli', V.capelli || 'rosso', V.chioma(), { su: 'testa', y: .2, lucido: .5, alfa: .95 });
-  if (cuci) cuci(m, V); if (V.in) V.in(m, W); recita(m, { rossetto: V.rossetto, ciglia: V.ciglia }); return Object.assign(m, { chi, voce: V.voce, vestito: nome, alto: 1.735 * m.scala });
+  if (cuci) cuci(m, V); if (V.in) V.in(m, W); recita(m, { rossetto: V.rossetto, ciglia: V.ciglia }); if (V.dopo) V.dopo(m, o); return Object.assign(m, { chi, voce: V.voce, vestito: nome, alto: 1.735 * m.scala });
 }
 export const fiamma = (o = {}) => attore('fiamma', o), nonna = (o = {}) => attore('nonna', o);
 

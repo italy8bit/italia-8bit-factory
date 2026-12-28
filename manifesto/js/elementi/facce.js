@@ -19,6 +19,8 @@ export const FACCE = {
   pensa: { sguardo: [.75, .85], ciglia: .35, cD: .55, sorriso: -.1, storta: .6, testa: [-.05, .06, .06] },
   fiera: { occhi: .58, ciglia: .25, sorriso: .55, testa: [-.12, 0, 0] },
   annoiata: { occhi: .48, ciglia: -.45, sorriso: -.4, testa: [.02, 0, .07] },
+  /** Il mezzo sorriso della Gioconda [PROPOSTA]. */
+  gioconda: { sorriso: .6, storta: .32, occhi: .74, ciglia: -.05, testa: [0, 0, -.03] },
   dorme: { occhi: .1, ciglia: .1, sorriso: .3, testa: [.10, 0, .10] },
 };
 /** Le bocche delle parole, per le schede: [aperta, larga]. */
