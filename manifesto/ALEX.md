@@ -6,6 +6,12 @@ Stato: **PROVA, [PROPOSTA]**. Giulio, 28/12/2026: "Siamo già ad un buon livello
 **L'Alex ufficiale non cambia.** Nella V3 resta il disegno 2.5D approvato, e la Bibbia (2.12) dice che quello non diventa un modello 3D.
 Questo è un secondo Alex, che vive solo in Manifesto. Se un giorno deve sostituire l'altro, si cambia prima la Bibbia, e lo decide Giulio.
 
+## La testa rifatta (28/12/2026, Andrei) [PROPOSTA]
+Andrei: occhi e sopracciglia troppo grandi, occhi piatti, bocca grande che "si muove a caso", denti da sistemare, muso sproporzionato. Riferimenti in `reference/alex_3d/`. Prima prova da approvare: `output/alex_3d/testa_prima_dopo.png`.
+- Muso piu' pieno e naso piu' basso: a tre quarti si vedono tutti e due gli occhi (rischio 3). Occhi e iride piu' piccoli, piu' bianco, iride a tre toni. Sopracciglia sottili. Denti: fila liscia e due canini.
+- La bocca che parla segue la voce con `labialeAlex` (media di cinque istanti, apertura ridotta): vale solo per Alex.
+- Da fare dopo l'ok: denti piu' visibili quando parla, sorriso di profilo, facce, poi corpo e zampe.
+
 ## Rischi e complicazioni
 | | Rischio | Quanto pesa | Cosa si è fatto | Com'è oggi |
 |---|---|---|---|---|

@@ -63,7 +63,7 @@ export const scene = {
       // chi ascolta annuisce appena alla fine delle battute degli altri
       if (A.vivo) for (const o of bat) if (o.chi !== A.voce && t > o.a - .1 && t < o.a + .5 && (o.i + A.i) % 2 === 0) q.testa.rx += .09 * Math.sin((t - o.a + .1) / .6 * Math.PI) * A.vivo;
       const f = ora(A.facce, t); if (f >= 0) { const F = A.facce[f], passa = F[2] ?? .22, u = dolce(tra(t, F[0], F[0] + passa)), P = E.palpebre(t, m), viso = m.viso || E.faccia; if (f > 0 && u < 1 && !m.viso) { E.faccia(q, A.facce[f - 1][1], 1, P); } if (m.viso) { if (f > 0 && u < 1) viso(q, A.facce[f - 1][1], 1 - u); viso(q, F[1], u, P); } else E.faccia(q, F[1], u, P); }
-      if (A.voce && mie.length) V.recita(q, A.voce, t, .8 * A.vivo, A.forza || 1);
+      if (A.voce && mie.length) { V.recita(q, A.voce, t, .8 * A.vivo, A.forza || 1); if (m.labiale) m.labiale(q, dt => V.bocca(A.voce, t + dt)); }
       if (s.su > 0) { const r = E.seduto({ ...q }, s.siedi / m.scala); if (!gesto || A.azioni[i][1] === 'fermo') for (const l of ['S', 'D']) { const h = { p: s.tavola ? [.15, ((s.tavola === true ? .78 : s.tavola) + .035 - s.siedi) / m.scala + .58, .34] : [.13, .80, .27], gomito: [.9, -.5, -.35], dita: [-.45, s.tavola ? -.05 : -.3, 1], palmo: [0, -1, .1], forma: E.MANI.rilassata }, d = dentro > 0 && A.vivo ? dentro * (1 - s.w) : 0; r[l] = E.fondi(h, q[l], d); } if (m.scala < .8) for (const l of ['pS', 'pD']) r[l] = { ...r[l], p: [r[l].p[0], .32, r[l].p[2]] }; q = E.fondi(q, r, s.su); }
       m.posa(q); m.radice.position.set(s.x, s.y, s.z); m.radice.rotation.y = s.ry; const pr = A.visto; m.radice.visible = !pr || pr.some(([a, b]) => t >= a - 1e-6 && t < (b ?? 1e9)); for (const o of A.oggetti) o.g.radice.visible = t >= o.t0 && t < o.t1; return s;
     };
