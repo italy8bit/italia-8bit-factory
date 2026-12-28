@@ -1,0 +1,49 @@
+{
+ "schema": "duello",
+ "tinta": [
+  "rosso",
+  "azzurro"
+ ],
+ "cartellino": "ROME, 44 B.C.",
+ "titolo": [
+  "WHO PAYS",
+  "*THE BILL?*"
+ ],
+ "chi": [
+  "cesare",
+  "bruto"
+ ],
+ "faccia": [
+  "spaventata",
+  "furiosa"
+ ],
+ "gesto": [
+  "fermo",
+  [
+   "tieni",
+   {
+    "x": 0.36,
+    "y": 0.98,
+    "z": 0.36
+   }
+  ]
+ ],
+ "cose": [
+  {
+   "e": "conto",
+   "nome": "conto",
+   "mano": [
+    "b",
+    "D"
+   ],
+   "x": -0.02,
+   "y": 0.055,
+   "z": 0.03,
+   "o": {
+    "da": -5,
+    "dura": 1,
+    "lungo": 4.6
+   }
+  }
+ ]
+}

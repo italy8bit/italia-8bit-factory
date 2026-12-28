@@ -1,0 +1,37 @@
+{
+ "schema": "cosa",
+ "tinta": "verde",
+ "cartellino": "44 B.C.",
+ "titolo": [
+  "THE BILL",
+  "*OF ROME*"
+ ],
+ "chi": "bruto",
+ "faccia": "furiosa",
+ "gesto": [
+  "tieni",
+  {
+   "x": 0.4,
+   "y": 1.02,
+   "z": 0.5
+  }
+ ],
+ "cose": [
+  {
+   "e": "conto",
+   "nome": "conto",
+   "mano": [
+    "a",
+    "D"
+   ],
+   "x": -0.02,
+   "y": 0.055,
+   "z": 0.03,
+   "o": {
+    "da": -5,
+    "dura": 1,
+    "lungo": 4.6
+   }
+  }
+ ]
+}

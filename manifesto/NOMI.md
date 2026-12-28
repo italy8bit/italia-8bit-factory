@@ -11,6 +11,7 @@ Fatto da `python3 -m manifesto.nomi`: non si scrive a mano. Si usano tali e qual
 | `borgo` | centro, sinistra, destra, pozzo, pozzoD, arco, carretto, lontano | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, torce | folla |
 | `bottega` | cavalletto, modella, banco, finestra, centro, sinistra, destra, porta | giorno, candele | fuoco |
 | `campagna` | centro, sinistra, destra, murettoS, murettoD, ulivo, lontano | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, notte | uccellini |
+| `copertina` | centro, sinistra, destra, dietroS, dietroD | sinistra, destra, basso | aria |
 | `cucina` | tavoloS, tavoloD, fornello, fornelloVoltata, lavello, frigo, dietro, sinistra, destra, porta | giorno, sera, notte | cucina |
 | `foro` | centro, sinistra, destra, statua, braciere, rostro, lontano, passaggioS, passaggioD | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, notte | folla |
 | `mercato` | banco, cliente, clienteS, clienteD, banco2, banco3, centro, lontano | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo | mercato |

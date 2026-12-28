@@ -88,6 +88,18 @@ Serve lo studio (`bash manifesto/studio/installa.sh`, solo se si registra qualco
 **come**: scrivere emozioni e azioni ("small voice, caught, guilty"), non aggettivi vaghi ("good, natural"). Una o due parole sole escono male: in `"detto"` si scrive
 una frase più lunga e se ne tiene un pezzo. In `giudica` contano `chiaro` (si capisce?) e `stessa` (è la stessa persona?); fra due prove buone vince la più viva.
 
+## La copertina (thumbnail) [PROPOSTA]
+`python3 -m manifesto.copertina <nome>` legge `copertine/<nome>.json` e fa `png/copertine/<nome>.png` (1080x1920, circa 10 secondi). Un file sono sette righe:
+```json
+{"schema": "solo", "tinta": "rosso", "cartellino": "ROME, 44 B.C.", "titolo": ["WHO", "*PAID?*"], "chi": "cesare", "faccia": "colpevole", "gesto": "boh"}
+```
+- **Sempre uguali:** raggi di un solo colore, personaggio a colori pieni col bordo avorio, scritta gigante avorio e gialla con lo spessore, cartellino giallo, targhetta `@8BITITALY` con la bandierina.
+- **Cambiano:** `schema` (`solo` un viso, `duello` due visi e due colori, `cosa` chi tiene un oggetto), `tinta` (rosso, verde, azzurro), titolo, faccia, gesto. Nomi di attori, facce e gesti in `NOMI.md`.
+- **Titolo:** due righe, al massimo 4 parole, mai la risposta: una domanda o una promessa. La parola che conta in giallo (`*cosi'*`).
+- **Faccia:** una emozione sola e forte. La testa si mette da sola sotto la scritta; `"copre"` dice di quanti pixel la copre.
+- **Ritaglio:** le griglie di Instagram e TikTok mostrano solo il centro 3:4. Scritta, viso e cartellino ci stanno dentro da soli: non spostarli piu' in alto.
+- Una serie = una tinta fissa, cosi' nel profilo si riconosce.
+
 ## Prima di consegnare
 1. `python3 -m manifesto.verifica <film> --video`: nessun `BLOCCA`; ogni `GUARDA` va guardato davvero.
 2. Il foglio di contatto `clip/<film>_prova_contatto.png`: visi coperti, persone di spalle, scene troppo simili.
