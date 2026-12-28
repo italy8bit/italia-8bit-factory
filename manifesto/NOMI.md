@@ -43,7 +43,7 @@ Costumi per tutti: `toga` (Roma), `togaPorpora` (Roma), `cittadino` (Roma), `cen
 `neutra` `contenta` `ride` `complice` `scettica` `sorpresa` `scandalizzata` `arrabbiata` `furiosa` `triste` `colpevole` `spaventata` `stanca` `innamorata` `pensa` `fiera` `annoiata` `dorme`
 
 ## Gesti
-`fermo` `numero` `porge` `asciuga` `cammina` `saluta` `chevuoi` `indica` `boh` `bacio` `buono` `ok` `abbraccio` `fianchi` `conte` `applaude` `beve` `brinda` `serve` `stop` `dirige` `impasta` `gira` `suona` `balla` `siede` `guida` `rema` `telefono` `palleggia` `esulta` `ciao2` `ciao1` `confida` `nono` `gala` `conta` `orologio` `cielo` `esaspera` `mostra` `sussurra` `scandalo` `racconta` `chiama` `dietro` `sollievo` `corre` `bloccata` `mangia` `sbarre` `blocchi` `distesa` `crollata` `morde` `riposa`
+`fermo` `numero` `porge` `asciuga` `cammina` `saluta` `chevuoi` `indica` `boh` `bacio` `buono` `ok` `abbraccio` `fianchi` `conte` `applaude` `beve` `brinda` `serve` `stop` `dirige` `impasta` `gira` `suona` `balla` `siede` `guida` `rema` `telefono` `palleggia` `esulta` `ciao2` `ciao1` `confida` `nono` `gala` `conta` `orologio` `cielo` `esaspera` `tieni` `mostra` `sussurra` `scandalo` `racconta` `chiama` `dietro` `sollievo` `corre` `bloccata` `mangia` `sbarre` `blocchi` `distesa` `crollata` `morde` `riposa`
 
 ## Alex [PROPOSTA]
 Attore `alex`, regole in `ALEX.md`. Facce sue: `sicuro` `capisci` `ma che fai` `odio amo` `sorriso vero` `occhiolino` `risata` `arrabbiato` `imbronciato` `sorpreso` `spaventato` `preoccupato` `determinato` `tenero` `scettico`. Gesti suoi: `fermo` `fianco` `boss` `foulard` `indica` `tu` `saluta` `tada` `boh` `chevuoi` `brinda` `beve` `telefono` `conte` `giuro` `capisci` `cammina`. Capisce anche facce e gesti degli altri.
