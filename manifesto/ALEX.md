@@ -7,10 +7,14 @@ Stato: **PROVA, [PROPOSTA]**. Giulio, 28/12/2026: "Siamo già ad un buon livello
 Questo è un secondo Alex, che vive solo in Manifesto. Se un giorno deve sostituire l'altro, si cambia prima la Bibbia, e lo decide Giulio.
 
 ## La testa rifatta (28/12/2026, Andrei) [PROPOSTA]
-Andrei: occhi e sopracciglia troppo grandi, occhi piatti, bocca grande che "si muove a caso", denti da sistemare, muso sproporzionato. Riferimenti in `reference/alex_3d/`. Prima prova da approvare: `output/alex_3d/testa_prima_dopo.png`.
-- Muso piu' pieno e naso piu' basso: a tre quarti si vedono tutti e due gli occhi (rischio 3). Occhi e iride piu' piccoli, piu' bianco, iride a tre toni. Sopracciglia sottili. Denti: fila liscia e due canini.
-- La bocca che parla segue la voce con `labialeAlex` (media di cinque istanti, apertura ridotta): vale solo per Alex.
-- Da fare dopo l'ok: denti piu' visibili quando parla, sorriso di profilo, facce, poi corpo e zampe.
+Direzione di Andrei: "deve essere più carino", "più espressivo possibile e con delle fattezze carine", come un cartone animato ma nel nostro stile; niente video finché la testa non va, un passo alla volta. Riferimenti in `reference/alex_3d/`.
+Prima prova (`output/alex_3d/testa_prima_dopo.png`): **bocciata** (mascella grande, bocca che si apre strana, basette messe a caso, occhi rotondi e senza profondità, sguardo nel vuoto). Seconda prova, da approvare: `testa_2.png` e `facce_2.png`.
+- **Viso a cuore**: mascella stretta, muso pieno, naso più basso. A tre quarti si vedono tutti e due gli occhi (rischio 3).
+- **Guance (basette)**: due falde che nascono dalla pelle (`falda`), bianca davanti e blu dietro. Non sono più coni appoggiati.
+- **Bocca**: scende solo il labbro di sotto col mento (`pelle`); la curva del sorriso si decide guardandola di fronte (`labbro`). Denti lisci, due canini, bianchi veri.
+- **Occhi**: ovali, pupilla grande, iridi verso il naso (guardano un punto vicino), ombra sotto la palpebra, bordo di pelo in rilievo, palpebra ad arco.
+- **Voce**: `labialeAlex` fa la media di cinque istanti e apre meno. Vale solo per Alex.
+- Da fare dopo l'ok: bocca di chi urla o ha paura (denti ancora confusi), sorriso di profilo, facce nuove, poi zampe col pollice e corpo.
 
 ## Rischi e complicazioni
 | | Rischio | Quanto pesa | Cosa si è fatto | Com'è oggi |
