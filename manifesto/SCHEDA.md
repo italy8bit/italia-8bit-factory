@@ -178,7 +178,7 @@ I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia legg
 
 ## Fogli (`png/`)
 00 la carta d'identità, 06 oggetti, 07 strada e natura, 08 case e monumenti, 09 persone, 10 mani e gesti, 11 font, 12 luci,
-13 prova dei colori (prima e dopo), 14 il giorno, 15 le ombre sul viso, 16 luoghi, 17 costumi, 18 volti nuovi, 19-20 pelle a colori, 21 prova delle pelli, 22-23 Alex in 3D [PROPOSTA], `regia_*` le schede di regia. 01-05, i fogli del 25/12, sono in `prima_versione/png/`.
+13 prova dei colori (prima e dopo), 14 il giorno, 15 le ombre sul viso, 16 luoghi, 17 costumi, 18 volti nuovi, 19-20 pelle a colori, 21 prova delle pelli, 22-23 Alex in 3D [PROPOSTA], 24 la Gioconda dal quadro vero [PROPOSTA], `regia_*` le schede di regia. 01-05, i fogli del 25/12, sono in `prima_versione/png/`.
 
 ## File e comandi
 - `js/disegno.js` disegna; `js/palco.js` scena, camera, curve di movimento; `js/elementi/` la libreria; `scene/` le scene;

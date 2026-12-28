@@ -1,5 +1,5 @@
-"""I fogli di Manifesto. Uso: python3 -m manifesto.fogli [identita|oggetti|strada|case|persone|gesti|font|luci|colori|giorno|pelle|pelle_colorata|luoghi|costumi|volti|alex|alex_facce]  (senza nome: tutti)
-Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori, 14 il giorno, 15 le ombre sulla pelle, 16 i luoghi pronti, 17 i costumi, 18 le facce nuove, 19 e 20 la pelle a colori, 22 e 23 Alex in 3D (01-05 sono in prima_versione/png/).
+"""I fogli di Manifesto. Uso: python3 -m manifesto.fogli [identita|oggetti|strada|case|persone|gesti|font|luci|colori|giorno|pelle|pelle_colorata|luoghi|costumi|volti|alex|alex_facce|gioconda]  (senza nome: tutti)
+Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori, 14 il giorno, 15 le ombre sulla pelle, 16 i luoghi pronti, 17 i costumi, 18 le facce nuove, 19 e 20 la pelle a colori, 22 e 23 Alex in 3D, 24 la Gioconda dal quadro vero (01-05 sono in prima_versione/png/).
 I movimenti di camera stanno nelle schede di regia (schede.py) e nel filmato "In piazza"."""
 from __future__ import annotations
 import json, os, re, sys
@@ -331,6 +331,32 @@ def alex():
     salva(I[:y + 330], f"{OUT}/22_alex.png", 2)
 
 
+def gioconda():
+    """[PROPOSTA] La Gioconda rifatta dal quadro vero (foglio 24): accanto alla foto, coi suoi colori e coi nostri, le facce, e le inquadrature del film con lei al posto di quella di prima. Il film non cambia."""
+    import copy
+    from . import film
+    from .guarda import scena_di
+    f0 = film.carica("mona_lisa"); f1 = copy.deepcopy(f0)
+    for s in f1["scene"]:
+        for c in s.get("opz", {}).get("chi", {}).values():
+            if c.get("attore") == "gioconda": c["attore"] = "monnalisa"
+    def dal(f, t): s = scena_di(f, t); return dict(file=f["scene_js"], nome=s["nome"], tempi=[s.get("t0", 0) + t - s["da"]], opz=film.opzioni(f, s))
+    q = lambda w, h, **o: dict(file="gioconda", nome="quadro", w=w, h=h, tempi=[.3], opz=o); W = 488; H = round(W * 1939 / 1488)
+    FA = [("IL SUO SORRISO", dict(faccia="gioconda", sguardo=[.5, .05])), ("COMPLICE", dict(faccia="complice")), ("SCETTICA", dict(faccia="scettica")), ("SCANDALIZZATA", dict(faccia="scandalizzata")), ("ANNOIATA", dict(faccia="annoiata")), ("PARLA", dict(faccia="contenta", bocca=[.75, .2]))]
+    PR = [("ADESSO", f0, 1.5), ("NUOVA", f1, 1.5), ("ADESSO", f0, 17.5), ("NUOVA", f1, 17.5)]; SC = [("PRESENTA VINCENZO", 10.2), ("NEL BAULE", 52.6), ("IN TRIBUNALE", 73.5), ("OGGI, DIETRO IL VETRO", 83.5)]
+    J = [q(W, H, altezza=1.0, cornice=False), q(W, H, altezza=1.0, cornice=False, tinte="manifesto")] + [q(240, 240, y=1.612, altezza=.50, cornice=False, **({"sguardo": [0, 0]} | o)) for _n, o in FA] + [dal(f, t) for _n, f, t in PR] + [dal(f1, t) for _n, t in SC]
+    R = iter([F[0][..., :3] for F, _x in disegna(J, processi=PROC)]); I = foglio("LA GIOCONDA, DAL QUADRO VERO", "*PROPOSTA*. NEL FILM C'E' ANCORA QUELLA DI PRIMA", 1520, 2700); y = 46
+    foto = np.asarray(Image.open(os.path.join(QUI, "..", "reference", "gioconda", "leonardo_gioconda.jpg")).convert("RGB").resize((W, H), Image.LANCZOS))
+    for i, (n, im) in enumerate((("IL QUADRO DI LEONARDO", foto), ("*A* I COLORI DELLA FOTO", next(R)), ("*B* I COLORI DI MANIFESTO", next(R)))): posa(I, im, 16 + i * (W + 12), y); nota(I, n, 16 + i * (W + 12) + W // 2, y + H + 6, a="c", h=14)
+    y += H + 34; nota(I, "LE FACCE: RECITA COME PRIMA", 16, y, 3, h=14); y += 24
+    for i, (n, _o) in enumerate(FA): posa(I, next(R), 16 + round(i * 249.6), y); nota(I, n, 16 + round(i * 249.6) + 120, y + 245, a="c")
+    y += 272; nota(I, "STESSE INQUADRATURE DEL FILM, PRIMA E DOPO", 16, y, 3, h=14); y += 24
+    for i, (n, _f, _t) in enumerate(PR): posa(I, next(R), 16 + i * 376, y); nota(I, n, 16 + i * 376 + 180, y + 646, 3 if n == "NUOVA" else 2, a="c", h=14)
+    y += 676; nota(I, "NEGLI ALTRI LUOGHI", 16, y, 3, h=14); y += 24
+    for i, (n, _t) in enumerate(SC): posa(I, next(R), 16 + i * 376, y); nota(I, n, 16 + i * 376 + 180, y + 646, a="c", h=14)
+    salva(I[:y + 672], f"{OUT}/24_gioconda.png", 2)
+
+
 def alex_facce():
     """Tutte le facce di Alex, di fronte e di tre quarti, e la bocca che parla."""
     vis = lambda w, h, **o: dict(file="alex", nome="viso", w=w, h=h, tempi=[.35], opz=dict(dritto=1) | o)
@@ -344,5 +370,5 @@ def alex_facce():
 
 
 if __name__ == "__main__":
-    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno, pelle=pelle, pelle_colorata=pelle_colorata, pelli_prova=pelli_prova, luoghi=luoghi, costumi=costumi, volti=volti, alex=alex, alex_facce=alex_facce)
+    F = dict(identita=identita, colori=tavolozza, luci=luci, oggetti=oggetti, strada=strada, case=case, persone=persone, gesti=gesti, font=font, giorno=giorno, pelle=pelle, pelle_colorata=pelle_colorata, pelli_prova=pelli_prova, luoghi=luoghi, costumi=costumi, volti=volti, alex=alex, alex_facce=alex_facce, gioconda=gioconda)
     for n in sys.argv[1:] or F: F[n](); print(n)

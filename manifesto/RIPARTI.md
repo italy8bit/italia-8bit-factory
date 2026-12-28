@@ -31,10 +31,11 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 > "Procediamo con la numero 1. Parti pure. Stiamo sui 90 secondi poi vediamo se sistemarlo. Le voci le genero dalla sessione con il tts installato, qui facciamo tutto il resto" (Giulio, 28/12/2026)
 
 - Ramo `claude/lucid-bell-u6gsjo`. Copione `regie/mona_lisa_copione.json`, regia `regie/mona_lisa_regia.py` (si rilancia quando cambiano le voci), fonti `docs/fonti/gioconda_furto.md`.
-- **Dialogo [PROPOSTA]**, aspetta Giulio. Voci: adesso ci sono i bip; quelle vere si registrano altrove con `voci/mona_lisa/REGISTRA.md`.
+- **Dialogo e prova animata APPROVATI** (Giulio, 28/12: "Per il resto ok, poi vado a registrare le voci"). Voci: adesso ci sono i bip; quelle vere si registrano altrove con `voci/mona_lisa/REGISTRA.md`.
 - **Prova animata coi bip:** `python3 -m manifesto.film mona_lisa --prova`.
 - **Pezzi nuovi [PROPOSTA]:** attori `gioconda` (il quadro che parla) e `vincenzo`; vestiti `camice`, `operaio`, `parigino`, `custode`, `gendarme`, `giudice`; luoghi `louvre`, `scala`, `mansarda` (anche Firenze), `tribunale`; faccia `gioconda`; oggetti in `js/elementi/rapimento.js`.
-- **Mancano:** ok al dialogo, voci vere, render finale (solo se lo chiede Giulio), copertina di un colore diverso dall'ultima, testi per pubblicare.
+- **Gioconda nuova [PROPOSTA]:** attore `monnalisa` (`js/elementi/gioconda.js`), rifatta dal quadro vero coi colori della foto (`colori.DIPINTO`, valgono solo per lei). Si guarda in `png/24_gioconda.png` (`python3 -m manifesto.fogli gioconda`). **Nel film c'e' ancora `gioconda`:** si cambia solo dopo l'ok di Giulio; poi vanno ricontrollate le inquadrature strette, perche' il viso e' piu' piccolo.
+- **Mancano:** ok alla Gioconda nuova, voci vere, render finale (solo se lo chiede Giulio), copertina di un colore diverso dall'ultima, testi per pubblicare.
 
 ## 2. Alex in 3D (Andrei)
 > "Andrei lavorerà nei prossimi giorni Alex [...] Siamo già ad un buon livello, ma c'è da sistemare qualcosa." (Giulio, 28/12/2026)

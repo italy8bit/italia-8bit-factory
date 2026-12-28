@@ -38,7 +38,7 @@ Fatto da `python3 -m manifesto.nomi`: non si scrive a mano. Si usano tali e qual
 | `vicolo` | centro, sinistra, destra, fondo, vicino, muroA, muroB, porta | notte, mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo | uccellini |
 
 ## Attori
-`fiamma` `nonna` `zio` `bimbo` `narratore` `uomo` `romano` `donna` `vecchio` `cesare` `bruto` `dante` `leonardo` `colombo` `galileo` `garibaldi` `gioconda` `vincenzo` `verdi`
+`fiamma` `nonna` `zio` `bimbo` `narratore` `uomo` `romano` `donna` `vecchio` `cesare` `bruto` `dante` `leonardo` `colombo` `galileo` `garibaldi` `monnalisa` `gioconda` `vincenzo` `verdi`
 
 ## Vestiti
 Dei personaggi fissi: `verde` (fiamma), `cappotto` (fiamma), `mare` (fiamma), `righe` (fiamma), `lavoro` (fiamma), `festa` (fiamma), `casa` (nonna), `domenica` (nonna), `notte` (nonna), `camicia` (zio), `cantastorie` (narratore), `gioco` (bimbo), `verdeC` (donna).
@@ -107,6 +107,7 @@ Da vedere con `python3 -m manifesto.catalogo <file>`.
 - **case**: casa, burano, palazzo, casale, trullo, chiesa, campanile, bar, torre, rifugio, ponte, tempio, acquedotto, panni
 - **citta**: lampione, panchina, tavolino, sedia, ombrellone, semaforo, fontana, colonna, bancarella, edicola, scooter, auto, motocarro, barca, gondola, treno, binari, bici, jet
 - **conto**: conto
+- **gioconda**: monnalisa
 - **interni**: macchina, interno, gatto, filo2
 - **milano**: guglie, pioggia, piccione, carla
 - **monumenti**: colosseo, pisa, duomo, faro

@@ -20,6 +20,18 @@ const TINTE_MURO = hx('0A2740 0C4048 0F6A58 1C9A74 2A1040 541640 8C1C42 C4304E 0
 const PELLI = [hx('30203F 5E3D55 97646F CA8E83 E9B79F F4D0BB FBE5D7'), hx('31213E 5F3E54 98656E CB8F82 EAB89E F5D1BA FCE6D6'), hx('32223D 603F53 99666D CC9081 EBB99D F6D2B9 FDE7D5')];
 // [PROPOSTA] il manto di Alex (carnagione 4): pelo blu e crema, il nero di naso, pupille e sopracciglia e il dentro della bocca, sette toni l'uno, poi il bordo del pelo e quello della crema. Vale solo per i pezzi segnati "pelle" di chi ha quella carnagione
 const MANTO = [hx('0F132B 192142 25305E 34437B 485A97 6B7EBD A8B7E5'), hx('3B3241 6B5B63 998985 C3B1A3 DFCFBD EFE5D5 FBF3E5'), hx('070B17 0A0F1F 0E1429 141B35 1E2746 333F6A 8D9AC3'), hx('13070D 290B13 43111B 5D1925 73212D 8D2D37 AF4B4F'), hx('111839 594B55')];
+// [PROPOSTA] i colori del quadro (carnagione 5): dieci scale di sette toni prese dalla foto della Gioconda, poi i dieci contorni. Valgono solo per i pezzi segnati "pelle" del modello con quella carnagione (gioconda.js):
+// la famiglia del pezzo (1-5) e "scuro" scelgono la scala: colli, veste | pelle, capelli | seta, terra | cielo, monti | labbra, oro. La luce si calcola come sul bianco, "luce" dice quanto e' chiaro il pezzo (.5 = normale)
+const DIPINTO = [hx('1D1418 33251F 50402A 6B5B34 867443 A49258 C4B479'),
+  hx('0B0718 161022 231B28 353029 4C4732 6D663C 978E54'),
+  hx('3A2019 6A4526 966C38 BC9450 D8B768 EACD82 F7E6A6'),
+  hx('0E0710 1C0F16 301A1C 4A281F 6B3C24 8E5B32 B98D52'),
+  hx('1A0D1A 351B1E 56301F 7C4A24 A56C2E CB9745 E8C873'),
+  hx('2D1A22 4C2A28 6E3C2E 8C5434 A8703F C49158 DDB882'),
+  hx('4F5B41 68744F 7F8A5E 96A06C ACB47D C1C593 D8D6AE'),
+  hx('1E2A2A 2E3F3B 41554D 566D60 6F8674 8DA08A AEBB9F'),
+  hx('3A1818 5A2820 7C3C28 9C5636 B87348 D09463 E4B888'),
+  hx('24130F 47270F 754713 A87321 D3A03C EFC96A FBEBB0')], DIPINTO_B = hx('33251F 0B0718 6A4526 0E0710 351B1E 4C2A28 68744F 2E3F3B 5A2820 47270F');
 const vec = a => `vec3(${a.map(v => v.toFixed(1)).join(',')})`, arr = (n, l) => `const vec3 ${n}[${l.length}]=vec3[${l.length}](${l.map(vec).join(',')});`;
 
 const COMUNE = `#version 300 es
@@ -40,6 +52,8 @@ void main(){vec4 a=texelFetch(uT,ivec2(0,uI),0),b=texelFetch(uT,ivec2(1,uI),0),c
   vN=(aN.x*cross(y,z)+aN.y*cross(z,x)+aN.z*cross(x,y))*sign(dot(x,cross(y,z)));vL=aP;vW=w;vI=uI;w.y*=uSp;gl_Position=uVP*vec4(w,1.);}`;
 
 const FRAG_G = COMUNE + `
+float caso2(ivec2 p){uint h=uint(p.x*374761393+p.y*668265263);h=(h^(h>>13))*1274126177u;return float((h^(h>>16))&65535u)/65535.;}
+float rumore(vec2 p){ivec2 i=ivec2(floor(p));vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(caso2(i),caso2(i+ivec2(1,0)),f.x),mix(caso2(i+ivec2(0,1)),caso2(i+ivec2(1,1)),f.x),f.y);}
 in vec3 vN; in vec3 vL; in vec3 vW; flat in int vI;
 layout(location=0) out vec4 oN; layout(location=1) out uvec4 oI;
 uniform sampler2D uT,uP0; uniform usampler2D uP1,uP2; uniform int uStrato; uniform vec3 uRo; uniform float uSp,uTerra;
@@ -60,8 +74,9 @@ void main(){
   else if(mo==9)alt=fract(atan(vL.z,vL.x)/6.28318*pa)<.5;
   else if(mo==10)alt=smoothstep(-.05,.95,dot(vL,vec3(-.72,-.22,.66))/pa)>bay8(px);      // guancia: un lato sfuma a puntini nell'altro colore
   else if(mo==11||mo==12){vec2 g=mo==11?vL.xz/pa:vec2(vL.z/pa*.16,vL.x/pa),f=fwidth(g),c=g;float r=floor(c.y);c.x+=mo==11?.5*mod(r,2.):fract(r*.618);vec2 b=fract(c);alt=max(f.x,f.y)<.34&&(b.x<max(mo==11?.028:.008,f.x)||b.y<max(mo==11?.028:.05,f.y));}      // 11 lastre di pietra, 12 assi di legno lungo z: righe sempre di un pixel, spariscono da lontano
+  float pen=1.;if(mo==13||mo==14){vec2 g=vL.xy/pa,f=fwidth(g);float a=0.,k=.5,o=max(f.x,f.y);for(int i=0;i<4;i++){a+=(rumore(g)-.5)*k*clamp(1.4-o*1.6,0.,1.);g=g*2.03+7.1;k*=.6;o*=2.03;}pen=1.+a*(mo==13?1.4:.45);}
   uint f2=uint(q.w+.5);vec4 u=texelFetch(uT,ivec2(7,vI),0);bool scuro=u.y>.5;if(alt){if(f2>0u)fam=int(f2);else scuro=true;}
-  float lu=m.z;if(k.y>0.&&vW.y>k.x-k.y)lu=1.;                           // riga accesa dove l'oggetto si sta "stampando"
+  float lu=m.z*pen;if(k.y>0.&&vW.y>k.x-k.y)lu=1.;                           // riga accesa dove l'oggetto si sta "stampando"
   oN=vec4(n,d);
   oI=uvec4(parte,uint(q.x+.5),uint(fam)|(s.y>.5?8u:0u)|(scuro?16u:0u)|(uint(s.z+.5)<<5)|(uint(clamp(s.w,0.,1.)*15.+.5)<<8)|(uint(clamp(s.x,0.,1.)*7.+.5)<<12)|(u.z>.5?32768u:0u)|(u.w>.5?128u:0u),uint(clamp(m.y,0.,1.)*255.+.5)|(uint(clamp(lu,0.,1.)*255.+.5)<<8));
 }`;
@@ -99,8 +114,10 @@ vec3 luce(vec3 p,vec3 n,vec3 rd,int fam,float parte,bool scuro,float lu,float lu
     else if(!pav){vec3 q=uLC[i].rgb*at;q*=min(1.,1.35/max(max(q.r,q.g),max(q.b,1e-4)));c+=a*q*(-nl)*ombra(i,p,-n,parte,false,true,viso)*.45;}}   // luce che attraversa: mai cosi' forte da cancellare il lato in ombra
   if(!pav)c+=a*pow(1.-max(dot(n,-rd),0.),3.)*.16;
   return mix(c,acceso,lu);}
+bool dip(uvec4 q){return (q.z&128u)>0u&&(q.y>>13)==5u;}
 vec4 strato(sampler2D N,usampler2D I,ivec2 px,vec3 rd,bool sp){vec4 g=texelFetch(N,px,0);uvec4 q=texelFetch(I,px,0);if(q.x==0u)return vec4(0,0,0,0);
   vec3 p=uRo+rd*g.w,n=g.xyz,v=rd;if(sp){p.y=-p.y;v.y=-v.y;}int f=int(q.z&7u);bool pav=f==0;
+  if(dip(q)){float lu=float(q.w>>8)/255.;vec3 c=luce(p,n,v,2,float(q.x),false,0.,float((q.z>>12)&7u)/7.,false,(q.z&32768u)>0u);return vec4(1.45*c/(1.+.4*max(c.r,max(c.g,c.b)))*(lu>0.?lu*2.:1.),1.);}
   vec3 c=luce(p,n,v,f,float(q.x),(q.z&16u)>0u,float(q.w>>8)/255.,float((q.z>>12)&7u)/7.,pav,(q.z&32768u)>0u);return vec4(c,1.);}
 void main(){ivec2 px=ivec2(gl_FragCoord.xy);vec2 q=(gl_FragCoord.xy-.5*uRes)/uRes.y*2.;vec3 rd=normalize(uF+(q.x*uR+q.y*uU)*uTan);
   o0=strato(uN0,uI0,px,rd,false);o1=strato(uN1,uI1,px,rd,false);o2=strato(uN2,uI2,px,rd,false);o4=strato(uNR,uIR,px,rd,true);
@@ -110,7 +127,7 @@ const RG = 16, RE = 30;   // raggio massimo del glow normale e di quello delle l
 const FRAG_D = COMUNE + `
 layout(location=0) out vec4 oa; layout(location=1) out vec4 ob; uniform usampler2D uI0; uniform sampler2D uA,uB; uniform int uV;
 void main(){ivec2 p=ivec2(gl_FragCoord.xy),z=textureSize(uI0,0);vec4 a=vec4(1),b=vec4(1);
-  if(uV==0){for(int i=-${RE};i<=${RE};i++){int x=p.x+i;if(x<0||x>=z.x)continue;uvec4 q=texelFetch(uI0,ivec2(x,p.y),0);int f=int(q.z&7u);if(q.x==0u||f<1||f>4)continue;float g=float((q.z>>8)&15u)/15.;if(g<=0.)continue;
+  if(uV==0){for(int i=-${RE};i<=${RE};i++){int x=p.x+i;if(x<0||x>=z.x)continue;uvec4 q=texelFetch(uI0,ivec2(x,p.y),0);int f=int(q.z&7u);if(q.x==0u||f<1||f>4||((q.z&128u)>0u&&(q.y>>13)==5u))continue;float g=float((q.z>>8)&15u)/15.;if(g<=0.)continue;
       float d=abs(float(i))/64.;if(abs(i)<=${RG})a[f-1]=min(a[f-1],d+(1.-g)*.12);if((q.w>>8)>120u)b[f-1]=min(b[f-1],d);}}
   else{for(int i=-${RE};i<=${RE};i++){int y=p.y+i;if(y<0||y>=z.y)continue;float d=float(i)/64.;vec4 e=texelFetch(uB,ivec2(p.x,y),0);b=min(b,mix(sqrt(e*e+d*d),vec4(1),step(.99,e)));if(abs(i)<=${RG}){vec4 c=texelFetch(uA,ivec2(p.x,y),0);a=min(a,mix(sqrt(c*c+d*d),vec4(1),step(.99,c)));}}}
   oa=a;ob=b;}`;
@@ -118,7 +135,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),z=textureSize(uI0,0);vec4 a=vec4(1),b
 const FRAG_C = COMUNE + `
 out vec4 o; uniform sampler2D uL0,uL1,uL2,uLS,uLR,uN0,uN1,uN2,uNR,uA,uB,uFa; uniform usampler2D uI0,uI1,uI2,uIR;
 uniform float uGlow,uGlowR,uRifl,uAcqua,uTempo,uNebDa,uNebA,uPasso,uPelle; uniform vec2 uRes; uniform vec3 uRo,uF,uR,uU,uOriz; uniform float uTan; uniform int uGiorno; uniform vec2 uCS[9];   // uGiorno = quante fasce ha il cielo di giorno (0 = notte); uCS = altezza, tono
-${arr('PAL', RAMPE.flat())} ${arr('PEL', PELLI.flat())} ${arr('MAN', MANTO.flat())} ${arr('BOR', BORDO)} ${arr('GL', GLOW)} ${arr('GF', GLOW2)} ${arr('TIN', TINTE)} ${arr('TMU', TINTE_MURO)}
+${arr('PAL', RAMPE.flat())} ${arr('PEL', PELLI.flat())} ${arr('MAN', MANTO.flat())} ${arr('DIP', DIPINTO.flat())} ${arr('DIB', DIPINTO_B)} ${arr('BOR', BORDO)} ${arr('GL', GLOW)} ${arr('GF', GLOW2)} ${arr('TIN', TINTE)} ${arr('TMU', TINTE_MURO)}
 const vec3 TINTA[6]=vec3[6](vec3(1),vec3(.16,.95,.52),vec3(.80,.87,1.),vec3(1.,.20,.27),vec3(.20,.72,1.),vec3(.25,.35,.9));
 const vec3 W=vec3(.35,.5,.3);
 vec3 tono(vec3 c){return 255.*pow(1.-exp(-max(c,0.)*1.5),vec3(.8));}
@@ -134,14 +151,17 @@ vec3 pelle(vec3 c,ivec2 p,uint chi){if(uPelle>.99){int k=int(chi>>13);k=k==0?int
 // f = famiglia del pezzo, fam = famiglia dopo le luci colorate: se una luce forte ha gia' cambiato colore al pezzo resta quel colore
 bool alex(uvec4 q){return (q.z&128u)>0u&&(q.y>>13)==4u;}
 vec3 manto(vec3 c,int f,int fam){if(f!=fam)return c;for(int i=0;i<7;i++)if(all(lessThan(abs(c-PAL[f*7+i]),vec3(.5))))return MAN[(f==4?0:f==2?7:f==5?14:21)+i];return c;}
+bool dip(uvec4 q){return (q.z&128u)>0u&&(q.y>>13)==5u;}
+int scala(uvec4 q){return (int(q.z&7u)-1)*2+((q.z&16u)>0u?1:0);}
+vec3 dipinto(vec3 c,int k){for(int i=0;i<7;i++)if(all(lessThan(abs(c-PAL[14+i]),vec3(.5))))return DIP[k*7+i];return c;}
 float neb(float d){return uNebA>uNebDa?smoothstep(uNebDa,uNebA,d):0.;}
 // uno strato sopra cio' che sta dietro; fam torna la famiglia di colore del risultato
-vec3 sopra(vec3 dietro,inout int fam,vec4 lit,uvec4 q){int f=int(q.z&7u);float lu=float(q.w>>8)/255.;float a=uPasso<1.5?1.:mix(float(q.w&255u)/255.,.97,smoothstep(.5,1.,lu));   // fino a meta' luce resta trasparente (vetro luminoso)
+vec3 sopra(vec3 dietro,inout int fam,vec4 lit,uvec4 q){bool dp=dip(q);int f=dp?2:int(q.z&7u);float lu=dp?0.:float(q.w>>8)/255.;float a=uPasso<1.5?1.:mix(float(q.w&255u)/255.,.97,smoothstep(.5,1.,lu));   // fino a meta' luce resta trasparente (vetro luminoso)
   vec3 c=uPasso<3.5?PAL[f*7+(f==2?5:3)]:tono(lit.rgb);
   if((q.z&8u)>0u&&uPasso>1.5){bool pieno=fam>0;vec3 r=dietro*(pieno?.80:.9)+max(c-30.,0.)*(pieno?.24:.34);if(!pieno)fam=8+f;return r;}
   float l=dot(dietro,vec3(.3,.5,.2));vec3 t=f==2?vec3(l)*TINTA[2]*1.2:(l*.55+dietro*.45)*TINTA[f]*1.1;c=c*a+t*(1.-a)*1.15;
   // il bianco prende il colore della luce: il passaggio e' a puntini, cosi' sembra luce e non una macchia
-  fam=f;if(f==2&&uPasso>3.5){vec3 r=lit.rgb+1e-6;float b=bay8(ivec2(gl_FragCoord.xy))+(alex(q)?.75:0.),kv=r.g/(2.4*max(r.r,r.b)),kr=r.r/(2.4*max(r.g,r.b)),ka=min(r.b/(2.2*r.r),r.g/(1.5*r.r));if(smoothstep(.70,1.35,kv)>b)fam=1;else if(smoothstep(.70,1.35,kr)>b)fam=3;else if(smoothstep(.70,1.35,ka)>b)fam=4;}
+  fam=f;if(f==2&&uPasso>3.5&&!dp){vec3 r=lit.rgb+1e-6;float b=bay8(ivec2(gl_FragCoord.xy))+(alex(q)?.75:0.),kv=r.g/(2.4*max(r.r,r.b)),kr=r.r/(2.4*max(r.g,r.b)),ka=min(r.b/(2.2*r.r),r.g/(1.5*r.r));if(smoothstep(.70,1.35,kv)>b)fam=1;else if(smoothstep(.70,1.35,kr)>b)fam=3;else if(smoothstep(.70,1.35,ka)>b)fam=4;}
   else if(f==5&&uPasso>3.5&&(q.z&32784u)==0u){vec3 r=lit.rgb/vec3(.075,.115,.40)+1e-6;float b=bay8(ivec2(gl_FragCoord.xy)),kv=r.g/(1.9*max(r.r,r.b)),kr=r.r/(1.9*max(r.g,r.b)),ka=min(r.b/(1.9*r.r),r.g/(1.4*r.r));if(smoothstep(.70,1.35,kv)>b)fam=16;else if(smoothstep(.85,1.40,kr)>b)fam=17;else if(smoothstep(.70,1.35,ka)>b)fam=18;}   // e i muri blu si tingono
   if(f==0)fam=0;return c;}
 vec3 linea(vec3 c,usampler2D I,sampler2D N,ivec2 p,uint id0,bool primo){uvec4 q=texelFetch(I,p,0);float z=texelFetch(N,p,0).w;ivec2 D[4]=ivec2[4](ivec2(1,0),ivec2(-1,0),ivec2(0,1),ivec2(0,-1));
@@ -160,16 +180,16 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),R=ivec2(uRes);vec2 qv=(gl_FragCoord.x
   int fam=0;vec3 c=fondo;
   if(i2.x>0u&&uPasso>1.5){float d=texelFetch(uN2,p,0).w;c=mix(sopra(c,fam,texelFetch(uL2,p,0),i2),base,neb(d));if(uPasso>2.5)c=linea(c,uI2,uN2,p,i0.x,false);}
   if(i1.x>0u&&uPasso>1.5){float d=texelFetch(uN1,p,0).w;c=mix(sopra(c,fam,texelFetch(uL1,p,0),i1),base,neb(d));if(uPasso>2.5)c=linea(c,uI1,uN1,p,i0.x,false);}
-  if(i0.x>0u){float n=neb(z0);c=mix(sopra(c,fam,texelFetch(uL0,p,0),i0),base,n);c+=em*.8*(1.-float(i0.w>>8)/255.)+fa.rgb*90.;inizio();if(fam>=16){rampa(c,5,0,1);for(int i=0;i<4;i++)prova(c,TMU[(fam-16)*4+i]);}else if(fam>=8){rampa(c,0,0,6);rampa(c,fam-8,0,6);if(uGiorno>0)rampa(c,4,2,6);}else if(fam==0){rampa(c,0,0,6);if(tinto||fa.w>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);}else{rampa(c,fam,0,6);if(n>.04){if(uGiorno>0){rampa(c,4,3,6);rampa(c,2,4,6);}else rampa(c,0,1,3);}}c=scegli(c,p);if(alex(i0))c=manto(c,int(i0.z&7u),fam);else if(uPelle>0.&&fam==2&&(i0.z&128u)>0u)c=pelle(c,p,i0.y);}
+  if(i0.x>0u){float n=neb(z0);c=mix(sopra(c,fam,texelFetch(uL0,p,0),i0),base,n);c+=em*.8*(1.-float(i0.w>>8)/255.)+fa.rgb*90.;inizio();if(fam>=16){rampa(c,5,0,1);for(int i=0;i<4;i++)prova(c,TMU[(fam-16)*4+i]);}else if(fam>=8){rampa(c,0,0,6);rampa(c,fam-8,0,6);if(uGiorno>0)rampa(c,4,2,6);}else if(fam==0){rampa(c,0,0,6);if(tinto||fa.w>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);}else{rampa(c,fam,0,6);if(n>.04){if(uGiorno>0){rampa(c,4,3,6);rampa(c,2,4,6);}else rampa(c,0,1,3);}}c=scegli(c,p);if(dip(i0))c=dipinto(c,scala(i0));else if(alex(i0))c=manto(c,int(i0.z&7u),fam);else if(uPelle>0.&&fam==2&&(i0.z&128u)>0u)c=pelle(c,p,i0.y);}
   else if(uGiorno>0&&S.w<=0.)c=cieloG(rd.y,bay8(p));
   else{c=fondo+fa.rgb*110.;inizio();rampa(c,0,0,6);if(fr>0){rampa(c,fr,0,4);}if(tinto||fa.w>.5||dot(uOriz,uOriz)>0.)for(int i=0;i<7;i++)prova(c,TIN[i]);c=scegli(c,p);}
   // contorni: 1 px tra le parti, 2 px attorno a ogni elemento (1 px se l'elemento e' lontano)
-  int bo=-1;bool bm=false;float zb=z0;
+  int bo=-1,bd=-1;bool bm=false;float zb=z0;
   if(uPasso>2.5){ivec2 D[4]=ivec2[4](ivec2(1,0),ivec2(-1,0),ivec2(0,1),ivec2(0,-1));
-    for(int i=0;i<4;i++){ivec2 k=p+D[i];if(k.x<0||k.y<0||k.x>=R.x||k.y>=R.y)continue;uvec4 n=texelFetch(uI0,k,0);if(n.x==0u||i0.x==0u||n.y!=i0.y||n.x==i0.x||(n.z&7u)==0u)continue;if(texelFetch(uN0,k,0).w<z0){bo=int(n.z&7u);bm=alex(n);}}
+    for(int i=0;i<4;i++){ivec2 k=p+D[i];if(k.x<0||k.y<0||k.x>=R.x||k.y>=R.y)continue;uvec4 n=texelFetch(uI0,k,0);if(n.x==0u||i0.x==0u||n.y!=i0.y||n.x==i0.x||(n.z&7u)==0u)continue;if(texelFetch(uN0,k,0).w<z0){bo=int(n.z&7u);bm=alex(n);bd=dip(n)?scala(n):-1;}}
     for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){int r=x*x+y*y;if(r==0||r>5)continue;ivec2 k=p+ivec2(x,y);if(k.x<0||k.y<0||k.x>=R.x||k.y>=R.y)continue;uvec4 n=texelFetch(uI0,k,0);if(n.x==0u||(n.z&7u)==0u||n.y==0u||(i0.x>0u&&n.y==i0.y))continue;
-      int bp=int((n.z>>5)&3u);if(bp==0||(bp==1&&r>1))continue;float z=texelFetch(uN0,k,0).w;if(z<zb-.02){zb=z;bo=int(n.z&7u);bm=alex(n);}}}
-  if(bo>=0){vec3 b=bm&&(bo==4||bo==2)?MAN[bo==4?28:29]:BOR[bo];float n=neb(zb);if(n>.04){b=mix(b,base,n);inizio();if(uGiorno>0)rampa(b,4,1,6);else rampa(b,0,1,4);rampa(b,bo,0,1);b=scegli(b,p);}c=b;}
+      int bp=int((n.z>>5)&3u);if(bp==0||(bp==1&&r>1))continue;float z=texelFetch(uN0,k,0).w;if(z<zb-.02){zb=z;bo=int(n.z&7u);bm=alex(n);bd=dip(n)?scala(n):-1;}}}
+  if(bo>=0){vec3 b=bd>=0?DIB[bd]:bm&&(bo==4||bo==2)?MAN[bo==4?28:29]:BOR[bo];float n=neb(zb);if(n>.04){b=mix(b,base,n);inizio();if(uGiorno>0)rampa(b,4,1,6);else rampa(b,0,1,4);rampa(b,bo,0,1);b=scegli(b,p);}c=b;}
   else if(uPasso>4.5&&(i0.x==0u||(i0.z&7u)==0u)){vec4 da=texelFetch(uA,p,0)*64.;int O[4]=int[4](2,1,4,3);float b=bay8(p);
     for(int j=0;j<4;j++){int f=O[j];float d=da[f-1]-1.5;if(d<uGlowR){float i=uGlow*pow(clamp(1.-d/(uGlowR+1.),0.,1.),1.35);if(i>b)c=uGiorno>0?PAL[f*7+5]:GF[f];if(i-.38>b*.75)c=uGiorno>0?PAL[f*7+6]:GL[f];}}
     for(int j=0;j<4;j++){int f=O[j];float d=db[f-1]-1.5;float RR=uGlowR*2.;if(d<RR){float i=1.05*min(uGlow/.62,1.)*pow(clamp(1.-d/(RR+1.),0.,1.),1.35);if(i>b)c=uGiorno>0?PAL[f*7+5]:GF[f];if(i-.38>b*.75)c=uGiorno>0?PAL[f*7+6]:GL[f];}}}

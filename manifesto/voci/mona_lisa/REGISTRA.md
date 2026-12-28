@@ -1,6 +1,6 @@
 # Voci da registrare per "The Man Who Stole the Mona Lisa" (sessione con lo studio delle voci)
 
-> **Prima serve l'ok di Giulio sulle battute** (dialogo [PROPOSTA] del 28/12/2026). Adesso nei WAV di questa cartella ci sono i bip provvisori: si riscrivono da soli al passo 5.
+> **Battute APPROVATE da Giulio il 28/12/2026** ("Per il resto ok, poi vado a registrare le voci"): si registrano cosi' come sono. Nei WAV di questa cartella ci sono ancora i bip provvisori: si riscrivono da soli al passo 5.
 
 **Ramo:** `claude/lucid-bell-u6gsjo`. Si lavora qui e si rimanda qui. Non toccare regia, scene, luoghi e personaggi.
 
