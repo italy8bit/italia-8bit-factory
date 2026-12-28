@@ -8,7 +8,7 @@ Ridisegnato in codice sul logo originale: stesse forme, nitido a ogni misura, co
 | `logo_8bit_italy.png` / `.svg` | sfondi scuri o colorati (sfondo trasparente) |
 | `logo_8bit_italy_fondi_chiari.png` / `.svg` | sfondi bianchi o chiari |
 | `logo_8bit_italy_un_colore.png` / `.svg` | una stampa o una scritta a un colore solo |
-| `foto_profilo.png` | foto profilo dei social, 1360x1360, tutto dentro al cerchio |
+| `foto_profilo.png` | **foto profilo ufficiale** (Giulio, 28/12: "Azzurro va bene, tienila come foto profilo ufficiale"), 1360x1360, tutto dentro al cerchio |
 | `logo_8bit_italy_originale.png` | l'originale mandato da Giulio (161x98): solo riferimento |
 
 - Rifare tutto: `python3 -m manifesto.logo` (codice in `manifesto/logo.py`). Per ingrandire i PNG usare multipli interi, senza sfumare.

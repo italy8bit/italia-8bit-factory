@@ -331,4 +331,5 @@ La data è quella dei fogli orari.
 - **APPROVATO** (Giulio, 28/12: "Copertina scelgo la n.1"): copertina di **"The Bill of Rome" 2**, schema SOLO, "WHO PAID?", fondo rosso (`archive/bill_of_rome_2/bill_of_rome_2_thumbnail.png`).
 - **APPROVATO** (Giulio, 28/12: "Come preset thumbnail tieni gli sfondi con colori differenti in palette. Cosi' da non avere un feed monoscromatico"): preset delle copertine Manifesto (`manifesto/copertina.py`, guida in `manifesto/GUIDA.md`), un colore diverso a ogni video. IN REVISIONE: gli sfondi giallo e notte, aggiunti dopo la sua richiesta. Le copertine `esempio_*` sono solo prove.
 - **APPROVATO PER LA PUBBLICAZIONE** (Giulio, 28/12: "Controllato da telefono OK, pubblico oggi OK"): **"The Bill of Rome" 2**, il primo video in stile Manifesto a uscire. Vale per questo video; per gli altri serve il suo ok.
-- **LOGO UFFICIALE** (Giulio, 28/12: "Salvalo anche su main come logo ufficiale"): logo 8BIT ITALY coi colori della palette Manifesto, in `brand/`. IN REVISIONE: la foto profilo `brand/foto_profilo.png`.
+- **LOGO UFFICIALE** (Giulio, 28/12: "Salvalo anche su main come logo ufficiale"): logo 8BIT ITALY coi colori della palette Manifesto, in `brand/`.
+- **FOTO PROFILO UFFICIALE** (Giulio, 28/12: "Azzurro va bene, tienila come foto profilo ufficiale"): `brand/foto_profilo.png`, raggi azzurri e logo in rilievo.
