@@ -65,7 +65,8 @@ Ogni scena ha `inquadra`: un elenco di piani. I tempi si agganciano alla voce, c
 3. Dopo la battuta si guarda **chi l'ha ricevuta**. È lì che si ride.
 4. Più il momento è importante, più la camera è vicina. Il primissimo piano si usa una o due volte.
 5. Una mossa per piano, e piano: `avanti` va bene quasi sempre. `schianto`, `frusta`, `vertigine` al massimo una volta l'una.
-6. Un gesto per battuta, mai due. Se la faccia basta, niente gesto.
+6. Un gesto per battuta, mai due. Se la faccia basta, niente gesto. Un gesto si fa una volta e poi ci si ferma (Giulio, 28/12: "solo come gesto non come animazione fissa"):
+   chi tiene un oggetto usa `tieni` (braccio fermo) e, quando serve, `["03:parola", "tieni", {"scuoti": 1, "da": 1}]`; `racconta` smette di sfregare le mani con `{"per": 0.8, "da": 1}`.
 7. In piedi vicini: segni `sinistra` e `destra`. Chi parla a noi: `"guarda": "noi"`.
 
 ## Il suono
