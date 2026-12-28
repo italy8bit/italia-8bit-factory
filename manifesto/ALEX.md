@@ -1,6 +1,6 @@
 # Alex in 3D, dentro Manifesto
 
-Stato: **PROVA, [PROPOSTA]** (27/12/2026). Aspetta l'ok di Giulio. Da guardare: `png/22_alex.png` (modello, gesti, luoghi), `png/23_alex_facce.png`
+Stato: **PROVA, [PROPOSTA]**. Giulio, 28/12/2026: "Siamo già ad un buon livello, ma c'è da sistemare qualcosa"; ci lavora Andrei (`RIPARTI.md`). Da guardare: `png/22_alex.png` (modello, gesti, luoghi), `png/23_alex_facce.png`
 (facce e bocca), `python3 -m manifesto.film alex_prova --prova` (clip di 20 s, senza voce).
 
 **L'Alex ufficiale non cambia.** Nella V3 resta il disegno 2.5D approvato, e la Bibbia (2.12) dice che quello non diventa un modello 3D.

@@ -1,0 +1,25 @@
+# Da dove si riparte (28/12/2026)
+
+Due lavori separati, due sessioni. Ognuna parte dal `main`. Regole e nomi: `GUIDA.md` (come si fa un video), `NOMI.md` (tutto quello che si
+può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
+
+## 1. Il video di Cesare, "The Bill of Rome" (Giulio)
+> "Partire dal video di Cesare e crearne uno finito da pubblicare eventualmente per capire come ragiona." (Giulio, 28/12/2026)
+
+- **Che cosa c'è già:** prova animata di 30 s, in inglese, loop, approvata il 27/12 ("PERFETTO"). Copione `regie/bill_of_rome_copione.json`,
+  regia `regie/bill_of_rome.json`, voci `voci/bill_of_rome/` (narratore e nipote), musica ed effetti dentro la regia.
+- **Rivedere la prova:** `python3 -m manifesto.film bill_of_rome --prova`. I video non sono nel repository: si rifanno col comando.
+- **Render completo:** `python3 -m manifesto.film bill_of_rome`, poi `python3 -m manifesto.verifica bill_of_rome --video`.
+- **Da decidere con Giulio prima di cominciare:** finire questo stesso video, oppure farne uno nuovo nello stesso stile.
+- **Da non toccare:** la prova approvata. Se si cambia qualcosa si lavora su una copia con un altro nome (es. `bill_of_rome_2`).
+- **Mancano per pubblicare:** copertina, titolo, descrizione e hashtag; una prova su un telefono vero (il file intero pesa molto e i social ricomprimono).
+- **Pubblicare:** lo decide e lo fa Giulio. Fino a quel momento vale "non si pubblica".
+- Per registrare battute nuove serve lo studio delle voci (`studio/installa.sh`, circa 10 GB, mai riprovato da zero). Con le battute di oggi non serve.
+
+## 2. Alex in 3D (Andrei)
+> "Andrei lavorerà nei prossimi giorni Alex [...] Siamo già ad un buon livello, ma c'è da sistemare qualcosa." (Giulio, 28/12/2026)
+
+- **Stato:** prova, non ancora approvato. Che cosa sistemare lo dicono Giulio e Andrei; i limiti già noti sono nella tabella dei rischi di `ALEX.md`.
+- **Da guardare:** `png/22_alex.png`, `png/23_alex_facce.png`, clip con `python3 -m manifesto.film alex_prova --prova`.
+- **Codice:** `js/elementi/alex.js`. L'Alex ufficiale della V3 (`characters/`) non si tocca. La voce nuova viene dopo.
+- Dopo ogni modifica: `python3 -m manifesto.controllo` (i film chiusi devono restare identici) e `python3 -m manifesto.fogli alex alex_facce`.
