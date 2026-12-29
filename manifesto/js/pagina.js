@@ -9,9 +9,9 @@ const pianta = palco => palco.modelli.filter(m => !m.anima).map(m => { const tut
 const pronti = new Map();                             // un disegnatore per misura: la preparazione costa, si fa una volta
 let ultima = null;                                    // l'ultima scena preparata: se il pezzo dopo e' della stessa scena si riparte subito
 window.fai = async j => {
-  const mod = await import('/scene/' + j.file + '.js'), scena = (mod.scene || { [j.nome]: mod.default })[j.nome]; if (!scena) throw new Error('scena sconosciuta: ' + j.nome);
-  const w = j.w || 360, h = j.h || 640, d = pronti.get(w + 'x' + h) || new Disegno(w, h), chiave = JSON.stringify([j.file, j.nome, w, h, j.seme || 1, j.opz || {}, !!j.dati]); pronti.set(w + 'x' + h, d); d.profilo = j.profilo ? {} : null; const tp = performance.now();
-  if (!ultima || ultima.chiave !== chiave) { const palco = new Palco(j.seme || 1); palco.w = w; palco.h = h; palco.opz = j.opz || {}; const passo = await scena.prepara(palco, j.opz || {}) || (() => { }); if (!j.dati) d.carica(palco.modelli); ultima = { chiave, palco, passo }; }
+  const v = j.versione ? '/v' + j.versione : '', mod = await import(v + '/scene/' + j.file + '.js'), P = v ? (await import(v + '/js/palco.js')).Palco : Palco, scena = (mod.scene || { [j.nome]: mod.default })[j.nome]; if (!scena) throw new Error('scena sconosciuta: ' + j.nome);
+  const w = j.w || 360, h = j.h || 640, d = pronti.get(w + 'x' + h) || new Disegno(w, h, pronti.values().next().value), chiave = JSON.stringify([v, j.file, j.nome, w, h, j.seme || 1, j.opz || {}, !!j.dati]); pronti.set(w + 'x' + h, d); d.profilo = j.profilo ? {} : null; const tp = performance.now();
+  if (!ultima || ultima.chiave !== chiave) { const palco = new P(j.seme || 1); palco.w = w; palco.h = h; palco.opz = j.opz || {}; const passo = await scena.prepara(palco, j.opz || {}) || (() => { }); if (!j.dati) d.carica(palco.modelli); ultima = { chiave, palco, passo }; }
   const { palco, passo } = ultima, preparazione = Math.round(performance.now() - tp); let t0 = performance.now(); const dur = scena.durata || 0;
   for (const i of j.fotogrammi) {
     const t = j.tempi ? j.tempi[i] : i / 30; palco.inizio(t, dur); passo(t, palco, t / Math.max(dur, 1e-6)); palco.fine(t); const px = j.dati ? new Uint8Array(w * h * 4) : d.fotogramma(palco.stato);      // j.dati: servono solo camera e persone (la piantina), niente disegno

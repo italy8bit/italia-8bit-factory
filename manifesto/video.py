@@ -3,7 +3,7 @@ from __future__ import annotations
 import json, os, subprocess, tempfile, shutil
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
-from . import colori
+from . import colori, servizio
 QUI = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -17,6 +17,8 @@ def disegna(lavori, processi=3, dice=False, grezzi=False):
     gruppi = [pezzi[i::processi] for i in range(processi) if pezzi[i::processi]]
 
     def corri(g):
+        r = servizio.corri(g)
+        if r is not None: return subprocess.CompletedProcess([], r[0], "\n".join(x for x in r[1] if not x.startswith("[")) + "\n", "\n".join(r[1]))
         f = tempfile.mktemp(suffix=".json", dir=base); json.dump(g, open(f, "w"))
         return subprocess.run(["node", os.path.join(QUI, "js", "avvia.cjs"), f], capture_output=True, text=True)
     try:
