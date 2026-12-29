@@ -29,7 +29,7 @@ export const BASETTE = {
 /** Per ogni gruppo: [quanto sta staccato dalla pelle (metri), quanto e' inclinato a tegola (gradi), raggio della punta se e' diverso]. Il bianco passa sopra, dietro spunta da sotto. */
 const GRUPPI = { crema: [.002, 22], blu: [-.002, 16], dietro: [0, 0, .0040] };
 /** Quanto si muovono al massimo, in gradi: su e giu', e lontano dalla testa (poco, se no quando si arrabbia la faccia si allarga). */
-const SALE = 13, APRE = 5;
+const SALE = 9, APRE = 5;
 
 /** Curva di Bezier a quattro punti. */
 const bez = (a, b, c, d, u) => { const w = 1 - u; return V(0, 0, 0).addScaledVector(a, w * w * w).addScaledVector(b, 3 * w * w * u).addScaledVector(c, 3 * w * u * u).addScaledVector(d, u * u * u); };
