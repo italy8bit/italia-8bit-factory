@@ -1,5 +1,5 @@
 """Il motore sempre acceso: tiene aperti tre Chromium cosi' ogni prova parte subito (senza, ogni comando perde 15-20 secondi a preparare gli shader).
-Uso: python3 -m manifesto.servizio accendi | spegni | stato
+Uso: python3 -m manifesto.servizio accendi [quanti] | spegni | stato      (con lo studio delle voci al lavoro: accendi 2, dopo che il modello e' caricato)
 Una volta acceso lo usano da soli tutti i comandi di Manifesto (video.disegna). Si spegne da solo dopo tre ore senza lavoro. I pixel sono gli stessi: lo controlla `python3 -m manifesto.controllo`."""
 from __future__ import annotations
 import fcntl, json, os, subprocess, sys, time, urllib.request
@@ -55,4 +55,4 @@ def stato(): V = vivi(); return f"motore acceso: {len(V)} di {QUANTI}" if V else
 
 
 if __name__ == "__main__":
-    c = sys.argv[1] if len(sys.argv) > 1 else "stato"; t = time.time(); print({"accendi": accendi, "spegni": spegni, "stato": stato}[c](), f"({time.time() - t:.0f} s)")
+    c = sys.argv[1] if len(sys.argv) > 1 else "stato"; t = time.time(); print(accendi(int((sys.argv[2:] or [QUANTI])[0])) if c == "accendi" else {"spegni": spegni, "stato": stato}[c](), f"({time.time() - t:.0f} s)")
