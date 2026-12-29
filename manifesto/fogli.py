@@ -310,7 +310,7 @@ def volti():
     posa(I, next(R), 16, H - 326); nota(I, "TUTTI INSIEME, ALLE ALTEZZE VERE", 16, H - 22, 2, h=10); salva(I, f"{OUT}/18_volti.png", 2)
 
 
-FACCE_ALEX = ["sicuro", "capisci", "ma che fai", "odio amo", "sorriso vero", "occhiolino", "risata", "arrabbiato", "imbronciato", "sorpreso", "spaventato", "preoccupato", "determinato", "tenero", "scettico", "boss", "pausa", "giudico", "furbo", "sospettoso", "beccato", "finta di niente", "goloso", "commosso", "schifato", "occhi al cielo", "fiero", "offeso", "assonnato", "perde la pazienza"]
+FACCE_ALEX = ["sicuro", "capisci", "ma che fai", "odio amo", "sorriso vero", "occhiolino", "risata", "arrabbiato", "imbronciato", "sorpreso", "spaventato", "preoccupato", "determinato", "tenero", "scettico", "boss", "pausa", "giudico", "furbo", "sospettoso", "beccato", "finta di niente", "goloso", "commosso", "schifato", "occhi al cielo", "fiero", "offeso", "assonnato", "perde la pazienza", "sfacciato", "arrogante", "sprezzante", "compiaciuto", "annoiato", "provoca", "te l'avevo detto", "finto tonto", "sfida"]
 
 
 def alex():
