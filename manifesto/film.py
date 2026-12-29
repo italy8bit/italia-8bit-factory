@@ -36,11 +36,23 @@ def opzioni(f, s):
 def _legge(*p): return re.sub(r"(?m)^\s*//.*\n", "", open(os.path.join(QUI, *p), encoding="utf8").read())      # senza le righe di commento
 
 
+def _luogo(nome, vita):
+    """Il file di un luogo e tutti gli aiutanti da cui prende pezzi (_fuori.js, _mettere.js, _folla.js, scene...), uno dentro l'altro; la gente di sfondo solo se la scena la chiede."""
+    visti, coda, tutto = set(), [("js", "luoghi", nome + ".js"), ("js", "luoghi", "_base.js")] + ([("js", "vita.js"), ("js", "luoghi", "_vita.js")] if vita else []), ""
+    while coda:
+        x = coda.pop(0)
+        if x in visti: continue
+        visti.add(x); t = _legge(*x); tutto += t; coda += [("js", "luoghi", y) for y in re.findall(r"from '\./(\w+\.js)'", t)] + [("scene", y) for y in re.findall(r"from '/scene/(\w+\.js)'", t)]
+    return tutto
+
+
 def impronta(f, s):
     """Cambia solo se cambia qualcosa che questa scena usa: il motore, gli elementi che chiama (E.nome) o il suo pezzo di file. I commenti non contano."""
     testa, _x, corpo = _legge("scene", f["scene_js"] + ".js").partition("export const scene = {"); mio = testa + {b.split(":")[0].strip(): b for b in re.split(r"(?m)^  (?=\w+: \{ durata)", corpo)}.get(s["nome"], corpo)
     el = {x: _legge("js", "elementi", x) for x in sorted(os.listdir(os.path.join(QUI, "js", "elementi"))) if x.endswith(".js") and x != "tutti.js"}; nomi = set(re.findall(r"\bE\.(\w+)", mio))
-    if f["scene_js"] == "regista": q = opzioni(f, s); posto = _legge("js", "luoghi", q.get("luogo", "nero") + ".js"); mio += posto + _legge("js", "inquadra.js") + _legge("js", "luoghi", "_base.js") + "".join(_legge("scene", x) for x in re.findall(r"from '/scene/(\w+\.js)'", posto + _legge("js", "luoghi", "_base.js"))); nomi |= {"attore", "gente", "persona", "recita", "FACCE", "COSTUMI", "prendi"} | set(re.findall(r"\bE\.(\w+)", posto)) | set(re.findall(r"\w+", json.dumps({k: v for k, v in q.items() if k != "voce"})))      # qui i pezzi si chiamano per nome nella regia
+    if f["scene_js"] == "regista":
+        q = opzioni(f, s); posto = _luogo(q.get("luogo", "nero"), q.get("vita")); mio += posto + _legge("js", "inquadra.js"); chiesti = set(re.findall(r"\w+", json.dumps({k: v for k, v in q.items() if k != "voce"}))); nomi |= {"attore", "gente", "persona", "recita", "FACCE", "COSTUMI", "prendi"} | set(re.findall(r"\bE\.(\w+)", posto)) | chiesti      # qui i pezzi si chiamano per nome nella regia
+        S = json.load(open(os.path.join(QUI, "js", "compagnia.json"), encoding="utf8")); mio += json.dumps({n: [v["aspetto"], v["gesto"], v["faccia"]] for n, v in S.items() if n in chiesti or q.get("vita")}, sort_keys=True)      # l'aspetto dei personaggi in scena: correggere un testo della scheda non ridisegna niente
     usati = [x for x, t in el.items() if nomi & set(re.findall(r"(?m)^export (?:function|const) (\w+)", t))]
     for x in usati: usati += [q for q in re.findall(r"from '\./(\w+\.js)'", el[x]) if q not in usati]      # anche i file da cui questi prendono pezzi
     z = opzioni(f, s); voce = [_legge("js", "voce.js"), json.dumps(z, sort_keys=True)] if z else []

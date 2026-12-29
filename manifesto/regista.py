@@ -21,6 +21,14 @@ def secondo(x, voce, inizio=0.):
     return round((b["a"] if m[3] else b["da"]) + float(m[4] or 0) - inizio, 3)
 
 
+def _dentro(x, q, B):
+    """Cerca i tempi agganciati alla voce dentro le opzioni di un luogo ("porte": [["03>", 4]]). Le altre parole ("milano", "oggi") restano come sono."""
+    if isinstance(x, dict): return {k: _dentro(y, q, B) for k, y in x.items()}
+    if isinstance(x, list): return [_dentro(y, q, B) for y in x]
+    if isinstance(x, str) and (m := TEMPO.match(x)) and (m[1] in B or m[1].isdigit()): return q(x)
+    return x
+
+
 def risolvi(f, s):
     """Le opzioni della scena con tutti i tempi in secondi. "come": n = la stessa ripresa della scena n (per chiudere il giro: l'ultima scena e' l'inizio della prima, con t0 negativo)."""
     s0 = next(x for x in f["scene"] if x["n"] == s["come"]) if "come" in s else s; z = json.loads(json.dumps(s0.get("opz") or {})); v = f.get("_voce"); da = s0["da"] - s0.get("t0", 0); q = lambda x: secondo(x, v, da)
@@ -34,7 +42,7 @@ def risolvi(f, s):
         c.update({k: q(c[k]) for k in ("da", "a") if k in c})
         if isinstance((c.get("o") or {}).get("da"), str): c["o"]["da"] = q(c["o"]["da"])
         if "va" in c: c["va"] = [[q(x[0])] + x[1:] for x in c["va"]]
-    if isinstance((z.get("set") or {}).get("inpiedi"), str): z["set"]["inpiedi"] = q(z["set"]["inpiedi"])      # senato: quando si alzano tutti
+    if z.get("set"): z["set"] = _dentro(z["set"], q, (v or {}).get("battute", {}))      # porte, gol, ruote, spari, bus: i tempi del luogo seguono la voce come tutti gli altri
     if isinstance(z.get("luce"), list): z["luce"] = [[q(x[0])] + x[1:] for x in z["luce"]]
     if "solo" in z: z["solo"] = [[q(x[0]), q(x[1])] + x[2:] for x in z["solo"]]
     z["durata"] = round(s0["a"] - s0["da"] + s0.get("t0", 0), 3); return z
@@ -101,7 +109,7 @@ def primo_montaggio(C, V):
                 dopo = B[L[i + 1]]["da"] if i + 1 < len(L) else a
                 if dopo - b["a"] > .75 and alt and not noi and i < len(L) - 1 and voci.get(B[L[i + 1]]["chi"]) == chi: metti(f"{n}>+0.1", piano="primo", chi=alt, lato=28)      # nella pausa si guarda chi ha appena sentito
         if any(p.get("piano") == "lungo" for p in P): lungo_da = da
-        opz = {"pelle": 2} | {c: s[c] for c in ("luogo", "luce", "chi", "set", "cose", "azioni", "facce", "guarda", "va", "tiene", "verso", "solo", "sponda", "pelle", "presenti") if c in s} | dict(inquadra=P)
+        opz = {"pelle": 2, "calmo": True} | {c: s[c] for c in ("luogo", "luce", "chi", "set", "cose", "azioni", "facce", "guarda", "va", "tiene", "verso", "solo", "sponda", "pelle", "presenti", "vita", "calmo") if c in s} | dict(inquadra=P)
         for n in L:
             if righe[n].get("verso"): opz.setdefault("verso", {})[n] = righe[n]["verso"]
             c = voci.get(B[n]["chi"])

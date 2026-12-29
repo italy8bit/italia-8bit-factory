@@ -11,6 +11,13 @@ from .regista import QUI, pul, stima
 SR, FPS = 48000, 30; NOTE = dict(nonno=150, nipote=460, cesare=250, bruto=190, senatore=110, lisa=330, vincenzo=215, idraulico=250, pittore=135, guardia=115, agente=180, antiquario=155, giudice=95)
 
 
+def nota(C, chi):
+    """Il tono dei bip: quello della scheda del personaggio (compagnia.json), se c'e'."""
+    if chi in NOTE: return NOTE[chi]
+    S = json.load(open(os.path.join(QUI, "js", "compagnia.json"), encoding="utf8")); nomi = [chi] + [p.get("attore") or n for s in C.get("scene", []) for n, p in s.get("chi", {}).items() if (p.get("voce") or n) == chi]
+    return next((S[n]["voce"]["altezza"] for n in nomi if "altezza" in S.get(n, {}).get("voce", {})), 200)
+
+
 def scrivi(p, y):
     with wave.open(p, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y, -1, 1) * 32767).astype("<i2").tobytes())
 
@@ -42,7 +49,7 @@ def fai(film):
                 if v["da"] <= x <= v["a"] + .06 and j < len(q["a"]):
                     for k in "ale": m[k][i] = q[k][j]
         else:
-            s = stima(dict(durata=C["durata"], battute=[dict(ritmo=C.get("ritmo", 1)) | b | dict(da=prima + b["dopo"])])); v = s["battute"][b["n"]]; P, da, fine = v["parole"], v["da"], v["a"] + .06; finte.append(b["n"]); scrivi(f"{dove}/{b['n']}.wav", bip(P, da, fine, NOTE.get(chi, 200)))
+            s = stima(dict(durata=C["durata"], battute=[dict(ritmo=C.get("ritmo", 1)) | b | dict(da=prima + b["dopo"])])); v = s["battute"][b["n"]]; P, da, fine = v["parole"], v["da"], v["a"] + .06; finte.append(b["n"]); scrivi(f"{dove}/{b['n']}.wav", bip(P, da, fine, nota(C, chi)))
             for k in "ale": m[k] = [y or x for x, y in zip(m[k], s["bocca"][chi][k] if k == "a" else morbida(s["bocca"][chi][k]))]
         B[b["n"]] = dict(da=round(da, 3), a=round(fine, 3), chi=chi, testo=testo, testo_segnato=b["testo"], parole=P, scritta=b.get("scritta")); prima = P[-1]["a"]; print(f"{b['n']} {chi:9s} {P[0]['da']:6.2f} -> {prima:6.2f}  {'bip ' if b['n'] in finte else 'vera'}  {testo}")
     json.dump(dict(fps=FPS, battute=B, bocca=M, provvisorie=finte), open(os.path.join(QUI, "regie", film + "_voce.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":")); print("da registrare:", ", ".join(finte))

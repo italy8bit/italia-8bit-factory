@@ -5,7 +5,7 @@ Voce: VoxCPM2 (licenza Apache-2.0), una voce inventata con le parole, non la cop
 Ambiente a parte (non serve al motore): Python 3.12 con torch CPU, voxcpm, transformers, praat-parselmouth, librosa, soundfile, faster-whisper, torchaudio, onnxruntime. Pesi da Hugging Face, circa 6 GB, nella cartella VOCI_PESI:
 voxcpm2 = openbmb/VoxCPM2 | w2v2 = facebook/wav2vec2-base-960h | wespeaker = Wespeaker/wespeaker-voxceleb-resnet34-LM (il file .onnx) | whisper_small = Systran/faster-whisper-small.en
 Italiano: "lingua": "it" nel copione. Per ascoltare le prove serve anche whisper_multi = Systran/faster-whisper-small. Per rimettere in piedi lo studio: bash manifesto/studio/installa.sh
-Chi parla: "attrice" nel copione e' la voce di tutti; se un personaggio ha la sua, sta in "voci": {"nonna": {"campione": "nonna.wav"}}.
+Chi parla: i 72 personaggi della compagnia e il cast fisso hanno gia' la loro voce, basta "chi": "carmela". Per una voce diversa: "voci": {"nonna": {"campione": "nonna.wav"}}; "attrice" e' la voce di tutti gli altri.
 
   python voce_studio.py registra <film> [--prove 3] [--battute 01,04]    registra: ogni battuta ha la sua nota di regia (regie/<film>_copione.json)
   python voce_studio.py giudica <film> [--battute 01,04]                 misura le prove: quanto sono vive, cosa si capisce, se e' sempre la stessa donna. Poi si sceglie ("prova" nel copione)
@@ -20,7 +20,16 @@ def apri(n, c):
     C = json.load(open(os.path.join(QUI, "regie", f"{n}_{c}.json"), encoding="utf8"))
     for b in C.get("battute", []) if c == "copione" else []: b["testo_segnato"] = b["testo"]; b["testo"] = b["testo"].replace("*", "")
     return C
-campione = lambda C, b: os.path.join(QUI, "voci", (C.get("voci", {}).get(b.get("chi")) or C["attrice"])["campione"])
+def campione(C, b):
+    """La voce di chi parla. Prima "voci" nel copione; poi la scheda del personaggio (js/compagnia.json: chi parla, o l'attore che lo interpreta nelle scene); poi voci/<nome>.wav (fiamma, nonna, narratore, zio, bimbo); alla fine l'attrice."""
+    chi = b.get("chi"); v = C.get("voci", {}).get(chi)
+    if v: return os.path.join(QUI, "voci", v["campione"])
+    S = json.load(open(os.path.join(QUI, "js", "compagnia.json"), encoding="utf8")); nomi = [chi] + [p.get("attore") or n for s in C.get("scene", []) for n, p in s.get("chi", {}).items() if (p.get("voce") or n) == chi]
+    for n in nomi:
+        if n in S and "campione" in S[n].get("voce", {}): return os.path.join(QUI, "voci", S[n]["voce"]["campione"])
+        if n and os.path.exists(os.path.join(QUI, "voci", f"{n}.wav")): return os.path.join(QUI, "voci", f"{n}.wav")
+    if "attrice" not in C: raise SystemExit(f'"{chi}" non ha una voce: aggiungila in "voci" nel copione, oppure usa un personaggio della compagnia (COMPAGNIA.md)')
+    return os.path.join(QUI, "voci", C["attrice"]["campione"])
 
 
 def registra(film, prove=3, solo=None):
