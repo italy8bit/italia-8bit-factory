@@ -30,7 +30,7 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 ## 2. Alex in 3D (Andrei)
 > "Andrei lavorerà nei prossimi giorni Alex [...] Siamo già ad un buon livello, ma c'è da sistemare qualcosa." (Giulio, 28/12/2026)
 
-- **Stato:** prova, non ancora approvato. Dal 29/12 c'è la nona prova con Andrei (testa e bocca nuove): cosa c'è e cosa manca sono in `ALEX.md`, "Alex rifatto con Andrei".
+- **Stato:** prova, non ancora approvato. Dal 29/12 c'è la decima prova con Andrei (testa, bocca e corpo rivisti, prova con la voce vera): cosa c'è e cosa manca sono in `ALEX.md`, "Alex rifatto con Andrei".
 - **Da guardare:** `png/22_alex.png`, `png/23_alex_facce.png`, clip con `python3 -m manifesto.film alex_prova --prova`.
 - **Codice:** `js/elementi/alex.js`. L'Alex ufficiale della V3 (`characters/`) non si tocca. La voce nuova viene dopo.
 - Dopo ogni modifica: `python3 -m manifesto.controllo` (i film chiusi devono restare identici) e `python3 -m manifesto.fogli alex alex_facce`.

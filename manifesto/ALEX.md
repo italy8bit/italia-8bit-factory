@@ -10,23 +10,26 @@ Questo è un secondo Alex, che vive solo in Manifesto. Se un giorno deve sostitu
 Direzione di Andrei: "deve essere più carino", "più espressivo possibile e con delle fattezze carine", come un cartone animato ma nel nostro stile, e senza allontanarsi "dall'Alex originale". Riferimenti in `reference/alex_3d/`.
 Per Alex Andrei permette di uscire dalle regole di Manifesto quando serve all'animazione ("fai pure").
 - Prima, seconda e terza prova (`output/alex_3d/`, file `_2` e `_3`): superate. Critiche: mascella grande, bocca strana, occhi piatti, testa a pallone, troppo lontano dall'originale.
-- **Nona prova, 29/12, salvata come PROVA (non ancora approvata)**: `bocca_9.png` (confronto coi video di Andrei), `facce_9.png`, `parla_9_contatto.png`. Video: `python3 -m manifesto.prova_alex parla`.
+- Nona prova, 29/12: `bocca_9.png` (confronto coi video di Andrei), `facce_9.png`, `parla_9_contatto.png`. Andrei: "ci siamo già di più", ma di profilo la nuca era troppo tonda, la testa da squadrare un poco, ciuffi sulla nuca, naso e muso più in alto.
+- **Decima prova, 29/12, PROVA (non ancora approvata)**: `prima_adesso_10.png`, `voce_10_contatto.png`. Video con la voce vera: `python3 -m manifesto.prova_alex voce`.
 
 Cosa c'è adesso (`manifesto/js/elementi/alex.js`):
 - **Alex "ricco"** (`ricco: 1`): sfumato, coi materiali suoi (`RICCO` in `colori.py`) a 540x960. Senza, resta nel modo classico a pochi toni: i film usano ancora quello.
-- **Testa**: cranio a cuneo, muso che si stacca dalla guancia (`MUSO`), occhi dentro le orbite (`OCCHI`), ciuffi delle guance che nascono dalla pelle (`ciocca`).
+- **Testa**: cranio a cuneo con la nuca corta e un poco squadrata (`dQ`: un uovo con gli angoli tondi), ciocche blu sulla nuca, muso che si stacca dalla guancia (`MUSO`), occhi dentro le orbite (`OCCHI`), ciuffi delle guance che nascono dalla pelle (`ciocca`).
 - **Bocca** (imparata dai video di Andrei): la riga del sorriso (`larga`) resta ferma sulla guancia e **si apre solo il mezzo** (`apre`): stretta per la O, larga per la A. Il mento quasi non si muove. Quattro canini, dentini in mezzo, buio ai lati, labbro di sotto scuro. A denti stretti le due file si toccano (`grata`).
 - **Ritmo del parlato** (scena `parla` in `scene/alex.js`): apre in 4-5 fotogrammi, tiene, passa da una forma all'altra senza chiudere sempre; testa e sopracciglia seguono.
+- **Voce vera** (scena `voce`): pezzi di Columbus v2 con la voce approvata; la bocca letta da quei pezzi sta in `voci/alex_parla.json`, fatta con lo stesso metodo di `voce_studio.py` (`parole` e `bocca`). `labialeAlex` è tarato su questa: chiude su M, B e P, fa la O, si allarga sulla I.
 - La griglia della testa deve avere **sempre lo stesso numero di punti**, se no il fotogramma si rompe.
 - Passaggi fra i gesti: `uq` fa fare la strada al braccio, senza scatti. **Zampe**: tre dita e il pollice, stesse forme delle mani delle persone.
 
 Da sistemare:
-1. Muso e guance più gonfi e sorriso più largo, come nei video di Andrei (prossimo passo proposto); di profilo il sorriso è troppo dritto.
-2. Prova con la voce vera: `labialeAlex` va tarato sulla bocca nuova.
-3. Nel modo classico i denti stretti ("arrabbiato", "spaventato", "determinato") sono una macchia: le righe fra i denti sono troppo fitte.
-4. Lingua piatta; la riga del sorriso sparisce un po' di colpo quando fa la "O"; riga leggera alla radice dei ciuffi crema.
-5. Corpo ancora da peluche rispetto alla testa; slancio prima dei gesti; camminata.
+1. Di profilo la "O" e la "U" quasi non si vedono: si apre solo il davanti del muso.
+2. Lingua piatta; la riga del sorriso sparisce un po' di colpo quando fa la "O"; riga leggera alla radice dei ciuffi crema.
+3. Corpo: più snello e con le cosce che nascono dal fianco, ma liscio; mancano il pelo ai bordi della pancia e polsi più puliti.
+4. Slancio prima dei gesti; camminata. "Che vuoi": la zampa si legge come un saluto.
+5. Nel modo classico i denti stretti ora si leggono, tranne "determinato" che resta sottile.
 6. Alex "ricco" accanto alle persone di Manifesto è più dettagliato di loro: per usarlo nei film va adattato il montaggio a 540x960.
+7. La voce nuova di Alex arriverà dopo (decisione di Giulio): allora si rifà la lettura della bocca.
 
 ## Rischi e complicazioni
 | | Rischio | Quanto pesa | Cosa si è fatto | Com'è oggi |
