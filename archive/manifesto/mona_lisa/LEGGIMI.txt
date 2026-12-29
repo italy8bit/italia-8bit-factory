@@ -7,8 +7,9 @@ Giulio, 28/12: "Ok render finale, copertina e captions".
 - mona_lisa_caption.txt: titolo, caption, descrizione, hashtag, primo commento, risposte pronte
 - mona_lisa_qa.txt: controlli sull'originale
 - mona_lisa_contatto.jpg: un fotogramma ogni 0,5 s
-- mona_lisa_thumbnail.png: arriva quando Giulio sceglie la copertina (tre proposte in manifesto/png/copertine/proposte_mona_lisa.png)
+- mona_lisa_thumbnail.png: copertina scelta da Giulio (azzurra, "I was kidnapped!")
 Rigenerare l'originale (circa 15 minuti):
   python3 -m manifesto.film mona_lisa        (le voci sono gia' in manifesto/voci/mona_lisa/)
   python3 -m manifesto.verifica mona_lisa --video
+  python3 -m manifesto.copertina mona_lisa_solo
 Codice: manifesto/regie/mona_lisa_regia.py, manifesto/regie/mona_lisa_copione.json, manifesto/js/elementi/gioconda.js, manifesto/js/luoghi/ (louvre, scala, mansarda, tribunale). Fonti: docs/fonti/gioconda_furto.md.

@@ -27,15 +27,15 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 - Se un giorno si ripubblica, il contatore degli anni parte dal 2026 (`ANNI` nella regia).
 - **Pezzi nuovi [PROPOSTA]:** il conto che si srotola (`js/elementi/conto.js`), i senatori che si alzano (`"set": {"inpiedi": "19"}` nel luogo `senato`), un oggetto che segue una mano (`"mano": ["bruto", "D"]` in `cose`).
 
-### IN LAVORAZIONE dal 28/12: `mona_lisa`, 90 s, "The Man Who Stole the Mona Lisa"
+### FINITO il 29/12: `mona_lisa`, 90 s, "The Man Who Stole the Mona Lisa"
 > "Procediamo con la numero 1. Parti pure. Stiamo sui 90 secondi poi vediamo se sistemarlo. Le voci le genero dalla sessione con il tts installato, qui facciamo tutto il resto" (Giulio, 28/12/2026)
 
 - Ramo `claude/lucid-bell-u6gsjo`. Copione `regie/mona_lisa_copione.json`, regia `regie/mona_lisa_regia.py` (si rilancia quando cambiano le voci), fonti `docs/fonti/gioconda_furto.md`.
 - **Dialogo e prova animata APPROVATI** (Giulio, 28/12: "Per il resto ok, poi vado a registrare le voci"). Voci vere registrate e approvate il 28/12: scelte in fondo a `voci/mona_lisa/REGISTRA.md`.
 - **Prova animata:** `python3 -m manifesto.film mona_lisa --prova`.
 - **Voci vere e prova APPROVATE** (Giulio, 28/12: "Ok render finale, copertina e captions"). Render finale: `python3 -m manifesto.film mona_lisa`; copia leggera, testi e controlli in `archive/manifesto/mona_lisa/`. `scritte_via` nella regia = la scritta esce prima del cambio scena.
-- **Copertine [PROPOSTA], da scegliere:** `mona_lisa_solo` (azzurro, "I was kidnapped!"), `mona_lisa_duello` (verde, "Stolen by this guy"), `mona_lisa_cosa` (notte, "He stole this smile"); foglio `png/copertine/proposte_mona_lisa.png`. Quando Giulio sceglie: nome in `copertine/feed.json`, `--feed`, copia in archivio.
-- **Poi:** chiedere a Giulio se unire nel `main`; pubblicare lo decide lui.
+- **Copertina APPROVATA** (Giulio: "Copertina azzurra "I was kidnapped!", unisci tutto nel main"): `python3 -m manifesto.copertina mona_lisa_solo`. Le altre due (`mona_lisa_duello`, `mona_lisa_cosa`) restano come esempi.
+- **Unito nel `main`** il 29/12/2026. Non pubblicato: lo decide Giulio, e per il prossimo lavoro serve un altro ok prima di unire. La prossima copertina non e' ne' rossa ne' azzurra (il preset sceglie da solo).
 - **Pezzi nuovi [PROPOSTA]:** attori `gioconda` (il quadro che parla) e `vincenzo`; vestiti `camice`, `operaio`, `parigino`, `custode`, `gendarme`, `giudice`; luoghi `louvre`, `scala`, `mansarda` (anche Firenze), `tribunale`; faccia `gioconda`; oggetti in `js/elementi/rapimento.js`.
 - **Gioconda nuova APPROVATA** (Giulio, 28/12: "Scelgo A"): attore `monnalisa` (`js/elementi/gioconda.js`), rifatta dal quadro vero coi colori della foto (`colori.DIPINTO`: valgono solo per lei). E' gia' in tutte le scene del film; foglio `png/24_gioconda.png`. La vecchia `gioconda` resta solo per il confronto del foglio.
 - **Cambiato con lei:** le sue inquadrature strette (la bocca resta sopra le scritte), il gesto `vetro` (mani contro la teca, bussa), il calzino steso in testa (`calzinoInTesta`), e gli oggetti che seguono una parte del corpo: `"addosso": ["lisa", "capo"]` in `cose`.

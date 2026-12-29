@@ -2,6 +2,7 @@
 
 Video: 90 s, 1080x1920, 30 fps, inglese, loop perfetto. **MOTORE: MANIFESTO (non V3). STATO: FINITO, NON PUBBLICATO (decide Giulio).**
 Originale a piena qualita' (non nel repo): `manifesto/clip/mona_lisa.mp4`, si rifa' con `python3 -m manifesto.film mona_lisa`.
+Copertina: `mona_lisa_thumbnail.png`.
 
 ## Instagram Reels
 He stole the Mona Lisa. Then he got stuck behind a locked door. A plumber let him out. 🔧🖼️
