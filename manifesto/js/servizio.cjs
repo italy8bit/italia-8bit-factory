@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), crypto
 const { chromium } = require('playwright');
 const QUI = __dirname, RADICE = path.join(QUI, '..', '..'), CARTELLE = { js: QUI, scene: path.join(QUI, '..', 'scene'), three: path.join(RADICE, 'world', 'vendor', 'three') };
 const [DIR, NUM] = process.argv.slice(2), FERMO = 3 * 3600e3;
-const TIPI = { '.html': 'text/html', '.js': 'text/javascript' };
+const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
 const elenca = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? elenca(path.join(d, e.name)) : [path.join(d, e.name)]);
 const impronta = F => { const h = crypto.createHash('md5'); for (const f of F.sort()) { const s = fs.statSync(f); h.update(f + s.mtimeMs + ':' + s.size); } return h.digest('hex').slice(0, 10); };
 let lavori = [], pagina = null, browser = null, porta = 0, cuore = '', versioni = 0, ultima = '', righe = [], coda = Promise.resolve(), sveglia = null;
@@ -18,7 +18,7 @@ async function apri() {
   await pagina.goto(`http://127.0.0.1:${porta}/js/pagina.html`); await pagina.waitForFunction('window.pronto', null, { timeout: 60000 });
 }
 async function lavora(L) {
-  riposo(); lavori = L; righe = []; let male = 0; const F = [...elenca(CARTELLE.js), ...elenca(CARTELLE.scene)], c = impronta(F.filter(f => /(disegno|pagina)\.(js|html)$/.test(f))), v = impronta(F.filter(f => f.endsWith('.js')));
+  riposo(); lavori = L; righe = []; let male = 0; const F = [...elenca(CARTELLE.js), ...elenca(CARTELLE.scene)], c = impronta(F.filter(f => /(disegno|pagina)\.(js|html)$/.test(f))), v = impronta(F.filter(f => /\.(js|json)$/.test(f)));
   if (v !== ultima) { ultima = v; versioni++; } if (!pagina || pagina.isClosed() || c !== cuore || versioni > 60) { cuore = c; await apri(); }
   for (let id = 0; id < L.length; id++) { fs.mkdirSync(L[id].out, { recursive: true }); try { const r = await pagina.evaluate(j => window.fai(j), { ...L[id], id, versione: v }); righe.push(JSON.stringify({ nome: L[id].nome, ...r })); } catch (e) { male = 1; righe.push(L[id].nome + ': ' + String(e.message || e).slice(0, 3500)); if (pagina.isClosed()) await apri(); } }
   riposo(); return { male, righe };

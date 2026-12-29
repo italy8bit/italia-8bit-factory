@@ -11,7 +11,7 @@ const CARTELLE = { js: QUI, scene: path.join(QUI, '..', 'scene'), three: path.jo
     if (q.method === 'POST') { const p = []; q.on('data', c => p.push(c)); q.on('end', () => { const j = lavori[+u.searchParams.get('id')], n = String(u.searchParams.get('i')).padStart(5, '0'); const b = Buffer.concat(p), k = b.readUInt32LE(0); fs.writeFileSync(path.join(j.out, n + '.json'), b.subarray(4, 4 + k)); fs.writeFileSync(path.join(j.out, n + '.tmp'), b.subarray(4 + k)); fs.renameSync(path.join(j.out, n + '.tmp'), path.join(j.out, n + '.rgba')); r.end('ok'); }); return; }
     const [, c, ...resto] = u.pathname.split('/'), base = CARTELLE[c]; if (!base) { r.statusCode = 404; return r.end(); }
     const f = path.join(base, ...resto); if (!f.startsWith(base) || !fs.existsSync(f)) { r.statusCode = 404; return r.end(); }
-    r.setHeader('content-type', f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'text/javascript' : 'application/octet-stream'); fs.createReadStream(f).pipe(r);
+    r.setHeader('content-type', f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'text/javascript' : f.endsWith('.json') ? 'application/json' : 'application/octet-stream'); fs.createReadStream(f).pipe(r);
   });
   await new Promise(k => srv.listen(0, '127.0.0.1', k)); const porta = srv.address().port;
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
