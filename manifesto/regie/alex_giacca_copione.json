@@ -52,14 +52,15 @@
    "batte": [
     "alex",
     2.5
-   ]
+   ],
+   "subito": true
   },
   {
    "n": "03",
    "chi": "alex",
    "testo": "Nonna... I have *fur.*",
    "regia": "low embarrassed voice, hesitating after the first word, quietly pleading",
-   "dopo": 0.45,
+   "dopo": 0.3,
    "prova": "alex_giacca/03_b47",
    "pausa": 0.42
   },
@@ -69,7 +70,7 @@
    "testo": "I'll get the *jacket.*",
    "regia": "low tired voice, sighs, gives up, confiding to a friend",
    "prova": "alex_giacca/04_b48",
-   "dopo": 1.22,
+   "dopo": 1.2,
    "volume": -1
   },
   {
@@ -90,7 +91,8 @@
       "CAPISCI?"
      ]
     ],
-    "y": 400
+    "y": 400,
+    "resta": 0.7
    }
   }
  ]

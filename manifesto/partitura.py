@@ -65,6 +65,7 @@ def banco(f, film):
         if lu and z.get("passi", True):
             for v in (q.get("va") or {}).values():
                 for w in v:
+                    if len(w) > 3 and w[3].get("taglio"): continue      # spostato di nascosto sullo stacco: non cammina nessuno
                     p0, p1 = w[0], w[1] or w[0] + 1.2; r = (p1 - p0) / max(1, round((p1 - p0) / .46))
                     for k in range(max(1, round((p1 - p0) / .46))):
                         t = t0 + p0 + r * (k + .6)

@@ -142,7 +142,7 @@ Statue, capelli bianchi e toghe restano bianchi. Con la scura le labbra rosse si
   Per cambiare attrice si cambia il `campione` nel copione e si registra di nuovo. Le prove scelte restano in `voci/<film>/prove/`.
 - Vale solo qui: le voci ufficiali di Alex e Spicchio restano quelle della Bibbia (5.6).
 - **Le parole comandano tutto**: gesti, luci, camera, oggetti e musica partono sul secondo esatto di una parola (`V.parola('14', 'home')`),
-  e le parole forti cadono sul battito dei 120 BPM (`"batte": ["home", 22.55]`).
+  e le parole forti cadono sul battito dei 120 BPM (`"batte": ["home", 22.55]`). Se la battuta attacca con una vocale gridata ("Alex!") serve anche `"subito": true`: senza, la parola risulta un decimo di secondo in ritardo.
 - **Sottotitoli**: due righe al massimo, ogni parola entra quando viene detta, accesa in Sun mentre si sente. Sei modi:
   normale, titolo, piatto (la battuta secca), sussurra, grida, sparse (una parola per finestra). Mai sopra un viso.
 - Musica 17 dB sotto la voce; sta zitta quando la battuta è nel silenzio.
