@@ -38,6 +38,11 @@ Per Alex Andrei permette di uscire dalle regole di Manifesto quando serve all'an
   - Regola: sotto l'occhio niente cerchi, pieghe o solchi. La palpebra di sopra, bassa, è il suo sguardo sornione e resta.
   - Dubbi: la nuca da dietro ha ancora ciocche a lama, più dure delle basette; i ciuffi, visti proprio di punta da dietro, sembrano cornetti.
   - Facce, pose nuove e movimento proposti con la quindicesima prova si riprendono dopo, quando lo dice Andrei.
+- **Diciannovesima prova, 29/12, PROVA: dieci secondi animati, "The Jacket" [PROPOSTA].** Andrei: "fammi piccola prova animata stile manifesto di 10 secondi con alex, inventa dialogo e voce e poi ripartiamo da qua". Film `alex_giacca` (`python3 -m manifesto.film alex_giacca`), in inglese, in piazza, di mattina: Alex fa il boss, arriva la Nonna e gli chiede dov'è la giacca.
+  - È la prima volta di Alex sfumato dentro una scena vera, accanto a una persona di Manifesto: il montaggio adesso regge i film a 540x960 (`"ricco": 1`, spiegato in `GUIDA.md`). I film chiusi non cambiano.
+  - **Voce di prova [PROPOSTA]**: `voci/alex_prova.wav`, uomo sui quarant'anni, calda, un po' roca, sorniona; inventata con le parole, non è la copia di nessuno. "Capisci?" si registra dentro una frase italiana ("Eh, amico mio... capisci?") e si ritaglia: da solo, o in coda a una frase inglese, lo storpia. La voce definitiva la decide Giulio.
+  - **Sguardo** (`"animato": 1`): partono gli occhi, poi la testa, poi il busto, con un battito di ciglia nel giro. Quando non parla la bocca resta quella della faccia.
+  - Faccia rassegnata: `sorriso` a -0,85. Fra -0,25 e zero, quando parla sembra che sorrida.
 
 Cosa c'è adesso (`manifesto/js/elementi/alex.js`):
 - **Alex "ricco"** (`ricco: 1`): sfumato, coi materiali suoi (`RICCO` in `colori.py`) a 540x960. Senza, resta nel modo classico a pochi toni: i film usano ancora quello.
@@ -57,7 +62,7 @@ Da sistemare:
 3. Corpo: mancano ciuffetti di pelo su gomiti e polsi (liscio); di profilo l'anca fa ancora una piccola gobba.
 4. Camminata da rivedere con `filaViva`. "Che vuoi": la zampa si legge come un saluto.
 5. Nel modo classico i denti stretti ora si leggono, tranne "determinato" che resta sottile.
-6. Alex "ricco" accanto alle persone di Manifesto è più dettagliato di loro: per usarlo nei film va adattato il montaggio a 540x960.
+6. Alex "ricco" accanto alle persone di Manifesto è più dettagliato di loro: nella diciannovesima prova stanno bene insieme, ma si vede che lui ha più sfumature. Il montaggio a 540x960 c'è.
 7. Valigia: la presa (`prese.js`, comune a tutti) la tiene dalle ruote invece che dal manico. Da correggere controllando che i film chiusi restino identici.
 8. La voce nuova di Alex arriverà dopo (decisione di Giulio): allora si rifà la lettura della bocca.
 

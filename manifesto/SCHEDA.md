@@ -172,6 +172,7 @@ python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bo
 | `two_hours` | 60 s, loop, in inglese | "The Two-Hour Rule", di giorno, in spiaggia. Copione, giorno, voci, regia (`png/regia_two_hours_0..4.png`) e prova animata approvati il 27/12. Chiuso come test: niente render completo, non si pubblica |
 | `bill_of_rome` | 30 s, loop, in inglese | Lo sketch fatto solo coi pezzi pronti: storia, narrazione e battuta. Pelle mediterranea. Prova animata approvata il 27/12 ("PERFETTO"): niente render completo, non si pubblica |
 | `alex_prova` | 20 s, senza voce | Alex in 3D [PROPOSTA]: camminata, foulard, passaggi fra le facce, scena con la Nonna, occhiolino |
+| `alex_giacca` | 10 s, in inglese | Alex sfumato dentro una scena vera, con la Nonna in piazza [PROPOSTA]: voce di prova, sguardo che parte dagli occhi, pelo vivo |
 | `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.
