@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse, os
 import numpy as np
 from PIL import Image, ImageDraw
-from . import film, sottotitoli
+from . import film, formato, sottotitoli
 from .testi import disegna as scrivi_testi
 from .video import disegna, QUI
 FUORI = os.path.join(QUI, "..", "output", "guarda")
@@ -34,7 +34,7 @@ def quadri(voci, processi=4, finiti=True):
         f = libri[n]; s = next(x for x in f["scene"] if x["n"] == q)
         for a in range(k):
             J = I[a::k]
-            if J: lavori.append(dict(file=f["scene_js"], nome=s["nome"], tempi=[s.get("t0", 0) + voci[i][1] - s["da"] for i in J], opz=film.opzioni(f, s))); ordine.append((n, s, J))
+            if J: lavori.append(dict(file=f["scene_js"], nome=s["nome"], **formato.misura(f), tempi=[s.get("t0", 0) + voci[i][1] - s["da"] for i in J], opz=film.opzioni(f, s))); ordine.append((n, s, J))
     fuori = [None] * len(voci)
     for (n, s, J), (F, _x) in zip(ordine, disegna(lavori, processi=processi)):
         for i, im in zip(J, F): fuori[i] = finisci(libri[n], s, voci[i][1], im, pronte[n]) if finiti else np.array(im[..., :3])
@@ -67,7 +67,7 @@ def scatti(f, s, F=None):
 def giro(f):
     """Quanto cambia tra l'ultimo fotogramma del film e il primo, accanto a quanto cambia nei passi vicini (in % di pixel)."""
     a, b = f["scene"][-1], f["scene"][0]; k = f["fps"]; T = [a["a"] - 3 / k, a["a"] - 2 / k, a["a"] - 1 / k, b["da"], b["da"] + 1 / k]
-    J = lambda s, tt: dict(file=f["scene_js"], nome=s["nome"], tempi=[s.get("t0", 0) + t - s["da"] for t in tt], opz=film.opzioni(f, s))
+    J = lambda s, tt: dict(file=f["scene_js"], nome=s["nome"], **formato.misura(f), tempi=[s.get("t0", 0) + t - s["da"] for t in tt], opz=film.opzioni(f, s))
     R = np.concatenate([F[..., :3] for F, _x in disegna([J(a, T[:3]), J(b, T[3:])], processi=2)]); return [round(float((R[i] != R[i + 1]).any(-1).mean() * 100), 2) for i in range(4)]
 
 

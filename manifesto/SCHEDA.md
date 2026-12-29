@@ -33,7 +33,7 @@ Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video sono test 
 1. Un video vero, con voce e sottotitoli: fatto con "The Italian Goodbye", approvato il 27/12.
 2. Il giorno: fatto, foglio `png/14_giorno.png` e video "The Two-Hour Rule" approvati il 27/12.
 3. Alex: **modello 3D in prova [PROPOSTA]** dal 27/12, scheda e rischi in `ALEX.md`. Il suo disegno approvato (V3) non si tocca. Manca la voce, che si rifarà più avanti.
-4. Il formato orizzontale: mai provato in un video (le inquadrature col nome sono già scritte anche per il 16:9).
+4. Il formato orizzontale: **abbozzo in prova [PROPOSTA]** dal 29/12, passi e criticità in `ORIZZONTALE.md`. Oggi arriva a circa 3-4 minuti di film: oltre non basta la memoria.
 5. Una prova su un telefono vero: i puntini pesano (circa 65 MB per 30 secondi) e i social ricomprimono.
 
 ## Cosa ha detto Giulio

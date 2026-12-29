@@ -1,6 +1,6 @@
-# Da dove si riparte (28/12/2026)
+# Da dove si riparte (29/12/2026)
 
-Due lavori separati, due sessioni. Ognuna parte dal `main`. Regole e nomi: `GUIDA.md` (come si fa un video), `NOMI.md` (tutto quello che si
+Tre lavori separati, tre sessioni. Ognuna parte dal `main`. Regole e nomi: `GUIDA.md` (come si fa un video), `NOMI.md` (tutto quello che si
 può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 
 ## 1. Il video di Cesare, "The Bill of Rome" (Giulio)
@@ -47,3 +47,10 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 - **Da guardare:** `png/22_alex.png`, `png/23_alex_facce.png`, clip con `python3 -m manifesto.film alex_prova --prova`.
 - **Codice:** `js/elementi/alex.js`. L'Alex ufficiale della V3 (`characters/`) non si tocca. La voce nuova viene dopo.
 - Dopo ogni modifica: `python3 -m manifesto.controllo` (i film chiusi devono restare identici) e `python3 -m manifesto.fogli alex alex_facce`.
+
+## 3. Il motore orizzontale (Giulio)
+> "Abbozziamo il motore orizzontale per Manifesto. Analizziamo i passi e le criticità" (Giulio, 29/12/2026)
+
+- **Stato:** PROVA, ramo `claude/elegant-mendel-oh5wfu`. Tutto in `ORIZZONTALE.md`: che cosa c'è, criticità misurate, i sette passi. Fatto il passo 1, si aspetta l'ok di Giulio.
+- **Da guardare:** `python3 -m manifesto.film bill_of_rome_2@orizzontale --prova` (8 minuti) e i fogli in `output/manifesto_orizzontale/`.
+- I film finiti non si toccano: `@orizzontale` li adatta al volo. Dopo ogni modifica `python3 -m manifesto.controllo` deve dire IDENTICO.

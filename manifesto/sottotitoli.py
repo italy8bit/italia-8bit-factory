@@ -9,10 +9,10 @@ I tempi delle parole vengono da regie/<film>_voce.json (li prepara voce.py), la 
 Di giorno: "testi": "manifesto_giorno" nella regia (ombra Navy al posto dell'alone acceso e nessuna fascia scura dietro)."""
 from __future__ import annotations
 import numpy as np
-from . import colori
+from . import colori, formato
 from .testi import _strato, larghezza, DIM
 from .font import misure
-ALTO, BASSO, MARGINE = 98, 508, 26          # zona sicura in verticale (y del fotogramma nativo) e margine ai lati
+# zona sicura e margini di ogni formato: formato.py
 MODI = {"normale": dict(h=30, glow=11, salto=(1.3, 1.16, 1.06, .97)), "grida": dict(h=40, glow=14, salto=(1.55, 1.3, 1.12, .95), trema=2), "sussurra": dict(h=22, glow=7, salto=(.8, .92)),
         "piatto": dict(h=28, glow=9, salto=()), "titolo": dict(h=44, glow=13, salto=(1.5, 1.26, 1.1, .95)), "sparse": dict(h=30, glow=11, salto=(1.6, 1.3, 1.1, .94))}
 
@@ -22,19 +22,19 @@ def _spazio(h): return max(2, misure(h)[1] // 2) + max(2, misure(h)[0])
 
 def impagina(b):
     """Dalla battuta (testo, tempi, scritta) alla lista delle parole con posto e tempi: [{p, x, y, h, da, a, via, chiave}]. y = alto delle lettere."""
-    s = b["scritta"]; modo = MODI[s.get("modo", "normale")]; W = b["parole"]; out, k = [], 0; pagine = s.get("pagine") or [[b["testo"]]]
+    s = b["scritta"]; modo = MODI[s.get("modo", "normale")]; F = formato.FORMATI[b.get("formato", "verticale")]; W = b["parole"]; out, k = [], 0; pagine = s.get("pagine") or [[b["testo"]]]
     if s.get("modo") == "sparse":
         for w, (x, y, h) in zip(W, s["sparse"]): out.append(dict(p=w["p"].strip(".…").upper(), x=x, y=y, h=h, da=w["da"], a=w["a"], via=b["a"] + s.get("resta", .3), chiave=False))
         return out
     for i, pag in enumerate(pagine):
-        H = s.get("h", modo["h"]); H = H[i] if isinstance(H, list) and isinstance(H[0], list) else H; H = H if isinstance(H, list) else [H] * len(pag); righe = []      # una misura per tutti, una per riga, o una per riga di ogni pagina
+        H = s.get("h", round(modo["h"] * F["lettere"])); H = H[i] if isinstance(H, list) and isinstance(H[0], list) else H; H = H if isinstance(H, list) else [H] * len(pag); righe = []      # una misura per tutti, una per riga, o una per riga di ogni pagina
         for r, h in zip(pag, H):
             ps = r.split(" ")
-            while sum(larghezza(p.replace("*", ""), h) for p in ps) + _spazio(h) * (len(ps) - 1) > 360 - 2 * MARGINE and h > 12: h -= 1
+            while sum(larghezza(p.replace("*", ""), h) for p in ps) + _spazio(h) * (len(ps) - 1) > F["w"] - 2 * F["margine"] and h > 12: h -= 1
             righe.append((ps, h))
-        alto = sum(h for _, h in righe) + 12 * (len(righe) - 1); y = s["y"] if "y" in s else BASSO - 8 - alto; n0 = k; pezzi = []
+        alto = sum(h for _, h in righe) + 12 * (len(righe) - 1); y = s["y"] if "y" in s else F["basso"] - 8 - alto; n0 = k; pezzi = []
         for ps, h in righe:
-            lar = [larghezza(p.replace("*", ""), h) for p in ps]; x = 180 - (sum(lar) + _spazio(h) * (len(ps) - 1)) // 2
+            lar = [larghezza(p.replace("*", ""), h) for p in ps]; x = F["w"] // 2 - (sum(lar) + _spazio(h) * (len(ps) - 1)) // 2
             for p, l in zip(ps, lar):
                 w = W[min(k, len(W) - 1)]; pezzi.append(dict(p=p.replace("*", ""), x=x + l // 2, y=y, h=h, da=w["da"], a=w["a"], chiave="*" in p)); x += l + _spazio(h); k += 1
             y += h + 12
@@ -45,9 +45,9 @@ def impagina(b):
     return out
 
 
-def da_sola(b, h=30, righe=2):
+def da_sola(b, h=None, righe=2):
     """La scritta quando nel copione non c'e': pagine di una o due righe, tagliate dove si respira. Le parole tra *asterischi* nel testo restano in Sun; "!" in fondo = piu' grande."""
-    T = [w for w in b.get("testo_segnato", b["testo"]).upper().split()]; grida = b["testo"].rstrip().endswith("!") and len(T) <= 5; h = 40 if grida else h; pag, ora = [], []; largo = 360 - 2 * MARGINE
+    T = [w for w in b.get("testo_segnato", b["testo"]).upper().split()]; grida = b["testo"].rstrip().endswith("!") and len(T) <= 5; F = formato.FORMATI[b.get("formato", "verticale")]; h = h or round((40 if grida else 30) * F["lettere"]); pag, ora = [], []; largo = F["w"] - 2 * F["margine"]
     entra = lambda ps: sum(larghezza(p.replace("*", ""), h) for p in ps) + _spazio(h) * (len(ps) - 1) <= largo
     def chiudi():
         if ora: pag.append([" ".join(r) for r in ora]); ora.clear()
@@ -69,7 +69,7 @@ def prepara(f):
     v = f.get("_voce");
     if not v: return []
     sole = f.get("scene_js") == "regista"      # nei film fatti col regista chi non ha la scritta la riceve da sola; "scritta": false = niente
-    B = sorted((dict(b, n=n, stacco=f.get("stacco", .115), tavolozza=f.get("testi"), scritta=b.get("scritta") or da_sola(b)) for n, b in v["battute"].items() if b.get("scritta") or (sole and b.get("scritta") is not False)), key=lambda b: b["da"]); P = [impagina(b) for b in B]
+    fo = f.get("formato", "verticale"); B = sorted((dict(b, n=n, formato=fo, stacco=f.get("stacco", .115), tavolozza=f.get("testi"), scritta=b.get("scritta") or da_sola(dict(b, formato=fo))) for n, b in v["battute"].items() if b.get("scritta") or (sole and b.get("scritta") is not False)), key=lambda b: b["da"]); P = [impagina(b) for b in B]
     for i in range(len(B) - 1):
         for q in P[i]: q["via"] = min(q["via"], P[i + 1][0]["da"] - B[i].get("stacco", .115))      # finisce di spegnersi prima che entri la parola nuova
     for b, ps in zip(B, P):      # "scritte_via" nella regia: {battuta: secondo} = la scritta esce prima di un cambio scena

@@ -5,7 +5,7 @@ BLOCCA = da correggere prima di far vedere; GUARDA = puo' andare, ma va guardato
 from __future__ import annotations
 import json, os, re, subprocess, sys, tempfile
 import numpy as np
-from . import film as FILM, sottotitoli, suono as S
+from . import film as FILM, formato, sottotitoli, suono as S
 from .regista import risolvi
 from .video import disegna, QUI
 ESITI = []
@@ -18,7 +18,7 @@ def di(ok, testo, blocca=False): ESITI.append((bool(ok), blocca)); print(("  ok 
 def regia(f, nome):
     print("\nREGIA"); D = f["durata"]; Q = f["scene"]; V = f.get("_voce") or {}; B = V.get("battute", {})
     di(abs(Q[0]["da"]) < 1e-6 and abs(Q[-1]["a"] - D) < 1e-6 and all(abs(a["a"] - b["da"]) < 1e-6 for a, b in zip(Q, Q[1:])), f"le scene coprono esattamente 0-{D:g} s", True)
-    di(D in (30, 60, 90, 300, 600, 900) or f.get("stato", "").startswith("PROVA"), f"durata {D:g} s (verticali 30, 60, 90)")
+    M = formato.di(f); di(D in M["durate"] or f.get("stato", "").startswith("PROVA"), f"durata {D:g} s ({f.get('formato', 'verticale')}: {', '.join(map(str, M['durate']))})")
     P = []
     for s in Q:
         if f["scene_js"] != "regista": P.append((s["da"], s["a"], "?", "?", s["n"])); continue
@@ -41,28 +41,28 @@ def regia(f, nome):
         for via in sorted({q["via"] for q in ps}):
             g = [q for q in ps if q["via"] == via]; sec = via - min(q["da"] for q in g); car = sum(len(q["p"]) for q in g) + len(g)
             if car / max(sec, .05) > 24: svelte.append(f"{g[0]['da']:.1f} s \"{' '.join(q['p'] for q in g)}\"")
-            if min(q["y"] for q in g) < 96 or max(q["y"] + q["h"] for q in g) > 512: fuori.append(f"{g[0]['da']:.1f} s")
+            if min(q["y"] for q in g) < M["alto"] or max(q["y"] + q["h"] for q in g) > M["limite"]: fuori.append(f"{g[0]['da']:.1f} s")
     di(not senza, "ogni battuta ha la sua scritta" + (": manca " + ", ".join(senza) if senza else "")); di(not svelte, "le scritte si leggono (meno di 24 lettere al secondo)" + (": " + "; ".join(svelte) if svelte else "")); di(not fuori, "le scritte stanno nella zona sicura" + (": " + ", ".join(fuori) if fuori else ""), True)
 
 
-def proietta(p, c):
-    """Un punto del mondo -> (x, y) sul fotogramma 360x640 e quanti pixel fa un metro li'. c = la camera della scena."""
+def proietta(p, c, w=360, h=640):
+    """Un punto del mondo -> (x, y) sul fotogramma w x h e quanti pixel fa un metro li'. c = la camera della scena."""
     pos, g = np.array(c["pos"], float), np.array(c["guarda"], float); a = g - pos; a /= np.linalg.norm(a); d = np.cross(a, [0, 1, 0]); d /= np.linalg.norm(d); s = np.cross(d, a); r = np.radians(c.get("rullio") or 0); v = np.array(p, float) - pos; z = v @ a
     if z < .1: return np.array([-9999., -9999.]), 1.
-    k = 320 / np.tan(np.radians(c["fov"] / 2)) / z; x, y = v @ d * k, v @ s * k; return np.array([180 + x * np.cos(r) - y * np.sin(r), 320 - x * np.sin(r) - y * np.cos(r)]), k
+    k = h / 2 / np.tan(np.radians(c["fov"] / 2)) / z; x, y = v @ d * k, v @ s * k; return np.array([w / 2 + x * np.cos(r) - y * np.sin(r), h / 2 - x * np.sin(r) - y * np.cos(r)]), k
 
 
 def visi(f):
     """Dove stanno le facce, due volte al secondo, in piccolo: la scritta non deve coprire gli occhi e chi parla si deve vedere."""
     if f["scene_js"] != "regista": return
-    lavori, dove = [], []
+    lavori, dove = [], []; M = formato.di(f); mw, mh = M["w"], M["h"]
     for s in f["scene"]:
-        T = list(np.arange(s["da"] + .2, s["a"], .5)); lavori.append(dict(file="regista", nome=s["nome"], w=72, h=128, tempi=[s.get("t0", 0) + t - s["da"] for t in T], opz=FILM.opzioni(f, s))); dove.append((s, T))
+        T = list(np.arange(s["da"] + .2, s["a"], .5)); lavori.append(dict(file="regista", nome=s["nome"], w=mw // 5, h=mh // 5, tempi=[s.get("t0", 0) + t - s["da"] for t in T], opz=FILM.opzioni(f, s))); dove.append((s, T))
     R = disegna(lavori, processi=4, grezzi=True); W = sottotitoli.prepara(f); coperti, persi, vuoti = [], [], []; B = (f.get("_voce") or {}).get("battute", {})
     for (s, T), (F, X) in zip(dove, R):
         chi = {(v.get("voce") or n): n for n, v in (s.get("opz") or {}).get("chi", {}).items()}
         for t, x, im in zip(T, X, F):
-            G = [(g["nome"], *(lambda p, k: (p, k * g.get("scala", 1)))(*proietta(np.array(g.get("occhi") or np.array(g["testa"]) + [0, .30, 0]), x["camera"]))) for g in x["gente"] if g.get("testa") and g.get("vis")]; dentro = [(n, p, k) for n, p, k in G if -10 < p[0] < 370 and 0 < p[1] < 640]      # gli occhi veri; per chi non ce li ha, .30 sopra il collo
+            G = [(g["nome"], *(lambda p, k: (p, k * g.get("scala", 1)))(*proietta(np.array(g.get("occhi") or np.array(g["testa"]) + [0, .30, 0]), x["camera"], mw, mh))) for g in x["gente"] if g.get("testa") and g.get("vis")]; dentro = [(n, p, k) for n, p, k in G if -10 < p[0] < mw + 10 and 0 < p[1] < mh]      # gli occhi veri; per chi non ce li ha, .30 sopra il collo
             if im[..., :3].std() < 6: vuoti.append(f"{t:.1f}")
             for _b, ps in W:
                 g = [q for q in ps if q["da"] <= t < q["via"]]
@@ -114,7 +114,7 @@ def doppioni():
 
 
 if __name__ == "__main__":
-    a = [x for x in sys.argv[1:] if not x.startswith("--")]; nome = a[0]; f = FILM.carica(nome); f["_nome"] = nome; regia(f, nome); doppioni(); visi(f)
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]; nome = a[0]; f = FILM.carica(nome); f["_nome"] = nome.split("@")[0]; nome = nome.replace("@", "_"); regia(f, nome); doppioni(); visi(f)
     if "--video" in sys.argv:
         c = [a[1]] if len(a) > 1 else [os.path.join(QUI, "clip", nome + x + ".mp4") for x in ("", "_prova")]; p = next((x for x in c if os.path.exists(x)), None)
         if p: print("\nfile: " + p); video(f, p); audio(f, p)

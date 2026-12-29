@@ -7,16 +7,16 @@ import argparse, hashlib, json, os, re, subprocess, tempfile, time
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
-from . import colori, sottotitoli
+from . import colori, formato, sottotitoli
 from .video import disegna, QUI
 from .testi import disegna as scrivi_testi
 from .base import bayer
-W, H = 360, 640
 CACHE = os.environ.get("MANIFESTO_CACHE") or os.path.join(tempfile.gettempdir(), "manifesto_film")
 
 
 def carica(nome):
-    """La regia; se il film ha una voce (regie/<nome>_voce.json, fatta da voce.py) la attacca in f["_voce"]."""
+    """La regia; se il film ha una voce (regie/<nome>_voce.json, fatta da voce.py) la attacca in f["_voce"]. "nome@orizzontale" = lo stesso film visto in 16:9 (formato.py)."""
+    if "@" in nome: base, come = nome.split("@"); f = formato.adatta(carica(base), come); f.setdefault("musica", base); return f
     f = json.load(open(os.path.join(QUI, "regie", nome + ".json"), encoding="utf8")); v = os.path.join(QUI, "regie", nome + "_voce.json")
     if os.path.exists(v): f["_voce"] = json.load(open(v, encoding="utf8"))
     elif os.path.exists(c := os.path.join(QUI, "regie", nome + "_copione.json")): from .regista import stima; f["_voce"] = stima(json.load(open(c, encoding="utf8")))      # niente registrazioni: tempi stimati, per la prova muta
@@ -53,9 +53,9 @@ def mosso(F, i, colonne=False):
     return F[k, :, j].swapaxes(0, 1) if colonne else F[k, j]
 
 
-def fotogrammi(f, quali=None, passo=1, w=W, h=H, processi=4, scie=8):
+def fotogrammi(f, quali=None, passo=1, w=None, h=None, processi=4, scie=8):
     """Disegna le scene (o le rilegge). Torna {n: array (fotogrammi, h, w, 3)}. Con "mosso": [da, a] nella regia quei secondi hanno le scie."""
-    os.makedirs(CACHE, exist_ok=True); out, fare = {}, []
+    os.makedirs(CACHE, exist_ok=True); out, fare = {}, []; w, h = w or formato.di(f)["w"], h or formato.di(f)["h"]
     for s in f["scene"]:
         if quali and s["n"] not in quali: continue
         n0, n1 = round(s["da"] * f["fps"]), round(s["a"] * f["fps"]); T = [s.get("t0", 0) + (i - n0) / f["fps"] for i in range(n0, n1, passo)]; mo = s.get("mosso") if passo == 1 else None; p = os.path.join(CACHE, f"{f['scene_js']}_{impronta(f, s)}_{s['n']}_{w}_{passo}{'_m%g_%g' % tuple(mo[:2]) if mo else ''}.npy")
@@ -120,7 +120,7 @@ def monta(f, F, passo=1, testi=True):
             t = i * passo / f["fps"]; img = fr[i]
             if vc and prima is not None and t < vc["dura"] - 1e-6: img[:] = varco(prima, img, (t + 1 / f["fps"]) / (vc["dura"] + 1 / f["fps"]), vc)
             if s.get("caldo"): img[:] = caldo(img, t, s["caldo"])
-            if testi and img.shape[1] == W:
+            if testi and img.shape[1] == formato.di(f)["w"]:
                 velo(img, s.get("testi", []), t); T = s["da"] + t
                 if pronte: velo(img, sottotitoli.veli(pronte, T), T)
                 scrivi_testi(img, s.get("testi", []), t, f["fps"]); sottotitoli.disegna(img, pronte, T, f["fps"]); firma(img)
@@ -130,11 +130,11 @@ def monta(f, F, passo=1, testi=True):
 
 def firma(img):
     from .font import scrivi
-    scrivi(img, "@8BITITALY", 12, 616, 10, 2, 2, glow=0, contorno=1)
+    scrivi(img, "@8BITITALY", 12, img.shape[0] - 24, 10, 2, 2, glow=0, contorno=1)
 
 
 def esporta(fr, path, fps, audio=None, crf=21, lato=1080, preset="medium"):      # 21: circa 65 MB per 30 s; i puntini del dithering pesano molto
-    h, w = fr[0].shape[:2]; k = lato // w; cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"] + (["-i", audio] if audio else [])
+    h, w = fr[0].shape[:2]; k = lato // min(w, h); cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"] + (["-i", audio] if audio else [])
     cmd += ["-vf", f"scale={w * k}:{h * k}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
     cmd += (["-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest"] if audio else []) + ["-movflags", "+faststart", path]; os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -153,9 +153,9 @@ def _colonna(film):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("film"); ap.add_argument("--bozza", action="store_true"); ap.add_argument("--scene"); ap.add_argument("--muto", action="store_true"); ap.add_argument("--esci"); ap.add_argument("--processi", type=int, default=4); ap.add_argument("--crf", type=int, default=21); ap.add_argument("--prova", action="store_true", help="prova animata: solo un file leggero 720x1280, da guardare prima del render completo"); a = ap.parse_args()
-    f = carica(a.film); quali = [int(x) for x in a.scene.split(",")] if a.scene else None; passo = 3 if a.bozza else 1; w, h = (W // 2, H // 2) if a.bozza else (W, H)
+    f = carica(a.film); quali = [int(x) for x in a.scene.split(",")] if a.scene else None; passo = 3 if a.bozza else 1; w, h = formato.misura(f, a.bozza).values(); clip = a.film.replace("@", "_")
     lavori = ProcessPoolExecutor(1); audio = None if a.muto or quali else lavori.submit(_colonna, a.film)      # la musica si suona mentre si monta
-    fr = monta(f, fotogrammi(f, quali, passo, w, h, a.processi), passo); fuori = a.esci or os.path.join(QUI, "clip", a.film + ("_bozza" if a.bozza else "_prova" if a.prova else "") + ".mp4"); wav = audio.result() if audio else None
+    fr = monta(f, fotogrammi(f, quali, passo, w, h, a.processi), passo); fuori = a.esci or os.path.join(QUI, "clip", clip + ("_bozza" if a.bozza else "_prova" if a.prova else "") + ".mp4"); wav = audio.result() if audio else None
     print(esporta(fr, fuori, f["fps"] // passo, wav, *((28, 720, "medium") if a.prova else (a.crf,))), len(fr), "fotogrammi")
     if passo == 1 and not quali and not a.prova: print(esporta(fr, fuori[:-4] + "_ipad.mp4", f["fps"], wav, 26, 720, "fast"), "copia leggera")
-    print(contatto(fr, fuori[:-4] + "_contatto.png", max(1, f["fps"] // passo // 2)))
+    print(contatto(fr, fuori[:-4] + "_contatto.png", max(1, f["fps"] // passo // 2), 10 if w < h else 6))
