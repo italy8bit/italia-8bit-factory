@@ -107,7 +107,7 @@ export class Modello {
   p(parte, fam, geo, o = {}) {
     let g = geo; if (o.s !== undefined) g = g.clone().scale(...(Array.isArray(o.s) ? o.s : [o.s, o.s, o.s])); else g = g.clone();
     if (o.rx) g.rotateX(o.rx); if (o.rz) g.rotateZ(o.rz); if (o.ry) g.rotateY(o.ry); g.translate(o.x || 0, o.y || 0, o.z || 0);
-    this.pezzi.push({ parte, fam: typeof fam === 'string' ? FAM[fam] : fam, g, su: o.su || 'radice', alfa: o.alfa, vetro: !!o.vetro, luce: o.luce || 0, motivo: MOTIVI[o.motivo || 'nessuno'], passo: o.passo || .2, fam2: o.colore2 ? FAM[o.colore2] : 0, lucido: o.lucido ?? 1, scuro: !!o.scuro, viso: !!o.viso, ombra: o.ombra ?? true, solo: o.solo, vivo: o.vivo }); return this;
+    this.pezzi.push({ parte, fam: typeof fam === 'string' ? FAM[fam] : fam, g, su: o.su || 'radice', alfa: o.alfa, vetro: !!o.vetro, luce: o.luce || 0, motivo: MOTIVI[o.motivo || 'nessuno'], passo: o.passo || .2, fam2: o.colore2 ? FAM[o.colore2] : 0, lucido: o.lucido ?? 1, scuro: !!o.scuro, viso: !!o.viso, ombra: o.ombra ?? true, solo: o.solo, vivo: o.vivo, mat: o.mat || 0, verso: o.verso || 0 }); return this;
   }
   /** Inserisce un altro modello come parte di questo (stesso contorno esterno). */
   metti(m, o = {}) { const g = m.radice; g.position.set(o.x || 0, o.y || 0, o.z || 0); g.rotation.set(o.rx || 0, o.ry || 0, o.rz || 0); g.scale.setScalar(o.s || 1); this.nodi[o.su || 'radice'].add(g); this.figli.push(m); if (o.nome) this.nodi[o.nome] = g; m.dentro = this; return m; }
