@@ -46,7 +46,7 @@ export function luogo(p, o = {}, z = {}) {
   if (['parete'].includes(C.lampi)) { for (const [s, zz, y] of [[-1, 1.4, 3.0], [1, -2.6, 3.1], [-1, -6.8, 3.0]]) S.lampione('parete', s * (L - .02), zz, -s * 90, {}, y); }
   else if (C.lampi === 'sospeso') for (const zz of [-1.2, -7]) S.lampione('sospeso', 0, zz, 0, { largo: 2 * L, y: 5.2 });
   else for (const [s, zz] of [[-1, -1.7], [1, -6.6]]) S.lampione(C.lampi, s * (L - .55), zz, s > 0 ? 180 : 0, {}, 0, C.lampi === 'led' ? .85 : .95);
-  const vasi = (s, zz, pianta) => S.arredo('vaso', { pianta }, s * (L - .38), zz, 0, 0, .72); vasi(-1, .1, 'limone'); vasi(1, 1.95, 'geranio'); vasi(1, -4.3, 'limone');
+  const vasi = (s, zz, pianta) => S.arredo('vaso', { pianta }, s * (L - .38), zz, 0, 0, .72); vasi(-1, -2.35, 'limone'); vasi(1, 1.95, 'geranio'); vasi(1, -4.3, 'limone');
   const sedia = S.piu(E.sedia({ colore: 'verde' }), -L + .52, -1.15, 72), P = { liguria: 'bici', roma: 'scooter', napoli: 'scooter', milano: 'bici', bologna: 'bici', amalfi: 'scooter', sicilia: null }[reg];
   if (P === 'scooter') S.piu(E.scooter({ colore: 'azzurro' }), L - .55, -1.6, -172, 0, .95); else if (P === 'bici') S.piu(E.bici({ colore: 'rosso' }), L - .45, -1.7, 186, 0, .98); else if (P !== null) S.c('cassette', { n: 2, inclina: true }, L - .6, -1.8, -60, 0, .95);
   if (reg === 'napoli') S.arredo('edicolaSacra', {}, L - .45, -4.4, -90, 0, .9); if (reg === 'alpi') S.arredo('fontanella', { colore: 'rosso' }, -L + .8, -4.0, 60);
