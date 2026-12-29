@@ -9,10 +9,13 @@
 import * as E from '/js/elementi/tutti.js';
 import { caso } from './forme.js';
 const FINO = 240, G = Math.PI / 180;      // secondi di vita preparati: piu' lunghi di qualunque film
+/** Tutti i nomi scritti in un posto devono esistere, anche quelli che in questo film non si vedono: cosi' uno sbaglio si scopre subito e non al minuto due. */
+const vero = (D, n, che, chi) => { if (!D || !D[n]) throw new Error(`vita, ${chi}: ${che} sconosciuto: ${n}`); };
+export function controlla(posti) { for (const v of posti || []) { const chi = v.nome || v.chi || v.e; if (v.e) { vero(E, v.e, 'elemento', chi); continue; } for (const g of [].concat(v.fa || 'fermo')) vero({ ...E.ANIME, ...E.ATTI, ...E.BAGNI }, Array.isArray(g) ? typeof g[0] === 'number' ? g[1] : g[0] : g, 'gesto', chi); for (const f of [].concat(v.facce || v.faccia || 'neutra')) vero(E.FACCE, Array.isArray(f) ? f[1] : f, 'faccia', chi); for (const [, c] of v.tiene || []) if (typeof c === 'string' && !(E.PRESE || {})[c]) vero(E, c, 'oggetto', chi); } return true; }
 /** Una fila di gesti (o di facce) che si alternano per sempre, con durate diverse per ognuno: due comparse non fanno mai la stessa cosa insieme. */
 function alterna(l, r, corta, lunga, fatto) { const K = []; let t = -8 - 6 * r(), i = Math.floor(r() * l.length); while (t < FINO) { K.push(fatto(t, l[i % l.length])); t += corta + (lunga - corta) * r(); i += l.length > 2 && r() < .25 ? 2 : 1; } K[0][0] = -99; return K; }
 export function popola(p, posti, quanto, { segno, chi, L }) {
-  if (!posti || !quanto) return []; const Q = quanto === true ? {} : typeof quanto === 'number' ? { quanti: quanto } : Array.isArray(quanto) ? { solo: quanto } : quanto, usati = new Set(Object.values(chi).map(a => a.volto)), presi = Object.values(chi).flatMap(a => [a.s0, ...a.va.map(v => v.a)]), R = []; let k = 0;
+  if (!posti || !quanto) return []; controlla(posti); const Q = quanto === true ? {} : typeof quanto === 'number' ? { quanti: quanto } : Array.isArray(quanto) ? { solo: quanto } : quanto, usati = new Set(Object.values(chi).map(a => a.volto)), presi = Object.values(chi).flatMap(a => [a.s0, ...a.va.map(v => v.a)]), R = []; let k = 0;
   for (const v of posti) {
     const nome = v.nome || (typeof v.chi === 'string' ? v.chi : v.e) || `n${k}`; k++; if (Q.solo && !Q.solo.includes(nome)) continue; if (Q.senza && Q.senza.includes(nome)) continue; if (Q.quanti !== undefined && R.length >= Q.quanti) break; if (typeof v.chi === 'string' && usati.has(v.chi)) continue;
     const s0 = segno(v.dove || (v.passeggia ? [...v.passeggia[0], 0] : 'centro')); if (v.y !== undefined) s0.y = v.y; if (Array.isArray(v.dove) && v.dove[4]) s0.tavola = v.dove[4]; const via = v.passeggia ? v.passeggia : [[s0.x, s0.z]]; if (!v.resta && presi.some(q => via.some(([x, z]) => Math.hypot(q.x - x, q.z - z) < (v.largo ?? .52)))) continue; const r = caso(k * 31 + 7);
