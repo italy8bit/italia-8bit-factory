@@ -101,8 +101,8 @@ export function basette(m, stile, { testaD, raggio, dir, confine: conf0 }) {
     // dove ogni ciocca si stacca dalla guancia: quando la guancia si muove, la ciocca le va dietro intera
     const PO = LC.map(q => { const p = q.C[6], r = hypot(...p); return [Math.atan2(p[0], p[2]), Math.asin(p[1] / r)]; });
     const M0 = normali(P0, R.I), PP = new Float64Array(n * 3), g = new T.BufferGeometry(), pos = new Float32Array(R.I.length * 3), nor = new Float32Array(R.I.length * 3); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3));
-    // trucco da cartone animato: quando la testa e' girata, le ciocche del lato lontano si aprono verso fuori, se no di loro si vede solo la gobba. m.occhio = dov'e' la camera (lo scrive il palco)
-    const lontano = () => { if (!m.occhio) return 0; const c = V(...m.occhio).applyMatrix4(m.nodi.cranio.matrixWorld.clone().invert()), a = -s * Math.atan2(c.x, c.z) / G; return sfuma(-6, 32, a) * (1 - sfuma(80, 110, a)); };
+    // trucco da cartone animato: quando la testa e' girata, le ciocche del lato lontano si aprono verso fuori, se no di loro si vede solo la gobba; oltre i 35-40 gradi rientrano, se no accanto all'occhio spuntano solo le puntine. m.occhio = dov'e' la camera (lo scrive il palco)
+    const lontano = () => { if (!m.occhio) return 0; const c = V(...m.occhio).applyMatrix4(m.nodi.cranio.matrixWorld.clone().invert()), a = -s * Math.atan2(c.x, c.z) / G; return sfuma(-6, 32, a) * (1 - sfuma(32, 46, a)); };
     const cen = (nl - 1) / 2, molle = (x, giu, su) => x < 0 ? -giu * Math.tanh(-x / giu) : su * Math.tanh(x / su);
     return t => {
       const b = m.bas?.[s] || {}, via = lontano(), due = (v, k) => Array.isArray(v) ? v[k] : v || 0, aria = 1 + 1.6 * (m.vento || 0), pi = b.piega || [[0, 0, 0], [0, 0, 0]], RT = LC.map((q, j) => {
