@@ -1,0 +1,115 @@
+{
+ "film": "sportello4_michelangelo",
+ "titolo": "Sportello 4: Michelangelo",
+ "stato": "PROVA",
+ "lingua": "it",
+ "durata": 30,
+ "loop": true,
+ "testi": "manifesto",
+ "idea": "I grandi della storia davanti all'unico vero ostacolo: l'ufficio. Michelangelo deve dipingere un soffitto e gli manca un modulo.",
+ "fatto": "VERO: Michelangelo dipinse la volta della Cappella Sistina fra il 1508 e il 1512 per papa Giulio II. INVENTATO: lo sportello, il modulo, la delega.",
+ "battute": [
+  {
+   "n": "01",
+   "chi": "fulvio",
+   "testo": "Avanti il *prossimo.*",
+   "regia": "a bored Italian public clerk, 56, flat, nasal, monotone, slow, tired, without looking up",
+   "prova": "sportello4_michelangelo/01_1",
+   "batte": [
+    "avanti",
+    0.5
+   ]
+  },
+  {
+   "n": "02",
+   "chi": "michelangelo",
+   "testo": "Devo dipingere un *soffitto.*",
+   "regia": "a grumpy Italian man, 60, deep gravelly male voice, proud, impatient, solemn",
+   "prova": "sportello4_michelangelo/02_3",
+   "batte": [
+    "devo",
+    3.0
+   ]
+  },
+  {
+   "n": "03",
+   "chi": "fulvio",
+   "testo": "Il *modulo* ce l'ha?",
+   "regia": "a bored Italian public clerk, 56, flat, nasal, monotone, a dull routine question, dead flat",
+   "prova": "sportello4_michelangelo/03_3",
+   "batte": [
+    "il",
+    5.5
+   ]
+  },
+  {
+   "n": "04",
+   "chi": "michelangelo",
+   "testo": "Mi manda il *Papa.*",
+   "regia": "a grumpy Italian man, 60, deep gravelly male voice, offended, slow, underlining every word",
+   "prova": "sportello4_michelangelo/04_3",
+   "batte": [
+    "mi",
+    7.5
+   ]
+  },
+  {
+   "n": "05",
+   "chi": "fulvio",
+   "testo": "E la *delega* del Papa?",
+   "regia": "a bored Italian public clerk, 56, flat, nasal, monotone, an innocent question, tiny sadistic joy",
+   "prova": "sportello4_michelangelo/05_4",
+   "batte": [
+    "e",
+    9.5
+   ]
+  },
+  {
+   "n": "06",
+   "chi": "michelangelo",
+   "testo": "Il *Papa!*",
+   "regia": "a grumpy Italian man, 60, deep gravelly male voice, bursting, furious, incredulous",
+   "prova": "sportello4_michelangelo/06_1",
+   "batte": [
+    "il",
+    12.0
+   ]
+  },
+  {
+   "n": "07",
+   "chi": "fulvio",
+   "testo": "Per la delega, sportello *tre.*",
+   "regia": "a bored Italian public clerk, 56, flat, nasal, monotone, sing-song bureaucratic, stamping",
+   "prova": "sportello4_michelangelo/07_3",
+   "batte": [
+    "per",
+    14.5
+   ]
+  },
+  {
+   "n": "08",
+   "chi": "michelangelo",
+   "testo": "Ma è *chiuso!*",
+   "regia": "a grumpy Italian man, 60, deep gravelly male voice, desperate, exploding",
+   "prova": "sportello4_michelangelo/08_3",
+   "batte": [
+    "ma",
+    18.0
+   ]
+  },
+  {
+   "n": "09",
+   "chi": "fulvio",
+   "testo": "Eh. Devono rifare il *soffitto.*",
+   "regia": "a bored Italian public clerk, 56, flat, nasal, monotone, after a sigh, satisfied, deadpan",
+   "prova": "sportello4_michelangelo/09_3",
+   "batte": [
+    "eh",
+    20.0
+   ],
+   "battiti": {
+    "devono": 20.9
+   }
+  }
+ ]
+}

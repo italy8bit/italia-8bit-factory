@@ -149,7 +149,9 @@ SUOLO = dict(accampamento="erba", bar="piastrelle", borgo="pietra", bottega="leg
 def ambiente_di(luogo, luce=None): q = DEI_LUOGHI.get(luogo, "aria"); q = q.get(luce, q["_"]) if isinstance(q, dict) else q; return [q] if isinstance(q, str) else list(q)
 
 
+from . import rumori      # noqa: E402  i suoni dei luoghi nuovi (animali, mezzi, attrezzi, ambienti): si aggiungono da soli agli elenchi qui sopra
 if __name__ == "__main__":
+    from . import effetti as _io; EFFETTI, COLPI, AMBIENTI = _io.EFFETTI, _io.COLPI, _io.AMBIENTI
     if len(sys.argv) < 2:
         for T, d in (("EFFETTI", EFFETTI), ("COLPI MUSICALI", COLPI), ("AMBIENTI", AMBIENTI)): print("\n" + T); [print(f"  {n:18s} {v[2]}") for n, v in d.items()]
     else: n = sys.argv[1]; x = AMBIENTI[n][0](6.) if n in AMBIENTI else (EFFETTI | COLPI)[n][0](); x = x if x.ndim == 2 else np.stack([x, x], 1); S.finisci(np.concatenate([x, np.zeros((SR // 2, 2))]), sys.argv[2] if len(sys.argv) > 2 else f"/tmp/{n}.wav", -18.)

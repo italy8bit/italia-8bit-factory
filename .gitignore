@@ -44,3 +44,5 @@ manifesto/clip/bill_of_rome_2_contatto.png
 manifesto/clip/*_prova_qa.*
 output/manifesto_prima_dopo.png
 output/guarda/
+# le voci tagliate dei tre video di presentazione: si rifanno dai campioni in manifesto/voci/compagnia/ con voce_studio.py prepara
+manifesto/voci/compagnia_[0-9]/

@@ -1,0 +1,275 @@
+{
+ "titolo": "La compagnia: ancora abitanti",
+ "stato": "PROVA",
+ "idea": "Una passerella per scegliere: ogni personaggio nella sua casa, col suo gesto e la sua voce. Il numero in alto e' quello della scheda (COMPAGNIA.pdf).",
+ "fatto": "I personaggi veri dicono battute inventate: i fatti storici stanno nelle schede.",
+ "lingua": "it",
+ "durata": 170.0,
+ "loop": false,
+ "battute": [
+  {
+   "n": "24",
+   "chi": "italo",
+   "testo": "Il giallo è un *verde* *maturo.* Prima, seconda, terza. E poi il silenzio. Quello, ragazzi, è la *curva.*",
+   "regia": "a retired racing driver from Emilia, 68, raspy smoker voice, cool, cinematic, thrill in every pause",
+   "prova": "compagnia/it_italo_1",
+   "batte": [
+    "il",
+    3.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "25",
+   "chi": "tito",
+   "testo": "Non posso parlare! Proteggo la *voce!* La voce è un *cristallo!* Un cristallo, capite? Un *caffè,* grazie.",
+   "regia": "an operatic tenor from Parma, 52, resonant, huge, rolling, over-dramatic, almost singing, vain and lovable",
+   "prova": "compagnia/it_tito_2",
+   "batte": [
+    "non",
+    9.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "26",
+   "chi": "ugo",
+   "testo": "Cinquanta chilometri. Tutti *in* *salita.* Anche il ritorno. Poi la *brioche.* Due, che il corpo le brucia.",
+   "regia": "an amateur cyclist from Bergamo, 54, out of breath, proud, hoarse Lombard accent, comic panting",
+   "prova": "compagnia/it_ugo_2",
+   "batte": [
+    "cinquanta",
+    18.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "27",
+   "chi": "renata",
+   "testo": "Siamo in diretta davanti a questo *portone.* Il portone, come vedete, è chiuso. Era *chiuso* anche ieri. Restate con noi.",
+   "regia": "an Italian TV news reporter, 42, polished, urgent, dramatic broadcast tone, slightly absurd seriousness",
+   "prova": "compagnia/it_renata_2",
+   "batte": [
+    "siamo",
+    26.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "28",
+   "chi": "gualtiero",
+   "testo": "Signore e signori, *buonasera!* Stasera, una sorpresa incredibile, che vi diremo… dopo la *pubblicità!*",
+   "regia": "an Italian TV host, man, 60, glossy deep male voice, booming, big showman, stretched vowels, smiling",
+   "prova": "compagnia/it_gualtiero_5",
+   "batte": [
+    "signore",
+    34.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "29",
+   "chi": "kevin",
+   "testo": "Boh. Cioè, arrivo. Sono praticamente *in* *strada.* Cioè, tipo, sono a *letto.*",
+   "regia": "a bored Italian teenager, 16, mumbling, low energy, cracking voice, monotone, half asleep",
+   "prova": "compagnia/it_kevin_2",
+   "batte": [
+    "boh",
+    44.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "30",
+   "chi": "giada",
+   "testo": "Fermi tutti, lo rifacciamo! Nonna, tu versa il *sugo,* ma naturale. Più *naturale!* Guarda in camera!",
+   "regia": "a young Italian content creator, 23, bubbly, quick, high, uptalk, charming, over-excited",
+   "prova": "compagnia/it_giada_1",
+   "batte": [
+    "fermi",
+    51.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "31",
+   "chi": "sofia",
+   "testo": "*Perché* il treno è in ritardo? E *perché* sei arrabbiato? E *perché* non sei partito ieri?",
+   "regia": "A seven-year-old Italian girl with a clear, sweet, natural child voice, curious, calm",
+   "prova": "compagnia/it_sofia_6",
+   "batte": [
+    "perché",
+    57.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "32",
+   "chi": "leo",
+   "testo": "Veramente, il Colosseo non si chiamava così. Si chiamava *Anfiteatro* *Flavio.* Posso andare in *bagno?*",
+   "regia": "an Italian boy, 9 years old, clear child voice, precise, polite, a bit pedantic, adorable",
+   "prova": "compagnia/it_leo_4",
+   "batte": [
+    "veramente",
+    64.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "33",
+   "chi": "samira",
+   "testo": "Signora, il *colpo* *d'aria* non esiste. No, nemmeno coi capelli bagnati. Va bene, la metto, la *maglietta.*",
+   "regia": "a young Italian doctor from Bologna, 36, warm, calm, intelligent, gently ironic, clear diction",
+   "prova": "compagnia/it_samira_2",
+   "batte": [
+    "signora",
+    72.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "34",
+   "chi": "amadou",
+   "testo": "La *panna?* Nella carbonara? Va bene. *Esci.* No, dico davvero. Fuori dalla mia cucina.",
+   "regia": "a young chef from Bergamo, 28, warm baritone, passionate, precise, mock outrage, great timing",
+   "prova": "compagnia/it_amadou_1",
+   "batte": [
+    "la",
+    81.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "35",
+   "chi": "li",
+   "testo": "*Il* *solito?* Macchiato caldo, vetro, e due lamentele sul lavoro. Le lamentele le offre la *casa.*",
+   "regia": "a young woman bartender from Prato, 31, quick, witty, Tuscan sing-song, friendly teasing",
+   "prova": "compagnia/it_li_2",
+   "batte": [
+    "il",
+    89.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "36",
+   "chi": "rosa",
+   "testo": "C'è una *raccomandata.* Respiri. No, non è verde. È rosa. Come me. Ma *peggio.*",
+   "regia": "a cheerful postwoman from Marche, 37, bright, kind, slightly breathless, sympathetic",
+   "prova": "compagnia/it_rosa_2",
+   "batte": [
+    "c'è",
+    97.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "37",
+   "chi": "ottavio",
+   "testo": "Il castello è in *ristrutturazione.* Dal *millesettecentotré.* Nel frattempo, gradirei un posto a sedere.",
+   "regia": "an impoverished old baron, 71, aristocratic, rolling soft r, slow, faded grandeur, exquisite manners",
+   "prova": "compagnia/it_ottavio_1",
+   "batte": [
+    "il",
+    104.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "38",
+   "chi": "gaetano",
+   "testo": "Il treno delle *otto* *e* *dodici* arriverà alle otto e dodici. Di *domani.* Ci scusiamo per il disagio.",
+   "regia": "an Italian station master, 57, solemn announcer tone, resonant, dignified, apologetic, slow",
+   "prova": "compagnia/it_gaetano_1",
+   "batte": [
+    "il",
+    112.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "39",
+   "chi": "ettore",
+   "testo": "Io non commento. *Non* *commento!* Ma se quello era rigore, io sono un vaso di *basilico!*",
+   "regia": "an Italian man, 35, football fan, hoarse low male voice from shouting, wounded, explosive crescendo",
+   "prova": "compagnia/it_ettore_3",
+   "batte": [
+    "io",
+    119.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "40",
+   "chi": "toni",
+   "testo": "Dottore, la schiena mi fa male. Sempre. Poi parte *il* *basso.* E la schiena, *guarisce.*",
+   "regia": "a disco king from Riccione, 47, silky, groovy, rhythmic, self-irony, seventies radio DJ warmth",
+   "prova": "compagnia/it_toni_2",
+   "batte": [
+    "dottore",
+    125.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "41",
+   "chi": "wanda",
+   "testo": "Vedo… vedo una *luce.* Vedo una busta. Vedo… una *bolletta.* Centoquaranta euro. Più *IVA.*",
+   "regia": "an Italian TV fortune teller, 63, husky, mysterious, theatrical whisper, sudden practical tone",
+   "prova": "compagnia/it_wanda_1",
+   "batte": [
+    "vedo",
+    132.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "42",
+   "chi": "priamo",
+   "testo": "*Dipende.* Se lei mi chiede da che cosa, dipende anche quello. Sono *duecento* *euro.*",
+   "regia": "a Tuscan lawyer, 62, pompous, low, deliberate, each word weighed like gold, sly",
+   "prova": "compagnia/it_priamo_1",
+   "batte": [
+    "dipende",
+    139.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "43",
+   "chi": "virgilio",
+   "testo": "Alla vostra sinistra, duemila anni di *storia.* Alla vostra destra, il *bar.* Eravamo venti. Siamo *diciannove.*",
+   "regia": "an Italian man, 39, tour guide, warm male voice, lively storyteller, educated, tired, quick wit",
+   "prova": "compagnia/it_virgilio_4",
+   "batte": [
+    "alla",
+    145.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "44",
+   "chi": "brandon",
+   "testo": "Well, would you look at that. Honey, come here. One *cappuccino,* please, and another *pizza.* Yes. *After* the pizza.",
+   "regia": "A big old Texan man with a very low, husky, relaxed voice, chuckling",
+   "prova": "compagnia/en_brandon_7",
+   "batte": [
+    "well",
+    153.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "45",
+   "chi": "kelly",
+   "testo": "Excuse me, it's *six* *o'clock.* Dinner time! Why is everything closed? What do you mean, *three* more hours?",
+   "regia": "a warm American woman, 44, curious, polite, midwestern, delighted and slightly confused",
+   "prova": "compagnia/en_kelly_2",
+   "batte": [
+    "excuse",
+    161.05
+   ],
+   "pausa": 0.36
+  }
+ ]
+}

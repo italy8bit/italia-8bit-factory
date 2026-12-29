@@ -3,7 +3,7 @@ Uso: python3 -m manifesto.film caffe_sospeso [--bozza] [--prova] [--scene 1,4] [
   --bozza = disegno piccolo e veloce, 10 fotogrammi al secondo; --prova = la prova animata da far vedere (720x1280, file leggero); senza niente = il render completo.
 I fotogrammi 3D restano in una cartella temporanea: cambiare testi, musica o colori (colori.py) non li ridisegna."""
 from __future__ import annotations
-import argparse, hashlib, json, os, re, subprocess, tempfile, time
+import argparse, hashlib, itertools, json, os, re, subprocess, tempfile, time
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
@@ -66,18 +66,23 @@ def mosso(F, i, colonne=False):
 
 
 def fotogrammi(f, quali=None, passo=1, w=W, h=H, processi=4, scie=8):
-    """Disegna le scene (o le rilegge). Torna {n: array (fotogrammi, h, w, 3)}. Con "mosso": [da, a] nella regia quei secondi hanno le scie."""
+    """Disegna le scene (o le rilegge). Torna {n: array (fotogrammi, h, w, 3)}, letti dal disco quando servono: anche un film di dieci minuti sta in memoria. Con "mosso": [da, a] nella regia quei secondi hanno le scie."""
     os.makedirs(CACHE, exist_ok=True); out, fare = {}, []
     for s in f["scene"]:
         if quali and s["n"] not in quali: continue
         n0, n1 = round(s["da"] * f["fps"]), round(s["a"] * f["fps"]); T = [s.get("t0", 0) + (i - n0) / f["fps"] for i in range(n0, n1, passo)]; mo = s.get("mosso") if passo == 1 else None; p = os.path.join(CACHE, f"{f['scene_js']}_{impronta(f, s)}_{s['n']}_{w}_{passo}{'_m%g_%g' % tuple(mo[:2]) if mo else ''}.npy")
-        if os.path.exists(p): out[s["n"]] = np.load(p); continue
+        if os.path.exists(p): out[s["n"]] = np.load(p, mmap_mode="r"); continue
         P = [scie if mo and mo[0] <= i / f["fps"] < mo[1] else 1 for i in range(len(T))]; fare.append((s, T, p, P, [t + (.9 / f["fps"] * ((k + .5) / q - .5) if q > 1 else 0) for t, q in zip(T, P) for k in range(q)]))
     if fare:
-        t = time.time(); R = disegna([dict(file=f["scene_js"], nome=s["nome"], w=w, h=h, tempi=J, opz=opzioni(f, s)) for s, _t, _p, _q, J in fare], processi=processi, grezzi=True)
-        for (s, _t, p, P, _j), (F, _x) in zip(fare, R):
-            q = np.concatenate([[0], np.cumsum(P)]); out[s["n"]] = np.stack([F[a, ..., :3] if b - a == 1 else mosso(F[a:b, ..., :3], i) for i, (a, b) in enumerate(zip(q[:-1], q[1:]))]); np.save(p, out[s["n"]])
-        print(f"disegnati {sum(len(x[4]) for x in fare)} fotogrammi in {time.time() - t:.0f} s")
+        t = time.time(); gruppi = [[]]
+        for x in fare:      # poche scene per volta: i fotogrammi di un film lungo, tutti insieme, non stanno in memoria
+            if gruppi[-1] and sum(len(y[4]) for y in gruppi[-1]) + len(x[4]) > 1200: gruppi.append([])
+            gruppi[-1].append(x)
+        for i, g in enumerate(gruppi):
+            R = disegna([dict(file=f["scene_js"], nome=s["nome"], w=w, h=h, tempi=J, opz=opzioni(f, s)) for s, _t, _p, _q, J in g], processi=processi, grezzi=True)
+            for s, _t, p, P, _j in g: F = R.pop(0)[0]; q = np.concatenate([[0], np.cumsum(P)]); np.save(p, np.stack([F[a, ..., :3] if b - a == 1 else mosso(F[a:b, ..., :3], i) for i, (a, b) in enumerate(zip(q[:-1], q[1:]))])); out[s["n"]] = np.load(p, mmap_mode="r")
+            if len(gruppi) > 1: print(f"  parte {i + 1} di {len(gruppi)}: {time.time() - t:.0f} s", flush=True)
+        print(f"disegnati {sum(len(x[4]) for x in fare)} fotogrammi in {time.time() - t:.0f} s", flush=True)
     return out
 
 
@@ -124,7 +129,12 @@ def varco(prima, dopo, u, c):
 
 def monta(f, F, passo=1, testi=True):
     """Testi e firma sopra le scene. Torna la lista dei fotogrammi nativi in ordine."""
-    out = []; pronte = sottotitoli.prepara(f); coda = None
+    return list(scorre(f, F, passo, testi))
+
+
+def scorre(f, F, passo=1, testi=True):
+    """Come monta, ma un fotogramma per volta: in memoria c'e' solo la scena che passa."""
+    pronte = sottotitoli.prepara(f); coda = None
     for s in f["scene"]:
         if s["n"] not in F: continue
         fr = colori.ORA.scambia(F[s["n"]]); fr = stabilizza(fr, False) if passo == 1 else fr.copy(); prima, coda = coda, fr[-1].copy(); vc = s.get("varco")
@@ -136,8 +146,7 @@ def monta(f, F, passo=1, testi=True):
                 velo(img, s.get("testi", []), t); T = s["da"] + t
                 if pronte: velo(img, sottotitoli.veli(pronte, T), T)
                 scrivi_testi(img, s.get("testi", []), t, f["fps"]); sottotitoli.disegna(img, pronte, T, f["fps"]); firma(img)
-            out.append(img)
-    return out
+            yield img
 
 
 def firma(img):
@@ -146,12 +155,22 @@ def firma(img):
 
 
 def esporta(fr, path, fps, audio=None, crf=21, lato=1080, preset="medium"):      # 21: circa 65 MB per 30 s; i puntini del dithering pesano molto
-    h, w = fr[0].shape[:2]; k = lato // w; cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"] + (["-i", audio] if audio else [])
+    """fr = una lista di fotogrammi o la fila che esce da scorre()."""
+    fr = iter(fr); primo = next(fr); h, w = primo.shape[:2]; k = lato // w; cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"] + (["-i", audio] if audio else [])
     cmd += ["-vf", f"scale={w * k}:{h * k}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
     cmd += (["-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest"] if audio else []) + ["-movflags", "+faststart", path]; os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for x in fr: p.stdin.write(x.tobytes())
+    for x in itertools.chain([primo], fr): p.stdin.write(x.tobytes())
     p.stdin.close(); assert p.wait() == 0; return path
+
+
+class Assaggio:
+    """Lascia passare i fotogrammi, li conta e ne tiene uno ogni tanto per il foglio di contatto."""
+    def __init__(s, fr, ogni): s.fr, s.ogni, s.tenuti, s.n = fr, ogni, [], 0
+    def __iter__(s):
+        for x in s.fr:
+            if s.n % s.ogni == 0: s.tenuti.append(x.copy())
+            s.n += 1; yield x
 
 
 def contatto(fr, path, ogni, col=10):
@@ -167,7 +186,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("film"); ap.add_argument("--bozza", action="store_true"); ap.add_argument("--scene"); ap.add_argument("--muto", action="store_true"); ap.add_argument("--esci"); ap.add_argument("--processi", type=int, default=4); ap.add_argument("--crf", type=int, default=21); ap.add_argument("--prova", action="store_true", help="prova animata: solo un file leggero 720x1280, da guardare prima del render completo"); a = ap.parse_args()
     f = carica(a.film); quali = [int(x) for x in a.scene.split(",")] if a.scene else None; passo = 3 if a.bozza else 1; w, h = (W // 2, H // 2) if a.bozza else (W, H)
     lavori = ProcessPoolExecutor(1); audio = None if a.muto or quali else lavori.submit(_colonna, a.film)      # la musica si suona mentre si monta
-    fr = monta(f, fotogrammi(f, quali, passo, w, h, a.processi), passo); fuori = a.esci or os.path.join(QUI, "clip", a.film + ("_bozza" if a.bozza else "_prova" if a.prova else "") + ".mp4"); wav = audio.result() if audio else None
-    print(esporta(fr, fuori, f["fps"] // passo, wav, *((28, 720, "medium") if a.prova else (a.crf,))), len(fr), "fotogrammi")
-    if passo == 1 and not quali and not a.prova: print(esporta(fr, fuori[:-4] + "_ipad.mp4", f["fps"], wav, 26, 720, "fast"), "copia leggera")
-    print(contatto(fr, fuori[:-4] + "_contatto.png", max(1, f["fps"] // passo // 2)))
+    F = fotogrammi(f, quali, passo, w, h, a.processi); fr = Assaggio(scorre(f, F, passo), max(1, f["fps"] // passo // 2)); fuori = a.esci or os.path.join(QUI, "clip", a.film + ("_bozza" if a.bozza else "_prova" if a.prova else "") + ".mp4"); wav = audio.result() if audio else None
+    print(esporta(fr, fuori, f["fps"] // passo, wav, *((28, 720, "medium") if a.prova else (a.crf,))), fr.n, "fotogrammi")
+    if passo == 1 and not quali and not a.prova: print(esporta(scorre(f, F, passo), fuori[:-4] + "_ipad.mp4", f["fps"], wav, 26, 720, "fast"), "copia leggera")
+    print(contatto(fr.tenuti, fuori[:-4] + "_contatto.png", 1))

@@ -1,0 +1,3870 @@
+{
+ "titolo": "La compagnia: ancora abitanti",
+ "stato": "PROVA",
+ "idea": "Una passerella per scegliere: ogni personaggio nella sua casa, col suo gesto e la sua voce. Il numero in alto e' quello della scheda (COMPAGNIA.pdf).",
+ "fatto": "I personaggi veri dicono battute inventate: i fatti storici stanno nelle schede.",
+ "lingua": "it",
+ "durata": 170.0,
+ "loop": false,
+ "scene_js": "regista",
+ "fps": 30,
+ "bpm": 120,
+ "stacco": 0.15,
+ "testi": "manifesto",
+ "suono": {
+  "musica": [
+   {
+    "umore": "dolcevita",
+    "da": 0.0,
+    "a": 9.0,
+    "volume": 0
+   },
+   {
+    "umore": "epico",
+    "da": 9.0,
+    "a": 17.5,
+    "volume": 0
+   },
+   {
+    "umore": "furbo",
+    "da": 17.5,
+    "a": 26.0,
+    "volume": 0
+   },
+   {
+    "umore": "tensione",
+    "da": 26.0,
+    "a": 33.5,
+    "volume": 0
+   },
+   {
+    "umore": "trionfo",
+    "da": 33.5,
+    "a": 43.5,
+    "volume": 0
+   },
+   {
+    "umore": "ottobit",
+    "da": 43.5,
+    "a": 57.0,
+    "volume": 0
+   },
+   {
+    "umore": "racconto",
+    "da": 57.0,
+    "a": 72.0,
+    "volume": 0
+   },
+   {
+    "umore": "tenerezza",
+    "da": 72.0,
+    "a": 80.5,
+    "volume": 0
+   },
+   {
+    "umore": "duello",
+    "da": 80.5,
+    "a": 89.0,
+    "volume": 0
+   },
+   {
+    "umore": "dolcevita",
+    "da": 89.0,
+    "a": 104.0,
+    "volume": 0
+   },
+   {
+    "umore": "settecento",
+    "da": 104.0,
+    "a": 111.5,
+    "volume": 0
+   },
+   {
+    "umore": "marcia",
+    "da": 111.5,
+    "a": 119.0,
+    "volume": 0
+   },
+   {
+    "umore": "epico",
+    "da": 119.0,
+    "a": 125.0,
+    "volume": 0
+   },
+   {
+    "umore": "twist",
+    "da": 125.0,
+    "a": 132.0,
+    "volume": 0
+   },
+   {
+    "umore": "mistero",
+    "da": 132.0,
+    "a": 139.0,
+    "volume": 0
+   },
+   {
+    "umore": "furbo",
+    "da": 139.0,
+    "a": 145.0,
+    "volume": 0
+   },
+   {
+    "umore": "roma",
+    "da": 145.0,
+    "a": 152.5,
+    "volume": 0
+   },
+   {
+    "umore": "tarantella",
+    "da": 152.5,
+    "a": 170.0,
+    "volume": 0
+   }
+  ],
+  "effetti": [
+   [
+    0.1,
+    "applauso",
+    -8,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    4.57,
+    "auto_passa",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    17.0,
+    "applauso",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    17.6,
+    "bici",
+    -10.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    26.1,
+    "tuono",
+    -14.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    32.85,
+    "porta_chiude",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    33.6,
+    "sigla",
+    -10.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    42.74,
+    "applauso",
+    -6.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    43.6,
+    "notifica",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    50.6,
+    "foto",
+    -6.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    55.59,
+    "foto",
+    -6.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    69.32,
+    "giusto",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    82.623,
+    "sbagliato",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    88.37,
+    "porta_sbatte",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    89.1,
+    "caffe",
+    -12.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    95.943,
+    "tazzina",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    96.6,
+    "campanello",
+    -10.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    111.053,
+    "crollo",
+    -16.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    111.6,
+    "annuncio",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    118.29,
+    "treno_fischio",
+    -12.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    124.39,
+    "boato",
+    -12.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    132.1,
+    "gong",
+    -14.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    135.973,
+    "scontrino",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    144.41,
+    "moneta",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    153.522,
+    "foto",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    160.6,
+    "campana",
+    -14.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    167.3,
+    "applauso",
+    -4,
+    {
+     "pan": 0
+    }
+   ]
+  ]
+ },
+ "scene": [
+  {
+   "n": 1,
+   "nome": "scena",
+   "titolo": "Tutti in scena",
+   "succede": "Tutti in fila sul palco",
+   "testi": [
+    {
+     "testo": "LA *COMPAGNIA*",
+     "da": 0.15,
+     "a": 2.4,
+     "y": 100,
+     "h": 32,
+     "entra": "neon",
+     "passo": 0.06,
+     "velo": 0.5
+    },
+    {
+     "testo": "ANCORA ABITANTI",
+     "da": 0.6,
+     "a": 2.4,
+     "y": 144,
+     "h": 18,
+     "entra": "fisso",
+     "glow": 7,
+     "velo": 0.5
+    }
+   ],
+   "opz": {
+    "luogo": "teatro",
+    "luce": "piena",
+    "set": {
+     "sipario": 0,
+     "apre": [
+      0.05,
+      0.9
+     ],
+     "pubblico": true
+    },
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "giada": {
+      "dove": [
+       -0.72,
+       1.55,
+       6
+      ]
+     },
+     "toni": {
+      "dove": [
+       0.0,
+       1.55,
+       0
+      ]
+     },
+     "sofia": {
+      "dove": [
+       0.72,
+       1.55,
+       -6
+      ]
+     },
+     "amadou": {
+      "dove": [
+       -1.02,
+       0.25,
+       9
+      ]
+     },
+     "tito": {
+      "dove": [
+       -0.34,
+       0.25,
+       3
+      ]
+     },
+     "kelly": {
+      "dove": [
+       0.34,
+       0.25,
+       -3
+      ]
+     },
+     "gualtiero": {
+      "dove": [
+       1.02,
+       0.25,
+       -9
+      ]
+     }
+    },
+    "azioni": {
+     "giada": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.2,
+       "scatta"
+      ]
+     ],
+     "toni": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.29,
+       "balla"
+      ]
+     ],
+     "sofia": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.38,
+       "indica"
+      ]
+     ],
+     "amadou": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.47,
+       "nono"
+      ]
+     ],
+     "tito": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.56,
+       "canta"
+      ]
+     ],
+     "kelly": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.65,
+       "legge"
+      ]
+     ],
+     "gualtiero": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.74,
+       "presenta"
+      ]
+     ]
+    },
+    "facce": {
+     "giada": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "toni": [
+      [
+       -9,
+       "complice"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "sofia": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "amadou": [
+      [
+       -9,
+       "scandalizzata"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "tito": [
+      [
+       -9,
+       "innamorata"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "kelly": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "gualtiero": [
+      [
+       -9,
+       "ride"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ]
+    },
+    "guarda": {
+     "giada": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "toni": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "sofia": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "amadou": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "tito": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "kelly": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "gualtiero": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0,
+       2.55,
+       6.3
+      ],
+      "guarda": [
+       0,
+       1.22,
+       0.6
+      ],
+      "fov": 38,
+      "mossa": "avanti",
+      "quanto": 0.1
+     }
+    ],
+    "tiene": {
+     "giada": [
+      [
+       "D",
+       "fotocameraM",
+       0.15,
+       99
+      ]
+     ],
+     "kelly": [
+      [
+       "D",
+       "libroAperto",
+       0.6,
+       99
+      ]
+     ]
+    }
+   },
+   "da": 0,
+   "a": 2.5
+  },
+  {
+   "n": 2,
+   "nome": "scena",
+   "titolo": "Italo",
+   "succede": "Ogni strada è una pista, ogni semaforo una griglia di partenza.",
+   "testi": [
+    {
+     "testo": "*24* ITALO",
+     "da": 0.12,
+     "a": 1.95,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "L'EX CORRIDORE",
+     "da": 0.4,
+     "a": 1.95,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*24* ITALO",
+     "da": 2.25,
+     "a": 6.5,
+     "y": 97,
+     "h": 13,
+     "x": 58,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "distributore",
+    "luce": "pomeriggio",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "italo": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "italo",
+      "lato": 14.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 1.95,
+      "piano": "mezza",
+      "chi": "italo",
+      "lato": -12.0
+     },
+     {
+      "da": 3.44,
+      "piano": "primo",
+      "chi": "italo",
+      "lato": 10.0
+     }
+    ],
+    "facce": {
+     "italo": [
+      [
+       -9,
+       "furba"
+      ],
+      [
+       1.482,
+       "fiera"
+      ],
+      [
+       2.8,
+       "brilla"
+      ],
+      [
+       3.883,
+       "malinconica"
+      ],
+      [
+       5.35,
+       "beata"
+      ]
+     ]
+    },
+    "azioni": {
+     "italo": [
+      [
+       -9,
+       "fianchi"
+      ],
+      [
+       0.513,
+       "idea"
+      ],
+      [
+       1.92,
+       "volante"
+      ],
+      [
+       3.493,
+       "silenzio"
+      ],
+      [
+       4.43,
+       "racconta"
+      ]
+     ]
+    },
+    "guarda": {
+     "italo": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 2.5,
+   "a": 9.0
+  },
+  {
+   "n": 3,
+   "nome": "scena",
+   "titolo": "Tito",
+   "succede": "Vive in un'opera. Anche il pane lo chiede in do maggiore.",
+   "testi": [
+    {
+     "testo": "*25* TITO",
+     "da": 0.12,
+     "a": 1.962,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL TENORE",
+     "da": 0.4,
+     "a": 1.962,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*25* TITO",
+     "da": 2.262,
+     "a": 8.5,
+     "y": 97,
+     "h": 13,
+     "x": 53,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "teatro",
+    "luce": "occhio",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "tito": {
+      "dove": "proscenio"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "tito",
+      "lato": -10.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 1.962,
+      "piano": "mezza",
+      "chi": "tito",
+      "lato": 12.0
+     },
+     {
+      "da": 6.48,
+      "piano": "primo",
+      "chi": "tito",
+      "lato": -6.0
+     }
+    ],
+    "facce": {
+     "tito": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       0.49,
+       "scandalizzata"
+      ],
+      [
+       2.19,
+       "fiera"
+      ],
+      [
+       3.59,
+       "estasiata"
+      ],
+      [
+       5.72,
+       "commossa"
+      ],
+      [
+       6.74,
+       "contenta"
+      ]
+     ]
+    },
+    "azioni": {
+     "tito": [
+      [
+       -9,
+       "canta"
+      ],
+      [
+       0.4,
+       "stop"
+      ],
+      [
+       1.932,
+       "canta"
+      ],
+      [
+       6.45,
+       "porge"
+      ]
+     ]
+    },
+    "guarda": {
+     "tito": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 9.0,
+   "a": 17.5
+  },
+  {
+   "n": 4,
+   "nome": "scena",
+   "titolo": "Ugo",
+   "succede": "Bicicletta da campione, sosta al bar da campione.",
+   "testi": [
+    {
+     "testo": "*26* UGO",
+     "da": 0.12,
+     "a": 2.05,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL CICLISTA DELLA DOMENICA",
+     "da": 0.4,
+     "a": 2.05,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*26* UGO",
+     "da": 2.35,
+     "a": 8.5,
+     "y": 97,
+     "h": 13,
+     "x": 49,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "bar",
+    "luce": "mattina",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "ugo": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "ugo",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.05,
+      "piano": "mezza",
+      "chi": "ugo",
+      "lato": -12.0
+     },
+     {
+      "da": 4.69,
+      "piano": "primo",
+      "chi": "ugo",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "ugo": [
+      [
+       -9,
+       "sfinita"
+      ],
+      [
+       2.513,
+       "stanca"
+      ],
+      [
+       3.82,
+       "fiera"
+      ],
+      [
+       5.172,
+       "golosa"
+      ],
+      [
+       6.1,
+       "furba"
+      ]
+     ]
+    },
+    "azioni": {
+     "ugo": [
+      [
+       -9,
+       "esulta"
+      ],
+      [
+       2.02,
+       "esaspera"
+      ],
+      [
+       3.38,
+       "fianchi"
+      ],
+      [
+       5.082,
+       "bacio"
+      ]
+     ]
+    },
+    "guarda": {
+     "ugo": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 17.5,
+   "a": 26.0
+  },
+  {
+   "n": 5,
+   "nome": "scena",
+   "titolo": "Renata",
+   "succede": "In diretta da ovunque. Trasforma il nulla in notizia.",
+   "testi": [
+    {
+     "testo": "*27* RENATA",
+     "da": 0.12,
+     "a": 2.342,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "L'INVIATA",
+     "da": 0.4,
+     "a": 2.342,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*27* RENATA",
+     "da": 2.642,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 68,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "fermata",
+    "luce": "nuvolo",
+    "set": {
+     "pioggia": true
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "renata": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "renata",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.342,
+      "piano": "mezza",
+      "chi": "renata",
+      "lato": 12.0
+     },
+     {
+      "da": 5.71,
+      "piano": "primo",
+      "chi": "renata",
+      "lato": -6.0
+     }
+    ],
+    "facce": {
+     "renata": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       0.803,
+       "fiera"
+      ],
+      [
+       3.57,
+       "sorpresa"
+      ],
+      [
+       4.923,
+       "perplessa"
+      ],
+      [
+       5.77,
+       "contenta"
+      ]
+     ]
+    },
+    "azioni": {
+     "renata": [
+      [
+       -9,
+       "microfono"
+      ]
+     ]
+    },
+    "guarda": {
+     "renata": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "renata": [
+      [
+       "D",
+       "microfono",
+       -9,
+       99
+      ]
+     ]
+    }
+   },
+   "da": 26.0,
+   "a": 33.5
+  },
+  {
+   "n": 6,
+   "nome": "scena",
+   "titolo": "Gualtiero",
+   "succede": "Sorriso acceso dal 1983. Vive di applausi, anche registrati.",
+   "testi": [
+    {
+     "testo": "*28* GUALTIERO",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL PRESENTATORE",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*28* GUALTIERO",
+     "da": 3.2,
+     "a": 10.0,
+     "y": 97,
+     "h": 13,
+     "x": 84,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "studio",
+    "luce": "onda",
+    "set": {
+     "di": "quiz"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "gualtiero": {
+      "dove": "solo"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "totale",
+      "chi": "gualtiero",
+      "lato": 0.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.05
+     },
+     {
+      "da": 3.28,
+      "piano": "mezza",
+      "chi": "gualtiero",
+      "lato": 12.0
+     },
+     {
+      "da": 6.65,
+      "piano": "primo",
+      "chi": "gualtiero",
+      "lato": -8.0
+     },
+     {
+      "da": 7.79,
+      "piano": "mezza",
+      "chi": "gualtiero",
+      "lato": 0.0,
+      "mossa": "indietro"
+     }
+    ],
+    "facce": {
+     "gualtiero": [
+      [
+       -9,
+       "ride"
+      ],
+      [
+       3.34,
+       "furba"
+      ],
+      [
+       5.42,
+       "sorpresa"
+      ],
+      [
+       6.933,
+       "complice"
+      ],
+      [
+       7.95,
+       "ride"
+      ]
+     ]
+    },
+    "azioni": {
+     "gualtiero": [
+      [
+       -9,
+       "presenta"
+      ],
+      [
+       3.25,
+       "gala"
+      ],
+      [
+       6.62,
+       "silenzio"
+      ],
+      [
+       7.86,
+       "indica"
+      ]
+     ]
+    },
+    "guarda": {
+     "gualtiero": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 33.5,
+   "a": 43.5
+  },
+  {
+   "n": 7,
+   "nome": "scena",
+   "titolo": "Kevin",
+   "succede": "Una risposta sola per tutte le domande. Ma quando si toglie le cuffie sorprende.",
+   "testi": [
+    {
+     "testo": "*29* KEVIN",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL RAGAZZO",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*29* KEVIN",
+     "da": 3.2,
+     "a": 7.0,
+     "y": 97,
+     "h": 13,
+     "x": 59,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "cameretta",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "kevin": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "kevin",
+      "lato": 14.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 3.13,
+      "piano": "mezza",
+      "chi": "kevin",
+      "lato": -12.0
+     },
+     {
+      "da": 4.873,
+      "piano": "primo",
+      "chi": "kevin",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "kevin": [
+      [
+       -9,
+       "annoiata"
+      ],
+      [
+       1.99,
+       "neutra"
+      ],
+      [
+       4.033,
+       "presuntuosa"
+      ],
+      [
+       5.193,
+       "colpevole"
+      ]
+     ]
+    },
+    "azioni": {
+     "kevin": [
+      [
+       -9,
+       "telefono"
+      ],
+      [
+       3.543,
+       "menefrego"
+      ],
+      [
+       5.103,
+       "sbadiglia"
+      ]
+     ]
+    },
+    "guarda": {
+     "kevin": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "kevin": [
+      [
+       "D",
+       "telefono",
+       -9,
+       3.563
+      ]
+     ]
+    }
+   },
+   "da": 43.5,
+   "a": 50.5
+  },
+  {
+   "n": 8,
+   "nome": "scena",
+   "titolo": "Giada",
+   "succede": "Filma prima di vivere. Simpatica, instancabile, sempre in cerca di luce.",
+   "testi": [
+    {
+     "testo": "*30* GIADA",
+     "da": 0.12,
+     "a": 2.04,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "QUELLA DEI VIDEO",
+     "da": 0.4,
+     "a": 2.04,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*30* GIADA",
+     "da": 2.34,
+     "a": 6.5,
+     "y": 97,
+     "h": 13,
+     "x": 58,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "lungomare",
+    "luce": "tramonto",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "giada": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "giada",
+      "lato": -26.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.04,
+      "piano": "mezza",
+      "chi": "giada",
+      "lato": 14.0
+     },
+     {
+      "da": 4.33,
+      "piano": "primo",
+      "chi": "giada",
+      "lato": -10.0
+     }
+    ],
+    "facce": {
+     "giada": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       0.49,
+       "scandalizzata"
+      ],
+      [
+       2.1,
+       "contenta"
+      ],
+      [
+       4.453,
+       "concentrata"
+      ],
+      [
+       5.03,
+       "brilla"
+      ]
+     ]
+    },
+    "azioni": {
+     "giada": [
+      [
+       -9,
+       "scatta"
+      ],
+      [
+       0.4,
+       "stop"
+      ],
+      [
+       2.01,
+       "scatta"
+      ]
+     ]
+    },
+    "guarda": {
+     "giada": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "giada": [
+      [
+       "D",
+       "fotocameraM",
+       -9,
+       0.42000000000000004
+      ],
+      [
+       "D",
+       "fotocameraM",
+       1.9899999999999998,
+       99
+      ]
+     ]
+    }
+   },
+   "da": 50.5,
+   "a": 57.0
+  },
+  {
+   "n": 9,
+   "nome": "scena",
+   "titolo": "Sofia",
+   "succede": "Una domanda alla volta, ma non finiscono mai. Smonta gli adulti con gentilezza.",
+   "testi": [
+    {
+     "testo": "*31* SOFIA",
+     "da": 0.12,
+     "a": 2.85,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA BAMBINA DEI PERCHÉ",
+     "da": 0.4,
+     "a": 2.85,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*31* SOFIA",
+     "da": 3.15,
+     "a": 7.0,
+     "y": 97,
+     "h": 13,
+     "x": 56,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "parco",
+    "luce": "mezzogiorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "sofia": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "sofia",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "quota": "occhi",
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.85,
+      "piano": "mezza",
+      "chi": "sofia",
+      "lato": -12.0,
+      "quota": "occhi"
+     },
+     {
+      "da": 4.193,
+      "piano": "primo",
+      "chi": "sofia",
+      "lato": 8.0,
+      "quota": "occhi"
+     }
+    ],
+    "facce": {
+     "sofia": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       1.88,
+       "perplessa"
+      ],
+      [
+       3.473,
+       "sospettosa"
+      ],
+      [
+       5.15,
+       "brilla"
+      ]
+     ]
+    },
+    "azioni": {
+     "sofia": [
+      [
+       -9,
+       "alzaMano"
+      ],
+      [
+       1.02,
+       "indica"
+      ],
+      [
+       3.383,
+       "chevuoi"
+      ],
+      [
+       5.06,
+       "saltella"
+      ]
+     ]
+    },
+    "guarda": {
+     "sofia": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 57.0,
+   "a": 64.0
+  },
+  {
+   "n": 10,
+   "nome": "scena",
+   "titolo": "Leo",
+   "succede": "Enciclopedia con lo zaino. Ha ragione e lo sa.",
+   "testi": [
+    {
+     "testo": "*32* LEO",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL BAMBINO CHE SA TUTTO",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*32* LEO",
+     "da": 3.2,
+     "a": 8.0,
+     "y": 97,
+     "h": 13,
+     "x": 48,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "scuola",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "leo": {
+      "dove": "interrogato"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "leo",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 3.55,
+      "piano": "mezza",
+      "chi": "leo",
+      "lato": 12.0
+     },
+     {
+      "da": 6.09,
+      "piano": "primo",
+      "chi": "leo",
+      "lato": -8.0
+     }
+    ],
+    "facce": {
+     "leo": [
+      [
+       -9,
+       "presuntuosa"
+      ],
+      [
+       2.9,
+       "fiera"
+      ],
+      [
+       5.26,
+       "trionfante"
+      ],
+      [
+       6.15,
+       "imbarazzata"
+      ]
+     ]
+    },
+    "azioni": {
+     "leo": [
+      [
+       -9,
+       "alzaMano"
+      ],
+      [
+       0.4,
+       "numero"
+      ],
+      [
+       3.52,
+       "spiega"
+      ],
+      [
+       6.06,
+       "alzaMano"
+      ]
+     ]
+    },
+    "guarda": {
+     "leo": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 64.0,
+   "a": 72.0
+  },
+  {
+   "n": 11,
+   "nome": "scena",
+   "titolo": "Samira",
+   "succede": "Calma, brillante, spiritosa. Combatte i miti di famiglia con la scienza.",
+   "testi": [
+    {
+     "testo": "*33* SAMIRA",
+     "da": 0.12,
+     "a": 2.64,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA DOTTORESSA",
+     "da": 0.4,
+     "a": 2.64,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*33* SAMIRA",
+     "da": 2.94,
+     "a": 8.5,
+     "y": 97,
+     "h": 13,
+     "x": 66,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "ambulatorio",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "samira": {
+      "dove": "dottore"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "samira",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.64,
+      "piano": "mezza",
+      "chi": "samira",
+      "lato": -12.0
+     },
+     {
+      "da": 5.08,
+      "piano": "primo",
+      "chi": "samira",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "samira": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       1.833,
+       "presuntuosa"
+      ],
+      [
+       2.7,
+       "scettica"
+      ],
+      [
+       5.14,
+       "delusa"
+      ],
+      [
+       6.993,
+       "imbarazzata"
+      ]
+     ]
+    },
+    "azioni": {
+     "samira": [
+      [
+       -9,
+       "spiega"
+      ],
+      [
+       1.743,
+       "nono"
+      ],
+      [
+       5.05,
+       "sospira"
+      ]
+     ]
+    },
+    "guarda": {
+     "samira": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 72.0,
+   "a": 80.5
+  },
+  {
+   "n": 12,
+   "nome": "scena",
+   "titolo": "Amadou",
+   "succede": "Il custode più severo della tradizione. Le ricette le difende lui.",
+   "testi": [
+    {
+     "testo": "*34* AMADOU",
+     "da": 0.12,
+     "a": 2.003,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "L'AIUTO CUOCO",
+     "da": 0.4,
+     "a": 2.003,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*34* AMADOU",
+     "da": 2.303,
+     "a": 8.5,
+     "y": 97,
+     "h": 13,
+     "x": 70,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "studio",
+    "luce": "onda",
+    "set": {
+     "di": "cucina"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "amadou": {
+      "dove": "solo"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "mezza",
+      "chi": "amadou",
+      "lato": 10.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085
+     },
+     {
+      "da": 2.003,
+      "piano": "primo",
+      "chi": "amadou",
+      "lato": -10.0,
+      "mossa": "schianto"
+     },
+     {
+      "da": 3.16,
+      "piano": "mezza",
+      "chi": "amadou",
+      "lato": 12.0
+     },
+     {
+      "da": 6.4,
+      "piano": "primo",
+      "chi": "amadou",
+      "lato": 4.0
+     }
+    ],
+    "facce": {
+     "amadou": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       0.78,
+       "perplessa"
+      ],
+      [
+       2.063,
+       "sconvolta"
+      ],
+      [
+       3.22,
+       "contenta"
+      ],
+      [
+       4.26,
+       "neutra"
+      ],
+      [
+       6.46,
+       "arrabbiata"
+      ]
+     ]
+    },
+    "azioni": {
+     "amadou": [
+      [
+       -9,
+       "assaggia"
+      ],
+      [
+       1.973,
+       "esaspera"
+      ],
+      [
+       3.13,
+       "ok"
+      ],
+      [
+       4.17,
+       "andiamo"
+      ],
+      [
+       6.37,
+       "nono"
+      ]
+     ]
+    },
+    "guarda": {
+     "amadou": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "amadou": [
+      [
+       "D",
+       "mestolo",
+       -9,
+       1.993
+      ]
+     ]
+    }
+   },
+   "da": 80.5,
+   "a": 89.0
+  },
+  {
+   "n": 13,
+   "nome": "scena",
+   "titolo": "Li",
+   "succede": "Toscana verace. Ricorda il caffè di duecento persone e le loro disgrazie.",
+   "testi": [
+    {
+     "testo": "*35* LI",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA BARISTA",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*35* LI",
+     "da": 3.2,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 38,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "bar",
+    "luce": "mattina",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "li": {
+      "dove": "barista"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "mezza",
+      "chi": "li",
+      "lato": 8.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085
+     },
+     {
+      "da": 3.6,
+      "piano": "primo",
+      "chi": "li",
+      "lato": -12.0
+     },
+     {
+      "da": 5.25,
+      "piano": "mezza",
+      "chi": "li",
+      "lato": 10.0
+     }
+    ],
+    "facce": {
+     "li": [
+      [
+       -9,
+       "complice"
+      ],
+      [
+       1.58,
+       "contenta"
+      ],
+      [
+       3.823,
+       "furba"
+      ],
+      [
+       5.983,
+       "occhiolino"
+      ]
+     ]
+    },
+    "azioni": {
+     "li": [
+      [
+       -9,
+       "asciuga"
+      ],
+      [
+       1.49,
+       "conta"
+      ],
+      [
+       3.57,
+       "confida"
+      ],
+      [
+       5.22,
+       "serve"
+      ]
+     ]
+    },
+    "guarda": {
+     "li": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 89.0,
+   "a": 96.5
+  },
+  {
+   "n": 14,
+   "nome": "scena",
+   "titolo": "Rosa",
+   "succede": "Porta notizie e intanto le legge in faccia. Amica di tutti i cani, tranne uno.",
+   "testi": [
+    {
+     "testo": "*36* ROSA",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA POSTINA",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*36* ROSA",
+     "da": 3.2,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 55,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "via",
+    "luce": "mattina",
+    "set": {
+     "regione": "marche"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "rosa": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "rosa",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.98,
+      "piano": "mezza",
+      "chi": "rosa",
+      "lato": -12.0
+     },
+     {
+      "da": 5.37,
+      "piano": "primo",
+      "chi": "rosa",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "rosa": [
+      [
+       -9,
+       "colpevole"
+      ],
+      [
+       2.12,
+       "contenta"
+      ],
+      [
+       3.553,
+       "neutra"
+      ],
+      [
+       4.513,
+       "imbarazzata"
+      ],
+      [
+       5.693,
+       "furba"
+      ],
+      [
+       6.55,
+       "triste"
+      ]
+     ]
+    },
+    "azioni": {
+     "rosa": [
+      [
+       -9,
+       "porge"
+      ],
+      [
+       2.03,
+       "conforta"
+      ],
+      [
+       2.95,
+       "nono"
+      ],
+      [
+       5.34,
+       "presenta"
+      ],
+      [
+       6.26,
+       "boh"
+      ]
+     ]
+    },
+    "guarda": {
+     "rosa": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 96.5,
+   "a": 104.0
+  },
+  {
+   "n": 15,
+   "nome": "scena",
+   "titolo": "Ottavio",
+   "succede": "Titoli tanti, contanti pochi. Un signore anche sull'autobus.",
+   "testi": [
+    {
+     "testo": "*37* OTTAVIO",
+     "da": 0.12,
+     "a": 2.69,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL BARONE",
+     "da": 0.4,
+     "a": 2.69,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*37* OTTAVIO",
+     "da": 2.99,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 73,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "castello",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "ottavio": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "ottavio",
+      "lato": 14.0,
+      "mossa": "avanti",
+      "quota": "basso",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.69,
+      "piano": "mezza",
+      "chi": "ottavio",
+      "lato": -12.0
+     },
+     {
+      "da": 4.41,
+      "piano": "primo",
+      "chi": "ottavio",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "ottavio": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       1.332,
+       "presuntuosa"
+      ],
+      [
+       2.75,
+       "annoiata"
+      ],
+      [
+       6.453,
+       "imbarazzata"
+      ]
+     ]
+    },
+    "azioni": {
+     "ottavio": [
+      [
+       -9,
+       "gala"
+      ],
+      [
+       2.66,
+       "niente"
+      ],
+      [
+       5.4,
+       "tiprego"
+      ]
+     ]
+    },
+    "guarda": {
+     "ottavio": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 104.0,
+   "a": 111.5
+  },
+  {
+   "n": 16,
+   "nome": "scena",
+   "titolo": "Gaetano",
+   "succede": "Annuncia i ritardi con la dignità di un ambasciatore.",
+   "testi": [
+    {
+     "testo": "*38* GAETANO",
+     "da": 0.12,
+     "a": 1.783,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL CAPOSTAZIONE",
+     "da": 0.4,
+     "a": 1.783,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*38* GAETANO",
+     "da": 2.083,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 75,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "stazione",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "gaetano": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "gaetano",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 1.783,
+      "piano": "mezza",
+      "chi": "gaetano",
+      "lato": 14.0
+     },
+     {
+      "da": 3.52,
+      "piano": "primo",
+      "chi": "gaetano",
+      "lato": -8.0
+     }
+    ],
+    "facce": {
+     "gaetano": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       2.76,
+       "fiera"
+      ],
+      [
+       3.723,
+       "imbarazzata"
+      ],
+      [
+       5.963,
+       "contenta"
+      ]
+     ]
+    },
+    "azioni": {
+     "gaetano": [
+      [
+       -9,
+       "annuncia"
+      ],
+      [
+       3.49,
+       "boh"
+      ],
+      [
+       4.74,
+       "inchino"
+      ]
+     ]
+    },
+    "guarda": {
+     "gaetano": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "gaetano": [
+      [
+       "D",
+       "megafonoM",
+       -9,
+       3.5100000000000002
+      ]
+     ]
+    }
+   },
+   "da": 111.5,
+   "a": 119.0
+  },
+  {
+   "n": 17,
+   "nome": "scena",
+   "titolo": "Ettore",
+   "succede": "Allenatore di una squadra che non lo sa. Cuore enorme, voce di più.",
+   "testi": [
+    {
+     "testo": "*39* ETTORE",
+     "da": 0.12,
+     "a": 2.66,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL TIFOSO",
+     "da": 0.4,
+     "a": 2.66,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*39* ETTORE",
+     "da": 2.96,
+     "a": 6.0,
+     "y": 97,
+     "h": 13,
+     "x": 68,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "stadio",
+    "luce": "notte",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "ettore": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "ettore",
+      "lato": 10.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.66,
+      "piano": "mezza",
+      "chi": "ettore",
+      "lato": -14.0
+     },
+     {
+      "da": 3.663,
+      "piano": "primo",
+      "chi": "ettore",
+      "lato": 10.0
+     }
+    ],
+    "facce": {
+     "ettore": [
+      [
+       -9,
+       "arrabbiata"
+      ],
+      [
+       1.96,
+       "furiosa"
+      ],
+      [
+       3.423,
+       "sconvolta"
+      ],
+      [
+       4.68,
+       "furiosa"
+      ]
+     ]
+    },
+    "azioni": {
+     "ettore": [
+      [
+       -9,
+       "conserte"
+      ],
+      [
+       1.67,
+       "stop"
+      ],
+      [
+       2.63,
+       "esaspera"
+      ],
+      [
+       3.733,
+       "giuro"
+      ]
+     ]
+    },
+    "guarda": {
+     "ettore": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 119.0,
+   "a": 125.0
+  },
+  {
+   "n": 18,
+   "nome": "scena",
+   "titolo": "Toni",
+   "succede": "Tutta la vita per il sabato sera. Gli altri giorni li prova allo specchio.",
+   "testi": [
+    {
+     "testo": "*40* TONI",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL RE DELLA PISTA",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*40* TONI",
+     "da": 3.2,
+     "a": 7.0,
+     "y": 97,
+     "h": 13,
+     "x": 52,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "discoteca",
+    "luce": "pista",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "toni": {
+      "dove": "pista"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "toni",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 3.37,
+      "piano": "mezza",
+      "chi": "toni",
+      "lato": -12.0
+     },
+     {
+      "da": 5.433,
+      "piano": "figura",
+      "chi": "toni",
+      "lato": 8.0,
+      "mossa": "orbita"
+     }
+    ],
+    "facce": {
+     "toni": [
+      [
+       -9,
+       "triste"
+      ],
+      [
+       2.533,
+       "sfinita"
+      ],
+      [
+       4.233,
+       "brilla"
+      ],
+      [
+       5.493,
+       "estasiata"
+      ]
+     ]
+    },
+    "azioni": {
+     "toni": [
+      [
+       -9,
+       "sospira"
+      ],
+      [
+       3.34,
+       "orecchio"
+      ],
+      [
+       4.143,
+       "febbre"
+      ],
+      [
+       5.403,
+       "balla"
+      ]
+     ]
+    },
+    "guarda": {
+     "toni": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 125.0,
+   "a": 132.0
+  },
+  {
+   "n": 19,
+   "nome": "scena",
+   "titolo": "Wanda",
+   "succede": "Vede il futuro, soprattutto quello ovvio. Teatro puro.",
+   "testi": [
+    {
+     "testo": "*41* WANDA",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA MAGA",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*41* WANDA",
+     "da": 3.2,
+     "a": 7.0,
+     "y": 97,
+     "h": 13,
+     "x": 61,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "studio",
+    "luce": "onda",
+    "set": {
+     "di": "salotto"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "wanda": {
+      "dove": "solo"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "wanda",
+      "lato": 10.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 1.453,
+      "piano": "mezza",
+      "chi": "wanda",
+      "lato": -12.0
+     },
+     {
+      "da": 3.553,
+      "piano": "primo",
+      "chi": "wanda",
+      "lato": 8.0
+     },
+     {
+      "da": 5.89,
+      "piano": "primissimo",
+      "chi": "wanda",
+      "lato": -4.0
+     }
+    ],
+    "facce": {
+     "wanda": [
+      [
+       -9,
+       "concentrata"
+      ],
+      [
+       1.19,
+       "estasiata"
+      ],
+      [
+       2.113,
+       "sorpresa"
+      ],
+      [
+       3.913,
+       "spaventata"
+      ],
+      [
+       4.77,
+       "sconvolta"
+      ],
+      [
+       5.95,
+       "neutra"
+      ]
+     ]
+    },
+    "azioni": {
+     "wanda": [
+      [
+       -9,
+       "magia"
+      ],
+      [
+       3.823,
+       "paura"
+      ],
+      [
+       4.68,
+       "soldi"
+      ]
+     ]
+    },
+    "guarda": {
+     "wanda": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 132.0,
+   "a": 139.0
+  },
+  {
+   "n": 20,
+   "nome": "scena",
+   "titolo": "Priamo",
+   "succede": "Una parola sola, fatturata bene.",
+   "testi": [
+    {
+     "testo": "*42* PRIAMO",
+     "da": 0.12,
+     "a": 1.52,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "L'AVVOCATO",
+     "da": 0.4,
+     "a": 1.52,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*42* PRIAMO",
+     "da": 1.82,
+     "a": 6.0,
+     "y": 97,
+     "h": 13,
+     "x": 66,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "tribunale",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "priamo": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "priamo",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 1.52,
+      "piano": "mezza",
+      "chi": "priamo",
+      "lato": 12.0
+     },
+     {
+      "da": 3.713,
+      "piano": "primo",
+      "chi": "priamo",
+      "lato": -6.0
+     }
+    ],
+    "facce": {
+     "priamo": [
+      [
+       -9,
+       "pensa"
+      ],
+      [
+       0.49,
+       "scettica"
+      ],
+      [
+       1.58,
+       "presuntuosa"
+      ],
+      [
+       4.2,
+       "furba"
+      ]
+     ]
+    },
+    "azioni": {
+     "priamo": [
+      [
+       -9,
+       "pensa"
+      ],
+      [
+       1.49,
+       "spiega"
+      ],
+      [
+       2.703,
+       "cosicosi"
+      ],
+      [
+       3.683,
+       "soldi"
+      ]
+     ]
+    },
+    "guarda": {
+     "priamo": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 139.0,
+   "a": 145.0
+  },
+  {
+   "n": 21,
+   "nome": "scena",
+   "titolo": "Virgilio",
+   "succede": "Innamorato della storia, stremato dai gruppi. Riassume mille anni in una frase.",
+   "testi": [
+    {
+     "testo": "*43* VIRGILIO",
+     "da": 0.12,
+     "a": 2.8,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA GUIDA",
+     "da": 0.4,
+     "a": 2.8,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*43* VIRGILIO",
+     "da": 3.1,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 71,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "pompei",
+    "luce": "mattina",
+    "set": {
+     "epoca": "oggi"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "virgilio": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "virgilio",
+      "lato": 10.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.8,
+      "piano": "mezza",
+      "chi": "virgilio",
+      "lato": -14.0
+     },
+     {
+      "da": 4.41,
+      "piano": "primo",
+      "chi": "virgilio",
+      "lato": 8.0
+     },
+     {
+      "da": 5.893,
+      "piano": "primissimo",
+      "chi": "virgilio",
+      "lato": -4.0,
+      "mossa": "schianto"
+     }
+    ],
+    "facce": {
+     "virgilio": [
+      [
+       -9,
+       "stanca"
+      ],
+      [
+       2.473,
+       "annoiata"
+      ],
+      [
+       3.83,
+       "brilla"
+      ],
+      [
+       4.95,
+       "pensa"
+      ],
+      [
+       5.953,
+       "spaventata"
+      ]
+     ]
+    },
+    "azioni": {
+     "virgilio": [
+      [
+       -9,
+       "spiega"
+      ],
+      [
+       2.87,
+       "indica"
+      ],
+      [
+       4.38,
+       "conta"
+      ],
+      [
+       5.863,
+       "paura"
+      ]
+     ]
+    },
+    "guarda": {
+     "virgilio": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 145.0,
+   "a": 152.5
+  },
+  {
+   "n": 22,
+   "nome": "scena",
+   "titolo": "Brandon",
+   "succede": "Entusiasta di tutto. Vuole imparare, e ci riesce sempre un po' tardi.",
+   "testi": [
+    {
+     "testo": "*44* BRANDON",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL TURISTA",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*44* BRANDON",
+     "da": 3.2,
+     "a": 8.0,
+     "y": 97,
+     "h": 13,
+     "x": 75,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "pisa",
+    "luce": "mezzogiorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "brandon": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "brandon",
+      "lato": 14.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 3.32,
+      "piano": "mezza",
+      "chi": "brandon",
+      "lato": -12.0
+     },
+     {
+      "da": 5.89,
+      "piano": "primo",
+      "chi": "brandon",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "brandon": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       0.962,
+       "estasiata"
+      ],
+      [
+       2.0,
+       "contenta"
+      ],
+      [
+       5.16,
+       "golosa"
+      ],
+      [
+       5.95,
+       "fiera"
+      ]
+     ]
+    },
+    "azioni": {
+     "brandon": [
+      [
+       -9,
+       "fianchi"
+      ],
+      [
+       0.872,
+       "scatta"
+      ],
+      [
+       3.29,
+       "numero"
+      ],
+      [
+       4.673,
+       "ok"
+      ]
+     ]
+    },
+    "guarda": {
+     "brandon": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "brandon": [
+      [
+       "D",
+       "fotocameraM",
+       0.852,
+       3.31
+      ]
+     ]
+    }
+   },
+   "da": 152.5,
+   "a": 160.5
+  },
+  {
+   "n": 23,
+   "nome": "scena",
+   "titolo": "Kelly",
+   "succede": "Ha letto quattro guide e le segue tutte insieme. Alla fine diventa più italiana di noi.",
+   "testi": [
+    {
+     "testo": "*45* KELLY",
+     "da": 0.12,
+     "a": 2.69,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA TURISTA",
+     "da": 0.4,
+     "a": 2.69,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*45* KELLY",
+     "da": 2.99,
+     "a": 6.5,
+     "y": 97,
+     "h": 13,
+     "x": 61,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "venezia",
+    "luce": "tramonto",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "kelly": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "kelly",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.69,
+      "piano": "mezza",
+      "chi": "kelly",
+      "lato": 12.0
+     },
+     {
+      "da": 4.18,
+      "piano": "primo",
+      "chi": "kelly",
+      "lato": -8.0
+     }
+    ],
+    "facce": {
+     "kelly": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       2.08,
+       "golosa"
+      ],
+      [
+       2.75,
+       "perplessa"
+      ],
+      [
+       4.74,
+       "sconvolta"
+      ]
+     ]
+    },
+    "azioni": {
+     "kelly": [
+      [
+       -9,
+       "legge"
+      ],
+      [
+       2.66,
+       "chevuoi"
+      ],
+      [
+       4.15,
+       "esaspera"
+      ]
+     ]
+    },
+    "guarda": {
+     "kelly": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "kelly": [
+      [
+       "D",
+       "libroAperto",
+       -9,
+       2.68
+      ]
+     ]
+    }
+   },
+   "da": 160.5,
+   "a": 167.0
+  },
+  {
+   "n": 24,
+   "nome": "scena",
+   "titolo": "Saluto",
+   "succede": "Tutti in fila sul palco",
+   "testi": [
+    {
+     "testo": "CHI SCEGLI?",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 100,
+     "h": 34,
+     "entra": "neon",
+     "passo": 0.08,
+     "velo": 0.5
+    },
+    {
+     "testo": "DIMMI IL *NUMERO*",
+     "da": 0.8,
+     "a": 2.9,
+     "y": 146,
+     "h": 22,
+     "entra": "fisso",
+     "glow": 7,
+     "velo": 0.5
+    }
+   ],
+   "opz": {
+    "luogo": "teatro",
+    "luce": "piena",
+    "set": {
+     "sipario": 1,
+     "apre": [
+      1.7,
+      2.8
+     ],
+     "a": 0,
+     "pubblico": true
+    },
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "giada": {
+      "dove": [
+       -0.72,
+       1.55,
+       6
+      ]
+     },
+     "toni": {
+      "dove": [
+       0.0,
+       1.55,
+       0
+      ]
+     },
+     "sofia": {
+      "dove": [
+       0.72,
+       1.55,
+       -6
+      ]
+     },
+     "amadou": {
+      "dove": [
+       -1.02,
+       0.25,
+       9
+      ]
+     },
+     "tito": {
+      "dove": [
+       -0.34,
+       0.25,
+       3
+      ]
+     },
+     "kelly": {
+      "dove": [
+       0.34,
+       0.25,
+       -3
+      ]
+     },
+     "gualtiero": {
+      "dove": [
+       1.02,
+       0.25,
+       -9
+      ]
+     }
+    },
+    "azioni": {
+     "giada": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.3,
+       "inchino"
+      ]
+     ],
+     "toni": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.35,
+       "inchino"
+      ]
+     ],
+     "sofia": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.4,
+       "inchino"
+      ]
+     ],
+     "amadou": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.45,
+       "inchino"
+      ]
+     ],
+     "tito": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.5,
+       "inchino"
+      ]
+     ],
+     "kelly": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.55,
+       "inchino"
+      ]
+     ],
+     "gualtiero": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.6,
+       "inchino"
+      ]
+     ]
+    },
+    "facce": {
+     "giada": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "toni": [
+      [
+       -9,
+       "complice"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "sofia": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "amadou": [
+      [
+       -9,
+       "scandalizzata"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "tito": [
+      [
+       -9,
+       "innamorata"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "kelly": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "gualtiero": [
+      [
+       -9,
+       "ride"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ]
+    },
+    "guarda": {
+     "giada": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "toni": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "sofia": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "amadou": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "tito": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "kelly": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "gualtiero": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0,
+       2.55,
+       6.3
+      ],
+      "guarda": [
+       0,
+       1.22,
+       0.6
+      ],
+      "fov": 38,
+      "mossa": "indietro",
+      "quanto": 0.1
+     }
+    ]
+   },
+   "da": 167.0,
+   "a": 170.0
+  }
+ ]
+}

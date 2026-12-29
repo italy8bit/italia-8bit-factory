@@ -1,0 +1,335 @@
+{
+ "titolo": "La compagnia: storia e maschere",
+ "stato": "PROVA",
+ "idea": "Una passerella per scegliere: ogni personaggio nella sua casa, col suo gesto e la sua voce. Il numero in alto e' quello della scheda (COMPAGNIA.pdf).",
+ "fatto": "I personaggi veri dicono battute inventate: i fatti storici stanno nelle schede.",
+ "lingua": "it",
+ "durata": 194.0,
+ "loop": false,
+ "battute": [
+  {
+   "n": "46",
+   "chi": "nerone",
+   "testo": "*Applaudite.* Con sentimento. No, tu no. Tu hai applaudito senza *sentimento.*",
+   "regia": "a vain Italian man, 30, spoiled emperor, smooth male tenor, theatrical, whining, then suddenly cold and quiet",
+   "prova": "compagnia/it_nerone_4",
+   "batte": [
+    "applaudite",
+    3.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "47",
+   "chi": "cleopatra",
+   "testo": "Io non sono andata a Roma. *Roma* è venuta da me. E ha dovuto *aspettare.*",
+   "regia": "a queen, low, smoky, unhurried, magnetic, amused, absolute control",
+   "prova": "compagnia/it_cleopatra_1",
+   "batte": [
+    "io",
+    9.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "48",
+   "chi": "spartaco",
+   "testo": "Tu apri quella *porta.* Oppure la apro io. In tutti e due i casi, io *esco.*",
+   "regia": "a gladiator, very deep, rough, calm before the storm, few words, thunder underneath",
+   "prova": "compagnia/it_spartaco_2",
+   "batte": [
+    "tu",
+    16.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "49",
+   "chi": "livia",
+   "testo": "Era un'idea *tua,* caro. Io l'ho soltanto pensata *prima* *di* *te.*",
+   "regia": "a Roman matron, soft, velvety, maternal and dangerous, perfect calm",
+   "prova": "compagnia/it_livia_2",
+   "batte": [
+    "era",
+    22.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "50",
+   "chi": "polo",
+   "testo": "Ho visto montagne che toccavano le *stelle.* E questo è niente. Siediti, comincio *dall'inizio.*",
+   "regia": "a Venetian traveller, vivid storyteller, wonder in the voice, warm tenor, unstoppable",
+   "prova": "compagnia/it_polo_2",
+   "batte": [
+    "ho",
+    27.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "51",
+   "chi": "lucrezia",
+   "testo": "Beva. È *solo* *vino.* Perché *nessuno* beve mai, quando lo verso io?",
+   "regia": "a Renaissance duchess, sweet, melodic, playful, a hint of danger, slow smile",
+   "prova": "compagnia/it_lucrezia_2",
+   "batte": [
+    "beva",
+    34.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "52",
+   "chi": "machiavelli",
+   "testo": "Tu *sorridi.* Benissimo, continua. Io, intanto, *ho* *già* *vinto.*",
+   "regia": "an Italian man, 45, low quiet male voice, slow, sharp, half a smile, calm and dangerous",
+   "prova": "compagnia/it_machiavelli_4",
+   "batte": [
+    "tu",
+    40.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "53",
+   "chi": "michelangelo",
+   "testo": "Quando sarà finito? Quando avrò *finito.* E chi ha lasciato entrare il *Papa?*",
+   "regia": "a grumpy Italian man, 60, deep gravelly male voice, exhausted, short temper, muttering then bursting",
+   "prova": "compagnia/it_michelangelo_4",
+   "batte": [
+    "quando",
+    45.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "54",
+   "chi": "raffaello",
+   "testo": "Scusate, *mi* *è* *venuto* *bene.* Non era mia intenzione. *Michelangelo* è ancora arrabbiato?",
+   "regia": "a charming young painter, light, gentle, musical, modest and irresistible",
+   "prova": "compagnia/it_raffaello_2",
+   "batte": [
+    "scusate",
+    51.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "55",
+   "chi": "caravaggio",
+   "testo": "*Spegni* *la* *luce.* Quasi tutta. E tu, che guardi? Vuoi un quadro, o vuoi un *problema?*",
+   "regia": "a violent genius, dark, low, smouldering, impatient, one step from a fight",
+   "prova": "compagnia/it_caravaggio_1",
+   "batte": [
+    "spegni",
+    57.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "56",
+   "chi": "caterina",
+   "testo": "Questo l'abbiamo inventato *noi.* Anche questo. Anche la *forchetta.* Mangiate pure, senza ringraziare.",
+   "regia": "an imposing queen mother, contralto, slow, cold, proud Florentine, buried humour",
+   "prova": "compagnia/it_caterina_2",
+   "batte": [
+    "questo",
+    65.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "57",
+   "chi": "casanova",
+   "testo": "Signora, *la* *notte* è giovane. Suo marito, invece, è sulle scale. Dov'è la *finestra?*",
+   "regia": "an eighteenth-century Venetian seducer, honeyed, playful, whispering, quick when in danger",
+   "prova": "compagnia/it_casanova_1",
+   "batte": [
+    "signora",
+    73.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "58",
+   "chi": "vivaldi",
+   "testo": "Primavera! *Allegro!* Ho detto allegro, non assonnato! E la pioggia? La pioggia entra *dopo!*",
+   "regia": "an irritable Italian man, 45, orchestra conductor, medium-low male voice, fast, staccato, breathless, bossy and brilliant",
+   "prova": "compagnia/it_vivaldi_3",
+   "batte": [
+    "primavera",
+    80.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "59",
+   "chi": "volta",
+   "testo": "*Rame.* *Zinco.* Un panno bagnato. Adesso tocchi qui. Ha sentito? *Prego.* Di niente.",
+   "regia": "a kind scientist from Como, curious, precise, gently excited, sparkling eyes in the voice",
+   "prova": "compagnia/it_volta_1",
+   "batte": [
+    "rame",
+    86.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "60",
+   "chi": "marconi",
+   "testo": "Silenzio. Mi senti? Mi senti adesso? *Tre* *punti.* È la lettera esse. Dall'altra parte *dell'oceano.*",
+   "regia": "an elegant inventor, soft, measured, listening intently, quiet triumph",
+   "prova": "compagnia/it_marconi_1",
+   "batte": [
+    "silenzio",
+    94.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "61",
+   "chi": "puccini",
+   "testo": "Bello, bello. Allegro, luminoso. Però qui deve *morire* qualcuno. Lentamente. Con gli *archi.*",
+   "regia": "a melancholic opera composer from Lucca, warm, smoky baritone, romantic, ironic",
+   "prova": "compagnia/it_puccini_1",
+   "batte": [
+    "bello",
+    102.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "62",
+   "chi": "artusi",
+   "testo": "Ricetta numero uno: *il* *brodo.* Lento, signori. Il brodo ha fretta soltanto nelle *cattive* *famiglie.*",
+   "regia": "a nineteenth-century Italian gourmet, 75, jovial, cultured, plummy, savouring every syllable",
+   "prova": "compagnia/it_artusi_2",
+   "batte": [
+    "ricetta",
+    110.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "63",
+   "chi": "margherita",
+   "testo": "Deliziosa. Molto *popolare.* Un'altra fetta. Non per me, naturalmente. Per il *Regno.*",
+   "regia": "an Italian queen, 1889, gracious, refined, slightly French r, secretly greedy, playful",
+   "prova": "compagnia/it_margherita_1",
+   "batte": [
+    "deliziosa",
+    116.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "64",
+   "chi": "esposito",
+   "testo": "Maestà, perdonate. Pomodoro, mozzarella e *basilico.* Però si mangia *con* *le* *mani.* Lo dico io a voi.",
+   "regia": "a humble Neapolitan pizza maker, nervous, proud, breathless with emotion, warm",
+   "prova": "compagnia/it_esposito_2",
+   "batte": [
+    "maestà",
+    124.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "65",
+   "chi": "pulcinella",
+   "testo": "Ho un *segreto!* Non lo dico a nessuno! Lo dico *a* *tutti:* è il modo migliore per non farsi credere!",
+   "regia": "a Neapolitan man, 40, comic trickster, nasal male voice, sing-song, mischievous, quick whisper then loud",
+   "prova": "compagnia/it_pulcinella_5",
+   "batte": [
+    "ho",
+    132.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "66",
+   "chi": "arlecchino",
+   "testo": "Arrivo! Sono già qui! Anzi, là! *Due* *padroni,* una zuppa sola: indovina *chi* *la* *mangia?*",
+   "regia": "a young Italian man, 25, cheeky servant, light male tenor, laughing while he speaks, very fast and springy",
+   "prova": "compagnia/it_arlecchino_5",
+   "batte": [
+    "arrivo",
+    139.85
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "67",
+   "chi": "colombina",
+   "testo": "Lasciate fare a me. Il padrone *crede* di aver deciso lui. Come *sempre.*",
+   "regia": "a clever commedia dell'arte maid, bright, teasing, musical Venetian lilt, confident",
+   "prova": "compagnia/it_colombina_1",
+   "batte": [
+    "lasciate",
+    147.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "68",
+   "chi": "pantalone",
+   "testo": "*Quanto?!* Per un caffè? E lo zucchero, è compreso? E il *cucchiaino,* me lo posso portare a casa?",
+   "regia": "a stingy old Venetian merchant, cracked, whining, suspicious, exploding on numbers",
+   "prova": "compagnia/it_pantalone_1",
+   "batte": [
+    "quanto",
+    153.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "69",
+   "chi": "balanzone",
+   "testo": "Il che, *ovvero,* cioè, dunque, premesso quanto premesso, la risposta è semplice: non ho capito *la* *domanda.*",
+   "regia": "a pompous Bolognese doctor, fat resonant voice, endless sentence, fake Latin gravity",
+   "prova": "compagnia/it_balanzone_1",
+   "batte": [
+    "il",
+    160.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "70",
+   "chi": "brighella",
+   "testo": "Conosco io *uno.* Che conosce uno. Che la fila, non la fa. Ma io non ho detto *niente.*",
+   "regia": "a sly commedia dell'arte schemer, low, smooth, conspiratorial, sidelong",
+   "prova": "compagnia/it_brighella_2",
+   "batte": [
+    "conosco",
+    169.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "71",
+   "chi": "befana",
+   "testo": "Che disordine! *Carbone.* Carbone anche a te. Però *dolce,* che non sono mica un mostro.",
+   "regia": "an old Italian witch-grandmother, cackling, raspy, grumbling and tender",
+   "prova": "compagnia/it_befana_2",
+   "batte": [
+    "che",
+    177.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "72",
+   "chi": "babbo",
+   "testo": "No, grazie, devo volare. Va bene, *un* *pezzettino.* E questo cos'è? Ah. Le *renne* possono aspettare.",
+   "regia": "Santa Claus, deep, jolly, out of breath, full stomach, warm laugh",
+   "prova": "compagnia/it_babbo_2",
+   "batte": [
+    "no",
+    185.05
+   ],
+   "pausa": 0.36
+  }
+ ]
+}

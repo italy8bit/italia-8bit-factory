@@ -1,0 +1,112 @@
+{
+ "film": "esperti_pisa",
+ "titolo": "The Experts: Pisa",
+ "stato": "PROVA",
+ "lingua": "en",
+ "durata": 30,
+ "loop": true,
+ "testi": "manifesto_giorno",
+ "idea": "Tre pensionati guardano i lavori della torre di Pisa. Ottocento anni dopo sono ancora li', con la stessa faccia e la stessa opinione.",
+ "fatto": "VERO: la torre di Pisa fu cominciata nel 1173 e comincio' a pendere gia' nel 1178, arrivati ai primi piani; i lavori si fermarono per quasi un secolo e ripresero nel 1272. INVENTATO: i tre signori, il capomastro e le pecore.",
+ "battute": [
+  {
+   "n": "01",
+   "chi": "osvaldo",
+   "testo": "It's *leaning.*",
+   "regia": "an old Italian man, 74, creaky low male voice, strong Italian accent, flat, absolutely certain, unimpressed",
+   "prova": "esperti_pisa/01_2",
+   "batte": [
+    "it's",
+    0.6
+   ]
+  },
+  {
+   "n": "02",
+   "chi": "bepi",
+   "testo": "It's *not* leaning.",
+   "regia": "an old Venetian mountain man, 79, husky merry voice, strong Italian accent, cheerful, dismissive",
+   "prova": "esperti_pisa/02_3",
+   "batte": [
+    "it's",
+    2.0
+   ]
+  },
+  {
+   "n": "03",
+   "chi": "osvaldo",
+   "testo": "I'm telling you. It's leaning.",
+   "regia": "an old Italian man, 74, creaky low male voice, strong Italian accent, slower, patient, like to a child",
+   "prova": "esperti_pisa/03_3",
+   "batte": [
+    "i'm",
+    4.0
+   ]
+  },
+  {
+   "n": "04",
+   "chi": "rocco",
+   "testo": "Two days, and it's *straight!*",
+   "regia": "a big southern Italian builder, 45, very deep sunny voice, strong Italian accent, shouting from a building site, confident, sunny",
+   "prova": "esperti_pisa/04_1",
+   "batte": [
+    "two",
+    7.0
+   ]
+  },
+  {
+   "n": "05",
+   "chi": "efisio",
+   "testo": "My sheep are *sliding.*",
+   "regia": "a Sardinian shepherd, 63, very low dry voice, strong Italian accent, deadpan, very slow, a simple fact",
+   "prova": "esperti_pisa/05_3",
+   "batte": [
+    "my",
+    10.0
+   ]
+  },
+  {
+   "n": "06",
+   "chi": "osvaldo",
+   "testo": "My grandfather said it was *leaning.*",
+   "regia": "an old Italian man, 74, creaky low male voice, strong Italian accent, proud, dry, nostalgic",
+   "prova": "esperti_pisa/06_2",
+   "batte": [
+    "my",
+    13.5
+   ]
+  },
+  {
+   "n": "07",
+   "chi": "rocco",
+   "testo": "Two days!",
+   "regia": "a big southern Italian builder, 45, very deep sunny voice, strong Italian accent, shouting from far away, confident, sunny",
+   "prova": "esperti_pisa/07_1",
+   "batte": [
+    "two",
+    16.5
+   ]
+  },
+  {
+   "n": "08",
+   "chi": "bepi",
+   "testo": "Who's *that?*",
+   "regia": "an old Venetian mountain man, 79, husky merry voice, strong Italian accent, curious, suspicious",
+   "prova": "esperti_pisa/08_2",
+   "batte": [
+    "who's",
+    19.5
+   ]
+  },
+  {
+   "n": "09",
+   "chi": "osvaldo",
+   "testo": "Finally. Somebody's *holding* it.",
+   "regia": "an old Italian man, 74, creaky low male voice, strong Italian accent, deeply relieved, satisfied, slow",
+   "prova": "esperti_pisa/09_1",
+   "batte": [
+    "finally",
+    21.5
+   ]
+  }
+ ]
+}

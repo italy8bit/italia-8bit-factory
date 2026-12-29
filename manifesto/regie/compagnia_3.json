@@ -1,0 +1,4572 @@
+{
+ "titolo": "La compagnia: storia e maschere",
+ "stato": "PROVA",
+ "idea": "Una passerella per scegliere: ogni personaggio nella sua casa, col suo gesto e la sua voce. Il numero in alto e' quello della scheda (COMPAGNIA.pdf).",
+ "fatto": "I personaggi veri dicono battute inventate: i fatti storici stanno nelle schede.",
+ "lingua": "it",
+ "durata": 194.0,
+ "loop": false,
+ "scene_js": "regista",
+ "fps": 30,
+ "bpm": 120,
+ "stacco": 0.15,
+ "testi": "manifesto",
+ "suono": {
+  "musica": [
+   {
+    "umore": "roma",
+    "da": 0.0,
+    "a": 9.0,
+    "volume": 0
+   },
+   {
+    "umore": "mistero",
+    "da": 9.0,
+    "a": 15.5,
+    "volume": 0
+   },
+   {
+    "umore": "epico",
+    "da": 15.5,
+    "a": 21.5,
+    "volume": 0
+   },
+   {
+    "umore": "roma",
+    "da": 21.5,
+    "a": 26.5,
+    "volume": 0
+   },
+   {
+    "umore": "meraviglia",
+    "da": 26.5,
+    "a": 33.5,
+    "volume": 0
+   },
+   {
+    "umore": "noir",
+    "da": 33.5,
+    "a": 39.5,
+    "volume": 0
+   },
+   {
+    "umore": "rinascimento",
+    "da": 39.5,
+    "a": 57.0,
+    "volume": 0
+   },
+   {
+    "umore": "tensione",
+    "da": 57.0,
+    "a": 64.5,
+    "volume": 0
+   },
+   {
+    "umore": "rinascimento",
+    "da": 64.5,
+    "a": 73.0,
+    "volume": 0
+   },
+   {
+    "umore": "serenata",
+    "da": 73.0,
+    "a": 80.0,
+    "volume": 0
+   },
+   {
+    "umore": "settecento",
+    "da": 80.0,
+    "a": 86.0,
+    "volume": 0
+   },
+   {
+    "umore": "racconto",
+    "da": 86.0,
+    "a": 102.0,
+    "volume": 0
+   },
+   {
+    "umore": "malinconia",
+    "da": 102.0,
+    "a": 109.5,
+    "volume": 0
+   },
+   {
+    "umore": "tenerezza",
+    "da": 109.5,
+    "a": 116.0,
+    "volume": 0
+   },
+   {
+    "umore": "marcia",
+    "da": 116.0,
+    "a": 124.0,
+    "volume": 0
+   },
+   {
+    "umore": "tarantella",
+    "da": 124.0,
+    "a": 152.5,
+    "volume": 0
+   },
+   {
+    "umore": "furbo",
+    "da": 152.5,
+    "a": 176.5,
+    "volume": 0
+   },
+   {
+    "umore": "mistero",
+    "da": 176.5,
+    "a": 184.5,
+    "volume": 0
+   },
+   {
+    "umore": "meraviglia",
+    "da": 184.5,
+    "a": 194.0,
+    "volume": 0
+   }
+  ],
+  "effetti": [
+   [
+    0.1,
+    "applauso",
+    -8,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    4.153,
+    "applauso",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    15.6,
+    "boato",
+    -16.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    20.872,
+    "spada",
+    -6.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    25.7,
+    "cincin",
+    -10.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    36.07,
+    "versa",
+    -10.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    44.6,
+    "martello",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    58.77,
+    "soffio",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    77.723,
+    "passo",
+    -8.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    79.483,
+    "bussa",
+    -6.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    85.392,
+    "tuono",
+    -12.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    90.45,
+    "bip",
+    -6.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    96.85,
+    "bip",
+    -4.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    97.1,
+    "bip",
+    -4.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    97.35,
+    "bip",
+    -4.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    109.6,
+    "bolle",
+    -12.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    139.1,
+    "fischietto",
+    -14.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    141.81,
+    "soffio",
+    -6.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    146.6,
+    "spazza",
+    -10.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    153.05,
+    "moneta",
+    -6.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    176.6,
+    "spazza",
+    -10.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    184.6,
+    "campane_festa",
+    -14.0,
+    {
+     "pan": 0
+    }
+   ],
+   [
+    191.3,
+    "applauso",
+    -4,
+    {
+     "pan": 0
+    }
+   ]
+  ]
+ },
+ "scene": [
+  {
+   "n": 1,
+   "nome": "scena",
+   "titolo": "Tutti in scena",
+   "succede": "Tutti in fila sul palco",
+   "testi": [
+    {
+     "testo": "LA *COMPAGNIA*",
+     "da": 0.15,
+     "a": 2.4,
+     "y": 100,
+     "h": 32,
+     "entra": "neon",
+     "passo": 0.06,
+     "velo": 0.5
+    },
+    {
+     "testo": "STORIA E MASCHERE",
+     "da": 0.6,
+     "a": 2.4,
+     "y": 144,
+     "h": 18,
+     "entra": "fisso",
+     "glow": 7,
+     "velo": 0.5
+    }
+   ],
+   "opz": {
+    "luogo": "teatro",
+    "luce": "piena",
+    "set": {
+     "sipario": 0,
+     "apre": [
+      0.05,
+      0.9
+     ],
+     "pubblico": true
+    },
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "cleopatra": {
+      "dove": [
+       -0.72,
+       1.55,
+       6
+      ]
+     },
+     "nerone": {
+      "dove": [
+       0.0,
+       1.55,
+       0
+      ]
+     },
+     "pulcinella": {
+      "dove": [
+       0.72,
+       1.55,
+       -6
+      ]
+     },
+     "michelangelo": {
+      "dove": [
+       -1.02,
+       0.25,
+       9
+      ]
+     },
+     "babbo": {
+      "dove": [
+       -0.34,
+       0.25,
+       3
+      ]
+     },
+     "befana": {
+      "dove": [
+       0.34,
+       0.25,
+       -3
+      ]
+     },
+     "spartaco": {
+      "dove": [
+       1.02,
+       0.25,
+       -9
+      ]
+     }
+    },
+    "azioni": {
+     "cleopatra": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.2,
+       "fianchi"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.29,
+       "cetra"
+      ]
+     ],
+     "pulcinella": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.38,
+       "numero"
+      ]
+     ],
+     "michelangelo": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.47,
+       "conserte"
+      ]
+     ],
+     "babbo": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.56,
+       "saluta"
+      ]
+     ],
+     "befana": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.65,
+       "nono"
+      ]
+     ],
+     "spartaco": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       0.74,
+       "andiamo"
+      ]
+     ]
+    },
+    "facce": {
+     "cleopatra": [
+      [
+       -9,
+       "complice"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "pulcinella": [
+      [
+       -9,
+       "furba"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "michelangelo": [
+      [
+       -9,
+       "arrabbiata"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "babbo": [
+      [
+       -9,
+       "ride"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "befana": [
+      [
+       -9,
+       "scettica"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ],
+     "spartaco": [
+      [
+       -9,
+       "arrabbiata"
+      ],
+      [
+       1.2,
+       "contenta"
+      ]
+     ]
+    },
+    "guarda": {
+     "cleopatra": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "pulcinella": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "michelangelo": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "babbo": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "befana": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "spartaco": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0,
+       2.55,
+       6.3
+      ],
+      "guarda": [
+       0,
+       1.22,
+       0.6
+      ],
+      "fov": 38,
+      "mossa": "avanti",
+      "quanto": 0.1
+     }
+    ]
+   },
+   "da": 0,
+   "a": 2.5
+  },
+  {
+   "n": 2,
+   "nome": "scena",
+   "titolo": "Nerone",
+   "succede": "Si crede un artista e pretende l'applauso. Capriccioso, vanitoso, teatrale.",
+   "testi": [
+    {
+     "testo": "*46* NERONE",
+     "da": 0.12,
+     "a": 2.63,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "L'IMPERATORE ARTISTA",
+     "da": 0.4,
+     "a": 2.63,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*46* NERONE",
+     "da": 2.93,
+     "a": 6.5,
+     "y": 97,
+     "h": 13,
+     "x": 67,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "domus",
+    "luce": "tramonto",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "nerone": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "nerone",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quota": "basso",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.63,
+      "piano": "mezza",
+      "chi": "nerone",
+      "lato": -12.0
+     },
+     {
+      "da": 4.01,
+      "piano": "primo",
+      "chi": "nerone",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "nerone": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       1.593,
+       "beata"
+      ],
+      [
+       3.33,
+       "furiosa"
+      ],
+      [
+       4.953,
+       "delusa"
+      ]
+     ]
+    },
+    "azioni": {
+     "nerone": [
+      [
+       -9,
+       "cetra"
+      ],
+      [
+       3.24,
+       "indica"
+      ],
+      [
+       4.663,
+       "piange"
+      ]
+     ]
+    },
+    "guarda": {
+     "nerone": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "nerone": [
+      [
+       "D",
+       "liraM",
+       -9,
+       3.2600000000000002
+      ]
+     ]
+    }
+   },
+   "da": 2.5,
+   "a": 9.0
+  },
+  {
+   "n": 3,
+   "nome": "scena",
+   "titolo": "Cleopatra",
+   "succede": "Più intelligente di chiunque nella stanza, e lo lascia capire.",
+   "testi": [
+    {
+     "testo": "*47* CLEOPATRA",
+     "da": 0.12,
+     "a": 2.51,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA REGINA D'EGITTO",
+     "da": 0.4,
+     "a": 2.51,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*47* CLEOPATRA",
+     "da": 2.81,
+     "a": 6.5,
+     "y": 97,
+     "h": 13,
+     "x": 87,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "terme",
+    "luce": "tramonto",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "cleopatra": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "cleopatra",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.51,
+      "piano": "mezza",
+      "chi": "cleopatra",
+      "lato": 12.0
+     },
+     {
+      "da": 4.32,
+      "piano": "primo",
+      "chi": "cleopatra",
+      "lato": -6.0
+     }
+    ],
+    "facce": {
+     "cleopatra": [
+      [
+       -9,
+       "annoiata"
+      ],
+      [
+       2.57,
+       "fiera"
+      ],
+      [
+       4.92,
+       "furba"
+      ]
+     ]
+    },
+    "azioni": {
+     "cleopatra": [
+      [
+       -9,
+       "fianchi"
+      ],
+      [
+       2.48,
+       "presenta"
+      ],
+      [
+       4.29,
+       "sventaglia"
+      ]
+     ]
+    },
+    "guarda": {
+     "cleopatra": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "cleopatra": [
+      [
+       "D",
+       "ventaglio",
+       4.2700000000000005,
+       99
+      ]
+     ]
+    }
+   },
+   "da": 9.0,
+   "a": 15.5
+  },
+  {
+   "n": 4,
+   "nome": "scena",
+   "titolo": "Spartaco",
+   "succede": "Poche parole, spalle larghe, un'idea fissa: uscire.",
+   "testi": [
+    {
+     "testo": "*48* SPARTACO",
+     "da": 0.12,
+     "a": 1.94,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL GLADIATORE",
+     "da": 0.4,
+     "a": 1.94,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*48* SPARTACO",
+     "da": 2.24,
+     "a": 6.0,
+     "y": 97,
+     "h": 13,
+     "x": 82,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "arena",
+    "luce": "mezzogiorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "spartaco": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "spartaco",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quota": "basso",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 1.94,
+      "piano": "mezza",
+      "chi": "spartaco",
+      "lato": -12.0
+     },
+     {
+      "da": 4.66,
+      "piano": "primo",
+      "chi": "spartaco",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "spartaco": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       1.23,
+       "arrabbiata"
+      ],
+      [
+       2.0,
+       "fiera"
+      ],
+      [
+       4.813,
+       "trionfante"
+      ]
+     ]
+    },
+    "azioni": {
+     "spartaco": [
+      [
+       -9,
+       "conserte"
+      ],
+      [
+       1.91,
+       "brandisce"
+      ],
+      [
+       4.63,
+       "andiamo"
+      ]
+     ]
+    },
+    "guarda": {
+     "spartaco": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "spartaco": [
+      [
+       "D",
+       "spadaM",
+       1.89,
+       4.6499999999999995
+      ]
+     ]
+    }
+   },
+   "da": 15.5,
+   "a": 21.5
+  },
+  {
+   "n": 5,
+   "nome": "scena",
+   "titolo": "Livia",
+   "succede": "Sorride, versa il vino e governa.",
+   "testi": [
+    {
+     "testo": "*49* LIVIA",
+     "da": 0.12,
+     "a": 2.24,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA MOGLIE DI AUGUSTO",
+     "da": 0.4,
+     "a": 2.24,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*49* LIVIA",
+     "da": 2.54,
+     "a": 5.0,
+     "y": 97,
+     "h": 13,
+     "x": 55,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "domus",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "livia": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "livia",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.24,
+      "piano": "primo",
+      "chi": "livia",
+      "lato": -10.0
+     }
+    ],
+    "facce": {
+     "livia": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       1.49,
+       "complice"
+      ],
+      [
+       3.06,
+       "furba"
+      ],
+      [
+       3.86,
+       "occhiolino"
+      ]
+     ]
+    },
+    "azioni": {
+     "livia": [
+      [
+       -9,
+       "regge"
+      ],
+      [
+       2.21,
+       "confida"
+      ],
+      [
+       3.77,
+       "brinda"
+      ]
+     ]
+    },
+    "guarda": {
+     "livia": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "livia": [
+      [
+       "D",
+       "calicione",
+       -9,
+       2.23
+      ],
+      [
+       "D",
+       "calicione",
+       3.75,
+       99
+      ]
+     ]
+    }
+   },
+   "da": 21.5,
+   "a": 26.5
+  },
+  {
+   "n": 6,
+   "nome": "scena",
+   "titolo": "Marco Polo",
+   "succede": "Ha visto cose che nessuno crede. Le racconta lo stesso, aggiungendone una.",
+   "testi": [
+    {
+     "testo": "*50* MARCO POLO",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 26,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL VIAGGIATORE",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 132,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*50* MARCO POLO",
+     "da": 3.2,
+     "a": 7.0,
+     "y": 97,
+     "h": 13,
+     "x": 92,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "carovana",
+    "luce": "tramonto",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "polo": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "totale",
+      "chi": "polo",
+      "lato": 14.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.05
+     },
+     {
+      "da": 3.26,
+      "piano": "mezza",
+      "chi": "polo",
+      "lato": -12.0
+     },
+     {
+      "da": 5.19,
+      "piano": "primo",
+      "chi": "polo",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "polo": [
+      [
+       -9,
+       "innamorata"
+      ],
+      [
+       2.192,
+       "estasiata"
+      ],
+      [
+       3.613,
+       "furba"
+      ],
+      [
+       4.44,
+       "contenta"
+      ]
+     ]
+    },
+    "azioni": {
+     "polo": [
+      [
+       -9,
+       "racconta"
+      ],
+      [
+       2.102,
+       "cielo"
+      ],
+      [
+       3.23,
+       "niente"
+      ],
+      [
+       4.35,
+       "conforta"
+      ]
+     ]
+    },
+    "guarda": {
+     "polo": [
+      [
+       -9,
+       "noi"
+      ],
+      [
+       0.872,
+       [
+        1.2,
+        4.5,
+        3
+       ]
+      ],
+      [
+       3.38,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 26.5,
+   "a": 33.5
+  },
+  {
+   "n": 7,
+   "nome": "scena",
+   "titolo": "Lucrezia Borgia",
+   "succede": "Tutti la credono pericolosa. Lei offre da bere e si diverte.",
+   "testi": [
+    {
+     "testo": "*51* LUCREZIA BORGIA",
+     "da": 0.12,
+     "a": 2.45,
+     "y": 97,
+     "h": 19,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA DUCHESSA",
+     "da": 0.4,
+     "a": 2.45,
+     "y": 125,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*51* LUCREZIA BORGIA",
+     "da": 2.75,
+     "a": 6.0,
+     "y": 97,
+     "h": 13,
+     "x": 114,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "castello",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "lucrezia": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "lucrezia",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.45,
+      "piano": "primo",
+      "chi": "lucrezia",
+      "lato": 10.0
+     }
+    ],
+    "facce": {
+     "lucrezia": [
+      [
+       -9,
+       "complice"
+      ],
+      [
+       1.692,
+       "contenta"
+      ],
+      [
+       2.773,
+       "triste"
+      ],
+      [
+       4.933,
+       "imbarazzata"
+      ]
+     ]
+    },
+    "azioni": {
+     "lucrezia": [
+      [
+       -9,
+       "regge"
+      ],
+      [
+       2.42,
+       "boh"
+      ]
+     ]
+    },
+    "guarda": {
+     "lucrezia": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "lucrezia": [
+      [
+       "D",
+       "calicione",
+       -9,
+       2.44
+      ]
+     ]
+    }
+   },
+   "da": 33.5,
+   "a": 39.5
+  },
+  {
+   "n": 8,
+   "nome": "scena",
+   "titolo": "Machiavelli",
+   "succede": "Osserva, sorride a metà, ti spiega come finirà.",
+   "testi": [
+    {
+     "testo": "*52* MACHIAVELLI",
+     "da": 0.12,
+     "a": 2.332,
+     "y": 97,
+     "h": 25,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL CONSIGLIERE",
+     "da": 0.4,
+     "a": 2.332,
+     "y": 131,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*52* MACHIAVELLI",
+     "da": 2.632,
+     "a": 5.0,
+     "y": 97,
+     "h": 13,
+     "x": 95,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "scriptorium",
+    "luce": "sera",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "machiavelli": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "machiavelli",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.332,
+      "piano": "primo",
+      "chi": "machiavelli",
+      "lato": -10.0
+     }
+    ],
+    "facce": {
+     "machiavelli": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       0.573,
+       "contenta"
+      ],
+      [
+       2.392,
+       "furba"
+      ],
+      [
+       3.893,
+       "trionfante"
+      ]
+     ]
+    },
+    "azioni": {
+     "machiavelli": [
+      [
+       -9,
+       "pensa"
+      ],
+      [
+       0.483,
+       "presenta"
+      ],
+      [
+       2.302,
+       "pensa"
+      ]
+     ]
+    },
+    "guarda": {
+     "machiavelli": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 39.5,
+   "a": 44.5
+  },
+  {
+   "n": 9,
+   "nome": "scena",
+   "titolo": "Michelangelo",
+   "succede": "Il genio di cattivo umore. Lavora solo, mangia poco, litiga con i papi.",
+   "testi": [
+    {
+     "testo": "*53* MICHELANGELO",
+     "da": 0.12,
+     "a": 1.79,
+     "y": 97,
+     "h": 22,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LO SCULTORE",
+     "da": 0.4,
+     "a": 1.79,
+     "y": 128,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*53* MICHELANGELO",
+     "da": 2.09,
+     "a": 6.0,
+     "y": 97,
+     "h": 13,
+     "x": 103,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "monumento",
+    "luce": "mattina",
+    "set": {
+     "di": "sanpietro"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "michelangelo": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "michelangelo",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 1.79,
+      "piano": "mezza",
+      "chi": "michelangelo",
+      "lato": 14.0
+     },
+     {
+      "da": 3.23,
+      "piano": "primo",
+      "chi": "michelangelo",
+      "lato": -8.0,
+      "mossa": "schianto"
+     }
+    ],
+    "facce": {
+     "michelangelo": [
+      [
+       -9,
+       "annoiata"
+      ],
+      [
+       0.992,
+       "arrabbiata"
+      ],
+      [
+       3.29,
+       "sospettosa"
+      ],
+      [
+       4.69,
+       "furiosa"
+      ]
+     ]
+    },
+    "azioni": {
+     "michelangelo": [
+      [
+       -9,
+       "martella"
+      ],
+      [
+       1.76,
+       "conserte"
+      ],
+      [
+       3.2,
+       "esaspera"
+      ]
+     ]
+    },
+    "guarda": {
+     "michelangelo": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "michelangelo": [
+      [
+       "D",
+       "martello",
+       -9,
+       1.78
+      ]
+     ]
+    }
+   },
+   "da": 44.5,
+   "a": 50.5
+  },
+  {
+   "n": 10,
+   "nome": "scena",
+   "titolo": "Raffaello",
+   "succede": "Bello, bravo, amato da tutti. Per questo Michelangelo non lo sopporta.",
+   "testi": [
+    {
+     "testo": "*54* RAFFAELLO",
+     "da": 0.12,
+     "a": 2.81,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL PITTORE GENTILE",
+     "da": 0.4,
+     "a": 2.81,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*54* RAFFAELLO",
+     "da": 3.11,
+     "a": 6.5,
+     "y": 97,
+     "h": 13,
+     "x": 85,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "bottega",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "raffaello": {
+      "dove": "cavalletto"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "raffaello",
+      "lato": 10.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.81,
+      "piano": "mezza",
+      "chi": "raffaello",
+      "lato": -12.0
+     },
+     {
+      "da": 4.053,
+      "piano": "primo",
+      "chi": "raffaello",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "raffaello": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       0.49,
+       "imbarazzata"
+      ],
+      [
+       1.892,
+       "beata"
+      ],
+      [
+       3.433,
+       "furba"
+      ],
+      [
+       4.95,
+       "spaventata"
+      ]
+     ]
+    },
+    "azioni": {
+     "raffaello": [
+      [
+       -9,
+       "dipinge"
+      ],
+      [
+       2.78,
+       "boh"
+      ],
+      [
+       4.023,
+       "confida"
+      ]
+     ]
+    },
+    "guarda": {
+     "raffaello": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "raffaello": [
+      [
+       "D",
+       "pennello",
+       -9,
+       2.8
+      ],
+      [
+       "S",
+       "tavolozza",
+       -9,
+       2.8
+      ]
+     ]
+    }
+   },
+   "da": 50.5,
+   "a": 57.0
+  },
+  {
+   "n": 11,
+   "nome": "scena",
+   "titolo": "Caravaggio",
+   "succede": "Una candela, una spada e una denuncia al giorno.",
+   "testi": [
+    {
+     "testo": "*55* CARAVAGGIO",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 26,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL PITTORE DEI GUAI",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 132,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*55* CARAVAGGIO",
+     "da": 3.2,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 92,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "taverna",
+    "luce": [
+     [
+      -9,
+      "fuoco"
+     ],
+     [
+      1.77,
+      "notte"
+     ]
+    ],
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "caravaggio": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "caravaggio",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 3.11,
+      "piano": "mezza",
+      "chi": "caravaggio",
+      "lato": -12.0
+     },
+     {
+      "da": 4.61,
+      "piano": "primo",
+      "chi": "caravaggio",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "caravaggio": [
+      [
+       -9,
+       "concentrata"
+      ],
+      [
+       2.5,
+       "fiera"
+      ],
+      [
+       3.903,
+       "sospettosa"
+      ],
+      [
+       5.14,
+       "furba"
+      ],
+      [
+       6.42,
+       "furiosa"
+      ]
+     ]
+    },
+    "azioni": {
+     "caravaggio": [
+      [
+       -9,
+       "regge"
+      ],
+      [
+       6.13,
+       "leprendi"
+      ]
+     ]
+    },
+    "guarda": {
+     "caravaggio": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "caravaggio": [
+      [
+       "D",
+       "candelaM",
+       -9,
+       6.1499999999999995
+      ]
+     ]
+    }
+   },
+   "da": 57.0,
+   "a": 64.5
+  },
+  {
+   "n": 12,
+   "nome": "scena",
+   "titolo": "Caterina de' Medici",
+   "succede": "Italiana alla corte di Francia. Non dimentica niente.",
+   "testi": [
+    {
+     "testo": "*56* CATERINA DE' MEDICI",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 16,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA REGINA MADRE",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 122,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*56* CATERINA DE' MEDICI",
+     "da": 3.2,
+     "a": 8.5,
+     "y": 97,
+     "h": 13,
+     "x": 134,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "giardino",
+    "luce": "mattina",
+    "set": {
+     "epoca": "rinascimento"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "caterina": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "caterina",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.99,
+      "piano": "mezza",
+      "chi": "caterina",
+      "lato": 12.0
+     },
+     {
+      "da": 5.48,
+      "piano": "primo",
+      "chi": "caterina",
+      "lato": -8.0
+     }
+    ],
+    "facce": {
+     "caterina": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       3.53,
+       "presuntuosa"
+      ],
+      [
+       4.71,
+       "trionfante"
+      ],
+      [
+       6.42,
+       "annoiata"
+      ]
+     ]
+    },
+    "azioni": {
+     "caterina": [
+      [
+       -9,
+       "sventaglia"
+      ],
+      [
+       2.96,
+       "conta"
+      ],
+      [
+       5.45,
+       "presenta"
+      ]
+     ]
+    },
+    "guarda": {
+     "caterina": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "caterina": [
+      [
+       "D",
+       "ventaglio",
+       -9,
+       2.98
+      ]
+     ]
+    }
+   },
+   "da": 64.5,
+   "a": 73.0
+  },
+  {
+   "n": 13,
+   "nome": "scena",
+   "titolo": "Casanova",
+   "succede": "Seduce anche i camerieri, per abitudine. Scappa benissimo.",
+   "testi": [
+    {
+     "testo": "*57* CASANOVA",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "L'AVVENTURIERO",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*57* CASANOVA",
+     "da": 3.2,
+     "a": 7.0,
+     "y": 97,
+     "h": 13,
+     "x": 82,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "venezia",
+    "luce": "carnevale",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "casanova": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "casanova",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 3.27,
+      "piano": "mezza",
+      "chi": "casanova",
+      "lato": -12.0
+     },
+     {
+      "da": 5.47,
+      "piano": "primo",
+      "chi": "casanova",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "casanova": [
+      [
+       -9,
+       "innamorata"
+      ],
+      [
+       1.803,
+       "complice"
+      ],
+      [
+       3.443,
+       "furba"
+      ],
+      [
+       4.663,
+       "spaventata"
+      ],
+      [
+       5.803,
+       "sorpresa"
+      ]
+     ]
+    },
+    "azioni": {
+     "casanova": [
+      [
+       -9,
+       "inchino"
+      ],
+      [
+       1.713,
+       "bacio"
+      ],
+      [
+       3.24,
+       "orecchio"
+      ],
+      [
+       5.44,
+       "scruta"
+      ]
+     ]
+    },
+    "guarda": {
+     "casanova": [
+      [
+       -9,
+       "noi"
+      ],
+      [
+       4.723,
+       [
+        3,
+        2.6,
+        -1
+       ]
+      ],
+      [
+       5.59,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 73.0,
+   "a": 80.0
+  },
+  {
+   "n": 14,
+   "nome": "scena",
+   "titolo": "Vivaldi",
+   "succede": "Nervoso, geniale, sempre un movimento avanti.",
+   "testi": [
+    {
+     "testo": "*58* VIVALDI",
+     "da": 0.12,
+     "a": 1.84,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL PRETE ROSSO",
+     "da": 0.4,
+     "a": 1.84,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*58* VIVALDI",
+     "da": 2.14,
+     "a": 6.0,
+     "y": 97,
+     "h": 13,
+     "x": 69,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "chiesa",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "vivaldi": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "vivaldi",
+      "lato": -10.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 1.84,
+      "piano": "mezza",
+      "chi": "vivaldi",
+      "lato": 12.0
+     },
+     {
+      "da": 3.333,
+      "piano": "primo",
+      "chi": "vivaldi",
+      "lato": -8.0
+     }
+    ],
+    "facce": {
+     "vivaldi": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       1.28,
+       "brilla"
+      ],
+      [
+       2.05,
+       "arrabbiata"
+      ],
+      [
+       2.753,
+       "delusa"
+      ],
+      [
+       3.69,
+       "sorpresa"
+      ],
+      [
+       4.94,
+       "furiosa"
+      ]
+     ]
+    },
+    "azioni": {
+     "vivaldi": [
+      [
+       -9,
+       "violino"
+      ],
+      [
+       0.4,
+       "dirige"
+      ],
+      [
+       2.663,
+       "esaspera"
+      ],
+      [
+       3.403,
+       "stop"
+      ]
+     ]
+    },
+    "guarda": {
+     "vivaldi": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "vivaldi": [
+      [
+       "S",
+       "violinoM",
+       -9,
+       0.42000000000000004
+      ],
+      [
+       "D",
+       "archetto",
+       -9,
+       0.42000000000000004
+      ]
+     ]
+    }
+   },
+   "da": 80.0,
+   "a": 86.0
+  },
+  {
+   "n": 15,
+   "nome": "scena",
+   "titolo": "Alessandro Volta",
+   "succede": "Curioso, metodico, elettrizzato.",
+   "testi": [
+    {
+     "testo": "*59* ALESSANDRO VOLTA",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 16,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "QUELLO DELLA PILA",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 122,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*59* ALESSANDRO VOLTA",
+     "da": 3.2,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 131,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "laboratorio",
+    "luce": "giorno",
+    "set": {
+     "di": "scienziato"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "volta": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "volta",
+      "lato": 10.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 3.39,
+      "piano": "mezza",
+      "chi": "volta",
+      "lato": -12.0
+     },
+     {
+      "da": 4.63,
+      "piano": "primo",
+      "chi": "volta",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "volta": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       1.21,
+       "concentrata"
+      ],
+      [
+       3.91,
+       "furba"
+      ],
+      [
+       4.753,
+       "sorpresa"
+      ],
+      [
+       5.67,
+       "presuntuosa"
+      ]
+     ]
+    },
+    "azioni": {
+     "volta": [
+      [
+       -9,
+       "conta"
+      ],
+      [
+       3.36,
+       "porge"
+      ],
+      [
+       4.6,
+       "idea"
+      ],
+      [
+       5.58,
+       "inchino"
+      ]
+     ]
+    },
+    "guarda": {
+     "volta": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 86.0,
+   "a": 93.5
+  },
+  {
+   "n": 16,
+   "nome": "scena",
+   "titolo": "Guglielmo Marconi",
+   "succede": "Elegante, riservato, in ascolto di qualcosa che gli altri non sentono.",
+   "testi": [
+    {
+     "testo": "*60* GUGLIELMO MARCONI",
+     "da": 0.12,
+     "a": 2.24,
+     "y": 97,
+     "h": 16,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "QUELLO DELLA RADIO",
+     "da": 0.4,
+     "a": 2.24,
+     "y": 122,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*60* GUGLIELMO MARCONI",
+     "da": 2.54,
+     "a": 8.5,
+     "y": 97,
+     "h": 13,
+     "x": 131,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "laboratorio",
+    "luce": "sera",
+    "set": {
+     "di": "inventore"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "marconi": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "marconi",
+      "lato": -14.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.24,
+      "piano": "mezza",
+      "chi": "marconi",
+      "lato": 12.0
+     },
+     {
+      "da": 4.35,
+      "piano": "primo",
+      "chi": "marconi",
+      "lato": -8.0
+     }
+    ],
+    "facce": {
+     "marconi": [
+      [
+       -9,
+       "concentrata"
+      ],
+      [
+       1.712,
+       "perplessa"
+      ],
+      [
+       3.29,
+       "sorpresa"
+      ],
+      [
+       5.053,
+       "estasiata"
+      ],
+      [
+       5.9,
+       "commossa"
+      ]
+     ]
+    },
+    "azioni": {
+     "marconi": [
+      [
+       -9,
+       "silenzio"
+      ],
+      [
+       1.58,
+       "orecchio"
+      ],
+      [
+       3.2,
+       "conta",
+       {
+        "n": 3
+       }
+      ],
+      [
+       5.81,
+       "cielo"
+      ]
+     ]
+    },
+    "guarda": {
+     "marconi": [
+      [
+       -9,
+       "noi"
+      ],
+      [
+       5.96,
+       [
+        0,
+        3.4,
+        3
+       ]
+      ]
+     ]
+    }
+   },
+   "da": 93.5,
+   "a": 102.0
+  },
+  {
+   "n": 17,
+   "nome": "scena",
+   "titolo": "Giacomo Puccini",
+   "succede": "Fa piangere i teatri e poi va a caccia. Ama le donne, le auto e il lago.",
+   "testi": [
+    {
+     "testo": "*61* GIACOMO PUCCINI",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 19,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL COMPOSITORE",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 125,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*61* GIACOMO PUCCINI",
+     "da": 3.2,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 113,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "salotto",
+    "luce": "sera",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "puccini": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "puccini",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 3.21,
+      "piano": "mezza",
+      "chi": "puccini",
+      "lato": -12.0
+     },
+     {
+      "da": 5.52,
+      "piano": "primo",
+      "chi": "puccini",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "puccini": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       2.33,
+       "beata"
+      ],
+      [
+       3.27,
+       "triste"
+      ],
+      [
+       4.71,
+       "furba"
+      ],
+      [
+       5.58,
+       "malinconica"
+      ],
+      [
+       6.692,
+       "commossa"
+      ]
+     ]
+    },
+    "azioni": {
+     "puccini": [
+      [
+       -9,
+       "dirige"
+      ],
+      [
+       3.18,
+       "stop"
+      ],
+      [
+       5.49,
+       "dirige"
+      ]
+     ]
+    },
+    "guarda": {
+     "puccini": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "puccini": [
+      [
+       "D",
+       "bacchetta",
+       -9,
+       3.2
+      ],
+      [
+       "D",
+       "bacchetta",
+       5.470000000000001,
+       99
+      ]
+     ]
+    }
+   },
+   "da": 102.0,
+   "a": 109.5
+  },
+  {
+   "n": 18,
+   "nome": "scena",
+   "titolo": "Pellegrino Artusi",
+   "succede": "Buongustaio e gentiluomo. Mette d'accordo l'Italia a tavola.",
+   "testi": [
+    {
+     "testo": "*62* PELLEGRINO ARTUSI",
+     "da": 0.12,
+     "a": 2.31,
+     "y": 97,
+     "h": 18,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL NONNO DELLE RICETTE",
+     "da": 0.4,
+     "a": 2.31,
+     "y": 124,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*62* PELLEGRINO ARTUSI",
+     "da": 2.61,
+     "a": 6.5,
+     "y": 97,
+     "h": 13,
+     "x": 129,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "sala",
+    "luce": "sera",
+    "set": {},
+    "vita": {
+     "senza": [
+      "cugino"
+     ]
+    },
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "artusi": {
+      "dove": "capotavola"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "artusi",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.31,
+      "piano": "mezza",
+      "chi": "artusi",
+      "lato": -12.0
+     },
+     {
+      "da": 3.29,
+      "piano": "primo",
+      "chi": "artusi",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "artusi": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       1.69,
+       "fiera"
+      ],
+      [
+       2.37,
+       "beata"
+      ],
+      [
+       3.95,
+       "scandalizzata"
+      ],
+      [
+       5.413,
+       "furba"
+      ]
+     ]
+    },
+    "azioni": {
+     "artusi": [
+      [
+       -9,
+       "assaggia"
+      ],
+      [
+       1.002,
+       "numero"
+      ],
+      [
+       2.28,
+       "mescola"
+      ],
+      [
+       4.923,
+       "nono"
+      ]
+     ]
+    },
+    "guarda": {
+     "artusi": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "artusi": [
+      [
+       "D",
+       "mestolo",
+       -9,
+       1.022
+      ],
+      [
+       "D",
+       "mestolo",
+       2.26,
+       4.943
+      ]
+     ]
+    }
+   },
+   "da": 109.5,
+   "a": 116.0
+  },
+  {
+   "n": 19,
+   "nome": "scena",
+   "titolo": "Regina Margherita",
+   "succede": "Regale e golosa. Mangia la pizza con la forchetta, ma la finisce.",
+   "testi": [
+    {
+     "testo": "*63* REGINA MARGHERITA",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 16,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA REGINA",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 122,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*63* REGINA MARGHERITA",
+     "da": 3.2,
+     "a": 8.0,
+     "y": 97,
+     "h": 13,
+     "x": 131,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "salotto",
+    "luce": "giorno",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "margherita": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "margherita",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 3.24,
+      "piano": "mezza",
+      "chi": "margherita",
+      "lato": 12.0
+     },
+     {
+      "da": 6.42,
+      "piano": "primo",
+      "chi": "margherita",
+      "lato": -8.0
+     }
+    ],
+    "facce": {
+     "margherita": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       2.21,
+       "presuntuosa"
+      ],
+      [
+       3.623,
+       "golosa"
+      ],
+      [
+       4.77,
+       "imbarazzata"
+      ],
+      [
+       6.763,
+       "fiera"
+      ]
+     ]
+    },
+    "azioni": {
+     "margherita": [
+      [
+       -9,
+       "assapora"
+      ],
+      [
+       4.39,
+       "nono"
+      ],
+      [
+       6.39,
+       "giuro"
+      ]
+     ]
+    },
+    "guarda": {
+     "margherita": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "margherita": [
+      [
+       "D",
+       "pizzaMano",
+       -9,
+       4.409999999999999
+      ]
+     ]
+    }
+   },
+   "da": 116.0,
+   "a": 124.0
+  },
+  {
+   "n": 20,
+   "nome": "scena",
+   "titolo": "Raffaele Esposito",
+   "succede": "Emozionato davanti alla regina, sicuro davanti al forno.",
+   "testi": [
+    {
+     "testo": "*64* RAFFAELE ESPOSITO",
+     "da": 0.12,
+     "a": 2.14,
+     "y": 97,
+     "h": 16,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL PIZZAIOLO DI CORTE",
+     "da": 0.4,
+     "a": 2.14,
+     "y": 122,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*64* RAFFAELE ESPOSITO",
+     "da": 2.44,
+     "a": 8.0,
+     "y": 97,
+     "h": 13,
+     "x": 131,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "via",
+    "luce": "mattina",
+    "set": {
+     "regione": "napoli"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "esposito": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "esposito",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.14,
+      "piano": "mezza",
+      "chi": "esposito",
+      "lato": -12.0
+     },
+     {
+      "da": 4.453,
+      "piano": "primo",
+      "chi": "esposito",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "esposito": [
+      [
+       -9,
+       "spaventata"
+      ],
+      [
+       2.2,
+       "fiera"
+      ],
+      [
+       4.513,
+       "imbarazzata"
+      ],
+      [
+       7.073,
+       "colpevole"
+      ]
+     ]
+    },
+    "azioni": {
+     "esposito": [
+      [
+       -9,
+       "inchino"
+      ],
+      [
+       2.11,
+       "porge"
+      ],
+      [
+       4.423,
+       "mostra"
+      ],
+      [
+       6.4,
+       "giuro"
+      ]
+     ]
+    },
+    "guarda": {
+     "esposito": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "esposito": [
+      [
+       "D",
+       "pizzaMano",
+       2.09,
+       4.443
+      ]
+     ]
+    }
+   },
+   "da": 124.0,
+   "a": 132.0
+  },
+  {
+   "n": 21,
+   "nome": "scena",
+   "titolo": "Pulcinella",
+   "succede": "Affamato, furbo, impossibile da battere: cade e ricomincia.",
+   "testi": [
+    {
+     "testo": "*65* PULCINELLA",
+     "da": 0.12,
+     "a": 2.733,
+     "y": 97,
+     "h": 26,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA MASCHERA DI NAPOLI",
+     "da": 0.4,
+     "a": 2.733,
+     "y": 132,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*65* PULCINELLA",
+     "da": 3.033,
+     "a": 7.0,
+     "y": 97,
+     "h": 13,
+     "x": 89,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "via",
+    "luce": "notte",
+    "set": {
+     "regione": "napoli"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "pulcinella": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "pulcinella",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.733,
+      "piano": "mezza",
+      "chi": "pulcinella",
+      "lato": -12.0
+     },
+     {
+      "da": 3.893,
+      "piano": "primo",
+      "chi": "pulcinella",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "pulcinella": [
+      [
+       -9,
+       "furba"
+      ],
+      [
+       2.112,
+       "complice"
+      ],
+      [
+       3.39,
+       "ride"
+      ],
+      [
+       5.62,
+       "occhiolino"
+      ]
+     ]
+    },
+    "azioni": {
+     "pulcinella": [
+      [
+       -9,
+       "confida"
+      ],
+      [
+       2.022,
+       "silenzio"
+      ],
+      [
+       2.903,
+       "gala"
+      ],
+      [
+       4.063,
+       "occhio"
+      ]
+     ]
+    },
+    "guarda": {
+     "pulcinella": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 132.0,
+   "a": 139.0
+  },
+  {
+   "n": 22,
+   "nome": "scena",
+   "titolo": "Arlecchino",
+   "succede": "Agile come un gatto, serve due padroni e non ascolta nessuno.",
+   "testi": [
+    {
+     "testo": "*66* ARLECCHINO",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 26,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA MASCHERA DI BERGAMO",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 132,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*66* ARLECCHINO",
+     "da": 3.2,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 90,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "teatro",
+    "luce": "ribalta",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "arlecchino": {
+      "dove": "lontanoS"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "arlecchino",
+      "lato": -10.0,
+      "mossa": "avanti",
+      "quando": 1.3,
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 3.2,
+      "piano": "mezza",
+      "chi": "arlecchino",
+      "lato": -12.0
+     },
+     {
+      "da": 5.13,
+      "piano": "primo",
+      "chi": "arlecchino",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "arlecchino": [
+      [
+       -9,
+       "ride"
+      ],
+      [
+       2.75,
+       "sorpresa"
+      ],
+      [
+       3.46,
+       "furba"
+      ],
+      [
+       6.14,
+       "golosa"
+      ]
+     ]
+    },
+    "azioni": {
+     "arlecchino": [
+      [
+       -9,
+       "saltella"
+      ],
+      [
+       3.17,
+       "conta",
+       {
+        "n": 2
+       }
+      ],
+      [
+       5.1,
+       "fame"
+      ]
+     ]
+    },
+    "guarda": {
+     "arlecchino": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "va": {
+     "arlecchino": [
+      [
+       0.4,
+       1.2,
+       "centro"
+      ],
+      [
+       2.19,
+       3.06,
+       "destra"
+      ]
+     ]
+    }
+   },
+   "da": 139.0,
+   "a": 146.5
+  },
+  {
+   "n": 23,
+   "nome": "scena",
+   "titolo": "Colombina",
+   "succede": "L'unica con la testa sulle spalle. Risolve i guai degli altri.",
+   "testi": [
+    {
+     "testo": "*67* COLOMBINA",
+     "da": 0.12,
+     "a": 2.12,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA SERVETTA FURBA",
+     "da": 0.4,
+     "a": 2.12,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*67* COLOMBINA",
+     "da": 2.42,
+     "a": 6.0,
+     "y": 97,
+     "h": 13,
+     "x": 85,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "venezia",
+    "luce": "mattina",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "colombina": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "colombina",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.12,
+      "piano": "mezza",
+      "chi": "colombina",
+      "lato": -12.0
+     },
+     {
+      "da": 4.45,
+      "piano": "primo",
+      "chi": "colombina",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "colombina": [
+      [
+       -9,
+       "complice"
+      ],
+      [
+       2.38,
+       "furba"
+      ],
+      [
+       3.843,
+       "annoiata"
+      ],
+      [
+       4.682,
+       "occhiolino"
+      ]
+     ]
+    },
+    "azioni": {
+     "colombina": [
+      [
+       -9,
+       "spazza"
+      ],
+      [
+       0.813,
+       "fianchi"
+      ],
+      [
+       2.09,
+       "confida"
+      ],
+      [
+       4.42,
+       "intesa"
+      ]
+     ]
+    },
+    "guarda": {
+     "colombina": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "colombina": [
+      [
+       "D",
+       "scopa",
+       -9,
+       0.833
+      ]
+     ]
+    }
+   },
+   "da": 146.5,
+   "a": 152.5
+  },
+  {
+   "n": 24,
+   "nome": "scena",
+   "titolo": "Pantalone",
+   "succede": "Conta le monete anche nel sonno. Si innamora e poi chiede lo sconto.",
+   "testi": [
+    {
+     "testo": "*68* PANTALONE",
+     "da": 0.12,
+     "a": 2.56,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL MERCANTE AVARO",
+     "da": 0.4,
+     "a": 2.56,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*68* PANTALONE",
+     "da": 2.86,
+     "a": 7.5,
+     "y": 97,
+     "h": 13,
+     "x": 87,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "monumento",
+    "luce": "mattina",
+    "set": {
+     "di": "rialto"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "pantalone": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "pantalone",
+      "lato": -12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 1.28,
+      "piano": "primissimo",
+      "chi": "pantalone",
+      "lato": 6.0,
+      "mossa": "schianto"
+     },
+     {
+      "da": 2.56,
+      "piano": "mezza",
+      "chi": "pantalone",
+      "lato": 12.0
+     },
+     {
+      "da": 4.2,
+      "piano": "primo",
+      "chi": "pantalone",
+      "lato": -8.0
+     }
+    ],
+    "facce": {
+     "pantalone": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       0.49,
+       "sconvolta"
+      ],
+      [
+       1.68,
+       "scandalizzata"
+      ],
+      [
+       2.823,
+       "sospettosa"
+      ],
+      [
+       4.66,
+       "furba"
+      ],
+      [
+       6.11,
+       "golosa"
+      ]
+     ]
+    },
+    "azioni": {
+     "pantalone": [
+      [
+       -9,
+       "conta"
+      ],
+      [
+       0.4,
+       "esaspera"
+      ],
+      [
+       2.53,
+       "chevuoi"
+      ],
+      [
+       4.17,
+       "confida"
+      ],
+      [
+       5.61,
+       "sgraffigna"
+      ]
+     ]
+    },
+    "guarda": {
+     "pantalone": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 152.5,
+   "a": 160.0
+  },
+  {
+   "n": 25,
+   "nome": "scena",
+   "titolo": "Balanzone",
+   "succede": "Parla per un'ora senza dire nulla, ma con ottimo latino.",
+   "testi": [
+    {
+     "testo": "*69* BALANZONE",
+     "da": 0.12,
+     "a": 2.86,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL DOTTORE DI BOLOGNA",
+     "da": 0.4,
+     "a": 2.86,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*69* BALANZONE",
+     "da": 3.16,
+     "a": 8.5,
+     "y": 97,
+     "h": 13,
+     "x": 87,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "via",
+    "luce": "mattina",
+    "set": {
+     "regione": "bologna"
+    },
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "balanzone": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "balanzone",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.86,
+      "piano": "mezza",
+      "chi": "balanzone",
+      "lato": -12.0
+     },
+     {
+      "da": 6.04,
+      "piano": "primo",
+      "chi": "balanzone",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "balanzone": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       1.142,
+       "concentrata"
+      ],
+      [
+       2.92,
+       "presuntuosa"
+      ],
+      [
+       5.263,
+       "trionfante"
+      ],
+      [
+       6.2,
+       "imbarazzata"
+      ]
+     ]
+    },
+    "azioni": {
+     "balanzone": [
+      [
+       -9,
+       "spiega"
+      ],
+      [
+       2.83,
+       "numero"
+      ],
+      [
+       4.773,
+       "presenta"
+      ],
+      [
+       6.11,
+       "boh"
+      ]
+     ]
+    },
+    "guarda": {
+     "balanzone": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 160.0,
+   "a": 168.5
+  },
+  {
+   "n": 26,
+   "nome": "scena",
+   "titolo": "Brighella",
+   "succede": "Per ogni problema ha una soluzione, e per ogni soluzione un prezzo.",
+   "testi": [
+    {
+     "testo": "*70* BRIGHELLA",
+     "da": 0.12,
+     "a": 2.9,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IL SERVO ASTUTO",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*70* BRIGHELLA",
+     "da": 3.2,
+     "a": 8.0,
+     "y": 97,
+     "h": 13,
+     "x": 82,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "taverna",
+    "luce": "fuoco",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "brighella": {
+      "dove": "dietro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "mezza",
+      "chi": "brighella",
+      "lato": 10.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085
+     },
+     {
+      "da": 3.583,
+      "piano": "primo",
+      "chi": "brighella",
+      "lato": -10.0
+     },
+     {
+      "da": 5.49,
+      "piano": "mezza",
+      "chi": "brighella",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "brighella": [
+      [
+       -9,
+       "furba"
+      ],
+      [
+       2.44,
+       "complice"
+      ],
+      [
+       4.923,
+       "occhiolino"
+      ],
+      [
+       5.55,
+       "neutra"
+      ],
+      [
+       6.563,
+       "colpevole"
+      ]
+     ]
+    },
+    "azioni": {
+     "brighella": [
+      [
+       -9,
+       "confida"
+      ],
+      [
+       2.35,
+       "intesa"
+      ],
+      [
+       3.853,
+       "sgraffigna"
+      ],
+      [
+       5.46,
+       "nono"
+      ]
+     ]
+    },
+    "guarda": {
+     "brighella": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 168.5,
+   "a": 176.5
+  },
+  {
+   "n": 27,
+   "nome": "scena",
+   "titolo": "La Befana",
+   "succede": "Brontola tutto l'anno, la notte del 6 gennaio si commuove.",
+   "testi": [
+    {
+     "testo": "*71* LA BEFANA",
+     "da": 0.12,
+     "a": 1.77,
+     "y": 97,
+     "h": 27,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "LA NONNA CON LA SCOPA",
+     "da": 0.4,
+     "a": 1.77,
+     "y": 133,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*71* LA BEFANA",
+     "da": 2.07,
+     "a": 8.0,
+     "y": 97,
+     "h": 13,
+     "x": 82,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "tetti",
+    "luce": "notte",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "befana": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "befana",
+      "lato": -20.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 1.77,
+      "piano": "mezza",
+      "chi": "befana",
+      "lato": 12.0
+     },
+     {
+      "da": 4.44,
+      "piano": "primo",
+      "chi": "befana",
+      "lato": -8.0
+     }
+    ],
+    "facce": {
+     "befana": [
+      [
+       -9,
+       "scettica"
+      ],
+      [
+       0.613,
+       "scandalizzata"
+      ],
+      [
+       3.89,
+       "furba"
+      ],
+      [
+       4.5,
+       "contenta"
+      ],
+      [
+       6.533,
+       "occhiolino"
+      ]
+     ]
+    },
+    "azioni": {
+     "befana": [
+      [
+       -9,
+       "spazza"
+      ],
+      [
+       1.74,
+       "indica"
+      ],
+      [
+       3.8,
+       "porge"
+      ],
+      [
+       6.082,
+       "nono"
+      ]
+     ]
+    },
+    "guarda": {
+     "befana": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "tiene": {
+     "befana": [
+      [
+       "D",
+       "scopa",
+       -9,
+       1.76
+      ]
+     ]
+    }
+   },
+   "da": 176.5,
+   "a": 184.5
+  },
+  {
+   "n": 28,
+   "nome": "scena",
+   "titolo": "Babbo Natale",
+   "succede": "Buono, stanco, ingrassato di tre chili solo tra Napoli e Bari.",
+   "testi": [
+    {
+     "testo": "*72* BABBO NATALE",
+     "da": 0.12,
+     "a": 2.1,
+     "y": 97,
+     "h": 22,
+     "entra": "neon",
+     "passo": 0.07,
+     "velo": 0.42
+    },
+    {
+     "testo": "IN TRASFERTA IN ITALIA",
+     "da": 0.4,
+     "a": 2.1,
+     "y": 128,
+     "h": 15,
+     "entra": "fisso",
+     "glow": 6,
+     "velo": 0.42
+    },
+    {
+     "testo": "*72* BABBO NATALE",
+     "da": 2.4,
+     "a": 6.5,
+     "y": 97,
+     "h": 13,
+     "x": 104,
+     "entra": "fisso",
+     "glow": 5
+    }
+   ],
+   "opz": {
+    "luogo": "natale",
+    "luce": "notte",
+    "set": {},
+    "vita": true,
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "babbo": {
+      "dove": "centro"
+     }
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "figura",
+      "chi": "babbo",
+      "lato": 12.0,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "sy": 0.085,
+      "stringi": 1.07
+     },
+     {
+      "da": 2.1,
+      "piano": "mezza",
+      "chi": "babbo",
+      "lato": -12.0
+     },
+     {
+      "da": 4.26,
+      "piano": "primo",
+      "chi": "babbo",
+      "lato": 8.0
+     }
+    ],
+    "facce": {
+     "babbo": [
+      [
+       -9,
+       "contenta"
+      ],
+      [
+       1.613,
+       "stanca"
+      ],
+      [
+       2.69,
+       "golosa"
+      ],
+      [
+       3.513,
+       "sorpresa"
+      ],
+      [
+       3.88,
+       "estasiata"
+      ],
+      [
+       4.32,
+       "beata"
+      ]
+     ]
+    },
+    "azioni": {
+     "babbo": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       0.663,
+       "stop"
+      ],
+      [
+       2.6,
+       "fame"
+      ],
+      [
+       4.23,
+       "menefrego"
+      ]
+     ]
+    },
+    "guarda": {
+     "babbo": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    }
+   },
+   "da": 184.5,
+   "a": 191.0
+  },
+  {
+   "n": 29,
+   "nome": "scena",
+   "titolo": "Saluto",
+   "succede": "Tutti in fila sul palco",
+   "testi": [
+    {
+     "testo": "CHI SCEGLI?",
+     "da": 0.4,
+     "a": 2.9,
+     "y": 100,
+     "h": 34,
+     "entra": "neon",
+     "passo": 0.08,
+     "velo": 0.5
+    },
+    {
+     "testo": "DIMMI IL *NUMERO*",
+     "da": 0.8,
+     "a": 2.9,
+     "y": 146,
+     "h": 22,
+     "entra": "fisso",
+     "glow": 7,
+     "velo": 0.5
+    }
+   ],
+   "opz": {
+    "luogo": "teatro",
+    "luce": "piena",
+    "set": {
+     "sipario": 1,
+     "apre": [
+      1.7,
+      2.8
+     ],
+     "a": 0,
+     "pubblico": true
+    },
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "cleopatra": {
+      "dove": [
+       -0.72,
+       1.55,
+       6
+      ]
+     },
+     "nerone": {
+      "dove": [
+       0.0,
+       1.55,
+       0
+      ]
+     },
+     "pulcinella": {
+      "dove": [
+       0.72,
+       1.55,
+       -6
+      ]
+     },
+     "michelangelo": {
+      "dove": [
+       -1.02,
+       0.25,
+       9
+      ]
+     },
+     "babbo": {
+      "dove": [
+       -0.34,
+       0.25,
+       3
+      ]
+     },
+     "befana": {
+      "dove": [
+       0.34,
+       0.25,
+       -3
+      ]
+     },
+     "spartaco": {
+      "dove": [
+       1.02,
+       0.25,
+       -9
+      ]
+     }
+    },
+    "azioni": {
+     "cleopatra": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.3,
+       "inchino"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.35,
+       "inchino"
+      ]
+     ],
+     "pulcinella": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.4,
+       "inchino"
+      ]
+     ],
+     "michelangelo": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.45,
+       "inchino"
+      ]
+     ],
+     "babbo": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.5,
+       "inchino"
+      ]
+     ],
+     "befana": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.55,
+       "inchino"
+      ]
+     ],
+     "spartaco": [
+      [
+       -9,
+       "saluta"
+      ],
+      [
+       1.6,
+       "inchino"
+      ]
+     ]
+    },
+    "facce": {
+     "cleopatra": [
+      [
+       -9,
+       "complice"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "pulcinella": [
+      [
+       -9,
+       "furba"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "michelangelo": [
+      [
+       -9,
+       "arrabbiata"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "babbo": [
+      [
+       -9,
+       "ride"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "befana": [
+      [
+       -9,
+       "scettica"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ],
+     "spartaco": [
+      [
+       -9,
+       "arrabbiata"
+      ],
+      [
+       0.8,
+       "contenta"
+      ]
+     ]
+    },
+    "guarda": {
+     "cleopatra": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "pulcinella": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "michelangelo": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "babbo": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "befana": [
+      [
+       -9,
+       "noi"
+      ]
+     ],
+     "spartaco": [
+      [
+       -9,
+       "noi"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0,
+       2.55,
+       6.3
+      ],
+      "guarda": [
+       0,
+       1.22,
+       0.6
+      ],
+      "fov": 38,
+      "mossa": "indietro",
+      "quanto": 0.1
+     }
+    ]
+   },
+   "da": 191.0,
+   "a": 194.0
+  }
+ ]
+}

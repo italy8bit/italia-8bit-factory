@@ -91,7 +91,7 @@ export function stanza(p, z = {}, q = {}) {
   S.fine = (r = {}) => {
     const luci = {}; for (const [n, c] of Object.entries(r.luci || { giorno: {}, sera: {}, notte: {} })) luci[n] = c.luci ? c : quadro({ ...(base[c.come || ORE3[n] || 'sera']), ...c });
     return { nome: q.nome, prova: r.prova || ['sinistra', 'destra'], vista: r.vista || { quota: 6 }, ...r, segni: { centro: { x: 0, z: .4, gira: 0 }, sinistra: { x: -.52, z: .6, gira: 58 }, destra: { x: .52, z: .6, gira: -58 }, ...(r.segni || {}) }, punti: { ...S.punti, ...(r.punti || {}) }, limiti: { x: [-L + .16, L - .16], y: [.12, h - .12], z: [zF + (r.staccaFondo ?? .7), zD - .22], mobili: [...S.mobili, ...(r.mobili || [])], ...(r.limiti || {}) }, modello: { ...S.pezzi, ...(r.modello || {}) }, luci, luce: r.luce || q.luce || Object.keys(luci)[0],
-      muovi: (t, cam) => { if (cam) davanti.radice.visible = cam.pos[2] < zD - .1 && cam.guarda[2] > cam.pos[2] - .4; for (const x of S.vive) x.muovi(t); if (r.muovi) r.muovi(t, cam); } };
+      muovi: (t, cam) => { p.stato.vetri = 1; if (cam) davanti.radice.visible = cam.pos[2] < zD - .1 && cam.guarda[2] > cam.pos[2] - .4; for (const x of S.vive) x.muovi(t); if (r.muovi) r.muovi(t, cam); } };
   };
   return S;
 }

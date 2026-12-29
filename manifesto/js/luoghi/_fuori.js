@@ -62,7 +62,7 @@ export function fuori(p, z = {}, q = {}) {
     G0.temporale = { ...G0.nuvolo, amb: TEMPORALE.amb, prima: g => { G0.nuvolo.prima(g); g.stato.cielo = TEMPORALE.cielo; }, luci: () => [{ tipo: 'sole', pos: TEMPORALE.sole, col: TEMPORALE.col, centro: C, ampiezza: A, mappa: 3072 }, { tipo: 'sole', pos: [-.4, 1.2, 3], col: [.40, .42, .48], ombra: false }] };
     const luci = { ...G0, notte: buio(r.notte || {}) }; for (const [n, c] of Object.entries(r.luci || {})) luci[n] = c.luci ? c : buio(c);
     return { nome: q.nome, prova: r.prova || ['sinistra', 'destra'], vista: r.vista || { quota: 5 }, ...r, segni: { centro: { x: 0, z: .8, gira: 0 }, sinistra: { x: -.48, z: .9, gira: 55 }, destra: { x: .48, z: .9, gira: -55 }, ...(r.segni || {}) }, punti: { ...S.punti, ...(r.punti || {}) }, limiti: { x: [-6.5, 6.5], y: [.12, 9], z: [-6, 14], mobili: [...S.mobili, ...(r.mobili || [])], ...(r.limiti || {}) }, modello: { ...S.pezzi, ...(r.modello || {}) }, luci, luce: r.luce || casa,
-      muovi: (t, cam) => { for (const x of S.vive) x.muovi(t); if (cam) for (const [s, d, k] of S.lontani) lontano(s, d, k, cam); if (r.muovi) r.muovi(t, cam); } };
+      muovi: (t, cam) => { p.stato.vetri = 1; for (const x of S.vive) x.muovi(t); if (cam) for (const [s, d, k] of S.lontani) lontano(s, d, k, cam); if (r.muovi) r.muovi(t, cam); } };
   };
   return S;
 }

@@ -1,0 +1,287 @@
+{
+ "titolo": "La compagnia: gli abitanti",
+ "stato": "PROVA",
+ "idea": "Una passerella per scegliere: ogni personaggio nella sua casa, col suo gesto e la sua voce. Il numero in alto e' quello della scheda (COMPAGNIA.pdf).",
+ "fatto": "I personaggi veri dicono battute inventate: i fatti storici stanno nelle schede.",
+ "lingua": "it",
+ "durata": 180.0,
+ "loop": false,
+ "battute": [
+  {
+   "n": "01",
+   "chi": "carmela",
+   "testo": "Io non dico niente. Però, al *terzo* *piano,* ieri sera, la luce era accesa fino alle due. E non era il *televisore.*",
+   "regia": "a Neapolitan woman, 58, building concierge, loud, warm, fast, gossipy, sing-song, enjoying every word",
+   "prova": "compagnia/it_carmela_2",
+   "batte": [
+    "io",
+    3.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "02",
+   "chi": "ciro",
+   "testo": "Una spuntatina? Allora mettiti *comodo.* Perché il capello ricresce. La vita, invece, va *ascoltata.*",
+   "regia": "a Neapolitan barber, 52, mellow baritone, philosophical, slow and velvety, smiling, confiding",
+   "prova": "compagnia/it_ciro_1",
+   "batte": [
+    "una",
+    11.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "03",
+   "chi": "ambrogio",
+   "testo": "Allora, facciamo una *call* veloce. Cinque minuti. Anzi, quattro. Anzi, mandami una *mail,* che la leggo durante la call.",
+   "regia": "a Milanese business manager, 43, clipped, very fast, nasal, stressed, confident, speaking while walking",
+   "prova": "compagnia/it_ambrogio_1",
+   "batte": [
+    "allora",
+    20.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "04",
+   "chi": "marisa",
+   "testo": "Esci così? No, no, stai bene. È *coraggioso.* Ai miei tempi, il coraggio si portava con una *giacca.*",
+   "regia": "an upper-class Milanese lady, 68, elegant, dry, slightly nasal, slow, delightfully judgmental",
+   "prova": "compagnia/it_marisa_1",
+   "batte": [
+    "esci",
+    27.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "05",
+   "chi": "nando",
+   "testo": "Ma che fretta c'hai? Roma sta qua da quasi *tremila* *anni.* Mo te la faccio vedere io, una *scorciatoia.*",
+   "regia": "Un uomo romano di sessant'anni con la voce molto bassa, roca e profonda, lento, ironico, da fumatore",
+   "prova": "compagnia/it_nando_8",
+   "batte": [
+    "ma",
+    34.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "06",
+   "chi": "bruna",
+   "testo": "Due minuti, certo. Le *quattro* *frecce* non sono un parcheggio. Sono una *confessione.*",
+   "regia": "a Roman policewoman, 41, firm alto voice, deadpan, dry irony, perfectly calm authority",
+   "prova": "compagnia/it_bruna_2",
+   "batte": [
+    "due",
+    42.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "07",
+   "chi": "gino",
+   "testo": "Lascia stare il menù. Te porto io *due* *cosette.* Antipasto, primo, secondo, contorno, dolce. Due *cosette!*",
+   "regia": "a jolly Roman innkeeper, 61, booming, round belly voice, generous, laughing, theatrical",
+   "prova": "compagnia/it_gino_2",
+   "batte": [
+    "lascia",
+    50.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "08",
+   "chi": "assunta",
+   "testo": "Hai mangiato? *Poco.* Siediti. Quanto sale ci vuole? *Quanto* *basta.* E quanto basta? Finché te lo dice la *mano.*",
+   "regia": "a Southern Italian cook from Puglia, 56, big warm motherly voice, bossy with love, lively",
+   "prova": "compagnia/it_assunta_1",
+   "batte": [
+    "hai",
+    59.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "09",
+   "chi": "osvaldo",
+   "testo": "Mah. Io quel tubo lo mettevo più a *destra.* Non per dire. Ma nel *sessantotto,* i tubi, stavano a destra.",
+   "regia": "an old Italian man, 74, creaky low male voice, slow, critical, thoughtful, gentle",
+   "prova": "compagnia/it_osvaldo_3",
+   "batte": [
+    "mah",
+    68.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "10",
+   "chi": "rocco",
+   "testo": "Tranquillo. *Due* *giorni* e abbiamo finito. Due giorni dei *miei,* non dei tuoi.",
+   "regia": "a big Calabrian builder, 45, very deep, slow, reassuring, simple and sunny",
+   "prova": "compagnia/it_rocco_2",
+   "batte": [
+    "tranquillo",
+    77.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "11",
+   "chi": "teresa",
+   "testo": "Silenzio. Interrogo. E tu, là in fondo: *se* *io* *avrei,* non esiste. Se io avessi, esiste. Come il tuo *quattro.*",
+   "regia": "a Florentine Latin teacher, 57, crisp, precise, low and icy, hidden humour, long pauses",
+   "prova": "compagnia/it_teresa_2",
+   "batte": [
+    "silenzio",
+    85.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "12",
+   "chi": "donpino",
+   "testo": "Fratelli, sarò *breve.* Quaranta minuti al massimo. Poi, chi vuole, di là ci sono i *tortellini.*",
+   "regia": "an old country priest, 67, chanting cadence, mild, wheezy, kind, a little sleepy, smiling",
+   "prova": "compagnia/it_donpino_1",
+   "batte": [
+    "fratelli",
+    95.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "13",
+   "chi": "agata",
+   "testo": "Forza, ragazzi, in fila! La *Provvidenza* arriva. Ma io, per sicurezza, ho già *telefonato.*",
+   "regia": "a Sicilian nun, 62, bright, brisk, commanding and cheerful, like a coach",
+   "prova": "compagnia/it_agata_2",
+   "batte": [
+    "forza",
+    102.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "14",
+   "chi": "pina",
+   "testo": "Mah. Tu di chi sei *figlio?* Ah, di Carmelo. Mah. Suo nonno era *peggio.*",
+   "regia": "Una donna siciliana molto vecchia, ottantadue anni, voce bassa, roca e tremante, lenta, severa e sospettosa",
+   "prova": "compagnia/it_pina_8",
+   "batte": [
+    "mah",
+    108.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "15",
+   "chi": "tonio",
+   "testo": "Era grosso così. No, *così!* Mi ha guardato negli occhi, ti giuro. E poi, *per* *rispetto,* l'ho lasciato andare.",
+   "regia": "a fisherman from Puglia, 48, hoarse, salty, sun-burnt voice, enthusiastic liar, big gestures in the voice",
+   "prova": "compagnia/it_tonio_2",
+   "batte": [
+    "era",
+    115.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "16",
+   "chi": "efisio",
+   "testo": "Domani *piove.* Il telefono dice sole. Il telefono non ha *pecore.*",
+   "regia": "a Sardinian shepherd, 63, very low, dry, sparse, clipped double consonants, stone-calm",
+   "prova": "compagnia/it_efisio_2",
+   "batte": [
+    "domani",
+    122.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "17",
+   "chi": "elsa",
+   "testo": "Mi scusi, non vorrei disturbare. Ma *disturbo.* Lei è seduto al mio posto, da circa *trent'anni.*",
+   "regia": "a refined lady from Turin, 65, soft, polished, courteous, razor sharp underneath, smiling",
+   "prova": "compagnia/it_elsa_2",
+   "batte": [
+    "mi",
+    128.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "18",
+   "chi": "bepi",
+   "testo": "*Un'ombra* sola, poi andiamo. Eh, ma con un'ombra sola non si vede la montagna. Facciamo *due!*",
+   "regia": "an old Alpine veteran from Veneto, 79, husky, merry, sing-song Venetian lilt, a bit tipsy, warm",
+   "prova": "compagnia/it_bepi_2",
+   "batte": [
+    "un'ombra",
+    135.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "19",
+   "chi": "nives",
+   "testo": "Avevamo detto alle otto. Sono le otto e *uno.* La *montagna* non aspetta. Io, nemmeno.",
+   "regia": "a mountain guide from South Tyrol, 34, crisp, clear, slightly Germanic Italian accent, athletic, blunt",
+   "prova": "compagnia/it_nives_2",
+   "batte": [
+    "avevamo",
+    142.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "20",
+   "chi": "fulvio",
+   "testo": "Manca un timbro. No, questo è il *timbro* *del* *timbro.* Serve il timbro prima. Sportello quattro. Che oggi è *chiuso.*",
+   "regia": "a bored Italian public clerk, 56, flat, nasal, monotone, slow bureaucratic torture, tiny sadistic joy",
+   "prova": "compagnia/it_fulvio_2",
+   "batte": [
+    "manca",
+    150.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "21",
+   "chi": "loredana",
+   "testo": "Amore di zia! Ma quanto sei *bello!* E il fidanzatino? E la fidanzatina? E quando mangiamo i *confetti?*",
+   "regia": "a flamboyant southern Italian aunt, 51, high energy, bright, affectionate, loud, laughing, teasing",
+   "prova": "compagnia/it_loredana_2",
+   "batte": [
+    "amore",
+    157.05
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "22",
+   "chi": "dino",
+   "testo": "Nell'ottantanove, qui, ero una *leggenda.* Mi tuffavo, e applaudivano anche i *pesci.*",
+   "regia": "an ageing beach lifeguard from Rimini, 58, smooth, vain, nostalgic, sunny Romagna accent, slow seducer",
+   "prova": "compagnia/it_dino_1",
+   "batte": [
+    "nell'ottantanove",
+    164.55
+   ],
+   "pausa": 0.36
+  },
+  {
+   "n": "23",
+   "chi": "ilaria",
+   "testo": "Ssst. Senti? Il *motore* parla. Dice che non lo porti a fare il tagliando dal *duemiladiciannove.*",
+   "regia": "a young Italian woman, 29, mechanic, warm low female voice, confident, relaxed, playful, direct",
+   "prova": "compagnia/it_ilaria_5",
+   "batte": [
+    "ssst",
+    170.55
+   ],
+   "pausa": 0.36
+  }
+ ]
+}

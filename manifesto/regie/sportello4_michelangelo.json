@@ -1,0 +1,1068 @@
+{
+ "titolo": "Sportello 4: Michelangelo",
+ "stato": "PROVA",
+ "lingua": "it",
+ "scene_js": "regista",
+ "durata": 30,
+ "fps": 30,
+ "bpm": 120,
+ "loop": true,
+ "stacco": 0.15,
+ "idea": "I grandi della storia davanti all'unico vero ostacolo: l'ufficio. Michelangelo deve dipingere un soffitto e gli manca un modulo.",
+ "fatto": "VERO: Michelangelo dipinse la volta della Cappella Sistina fra il 1508 e il 1512 per papa Giulio II. INVENTATO: lo sportello, il modulo, la delega.",
+ "testi": "manifesto",
+ "suono": {
+  "tono": "G",
+  "tema": "casa",
+  "musica": [
+   {
+    "umore": "furbo",
+    "da": 0,
+    "a": "05>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": "07-0.5",
+    "a": "07>",
+    "volume": -3,
+    "esce": "taglio"
+   },
+   {
+    "umore": "tensione",
+    "da": "07>+0.1",
+    "a": "08",
+    "volume": -4,
+    "esce": "taglio"
+   },
+   {
+    "umore": "meraviglia",
+    "da": 24.5,
+    "a": 27.5,
+    "volume": 2,
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": 27.5,
+    "a": 30
+   }
+  ],
+  "colpi": [
+   [
+    "06-0.02",
+    "orchestra",
+    0
+   ],
+   [
+    "08-0.05",
+    "colpo",
+    -4
+   ],
+   [
+    "09>+0.9",
+    "idea",
+    -4
+   ],
+   [
+    24.5,
+    "luccichio",
+    -2
+   ]
+  ],
+  "effetti": [
+   [
+    0.08,
+    "timbro",
+    -8
+   ],
+   [
+    "01>+0.2",
+    "campanella",
+    -10
+   ],
+   [
+    "05>+0.45",
+    "ticchettio",
+    -8
+   ],
+   [
+    "06>+0.75",
+    "timbro",
+    -3
+   ],
+   [
+    "06>+1.35",
+    "timbro",
+    -3
+   ],
+   [
+    "07>+0.5",
+    "plop",
+    -6
+   ],
+   [
+    "08>+0.4",
+    "plop",
+    -8
+   ],
+   [
+    "09>+0.35",
+    "plop",
+    -6
+   ],
+   [
+    28.05,
+    "timbro",
+    -5
+   ],
+   [
+    29.05,
+    "timbro",
+    -5
+   ]
+  ],
+  "zitto": [
+   [
+    "05>",
+    "06"
+   ],
+   [
+    "08>",
+    "09-0.1"
+   ]
+  ],
+  "voci": {
+   "06": "eco"
+  }
+ },
+ "scene": [
+  {
+   "titolo": "Lo sportello",
+   "da": 0,
+   "a": 24.5,
+   "succede": "Michelangelo arriva allo sportello col pennello in mano. Dietro di lui, in fila, Dante, Colombo e Nerone. Fulvio non alza mai gli occhi dai timbri",
+   "camera": "da dietro il vetro ai visi della fila, poi botta e risposta sempre piu' stretto; alla fine si guarda giu' dal buco del soffitto",
+   "luce": "i neon del Comune",
+   "testi": [
+    {
+     "testo": "SPORTELLO *4*",
+     "da": 0.1,
+     "a": 1.42,
+     "y": 104,
+     "h": 33,
+     "entra": "neon",
+     "passo": 0.08,
+     "velo": 0.45
+    },
+    {
+     "testo": "*MICHELANGELO*",
+     "da": 1.55,
+     "a": 2.95,
+     "y": 100,
+     "h": 31,
+     "entra": "neon",
+     "passo": 0.08,
+     "velo": 0.45
+    },
+    {
+     "testo": "ROMA, 1508",
+     "da": 1.8,
+     "a": 2.95,
+     "y": 144,
+     "h": 19,
+     "entra": "fisso",
+     "glow": 7,
+     "velo": 0.45
+    }
+   ],
+   "opz": {
+    "luogo": "sportelli",
+    "luce": "neon",
+    "pelle": 2,
+    "calmo": true,
+    "set": {
+     "di": "comune",
+     "liberi": [
+      0,
+      1,
+      0
+     ],
+     "lavori": 3
+    },
+    "vita": {
+     "senza": [
+      "impiegato2",
+      "cliente",
+      "fila"
+     ]
+    },
+    "chi": {
+     "fulvio": {
+      "dove": "impiegato2"
+     },
+     "michelangelo": {
+      "dove": [
+       0,
+       0.3,
+       180
+      ]
+     },
+     "dante": {
+      "dove": [
+       0.5,
+       0.62,
+       186
+      ]
+     },
+     "colombo": {
+      "dove": [
+       -0.46,
+       1.02,
+       176
+      ]
+     },
+     "nerone": {
+      "dove": [
+       0.18,
+       1.66,
+       182
+      ]
+     }
+    },
+    "va": {
+     "michelangelo": [
+      [
+       "01>+0.15",
+       "01>+1.15",
+       "sportello2"
+      ],
+      [
+       "07>+0.05",
+       "07>+1.25",
+       "lavori"
+      ]
+     ],
+     "dante": [
+      [
+       "07>+0.3",
+       "07>+1.1",
+       [
+        0.1,
+        -0.62,
+        182
+       ]
+      ]
+     ]
+    },
+    "tiene": {
+     "michelangelo": [
+      [
+       "D",
+       "pennello",
+       -9,
+       99
+      ]
+     ],
+     "dante": [
+      [
+       "D",
+       "libroAperto",
+       -9,
+       "06-0.3"
+      ]
+     ],
+     "fulvio": [
+      [
+       "D",
+       "penna",
+       "03-0.4",
+       "05-0.3"
+      ]
+     ]
+    },
+    "guarda": {
+     "fulvio": [
+      [
+       -9,
+       [
+        0,
+        1.02,
+        -1.98
+       ]
+      ],
+      [
+       "05:delega",
+       "michelangelo"
+      ],
+      [
+       "06>+0.4",
+       [
+        0,
+        1.02,
+        -1.98
+       ]
+      ],
+      [
+       "09",
+       "noi"
+      ],
+      [
+       "09>+0.1",
+       [
+        0,
+        1.02,
+        -1.98
+       ]
+      ]
+     ],
+     "michelangelo": [
+      [
+       -9,
+       "fulvio"
+      ],
+      [
+       "05>+0.35",
+       "noi"
+      ],
+      [
+       "06-0.15",
+       "fulvio"
+      ],
+      [
+       "07>+0.05",
+       [
+        2.1,
+        1.2,
+        -1.5
+       ]
+      ],
+      [
+       "08-0.1",
+       "fulvio"
+      ],
+      [
+       "09>+0.15",
+       [
+        2.0,
+        3.2,
+        -0.55
+       ]
+      ]
+     ],
+     "dante": [
+      [
+       -9,
+       [
+        0.4,
+        1.05,
+        0.3
+       ]
+      ],
+      [
+       "06",
+       "michelangelo"
+      ],
+      [
+       "07>+0.4",
+       "fulvio"
+      ]
+     ],
+     "colombo": [
+      [
+       -9,
+       "michelangelo"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       [
+        -2.1,
+        2.6,
+        -1.5
+       ]
+      ],
+      [
+       "06",
+       "michelangelo"
+      ]
+     ]
+    },
+    "facce": {
+     "fulvio": [
+      [
+       -9,
+       "annoiata"
+      ],
+      [
+       "05-0.1",
+       "furba"
+      ],
+      [
+       "06>+0.2",
+       "annoiata"
+      ],
+      [
+       "09",
+       "stanca"
+      ],
+      [
+       "09:soffitto>",
+       "beata"
+      ]
+     ],
+     "michelangelo": [
+      [
+       -9,
+       "fiera"
+      ],
+      [
+       "03>",
+       "perplessa"
+      ],
+      [
+       "04",
+       "presuntuosa"
+      ],
+      [
+       "05>+0.1",
+       "sconvolta"
+      ],
+      [
+       "06-0.1",
+       "furiosa"
+      ],
+      [
+       "07",
+       "arrabbiata"
+      ],
+      [
+       "07>+1.0",
+       "sorpresa"
+      ],
+      [
+       "08",
+       "sconvolta"
+      ],
+      [
+       "09>+0.25",
+       "sorpresa"
+      ],
+      [
+       "09>+1.0",
+       "brilla"
+      ]
+     ],
+     "dante": [
+      [
+       -9,
+       "concentrata"
+      ],
+      [
+       "06:papa",
+       "spaventata"
+      ],
+      [
+       "07",
+       "scettica"
+      ]
+     ],
+     "colombo": [
+      [
+       -9,
+       "stanca"
+      ],
+      [
+       "06:papa",
+       "sorpresa"
+      ],
+      [
+       "07",
+       "furba"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       "annoiata"
+      ],
+      [
+       "06:papa",
+       "scandalizzata"
+      ],
+      [
+       "07",
+       "annoiata"
+      ]
+     ]
+    },
+    "azioni": {
+     "fulvio": [
+      [
+       -9,
+       "timbra"
+      ],
+      [
+       "01:avanti-0.1",
+       "andiamo"
+      ],
+      [
+       "01>+0.3",
+       "tastiera"
+      ],
+      [
+       "03-0.4",
+       "scrive"
+      ],
+      [
+       "05-0.3",
+       "conserte"
+      ],
+      [
+       "06>+0.45",
+       "timbra"
+      ],
+      [
+       "07:sportello-0.2",
+       "indica",
+       {
+        "x": 0.6
+       }
+      ],
+      [
+       "09-0.2",
+       "boh"
+      ],
+      [
+       "09:devono-0.1",
+       "cielo"
+      ],
+      [
+       "09>+0.15",
+       "timbra"
+      ]
+     ],
+     "michelangelo": [
+      [
+       -9,
+       "fianchi"
+      ],
+      [
+       "02:dipingere-0.2",
+       "cielo"
+      ],
+      [
+       "03",
+       "fermo"
+      ],
+      [
+       "04-0.1",
+       "giuro"
+      ],
+      [
+       "05",
+       "conserte"
+      ],
+      [
+       "06-0.12",
+       "esaspera"
+      ],
+      [
+       "07-0.4",
+       "fianchi"
+      ],
+      [
+       "07>+0.05",
+       "fermo"
+      ],
+      [
+       "08-0.12",
+       "chevuoi"
+      ],
+      [
+       "09-0.2",
+       "fermo"
+      ],
+      [
+       "09>+0.9",
+       "regge",
+       {
+        "y": 1.52,
+        "x": 0.24,
+        "z": 0.3
+       }
+      ]
+     ],
+     "dante": [
+      [
+       -9,
+       "legge"
+      ],
+      [
+       "06-0.05",
+       "paura"
+      ],
+      [
+       "07-0.3",
+       "fermo"
+      ],
+      [
+       "08",
+       "orologio"
+      ]
+     ],
+     "colombo": [
+      [
+       -9,
+       "orologio"
+      ],
+      [
+       "03",
+       "fermo"
+      ],
+      [
+       "06-0.02",
+       "scandalo"
+      ],
+      [
+       "07",
+       "conserte"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       "sbadiglia"
+      ],
+      [
+       "02",
+       "conserte"
+      ],
+      [
+       "06",
+       "scandalo"
+      ],
+      [
+       "07",
+       "sbadiglia"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": -3,
+      "piano": "primo",
+      "chi": "fulvio",
+      "lato": 12,
+      "mossa": "avanti",
+      "quanto": 0.08
+     },
+     {
+      "da": "01:prossimo+0.25",
+      "pos": [
+       -0.62,
+       1.4,
+       -2.82
+      ],
+      "guarda": [
+       0.16,
+       1.24,
+       0.6
+      ],
+      "fov": 54,
+      "limiti": false,
+      "mossa": "avanti",
+      "quanto": 0.06
+     },
+     {
+      "da": "02-0.15",
+      "piano": "primo",
+      "chi": "michelangelo",
+      "lato": 12,
+      "mossa": "avanti",
+      "quanto": 0.08
+     },
+     {
+      "da": "03-0.15",
+      "piano": "mezza",
+      "chi": "fulvio",
+      "lato": -12
+     },
+     {
+      "da": "04-0.15",
+      "piano": "primo",
+      "chi": "michelangelo",
+      "lato": -10,
+      "mossa": "avanti"
+     },
+     {
+      "da": "05-0.15",
+      "piano": "primissimo",
+      "chi": "fulvio",
+      "lato": 8,
+      "mossa": "avanti",
+      "quanto": 0.08
+     },
+     {
+      "da": "05>+0.2",
+      "piano": "primissimo",
+      "chi": "michelangelo",
+      "lato": 6,
+      "mossa": "avanti",
+      "quanto": 0.12
+     },
+     {
+      "da": "06-0.12",
+      "pos": [
+       0.16,
+       1.44,
+       -2.04
+      ],
+      "guarda": [
+       -0.02,
+       1.45,
+       0.3
+      ],
+      "fov": 58,
+      "limiti": false,
+      "mossa": "schianto",
+      "quanto": 0.12
+     },
+     {
+      "da": "06>+0.4",
+      "piano": "primo",
+      "chi": "fulvio",
+      "lato": -8
+     },
+     {
+      "da": "07:sportello-0.1",
+      "piano": "mezza",
+      "chi": "fulvio",
+      "lato": 14
+     },
+     {
+      "da": "07>+0.12",
+      "pos": [
+       2.42,
+       1.62,
+       2.35
+      ],
+      "guarda": [
+       1.98,
+       1.62,
+       -1.2
+      ],
+      "fov": 56,
+      "limiti": false,
+      "mossa": "avanti",
+      "quanto": 0.08
+     },
+     {
+      "da": "08-0.12",
+      "piano": "primo",
+      "chi": "michelangelo",
+      "lato": -14,
+      "mossa": "schianto"
+     },
+     {
+      "da": "09-0.2",
+      "piano": "primo",
+      "chi": "fulvio",
+      "lato": 10
+     },
+     {
+      "da": "09:devono-0.05",
+      "piano": "mezza",
+      "chi": "fulvio",
+      "lato": -6,
+      "mossa": "avanti"
+     },
+     {
+      "da": "09>+0.2",
+      "pos": [
+       1.92,
+       3.02,
+       -0.62
+      ],
+      "guarda": [
+       1.3,
+       1.35,
+       0.2
+      ],
+      "fov": 44,
+      "limiti": false,
+      "mossa": "avanti",
+      "quanto": 0.16
+     }
+    ]
+   },
+   "n": 1,
+   "nome": "scena",
+   "suono": ""
+  },
+  {
+   "titolo": "Il soffitto",
+   "da": 24.5,
+   "a": 27.5,
+   "succede": "Michelangelo, sulla scaletta dell'imbianchino, ha rifatto il soffitto del Comune: due mani che si cercano fra le nuvole, e in mezzo il modulo timbrato",
+   "camera": "da sotto, naso all'insu'; poi i visi della fila",
+   "luce": "giorno",
+   "testi": [],
+   "opz": {
+    "luogo": "sportelli",
+    "luce": "giorno",
+    "pelle": 2,
+    "calmo": true,
+    "set": {
+     "di": "comune",
+     "liberi": [
+      0,
+      1,
+      0
+     ],
+     "lavori": 3,
+     "affresco": true
+    },
+    "vita": {
+     "senza": [
+      "impiegato2",
+      "cliente",
+      "fila"
+     ]
+    },
+    "chi": {
+     "michelangelo": {
+      "dove": "scala"
+     },
+     "fulvio": {
+      "dove": "impiegato2"
+     },
+     "dante": {
+      "dove": [
+       0.62,
+       0.45,
+       150
+      ]
+     },
+     "colombo": {
+      "dove": [
+       0.02,
+       0.7,
+       150
+      ]
+     },
+     "nerone": {
+      "dove": [
+       0.42,
+       1.25,
+       160
+      ]
+     }
+    },
+    "tiene": {
+     "michelangelo": [
+      [
+       "D",
+       "pennello",
+       -9,
+       99
+      ]
+     ]
+    },
+    "guarda": {
+     "michelangelo": [
+      [
+       -9,
+       [
+        1.8,
+        3.2,
+        -0.4
+       ]
+      ],
+      [
+       1.0,
+       "noi"
+      ]
+     ],
+     "fulvio": [
+      [
+       -9,
+       [
+        0,
+        1.02,
+        -1.98
+       ]
+      ]
+     ],
+     "dante": [
+      [
+       -9,
+       [
+        1.8,
+        3.2,
+        -0.4
+       ]
+      ]
+     ],
+     "colombo": [
+      [
+       -9,
+       [
+        1.8,
+        3.2,
+        -0.4
+       ]
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       [
+        1.8,
+        3.2,
+        -0.4
+       ]
+      ]
+     ]
+    },
+    "facce": {
+     "michelangelo": [
+      [
+       -9,
+       "beata"
+      ],
+      [
+       0.9,
+       "fiera"
+      ]
+     ],
+     "dante": [
+      [
+       -9,
+       "estasiata"
+      ]
+     ],
+     "colombo": [
+      [
+       -9,
+       "estasiata"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       "sorpresa"
+      ],
+      [
+       2.1,
+       "delusa"
+      ]
+     ],
+     "fulvio": [
+      [
+       -9,
+       "annoiata"
+      ]
+     ]
+    },
+    "azioni": {
+     "michelangelo": [
+      [
+       -9,
+       "alzaMano"
+      ],
+      [
+       1.0,
+       "fianchi"
+      ]
+     ],
+     "dante": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       1.7,
+       "bacio"
+      ]
+     ],
+     "colombo": [
+      [
+       -9,
+       "fermo"
+      ],
+      [
+       1.6,
+       "applaude"
+      ]
+     ],
+     "nerone": [
+      [
+       -9,
+       "conserte"
+      ]
+     ],
+     "fulvio": [
+      [
+       -9,
+       "timbra"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       1.8,
+       0.5,
+       0.42
+      ],
+      "guarda": [
+       1.8,
+       3.1,
+       -0.52
+      ],
+      "fov": 64,
+      "limiti": false,
+      "mossa": "avanti",
+      "quanto": 0.08
+     },
+     {
+      "da": 1.65,
+      "pos": [
+       1.55,
+       2.55,
+       -1.55
+      ],
+      "guarda": [
+       0.3,
+       1.5,
+       0.75
+      ],
+      "fov": 46,
+      "mossa": "avanti",
+      "quanto": 0.08
+     }
+    ]
+   },
+   "n": 2,
+   "nome": "scena",
+   "suono": ""
+  },
+  {
+   "titolo": "Avanti il prossimo",
+   "da": 27.5,
+   "a": 30,
+   "come": 1,
+   "t0": -2.5,
+   "succede": "Fulvio timbra, non ha visto niente. Tocca al prossimo: si ricomincia",
+   "camera": "la stessa ripresa dell'inizio, presa prima",
+   "luce": "",
+   "n": 3,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  }
+ ]
+}
