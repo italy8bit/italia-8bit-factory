@@ -1,0 +1,14 @@
+// Il prato dei Miracoli: la torre che pende e i turisti che fanno finta di reggerla. set: dritta: true (per scherzo: la torre si e' raddrizzata)
+import * as E from '/js/elementi/tutti.js';
+import { cupola, cil, unisci, arco, estrudi, rett, piega, tornio } from '/js/forme.js';
+import { fuori, ciuffi } from './_fuori.js';
+const X = (n, chi = 'uomo', epoca = 'estate') => ({ n, epoca, chi });
+export function luogo(p, o = {}, z = {}) {
+  const S = fuori(p, z, { nome: 'pisa', terra: ['erba', { tipo: 'marmo', x: 0, z: 2.0, w: 26, d: 3.4, passo: .8 }, { tipo: 'marmo', x: -1.8, z: -9, w: 2.2, d: 19, passo: .8 }], luce: 'mezzogiorno', centro: [0, 1, -1], ampiezza: 8.5, nuvole: 5, uccelli: 'rondine' }); p.metti(ciuffi({ n: 110, z: -5, w: 18, d: 10, vuoto: [-3, -.6, -10, 2] }));
+  const T = p.metti(E.pisa({}), { x: 3.3, z: -13, s: 1.12 }); if (o.dritta && T.nodi.torre) T.nodi.torre.rotation.z = 0; S.lontana = T; p.metti(E.chiesa({ muro: 'bianco' }), { x: -5.2, z: -19, s: 1.25 });
+  S.pezzo('battistero', 'bianco', piega(estrudi(rett(-Math.PI * 2.6, 0, 2 * Math.PI * 2.6, 3.4), .2, Array.from({ length: 14 }, (_, i) => arco(-Math.PI * 2.6 + (i + .5) * 2 * Math.PI * 2.6 / 14, .1, .62, 2.3))), 2.6, .3).translate(-11.4, 0, -13)).pezzo('battisteroB', 'azzurro', cil(2.3, 2.3, 3.4, 28).translate(-11.4, 0, -13)).pezzo('battisteroC', 'rosso', cupola(2.7, 2.9, 28).translate(-11.4, 3.4, -13), { motivo: 'tegole', passo: .34 }); for (const [x, zz, s] of [[10.4, -17, 1.4], [12.4, -19, 1.5], [14.0, -16, 1.3]]) S.piu(E.cipresso({}), x, zz, 0, 0, s);
+  const b = S.piu(E.bancarella({}), -4.6, .2, 24, 0, .9); S.arredo('staccionata', { w: 5 }, 5.6, .15); S.lampione('classico', -2.95, -.35, 0, {}); S.arredo('cestino', {}, 2.7, .3);
+  const spinge = (nome, chi, x, zz, g, facce) => ({ nome, chi, dove: [x, zz, g], fa: ['spinge', 'spinge', 'esulta'], facce });
+  return S.fine({ segni: { regge: { x: 1.5, z: -.4, gira: 80 }, foto: { x: -.6, z: 1.6, gira: 150 }, bancarella: { x: -3.6, z: 1.0, gira: -140 }, vialetto: { x: -1.8, z: -6, gira: 0 } }, vista: { quota: 7 }, limiti: { x: [-6.5, 6.5], y: [.12, 10], z: [-7, 14] },
+    vita: [spinge('regge1', 'kelly', 2.05, -1.35, 80, ['ride', 'concentrata']), spinge('regge2', X(382), 3.4, -2.4, 84, ['concentrata', 'ride']), spinge('regge3', X(383, 'donna'), .55, -2.9, 82, ['ride', 'sfinita']), { nome: 'foto1', chi: 'brandon', dove: [-1.05, -1.2, 95], fa: ['scatta', 'indica', 'scatta'], facce: ['concentrata', 'ride'], tiene: [['D', 'fotocameraM']] }, { nome: 'venditore', chi: X(384, 'uomo', 'oggi'), dove: [-4.9, -.6, 24], fa: ['annuncia', 'porge', 'fermo'], facce: ['furba', 'annoiata'] }, { nome: 'custode', chi: 'teresa', dove: [-2.4, -2.6, 40], fa: ['conserte', 'orologio', 'sospira'], facce: ['scettica', 'disgustata'] }, { nome: 'cane', e: 'cane', o: { razza: 'volpino' }, passeggia: [[-.6, 2.9], [.9, 3.3], [.2, 3.9]], passo: .8, anima: 'trotta' }] });
+}

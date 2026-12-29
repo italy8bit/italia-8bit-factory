@@ -4,7 +4,7 @@ import { box, boxR, unisci, cil, telo, tornio, caso, ell, toro } from '/js/forme
 import { fuori } from './_fuori.js';
 const X = (n, chi = 'uomo', epoca = 'lavoro') => ({ n, epoca, chi });
 export function luogo(p, o = {}, z = {}) {
-  const T = !!o.tempesta, S = fuori(p, z, { nome: 'porto', terra: false, luce: T ? 'nuvolo' : 'mattina', centro: [0, .8, -1], ampiezza: 8, nuvole: T ? { n: 9, tipo: 'temporale', y: 15 } : 5, uccelli: { che: 'gabbiano', n: 5, y: 5.2, z: -9, largo: 4 } }), r = caso(6);
+  const T = !!o.tempesta, S = fuori(p, z, { nome: 'porto', terra: false, luce: T ? 'temporale' : 'mattina', centro: [0, .8, -1], ampiezza: 8, nuvole: T ? { n: 9, tipo: 'temporale', y: 15 } : 5, uccelli: { che: 'gabbiano', n: 5, y: 5.2, z: -9, largo: 4 } }), r = caso(6);
   // banchina: un gradino di pietra sull'acqua, il mare comincia subito dopo
   S.pezzo('banchina', 'bianco', box(60, 1.6, 16).translate(0, -1.6, 6.4), { motivo: 'lastre', passo: .8, colore2: 'azzurro', scuro: true, lucido: .1 }).pezzo('cordoloB', 'bianco', boxR(60, .16, .42, .03).translate(0, -.02, -1.45)); S.m.bordo = 1; const M = S.vivo(p.metti(E.mare({ sole: 0 }), { y: -1.05, z: -1.6 })); S.pezzo('bitte', 'blu', unisci([-3.4, -.9, 1.75, 4.6].map(x => tornio([[0, 0], [.17, 0], [.17, .05], [.11, .10], [.10, .30], [.20, .36], [.20, .43], [0, .47]], 18).translate(x, .13, -1.42))), { scuro: true });
   const galla = (mo, x, y, zz, gira, s, f) => { const q = S.piu(mo, x, zz, gira, y, s, { mobile: false }); S.vive.push({ muovi: t => { const k = T ? 3 : 1; q.radice.position.y = y + .05 * k * Math.sin(t * 1.3 + f); q.radice.rotation.z = .022 * k * Math.sin(t * 1.1 + f * 2); } }); return q; };
