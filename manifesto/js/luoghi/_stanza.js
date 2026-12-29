@@ -6,6 +6,8 @@
 import * as E from '/js/elementi/tutti.js';
 import { T, Modello, box, boxR, cil, toro, tubo, cap, rett, arco, disco, estrudi, poli, telo, unisci, caso, tornio, ell } from '/js/forme.js';
 import { visi, fuoco } from './_base.js';
+import { attrezzi, ingombro } from './_mettere.js';
+export { ingombro };
 const R90 = Math.PI / 2, G = Math.PI / 180, sen = Math.sin, cos = Math.cos;
 /** Le ore di una stanza: qualunque nome di luce diventa giorno, sera o notte (serve alle finestre e ai muri). */
 const ORE3 = { giorno: 'giorno', mattina: 'giorno', mezzogiorno: 'giorno', pomeriggio: 'giorno', alba: 'giorno', nuvolo: 'giorno', sera: 'sera', tramonto: 'sera', notte: 'notte' };
@@ -33,7 +35,6 @@ export function veduta(tipo, ora, w, h) {
 }
 
 /** Quanto spazio prende un modello gia' messo, nel mondo. */
-export const ingombro = m => { m.radice.updateMatrixWorld(true); const B = new T.Box3(), q = new T.Box3(), va = x => { for (const s of x.pezzi) { if (!s.fam) continue; s.g.computeBoundingBox(); q.copy(s.g.boundingBox).applyMatrix4(x.nodi[s.su].matrixWorld); B.union(q); } x.figli.forEach(va); }; va(m); return B; };
 
 /** Il contorno di un muro: le aperture che toccano terra (porte, archi) sono tacche nel bordo, le altre sono buchi. */
 const contorno = (l, h, giu, cima) => { const P = [[-l / 2, 0]]; for (const a of [...giu].sort((a, b) => a.x - b.x)) { const q = arcoDi(a).getPoints().map(v => [v.x, v.y]); P.push(q[0], ...q.slice(2).reverse(), q[1]); } P.push([l / 2, 0], [l / 2, h], ...(cima || []), [-l / 2, h]); return poli(P.filter((p, i) => !i || Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) > 1e-4)); };
@@ -75,19 +76,11 @@ export function stanza(p, z = {}, q = {}) {
   // ---------------------------------------------------------------- soffitto
   if (q.soffitto !== false) { const Q = typeof q.soffitto === 'string' ? { tipo: q.soffitto } : q.soffitto || { tipo: 'piano' }; (SOFFITTI[Q.tipo] || SOFFITTI.piano)(m, { ...Q, colore: Q.colore || (PW.colore || 'bianco') }, { w, d, h, L, zF, zD, zc }); }
   // ---------------------------------------------------------------- mettere le cose
-  const registra = (x, o = {}) => { x.separato = o.unito ? false : true; if (x.muovi) S.vive.push(x); if (o.nome) S.pezzi[o.nome] = x; x.radice.updateMatrixWorld(true); if (x.lume && o.lume !== false) { const v = x.radice.localToWorld(new T.Vector3(...x.lume)); S.lumi.push({ pos: v.toArray(), k: o.lume || 1, fuoco: !!x.fuoco, fase: S.lumi.length * 1.7, spento: o.spento }); } if (o.mobile !== false) { const B = ingombro(x); if (B.min.y < .4 && B.max.y > .42 && B.max.x - B.min.x > .22) S.mobili.push([B.min.x - .04, B.max.x + .04, B.min.z - .04, B.max.z + .04, B.max.y]); } return x; };
-  /** Una cosa del catalogo delle cose: S.c('divano', { colore }, x, z, gira, y, s, { nome, lume: false }). */
-  S.c = (tipo, o = {}, x = 0, zz = 0, gira = 0, y = 0, s = 1, k = {}) => S.piu(E.cosa({ tipo, ...o }), x, zz, gira, y, s, k);
-  /** Qualunque elemento gia' fatto (E.tavolo({}), E.arredo({...})). */
-  S.piu = (mo, x = 0, zz = 0, gira = 0, y = 0, s = 1, k = {}) => registra(p.metti(mo, { x, z: zz, y, ry: gira * G, s, rx: (k.rx || 0) * G, rz: (k.rz || 0) * G }), k);
+  const registra = attrezzi(p, S, m);
   /** Appesa a un muro: dove = x (N, S) o z (O, E) nella stanza. tipo = nome di una cosa oppure un modello gia' fatto. */
   S.muro = (mu, tipo, o = {}, dove = 0, y = 1.5, s = 1, k = {}) => { const mo = typeof tipo === 'string' ? E.cosa({ tipo, ...o }) : tipo, sp = k.stacca || .005, P = { N: [dove, zF + sp, 0], S: [dove, zD - sp, 180], O: [-L + sp, dove, 90], E: [L - sp, dove, -90] }[mu]; return registra(p.metti(mo, { x: P[0], z: P[1], y, ry: P[2] * G, s }), k); };
   /** Appesa al soffitto. */
   S.appeso = (tipo, o = {}, x = 0, zz = 0, s = 1, k = {}) => { const mo = typeof tipo === 'string' ? E.cosa({ tipo, ...o }) : tipo; return registra(p.metti(mo, { x, z: zz, y: k.y ?? h, ry: (k.gira || 0) * G, s }), k); };
-  /** Un pezzo disegnato li' per li', dentro al modello della stanza. */
-  S.pezzo = (parte, colore, geo, o = {}) => { m.p(parte, colore, geo, { alfa: 1, ...o }); return S; };
-  /** Il segno di chi si siede su un mobile appena messo: S.siede(mobile, quale posto, { tavola }). Guarda dove guarda il mobile. */
-  S.siede = (mo, i = 0, o = {}) => { mo.radice.updateMatrixWorld(true); const c = (mo.posti || [])[i] || [0, .47, 0], v = mo.radice.localToWorld(new T.Vector3(...c)), e = new T.Euler().setFromQuaternion(mo.radice.getWorldQuaternion(new T.Quaternion()), 'YXZ'); return { x: v.x, z: v.z, gira: e.y / G + (o.gira || 0), siedi: o.siedi ?? v.y, ...(o.tavola ? { tavola: o.tavola } : {}) }; };
   // ---------------------------------------------------------------- le luci
   /** Da una descrizione corta alla luce vera. { amb, sole: [dir, forza, ampiezza], finestra: [dir, forza, centro, misura], lampade: [[x, y, z, forza, raggio]], fari: [[pos, guarda, apertura, forza]], lumi: quante lampade degli oggetti, visi: [[pos, forza, raggio]], altre: t => [...] } */
   const quadro = c => ({ amb: c.amb, prima: c.prima || (q.pavimento === false ? g => { g.stato.suolo = false; } : undefined), ...(c.giorno ? { giorno: true } : {}), luci: t => { const R = [], T0 = c.tinta || [1, .97, .92]; if (c.finestra) R.push({ tipo: 'finestra', pos: c.finestra[0], col: (c.fredda ? [.27, .46, .92] : [1, .97, .9]).map(v => v * c.finestra[1]), centro: c.finestra[2] || [0, .9, .4], finestra: c.finestra[3] || .8, ampiezza: 3.4 }); if (c.sole) R.push({ tipo: 'sole', pos: c.sole[0], col: [1, .99, .97].map(v => v * c.sole[1]), centro: [0, 1, Math.max(zF + 1.6, zc - 1.4)], ampiezza: c.sole[2] || Math.max(3.6, w * .72) });
