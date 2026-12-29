@@ -1,7 +1,7 @@
 // [PROPOSTA] Le basette di Alex: ciuffi scolpiti insieme alla guancia (una pelle sola, con spessore), che poi si muovono con la faccia e con la testa.
 // Si scolpiscono una volta quando nasce Alex; a ogni fotogramma si piegano soltanto (stesso numero di vertici, lo vuole il motore).
 //   E.alex({ ricco: 1, basette: 'corte' })     ritoccate | corte | soffici     (senza basette: quelle della quindicesima prova)
-// Regola di Andrei (diciassettesima prova): la testa non diventa mai piu' larga di prima, ciuffi piccoli e punte morbide. Le tre grandi della sedicesima (morbide, folte, boss) sono scartate.
+// Regola di Andrei (diciassettesima prova): a riposo la testa non diventa piu' larga di prima (e nelle facce forti al massimo del 4%), ciuffi piccoli e punte morbide. Le tre grandi della sedicesima (morbide, folte, boss) sono scartate.
 // Come si muovono lo decide m.bas (numeri dalla faccia, in alex.js) e, se la scena usa E.peloVivo, anche il contraccolpo dei movimenti della testa.
 import { T } from '../forme.js';
 import { mix, clamp } from '../palco.js';
@@ -10,7 +10,7 @@ const sfuma = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * 
 
 /** Ogni ciocca: [giro e altezza della radice in gradi (0 = naso, 90 = orecchio), punta [x, y, z] in metri dal centro della testa, larga, spessa, parte (gradi: negativo = prima scende lungo la guancia), gira (gradi: quanto la punta va in su)].
  *  Dall'alto in basso. dietro = le ciocche blu, piatte, che spuntano sotto. cono = da 0 (ciocca lunga a lama) a 1 (ciuffo a triangolo, base larga); punta = raggio della punta in metri (.004 = affilata, .008 = tonda); piega = quanto si fondono due ciocche vicine.
- *  Per non allargare la faccia le punte restano sotto x = .350, dove arrivano quelle di prima (.366). */
+ *  Per non allargare la faccia le punte non passano x = .350 (quelle di prima arrivano a .366, ma piu' basse e piu' indietro). */
 const DIETRO = [[74, 2, [.300, .000, -.160], .036, .010, -4, 14], [78, -18, [.250, -.104, -.176], .034, .010, -4, 14]];
 export const BASETTE = {
   // le stesse di prima, stesso posto e stessa larghezza: punte morbide e appena in su
@@ -44,7 +44,6 @@ export function basette(m, stile, { testaD, raggio, dir, confine: conf0 }) {
 
   /** Lo scheletro di una ciocca: una curva che parte da sotto la pelle della guancia, la segue uscendo piano (cosi' alla radice non c'e' gobba) e si stacca girando in su. */
   const ciocca = ([f, l, punta, larga, spessa, parte, gira], [stacco, tegola, RP = ST.punta]) => {
-   
     const A = sulla(f, l, -.006), N0 = pelN(A.toArray()), Z = V(...punta), D = Z.clone().sub(A), L = D.length(), T0 = D.clone().addScaledVector(N0, -D.dot(N0)).normalize(); let B0 = V(0, 0, 0).crossVectors(N0, T0); if (B0.dot(SU) < 0) B0.negate();
     T0.multiplyScalar(cos(parte * G)).addScaledVector(B0, sin(parte * G)); const d = D.clone().normalize(), U = SU.clone().addScaledVector(d, -SU.dot(d)).normalize(), T1 = d.clone().multiplyScalar(cos(gira * G)).addScaledVector(U, sin(gira * G));
     const P1 = A.clone().addScaledVector(T0, L * .42), P2 = Z.clone().addScaledVector(T1, -L * .36), W = u => larga * mix(.50, 1, sfuma(0, .36, u)) * pow(max(0, 1 - pow(u, pW)), eW) + RP, H = u => spessa * mix(.40, 1, sfuma(0, .42, u)) * pow(max(0, 1 - pow(u, pH)), eH) + RP;
