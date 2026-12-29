@@ -1,7 +1,7 @@
 // [PROPOSTA] Le basette di Alex: ciuffi scolpiti insieme alla guancia (una pelle sola, con spessore), che poi si muovono con la faccia e con la testa.
 // Si scolpiscono una volta quando nasce Alex; a ogni fotogramma si piegano soltanto (stesso numero di vertici, lo vuole il motore).
-//   E.alex({ ricco: 1, basette: 'corte' })     ritoccate | corte | soffici     (senza basette: quelle della quindicesima prova)
-// Regola di Andrei (diciassettesima prova): a riposo la testa non diventa piu' larga di prima (e nelle facce forti al massimo del 4%), ciuffi piccoli e punte morbide. Le tre grandi della sedicesima (morbide, folte, boss) sono scartate.
+//   E.alex({ ricco: 1 })     le corte, scelte da Andrei per lavorarci (la B della diciassettesima prova)     basette: 'prima' = quelle della quindicesima
+// Regola di Andrei: la testa non diventa mai piu' larga di prima, ciuffi piccoli e punte morbide. Scartate: le tre grandi della sedicesima prova; messe da parte le altre due della diciassettesima (ritoccate e soffici, nel commit 4d9fa65).
 // Come si muovono lo decide m.bas (numeri dalla faccia, in alex.js) e, se la scena usa E.peloVivo, anche il contraccolpo dei movimenti della testa.
 import { T } from '../forme.js';
 import { mix, clamp } from '../palco.js';
@@ -11,25 +11,16 @@ const sfuma = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * 
 /** Ogni ciocca: [giro e altezza della radice in gradi (0 = naso, 90 = orecchio), punta [x, y, z] in metri dal centro della testa, larga, spessa, parte (gradi: negativo = prima scende lungo la guancia), gira (gradi: quanto la punta va in su)].
  *  Dall'alto in basso. dietro = le ciocche blu, piatte, che spuntano sotto. cono = da 0 (ciocca lunga a lama) a 1 (ciuffo a triangolo, base larga); punta = raggio della punta in metri (.004 = affilata, .008 = tonda); piega = quanto si fondono due ciocche vicine.
  *  Per non allargare la faccia le punte non passano x = .350 (quelle di prima arrivano a .366, ma piu' basse e piu' indietro). */
-const DIETRO = [[74, 2, [.300, .000, -.160], .036, .010, -4, 14], [78, -18, [.250, -.104, -.176], .034, .010, -4, 14]];
 export const BASETTE = {
-  // le stesse di prima, stesso posto e stessa larghezza: punte morbide e appena in su
-  ritoccate: { cono: .8, punta: .0062, piega: .011, dietro: DIETRO,
-    blu: [[60, 26, [.308, .134, -.050], .036, .014, 0, 12], [57, 11, [.340, .056, -.064], .040, .015, -2, 14]],
-    crema: [[48, -9, [.350, -.014, -.034], .043, .016, -2, 14], [50, -25, [.318, -.100, -.046], .034, .013, 0, 12]] },
-  // un ciuffo blu e due bianchi, piu' piccoli: la testa resta sempre piu' stretta di prima
-  corte: { cono: .9, punta: .0066, piega: .011, dietro: [[76, 2, [.276, -.014, -.168], .036, .010, -4, 14], [80, -18, [.232, -.108, -.182], .034, .010, -4, 14]],
+  // un ciuffo blu e due bianchi. Dietro tre ciuffi scuri e morbidi, messi nei vuoti fra quelli davanti: danno profondita' e coprono le lame della nuca. Mai dietro una punta bianca, se no sembra doppia
+  corte: { cono: .9, punta: .0066, piega: .011, dietro: [[77, 2, [.268, .040, -.152], .038, .010, -2, 16], [84, -15, [.252, -.048, -.166], .033, .011, 0, 14], [96, -26, [.214, -.136, -.190], .034, .011, -4, 12]],
     blu: [[60, 18, [.312, .094, -.050], .040, .015, 0, 16]],
     crema: [[50, -9, [.328, -.004, -.026], .042, .016, 0, 18], [53, -26, [.296, -.090, -.034], .032, .013, 0, 16]] },
-  // tanti ciuffetti piccoli, tre blu e tre bianchi
-  soffici: { cono: .9, punta: .0058, piega: .008, dietro: DIETRO,
-    blu: [[62, 34, [.284, .176, -.044], .024, .011, 0, 12], [60, 23, [.312, .122, -.052], .027, .012, 0, 14], [58, 11, [.328, .062, -.058], .029, .013, 0, 14]],
-    crema: [[48, -7, [.342, .006, -.030], .034, .014, -2, 16], [51, -19, [.330, -.056, -.036], .031, .013, 0, 14], [55, -31, [.290, -.114, -.042], .025, .011, 0, 12]] },
 };
 /** Per ogni gruppo: [quanto sta staccato dalla pelle (metri), quanto e' inclinato a tegola (gradi), raggio della punta se e' diverso]. Il bianco passa sopra, dietro spunta da sotto. */
 const GRUPPI = { crema: [.002, 22], blu: [-.002, 16], dietro: [0, 0, .0040] };
-/** Quanto si muovono al massimo, in gradi: su e giu', e lontano dalla testa (poco, se no quando si arrabbia la faccia si allarga). */
-const SALE = 9, APRE = 5;
+/** Quanto si muovono al massimo, in gradi: su e giu', e lontano dalla testa (poco, se no quando si arrabbia la faccia si allarga e quando ride i ciuffi diventano fiamme). */
+const SALE = 12, APRE = 6;
 
 /** Curva di Bezier a quattro punti. */
 const bez = (a, b, c, d, u) => { const w = 1 - u; return V(0, 0, 0).addScaledVector(a, w * w * w).addScaledVector(b, 3 * w * w * u).addScaledVector(c, 3 * w * u * u).addScaledVector(d, u * u * u); };
