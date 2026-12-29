@@ -8,7 +8,7 @@ const G = Math.PI / 180;
 function luce(p, z, c, r) { p.stato.ricco = z.ricco || 0; if (!z.ora) { p.stato.amb = .17; p.luce(...STUDIO(c, r)); return; } const l = giorno()[z.ora]; l.prima(p); p.stato.amb = l.amb; p.luce(...l.luci()); }
 /** z: giro (gradi), gesto, faccia, bocca [apre, larga], t, q (opzioni del gesto), posa (numeri da sommare), tiene */
 export function mettiAlex(p, z, x = z.x || 0) {
-  const m = p.metti(E.alex({ alto: z.alto, ricco: z.ricco, basette: z.basette }), { x, ry: (z.giro || 0) * G }); if (z.tiene) E.prendi(m, 'D', z.tiene);
+  const m = p.metti(E.alex({ alto: z.alto, ricco: z.ricco, basette: z.basette, labbro: z.labbro }), { x, ry: (z.giro || 0) * G }); if (z.tiene) E.prendi(m, 'D', z.tiene);
   return t => { const k = z.t ?? t, f = E.ATTI_ALEX[z.gesto] || E.ATTI[z.gesto] || E.ANIME[z.gesto || 'fermo'], q = (z.gesto ? f : E.ATTI_ALEX.fermo)(k, m, z.q || {}); if (z.dritto) { q.testa = { rx: 0, ry: 0, rz: 0 }; q.bacino.x = q.bacino.rz = 0; q.occhi = 1; } if (z.faccia) E.facciaAlex(q, z.faccia); if (z.bocca) E.diceAlex(q, z.bocca[0], z.bocca[1]); if (z.seduta) E.seduto(q, z.seduta); for (const [n, v] of Object.entries(z.posa || {})) q[n] = typeof v === 'object' && !Array.isArray(v) ? { ...q[n], ...v } : v; m.posa(q); return m; };
 }
 /** La forza della voce presa su un quarto di secondo: la testa accompagna la frase, non scatta a ogni sillaba. La bocca resta precisa. */
