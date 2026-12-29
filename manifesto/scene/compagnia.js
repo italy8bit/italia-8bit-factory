@@ -6,7 +6,7 @@ const gradi = g => (g || 0) * Math.PI / 180;
 /** z = { chi, vestito, plasma, gesto, q, faccia, t, giro, seduta, tiene:[lato, oggetto, opzioni], opzioni } */
 function metti(p, z, x = 0, zz = 0) {
   const m = p.metti(E.attore(z.chi, { vestito: z.vestito, ...(z.opzioni || {}) }), { x, z: zz, ry: gradi(z.giro) }); if (z.trucco) for (const [d, n, ...x] of z.trucco) E[d][n](m, ...x); if (z.plasma) E.plasma(m, z.plasma); if (z.seduta) p.metti(E.sedia({}), { x, z: zz, ry: gradi(z.giro) });
-  if (z.tiene) m.tieni(z.tiene[0], E[z.tiene[1]](z.tiene[3] || {}), z.tiene[2] || {});
+  if (z.tiene) { if (E.PRESE[z.tiene[1]]) E.prendi(m, z.tiene[0], z.tiene[1], z.tiene[2] || {}); else m.tieni(z.tiene[0], E[z.tiene[1]](z.tiene[3] || {}), z.tiene[2] || {}); }
   return t => { const A = m.atti || {}, f = A[z.gesto] || E.ATTI[z.gesto] || E.BAGNI[z.gesto] || E.ANIME[z.gesto || 'fermo'], q = f(z.t ?? t, m, z.q || {}); if (!z.gesto) { q.testa.ry = q.testa.rz = q.bacino.x = q.bacino.rz = 0; q.occhi = 1; } if (z.seduta) E.seduto(q, z.seduta); if (z.faccia) E.faccia(q, z.faccia); if (z.bocca) { q.bocca = z.bocca[0]; q.larga = z.bocca[1]; } m.posa(q); m.muovi && m.muovi(t); return m; };
 }
 export const scene = {
