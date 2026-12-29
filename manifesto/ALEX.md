@@ -6,24 +6,27 @@ Stato: **PROVA, [PROPOSTA]**. Giulio, 28/12/2026: "Siamo già ad un buon livello
 **L'Alex ufficiale non cambia.** Nella V3 resta il disegno 2.5D approvato, e la Bibbia (2.12) dice che quello non diventa un modello 3D.
 Questo è un secondo Alex, che vive solo in Manifesto. Se un giorno deve sostituire l'altro, si cambia prima la Bibbia, e lo decide Giulio.
 
-## Alex rifatto sulla foto (28/12/2026, Andrei) [PROPOSTA]
-Direzione di Andrei: "deve essere più carino", "più espressivo possibile e con delle fattezze carine", come un cartone animato ma nel nostro stile; niente video finché le immagini ferme non vanno, un passo alla volta. Riferimenti in `reference/alex_3d/`.
-- Prima prova (`output/alex_3d/testa_prima_dopo.png`): **bocciata** (mascella grande, bocca strana, basette a caso, occhi tondi e piatti).
-- Seconda prova (`testa_2.png`, `facce_2.png`): "siamo ancora lontani, prova a fare delle modifiche guardando questa foto" (la foto è `reference/alex_3d/01_giro_e_dettagli.jpg`).
-- **Terza prova, da approvare**: `corpo_3.png`, `dettagli_3.png`, `facce_3.png`, misurata sulla foto vista per vista.
+## Alex rifatto con Andrei (28-29/12/2026) [PROPOSTA]
+Direzione di Andrei: "deve essere più carino", "più espressivo possibile e con delle fattezze carine", come un cartone animato ma nel nostro stile, e senza allontanarsi "dall'Alex originale". Riferimenti in `reference/alex_3d/`.
+Per Alex Andrei permette di uscire dalle regole di Manifesto quando serve all'animazione ("fai pure").
+- Prima, seconda e terza prova (`output/alex_3d/`, file `_2` e `_3`): superate. Critiche: mascella grande, bocca strana, occhi piatti, testa a pallone, troppo lontano dall'originale.
+- **Nona prova, 29/12, salvata come PROVA (non ancora approvata)**: `bocca_9.png` (confronto coi video di Andrei), `facce_9.png`, `parla_9_contatto.png`. Video: `python3 -m manifesto.prova_alex parla`.
 
 Cosa c'è adesso (`manifesto/js/elementi/alex.js`):
-- **Testa**: cranio più basso, mento pieno, muso corto, naso piccolo e alto. Sorriso a U con la fossetta alle punte (`labbro`, `ricci`). Orecchie a punta tonda che nascono dalla testa. Tre puntini dei baffi.
-- **Occhi**: tondi e chiari, iridi rotonde verso il naso, ombra sotto la palpebra, sopracciglia ad arco.
-- **Guance**: due falde che nascono dalla pelle (`falda`), con le punte curve; quella lontana si vede anche a tre quarti.
-- **Bocca aperta**: scende solo il labbro di sotto col mento; bordo scuro attorno (`filoG`); a denti stretti le due file si toccano (`grata`). La griglia deve avere sempre lo stesso numero di punti, se no il fotogramma si rompe.
-- **Corpo**: spalle strette, fianchi morbidi, gambe un filo più lunghe, piedi a tre dita.
-- **Zampe**: tre dita e il **pollice**. Usano le stesse forme delle mani delle persone (indice, medio, mignolo, pollice), quindi tutti i gesti e le prese valgono.
-- **Foulard**: collo con le pieghe, triangolo grande, nodo dietro con due foglie. **Coda**: più corta e piena.
-- **Voce**: `labialeAlex` fa la media di cinque istanti e apre meno. Vale solo per Alex.
-- Prove di giorno: `z.ora` ('mattina', 'mezzogiorno'...) in `manifesto/scene/alex.js`.
+- **Alex "ricco"** (`ricco: 1`): sfumato, coi materiali suoi (`RICCO` in `colori.py`) a 540x960. Senza, resta nel modo classico a pochi toni: i film usano ancora quello.
+- **Testa**: cranio a cuneo, muso che si stacca dalla guancia (`MUSO`), occhi dentro le orbite (`OCCHI`), ciuffi delle guance che nascono dalla pelle (`ciocca`).
+- **Bocca** (imparata dai video di Andrei): la riga del sorriso (`larga`) resta ferma sulla guancia e **si apre solo il mezzo** (`apre`): stretta per la O, larga per la A. Il mento quasi non si muove. Quattro canini, dentini in mezzo, buio ai lati, labbro di sotto scuro. A denti stretti le due file si toccano (`grata`).
+- **Ritmo del parlato** (scena `parla` in `scene/alex.js`): apre in 4-5 fotogrammi, tiene, passa da una forma all'altra senza chiudere sempre; testa e sopracciglia seguono.
+- La griglia della testa deve avere **sempre lo stesso numero di punti**, se no il fotogramma si rompe.
+- Passaggi fra i gesti: `uq` fa fare la strada al braccio, senza scatti. **Zampe**: tre dita e il pollice, stesse forme delle mani delle persone.
 
-Ancora lontano dalla foto: di profilo il sorriso è più corto e l'occhio è più vicino al bordo; il passo della camminata è più piccolo; il pelo non c'è (nel nostro stile sono pixel pieni). Da decidere: questo Alex è più tenero del disegno V3 approvato, che ha lo sguardo da furbo.
+Da sistemare:
+1. Muso e guance più gonfi e sorriso più largo, come nei video di Andrei (prossimo passo proposto); di profilo il sorriso è troppo dritto.
+2. Prova con la voce vera: `labialeAlex` va tarato sulla bocca nuova.
+3. Nel modo classico i denti stretti ("arrabbiato", "spaventato", "determinato") sono una macchia: le righe fra i denti sono troppo fitte.
+4. Lingua piatta; la riga del sorriso sparisce un po' di colpo quando fa la "O"; riga leggera alla radice dei ciuffi crema.
+5. Corpo ancora da peluche rispetto alla testa; slancio prima dei gesti; camminata.
+6. Alex "ricco" accanto alle persone di Manifesto è più dettagliato di loro: per usarlo nei film va adattato il montaggio a 540x960.
 
 ## Rischi e complicazioni
 | | Rischio | Quanto pesa | Cosa si è fatto | Com'è oggi |
