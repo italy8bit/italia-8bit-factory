@@ -145,7 +145,7 @@ def foglio(tempi=(1.0, 2.6, 5.3, 8.3)):
     """Un foglio: ogni riga uno stile, stessi momenti."""
     from PIL import Image
     FUORI.mkdir(parents=True, exist_ok=True); R = [np.concatenate(list(colora(s, grezzo(s, tempi))), 1) for s in STILI]; R = [np.concatenate([targa(r[:, :W], STILI[s][0]), r[:, W:]], 1) for s, r in zip(STILI, R)]
-    Image.fromarray(np.concatenate(R, 0)).save(FUORI / "foglio_stili.png"); print(FUORI / "foglio_stili.png")
+    Image.fromarray(np.concatenate(R, 0)).save(FUORI / "foglio_stili.jpg", quality=90); print(FUORI / "foglio_stili.jpg")
 
 
 if __name__ == "__main__": a = sys.argv[1:] or ["foglio"]; {"foglio": foglio, "gira": gira, "monta": monta, "uno": uno}[a[0]](*a[1:])
