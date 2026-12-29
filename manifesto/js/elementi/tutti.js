@@ -2,4 +2,4 @@ export * from './tavola.js'; export * from './natura.js'; export * from './citta
 export * from './piazza.js'; export * from './recita.js'; export * from './sala.js'; export * from './spiaggia.js'; export * from './bagnanti.js'; export * from './milano.js'; export * from './facce.js'; export * from './costumi.js'; export * from './cast.js'; export * from './prese.js'; export * from './arredo.js'; export * from './antico.js';
 export * from './alex.js'; export * from './conto.js'; export * from './rapimento.js';
 // la libreria grande [PROPOSTA] (29/12/2026): corpi, compagnia, guardaroba e tutto il resto. Un file per argomento
-export * from './corpi.js'; export * from './acconciature.js'; export * from './guardaroba.js'; export * from './compagnia.js'; export * from './animali.js'; export * from './veicoli.js';
+export * from './corpi.js'; export * from './acconciature.js'; export * from './guardaroba.js'; export * from './compagnia.js'; export * from './animali.js'; export * from './veicoli.js'; export * from './viaggi.js'; export * from './cielo.js'; export * from './botteghe.js'; export * from './borghi.js';
