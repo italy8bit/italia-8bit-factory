@@ -64,6 +64,6 @@ export const scene = {
     const q = E.filaViva(t, m, [[0, conFaccia('fianco', 'sicuro')], [1.5, conFaccia('fianco', 'arrogante'), {}, .40], [3.0, conFaccia('fianco', 'risata'), {}, .32], [4.75, conFaccia('fianco', 'arrabbiato'), {}, .28], [6.0, conFaccia('fianco', 'commosso'), {}, .45], [7.5, conFaccia('fianco', 'sfacciato'), {}, .40], [8.75, 'capisci', { da: 1 }, .35]]);
     const ri = S(3.1, 3.3, t) * (1 - S(4.4, 4.7, t)), h = .5 + .5 * Math.cos((t - 3.15) * 2 * Math.PI * 4); q.bocca -= .30 * ri * h; q.testa.rx -= .07 * ri * (1 - h); q.bacino.y += .012 * ri * (1 - h);
     m.posa(q); m.radice.rotation.y = G * (-30 + 46 * S(.35, .85, t) - 44 * S(1.6, 2.4, t) + 22 * S(3.0, 3.5, t) + 20 * S(4.7, 5.0, t) - 30 * S(6.0, 6.8, t) + 34 * S(7.45, 7.9, t) - 18 * S(8.6, 9.1, t)); };
-    return t => { E.peloVivo(t, m, muovi); const a = z.altezza || 1.14, y = z.y ?? 1.40, d = 3.2; p.camera({ pos: [0, y + .06, d], guarda: [0, y, 0], fov: 2 * Math.atan(a / 2 / d) / G }); luce(p, z, [0, 1.2, 0], 1.1); }; } },
+    return t => { E.peloVivo(t, m, muovi); const a = z.altezza || 1.18, y = z.y ?? 1.37, x = z.x ?? -.037, d = 3.2; p.camera({ pos: [x, y + .06, d], guarda: [x, y, 0], fov: 2 * Math.atan(a / 2 / d) / G }); luce(p, z, [0, 1.2, 0], 1.1); }; } },
   viso: { durata: 1, prepara(p, z) { const f = mettiAlex(p, z), d = z.dist || 4.2, a = z.altezza || 1.15, y = z.y ?? 1.42; return t => { f(t); p.camera({ pos: [0, y + (z.su ?? .02), d], guarda: [0, y, 0], fov: 2 * Math.atan(a / 2 / d) / G }); luce(p, z, [0, 1.3, 0], 1); }; } },
 };

@@ -18,7 +18,7 @@ export class Palco {
   camera(c) { Object.assign(this.stato.camera, c); }
   luce(...l) { this.stato.luci.push(...l); }
   /** Il rullio si scrive in gradi: qui diventa radianti per il motore. */
-  fine(t) { for (const m of this.modelli) m.radice.updateMatrixWorld(true); this.stato.t = t; this.stato.camera.rullio = (this.stato.camera.rullio || 0) * Math.PI / 180; }
+  fine(t) { for (const m of this.modelli) { m.radice.updateMatrixWorld(true); m.occhio = this.stato.camera.pos; } this.stato.t = t; this.stato.camera.rullio = (this.stato.camera.rullio || 0) * Math.PI / 180; }
 }
 
 // ------------------------------------------------------------------ movimenti di camera

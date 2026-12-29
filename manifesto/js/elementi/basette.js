@@ -4,11 +4,11 @@
 // Come si muovono lo decide m.bas (numeri dalla faccia, in alex.js) e, se la scena usa E.peloVivo, anche il contraccolpo dei movimenti della testa.
 import { T } from '../forme.js';
 import { mix, clamp } from '../palco.js';
-const V = (x, y, z) => new T.Vector3(x, y, z), G = Math.PI / 180, { sin, cos, abs, sqrt, PI, min, max, pow, exp, hypot } = Math;
+const V = (x, y, z) => new T.Vector3(x, y, z), G = Math.PI / 180, { sin, cos, abs, PI, min, max, pow, exp, hypot } = Math;
 const sfuma = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 
-/** Ogni ciocca: [giro e altezza della radice in gradi (0 = naso, 90 = orecchio), punta [x, y, z] in metri dal centro della testa, larga, spessa, parte (gradi: negativo = prima scende lungo la guancia), gira (gradi: quanto la punta va in su)].
- *  dietro = le ciocche blu scure che spuntano sotto. Dall'alto in basso. */
+/** Ogni ciocca: [giro e altezza della radice in gradi (0 = naso, 90 = orecchio), punta [x, y, z] in metri dal centro della testa, larga, spessa, parte (gradi: negativo = prima scende lungo la guancia), gira (gradi: quanto la punta va in su), alza (metri, se c'e': quanto la punta si stacca da quelle sotto)].
+ *  Dall'alto in basso. dietro = le ciocche blu che spuntano sotto; piega = quanto si fondono due ciocche vicine (di suo .011). */
 export const BASETTE = {
   // tre ciocche larghe e tonde, come nei riferimenti di Andrei, ma girate in su
   morbide: {
@@ -18,7 +18,7 @@ export const BASETTE = {
   },
   // due file: davanti tre ciocche corte sulla guancia, dietro tre piu' lunghe che spuntano in mezzo
   folte: { piega: .008,
-    blu: [[56, 30, [.292, .210, -.054], .026, .019, -8, 16], [52, 20, [.340, .164, -.064], .028, .022, -10, 20], [48, 9, [.370, .104, -.072], .031, .024, -12, 22]],
+    blu: [[56, 29, [.300, .194, -.056], .026, .019, -8, 15], [52, 20, [.340, .164, -.064], .028, .022, -10, 20], [48, 9, [.370, .104, -.072], .031, .024, -12, 22]],
     crema: [[31, -9, [.360, .014, .034], .026, .021, -10, 32, .028], [34, -17, [.346, -.058, .030], .024, .020, -8, 32, .028], [38, -24, [.302, -.114, .020], .019, .016, -4, 30, .022], [44, -6, [.396, .066, -.066], .032, .022, -12, 24], [46, -14, [.386, -.012, -.062], .029, .021, -10, 24], [50, -22, [.344, -.082, -.054], .024, .018, -6, 24]],
     dietro: [[74, 2, [.312, .006, -.165], .034, .020, -8, 20], [78, -16, [.250, -.096, -.185], .031, .019, -8, 20]],
   },
@@ -29,14 +29,14 @@ export const BASETTE = {
     dietro: [[74, 4, [.312, .028, -.170], .034, .020, -10, 26], [78, -14, [.254, -.074, -.190], .031, .019, -10, 26]],
   },
 };
-/** Come ogni gruppo esce dalla pelle: [profondita' della radice, quanto sta staccato (metri), da che punto a che punto della lunghezza esce]. Le ciocche crema passano sopra, quelle di dietro spuntano da sotto. */
+/** Come ogni gruppo esce dalla pelle: [profondita' della radice, quanto sta staccato (metri), da che punto a che punto della lunghezza esce, quanto e' inclinata a tegola (gradi)]. Le ciocche crema passano sopra, quelle di dietro spuntano da sotto. */
 const STACCO = { crema: [-.008, .002, .02, .52, 22], blu: [-.010, -.002, .04, .55, 16], dietro: [-.030, .000, .15, .80, 0] };
 
 /** Curva di Bezier a quattro punti. */
 const bez = (a, b, c, d, u) => { const w = 1 - u; return V(0, 0, 0).addScaledVector(a, w * w * w).addScaledVector(b, 3 * w * w * u).addScaledVector(c, 3 * w * u * u).addScaledVector(d, u * u * u); };
 const unione = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return min(a, b) - h * h * k * .25; };
 
-/** Prepara lo scheletro e dice dov'e' il confine dei colori: sulla guancia segue il bordo della prima ciocca crema, cosi' la riga sale e diventa punta. */
+/** Prepara lo scheletro e dice dov'e' il confine dei colori: sulla guancia segue il bordo delle ciocche crema, cosi' la riga sale e diventa punta. */
 export function basette(m, stile, { testaD, raggio, dir, confine: conf0 }) {
   const ST = typeof stile === 'object' ? stile : BASETTE[stile]; if (!ST) throw new Error(`basette sconosciute: ${stile}. Ci sono: ${Object.keys(BASETTE).join(', ')}`);
   const pelN = q => { const h = .006, e = k => { const b = q.slice(), c = q.slice(); b[k] += h; c[k] -= h; return testaD(b) - testaD(c); }; return V(e(0), e(1), e(2)).normalize(); };
@@ -101,10 +101,12 @@ export function basette(m, stile, { testaD, raggio, dir, confine: conf0 }) {
     // dove ogni ciocca si stacca dalla guancia: quando la guancia si muove, la ciocca le va dietro intera
     const PO = LC.map(q => { const p = q.C[6], r = hypot(...p); return [Math.atan2(p[0], p[2]), Math.asin(p[1] / r)]; });
     const M0 = normali(P0, R.I), PP = new Float64Array(n * 3), g = new T.BufferGeometry(), pos = new Float32Array(R.I.length * 3), nor = new Float32Array(R.I.length * 3); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3));
+    // trucco da cartone animato: quando la testa e' girata, le ciocche del lato lontano si aprono verso fuori, se no di loro si vede solo la gobba. m.occhio = dov'e' la camera (lo scrive il palco)
+    const lontano = () => { if (!m.occhio) return 0; const c = V(...m.occhio).applyMatrix4(m.nodi.cranio.matrixWorld.clone().invert()), a = -s * Math.atan2(c.x, c.z) / G; return sfuma(-6, 32, a) * (1 - sfuma(80, 110, a)); };
     const cen = (nl - 1) / 2, molle = (x, giu, su) => x < 0 ? -giu * Math.tanh(-x / giu) : su * Math.tanh(x / su);
     return t => {
-      const b = m.bas?.[s] || {}, due = (v, k) => Array.isArray(v) ? v[k] : v || 0, aria = 1 + 1.6 * (m.vento || 0), pi = b.piega || [[0, 0, 0], [0, 0, 0]], RT = LC.map((q, j) => {
-        const c = nl > 1 ? (cen - j) / cen : 0, f = sfasa + j * .13 + (s < 0 ? .31 : 0), gira = (k, tardi) => { const la = V(pi[k][0], pi[k][1] * s, pi[k][2] * s), on = 2 * PI * (t / 2 - f - tardi), su = due(b.su, k) * (1 - .12 * c) + due(b.apri, k) * 12 * c + aria * (2.5 * sin(on) + 1.0 * sin(2 * on + 1)), fu = due(b.fuori, k) + due(b.apri, k) * 4 + aria * 1.6 * sin(on + 1.6); return q.n0.clone().multiplyScalar(molle(su + la.dot(q.n0), 26, 26) * G).addScaledVector(q.b0, -molle(fu - la.dot(q.b0), 9, 30) * G); };
+      const b = m.bas?.[s] || {}, via = lontano(), due = (v, k) => Array.isArray(v) ? v[k] : v || 0, aria = 1 + 1.6 * (m.vento || 0), pi = b.piega || [[0, 0, 0], [0, 0, 0]], RT = LC.map((q, j) => {
+        const c = nl > 1 ? (cen - j) / cen : 0, f = sfasa + j * .13 + (s < 0 ? .31 : 0), gira = (k, tardi) => { const la = V(pi[k][0], pi[k][1] * s, pi[k][2] * s), on = 2 * PI * (t / 2 - f - tardi), su = due(b.su, k) * (1 - .12 * c) + due(b.apri, k) * 12 * c + aria * (2.5 * sin(on) + 1.0 * sin(2 * on + 1)), fu = due(b.fuori, k) + due(b.apri, k) * 4 + via * 24 + aria * 1.6 * sin(on + 1.6); return q.n0.clone().multiplyScalar(molle(su + la.dot(q.n0), 26, 26) * G).addScaledVector(q.b0, -molle(fu - la.dot(q.b0), 9, 30) * G); };
         return { O: q.O, a: gira(0, 0), z: gira(1, .16) }; });
       const gon = due(b.gonfia, 0); let PK = null; if (m.suPelle) { m.suPelle.prepara(); PK = PO.map(([f, l]) => m.suPelle(f * s, l)); }
       for (let i = 0; i < n; i++) { const x = P0[i * 3], y = P0[i * 3 + 1], z = P0[i * 3 + 2]; let X = x, Y = y, Z = z, tot = 0, cx0 = 0, cy0 = 0, cz0 = 0, cw = 0; for (let j = 0; j < nl; j++) { const w = PE[i * nl + j]; if (w < .004) continue; const q = QU[i * nl + j], u = UU[i * nl + j], r = RT[j], ax = mix(r.a.x, r.z.x, u) * q, ay = mix(r.a.y, r.z.y, u) * q, az = mix(r.a.z, r.z.z, u) * q, an = hypot(ax, ay, az), px = x - r.O.x, py = y - r.O.y, pz = z - r.O.z; let dx = 0, dy = 0, dz = 0; if (an > 1e-6) { const kx = ax / an, ky = ay / an, kz = az / an, sa = sin(an), ca = 1 - cos(an), cx = ky * pz - kz * py, cy = kz * px - kx * pz, cz = kx * py - ky * px, dt = kx * px + ky * py + kz * pz; dx = cx * sa + (kx * dt - px) * ca; dy = cy * sa + (ky * dt - py) * ca; dz = cz * sa + (kz * dt - pz) * ca; } X += w * dx; Y += w * dy; Z += w * dz; tot += w * u * (1 - u) * 4; if (PK) { cx0 += PK[j][0] * w; cy0 += PK[j][1] * w; cz0 += PK[j][2] * w; cw += w; } }
@@ -118,7 +120,7 @@ export function basette(m, stile, { testaD, raggio, dir, confine: conf0 }) {
 
   const LL = Object.fromEntries(Object.keys(STACCO).map(n => [n, (ST[n] || []).map(q => ciocca(q, STACCO[n]))]));
   // il confine: fino alla radice e' quello del muso, poi sale col bordo di sopra delle ciocche crema (vince la piu' alta)
-  const ORLI = LL.crema.map((c, i) => { const A = c.C.map(p => { const r = hypot(...p); return [Math.atan2(p[0], p[2]) / G, Math.asin(p[1] / r) / G, r]; }), [da, , , larga] = ST.crema[i]; return f => { let i = 1; while (i < NA && A[i][0] < f) i++; const a = A[i - 1], b = A[i], u = clamp((f - a[0]) / (b[0] - a[0] || 1)); return [sfuma(da - 3, da + 15, f), mix(a[1], b[1], u) + (ST.bordo ?? .62) * larga / mix(a[2], b[2], u) / G]; }; });
+  const ORLI = LL.crema.map((c, i) => { const A = c.C.map(p => { const r = hypot(...p); return [Math.atan2(p[0], p[2]) / G, Math.asin(p[1] / r) / G, r]; }), [da, , , larga] = ST.crema[i]; return f => { let i = 1; while (i < NA && A[i][0] < f) i++; const a = A[i - 1], b = A[i], u = clamp((f - a[0]) / (b[0] - a[0] || 1)); return [sfuma(da - 3, da + 15, f), mix(a[1], b[1], u) + (.62 * larga) / mix(a[2], b[2], u) / G]; }; });
   const conf = (f, cade) => { f = abs(f); const a = conf0(cade ? f : min(f, 69)); let m = a, primo = true; for (const o of ORLI) { const [k0, e] = o(f), k = k0 * (cade ? 1 - sfuma(70, 76, f) : 1), v = mix(a, e, k); m = primo ? v : max(m, v); primo = false; } return m; }, confine = f => conf(f, true);
   const oltre = p => { const r = hypot(...p); return Math.asin(p[1] / r) / G - conf(Math.atan2(p[0], p[2]) / G, false); }, K = { su: 'cranio', alfa: 1, lucido: .06, viso: true };
   const gruppi = [['dietro', 'azzurro', null, .1], ['blu', 'azzurro', p => -oltre(p) - testaD(p) * 1400, .35], ['crema', 'bianco', p => oltre(p) - testaD(p) * 1400, 0]];
