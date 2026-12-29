@@ -48,7 +48,7 @@ Costumi per tutti: `toga` (Roma), `togaPorpora` (Roma), `cittadino` (Roma), `cen
 `fermo` `numero` `porge` `asciuga` `cammina` `saluta` `chevuoi` `indica` `boh` `bacio` `buono` `ok` `abbraccio` `fianchi` `conte` `applaude` `beve` `brinda` `serve` `stop` `dirige` `impasta` `gira` `suona` `balla` `siede` `guida` `rema` `telefono` `palleggia` `esulta` `ciao2` `ciao1` `confida` `nono` `gala` `conta` `orologio` `cielo` `esaspera` `tieni` `mostra` `sussurra` `scandalo` `racconta` `chiama` `dietro` `sollievo` `corre` `bloccata` `mangia` `sbarre` `blocchi` `distesa` `crollata` `morde` `riposa`
 
 ## Alex [PROPOSTA]
-Attore `alex`, regole in `ALEX.md`. Facce sue: `sicuro` `capisci` `ma che fai` `odio amo` `sorriso vero` `occhiolino` `risata` `arrabbiato` `imbronciato` `sorpreso` `spaventato` `preoccupato` `determinato` `tenero` `scettico`. Gesti suoi: `fermo` `fianco` `boss` `foulard` `indica` `tu` `saluta` `tada` `boh` `chevuoi` `brinda` `beve` `telefono` `conte` `giuro` `capisci` `cammina`. Capisce anche facce e gesti degli altri.
+Attore `alex`, regole in `ALEX.md`. Facce sue: `sicuro` `capisci` `ma che fai` `odio amo` `sorriso vero` `occhiolino` `risata` `arrabbiato` `imbronciato` `sorpreso` `spaventato` `preoccupato` `determinato` `tenero` `scettico` `boss` `pausa` `giudico` `furbo` `sospettoso` `beccato` `finta di niente` `goloso` `commosso` `schifato` `occhi al cielo` `fiero` `offeso` `assonnato` `perde la pazienza`. Gesti suoi: `fermo` `fianco` `boss` `appoggiato` `foulard` `indica` `tu` `saluta` `tada` `boh` `chevuoi` `brinda` `beve` `telefono` `conte` `giuro` `capisci` `dito` `basta` `preghiera` `pensa` `sconforto` `spolvera` `vieni` `passeggia` `scaccia` `esplode` `adora` `buono` `segreto` `spiega` `beccato` `cammina`. Capisce anche facce e gesti degli altri.
 
 ## Inquadrature
 Piani: `dettaglio` `primissimo` `primo` `mezza` `figura` `totale` `lungo` `lunghissimo`
@@ -97,7 +97,7 @@ Temi pronti: `mare` `casa` `roma` `segreto` `viaggio` `amore`
 ## Oggetti
 Da vedere con `python3 -m manifesto.catalogo <file>`.
 
-- **alex**: alex, facciaAlex, diceAlex
+- **alex**: alex, facciaAlex, diceAlex, labialeAlex
 - **antico**: vampa, braciere, torciaMuro, candela, candelabro, falo, camino, colonnaRomana, scalinata, statua, anfora, stendardo, scudo, lancia, spada, pergamena, cavalletto, armillare, alianteVinci, libri, quadro, pianoforte, lampadario, alberoNave, murata, barra, timone, barile, cassa, cordame, lumeNave, briccola, tendaCampo, mura, pozzo, carretto
 - **arredo**: fornello, frigo, lavello, mensola, pentola, mestoli, treccia, finestra, tavolo, poltrona, letto, abatjour, telefonoFisso, pianta, sportello, transenna, cassetta, sedile, paesaggio, cruscotto
 - **case**: casa, burano, palazzo, casale, trullo, chiesa, campanile, bar, torre, rifugio, ponte, tempio, acquedotto, panni

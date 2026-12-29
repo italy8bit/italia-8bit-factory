@@ -310,7 +310,7 @@ def volti():
     posa(I, next(R), 16, H - 326); nota(I, "TUTTI INSIEME, ALLE ALTEZZE VERE", 16, H - 22, 2, h=10); salva(I, f"{OUT}/18_volti.png", 2)
 
 
-FACCE_ALEX = ["sicuro", "capisci", "ma che fai", "odio amo", "sorriso vero", "occhiolino", "risata", "arrabbiato", "imbronciato", "sorpreso", "spaventato", "preoccupato", "determinato", "tenero", "scettico"]
+FACCE_ALEX = ["sicuro", "capisci", "ma che fai", "odio amo", "sorriso vero", "occhiolino", "risata", "arrabbiato", "imbronciato", "sorpreso", "spaventato", "preoccupato", "determinato", "tenero", "scettico", "boss", "pausa", "giudico", "furbo", "sospettoso", "beccato", "finta di niente", "goloso", "commosso", "schifato", "occhi al cielo", "fiero", "offeso", "assonnato", "perde la pazienza"]
 
 
 def alex():
@@ -335,10 +335,10 @@ def alex_facce():
     """Tutte le facce di Alex, di fronte e di tre quarti, e la bocca che parla."""
     vis = lambda w, h, **o: dict(file="alex", nome="viso", w=w, h=h, tempi=[.35], opz=dict(dritto=1) | o)
     BO = [("CHIUSA", [0, 0]), ("M-B-P", [.04, .1]), ("E", [.3, .8]), ("A", [1, .2]), ("O", [.7, -.7]), ("U", [.35, -1])]; w = 176; J = [vis(w, w, giro=g, faccia=f) for f in FACCE_ALEX for g in (0, -38)] + [vis(w, w, giro=g, bocca=b, x=.12 if g else 0) for _n, b in BO for g in (0, -90)]
-    R = iter([F[0][..., :3] for F, _x in disegna(J, processi=PROC)]); L = 32 + 6 * (w + 6) - 6; I = foglio("LE FACCE DI ALEX", "OGNI FACCIA DI FRONTE E DI TRE QUARTI", L, 44 + 5 * (w + 26) + 24 + 2 * (w + 6) + 30); y = 44
+    R = iter([F[0][..., :3] for F, _x in disegna(J, processi=PROC)]); L = 32 + 6 * (w + 6) - 6; I = foglio("LE FACCE DI ALEX", "OGNI FACCIA DI FRONTE E DI TRE QUARTI", L, 44 + -(-len(FACCE_ALEX) // 3) * (w + 26) + 24 + 2 * (w + 6) + 30); y = 44
     for i, f in enumerate(FACCE_ALEX):
         x, yy = 16 + i % 3 * 2 * (w + 6), y + i // 3 * (w + 26); posa(I, next(R), x, yy); posa(I, next(R), x + w, yy); nota(I, f.upper(), x + w, yy + w + 6, a="c")
-    y += 5 * (w + 26) + 4; nota(I, "LA BOCCA QUANDO PARLA, DI FRONTE E DI PROFILO", 16, y, 3); y += 20
+    y += -(-len(FACCE_ALEX) // 3) * (w + 26) + 4; nota(I, "LA BOCCA QUANDO PARLA, DI FRONTE E DI PROFILO", 16, y, 3); y += 20
     for i, (n, _b) in enumerate(BO): x = 16 + i * (w + 6); posa(I, next(R), x, y); posa(I, next(R), x, y + w + 4); nota(I, n, x + w // 2, y + 2 * w + 10, a="c")
     salva(I, f"{OUT}/23_alex_facce.png", 2)
 
