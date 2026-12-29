@@ -1,70 +1,70 @@
-// [PROPOSTA] Le basette di Alex: ciocche scolpite insieme alla guancia (una pelle sola, con spessore), che poi si muovono con la faccia e con la testa.
+// [PROPOSTA] Le basette di Alex: ciuffi scolpiti insieme alla guancia (una pelle sola, con spessore), che poi si muovono con la faccia e con la testa.
 // Si scolpiscono una volta quando nasce Alex; a ogni fotogramma si piegano soltanto (stesso numero di vertici, lo vuole il motore).
-//   E.alex({ ricco: 1, basette: 'morbide' })     morbide | folte | boss
+//   E.alex({ ricco: 1, basette: 'corte' })     ritoccate | corte | soffici     (senza basette: quelle della quindicesima prova)
+// Regola di Andrei (diciassettesima prova): la testa non diventa mai piu' larga di prima, ciuffi piccoli e punte morbide. Le tre grandi della sedicesima (morbide, folte, boss) sono scartate.
 // Come si muovono lo decide m.bas (numeri dalla faccia, in alex.js) e, se la scena usa E.peloVivo, anche il contraccolpo dei movimenti della testa.
 import { T } from '../forme.js';
 import { mix, clamp } from '../palco.js';
 const V = (x, y, z) => new T.Vector3(x, y, z), G = Math.PI / 180, { sin, cos, abs, PI, min, max, pow, exp, hypot } = Math;
 const sfuma = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 
-/** Ogni ciocca: [giro e altezza della radice in gradi (0 = naso, 90 = orecchio), punta [x, y, z] in metri dal centro della testa, larga, spessa, parte (gradi: negativo = prima scende lungo la guancia), gira (gradi: quanto la punta va in su), alza (metri, se c'e': quanto la punta si stacca da quelle sotto)].
- *  Dall'alto in basso. dietro = le ciocche blu che spuntano sotto; piega = quanto si fondono due ciocche vicine (di suo .011). */
+/** Ogni ciocca: [giro e altezza della radice in gradi (0 = naso, 90 = orecchio), punta [x, y, z] in metri dal centro della testa, larga, spessa, parte (gradi: negativo = prima scende lungo la guancia), gira (gradi: quanto la punta va in su)].
+ *  Dall'alto in basso. dietro = le ciocche blu, piatte, che spuntano sotto. cono = da 0 (ciocca lunga a lama) a 1 (ciuffo a triangolo, base larga); punta = raggio della punta in metri (.004 = affilata, .008 = tonda); piega = quanto si fondono due ciocche vicine.
+ *  Per non allargare la faccia le punte restano sotto x = .350, dove arrivano quelle di prima (.366). */
+const DIETRO = [[74, 2, [.300, .000, -.160], .036, .010, -4, 14], [78, -18, [.250, -.104, -.176], .034, .010, -4, 14]];
 export const BASETTE = {
-  // tre ciocche larghe e tonde, come nei riferimenti di Andrei, ma girate in su
-  morbide: {
-    blu: [[54, 24, [.318, .176, -.060], .034, .021, -10, 18], [49, 12, [.362, .122, -.070], .038, .025, -12, 22]],
-    crema: [[34, -8, [.392, .050, -.044], .036, .026, -12, 26], [37, -16, [.372, -.034, -.040], .031, .023, -10, 26], [43, -23, [.318, -.098, -.034], .024, .019, -4, 24]],
-    dietro: [[74, 2, [.312, .006, -.165], .034, .020, -8, 20], [78, -16, [.250, -.096, -.185], .031, .019, -8, 20]],
-  },
-  // due file: davanti tre ciocche corte sulla guancia, dietro tre piu' lunghe che spuntano in mezzo
-  folte: { piega: .008,
-    blu: [[56, 29, [.300, .194, -.056], .026, .019, -8, 15], [52, 20, [.340, .164, -.064], .028, .022, -10, 20], [48, 9, [.370, .104, -.072], .031, .024, -12, 22]],
-    crema: [[31, -9, [.360, .014, .034], .026, .021, -10, 32, .028], [34, -17, [.346, -.058, .030], .024, .020, -8, 32, .028], [38, -24, [.302, -.114, .020], .019, .016, -4, 30, .022], [44, -6, [.396, .066, -.066], .032, .022, -12, 24], [46, -14, [.386, -.012, -.062], .029, .021, -10, 24], [50, -22, [.344, -.082, -.054], .024, .018, -6, 24]],
-    dietro: [[74, 2, [.312, .006, -.165], .034, .020, -8, 20], [78, -16, [.250, -.096, -.185], .031, .019, -8, 20]],
-  },
-  // due lame grandi che salgono verso gli occhi e una piccola sotto: viso a V
-  boss: {
-    blu: [[54, 28, [.316, .234, -.070], .031, .020, -14, 26], [48, 14, [.376, .190, -.086], .038, .024, -18, 30]],
-    crema: [[32, -8, [.424, .122, -.066], .040, .027, -20, 36], [36, -17, [.392, .010, -.052], .031, .023, -14, 36], [44, -22, [.312, -.072, -.040], .019, .016, -4, 28]],
-    dietro: [[74, 4, [.312, .028, -.170], .034, .020, -10, 26], [78, -14, [.254, -.074, -.190], .031, .019, -10, 26]],
-  },
+  // le stesse di prima, stesso posto e stessa larghezza: punte morbide e appena in su
+  ritoccate: { cono: .8, punta: .0062, piega: .011, dietro: DIETRO,
+    blu: [[60, 26, [.308, .134, -.050], .036, .014, 0, 12], [57, 11, [.340, .056, -.064], .040, .015, -2, 14]],
+    crema: [[48, -9, [.350, -.014, -.034], .043, .016, -2, 14], [50, -25, [.318, -.100, -.046], .034, .013, 0, 12]] },
+  // un ciuffo blu e due bianchi, piu' piccoli: la testa resta sempre piu' stretta di prima
+  corte: { cono: .9, punta: .0066, piega: .011, dietro: [[76, 2, [.276, -.014, -.168], .036, .010, -4, 14], [80, -18, [.232, -.108, -.182], .034, .010, -4, 14]],
+    blu: [[60, 18, [.312, .094, -.050], .040, .015, 0, 16]],
+    crema: [[50, -9, [.328, -.004, -.026], .042, .016, 0, 18], [53, -26, [.296, -.090, -.034], .032, .013, 0, 16]] },
+  // tanti ciuffetti piccoli, tre blu e tre bianchi
+  soffici: { cono: .9, punta: .0058, piega: .008, dietro: DIETRO,
+    blu: [[62, 34, [.284, .176, -.044], .024, .011, 0, 12], [60, 23, [.312, .122, -.052], .027, .012, 0, 14], [58, 11, [.328, .062, -.058], .029, .013, 0, 14]],
+    crema: [[48, -7, [.342, .006, -.030], .034, .014, -2, 16], [51, -19, [.330, -.056, -.036], .031, .013, 0, 14], [55, -31, [.290, -.114, -.042], .025, .011, 0, 12]] },
 };
-/** Come ogni gruppo esce dalla pelle: [profondita' della radice, quanto sta staccato (metri), da che punto a che punto della lunghezza esce, quanto e' inclinata a tegola (gradi)]. Le ciocche crema passano sopra, quelle di dietro spuntano da sotto. */
-const STACCO = { crema: [-.008, .002, .02, .52, 22], blu: [-.010, -.002, .04, .55, 16], dietro: [-.030, .000, .15, .80, 0] };
+/** Per ogni gruppo: [quanto sta staccato dalla pelle (metri), quanto e' inclinato a tegola (gradi), raggio della punta se e' diverso]. Il bianco passa sopra, dietro spunta da sotto. */
+const GRUPPI = { crema: [.002, 22], blu: [-.002, 16], dietro: [0, 0, .0040] };
+/** Quanto si muovono al massimo, in gradi: su e giu', e lontano dalla testa (poco, se no quando si arrabbia la faccia si allarga). */
+const SALE = 13, APRE = 5;
 
 /** Curva di Bezier a quattro punti. */
 const bez = (a, b, c, d, u) => { const w = 1 - u; return V(0, 0, 0).addScaledVector(a, w * w * w).addScaledVector(b, 3 * w * w * u).addScaledVector(c, 3 * w * u * u).addScaledVector(d, u * u * u); };
 const unione = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return min(a, b) - h * h * k * .25; };
 
-/** Prepara lo scheletro e dice dov'e' il confine dei colori: sulla guancia segue il bordo delle ciocche crema, cosi' la riga sale e diventa punta. */
+/** Prepara le ciocche. Torna il confine dei colori (quello della faccia, non cambia) e attacca(), che le scolpisce e le mette sul modello. */
 export function basette(m, stile, { testaD, raggio, dir, confine: conf0 }) {
   const ST = typeof stile === 'object' ? stile : BASETTE[stile]; if (!ST) throw new Error(`basette sconosciute: ${stile}. Ci sono: ${Object.keys(BASETTE).join(', ')}`);
   const pelN = q => { const h = .006, e = k => { const b = q.slice(), c = q.slice(); b[k] += h; c[k] -= h; return testaD(b) - testaD(c); }; return V(e(0), e(1), e(2)).normalize(); };
   const sulla = (f, l, h) => { const g = f * G, y = l * G, R = raggio(1, g, y) + h, d = dir(g, y); return V(d[0] * R, d[1] * R, d[2] * R); }, SU = V(0, 1, 0);
-  const NA = 16;
+  const NA = 18, CO = ST.cono, [pW, eW, pH, eH] = [mix(2.3, 1.35, CO), mix(.92, 1, CO), mix(2.5, 1.5, CO), mix(.90, .95, CO)];
 
-  /** Lo scheletro di una ciocca: una curva che parte dentro la guancia, la segue e si stacca girando in su. */
-  const ciocca = ([f, l, punta, larga, spessa, parte, gira, alza = 0], [fondo, stacco, da, a, tegola]) => {
+  /** Lo scheletro di una ciocca: una curva che parte da sotto la pelle della guancia, la segue uscendo piano (cosi' alla radice non c'e' gobba) e si stacca girando in su. */
+  const ciocca = ([f, l, punta, larga, spessa, parte, gira], [stacco, tegola, RP = ST.punta]) => {
+   
     const A = sulla(f, l, -.006), N0 = pelN(A.toArray()), Z = V(...punta), D = Z.clone().sub(A), L = D.length(), T0 = D.clone().addScaledVector(N0, -D.dot(N0)).normalize(); let B0 = V(0, 0, 0).crossVectors(N0, T0); if (B0.dot(SU) < 0) B0.negate();
     T0.multiplyScalar(cos(parte * G)).addScaledVector(B0, sin(parte * G)); const d = D.clone().normalize(), U = SU.clone().addScaledVector(d, -SU.dot(d)).normalize(), T1 = d.clone().multiplyScalar(cos(gira * G)).addScaledVector(U, sin(gira * G));
-    const P1 = A.clone().addScaledVector(T0, L * .42), P2 = Z.clone().addScaledVector(T1, -L * .36), W = u => larga * mix(.50, 1, sfuma(0, .36, u)) * pow(max(0, 1 - pow(u, 2.3)), .92) + .0046, H = u => spessa * mix(.40, 1, sfuma(0, .42, u)) * pow(max(0, 1 - pow(u, 2.5)), .90) + .0046;
-    const C = Array.from({ length: NA + 1 }, (_, i) => { const u = i / NA, c = bez(A, P1, P2, Z, u), q = c.toArray(), alto = mix(fondo, H(u) * .62 + stacco * sfuma(.25, .7, u) + alza * sfuma(.35, .85, u), sfuma(da, a, u)), e = testaD(q); return e < alto ? c.addScaledVector(pelN(q), alto - e) : c; });
-    const Tn = C.map((_, i) => C[min(NA, i + 1)].clone().sub(C[max(0, i - 1)]).normalize()), Nn = C.map((c, i) => { const n = pelN(c.toArray()); return n.addScaledVector(Tn[i], -n.dot(Tn[i])).normalize(); }), Bn = C.map((_, i) => { const b = V(0, 0, 0).crossVectors(Nn[i], Tn[i]); if (b.dot(SU) < 0) b.negate(); const a = (tegola || 0) * G * sfuma(.08, .45, i / NA), n = Nn[i].clone(); Nn[i].multiplyScalar(cos(a)).addScaledVector(b, sin(a)); return b.multiplyScalar(cos(a)).addScaledVector(n, -sin(a)); });
+    const P1 = A.clone().addScaledVector(T0, L * .42), P2 = Z.clone().addScaledVector(T1, -L * .36), W = u => larga * mix(.50, 1, sfuma(0, .36, u)) * pow(max(0, 1 - pow(u, pW)), eW) + RP, H = u => spessa * mix(.40, 1, sfuma(0, .42, u)) * pow(max(0, 1 - pow(u, pH)), eH) + RP;
+    const C = Array.from({ length: NA + 1 }, (_, i) => { const u = i / NA, c = bez(A, P1, P2, Z, u), q = c.toArray(), alto = mix(-H(0) - .006, H(u) * .62 + stacco * sfuma(.25, .7, u), sfuma(0, .80, u)), e = testaD(q), segue = e < alto ? 1 : 1 - sfuma(.10, .62, u); return segue ? c.addScaledVector(pelN(q), (alto - e) * segue) : c; });
+    const Tn = C.map((_, i) => C[min(NA, i + 1)].clone().sub(C[max(0, i - 1)]).normalize()), Nn = C.map((c, i) => { const n = pelN(c.toArray()); return n.addScaledVector(Tn[i], -n.dot(Tn[i])).normalize(); }), Bn = C.map((_, i) => { const b = V(0, 0, 0).crossVectors(Nn[i], Tn[i]); if (b.dot(SU) < 0) b.negate(); const a = tegola * G * sfuma(.08, .45, i / NA), n = Nn[i].clone(); Nn[i].multiplyScalar(cos(a)).addScaledVector(b, sin(a)); return b.multiplyScalar(cos(a)).addScaledVector(n, -sin(a)); });
     // la ciocca intera ruota attorno alla radice: su/giu' nel suo piano, dentro/fuori rispetto alla testa
     const O = C[2].clone(), corda = Z.clone().sub(O).normalize(), n0 = Nn[NA >> 1].clone(); n0.addScaledVector(corda, -n0.dot(corda)).normalize(); const b0 = V(0, 0, 0).crossVectors(n0, corda), segno = b0.dot(SU) < 0 ? -1 : 1;
     const R = Array.from({ length: NA + 1 }, (_, i) => [W(i / NA), H(i / NA)]), c = C.map(x => x.toArray()), t = Tn.map(x => x.toArray()), n = Nn.map(x => x.toArray()), b = Bn.map(x => x.toArray());
     /** Distanza dalla ciocca (sezione a lente, con tre solchi di pelo) e a che punto della sua lunghezza siamo. */
     const dist = p => { let best = 1e9, bi = 0, bu = 0; for (let i = 0; i < NA; i++) { const a = c[i], e = c[i + 1], x = e[0] - a[0], y = e[1] - a[1], z = e[2] - a[2], u = clamp(((p[0] - a[0]) * x + (p[1] - a[1]) * y + (p[2] - a[2]) * z) / (x * x + y * y + z * z)), q = (p[0] - a[0] - x * u) ** 2 + (p[1] - a[1] - y * u) ** 2 + (p[2] - a[2] - z * u) ** 2; if (q < best) { best = q; bi = i; bu = u; } }
       const k = min(NA, bi + 1), mi = (v) => [0, 1, 2].map(j => mix(v[bi][j], v[k][j], bu)), o = mi(c), dx = p[0] - o[0], dy = p[1] - o[1], dz = p[2] - o[2], bb = mi(b), nn = mi(n), tt = mi(t), s = (bi + bu) / NA, w = mix(R[bi][0], R[k][0], bu); let h = mix(R[bi][1], R[k][1], bu);
-      const x = dx * bb[0] + dy * bb[1] + dz * bb[2], y = dx * nn[0] + dy * nn[1] + dz * nn[2], z = dx * tt[0] + dy * tt[1] + dz * tt[2]; h *= 1 + .07 * cos(clamp(x / w, -1, 1) * 2.6 * PI) * sfuma(.20, .55, s) * (1 - sfuma(.60, .95, s)); const g = min(w, h), k0 = hypot(x / w, y / h, z / g), k1 = hypot(x / w / w, y / h / h, z / g / g); return [k1 < 1e-6 ? -g : k0 * (k0 - 1) / k1, s]; };
-    return { dist, O, n0, b0: b0.multiplyScalar(segno), C: c, largo: larga };
+      const x = dx * bb[0] + dy * bb[1] + dz * bb[2], y = dx * nn[0] + dy * nn[1] + dz * nn[2], z = dx * tt[0] + dy * tt[1] + dz * tt[2]; h *= 1 + .07 * cos(clamp(x / w, -1, 1) * 2.6 * PI) * sfuma(.20, .55, s) * (1 - sfuma(.60, .95, s)); const g = min(w, h), k0 = hypot(x / w, y / h, z / g), k1 = hypot(x / w / w, y / h / h, z / g / g); const via = s > 0 ? 0 : 1.5 * max(0, -z); return [k1 < 1e-6 ? -g : k0 * (k0 - 1) / k1, s, x - w + via, -x - w + via]; };
+    return { dist, O, n0, b0: b0.multiplyScalar(segno), C: c, largo: larga, fino: .86 * clamp(1 - (RP - .0046) / .003) };
   };
 
   /** Scolpisce un gruppo di ciocche sulla testa: rete di punti sulla forma fusa. tieni = solo dove il pelo cambia la testa; bordo(p) > 0 = da tagliare (il confine dei colori). */
   const scolpisci = (LC, bordo, h = .0056) => {
     const lo = [9, 9, 9], hi = [-9, -9, -9]; for (const q of LC) for (const c of q.C) for (let k = 0; k < 3; k++) { lo[k] = min(lo[k], c[k] - q.largo - .02); hi[k] = max(hi[k], c[k] + q.largo + .02); }
-    // [distanza dal gruppo di ciocche, quanto si fonde con la pelle qui]: molto alla radice, poco verso la punta. Dove due ciocche si toccano si fa la media, se no nella piega vengono dentini
-    const DD = new Float64Array(LC.length), KK = new Float64Array(LC.length), pelo = p => { let d = 9, m0 = 9; for (let i = 0; i < LC.length; i++) { const [e, u] = LC[i].dist(p); DD[i] = e; KK[i] = mix(.046, .016, sfuma(.10, .60, u)); m0 = min(m0, e); d = i ? unione(d, e, ST.piega || .011) : e; } let a = 0, b = 0; for (let i = 0; i < LC.length; i++) { const w = exp((m0 - DD[i]) / .007); a += w * KK[i]; b += w; } return [d, a / b]; };
+    // [distanza dal gruppo di ciocche, quanto si fonde con la pelle qui]: di piu' poco dopo la radice, meno verso la punta. Dove due ciocche si toccano si fa la media, se no nella piega vengono dentini
+    const DD = new Float64Array(LC.length), KK = new Float64Array(LC.length), pelo = p => { let d = 9, m0 = 9; for (let i = 0; i < LC.length; i++) { const [e, u] = LC[i].dist(p); DD[i] = e; KK[i] = u < .22 ? mix(.010, .028, sfuma(0, .22, u)) : mix(.028, .016, sfuma(.22, .62, u)); m0 = min(m0, e); d = i ? unione(d, e, ST.piega) : e; } let a = 0, b = 0; for (let i = 0; i < LC.length; i++) { const w = exp((m0 - DD[i]) / .007); a += w * KK[i]; b += w; } return [d, a / b]; };
     const campo = p => { const [d, k] = pelo(p); return unione(testaD(p), d, k); };
     // quanto un punto e' vicino al pelo: 1 = pelo, 0 = pelle nuda (li' la rete combacia con la faccia e il passaggio non si vede)
     const presa = p => { const [d, k] = pelo(p); return 1 - sfuma(.55, 1.12, d / k); };
@@ -77,17 +77,18 @@ export function basette(m, stile, { testaD, raggio, dir, confine: conf0 }) {
       // nelle pieghe strette il punto non salta dall'altra parte, e la luce passa morbida
       const via = hypot(p[0] - p0[0], p[1] - p0[1], p[2] - p0[2]), fr = min(1, .6 * h / (via || 1)); p = p.map((x, q) => mix(p0[q], x, fr)); g = grad(p, .0032); W[id(i, j, k)] = P.length; P.push(p); N.push(g[0]); }
     // si tengono solo i triangoli dove il pelo cambia la testa, poi si taglia lungo il confine dei colori
-    const PR = P.map(presa), tieni = PR.map(v => v > 0), B = P.map(p => bordo ? bordo(p) : -1), I = []; const taglia = new Map(), mezzo = (a, b) => { const k = a < b ? a + '_' + b : b + '_' + a; let i = taglia.get(k); if (i === undefined) { const t = B[a] / (B[a] - B[b]); i = P.length; P.push([0, 1, 2].map(q => mix(P[a][q], P[b][q], t))); const x = [0, 1, 2].map(q => mix(N[a][q], N[b][q], t)), l = hypot(...x) || 1; N.push(x.map(v => v / l)); PR.push(mix(PR[a], PR[b], t)); B.push(0); tieni.push(true); taglia.set(k, i); } return i; };
+    const PR = P.map(presa), tieni = PR.map(v => v > 0), B = P.map(p => bordo ? bordo(p) : -1), I = [], J = []; const taglia = new Map(), mezzo = (a, b) => { const k = a < b ? a + '_' + b : b + '_' + a; let i = taglia.get(k); if (i === undefined) { const t = B[a] / (B[a] - B[b]); i = P.length; P.push([0, 1, 2].map(q => mix(P[a][q], P[b][q], t))); const x = [0, 1, 2].map(q => mix(N[a][q], N[b][q], t)), l = hypot(...x) || 1; N.push(x.map(v => v / l)); PR.push(mix(PR[a], PR[b], t)); B.push(0); tieni.push(true); taglia.set(k, i); } return i; };
     const tri = (a, b, c) => { if (!(tieni[a] || tieni[b] || tieni[c])) return; const A = P[a], x = [0, 1, 2].map(q => P[b][q] - A[q]), y = [0, 1, 2].map(q => P[c][q] - A[q]), n = [0, 1, 2].map(q => N[a][q] + N[b][q] + N[c][q]); if ((x[1] * y[2] - x[2] * y[1]) * n[0] + (x[2] * y[0] - x[0] * y[2]) * n[1] + (x[0] * y[1] - x[1] * y[0]) * n[2] < 0) [b, c] = [c, b];
-      const v = [a, b, c], f = v.map(i => B[i] > 0), q = f.filter(Boolean).length; if (!q) { I.push(a, b, c); return; } if (q === 3) return; const r = f.indexOf(q === 1), u = v[r], w = v[(r + 1) % 3], z = v[(r + 2) % 3], e1 = mezzo(u, w), e2 = mezzo(u, z); if (q === 1) I.push(e1, w, z, e1, z, e2); else I.push(u, e1, e2); };
+      const v = [a, b, c], f = v.map(i => B[i] > 0), q = f.filter(Boolean).length; if (!q) { I.push(a, b, c); return; } if (q === 3) { J.push(a, b, c); return; } const r = f.indexOf(q === 1), u = v[r], w = v[(r + 1) % 3], z = v[(r + 2) % 3], e1 = mezzo(u, w), e2 = mezzo(u, z); const uno = [u, e1, e2], due = [e1, w, z, e1, z, e2]; I.push(...(q === 1 ? due : uno)); J.push(...(q === 1 ? uno : due)); };
     const quad = (a, b, c, d) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; tri(a, b, c); tri(a, c, d); };
     for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) { const d = D[id(i, j, k)] < 0; if (d !== D[id(i + 1, j, k)] < 0) quad(W[id(i, j - 1, k - 1)], W[id(i, j, k - 1)], W[id(i, j, k)], W[id(i, j - 1, k)]); if (d !== D[id(i, j + 1, k)] < 0) quad(W[id(i - 1, j, k - 1)], W[id(i, j, k - 1)], W[id(i, j, k)], W[id(i - 1, j, k)]); if (d !== D[id(i, j, k + 1)] < 0) quad(W[id(i - 1, j - 1, k)], W[id(i, j - 1, k)], W[id(i, j, k)], W[id(i - 1, j, k)]); }
     // via i punti che non servono
-    const usa = new Map(), Q = [], M = [], S = []; for (let i = 0; i < I.length; i++) { let k = usa.get(I[i]); if (k === undefined) { usa.set(I[i], k = Q.length); Q.push(P[I[i]]); M.push(N[I[i]]); S.push(PR[I[i]]); } I[i] = k; }
+    const stringi = (I, P, N, PR) => { const usa = new Map(), Q = [], M = [], S = [], O = I.map(i => { let k = usa.get(i); if (k === undefined) { usa.set(i, k = Q.length); Q.push(P[i]); M.push(N[i]); S.push(PR[i]); } return k; }); return { P: Q, N: M, S, I: O }; };
+    const dentro = I.length, tutto = stringi([...I, ...J], P, N, PR), { P: Q, N: M, S } = tutto, TI = tutto.I;
     // nelle pieghe fra due ciocche si liscia un poco, se no restano sfilacciate
-    const VI = Q.map(() => new Set()); for (let i = 0; i < I.length; i += 3) for (let a = 0; a < 3; a++) { VI[I[i + a]].add(I[i + (a + 1) % 3]); VI[I[i + a]].add(I[i + (a + 2) % 3]); } const FI = Q.map(p => { let d = 9, d2 = 9; for (const c of LC) { const [e] = c.dist(p); if (e < d) { d2 = d; d = e; } else d2 = min(d2, e); } return LC.length > 1 ? .6 * (1 - sfuma(.003, .013, d2 - d)) : 0; });
+    const VI = Q.map(() => new Set()); for (let i = 0; i < TI.length; i += 3) for (let a = 0; a < 3; a++) { VI[TI[i + a]].add(TI[i + (a + 1) % 3]); VI[TI[i + a]].add(TI[i + (a + 2) % 3]); } const FI = Q.map(p => { let d = 9, d2 = 9; for (const c of LC) { const [e] = c.dist(p); if (e < d) { d2 = d; d = e; } else d2 = min(d2, e); } return LC.length > 1 ? .6 * (1 - sfuma(.003, .013, d2 - d)) : 0; });
     for (let g = 0; g < 4; g++) for (const A of [Q, M]) { const B = A.map((p, i) => { if (FI[i] < .02 || !VI[i].size) return p; const c = [0, 0, 0]; for (const j of VI[i]) for (let k = 0; k < 3; k++) c[k] += A[j][k]; return p.map((v, k) => mix(v, c[k] / VI[i].size, FI[i])); }); B.forEach((v, i) => { A[i] = v; }); }
-    for (const n of M) { const l = hypot(...n) || 1; n[0] /= l; n[1] /= l; n[2] /= l; } return { P: Q, N: M, S, I };
+    for (const n of M) { const l = hypot(...n) || 1; n[0] /= l; n[1] /= l; n[2] /= l; } return [TI.slice(0, dentro), TI.slice(dentro)].map(I => stringi(I, Q, M, S));
   };
 
   /** Le normali di una rete di triangoli (somma delle facce). */
@@ -96,17 +97,15 @@ export function basette(m, stile, { testaD, raggio, dir, confine: conf0 }) {
   /** Da rete ferma a pezzo vivo: ogni punto sa a quali ciocche appartiene e a che altezza sta. s = lato (1 sinistra sua, -1 destra). */
   const vivo = (LC, R, s, sfasa) => {
     const n = R.P.length, P0 = new Float64Array(n * 3), N0 = new Float64Array(n * 3); R.P.forEach((p, i) => { for (let k = 0; k < 3; k++) { P0[i * 3 + k] = p[k] + R.N[i][k] * .0012 * R.S[i]; N0[i * 3 + k] = R.N[i][k]; } });
-    const nl = LC.length; for (let i = 0; i < n; i++) { let q = null, d = 9, d2 = 9, u = 0; for (const c of LC) { const [e, v] = c.dist(R.P[i]); if (e < d) { d2 = d; d = e; u = v; q = c; } else d2 = min(d2, e); } if (u > .80 && d < .004) { const x = (u - .80) / .20, j = min(NA - 1, u * NA | 0), f = u * NA - j, k = 1 - .86 * pow(x, 1.6) * sfuma(.003, .016, d2 - d); for (let c = 0; c < 3; c++) { const a = mix(q.C[j][c], q.C[j + 1][c], f); P0[i * 3 + c] = a + (P0[i * 3 + c] - a) * k; } } }
+    const nl = LC.length; for (let i = 0; i < n; i++) { let q = null, d = 9, d2 = 9, u = 0; for (const c of LC) { const [e, v] = c.dist(R.P[i]); if (e < d) { d2 = d; d = e; u = v; q = c; } else d2 = min(d2, e); } if (u > .80 && d < .004) { const x = (u - .80) / .20, j = min(NA - 1, u * NA | 0), f = u * NA - j, k = 1 - q.fino * pow(x, 1.6) * sfuma(.003, .016, d2 - d); for (let c = 0; c < 3; c++) { const a = mix(q.C[j][c], q.C[j + 1][c], f); P0[i * 3 + c] = a + (P0[i * 3 + c] - a) * k; } } }
     const PE = new Float32Array(n * nl), QU = new Float32Array(n * nl), UU = new Float32Array(n * nl), FL = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const p = R.P[i]; let S = 0; for (let j = 0; j < nl; j++) { const [d, u] = LC[j].dist(p), w = d <= 0 ? 1 : exp(-pow(d / .012, 2)), x = clamp((u - .08) / .92); PE[i * nl + j] = w; QU[i * nl + j] = pow(x, 1.3); UU[i * nl + j] = x; S += w; } if (S > 1) for (let j = 0; j < nl; j++) PE[i * nl + j] /= S; const r = hypot(...p); FL[i * 3] = Math.atan2(p[0], p[2]); FL[i * 3 + 1] = Math.asin(p[1] / r); FL[i * 3 + 2] = 1 - sfuma(.012, .06, testaD(p)); }
     // dove ogni ciocca si stacca dalla guancia: quando la guancia si muove, la ciocca le va dietro intera
     const PO = LC.map(q => { const p = q.C[6], r = hypot(...p); return [Math.atan2(p[0], p[2]), Math.asin(p[1] / r)]; });
     const M0 = normali(P0, R.I), PP = new Float64Array(n * 3), g = new T.BufferGeometry(), pos = new Float32Array(R.I.length * 3), nor = new Float32Array(R.I.length * 3); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3));
-    // trucco da cartone animato: quando la testa e' girata, le ciocche del lato lontano si aprono verso fuori, se no di loro si vede solo la gobba; oltre i 35-40 gradi rientrano, se no accanto all'occhio spuntano solo le puntine. m.occhio = dov'e' la camera (lo scrive il palco)
-    const lontano = () => { if (!m.occhio) return 0; const c = V(...m.occhio).applyMatrix4(m.nodi.cranio.matrixWorld.clone().invert()), a = -s * Math.atan2(c.x, c.z) / G; return sfuma(-6, 32, a) * (1 - sfuma(32, 46, a)); };
     const cen = (nl - 1) / 2, molle = (x, giu, su) => x < 0 ? -giu * Math.tanh(-x / giu) : su * Math.tanh(x / su);
     return t => {
-      const b = m.bas?.[s] || {}, via = lontano(), due = (v, k) => Array.isArray(v) ? v[k] : v || 0, aria = 1 + 1.6 * (m.vento || 0), pi = b.piega || [[0, 0, 0], [0, 0, 0]], RT = LC.map((q, j) => {
-        const c = nl > 1 ? (cen - j) / cen : 0, f = sfasa + j * .13 + (s < 0 ? .31 : 0), gira = (k, tardi) => { const la = V(pi[k][0], pi[k][1] * s, pi[k][2] * s), on = 2 * PI * (t / 2 - f - tardi), su = due(b.su, k) * (1 - .12 * c) + due(b.apri, k) * 12 * c + aria * (2.5 * sin(on) + 1.0 * sin(2 * on + 1)), fu = due(b.fuori, k) + due(b.apri, k) * 4 + via * 24 + aria * 1.6 * sin(on + 1.6); return q.n0.clone().multiplyScalar(molle(su + la.dot(q.n0), 26, 26) * G).addScaledVector(q.b0, -molle(fu - la.dot(q.b0), 9, 30) * G); };
+      const b = m.bas?.[s] || {}, due = (v, k) => Array.isArray(v) ? v[k] : v || 0, aria = 1 + 1.6 * (m.vento || 0), pi = b.piega || [[0, 0, 0], [0, 0, 0]], RT = LC.map((q, j) => {
+        const c = nl > 1 ? (cen - j) / cen : 0, f = sfasa + j * .13 + (s < 0 ? .31 : 0), gira = (k, tardi) => { const la = V(pi[k][0], pi[k][1] * s, pi[k][2] * s), on = 2 * PI * (t / 2 - f - tardi), su = due(b.su, k) * (1 - .12 * c) + due(b.apri, k) * 12 * c + aria * (2.5 * sin(on) + 1.0 * sin(2 * on + 1)), fu = due(b.fuori, k) + due(b.apri, k) * 4 + aria * 1.6 * sin(on + 1.6); return q.n0.clone().multiplyScalar(molle(su + la.dot(q.n0), SALE, SALE) * G).addScaledVector(q.b0, -molle(fu - la.dot(q.b0), 9, APRE) * G); };
         return { O: q.O, a: gira(0, 0), z: gira(1, .16) }; });
       const gon = due(b.gonfia, 0); let PK = null; if (m.suPelle) { m.suPelle.prepara(); PK = PO.map(([f, l]) => m.suPelle(f * s, l)); }
       for (let i = 0; i < n; i++) { const x = P0[i * 3], y = P0[i * 3 + 1], z = P0[i * 3 + 2]; let X = x, Y = y, Z = z, tot = 0, cx0 = 0, cy0 = 0, cz0 = 0, cw = 0; for (let j = 0; j < nl; j++) { const w = PE[i * nl + j]; if (w < .004) continue; const q = QU[i * nl + j], u = UU[i * nl + j], r = RT[j], ax = mix(r.a.x, r.z.x, u) * q, ay = mix(r.a.y, r.z.y, u) * q, az = mix(r.a.z, r.z.z, u) * q, an = hypot(ax, ay, az), px = x - r.O.x, py = y - r.O.y, pz = z - r.O.z; let dx = 0, dy = 0, dz = 0; if (an > 1e-6) { const kx = ax / an, ky = ay / an, kz = az / an, sa = sin(an), ca = 1 - cos(an), cx = ky * pz - kz * py, cy = kz * px - kx * pz, cz = kx * py - ky * px, dt = kx * px + ky * py + kz * pz; dx = cx * sa + (kx * dt - px) * ca; dy = cy * sa + (ky * dt - py) * ca; dz = cz * sa + (kz * dt - pz) * ca; } X += w * dx; Y += w * dy; Z += w * dz; tot += w * u * (1 - u) * 4; if (PK) { cx0 += PK[j][0] * w; cy0 += PK[j][1] * w; cz0 += PK[j][2] * w; cw += w; } }
@@ -118,13 +117,11 @@ export function basette(m, stile, { testaD, raggio, dir, confine: conf0 }) {
     };
   };
 
-  const LL = Object.fromEntries(Object.keys(STACCO).map(n => [n, (ST[n] || []).map(q => ciocca(q, STACCO[n]))]));
-  // il confine: fino alla radice e' quello del muso, poi sale col bordo di sopra delle ciocche crema (vince la piu' alta)
-  const ORLI = LL.crema.map((c, i) => { const A = c.C.map(p => { const r = hypot(...p); return [Math.atan2(p[0], p[2]) / G, Math.asin(p[1] / r) / G, r]; }), [da, , , larga] = ST.crema[i]; return f => { let i = 1; while (i < NA && A[i][0] < f) i++; const a = A[i - 1], b = A[i], u = clamp((f - a[0]) / (b[0] - a[0] || 1)); return [sfuma(da - 3, da + 15, f), mix(a[1], b[1], u) + (.62 * larga) / mix(a[2], b[2], u) / G]; }; });
-  const conf = (f, cade) => { f = abs(f); const a = conf0(cade ? f : min(f, 69)); let m = a, primo = true; for (const o of ORLI) { const [k0, e] = o(f), k = k0 * (cade ? 1 - sfuma(70, 76, f) : 1), v = mix(a, e, k); m = primo ? v : max(m, v); primo = false; } return m; }, confine = f => conf(f, true);
-  const oltre = p => { const r = hypot(...p); return Math.asin(p[1] / r) / G - conf(Math.atan2(p[0], p[2]) / G, false); }, K = { su: 'cranio', alfa: 1, lucido: .06, viso: true };
-  const gruppi = [['dietro', 'azzurro', null, .1], ['blu', 'azzurro', p => -oltre(p) - testaD(p) * 1400, .35], ['crema', 'bianco', p => oltre(p) - testaD(p) * 1400, 0]];
+  const LL = Object.fromEntries(Object.keys(GRUPPI).map(n => [n, ST[n].map(q => ciocca(q, GRUPPI[n]))]));
+  // il confine dei colori e' quello della faccia, preciso; dove comincia una ciocca la riga scivola lungo il suo bordo. Cosi' il bianco della guancia non cresce
+  const conf = f => conf0(min(abs(f), 69)), sopra = p => { const r = hypot(...p); return (Math.asin(p[1] / r) / G - conf(Math.atan2(p[0], p[2]) / G)) * G * r; }, vicino = (LC, p, k) => { let q = 9; for (const c of LC) q = min(q, c.dist(p)[k]); return q; }, K = { su: 'cranio', alfa: 1, lucido: .06, viso: true };
+  const gruppi = [['dietro', 'azzurro', null, null, .1], ['blu', 'azzurro', 'bianco', p => unione(-sopra(p), vicino(LL.blu, p, 3), .014), .35], ['crema', 'bianco', 'azzurro', p => unione(sopra(p), vicino(LL.crema, p, 2), .014), 0]];
   /** Attacca le ciocche al modello (dopo la faccia). Sono parte 'testa' come la pelle: cosi' nessun modo di disegno ci tira una riga in mezzo. */
-  const attacca = () => { for (const [nome, colore, bordo, sfasa] of gruppi) { const LC = LL[nome]; if (!LC.length) continue; const R = scolpisci(LC, bordo); m.basN = { ...(m.basN || {}), [nome]: [R.P.length, R.I.length / 3] }; for (const s of [1, -1]) { const f = vivo(LC, R, s, sfasa); f.basetta = nome; m.p('testa', colore, f(0), { ...K, vivo: f }); } } };
-  return { confine, attacca };
+  const attacca = () => { for (const [nome, colore, altro, bordo, sfasa] of gruppi) { const LC = LL[nome]; if (!LC.length) continue; scolpisci(LC, bordo).forEach((R, k) => { if (!R.I.length) return; for (const s of [1, -1]) { const f = vivo(LC, R, s, sfasa); f.basetta = k ? nome + 'Pelle' : nome; m.p('testa', k ? altro : colore, f(0), { ...K, vivo: f }); } }); } };
+  return { confine: conf0, attacca };
 }
