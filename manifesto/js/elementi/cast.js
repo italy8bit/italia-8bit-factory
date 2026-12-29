@@ -86,7 +86,7 @@ export const fiamma = (o = {}) => attore('fiamma', o), nonna = (o = {}) => attor
 export function palpebre(t, m) { const g = 3.4, k = Math.floor((t + m.fase * 1.7) / g), u = (t + m.fase * 1.7) - k * g, q = .5 + 2.2 * (Math.sin(k * 12.9898 + m.seme * 4.1) * .5 + .5), v = u - q; return v < 0 || v > .2 ? 1 : v < .05 ? .5 : v < .12 ? .1 : .5; }
 /** Mette una faccia (nome in FACCE, o un oggetto con gli stessi campi) sopra una posa. u = quanto (0..1), bat = palpebre(t, m). */
 export function faccia(p, f, u = 1, bat = 1) {
-  const F = typeof f === 'string' ? FACCE[f] : f; if (!F) throw new Error(`faccia sconosciuta: ${f}. Ci sono: ${Object.keys(FACCE).join(', ')}`); const S = { occhi: 1, ciglia: 0, cS: 0, cD: 0, aggrotta: 0, sorriso: .5, storta: 0, bocca: 0, larga: 0 };
+  const F = typeof f === 'string' ? FACCE[f] : f; if (!F) throw new Error(`faccia sconosciuta: ${f}. Ci sono: ${Object.keys(FACCE).join(', ')}`); const S = { occhi: 1, ciglia: 0, cS: 0, cD: 0, aggrotta: 0, sorriso: .5, storta: 0, bocca: 0, larga: 0, ...(F.chiudeS || p.chiudeS ? { chiudeS: 0 } : {}), ...(F.chiudeD || p.chiudeD ? { chiudeD: 0 } : {}) };
   for (const k in S) { const a = p[k] ?? S[k], b = (F[k] ?? S[k]) * (k === 'occhi' ? bat : 1); p[k] = a + (b - a) * u; } const g = p.sguardo || [0, 0], h = F.sguardo || [0, 0]; p.sguardo = [g[0] + (h[0] - g[0]) * u, g[1] + (h[1] - g[1]) * u];
   if (F.testa) ['rx', 'ry', 'rz'].forEach((k, i) => { p.testa[k] = (p.testa[k] || 0) + F.testa[i] * u; }); if (F.spalle) p.spalle = (p.spalle || 0) + F.spalle * u; return p;
 }

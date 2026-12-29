@@ -26,7 +26,7 @@ export function recita(m, o = {}) {
   const davanti = (i, y) => { const k = clamp((y - Y1) / PY, 0, 11.99), n = Math.floor(k), A = alto[i]; return mix(Math.max(A[n], -1), Math.max(A[n + 1], -1), k - n); };
   m.dopoPosa = p => {
     N.parla.visible = N.sorriso.visible = false; B.a = clamp(p.bocca || 0, 0, 1.15); if (B.a < .05) B.a = 0; B.l = clamp(p.larga || 0, -1, 1); B.s = p.sorriso ?? .5; B.k = p.storta || 0; const g = p.sguardo || [0, 0];
-    [1, -1].forEach((s, i) => { const c = (p.ciglia || 0) + (s > 0 ? p.cS || 0 : p.cD || 0), y = .084 + .021 * c; N['ciglio' + s].visible = false; N['arco' + s].position.set(s * .063, Y0 + y, Math.max(sulViso(s * .063, y) + .012, davanti(i, y) + .009)); N['arco' + s].rotation.z = s * ((p.aggrotta || 0) * .42 - .05 * c); N['occhio' + s].position.set(occ[i].x + .016 * g[0], occ[i].y + .012 * g[1], sulViso(occ[i].x + .016 * g[0], .028 + .012 * g[1]) + .008); });
+    [1, -1].forEach((s, i) => { const c = (p.ciglia || 0) + (s > 0 ? p.cS || 0 : p.cD || 0), y = .084 + .021 * c; N['ciglio' + s].visible = false; N['arco' + s].position.set(s * .063, Y0 + y, Math.max(sulViso(s * .063, y) + .012, davanti(i, y) + .009)); N['arco' + s].rotation.z = s * ((p.aggrotta || 0) * .42 - .05 * c); N['occhio' + s].position.set(occ[i].x + .016 * g[0], occ[i].y + .012 * g[1], sulViso(occ[i].x + .016 * g[0], .028 + .012 * g[1]) + .008); const c1 = s > 0 ? p.chiudeS : p.chiudeD; if (c1) N['occhio' + s].scale.y = Math.max(.12, N['occhio' + s].scale.y * (1 - c1)); });      // l'occhiolino: un occhio solo
   };
   m.posa(ANIME.fermo(0, m, {})); return m;
 }
