@@ -45,7 +45,8 @@ Da sistemare:
 4. Camminata da rivedere con `filaViva`. "Che vuoi": la zampa si legge come un saluto.
 5. Nel modo classico i denti stretti ora si leggono, tranne "determinato" che resta sottile.
 6. Alex "ricco" accanto alle persone di Manifesto è più dettagliato di loro: per usarlo nei film va adattato il montaggio a 540x960.
-7. La voce nuova di Alex arriverà dopo (decisione di Giulio): allora si rifà la lettura della bocca.
+7. Valigia: la presa (`prese.js`, comune a tutti) la tiene dalle ruote invece che dal manico. Da correggere controllando che i film chiusi restino identici.
+8. La voce nuova di Alex arriverà dopo (decisione di Giulio): allora si rifà la lettura della bocca.
 
 ## Rischi e complicazioni
 | | Rischio | Quanto pesa | Cosa si è fatto | Com'è oggi |
