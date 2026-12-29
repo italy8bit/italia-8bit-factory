@@ -1,0 +1,89 @@
+{
+ "film": "alex_giacca",
+ "titolo": "The Jacket",
+ "stato": "PROVA [PROPOSTA], non si pubblica (chiesta da Andrei, 29/12/2026: dieci secondi con Alex, battute e voce inventate)",
+ "idea": "Alex si presenta come il boss della piazza. Arriva la Nonna e gli chiede dov'e' la giacca, a lui che e' un lupo col pelo. Vince lei.",
+ "fatto": "Si prende in giro un'abitudine vera (la giacca e il colpo d'aria), non le persone.",
+ "lingua": "en",
+ "durata": 10,
+ "loop": false,
+ "testi": "manifesto_giorno",
+ "attrice": {
+  "campione": "alex_prova.wav",
+  "chi": "voce di prova di Alex [PROPOSTA]: uomo sui quarant'anni, calda, un po' roca, sorniona. Inventata con le parole, non e' la copia di nessuno"
+ },
+ "voci": {
+  "nonna": {
+   "campione": "nonna.wav"
+  }
+ },
+ "scene": [
+  {
+   "titolo": "The Jacket",
+   "da": 0,
+   "a": 10,
+   "luogo": "piazza",
+   "luce": "mattina",
+   "chi": {
+    "alex": {
+     "dove": "centro"
+    },
+    "nonna": {
+     "dove": "destra"
+    }
+   }
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "alex",
+   "testo": "In this piazza, I'm the *boss.*",
+   "regia": "low relaxed voice, smug, showing off, smiling, unhurried",
+   "dopo": 0.35,
+   "prova": "alex_giacca/01_b48"
+  },
+  {
+   "n": "02",
+   "chi": "nonna",
+   "testo": "Alex! Where's your *jacket?*",
+   "regia": "stern, scolding a grandson, loud, then suspicious",
+   "prova": "alex_giacca/02_3",
+   "batte": [
+    "alex",
+    2.5
+   ]
+  },
+  {
+   "n": "03",
+   "chi": "alex",
+   "testo": "Nonna... I have *fur.*",
+   "regia": "low embarrassed voice, hesitating after the first word, quietly pleading",
+   "dopo": 0.45,
+   "prova": "alex_giacca/03_b47",
+   "pausa": 0.42
+  },
+  {
+   "n": "04",
+   "chi": "alex",
+   "testo": "I'll get the *jacket.*",
+   "regia": "low tired voice, sighs, gives up, confiding to a friend",
+   "prova": "alex_giacca/04_b48",
+   "dopo": 1.22,
+   "volume": -1
+  },
+  {
+   "n": "05",
+   "chi": "alex",
+   "testo": "Capisci?",
+   "regia": "low sly voice, smiling, confiding to a friend, almost whispering",
+   "detto": "Eh, amico mio... capisci?",
+   "prova": "alex_giacca/05c_b45",
+   "batte": [
+    "capisci",
+    9.0
+   ],
+   "volume": -2
+  }
+ ]
+}

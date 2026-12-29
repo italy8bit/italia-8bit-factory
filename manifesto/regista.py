@@ -36,7 +36,8 @@ def risolvi(f, s):
         if "va" in c: c["va"] = [[q(x[0])] + x[1:] for x in c["va"]]
     if isinstance((z.get("set") or {}).get("inpiedi"), str): z["set"]["inpiedi"] = q(z["set"]["inpiedi"])      # senato: quando si alzano tutti
     if isinstance(z.get("luce"), list): z["luce"] = [[q(x[0])] + x[1:] for x in z["luce"]]
-    if "solo" in z: z["solo"] = [[q(x[0]), q(x[1])] + x[2:] for x in z["solo"]]
+    for c in ("solo", "riempi"):
+        if c in z: z[c] = [[q(x[0]), q(x[1])] + x[2:] for x in z[c]]
     z["durata"] = round(s0["a"] - s0["da"] + s0.get("t0", 0), 3); return z
 
 
