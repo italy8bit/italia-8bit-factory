@@ -3,39 +3,246 @@
  "titolo": "40 secondi senza lamentarsi",
  "stato": "PROVA",
  "lingua": "it",
- "durata": 60,
+ "durata": 62,
  "loop": true,
  "testi": "manifesto",
  "idea": "Alex scommette 50 euro che il vecchio non resiste 40 secondi senza lamentarsi. Il conto alla rovescia sullo schermo corre in tempo vero.",
  "fatto": "Tutto inventato: e' uno sketch. I prezzi sono battute. Niente politica, niente marchi.",
- "_note": "Rifa' da zero 'Il vecchio italiano' (V3, ramo claude/friendly-bohr-e8m5mz), che a Giulio non piaceva. Italiano, 60 s, Alex nuovo: decisi da Giulio il 30/12/2026. Dialogo [PROPOSTA], aspetta il suo ok. L'Alex nuovo sta nel ramo claude/alex-3d-k7sdir, non ancora approvato; la sua voce e' da scegliere.",
- "_timer": "Livello grafico separato. Parte da 40 quando finisce la 03, corre in tempo vero, si ferma su 00:01 alla fine della 18.",
+ "_note": "Rifa' da zero 'Il vecchio italiano' (V3, ramo claude/friendly-bohr-e8m5mz), che a Giulio non piaceva. Italiano, Alex nuovo: decisi da Giulio il 30/12/2026, che ha permesso qualche secondo oltre i 60 e di cambiare le battute che non si capiscono. Voci di prova [PROPOSTA], in attesa del suo ok. L'Alex nuovo sta nel ramo claude/alex-3d-k7sdir.",
+ "_timer": "Livello grafico separato. Parte da 40 a 8,06 s (un quarto di secondo dopo la 03), corre in tempo vero e si ferma su 00:01 a 47,06 s, alla fine della 18: 39 secondi esatti. Se cambia una battuta fra la 04 e la 18 si ritocca il \"dopo\" della 18.",
  "scene": [
-  {"titolo": "La piazza", "da": 0, "a": 60, "luogo": "piazza", "luce": "mattina", "vita": true,
-   "chi": {"alex": {"dove": "tavoloS"}, "osvaldo": {"dove": "tavoloD"}, "li": {"dove": "destra"}, "kevin": {"dove": "lontano"}, "rocco": {"dove": "fontana"}}}
+  {
+   "titolo": "La piazza",
+   "da": 0,
+   "a": 60,
+   "luogo": "piazza",
+   "luce": "mattina",
+   "vita": true,
+   "chi": {
+    "alex": {
+     "dove": "tavoloS"
+    },
+    "osvaldo": {
+     "dove": "tavoloD"
+    },
+    "li": {
+     "dove": "destra"
+    },
+    "kevin": {
+     "dove": "lontano"
+    },
+    "rocco": {
+     "dove": "fontana"
+    }
+   }
+  }
  ],
  "battute": [
-  {"n": "01", "chi": "alex", "testo": "Cinquanta euro se stai quaranta secondi senza *lamentarti.*", "regia": "low, sly, sure of himself, a quiet bet", "dopo": 0.3, "faccia": "furbo"},
-  {"n": "02", "chi": "osvaldo", "testo": "Solo *cinquanta?*", "regia": "instantly complaining, does not even notice", "dopo": 0.2, "faccia": "scettica"},
-  {"n": "03", "chi": "alex", "testo": "Il tempo parte *adesso.*", "regia": "slow, amused, after looking at us", "dopo": 0.7, "faccia": "pausa"},
-  {"n": "04", "chi": "li", "testo": "Il caffè. Due e *cinquanta.*", "regia": "quick, casual, passing by", "dopo": 0.7},
-  {"n": "05", "chi": "osvaldo", "testo": "Due e cinqu... *Regalato.*", "regia": "explodes, stops himself, swallows it, strangled politeness", "dopo": 0.3},
-  {"n": "06", "chi": "osvaldo", "testo": "Buongiorno, *giovanotto!*", "regia": "forced, cheerful, showing off", "dopo": 0.8},
-  {"n": "07", "chi": "kevin", "testo": "*Boh.*", "regia": "headphones on, does not look up", "dopo": 0.4},
-  {"n": "08", "chi": "osvaldo", "testo": "Ragazzo... *profondo.*", "regia": "through his teeth, shaking", "dopo": 0.9},
-  {"n": "09", "chi": "rocco", "testo": "Osvaldo! Il tubo l'ho messo dove dicevo *io!*", "regia": "happy, proud, shouting from the hole in the street", "dopo": 0.6},
-  {"n": "10", "chi": "osvaldo", "testo": "Che... *artista.*", "regia": "a man in physical pain, almost no voice", "dopo": 1.5},
-  {"n": "11", "chi": "alex", "testo": "Oh. Questo *vince.*", "regia": "whisper, worried about his money", "dopo": 0.6, "faccia": "beccato"},
-  {"n": "12", "chi": "li", "testo": "Chiedigli come *sta.*", "regia": "whisper, wicked", "dopo": 0.3},
-  {"n": "13", "chi": "alex", "testo": "No. È *crudele.*", "regia": "whisper, shocked", "dopo": 0.5},
-  {"n": "14", "chi": "li", "testo": "Sono cinquanta *euro.*", "regia": "whisper, flat", "dopo": 0.4},
-  {"n": "15", "chi": "alex", "testo": "Osvaldo... come *stai?*", "regia": "sweet, slow, terrible", "dopo": 0.8},
-  {"n": "16", "chi": "osvaldo", "testo": "*Bene.*", "regia": "after a long silence, a tiny voice, one tear", "dopo": 3.6, "forte": true},
-  {"n": "17", "chi": "li", "testo": "Ha detto *bene?!*", "regia": "stunned", "dopo": 0.7},
-  {"n": "18", "chi": "osvaldo", "testo": "Finito? Eh... una volta quaranta secondi duravano di *più.*", "regia": "relaxed at last, nostalgic, does not see the clock", "dopo": 1.2},
-  {"n": "19", "chi": "alex", "testo": "Mancava un *secondo.*", "regia": "very quiet, gentle, deadly", "dopo": 0.8, "forte": true, "faccia": "te l'avevo detto"},
-  {"n": "20", "chi": "osvaldo", "testo": "Un secondo?! E il caffè due e cinquanta! E quello che non saluta! E il tubo *storto!* E il *ginocchio!*", "regia": "the dam breaks, one breath, faster and faster, happier and happier", "dopo": 0.4, "ritmo": 1.25},
-  {"n": "21", "chi": "alex", "testo": "Adesso sì che sta *bene.* Capisci?", "regia": "warm, low, to us; Capisci almost a whisper, then the wink", "dopo": 0.4, "faccia": "capisci"},
-  {"n": "22", "chi": "osvaldo", "testo": "*Rivincita!*", "regia": "slams the table, delighted", "dopo": 0.3}
- ]
+  {
+   "n": "01",
+   "chi": "alex",
+   "testo": "Cinquanta euro se stai quaranta secondi senza *lamentarti.*",
+   "regia": "an Italian man, 42, warm low slightly raspy male voice, sly and relaxed, proposing a bet, slow, confident, smiling",
+   "dopo": 0.3,
+   "faccia": "furbo",
+   "prova": "quaranta_secondi/01_3"
+  },
+  {
+   "n": "02",
+   "chi": "osvaldo",
+   "testo": "Solo *cinquanta?*",
+   "regia": "an old Italian man, 74, creaky low male voice, grumpy, instantly complaining, unimpressed",
+   "dopo": 0.2,
+   "faccia": "scettica",
+   "prova": "quaranta_secondi/02_3"
+  },
+  {
+   "n": "03",
+   "chi": "alex",
+   "testo": "Il tempo parte *adesso.*",
+   "regia": "an Italian man, 42, warm low slightly raspy male voice, sly and relaxed, quiet, amused, slow, dramatic",
+   "dopo": 0.7,
+   "faccia": "pausa",
+   "prova": "quaranta_secondi/03_1"
+  },
+  {
+   "n": "04",
+   "chi": "li",
+   "testo": "Il caffè. Due euro e *cinquanta.*",
+   "regia": "a young Tuscan woman bartender, 31, quick, witty, casual, passing by, cheerful",
+   "dopo": 0.45,
+   "prova": "quaranta_secondi/04_4"
+  },
+  {
+   "n": "05",
+   "chi": "osvaldo",
+   "testo": "Due euro e cinquanta?!... *Regalato.*",
+   "regia": "an old Italian man, 74, creaky low male voice, shocked, outraged, then swallows his anger and forces a small strangled polite voice",
+   "dopo": 0.25,
+   "pausa": 0.85,
+   "prova": "quaranta_secondi/05_2"
+  },
+  {
+   "n": "06",
+   "chi": "osvaldo",
+   "testo": "Buongiorno, *giovanotto!*",
+   "regia": "an old Italian man, 74, creaky low male voice, forced cheerful politeness, loud, showing off",
+   "dopo": 0.6,
+   "prova": "quaranta_secondi/06_3"
+  },
+  {
+   "n": "07",
+   "chi": "kevin",
+   "testo": "*Boh.*",
+   "regia": "a bored Italian teenager, 16, mumbling, low energy, half asleep",
+   "dopo": 0.4,
+   "prova": "quaranta_secondi/07_3"
+  },
+  {
+   "n": "08",
+   "chi": "osvaldo",
+   "testo": "Che ragazzo... *profondo.*",
+   "regia": "an old Italian man, 74, creaky low male voice, through clenched teeth, trembling with contained anger, slow",
+   "dopo": 0.7,
+   "pausa": 0.6,
+   "prova": "quaranta_secondi/08_3"
+  },
+  {
+   "n": "09",
+   "chi": "rocco",
+   "testo": "Osvaldo! Il tubo l'ho messo dove dicevo *io!*",
+   "regia": "a big Calabrian builder, 45, very deep male voice, sunny, proud, happy, shouting from far away",
+   "dopo": 0.6,
+   "prova": "quaranta_secondi/09_1",
+   "tempo": 1.08
+  },
+  {
+   "n": "10",
+   "chi": "osvaldo",
+   "testo": "Sei... un *artista.*",
+   "regia": "an old Italian man, 74, creaky low male voice, in physical pain, choked, weak, trembling, very slow",
+   "dopo": 1.3,
+   "pausa": 0.7,
+   "prova": "quaranta_secondi/10_2"
+  },
+  {
+   "n": "11",
+   "chi": "alex",
+   "testo": "Oh. Questo *vince.*",
+   "regia": "an Italian man, 42, warm low slightly raspy male voice, sly and relaxed, whispering, worried, nervous",
+   "dopo": 0.45,
+   "faccia": "beccato",
+   "pausa": 0.35,
+   "prova": "quaranta_secondi/11_3",
+   "volume": -2
+  },
+  {
+   "n": "12",
+   "chi": "li",
+   "testo": "Chiedigli come *sta.*",
+   "regia": "a young Tuscan woman bartender, 31, quick, witty, whispering, wicked, mischievous",
+   "dopo": 0.3,
+   "prova": "quaranta_secondi/12_3",
+   "volume": 1
+  },
+  {
+   "n": "13",
+   "chi": "alex",
+   "testo": "No. È *crudele.*",
+   "regia": "an Italian man, 42, warm low slightly raspy male voice, sly and relaxed, whispering, shocked, serious",
+   "dopo": 0.4,
+   "pausa": 0.4,
+   "prova": "quaranta_secondi/13_1",
+   "volume": -2
+  },
+  {
+   "n": "14",
+   "chi": "li",
+   "testo": "Sono cinquanta *euro.*",
+   "regia": "a young Tuscan woman bartender, 31, quick, witty, whispering, dry, flat, practical",
+   "dopo": 0.4,
+   "prova": "quaranta_secondi/14_2",
+   "volume": -2,
+   "tempo": 1.15
+  },
+  {
+   "n": "15",
+   "chi": "alex",
+   "testo": "Osvaldo... come *stai?*",
+   "regia": "an Italian man, 42, warm low slightly raspy male voice, sly and relaxed, very sweet, slow, falsely innocent, tender",
+   "dopo": 0.6,
+   "pausa": 0.6,
+   "prova": "quaranta_secondi/15_1"
+  },
+  {
+   "n": "16",
+   "chi": "osvaldo",
+   "testo": "Sto... *bene.*",
+   "regia": "an old Italian man, 74, creaky low male voice, choked, holding back tears, very slow, long hesitation before the last word",
+   "dopo": 2.4,
+   "forte": true,
+   "pausa": 0.6,
+   "prova": "quaranta_secondi/16_2"
+  },
+  {
+   "n": "17",
+   "chi": "li",
+   "testo": "Ha detto *bene?!*",
+   "regia": "a young Tuscan woman bartender, 31, quick, witty, stunned, incredulous, loud",
+   "dopo": 0.5,
+   "prova": "quaranta_secondi/17_2"
+  },
+  {
+   "n": "18",
+   "chi": "osvaldo",
+   "testo": "Finito? Eh... una volta quaranta secondi duravano di *più.*",
+   "regia": "an old Italian man, 74, creaky low male voice, relieved sigh, relaxed, nostalgic, dreamy, slow",
+   "dopo": 0.64,
+   "pausa": 0.5,
+   "prova": "quaranta_secondi/18_1"
+  },
+  {
+   "n": "19",
+   "chi": "alex",
+   "testo": "Mancava un *secondo.*",
+   "regia": "an Italian man, 42, warm low slightly raspy male voice, sly and relaxed, very quiet, gentle, deadly calm, satisfied",
+   "dopo": 0.8,
+   "forte": true,
+   "faccia": "te l'avevo detto",
+   "prova": "quaranta_secondi/19_1"
+  },
+  {
+   "n": "20",
+   "chi": "osvaldo",
+   "testo": "Un secondo?! E il caffè a due euro e cinquanta! E quello che non saluta! E il tubo *storto!* E il *ginocchio!*",
+   "regia": "an old Italian man, 74, creaky low male voice, hoarse deep voice, furious and delighted, complaining faster and faster, unstoppable",
+   "dopo": 0.35,
+   "pausa": 0.14,
+   "prova": "quaranta_secondi/20_4",
+   "tempo": 1.05
+  },
+  {
+   "n": "21",
+   "chi": "alex",
+   "testo": "Adesso sì che sta *bene.* Capisci?",
+   "regia": "an Italian man, 42, warm low slightly raspy male voice, sly and relaxed, warm, affectionate, low, confiding to a friend",
+   "dopo": 0.4,
+   "faccia": "capisci",
+   "pausa": 0.6,
+   "prova": "quaranta_secondi/21_1"
+  },
+  {
+   "n": "22",
+   "chi": "osvaldo",
+   "testo": "Voglio la *rivincita!*",
+   "regia": "an old Italian man, 74, creaky low male voice, enthusiastic, happy, loud, challenging",
+   "dopo": 0.4,
+   "prova": "quaranta_secondi/22_1",
+   "tono": -2
+  }
+ ],
+ "attrice": {
+  "campione": "alex_prova.wav",
+  "chi": "voce di prova di Alex [PROPOSTA], la stessa di 'The Jacket': inventata, non e' la copia di nessuno. Quella definitiva la sceglie Giulio"
+ }
 }
