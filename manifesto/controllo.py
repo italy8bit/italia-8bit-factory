@@ -1,4 +1,4 @@
-"""Controllo di Manifesto: ridisegna diciannove fotogrammi campione, di notte e di giorno, e li confronta con quelli dell'ultima versione salvata (riferimento/).
+"""Controllo di Manifesto: ridisegna venticinque fotogrammi campione, di notte e di giorno, e li confronta con quelli dell'ultima versione salvata (riferimento/).
 Uso: python3 -m manifesto.controllo            dice quanti pixel sono cambiati; se e' cambiato qualcosa fa il foglio prima/dopo in output/
      python3 -m manifesto.controllo --salva    i fotogrammi di adesso diventano il riferimento: solo quando Giulio approva una versione nuova"""
 from __future__ import annotations
@@ -13,11 +13,11 @@ from .video import disegna, QUI
 DOVE = os.path.join(QUI, "riferimento"); FUORI = os.path.join(QUI, "..", "output", "manifesto_prima_dopo.png")
 
 
-VOCE = [("italian_goodbye", 12.2), ("italian_goodbye", 16.4), ("two_hours", 16.9), ("two_hours", 24.6), ("two_hours", 34.0), ("two_hours", 45.4), ("bill_of_rome", 5.0), ("bill_of_rome", 15.7), ("bill_of_rome", 23.0)]      # film con voce e giorno (dalla 0.3), pelle mediterranea (dalla 0.4)
+VOCE = [("italian_goodbye", 12.2), ("italian_goodbye", 16.4), ("two_hours", 16.9), ("two_hours", 24.6), ("two_hours", 34.0), ("two_hours", 45.4), ("bill_of_rome", 5.0), ("bill_of_rome", 15.7), ("bill_of_rome", 23.0), ("bill_of_rome_2", 20.0), ("mona_lisa", 30.0), ("esperti_pisa", 12.0), ("sportello4_michelangelo", 22.0), ("compagnia_1", 50.0), ("compagnia_3", 60.0)]      # film con voce e giorno (dalla 0.3), pelle mediterranea (dalla 0.4), gli ultimi sei dalla 0.5
 
 
 def campioni():
-    """Otto scene finite, con testi e firma, nove quadri dei film con la voce e i diciotto personaggi in due file."""
+    """Otto scene finite, con testi e firma, quindici quadri dei film con la voce e i diciotto personaggi in due file."""
     P = disegna([dict(file="mani", nome="fila", w=1408, h=316, tempi=[0], opz=dict(gente=[[c, a, t] for _n, c, a, t in PERSONE[i:i + 9]], passo=1.19)) for i in (0, 9)], processi=2)
     return {f"{f}_{n}": im for (f, n, _t), im in zip(SCENE, scene(SCENE)())} | {f"{f}_{t:g}s": im for (f, t), im in zip(VOCE, quadri(VOCE))} | {f"persone_{i + 1}": F[0][..., :3] for i, (F, _x) in enumerate(P)}
 

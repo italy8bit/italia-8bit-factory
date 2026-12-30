@@ -1,5 +1,5 @@
 {
- "_nota": "Puntata d'esempio della rubrica \"The Bill of...\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova bill_of <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "_nota": "Puntata d'esempio della rubrica \"The Bill of...\": le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova bill_of <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
  "rubrica": "bill_of",
  "film": "NOME",
  "titolo": "The Bill of Florence",

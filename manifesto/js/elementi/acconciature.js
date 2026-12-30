@@ -1,4 +1,4 @@
-// Il barbiere [PROPOSTA]: capelli, barbe, cappelli e occhiali in piu' per la compagnia (compagnia.js) e il guardaroba (guardaroba.js).
+// Il barbiere: capelli, barbe, cappelli e occhiali in piu' per la compagnia (compagnia.js) e il guardaroba (guardaroba.js).
 // Tutto si appoggia alla testa di base (centro y .2, raggi .17 .198 .168): poi plasma() deforma insieme testa e tutto quello che ha addosso.
 //   CHIOME.onda(m, 'rosso')   BARBE.baffoni(m, 'bianco')   COPRICAPI.lana(m, 'verde', 'bianco')   LENTI.gatto(m, 'rosso')
 import { T, box, boxR, cil, sfera, ell, cupola, toro, cap, tornio, tubo, telo, poli, estrudi, unisci, caso, facce } from '../forme.js';

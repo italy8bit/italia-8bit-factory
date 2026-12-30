@@ -1,4 +1,4 @@
-# La compagnia [PROPOSTA]
+# La compagnia
 
 Fatto da `python3 -m manifesto.npc guida`: non si scrive a mano. I dati stanno in `js/compagnia.json`.
 

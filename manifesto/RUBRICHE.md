@@ -1,8 +1,8 @@
-# Le rubriche fisse di Manifesto [PROPOSTA]
+# Le rubriche fisse di Manifesto
 
 Dieci format che il motore sa già fare. Una rubrica è un gioco che si ripete: chi guarda riconosce in due secondi
 **dove siamo, chi c'è e che cosa sta per succedere**, e aspetta solo di vedere come va a finire stavolta.
-Tutto quello che c'è qui aspetta l'ok di Giulio: nomi, battute, personaggi fissi.
+Format approvati da Giulio il 30/12/2026. Quali partono e quando si decide insieme; le battute di ogni puntata nuova hanno sempre il loro ok.
 
 - Foglio da guardare: `png/26_rubriche.png` (tre fotogrammi per rubrica). Due hanno già un **pilota animato**.
 - Le puntate d'esempio, complete di battute: `modelli/rubriche/`. Si leggono con `python3 -m manifesto.rubrica leggi`.

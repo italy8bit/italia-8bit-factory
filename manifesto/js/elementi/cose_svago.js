@@ -1,4 +1,4 @@
-// Musica, giochi, sport e feste [PROPOSTA]. Si chiamano con E.cosa({ tipo: 'jukebox' }).
+// Musica, giochi, sport e feste. Si chiamano con E.cosa({ tipo: 'jukebox' }).
 import { T, box, boxR, cil, prisma, sfera, ell, cupola, toro, cap, tornio, tubo, poli, rett, arco, disco, estrudi, telo, unisci, caso, facce } from '../forme.js';
 import { G, R90, sen, cos, A1, SC, LU, VT, sacco, pick, bott, stella, riempi, anta, ore } from './_cose.js';
 import { sciame } from './cielo.js';

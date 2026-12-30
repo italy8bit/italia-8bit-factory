@@ -1,4 +1,4 @@
-// Viaggi [PROPOSTA]: rotaie, mare e aria. Muso verso +x, misure in metri. Le barche galleggiano a y = 0 (l'acqua), i treni poggiano sulle rotaie di E.binari().
+// Viaggi: rotaie, mare e aria. Muso verso +x, misure in metri. Le barche galleggiano a y = 0 (l'acqua), i treni poggiano sulle rotaie di E.binari().
 //   m.gira(metri) ruote e bielle | m.porte(0..1) porte | m.rema(t) remi | m.muovi(t) si muove da solo (rollio, eliche, fiamme) | m.posti = dove si siede | m.fumo = dove esce il fumo
 import { T, box, boxR, cil, prisma, sfera, ell, cupola, toro, cap, tornio, tubo, poli, rett, arco, disco, estrudi, telo, unisci, caso, facce } from '../forme.js';
 import { Catena, loft } from './animali.js';

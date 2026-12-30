@@ -1,4 +1,4 @@
-// Edifici e borghi [PROPOSTA]: un palazzo si scrive a parole, un piano per riga, dal basso. Misure in metri, facciata verso +z, base a y = 0.
+// Edifici e borghi: un palazzo si scrive a parole, un piano per riga, dal basso. Misure in metri, facciata verso +z, base a y = 0.
 //   E.edificio({ w: 6, piani: ['v p v', 'f b f', 'f f f'], muro: 'rosso', con: ['panni', 'antenna'] })
 // Le lettere: f finestra con persiane, F senza persiane, a ad arco, o a ogiva, T trifora, q quadratina, t tonda, b portafinestra col balcone, p porta, P portone ad arco, v vetrina, g portone di legno (garage, stalla), s saracinesca, l arco aperto (portico, loggia), x feritoia, - muro pieno. Un '=' davanti alla riga: un balcone solo per tutto il piano.
 //   E.casaRegione({ regione: 'sicilia' })   E.via({ n: 5, regione: 'liguria', botteghe: ['panificio', null, 'fioraio'] })   E.paesino({ regione: 'marche' })

@@ -1,4 +1,4 @@
-// Il soffitto di Michelangelo, versione ufficio [PROPOSTA]: due braccia che si cercano fra le nuvole e in mezzo il modulo timbrato. Composizione nostra: niente copie di opere vere.
+// Il soffitto di Michelangelo, versione ufficio: due braccia che si cercano fra le nuvole e in mezzo il modulo timbrato. Composizione nostra: niente copie di opere vere.
 import { T, Modello, box, boxR, cap, ell, cil, toro, unisci } from '../forme.js';
 const P2 = Math.PI / 2, LD = [.074, .083, .079, .063];
 /** Mano e avambraccio distesi lungo +x. dita = [piega1, piega2] per indice, medio, anulare, mignolo; pollice = [apre, piega]; polso = di quanto cade. */

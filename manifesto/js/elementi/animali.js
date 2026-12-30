@@ -1,4 +1,4 @@
-// Il bestiario [PROPOSTA]: animali di casa, di campagna, di bosco, di mare e d'aria. Guardano tutti verso +z, come le persone. Le misure sono in metri.
+// Il bestiario: animali di casa, di campagna, di bosco, di mare e d'aria. Guardano tutti verso +z, come le persone. Le misure sono in metri.
 //   const m = E.cane({ razza: 'bassotto' });   m.anima('cammina', t)   m.anima('siede', t)   m.anima('verso', t)
 // Quattro zampe: fermo cammina trotta corre siede dorme mangia verso scodinzola | Uccelli: fermo cammina becca vola dorme (anatra e cigno anche nuota) | Pesci: nuota.
 // Le zampe si appoggiano davvero (cinematica inversa): con { v: metri al secondo } il passo segue la velocita' e i piedi non scivolano. m.passo.cammina = velocita' naturale.

@@ -1,5 +1,5 @@
 {
- "_nota": "Puntata d'esempio della rubrica \"The Derby\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova derby <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "_nota": "Puntata d'esempio della rubrica \"The Derby\": le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova derby <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
  "rubrica": "derby",
  "film": "NOME",
  "titolo": "The Derby: Arancino or Arancina?",

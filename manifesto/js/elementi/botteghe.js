@@ -1,4 +1,4 @@
-// Botteghe e icone [PROPOSTA]. Niente scritte: ogni negozio si riconosce dall'oggetto sull'insegna, dalla vetrina piena e da quello che tiene fuori dalla porta.
+// Botteghe e icone. Niente scritte: ogni negozio si riconosce dall'oggetto sull'insegna, dalla vetrina piena e da quello che tiene fuori dalla porta.
 //   E.icona({ tipo: 'pane' })  un simbolo grosso (alto circa 1, centrato) per insegne, grafici, copertine e sogni
 //   E.insegnaBottega({ tipo: 'forbici' })  il simbolo appeso a una staffa di ferro (attacco a parete in 0,0,0)
 //   E.arredaBottega(casa, 'panificio')  riempie la vetrina di un E.edificio che ha le 'v' al piano terra. Con E.via({ botteghe: [...] }) lo fa da sola.

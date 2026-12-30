@@ -1,4 +1,4 @@
-// La compagnia larga [PROPOSTA]: i personaggi scritti in ../compagnia.json (una scheda a testa) diventano attori veri, come Fiamma e la Nonna.
+// La compagnia larga: i personaggi scritti in ../compagnia.json (una scheda a testa) diventano attori veri, come Fiamma e la Nonna.
 //   E.attore('carmela')                         col suo vestito di sempre
 //   E.attore('nando', { vestito: 'toga' })      lo stesso volto in un altro secolo
 //   E.comparsa(12, 'oggi')                      un passante inventato dal numero 12: sempre lo stesso, mai uguale agli altri

@@ -1,4 +1,4 @@
-// Gesti e facce in piu' [PROPOSTA]. Il dizionario delle mani italiane, i gesti dei mestieri, le emozioni. Si aggiungono ad ATTI e FACCE: nella regia si chiamano per nome come gli altri.
+// Gesti e facce in piu'. Il dizionario delle mani italiane, i gesti dei mestieri, le emozioni. Si aggiungono ad ATTI e FACCE: nella regia si chiamano per nome come gli altri.
 // Una posa: S e D = mani (p = [fuori, alto, avanti] in metri, dita = dove puntano, palmo = dove guarda il palmo, gomito = da che parte sta), busto testa bacino = angoli. Misure per una persona alta 1; ci pensa lo scheletro ad adattarle.
 import { mix, clamp, tra, curva } from '../palco.js';
 import { MANI, ANIME, fondi } from './persone.js';

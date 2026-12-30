@@ -1,4 +1,4 @@
-// Il modellatore [PROPOSTA]: teste, nasi e corporature diverse sullo stesso scheletro. Si applica a una persona gia' finita (dopo recita) e deforma tutto insieme:
+// Il modellatore: teste, nasi e corporature diverse sullo stesso scheletro. Si applica a una persona gia' finita (dopo recita) e deforma tutto insieme:
 // viso, capelli, cappello, occhiali, barba e bocca che parla restano al loro posto. persone.js non cambia, quindi i film chiusi restano identici.
 //   plasma(m, { testa: 'quadrata', naso: 'patata', corpo: 'panciuto', occhi: 1.1, segni: ['lentiggini'] })
 // Le misure della testa: centro y .2, raggi .17 (x) .198 (y) .168 (z), nel nodo "testa".

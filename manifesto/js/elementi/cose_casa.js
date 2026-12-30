@@ -1,4 +1,4 @@
-// Le cose di casa [PROPOSTA]: soggiorno, camere, bagno, faccende, giochi dei bimbi. Si chiamano con E.cosa({ tipo: 'divano' }). "a parete" = l'attacco al muro e' z = 0.
+// Le cose di casa: soggiorno, camere, bagno, faccende, giochi dei bimbi. Si chiamano con E.cosa({ tipo: 'divano' }). "a parete" = l'attacco al muro e' z = 0.
 import { T, box, boxR, cil, prisma, sfera, ell, cupola, toro, cap, tornio, tubo, poli, rett, arco, disco, estrudi, telo, unisci, caso, facce } from '../forme.js';
 import { G, R90, sen, cos, A1, SC, LU, VT, sacco, pick, bott, stella, riempi, anta, ore } from './_cose.js';
 import { sciame } from './cielo.js';

@@ -1,4 +1,4 @@
-// Le cose da tenere in mano [PROPOSTA]: si aggiungono a PRESE, quindi nella regia si chiamano come le altre: "tiene": [["D", "ombrello"]]. In fondo a ogni riga il gesto giusto.
+// Le cose da tenere in mano: si aggiungono a PRESE, quindi nella regia si chiamano come le altre: "tiene": [["D", "ombrello"]]. In fondo a ogni riga il gesto giusto.
 // Quasi tutte sono dritte come un bastone (stanno nel pugno col pollice in su): il gesto da usare e' "regge". Quelle piatte stanno sul palmo ("serve") o come un telefono ("legge", "telefono", "mostra").
 import { Modello, box, boxR, cil, sfera, ell, cupola, toro, cap, tornio, tubo, poli, rett, estrudi, telo, unisci, facce, disco } from '../forme.js';
 import { PRESE } from './prese.js';

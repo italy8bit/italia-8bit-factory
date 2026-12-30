@@ -2,7 +2,7 @@
 
 **Da dove si riparte: `RIPARTI.md`** (il video di Cesare con Giulio, Alex in 3D con Andrei).
 
-Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video sono test e non si pubblicano, tranne quelli che Giulio approva uno per uno (il primo: "The Bill of Rome" 2, 28/12). Foglio da guardare: `png/00_manifesto.png`.
+Stato: **versione 0.5, in lavorazione** (Giulio, 30/12/2026). I video sono test e non si pubblicano, tranne quelli che Giulio approva uno per uno (il primo: "The Bill of Rome" 2, 28/12). Foglio da guardare: `png/00_manifesto.png`.
 
 > "Ok salva motore grafico e palette attuale con un nome. Non va a modificare nulla di quello che abbiamo bibbiato fino ad
 > oggi. Diventa un altro motore grafico, da usare in futuro e su cui voglio continuare a portare modifiche in futuro fino a
@@ -21,7 +21,7 @@ Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video sono test 
 | **0.2** | 27/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Disegno e colori della 0.1 non sono cambiati |
 | **0.3** | 27/12/2026 | Il giorno (mattina, mezzogiorno, pomeriggio), la spiaggia e i suoi gesti, la voce della Nonna, il provino delle voci, le schede di regia larghe, la prova animata leggera (`--prova`), un attrezzo per guardare i film (`guarda.py`). Film "The Two-Hour Rule", 60 s, chiuso come test. Il disegno e i colori della 0.2 non sono cambiati |
 | **0.4** | 27/12/2026 | Le basi per i video cinematografici: personaggi fissi, inquadrature pronte, 17 volti, 31 costumi, 25 luoghi, voci nuove, 22 musiche, effetti, pelle a colori, controlli, `GUIDA.md` e `NOMI.md`. Volti, costumi, luoghi, musiche e voci (narratore, zio, bimbo) salvati da Giulio il 27/12. Pelle mediterranea per i film nuovi. Sketch "The Bill of Rome", approvato come test |
-| 0.4, aggiunte **[PROPOSTA]** | 29-30/12/2026 | La dispensa: 63 luoghi, 72 abitanti con voce, circa 250 vestiti, animali, veicoli, tempo che cambia, rumori; motore sempre acceso, film lunghi; dieci rubriche con due piloti. I film chiusi restano identici. Analisi in `ANALISI.md`. Il numero di versione sale quando Giulio approva |
+| **0.5** | 30/12/2026 | La dispensa: 63 luoghi, 72 abitanti con voce, 107 vestiti nuovi (145 in tutto), animali, veicoli, tempo che cambia, rumori; motore sempre acceso, film lunghi; dieci rubriche con due piloti. I film chiusi restano identici alla 0.4. Analisi in `ANALISI.md`. Approvata tutta da Giulio il 30/12 |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).

@@ -1,4 +1,4 @@
-// Bar, cucina, ristorante e botteghe [PROPOSTA]: banconi, macchine, scaffali, cibo. Si chiamano con E.cosa({ tipo: 'bancone', di: 'dolci' }).
+// Bar, cucina, ristorante e botteghe: banconi, macchine, scaffali, cibo. Si chiamano con E.cosa({ tipo: 'bancone', di: 'dolci' }).
 import { T, box, boxR, cil, prisma, sfera, ell, cupola, toro, cap, tornio, tubo, poli, rett, arco, disco, estrudi, telo, unisci, caso, facce } from '../forme.js';
 import { G, R90, sen, cos, A1, SC, LU, VT, sacco, pick, bott, stella, riempi, anta, ore } from './_cose.js';
 import { sciame } from './cielo.js';

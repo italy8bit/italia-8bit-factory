@@ -1,4 +1,4 @@
-// Le cose del lavoro e dei servizi [PROPOSTA]: ufficio, scuola, ospedale, officina, barbiere e sarta, studio tv e radio, supermercato, stazione. Si chiamano con E.cosa({ tipo: 'scrivania' }).
+// Le cose del lavoro e dei servizi: ufficio, scuola, ospedale, officina, barbiere e sarta, studio tv e radio, supermercato, stazione. Si chiamano con E.cosa({ tipo: 'scrivania' }).
 import { T, box, boxR, cil, prisma, sfera, ell, cupola, toro, cap, tornio, tubo, poli, rett, arco, disco, estrudi, telo, unisci, caso, facce } from '../forme.js';
 import { G, R90, sen, cos, A1, SC, LU, VT, sacco, pick, bott, stella, riempi, anta, ore } from './_cose.js';
 import { sciame } from './cielo.js';

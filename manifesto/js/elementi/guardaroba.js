@@ -1,4 +1,4 @@
-// Il guardaroba largo [PROPOSTA]: vestiti di oggi, del Novecento e antichi, in piu' rispetto a costumi.js. Stesse regole: E.attore('zio', { vestito: 'tassista' }).
+// Il guardaroba largo: vestiti di oggi, del Novecento e antichi, in piu' rispetto a costumi.js. Stesse regole: E.attore('zio', { vestito: 'tassista' }).
 // Ogni voce ha le opzioni di persona() (sopra, sotto, gonna, maniche, scarpe...) e "in", i pezzi cuciti sopra. Si aggiunge da solo a COSTUMI: nella regia si scrive solo il nome.
 import { T, box, boxR, cil, sfera, ell, cupola, toro, cap, tornio, tubo, poli, rett, disco, estrudi, telo, unisci, caso, facce } from '../forme.js';
 import { COSTUMI, raggio, sul, lunga, drappo, mantello, cintura, manicheGonfie, gorgiera, revers, cravattaL, foulardTesta, cilindro, borsalino, tricorno, chepi, mezzaMaschera, corona, diadema, berretto, cappuccio } from './costumi.js';

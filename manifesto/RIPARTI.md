@@ -1,6 +1,6 @@
 # Da dove si riparte (30/12/2026)
 
-## 0. La dispensa e le rubriche [PROPOSTA] (Giulio, 29/12)
+## 0. La dispensa e le rubriche: APPROVATE (Giulio, 30/12: "Tutto bellissimo [...] Approvo tutto")
 > "Ti chiedo di proseguire manifesto, creare schede npcs, in modo che molti abbiano voci e caratteristiche diverse. [...] Definisci delle rubriche fisse che possano essere realizzabili con il nostro motore."
 
 - **Che cosa c'è:** `ANALISI.md` (che cosa va e che cosa no), `RUBRICHE.md` (dieci format), `COMPAGNIA.pdf` (72 schede), `LUOGHI.md` (94 luoghi), `NOMI.md` (tutto il resto), fogli da `png/25` a `png/33` (si rifanno con `python3 -m manifesto.dispensa`).

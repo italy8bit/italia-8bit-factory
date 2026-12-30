@@ -1,5 +1,5 @@
 {
- "_nota": "Puntata d'esempio della rubrica \"Speak Italian Without Speaking\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova hands <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "_nota": "Puntata d'esempio della rubrica \"Speak Italian Without Speaking\": le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova hands <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
  "rubrica": "hands",
  "film": "NOME",
  "titolo": "Lesson 1: What Do You Want?",

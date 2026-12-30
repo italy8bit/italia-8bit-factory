@@ -191,7 +191,7 @@ def guida():
     p = os.path.join(QUI, "COMPAGNIA.md"); open(p, "w", encoding="utf8").write(O); return p
 
 
-TESTA = """# La compagnia [PROPOSTA]
+TESTA = """# La compagnia
 
 Fatto da `python3 -m manifesto.npc guida`: non si scrive a mano. I dati stanno in `js/compagnia.json`.
 

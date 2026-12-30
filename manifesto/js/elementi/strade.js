@@ -1,4 +1,4 @@
-// Strade [PROPOSTA]: lampioni di ogni tipo, arredo urbano, giochi, cantieri, segnali senza scritte. Misure in metri, base a y = 0, davanti = +z.
+// Strade: lampioni di ogni tipo, arredo urbano, giochi, cantieri, segnali senza scritte. Misure in metri, base a y = 0, davanti = +z.
 //   E.lampioneVia({ tipo: 'globi' })  m.lume = dove mettere la luce, m.accendi(0..1) per il tremolio
 //   E.arredo({ tipo: 'fontanella' })  una cosa di strada per nome (E.ARREDI li elenca)
 import { T, box, boxR, cil, prisma, sfera, ell, cupola, toro, cap, tornio, tubo, poli, rett, arco, disco, estrudi, telo, unisci, caso, facce } from '../forme.js';

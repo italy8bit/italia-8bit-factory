@@ -1,4 +1,4 @@
-// La compagnia larga [PROPOSTA]: figura intera, viso da vicino e file di persone per i fogli e le schede degli NPC. Le usa manifesto/npc.py.
+// La compagnia larga: figura intera, viso da vicino e file di persone per i fogli e le schede degli NPC. Le usa manifesto/npc.py.
 import * as E from '/js/elementi/tutti.js';
 import { mix } from '/js/palco.js';
 import { T } from '/js/forme.js';

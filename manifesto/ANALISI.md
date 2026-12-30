@@ -11,12 +11,12 @@ Analisi chiesta da Giulio il 29/12. Tre etichette: **[FATTO]** = controllato, **
 5. Manca la prova più importante: **i numeri veri** di qualche video pubblicato.
 
 ## Che cosa c'era e che cosa c'è ora [FATTO]
-| | Prima (0.4) | Adesso [PROPOSTA] |
+| | Prima (0.4) | Adesso (0.5) |
 |---|---|---|
 | Luoghi | 31 | 94 (30 interni e 33 esterni nuovi), ognuno con più luci e gente che vive sullo sfondo |
 | Personaggi con nome, volto e scheda | 5 fissi più i volti della storia | più altri 72, uno per foglio in `COMPAGNIA.pdf` |
 | Voci | 5 | più altre 72, tutte inventate, nessuna copiata da persone vere |
-| Vestiti | 31 | circa 250, dall'antica Roma a oggi |
+| Vestiti | 31 | 145 (107 nuovi), dall'antica Roma a oggi |
 | Animali | 3 | una quarantina, con la loro andatura |
 | Veicoli | uno per tipo | auto, moto, furgoni, autobus, treni, barche, aerei, carri: più modelli e colori |
 | Vie | due | altre 14, da regioni e città diverse |
@@ -76,7 +76,7 @@ Analisi chiesta da Giulio il 29/12. Tre etichette: **[FATTO]** = controllato, **
 - **Tanti stereotipi, poco controllo.** Prendiamo in giro le abitudini, ma suora, pastore, barista cinese e
   aiuto cuoco vanno riletti da voi: basta una battuta storta. Nelle schede c'è scritto anche che cosa **non** fanno mai.
 - **La storia va controllata due volte.** Nei testi c'è una fonte sola.
-- **Quello che ho aggiunto è tanto e nessuno l'ha ancora approvato.** Finché non lo guardate resta tutto [PROPOSTA].
+- **Quello che ho aggiunto è tanto.** Giulio l'ha approvato tutto il 30/12; ogni pezzo va comunque guardato bene la prima volta che entra in un film.
 
 ## Da dove comincerei
 1. Guardare i due piloti e i tre video della compagnia, e dire i numeri che non convincono.

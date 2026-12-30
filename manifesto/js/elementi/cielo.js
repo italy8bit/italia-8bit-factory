@@ -1,4 +1,4 @@
-// Cielo e tempo [PROPOSTA]: nuvole che passano, soli e lune, pioggia di cose (neve, foglie, petali, coriandoli, scintille, bolle...), nebbia, fulmini, fuochi d'artificio. Tutto si anima con m.muovi(t).
+// Cielo e tempo: nuvole che passano, soli e lune, pioggia di cose (neve, foglie, petali, coriandoli, scintille, bolle...), nebbia, fulmini, fuochi d'artificio. Tutto si anima con m.muovi(t).
 //   E.nuvole({ tipo: 'cumulo', n: 6 })   E.solePieno({ viso: true })   E.lunaPiena({ fase: .3 })   E.cade({ cosa: 'neve', n: 160 })   E.fumata({ h: 6 })
 // Le cose del cielo si mettono lontane (z molto negativa) oppure si attaccano alla camera con `lontano` di luoghi/_base.js.
 import { T, box, boxR, cil, prisma, sfera, ell, cupola, toro, cap, tornio, tubo, poli, disco, estrudi, telo, unisci, caso, facce, liscia } from '../forme.js';

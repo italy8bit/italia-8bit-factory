@@ -1,5 +1,5 @@
 {
- "_nota": "Puntata d'esempio della rubrica \"True Story, Italian Edition\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova true_story <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "_nota": "Puntata d'esempio della rubrica \"True Story, Italian Edition\": le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova true_story <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
  "rubrica": "true_story",
  "film": "NOME",
  "titolo": "The Island That Lasted Six Months",

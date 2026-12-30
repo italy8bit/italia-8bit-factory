@@ -198,7 +198,7 @@ Da vedere con `python3 -m manifesto.catalogo <file>`.
 - **viaggi**: vaporiera, vagone, carrozzaTreno, funivia, seggiovia, cavo, pilone, motoscafo, gommone, peschereccio, vaporetto, navona, caravella, trireme, bragozzo, galleggiante, aereo, elicottero, mongolfiera, biplano, dirigibile, razzo, satellite, ufo, drone, deltaplano, leggero
 - **vicolo**: lanterna, insegna, tenda, cappelloTerra
 
-# Le raccolte nuove del 29-30/12/2026 [PROPOSTA]
+# Le raccolte nuove del 29-30/12/2026
 
 ## La compagnia (72 abitanti)
 Attore e voce col nome. Schede in `COMPAGNIA.md` e `COMPAGNIA.pdf`.

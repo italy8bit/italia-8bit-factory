@@ -2,7 +2,7 @@
 Escono in manifesto/png/: 00 la carta d'identita', 06-12 la libreria, 13 la prova dei colori, 14 il giorno, 15 le ombre sulla pelle, 16 i luoghi pronti, 17 i costumi, 18 le facce nuove, 19 e 20 la pelle a colori, 22 e 23 Alex in 3D, 24 la Gioconda dal quadro vero (01-05 sono in prima_versione/png/).
 I movimenti di camera stanno nelle schede di regia (schede.py) e nel filmato "In piazza"."""
 from __future__ import annotations
-import json, os, re, sys
+import glob, json, os, re, sys
 import numpy as np
 from PIL import Image
 from . import colori, NOME, VERSIONE
@@ -151,12 +151,13 @@ def scene(voci):
 def identita():
     """Un foglio solo: nome, versione, tavolozza, scene, oggetti e persone."""
     from .guarda import quadri
-    from . import catalogo, umori
+    from . import catalogo, npc, umori
     from .luoghi import nomi as nomi_luoghi
     conta = lambda f, n: (lambda s: len(re.findall(r"(?m)^  \w+: \{", s[s.index(f"export const {n} = {{"):].split("\n};")[0])))(open(os.path.join(QUI, "js", "elementi", f + ".js"), encoding="utf8").read())
+    N = npc.nomi(); GENTE = "_cose acconciature alex compagnia corpi gente gesti gioconda guardaroba prese2 cose cose_antiche cose_casa cose_cibo cose_lavoro cose_svago".split()      # qui dentro non ci sono oggetti, oppure si contano per nome (cose)
     I = np.zeros((1436, 1520, 3), np.uint8); I[:] = BLU[1]; x = 16 + scrivi(I, NOME.upper(), 16, 16, 44, 2, 3, glow=12); nota(I, "MOTORE GRAFICO", x + 22, 20, 2, h=13); nota(I, f"VERSIONE {VERSIONE}", x + 22, 42, 3, h=13); campioni(I, 16, 86)
     nota(I, "COSA C'È DENTRO", 850, 86, 3, h=12)
-    for i, (n, t) in enumerate((({n: len(v) for n, v in [("o", [y for x in catalogo.elenco().values() for y in x])]}["o"], "OGGETTI E CASE"), (len(nomi_luoghi()), "LUOGHI"), (conta("cast", "VOLTI"), "VOLTI FISSI"), (conta("costumi", "COSTUMI"), "COSTUMI"), (GESTI + 16 + BAGNI, "GESTI A TEMPO"), (len(umori.UMORI), "MUSICHE"), (5, "VOCI CHE RECITANO"), (5, "FILMATI DI PROVA"))):
+    for i, (n, t) in enumerate(((sum(len(v) for k, v in catalogo.elenco().items() if k not in GENTE) + len(N["cose"]), "OGGETTI E CASE"), (len(nomi_luoghi()), "LUOGHI"), (conta("cast", "VOLTI") + len(N["compagnia"]), "PERSONAGGI"), (len(N["costumi"]), "COSTUMI"), (len(N["atti"]) + len(N["bagni"]), "GESTI A TEMPO"), (len(umori.UMORI), "MUSICHE"), (5 + len(N["compagnia"]), "VOCI CHE RECITANO"), (len(glob.glob(os.path.join(QUI, "regie", "*_voce.json"))), "FILM CON LA VOCE"))):
         x, y = 850 + i // 4 * 340, 110 + i % 4 * 28; scrivi(I, str(n), x + 30, y, 17, 3, 3, "d", glow=5); nota(I, t, x + 42, y + 3, 2, h=12)
     for i, p in enumerate(quadri([("bill_of_rome", 5.7), ("bill_of_rome", 16.0), ("italian_goodbye", 12.2), ("two_hours", 45.4)])): posa(I, p, 16 + i * 376, 232)
     E = [e for e in OGGETTI + STRADA + CASE if e[0] in ("MOKA", "PIZZA", "MANDOLINO", "GONDOLA", "MOTOCARRO", "COLOSSEO", "PISA", "DUOMO")]; griglia(I, E, 8, 176, 176, 892, 0)

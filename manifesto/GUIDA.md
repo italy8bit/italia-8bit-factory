@@ -31,7 +31,7 @@ Dopo il passo 4 il passo 2 si rifà: i tagli si agganciano alle voci vere. Atten
  "suono": {"tono": "A", "tema": "casa", "musica": [{"umore": "furbo"}]}}
 ```
 - Voci pronte: `fiamma.wav`, `nonna.wav`, `narratore.wav`, `zio.wav`, `bimbo.wav`. La pelle mediterranea si mette da sola.
-- **I 72 della compagnia [PROPOSTA]** hanno già volto, vestito e voce: basta `"chi": "carmela"`. Schede in `COMPAGNIA.pdf`, elenco in `COMPAGNIA.md`.
+- **I 72 della compagnia** hanno già volto, vestito e voce: basta `"chi": "carmela"`. Schede in `COMPAGNIA.pdf`, elenco in `COMPAGNIA.md`.
 - `"vita": true` nella scena = la gente e gli animali di sfondo del luogo; `{"senza": ["turista1"]}` ne toglie qualcuno. `"set"` = le versioni del luogo (`LUOGHI.md`); dentro valgono anche i tempi della voce (`"morde": "07>+0.6"`).
 - `chi` nella battuta è il nome della persona in scena. Se non è in scena, è un narratore: la voce resta fuori campo.
 - `dopo` = secondi di pausa prima della battuta. Il silenzio prima di una battuta comica vale più della battuta: 0,5-0,9 s.
@@ -130,4 +130,4 @@ Sempre in `archive/manifesto/<film>/`, mai insieme a quelli della V3. Prima riga
 - **Un luogo**: si copia `js/luoghi/bar.js` (un interno nuovo: `trattoria.js`; un esterno: `parco.js`) e si guarda con `python3 -m manifesto.luoghi <nome> --tutto --vita`. La prima riga del file è la descrizione che finisce in `LUOGHI.md`. Poi `--collauda <nome>`.
 - **Un personaggio della compagnia**: una voce in `js/compagnia.json`, poi `python3 -m manifesto.npc controlla` e `scheda <nome>`.
 - **Un vestito**: una riga in `js/elementi/costumi.js`. **Una faccia**: una riga in `facce.js`. **Una musica**: una funzione in `umori.py`.
-- Poi `python3 -m manifesto.nomi` aggiorna `NOMI.md` e `LUOGHI.md`. Quello che c'è oggi è approvato (27/12/2026); ogni volto, voce, luogo o vestito aggiunto dopo è **[PROPOSTA]** finché Giulio non lo approva.
+- Poi `python3 -m manifesto.nomi` aggiorna `NOMI.md` e `LUOGHI.md`. Quello che c'è oggi è approvato (30/12/2026, tranne Alex in 3D); ogni volto, voce, luogo o vestito aggiunto dopo è **[PROPOSTA]** finché Giulio non lo approva.

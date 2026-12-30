@@ -1,5 +1,5 @@
 {
- "_nota": "Puntata d'esempio della rubrica \"Nonna's Court\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova nonna_court <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "_nota": "Puntata d'esempio della rubrica \"Nonna's Court\": le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova nonna_court <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
  "rubrica": "nonna_court",
  "film": "NOME",
  "titolo": "Nonna's Court: The Carbonara Case",

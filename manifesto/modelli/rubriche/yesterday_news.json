@@ -1,5 +1,5 @@
 {
- "_nota": "Puntata d'esempio della rubrica \"Yesterday's News\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova yesterday_news <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "_nota": "Puntata d'esempio della rubrica \"Yesterday's News\": le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova yesterday_news <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
  "rubrica": "yesterday_news",
  "film": "NOME",
  "titolo": "Yesterday's News: The Portrait",

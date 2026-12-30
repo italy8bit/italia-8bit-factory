@@ -1,4 +1,4 @@
-"""Le rubriche fisse [PROPOSTA]: come sono fatte sta in RUBRICHE.md, le puntate d'esempio in modelli/rubriche/.
+"""Le rubriche fisse: come sono fatte sta in RUBRICHE.md, le puntate d'esempio in modelli/rubriche/.
   python3 -m manifesto.rubrica                              l'elenco
   python3 -m manifesto.rubrica nuova elevator lift_volta    copia la puntata d'esempio in regie/lift_volta_copione.json: si cambiano battute, persone e cartello
   python3 -m manifesto.rubrica leggi elevator               le battute, una sotto l'altra, coi secondi

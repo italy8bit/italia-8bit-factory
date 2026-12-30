@@ -1,5 +1,5 @@
 {
- "_nota": "Puntata d'esempio della rubrica \"The Elevator\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova elevator <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "_nota": "Puntata d'esempio della rubrica \"The Elevator\": le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova elevator <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
  "rubrica": "elevator",
  "film": "NOME",
  "titolo": "The Elevator: Dante",

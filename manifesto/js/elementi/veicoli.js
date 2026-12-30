@@ -1,4 +1,4 @@
-// Il garage [PROPOSTA]: tutto cio' che va su strada. Muso verso +x, come i veicoli di citta.js. Misure in metri. Nessun marchio e nessuna scritta: le targhe sono bianche.
+// Il garage: tutto cio' che va su strada. Muso verso +x, come i veicoli di citta.js. Misure in metri. Nessun marchio e nessuna scritta: le targhe sono bianche.
 //   E.vettura({ tipo: 'spider', colore: 'rosso' })   E.vettura({ tipo: 'berlina', livrea: 'polizia' })   E.furgone({ tipo: 'gelati' })   E.autobus({ tipo: 'corriera' })
 //   m.gira(metri) fa girare le ruote | m.lampeggia(t) accende i lampeggianti | m.posti = dove si siede chi sta dentro [x, y, z] (chi guida e' il primo) | m.faro = da dove parte il fascio di luce
 import { T, box, boxR, cil, prisma, sfera, ell, cupola, toro, cap, tornio, tubo, poli, rett, arco, disco, estrudi, telo, unisci, caso, facce } from '../forme.js';

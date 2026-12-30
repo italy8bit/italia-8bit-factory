@@ -1,5 +1,5 @@
 {
- "_nota": "Puntata d'esempio della rubrica \"The Mouth of Truth\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova mouth_of_truth <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "_nota": "Puntata d'esempio della rubrica \"The Mouth of Truth\": le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova mouth_of_truth <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
  "rubrica": "mouth_of_truth",
  "film": "NOME",
  "titolo": "The Mouth of Truth: Three Italian Laws",

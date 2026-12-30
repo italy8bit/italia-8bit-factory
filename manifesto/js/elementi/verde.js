@@ -1,4 +1,4 @@
-// Verde [PROPOSTA]: alberi, fiori, campi, acqua dolce, rocce, fondale marino. Misure in metri, base a y = 0. m.muovi(t) = vento leggero.
+// Verde: alberi, fiori, campi, acqua dolce, rocce, fondale marino. Misure in metri, base a y = 0. m.muovi(t) = vento leggero.
 //   E.albero({ tipo: 'quercia', stagione: 'autunno' })  E.fiore({ tipo: 'girasole' })  E.campo({ di: 'grano', w: 8, d: 6 })  E.roccia()  E.cascataAcqua()
 import { T, box, boxR, cil, prisma, sfera, ell, cupola, toro, cap, tornio, tubo, poli, rett, arco, disco, estrudi, telo, unisci, caso, facce } from '../forme.js';
 import { Catena } from './animali.js';

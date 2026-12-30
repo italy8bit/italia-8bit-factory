@@ -1,4 +1,4 @@
-// Tutte le cose per nome [PROPOSTA]: E.cosa({ tipo: 'divano', ... }). Le famiglie stanno in cose_casa.js, cose_cibo.js, cose_lavoro.js, cose_svago.js, cose_antiche.js.
+// Tutte le cose per nome: E.cosa({ tipo: 'divano', ... }). Le famiglie stanno in cose_casa.js, cose_cibo.js, cose_lavoro.js, cose_svago.js, cose_antiche.js.
 // Misure in metri, base a y = 0, davanti = +z. Quelle "a parete" hanno l'attacco in z = 0. m.muovi(t) se si muovono, m.posti = dove ci si siede, m.lume = dove mettere la luce.
 import { caso } from '../forme.js';
 import { Catena } from './animali.js';
