@@ -89,7 +89,7 @@ export const GESTI = {
   /** Bussa. */
   bussa(t, m) { const p = vivo(t, m), u = t % 1.6, w = u < .75 ? Math.pow(Math.max(0, Math.sin(u / .25 * Math.PI)), 2) : 0; b(p, 'D', { p: [.20, 1.33, .34 + .07 * w], gomito: [.9, -1, -.1], dita: [-.1, .75, .45], palmo: [-.05, .3, 1], forma: MANI.pugno }); p.busto.rx = .04; p.testa.ry = -.12; p.ciglia = .4; return p; },
   /** Mani dietro la schiena: guarda i cantieri. */
-  umarell(t, m) { const p = vivo(t, m), w = sin(t, 4); for (const [l, y] of [['S', 0], ['D', .05]]) b(p, l, { p: [.03, .90 + y, -.22], gomito: [1, -.1, -.4], dita: [-.9, -.25, 0], palmo: [0, .1, -1], forma: MANI.rilassata }); p.busto.rx = .13; p.testa.rx = -.10; p.testa.ry = .16 * w; p.ciglia = .3; p.aggrotta = .35; p.sorriso = -.1; p.storta = .3; return p; },
+  umarell(t, m, q = {}) { const p = vivo(t, m), w = sin(t, 4); for (const [l, y] of [['S', 0], ['D', .05]]) b(p, l, { p: [.03, .90 + y, -.22], gomito: [1, -.1, -.4], dita: [-.9, -.25, 0], palmo: [0, .1, -1], forma: MANI.rilassata }); p.busto.rx = .13; p.testa.rx = -.10; p.testa.ry = .16 * w; if (q.piega) { p.testa.rz = q.piega / 57.3; p.busto.rz = q.piega / 230; } p.ciglia = .3; p.aggrotta = .35; p.sorriso = -.1; p.storta = .3; return p; },
   /** Si pavoneggia: aggiusta il colletto. */
   colletto(t, m) { const p = vivo(t, m), w = sin(t, .8); for (const l of due) b(p, l, { p: [.13, 1.215 + .012 * w, .20], gomito: [1, -.5, -.1], dita: [-.40, .75, -.20], palmo: [-.3, -.2, -1], forma: MANI.pigna }); p.testa.rx = -.10; p.testa.rz = .05 * w; p.occhi = Math.min(p.occhi, .62); p.ciglia = .4; p.sorriso = .7; p.storta = .5; return p; },
   /** Saluto con il cappello (o la mano alla fronte). */

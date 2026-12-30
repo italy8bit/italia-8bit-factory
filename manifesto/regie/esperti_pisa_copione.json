@@ -62,7 +62,17 @@
    "batte": [
     "my",
     10.0
-   ]
+   ],
+   "scritta": {
+    "pagine": [
+     [
+      "MY SHEEP ARE"
+     ],
+     [
+      "*SLIDING.*"
+     ]
+    ]
+   }
   },
   {
    "n": "06",

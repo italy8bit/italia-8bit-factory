@@ -42,6 +42,8 @@ def regia(f, nome):
             g = [q for q in ps if q["via"] == via]; sec = via - min(q["da"] for q in g); car = sum(len(q["p"]) for q in g) + len(g)
             if car / max(sec, .05) > 24: svelte.append(f"{g[0]['da']:.1f} s \"{' '.join(q['p'] for q in g)}\"")
             if min(q["y"] for q in g) < 96 or max(q["y"] + q["h"] for q in g) > 512: fuori.append(f"{g[0]['da']:.1f} s")
+    from . import effetti as EF, umori as UM; z = f.get("suono") or {}; M = [q["umore"] for q in z.get("musica") or [] if q["umore"] not in UM.UMORI] + [q[1] for c in ("colpi", "effetti") for q in z.get(c) or [] if q[1] not in EF.EFFETTI and q[1] not in EF.COLPI]
+    di(not M, "tutti i suoni della regia esistono" + (": non trovo " + ", ".join(M) if M else ""), True)
     di(not senza, "ogni battuta ha la sua scritta" + (": manca " + ", ".join(senza) if senza else "")); di(not svelte, "le scritte si leggono (meno di 24 lettere al secondo)" + (": " + "; ".join(svelte) if svelte else "")); di(not fuori, "le scritte stanno nella zona sicura" + (": " + ", ".join(fuori) if fuori else ""), True)
 
 

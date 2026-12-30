@@ -9,7 +9,7 @@ scena = dict(titolo="Lo sportello", da=0, a=S2, succede="Michelangelo arriva all
  testi=cartello("SPORTELLO *4*", None, .10, 1.42, y=104, h=33) + cartello("*MICHELANGELO*", "ROMA, 1508", 1.55, 2.95, h=31),
  opz=POSTO | dict(set=SET, vita=dict(senza=["impiegato2", "cliente", "fila"]),
   chi=dict(fulvio=dict(dove="impiegato2"), michelangelo=dict(dove=[0, .30, 180]), **FILA),
-  va=dict(michelangelo=[["01>+0.15", "01>+1.15", "sportello2"], ["07>+0.05", "07>+1.25", "lavori"]], dante=[["07>+0.3", "07>+1.1", [.10, -.62, 182]]]),
+  va=dict(michelangelo=[["01>+0.15", "01>+1.15", "sportello2"], ["07>+0.05", "07>+0.95", "lavori"]], dante=[["07>+0.3", "07>+1.1", [.10, -.62, 182]]]),
   tiene=dict(michelangelo=[["D", "pennello", -9, 99]], dante=[["D", "libroAperto", -9, "06-0.3"]], fulvio=[["D", "penna", "03-0.4", "05-0.3"]]),
   guarda=dict(fulvio=[[-9, CARTE], ["05:delega", "michelangelo"], ["06>+0.4", CARTE], ["09", "noi"], ["09>+0.1", CARTE]],
    michelangelo=[[-9, "fulvio"], ["05>+0.35", "noi"], ["06-0.15", "fulvio"], ["07>+0.05", [2.1, 1.2, -1.5]], ["08-0.1", "fulvio"], ["09>+0.15", [2.0, 3.2, -.55]]],
@@ -24,7 +24,7 @@ scena = dict(titolo="Lo sportello", da=0, a=S2, succede="Michelangelo arriva all
    P("02-0.15", "primo", "michelangelo", lato=12, mossa="avanti", quanto=.08), P("03-0.15", "mezza", "fulvio", lato=-12), P("04-0.15", "primo", "michelangelo", lato=-10, mossa="avanti"),
    P("05-0.15", "primissimo", "fulvio", lato=8, mossa="avanti", quanto=.08), P("05>+0.2", "primissimo", "michelangelo", lato=6, mossa="avanti", quanto=.12), L("06-0.12", [.16, 1.44, -2.04], [-.02, 1.45, .30], 58, limiti=False, mossa="schianto", quanto=.12),
    P("06>+0.4", "primo", "fulvio", lato=-8), P("07:sportello-0.1", "mezza", "fulvio", lato=14), L("07>+0.12", [2.42, 1.62, 2.35], [1.98, 1.62, -1.2], 56, limiti=False, mossa="avanti", quanto=.08),
-   P("08-0.12", "primo", "michelangelo", lato=-14, mossa="schianto"), P("09-0.2", "primo", "fulvio", lato=10), P("09:devono-0.05", "mezza", "fulvio", lato=-6, mossa="avanti"), L("09>+0.2", [1.92, 3.02, -.62], [1.30, 1.35, .20], 44, limiti=False, mossa="avanti", quanto=.16)]))
+   P("08-0.12", "primo", "michelangelo", lato=-14, mossa="schianto"), P("09-0.2", "primo", "fulvio", lato=10), P("09:devono-0.05", "mezza", "fulvio", lato=-6, mossa="avanti"), L("09>+0.2", [1.92, 3.02, -.62], [1.64, 1.35, .24], 46, limiti=False, mossa="avanti", quanto=.16)]))
 soffitto = dict(titolo="Il soffitto", da=S2, a=S3, succede="Michelangelo, sulla scaletta dell'imbianchino, ha rifatto il soffitto del Comune: due mani che si cercano fra le nuvole, e in mezzo il modulo timbrato", camera="da sotto, naso all'insu'; poi i visi della fila", luce="giorno", testi=[],
  opz=POSTO | dict(luce="giorno", set=SET | dict(affresco=True), vita=dict(senza=["impiegato2", "cliente", "fila"]), chi=dict(michelangelo=dict(dove="scala"), fulvio=dict(dove="impiegato2"), dante=dict(dove=[.62, .45, 150]), colombo=dict(dove=[.02, .70, 150]), nerone=dict(dove=[.42, 1.25, 160])), tiene=dict(michelangelo=[["D", "pennello", -9, 99]]),
   guarda=dict(michelangelo=[[-9, [1.8, 3.2, -.4]], [1.0, "noi"]], fulvio=[[-9, CARTE]], **{n: [[-9, [1.8, 3.2, -.4]]] for n in FILA}), facce=dict(michelangelo=[[-9, "beata"], [.9, "fiera"]], dante=[[-9, "estasiata"]], colombo=[[-9, "estasiata"]], nerone=[[-9, "sorpresa"], [2.1, "delusa"]], fulvio=[[-9, "annoiata"]]),

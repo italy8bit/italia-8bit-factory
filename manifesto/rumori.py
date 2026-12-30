@@ -120,6 +120,12 @@ _e(EFFETTI, "tuffo", "un tuffo in acqua")(lambda: fila([(0, modi(.4, 90, ((1, 1,
 _e(EFFETTI, "bolle", "bolle d'aria", .7)(lambda: (lambda r: fila([(t, (lambda x, f: np.sin(P2 * np.cumsum(f * (1 + .9 * x / .09)) / SR) * np.sin(np.pi * x / .09) ** .8)(tempo(.09), r.uniform(240, 720)), r.uniform(.3, 1)) for t in np.sort(r.uniform(0, 1.5, 17))]))(np.random.default_rng(854)))
 _e(EFFETTI, "crollo", "qualcosa di grosso che crolla", 1.2)(lambda: (lambda r: fila([(0, filtra(rumore(2.6, 855), 40, 700, 1) * np.exp(-tempo(2.6) * 1.6) * 3, 1)] + [(r.uniform(0, 1.5), modi(.3, r.uniform(90, 420), ((1, 1, 26), (2.3, .5, 40)), 2., 60, 150, 3500, i), r.uniform(.3, 1)) for i in range(22)]))(np.random.default_rng(856)))
 _e(EFFETTI, "pallone", "un calcio al pallone")(lambda: modi(.25, 118, ((1, 1.2, 26), (2.1, .6, 40)), 1.6, 80, 300, 4200))
+@_e(EFFETTI, "scricchiolio", "una cosa enorme che sta per cedere: crrr... (dura = secondi)", 1.1)
+def scricchiolio(dura=1.4):
+    """Attrito: tanti piccoli scatti sempre piu' radi, dentro una cassa di pietra e legno."""
+    r = np.random.default_rng(857); t, L = 0., []
+    while t < dura: u = t / dura; g = .018 + .055 * u ** 1.4 + r.uniform(0, .012); L.append((t, modi(.16, r.uniform(250, 330) * (1 - .35 * u), ((1, 1, 30), (2.76, .7, 46), (5.1, .35, 70)), 1.5, 90, 120, 4200, len(L)), (.35 + .65 * np.sin(np.pi * min(1, u * 1.15)) ** .6) * r.uniform(.6, 1))); t += g
+    return fila(L + [(0, filtra(rumore(dura, 858), 45, 190, 1) * np.sin(np.pi * tempo(dura) / dura) ** 2 * 1.6, 1)], .2)
 # ------------------------------------------------------------------ feste, stadio, spettacolo
 @_e(EFFETTI, "boato", "gol! la curva esplode (4 s)", 1.2)
 def boato(d=4.): t = tempo(d); r = np.random.default_rng(860); C = sum(Z.gira(Z.onda("coroO" if i % 2 else "coroA", round(f, 1), i % 3), np.cumsum(f * (1 + .18 * np.minimum(t / .25, 1) + .02 * np.sin(P2 * r.uniform(3, 6) * t + i))) / SR) * np.clip((t - r.uniform(0, .18)) / .12, 0, 1) for i, f in enumerate(r.uniform(140, 420, 22))) / 5; N = filtra(np.stack([rumore(d, 861), rumore(d, 862)], 1), 350, 3800, 1); return (C[:, None] + N * 1.5) * (np.minimum(t / .10, 1) * np.exp(-np.maximum(t - 1.2, 0) * .55) * busta(len(t), .02, .8))[:, None]

@@ -42,7 +42,7 @@ def _luogo(nome, vita):
     while coda:
         x = coda.pop(0)
         if x in visti: continue
-        visti.add(x); t = _legge(*x); tutto += t; coda += [("js", "luoghi", y) for y in re.findall(r"from '\./(\w+\.js)'", t)] + [("scene", y) for y in re.findall(r"from '/scene/(\w+\.js)'", t)]
+        visti.add(x); t = _legge(*x); tutto += t; coda += [(*x[:-1], y) for y in re.findall(r"from '\./(\w+\.js)'", t)] + [("scene", y) for y in re.findall(r"from '/scene/(\w+\.js)'", t)]
     return tutto
 
 
