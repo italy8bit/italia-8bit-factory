@@ -29,6 +29,10 @@ Stato: volti, voci, costumi e luoghi **approvati** da Giulio (27/12/2026: "salva
 
 Le voci non scelte restano in `voci/proposte/` e possono servire per comparse. I volti della storia (Cesare, Dante, Leonardo...) e i costumi stanno in `NOMI.md`.
 
+## La compagnia [PROPOSTA]
+Altri **72 abitanti** con volto, vestiti, gesti, carattere e voce propri (29-30/12/2026): `COMPAGNIA.pdf` (una scheda per uno), `COMPAGNIA.md` (tabella),
+`png/25_compagnia.png` (tutti i visi), video `compagnia_1`, `_2`, `_3` (si presentano a voce). Dati in `js/compagnia.json`. Aspettano l'ok di Giulio, uno per uno.
+
 ## Le facce
 Si chiamano per nome, valgono per tutti: neutra, contenta, ride, complice, scettica, sorpresa, scandalizzata, arrabbiata, furiosa, triste, colpevole,
 spaventata, stanca, innamorata, pensa, fiera, annoiata, dorme.

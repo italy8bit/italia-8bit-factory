@@ -21,6 +21,7 @@ Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video sono test 
 | **0.2** | 27/12/2026 | Voce recitata, bocca e viso che parlano, sottotitoli a tempo con la voce, gesti da attrice, sala della nonna, teatro e strada. Film "The Italian Goodbye". Disegno e colori della 0.1 non sono cambiati |
 | **0.3** | 27/12/2026 | Il giorno (mattina, mezzogiorno, pomeriggio), la spiaggia e i suoi gesti, la voce della Nonna, il provino delle voci, le schede di regia larghe, la prova animata leggera (`--prova`), un attrezzo per guardare i film (`guarda.py`). Film "The Two-Hour Rule", 60 s, chiuso come test. Il disegno e i colori della 0.2 non sono cambiati |
 | **0.4** | 27/12/2026 | Le basi per i video cinematografici: personaggi fissi, inquadrature pronte, 17 volti, 31 costumi, 25 luoghi, voci nuove, 22 musiche, effetti, pelle a colori, controlli, `GUIDA.md` e `NOMI.md`. Volti, costumi, luoghi, musiche e voci (narratore, zio, bimbo) salvati da Giulio il 27/12. Pelle mediterranea per i film nuovi. Sketch "The Bill of Rome", approvato come test |
+| 0.4, aggiunte **[PROPOSTA]** | 29-30/12/2026 | La dispensa: 63 luoghi, 72 abitanti con voce, circa 250 vestiti, animali, veicoli, tempo che cambia, rumori; motore sempre acceso, film lunghi; dieci rubriche con due piloti. I film chiusi restano identici. Analisi in `ANALISI.md`. Il numero di versione sale quando Giulio approva |
 
 **Come si va avanti**
 1. Si lavora solo in questa cartella. Se serve qualcosa della V3 si legge, non si modifica (oggi: three.js e il font piccolo delle schede di regia).
@@ -33,7 +34,7 @@ Stato: **versione 0.4, in lavorazione** (Giulio, 27/12/2026). I video sono test 
 1. Un video vero, con voce e sottotitoli: fatto con "The Italian Goodbye", approvato il 27/12.
 2. Il giorno: fatto, foglio `png/14_giorno.png` e video "The Two-Hour Rule" approvati il 27/12.
 3. Alex: **modello 3D in prova [PROPOSTA]** dal 27/12, scheda e rischi in `ALEX.md`. Il suo disegno approvato (V3) non si tocca. Manca la voce, che si rifarà più avanti.
-4. Il formato orizzontale: mai provato in un video (le inquadrature col nome sono già scritte anche per il 16:9).
+4. Il formato orizzontale: mai provato in un video, neanche dopo il 30/12 (le inquadrature col nome sono già scritte anche per il 16:9).
 5. Una prova su un telefono vero: i puntini pesano (circa 65 MB per 30 secondi) e i social ricomprimono.
 
 ## Cosa ha detto Giulio

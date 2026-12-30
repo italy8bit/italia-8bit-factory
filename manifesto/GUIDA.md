@@ -7,6 +7,7 @@ Ricorda: Manifesto è in prova, un video si pubblica solo se Giulio lo dice per 
 ## I passi
 | | Cosa | Comando | Si consegna |
 |---|---|---|---|
+| 0 | Che film è? | se è una rubrica: `python3 -m manifesto.rubrica nuova <rubrica> <film>` fa il copione di partenza (`RUBRICHE.md`) | |
 | 1 | Idea e copione **[OK]** | si copia un modello da `modelli/` in `regie/<film>_copione.json` | le battute, nel messaggio |
 | 2 | Primo montaggio, senza voce | `python3 -m manifesto.regista <film> --rifai` | niente, serve a noi |
 | 3 | Controllo della regia | `python3 -m manifesto.verifica <film>` | niente |
@@ -30,6 +31,8 @@ Dopo il passo 4 il passo 2 si rifà: i tagli si agganciano alle voci vere. Atten
  "suono": {"tono": "A", "tema": "casa", "musica": [{"umore": "furbo"}]}}
 ```
 - Voci pronte: `fiamma.wav`, `nonna.wav`, `narratore.wav`, `zio.wav`, `bimbo.wav`. La pelle mediterranea si mette da sola.
+- **I 72 della compagnia [PROPOSTA]** hanno già volto, vestito e voce: basta `"chi": "carmela"`. Schede in `COMPAGNIA.pdf`, elenco in `COMPAGNIA.md`.
+- `"vita": true` nella scena = la gente e gli animali di sfondo del luogo; `{"senza": ["turista1"]}` ne toglie qualcuno. `"set"` = le versioni del luogo (`LUOGHI.md`); dentro valgono anche i tempi della voce (`"morde": "07>+0.6"`).
 - `chi` nella battuta è il nome della persona in scena. Se non è in scena, è un narratore: la voce resta fuori campo.
 - `dopo` = secondi di pausa prima della battuta. Il silenzio prima di una battuta comica vale più della battuta: 0,5-0,9 s.
 - `*parola*` = in Sun nei sottotitoli. Una per battuta. I sottotitoli si fanno da soli; `"scritta"` serve solo per i casi speciali.
@@ -59,6 +62,10 @@ Ogni scena ha `inquadra`: un elenco di piani. I tempi si agganciano alla voce, c
 "va":     {"nonna": [[0.2, 1.6, "tavoloD"]]},   "guarda": {"fiamma": [["03", "noi"]]},
 "luce":   [[0, "giorno"], ["04>", "sera"]],     "solo": [["05", "05>", "fiamma"]]
 ```
+Altri campi utili: `"cose"` (oggetti: `{"e": "gallina", "x": 1, "z": 0, "va": [[t, [x, y, z], "morbida"]]}`, oppure `"mano": ["bruto", "D"]`), `"tiene"` (`{"renata": [["D", "microfono", 0, 9]]}`),
+`"presenti"` (`{"leo": [["10-0.8", 99]]}` = c'è solo da lì in poi), `"firma"` nel copione (le inquadrature fisse di una rubrica, in testa alla scena).
+**Camera a mano:** `{"da": 0, "pos": [0, 1.5, 3.7], "guarda": [0, 1.5, 0], "fov": 40, "limiti": false}`. Per una regia lunga conviene uno script: `regie/_attrezzi.py`, esempi `sportello4_michelangelo_regia.py` e `esperti_pisa_regia.py`.
+
 **Regole che funzionano sempre**
 1. All'inizio di ogni luogo si vede dove siamo, anche solo per mezzo secondo.
 2. Mai due piani uguali di fila sulla stessa persona: si cambia grandezza o persona.
@@ -82,6 +89,7 @@ Si scrive in `"suono"` (spiegazione completa in cima a `partitura.py`). Il banco
 - `"zitto": [["06>", "07"]]` spegne la musica: usarlo prima della battuta migliore.
 - Un colpo comico (`sbadabum`, `trombone`, `orchestra`) al massimo ogni 15 secondi.
 - Per ascoltare: `python3 -m manifesto.umori furbo casa A 8`, `python3 -m manifesto.effetti spade`.
+- Animali, mezzi, attrezzi, folla e altri ambienti stanno in `rumori.py` (elenco in `NOMI.md`). Riusciti meno: starnuto, trattore, auto che parte, applauso: solo di sfondo.
 
 ## Le voci
 Serve lo studio (`bash manifesto/studio/installa.sh`, solo se si registra qualcosa di nuovo; circa 12 GB, 5 minuti). Il campione dice **chi** parla, la nota `regia` dice
@@ -111,8 +119,14 @@ una frase più lunga e se ne tiene un pezzo. In `giudica` contano `chiaro` (si c
 ## Archiviare un video finito
 Sempre in `archive/manifesto/<film>/`, mai insieme a quelli della V3. Prima riga del LEGGIMI: `MOTORE: MANIFESTO (non V3)`, seconda: lo stato. Poi una riga in `archive/REGISTRO.md`.
 
+## Per lavorare veloci
+- `python3 -m manifesto.servizio accendi 3` tiene acceso il motore: le prove partono subito. `spegni` alla fine. Mai insieme alla registrazione delle voci: la memoria non basta per tutti e due.
+- Tempi misurati con 3 processi: 30 secondi di film circa 4 minuti; 3 minuti di film circa 25. I film lunghi si disegnano a pezzi, non riempiono la memoria.
+- Mentre un film si disegna, qualunque altra prova aspetta in coda.
+
 ## Se manca un pezzo
 - **Un oggetto**: `python3 -m manifesto.catalogo` per vedere se c'è già. Se no, una funzione in `js/elementi/`, col nome mai usato (`verifica` trova i doppioni).
-- **Un luogo**: si copia `js/luoghi/bar.js` e si guarda con `python3 -m manifesto.luoghi <nome> --tutto`.
+- **Un luogo**: si copia `js/luoghi/bar.js` (un interno nuovo: `trattoria.js`; un esterno: `parco.js`) e si guarda con `python3 -m manifesto.luoghi <nome> --tutto --vita`. La prima riga del file è la descrizione che finisce in `LUOGHI.md`. Poi `--collauda <nome>`.
+- **Un personaggio della compagnia**: una voce in `js/compagnia.json`, poi `python3 -m manifesto.npc controlla` e `scheda <nome>`.
 - **Un vestito**: una riga in `js/elementi/costumi.js`. **Una faccia**: una riga in `facce.js`. **Una musica**: una funzione in `umori.py`.
-- Poi `python3 -m manifesto.nomi` aggiorna l'elenco. Quello che c'è oggi è approvato (27/12/2026); ogni volto, voce, luogo o vestito aggiunto dopo è **[PROPOSTA]** finché Giulio non lo approva.
+- Poi `python3 -m manifesto.nomi` aggiorna `NOMI.md` e `LUOGHI.md`. Quello che c'è oggi è approvato (27/12/2026); ogni volto, voce, luogo o vestito aggiunto dopo è **[PROPOSTA]** finché Giulio non lo approva.

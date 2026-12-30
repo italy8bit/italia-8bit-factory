@@ -11,6 +11,6 @@ $P -m pip install -q "transformers==4.57.3" "accelerate==1.12.0" librosa soundfi
 $P -m pip install -q --no-deps voxcpm==2.0.3
 [ -x .dl/bin/hf ] || { python3 -m venv .dl; .dl/bin/pip install -q "huggingface_hub[hf_xet]"; }
 cp $QUI/*.py $QUI/scarica.sh $V/
-for m in "openbmb/VoxCPM2 voxcpm2" "facebook/wav2vec2-base-960h w2v2" "microsoft/wavlm-base-plus-sv wavlm_sv" "Systran/faster-whisper-small.en whisper_small" "Systran/faster-whisper-small whisper_multi" "Wespeaker/wespeaker-voxceleb-resnet34-LM wespeaker voxceleb_resnet34_LM.onnx config.yaml" "balacoon/utmos utmos utmos.jit"; do bash scarica.sh $m; done
+for m in "openbmb/VoxCPM2 voxcpm2" "facebook/wav2vec2-base-960h w2v2" "microsoft/wavlm-base-plus-sv wavlm_sv" "Systran/faster-whisper-small.en whisper_small" "Systran/faster-whisper-small whisper_multi" "Wespeaker/wespeaker-voxceleb-resnet34-LM wespeaker voxceleb_resnet34_LM.onnx config.yaml" "balacoon/utmos utmos utmos.jit" "MIT/ast-finetuned-audioset-10-10-0.4593 orecchio config.json preprocessor_config.json model.safetensors"; do bash scarica.sh $m; done
 [ -f modelli/utmos/utmos_cpu.jit ] || python3 -I cpu_jit.py modelli/utmos/utmos.jit modelli/utmos/utmos_cpu.jit
 echo "Studio pronto: $P"
