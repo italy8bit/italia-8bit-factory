@@ -125,6 +125,7 @@ Sempre in `archive/manifesto/<film>/`, mai insieme a quelli della V3. Prima riga
 - Mentre un film si disegna, qualunque altra prova aspetta in coda.
 
 ## Se manca un pezzo
+- Prima si guardano i fogli: `png/27_interni`, `28_esterni`, `29_vie`, `30_veicoli`, `31_animali`, `32_vestiti`, `33_oggetti` (si rifanno con `python3 -m manifesto.dispensa`).
 - **Un oggetto**: `python3 -m manifesto.catalogo` per vedere se c'è già. Se no, una funzione in `js/elementi/`, col nome mai usato (`verifica` trova i doppioni).
 - **Un luogo**: si copia `js/luoghi/bar.js` (un interno nuovo: `trattoria.js`; un esterno: `parco.js`) e si guarda con `python3 -m manifesto.luoghi <nome> --tutto --vita`. La prima riga del file è la descrizione che finisce in `LUOGHI.md`. Poi `--collauda <nome>`.
 - **Un personaggio della compagnia**: una voce in `js/compagnia.json`, poi `python3 -m manifesto.npc controlla` e `scheda <nome>`.

@@ -3,7 +3,7 @@
 ## 0. La dispensa e le rubriche [PROPOSTA] (Giulio, 29/12)
 > "Ti chiedo di proseguire manifesto, creare schede npcs, in modo che molti abbiano voci e caratteristiche diverse. [...] Definisci delle rubriche fisse che possano essere realizzabili con il nostro motore."
 
-- **Che cosa c'è:** `ANALISI.md` (che cosa va e che cosa no), `RUBRICHE.md` (dieci format), `COMPAGNIA.pdf` (72 schede), `LUOGHI.md` (94 luoghi), `NOMI.md` (tutto il resto), fogli `png/25`-`png/32`.
+- **Che cosa c'è:** `ANALISI.md` (che cosa va e che cosa no), `RUBRICHE.md` (dieci format), `COMPAGNIA.pdf` (72 schede), `LUOGHI.md` (94 luoghi), `NOMI.md` (tutto il resto), fogli da `png/25` a `png/33` (si rifanno con `python3 -m manifesto.dispensa`).
 - **Video di prova:** `esperti_pisa`, `sportello4_michelangelo` (i piloti), `compagnia_1`, `_2`, `_3` (le voci). Si rifanno con `python3 -m manifesto.film <nome> --prova`.
 - **Che cosa deve decidere Giulio:** quali rubriche partono, quali voci e personaggi non convincono (dal numero), se unire nel `main`.
 - **Prossimo passo dopo l'ok:** `python3 -m manifesto.rubrica nuova nonna_court <film>`: le battute sono già scritte, mancano le voci di quel film.
