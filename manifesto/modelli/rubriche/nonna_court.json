@@ -1,0 +1,205 @@
+{
+ "_nota": "Puntata d'esempio della rubrica \"Nonna's Court\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova nonna_court <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "rubrica": "nonna_court",
+ "film": "NOME",
+ "titolo": "Nonna's Court: The Carbonara Case",
+ "stato": "PROVA",
+ "lingua": "en",
+ "durata": 30,
+ "loop": true,
+ "testi": "manifesto",
+ "idea": "In tribunale la Nonna giudica i delitti di cucina. L'imputato ha messo la panna nella carbonara. La testimone e' una gallina.",
+ "fatto": "VERO: la ricetta di oggi vuole uova, guanciale, pecorino e pepe. CURIOSITA' VERA per i commenti: la prima ricetta italiana stampata (La Cucina Italiana, 1954) aveva pancetta, aglio e gruviera. INVENTATO: il processo.",
+ "scene": [
+  {
+   "titolo": "Il processo",
+   "da": 0,
+   "a": 30,
+   "luogo": "tribunale",
+   "luce": "giorno",
+   "firma": [
+    {
+     "da": 0,
+     "pos": [
+      0,
+      1.7,
+      4.3
+     ],
+     "guarda": [
+      0,
+      1.62,
+      -1
+     ],
+     "fov": 44,
+     "limiti": false,
+     "mossa": "avanti",
+     "quanto": 0.08
+    },
+    {
+     "da": "02-0.12"
+    }
+   ],
+   "cartello": [
+    "*NONNA'S COURT*",
+    "THE CARBONARA CASE"
+   ],
+   "vita": true,
+   "chi": {
+    "nonna": {
+     "dove": "giudice",
+     "vestito": "giudice"
+    },
+    "brandon": {
+     "dove": "imputato"
+    },
+    "fiamma": {
+     "dove": "destra"
+    }
+   },
+   "cose": [
+    {
+     "e": "gallina",
+     "x": 1.44,
+     "y": 0.3,
+     "z": 0.14,
+     "gira": -31
+    }
+   ]
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "nonna",
+   "testo": "You put *cream.* In the carbonara.",
+   "regia": "low, slow, cold, a judge reading a terrible crime",
+   "dopo": 0.4,
+   "faccia": "scettica"
+  },
+  {
+   "n": "02",
+   "chi": "brandon",
+   "testo": "It's... *creamier?*",
+   "regia": "an American tourist, hopeful, nervous, tiny smile",
+   "dopo": 0.6,
+   "faccia": "colpevole"
+  },
+  {
+   "n": "03",
+   "chi": "fiamma",
+   "testo": "Your Honor, he's on *holiday.*",
+   "regia": "a young lawyer, pleading, already losing",
+   "dopo": 0.5,
+   "faccia": "colpevole",
+   "gesto": "tiprego"
+  },
+  {
+   "n": "04",
+   "chi": "nonna",
+   "testo": "Call the *witness.*",
+   "regia": "dry, commanding",
+   "dopo": 0.6
+  },
+  {
+   "n": "05",
+   "chi": "nonna",
+   "testo": "She gave you an *egg.* And you covered it.",
+   "regia": "quiet, wounded, dangerous, pointing at a hen",
+   "dopo": 1.4,
+   "faccia": "delusa",
+   "gesto": "indica"
+  },
+  {
+   "n": "06",
+   "chi": "brandon",
+   "testo": "What is the *sentence?*",
+   "regia": "terrified whisper",
+   "dopo": 0.6,
+   "faccia": "spaventata"
+  },
+  {
+   "n": "07",
+   "chi": "nonna",
+   "testo": "Thirty years. Of my *Sunday lunch.*",
+   "regia": "solemn, final, a verdict",
+   "dopo": 0.8,
+   "forte": true,
+   "faccia": "fiera"
+  },
+  {
+   "n": "08",
+   "chi": "brandon",
+   "testo": "That's it? *Lunch?*",
+   "regia": "relieved, laughing",
+   "dopo": 0.5,
+   "faccia": "ride"
+  },
+  {
+   "n": "09",
+   "chi": "nonna",
+   "testo": "With *seconds.*",
+   "regia": "sweet and terrible, very quiet",
+   "dopo": 0.9,
+   "forte": true,
+   "faccia": "furba"
+  },
+  {
+   "n": "10",
+   "chi": "nonna",
+   "testo": "And *you.* What do you put in it?",
+   "regia": "turning slowly to the audience, suspicious",
+   "dopo": 1.0,
+   "faccia": "sospettosa"
+  }
+ ],
+ "suono": {
+  "tono": "A",
+  "tema": "casa",
+  "musica": [
+   {
+    "umore": "duello",
+    "da": 0,
+    "a": "04>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "tensione",
+    "da": "06",
+    "a": "07",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": "08"
+   }
+  ],
+  "colpi": [
+   [
+    "07>+0.1",
+    "orchestra"
+   ],
+   [
+    "09>+0.1",
+    "trombone"
+   ]
+  ],
+  "effetti": [
+   [
+    "04>+0.3",
+    "gallina",
+    -4
+   ],
+   [
+    "07-0.4",
+    "timbro",
+    0
+   ]
+  ],
+  "zitto": [
+   [
+    "04>",
+    "05"
+   ]
+  ]
+ }
+}

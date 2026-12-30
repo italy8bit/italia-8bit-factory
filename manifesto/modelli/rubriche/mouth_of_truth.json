@@ -1,0 +1,357 @@
+{
+ "_nota": "Puntata d'esempio della rubrica \"The Mouth of Truth\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova mouth_of_truth <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "rubrica": "mouth_of_truth",
+ "film": "NOME",
+ "titolo": "The Mouth of Truth: Three Italian Laws",
+ "stato": "PROVA",
+ "lingua": "en",
+ "durata": 30,
+ "loop": true,
+ "testi": "manifesto_giorno",
+ "idea": "Vero o falso con la mano nella Bocca della Verita'. Chi guarda gioca prima che la bocca risponda.",
+ "fatto": "VERO: a Falciano del Massico dal marzo 2012 un'ordinanza del sindaco vieta di morire; Roma ha 13 obelischi antichi, piu' di ogni altra citta'. FALSO: nessuna legge vieta il cappuccino dopo pranzo. LEGGENDA: la Bocca morde chi mente.",
+ "voci": {
+  "bocca": {
+   "campione": "compagnia/efisio.flac"
+  }
+ },
+ "scene": [
+  {
+   "titolo": "La mano",
+   "da": 0,
+   "a": 30,
+   "luogo": "monumento",
+   "luce": "mattina",
+   "set": {
+    "di": "bocca",
+    "senza": true,
+    "parla": [
+     [
+      "01",
+      "01>"
+     ],
+     [
+      "03",
+      "03>"
+     ],
+     [
+      "05",
+      "05>"
+     ],
+     [
+      "08",
+      "08>"
+     ]
+    ],
+    "morde": "07>+0.6"
+   },
+   "firma": [
+    {
+     "da": 0,
+     "pos": [
+      0,
+      1.55,
+      2.7
+     ],
+     "guarda": [
+      0,
+      1.68,
+      -2
+     ],
+     "fov": 46,
+     "limiti": false,
+     "mossa": "avanti",
+     "quanto": 0.08
+    },
+    {
+     "da": "02-0.12",
+     "pos": [
+      0.95,
+      1.6,
+      -0.1
+     ],
+     "guarda": [
+      -0.62,
+      1.42,
+      -1.6
+     ],
+     "fov": 42,
+     "limiti": false
+    },
+    {
+     "da": "02>+0.3",
+     "pos": [
+      0,
+      1.5,
+      0.5
+     ],
+     "guarda": [
+      0,
+      1.45,
+      -2
+     ],
+     "fov": 40,
+     "limiti": false,
+     "mossa": "avanti",
+     "quanto": 0.12
+    },
+    {
+     "da": "04-0.12",
+     "pos": [
+      0.95,
+      1.6,
+      -0.1
+     ],
+     "guarda": [
+      -0.62,
+      1.42,
+      -1.6
+     ],
+     "fov": 42,
+     "limiti": false
+    },
+    {
+     "da": "04>+0.3",
+     "pos": [
+      0,
+      1.5,
+      0.5
+     ],
+     "guarda": [
+      0,
+      1.45,
+      -2
+     ],
+     "fov": 40,
+     "limiti": false,
+     "mossa": "avanti",
+     "quanto": 0.12
+    },
+    {
+     "da": "06-0.12",
+     "pos": [
+      0,
+      1.55,
+      2.7
+     ],
+     "guarda": [
+      0,
+      1.68,
+      -2
+     ],
+     "fov": 46,
+     "limiti": false
+    },
+    {
+     "da": "06>+0.15",
+     "pos": [
+      -0.95,
+      1.6,
+      -0.1
+     ],
+     "guarda": [
+      0.62,
+      1.42,
+      -1.6
+     ],
+     "fov": 42,
+     "limiti": false
+    },
+    {
+     "da": "07>+0.35",
+     "pos": [
+      0,
+      1.55,
+      2.7
+     ],
+     "guarda": [
+      0,
+      1.68,
+      -2
+     ],
+     "fov": 46,
+     "limiti": false,
+     "mossa": "schianto"
+    },
+    {
+     "da": "08-0.12",
+     "pos": [
+      0,
+      1.5,
+      0.5
+     ],
+     "guarda": [
+      0,
+      1.45,
+      -2
+     ],
+     "fov": 40,
+     "limiti": false
+    },
+    {
+     "da": "08>+0.3",
+     "pos": [
+      -0.95,
+      1.6,
+      -0.1
+     ],
+     "guarda": [
+      0.62,
+      1.42,
+      -1.6
+     ],
+     "fov": 42,
+     "limiti": false
+    }
+   ],
+   "cartello": [
+    "*TRUE OR FALSE?*",
+    "PUT YOUR HAND IN"
+   ],
+   "chi": {
+    "kelly": {
+     "dove": "manoS"
+    },
+    "brandon": {
+     "dove": "manoD"
+    }
+   },
+   "presenti": {
+    "brandon": [
+     [
+      0,
+      "02>+0.3"
+     ],
+     [
+      "04-0.12",
+      "04>+0.3"
+     ],
+     [
+      "06-0.12",
+      "08-0.12"
+     ],
+     [
+      "08>+0.3",
+      99
+     ]
+    ]
+   }
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "bocca",
+   "testo": "Lie to me, and I *bite.*",
+   "regia": "an ancient stone giant, very deep, slow, amused",
+   "dopo": 0.4
+  },
+  {
+   "n": "02",
+   "chi": "kelly",
+   "testo": "In one Italian town, it is illegal to *die.*",
+   "regia": "an American tourist, reading a strange fact, doubtful",
+   "dopo": 0.6,
+   "faccia": "perplessa"
+  },
+  {
+   "n": "03",
+   "chi": "bocca",
+   "testo": "*True.*",
+   "regia": "deep, satisfied",
+   "dopo": 2.9,
+   "forte": true
+  },
+  {
+   "n": "04",
+   "chi": "kelly",
+   "testo": "Rome has more ancient obelisks than any *city.*",
+   "regia": "braver, faster",
+   "dopo": 0.6,
+   "faccia": "contenta"
+  },
+  {
+   "n": "05",
+   "chi": "bocca",
+   "testo": "*True.*",
+   "regia": "deep, almost bored",
+   "dopo": 2.8
+  },
+  {
+   "n": "06",
+   "chi": "brandon",
+   "testo": "My turn. A cappuccino after lunch is *fine.*",
+   "regia": "an American tourist, relaxed, very sure of himself",
+   "dopo": 0.8,
+   "faccia": "presuntuosa"
+  },
+  {
+   "n": "07",
+   "chi": "brandon",
+   "testo": "What? It's *legal!*",
+   "regia": "nervous laugh",
+   "dopo": 1.4,
+   "faccia": "colpevole"
+  },
+  {
+   "n": "08",
+   "chi": "bocca",
+   "testo": "Legal, yes. *Fine?*",
+   "regia": "low growl, offended",
+   "dopo": 2.6,
+   "forte": true
+  }
+ ],
+ "suono": {
+  "tono": "D",
+  "tema": "segreto",
+  "musica": [
+   {
+    "umore": "mistero",
+    "da": 0,
+    "a": "06-0.1",
+    "esce": "taglio"
+   },
+   {
+    "umore": "tensione",
+    "da": "06>",
+    "a": "07>",
+    "esce": "taglio"
+   }
+  ],
+  "colpi": [
+   [
+    "07>+0.6",
+    "orchestra"
+   ]
+  ],
+  "effetti": [
+   [
+    "02>+0.3",
+    "ticchettio",
+    -4
+   ],
+   [
+    "03",
+    "giusto",
+    -4
+   ],
+   [
+    "04>+0.3",
+    "ticchettio",
+    -4
+   ],
+   [
+    "05",
+    "giusto",
+    -4
+   ],
+   [
+    "06>+0.2",
+    "ticchettio",
+    -2
+   ]
+  ],
+  "zitto": []
+ }
+}

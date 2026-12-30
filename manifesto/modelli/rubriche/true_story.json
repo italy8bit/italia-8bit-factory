@@ -1,0 +1,323 @@
+{
+ "_nota": "Puntata d'esempio della rubrica \"True Story, Italian Edition\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova true_story <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "rubrica": "true_story",
+ "film": "NOME",
+ "titolo": "The Island That Lasted Six Months",
+ "stato": "PROVA",
+ "lingua": "en",
+ "durata": 90,
+ "loop": true,
+ "testi": "manifesto_giorno",
+ "idea": "Una storia vera che sembra inventata, raccontata come al cinema. Un'isola nasce in mare, tutti la vogliono, lei se ne va.",
+ "fatto": "VERO (Wikipedia, Graham Island): l'isola Ferdinandea emerse nel luglio 1831 fra la Sicilia e Pantelleria, fino a 63 metri; la vollero le Due Sicilie, la Gran Bretagna e la Francia; affondo' in pochi mesi (gia' il 17 dicembre 1831 non ce n'era traccia); anni fa fu calata una lapide di marmo che la dice siciliana per sempre, e in sei mesi si ruppe in dodici pezzi. DA CONTROLLARE: l'anno della lapide. INVENTATO: le battute.",
+ "voci": {
+  "x1": {
+   "campione": "narratore.wav"
+  },
+  "x2": {
+   "campione": "compagnia/casanova.flac"
+  }
+ },
+ "scene": [
+  {
+   "titolo": "Il mare che bolle",
+   "da": 0,
+   "a": 16,
+   "luogo": "scogliera",
+   "luce": "temporale",
+   "vita": {
+    "senza": [
+     "coppia"
+    ]
+   },
+   "firma": [
+    {
+     "da": 0,
+     "pos": [
+      1.0,
+      1.7,
+      1.9
+     ],
+     "guarda": [
+      0,
+      1.75,
+      -2.2
+     ],
+     "fov": 46,
+     "limiti": false,
+     "mossa": "avanti",
+     "quanto": 0.08
+    },
+    {
+     "da": "02-0.12"
+    }
+   ],
+   "cartello": [
+    "*SICILY*",
+    "JULY 1831"
+   ],
+   "chi": {
+    "tonio": {
+     "dove": "orlo",
+     "vestito": "pescatore"
+    }
+   }
+  },
+  {
+   "titolo": "Tre bandiere",
+   "da": 16,
+   "a": 50,
+   "luogo": "isola",
+   "luce": "mezzogiorno",
+   "set": {
+    "gente": false
+   },
+   "chi": {
+    "inglese": {
+     "attore": "narratore",
+     "vestito": "gentiluomo",
+     "dove": "sinistra",
+     "voce": "x1"
+    },
+    "francese": {
+     "attore": "casanova",
+     "vestito": "parigino",
+     "dove": "destra",
+     "voce": "x2"
+    },
+    "siciliano": {
+     "attore": "tonio",
+     "vestito": "nobile",
+     "dove": "centro",
+     "voce": "tonio"
+    }
+   }
+  },
+  {
+   "titolo": "Affonda",
+   "da": 50,
+   "a": 70,
+   "luogo": "scogliera",
+   "luce": "tramonto",
+   "chi": {
+    "inglese": {
+     "attore": "narratore",
+     "vestito": "gentiluomo",
+     "dove": "orloS",
+     "voce": "x1"
+    },
+    "siciliano": {
+     "attore": "tonio",
+     "vestito": "nobile",
+     "dove": "orlo",
+     "voce": "tonio"
+    }
+   }
+  },
+  {
+   "titolo": "Laggiu",
+   "da": 70,
+   "a": 90,
+   "luogo": "sottomare",
+   "vita": true,
+   "chi": {
+    "pesce": {
+     "attore": "dino",
+     "vestito": "sub",
+     "dove": "centro"
+    }
+   }
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "narratore",
+   "testo": "In July 1831, the sea near Sicily started to *boil.*",
+   "regia": "low, close, suspense",
+   "dopo": 0.4
+  },
+  {
+   "n": "02",
+   "chi": "tonio",
+   "testo": "I put nothing in the *water.*",
+   "regia": "a fisherman, scared, defending himself",
+   "dopo": 0.7,
+   "faccia": "spaventata"
+  },
+  {
+   "n": "03",
+   "chi": "narratore",
+   "testo": "Then it made an *island.* Black, smoking, sixty metres high. And nobody owned it.",
+   "regia": "calm, wonder growing",
+   "dopo": 0.8
+  },
+  {
+   "n": "04",
+   "chi": "narratore",
+   "testo": "Imagine what happened *next.*",
+   "regia": "smiling, dry",
+   "dopo": 0.7
+  },
+  {
+   "n": "05",
+   "chi": "narratore",
+   "testo": "A man from Sicily landed first. He planted an *oar.*",
+   "regia": "brisk, amused",
+   "dopo": 1.6
+  },
+  {
+   "n": "06",
+   "chi": "narratore",
+   "testo": "The British arrived with a *flag.* They named it after a politician.",
+   "regia": "dry, precise",
+   "dopo": 0.7
+  },
+  {
+   "n": "07",
+   "chi": "narratore",
+   "testo": "The French came with a scientist, a painter, and a third *name.*",
+   "regia": "elegant, amused",
+   "dopo": 0.7
+  },
+  {
+   "n": "08",
+   "chi": "narratore",
+   "testo": "The King of Naples sent a warship too. He called it *Ferdinandea.* After himself.",
+   "regia": "deadpan, slow",
+   "dopo": 1.0
+  },
+  {
+   "n": "09",
+   "chi": "narratore",
+   "testo": "A French geologist said it looked like *champagne* being opened.",
+   "regia": "charmed, light",
+   "dopo": 0.9
+  },
+  {
+   "n": "10",
+   "chi": "narratore",
+   "testo": "One rock. Three names. Warships in the *water.*",
+   "regia": "tension, quick",
+   "dopo": 0.8
+  },
+  {
+   "n": "11",
+   "chi": "tonio",
+   "testo": "It's *ours!* It's in front of my house!",
+   "regia": "loud, offended",
+   "dopo": 0.6,
+   "faccia": "arrabbiata",
+   "gesto": "chevuoi"
+  },
+  {
+   "n": "12",
+   "chi": "narratore",
+   "testo": "They wrote letters. They drew maps. They were ready to *fight.*",
+   "regia": "fast, building",
+   "dopo": 0.7
+  },
+  {
+   "n": "13",
+   "chi": "narratore",
+   "testo": "Nobody asked the *island.*",
+   "regia": "stop, very quiet",
+   "dopo": 1.8,
+   "forte": true
+  },
+  {
+   "n": "14",
+   "chi": "narratore",
+   "testo": "By December, there was *nothing.* It was made of ash. The waves simply took it back.",
+   "regia": "soft, melancholic",
+   "dopo": 2.2
+  },
+  {
+   "n": "15",
+   "chi": "tonio",
+   "testo": "...Who *won?*",
+   "regia": "lost, small voice",
+   "dopo": 1.6,
+   "faccia": "perplessa"
+  },
+  {
+   "n": "16",
+   "chi": "narratore",
+   "testo": "Years later, Sicily lowered a marble plaque to the bottom. It said: *forever ours.*",
+   "regia": "solemn, hiding a smile",
+   "dopo": 2.2
+  },
+  {
+   "n": "17",
+   "chi": "narratore",
+   "testo": "Six months later, it was in twelve *pieces.*",
+   "regia": "flat, perfect timing",
+   "dopo": 1.5,
+   "forte": true
+  },
+  {
+   "n": "18",
+   "chi": "narratore",
+   "testo": "It's still down there. *Waiting.* And sometimes, the water gets warm.",
+   "regia": "whisper, close, threatening and tender",
+   "dopo": 2.0
+  }
+ ],
+ "suono": {
+  "tono": "D",
+  "tema": "mare",
+  "musica": [
+   {
+    "umore": "mistero",
+    "da": 0,
+    "a": "05-0.2",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": "05",
+    "a": "10",
+    "esce": "taglio"
+   },
+   {
+    "umore": "marcia",
+    "da": "10",
+    "a": "13-0.1",
+    "esce": "taglio"
+   },
+   {
+    "umore": "malinconia",
+    "da": "14-0.2",
+    "a": "16",
+    "esce": "taglio"
+   },
+   {
+    "umore": "meraviglia",
+    "da": "16"
+   }
+  ],
+  "colpi": [
+   [
+    "03",
+    "orchestra"
+   ],
+   [
+    "17>+0.1",
+    "sospesa"
+   ]
+  ],
+  "effetti": [
+   [
+    "01>",
+    "tuono",
+    -4
+   ]
+  ],
+  "zitto": [
+   [
+    "12>",
+    "13"
+   ]
+  ]
+ }
+}

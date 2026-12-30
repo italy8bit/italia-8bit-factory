@@ -109,6 +109,8 @@ def primo_montaggio(C, V):
                 dopo = B[L[i + 1]]["da"] if i + 1 < len(L) else a
                 if dopo - b["a"] > .75 and alt and not noi and i < len(L) - 1 and voci.get(B[L[i + 1]]["chi"]) == chi: metti(f"{n}>+0.1", piano="primo", chi=alt, lato=28)      # nella pausa si guarda chi ha appena sentito
         if any(p.get("piano") == "lungo" for p in P): lungo_da = da
+        if s.get("firma"):      # le inquadrature firma di una rubrica, scritte nel copione: stanno in testa alla scena; un ultimo {"da": tempo} da solo dice da dove riprende il montaggio automatico
+            F = s["firma"]; T = [x["da"] for x in F if len(x) == 1]; P = [x for x in F if len(x) > 1] + ([x for x in P if secondo(x["da"], V, inizio) >= secondo(T[-1], V, inizio) - .01] if T else [])
         opz = {"pelle": 2, "calmo": True} | {c: s[c] for c in ("luogo", "luce", "chi", "set", "cose", "azioni", "facce", "guarda", "va", "tiene", "verso", "solo", "sponda", "pelle", "presenti", "vita", "calmo") if c in s} | dict(inquadra=P)
         for n in L:
             if righe[n].get("verso"): opz.setdefault("verso", {})[n] = righe[n]["verso"]

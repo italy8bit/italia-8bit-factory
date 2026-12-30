@@ -63,6 +63,22 @@ def elefante(): return np.tanh(verso(1.5, [(0, 300), (.15, 560), (.5, 690), (.8,
 _e(EFFETTI, "topolino", "squit", .5)(lambda: fila([(i * .13, (lambda t: np.sin(P2 * np.cumsum(5200 + 1500 * np.sin(np.pi * t / .07)) / SR) * np.sin(np.pi * t / .07))(tempo(.07)), 1 - .2 * (i % 2)) for i in range(4)]))
 _e(EFFETTI, "russare", "qualcuno russa (3 s)", .9)(lambda: fila([(0, filtra(np.exp(-((tempo(1.25) * 31) % 1) * 5) - .2 + rumore(1.25, 815) * .5, 130, 1100, 1) * np.interp(tempo(1.25), [0, .35, 1., 1.25], [0, 1, .9, 0]) * 1.5, 1), (1.6, filtra(rumore(1.1, 816), 500, 2600, 1) * np.sin(np.pi * tempo(1.1) / 1.1) ** 1.5 * .5, 1)]))
 _e(EFFETTI, "starnuto", "etciu'")(lambda: fila([(0, filtra(rumore(.35, 817), 700, 3000, 1) * np.linspace(0, 1, int(.35 * SR)) ** 2 * .5, 1), (.46, filtra(rumore(.42, 818), 900, 9000, 1) * np.exp(-tempo(.42) * 8) * 1.6, 1), (.46, verso(.3, [(0, 420), (1, 210)], [(0, [(600, 250, 1), (1500, 400, .7), (2600, 600, .4)]), (1, [(350, 200, 1), (900, 300, .4), (2400, 600, .1)])], SECCO, .4, .3), .8)]))
+# i versi accordati: numeri cercati a tentativi e scelti dal riconoscitore di suoni (versi.json), al posto di quelli scritti a mano qui sopra
+def _versi():
+    import json, os
+    A = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "versi.json"), encoding="utf8")); V = lambda q, s=0: verso(q["d"], q["nota"], q["gola"], q["forza"], q["aspro"], q["fiato"], tuple(q.get("trema", (0, 0, 0))), s)
+    def aria(x, coda, q):      # un po' di spazio attorno: all'aperto, contro un muro
+        n = int(coda * SR); r = np.random.default_rng(5).normal(0, 1, n) * np.exp(-tempo(coda) * 11)[:n]; r[:int(.012 * SR)] = 0; N = len(x) + n; k = 1 << (N - 1).bit_length(); y = filtra(np.fft.irfft(np.fft.rfft(x, k) * np.fft.rfft(r, k), k)[:N], 150, 4500, 1); return np.concatenate([x, np.zeros(n)]) + q * y * np.abs(x).max() / max(1e-9, np.abs(y).max())
+    def cane(p): return aria(somma(3 * p["passo"] + p["d"] + .1, [(i * p["passo"] + (.25 if i > 1 else 0), V(p, i), 1) for i in range(3)]), .5, p["eco"])
+    def gallina(p):
+        f = p["nota"][0][1]; q = dict(p, d=p["ultimo"], nota=[(0, f), (.3, f * p["su"]), (.6, f * p["su"] * .92), (1, f * 1.1)], forza=[(0, 0), (.1, .8), (.4, 1), (1, 0)]); return aria(somma(6 * p["passo"] + p["ultimo"] + .2, [(i * p["passo"] + (.05 if i % 3 == 2 else 0), V(p, i), .6 + .08 * i) for i in range(5)] + [(5.6 * p["passo"], V(q, 9), 1)]), .4, p["eco"])
+    def uno(coda): return lambda p: aria(V(p), coda, p["eco"])
+    def corvo(p): return aria(somma(3 * p["passo"] + .3, [(i * p["passo"], V(p, 30 + i), 1) for i in range(3)]), .6, p["eco"])
+    def maiale(p): return aria(somma(5 * p["passo"] + .4, [(i * p["passo"] + (.12 if i > 1 else 0), V(p, 20 + i), 1 - .15 * (i % 2)) for i in range(5)]), .35, p["eco"])
+    F_ = dict(cane=cane, gallina=gallina, mucca=uno(.6), cavallo=uno(.5), corvo=corvo, maiale=maiale)
+    def pari(x): return x * 1.5 / np.abs(x).max()      # forti come gli altri versi
+    for n, f in F_.items(): EFFETTI[n] = (lambda f=f, p=A[n]: pari(f(p)), *EFFETTI[n][1:])
+_versi()
 # ------------------------------------------------------------------ mezzi
 def passa(y, quando=.5, largo=.16, verso_=1):
     """Qualcosa che arriva, passa e se ne va: volume, colore e lato cambiano insieme."""

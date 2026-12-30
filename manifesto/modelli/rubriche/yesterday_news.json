@@ -1,0 +1,246 @@
+{
+ "_nota": "Puntata d'esempio della rubrica \"Yesterday's News\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova yesterday_news <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "rubrica": "yesterday_news",
+ "film": "NOME",
+ "titolo": "Yesterday's News: The Portrait",
+ "stato": "PROVA",
+ "lingua": "en",
+ "durata": 30,
+ "loop": true,
+ "testi": "manifesto",
+ "idea": "Il telegiornale serio su una notizia vecchia di cinque secoli. Leonardo non ha mai consegnato la Gioconda: e' un caso di tutela del cliente.",
+ "fatto": "VERO: Leonardo comincio' il ritratto verso il 1503, ci lavoro' forse fino al 1517 e non lo consegno' mai alla famiglia Giocondo. INVENTATO: il servizio.",
+ "scene": [
+  {
+   "titolo": "In studio",
+   "da": 0,
+   "a": 5.9,
+   "luogo": "studio",
+   "luce": "onda",
+   "set": {
+    "di": "tg"
+   },
+   "firma": [
+    {
+     "da": 0,
+     "pos": [
+      -0.42,
+      1.35,
+      2.1
+     ],
+     "guarda": [
+      -0.42,
+      1.62,
+      -0.6
+     ],
+     "fov": 40,
+     "limiti": false,
+     "mossa": "avanti",
+     "quanto": 0.08
+    },
+    {
+     "da": "02-0.12"
+    }
+   ],
+   "cartello": [
+    "*YESTERDAY'S NEWS*",
+    "FLORENCE, 1517"
+   ],
+   "chi": {
+    "gualtiero": {
+     "dove": "conduttore",
+     "guarda": "noi"
+    }
+   }
+  },
+  {
+   "titolo": "In diretta",
+   "da": 5.9,
+   "a": 16.1,
+   "luogo": "via",
+   "luce": "mattina",
+   "set": {
+    "regione": "toscana"
+   },
+   "vita": true,
+   "chi": {
+    "renata": {
+     "dove": "sinistra"
+    },
+    "cliente": {
+     "attore": "pantalone",
+     "vestito": "nobile",
+     "dove": "destra",
+     "voce": "pantalone"
+    }
+   },
+   "tiene": {
+    "renata": [
+     [
+      "D",
+      "microfono",
+      -9,
+      99
+     ]
+    ]
+   }
+  },
+  {
+   "titolo": "Il responsabile",
+   "da": 16.1,
+   "a": 21.3,
+   "luogo": "bottega",
+   "vita": true,
+   "chi": {
+    "leonardo": {
+     "dove": "cavalletto"
+    }
+   }
+  },
+  {
+   "titolo": "Di nuovo in studio",
+   "da": 21.3,
+   "a": 30,
+   "luogo": "studio",
+   "luce": "onda",
+   "set": {
+    "di": "tg"
+   },
+   "chi": {
+    "gualtiero": {
+     "dove": "conduttore",
+     "guarda": "noi"
+    }
+   }
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "gualtiero",
+   "testo": "A man ordered a portrait of his *wife.*",
+   "regia": "a pompous news anchor, grave",
+   "dopo": 0.35
+  },
+  {
+   "n": "02",
+   "chi": "gualtiero",
+   "testo": "*Fourteen* years ago.",
+   "regia": "scandalised, slower",
+   "dopo": 0.4,
+   "faccia": "scandalizzata"
+  },
+  {
+   "n": "03",
+   "chi": "renata",
+   "testo": "Sir, what did he *promise* you?",
+   "regia": "a reporter, fast, intense",
+   "dopo": 2.0,
+   "gesto": "microfono"
+  },
+  {
+   "n": "04",
+   "chi": "pantalone",
+   "testo": "Two *weeks.*",
+   "regia": "an old merchant, broken, shaking with rage",
+   "dopo": 0.5,
+   "faccia": "furiosa",
+   "forte": true
+  },
+  {
+   "n": "05",
+   "chi": "pantalone",
+   "testo": "I paid in *advance.*",
+   "regia": "worse, a whisper",
+   "dopo": 0.8,
+   "faccia": "triste"
+  },
+  {
+   "n": "06",
+   "chi": "renata",
+   "testo": "And your *wife?*",
+   "regia": "soft, compassionate",
+   "dopo": 0.6
+  },
+  {
+   "n": "07",
+   "chi": "pantalone",
+   "testo": "She stopped *smiling.*",
+   "regia": "tragic, tiny",
+   "dopo": 0.5,
+   "faccia": "triste"
+  },
+  {
+   "n": "08",
+   "chi": "leonardo",
+   "testo": "It's *almost* finished.",
+   "regia": "a genius caught, very calm, not turning around",
+   "dopo": 1.5,
+   "faccia": "colpevole",
+   "gesto": "dipinge"
+  },
+  {
+   "n": "09",
+   "chi": "leonardo",
+   "testo": "I'm working on the *eyebrows.*",
+   "regia": "proud, dreamy",
+   "dopo": 0.7,
+   "faccia": "fiera"
+  },
+  {
+   "n": "10",
+   "chi": "gualtiero",
+   "testo": "He is still *painting.*",
+   "regia": "deadpan, staring at us",
+   "dopo": 1.4,
+   "faccia": "scettica"
+  },
+  {
+   "n": "11",
+   "chi": "gualtiero",
+   "testo": "And now, *yesterday.*",
+   "regia": "bright, professional, a new subject",
+   "dopo": 1.1
+  }
+ ],
+ "suono": {
+  "tono": "C",
+  "tema": "viaggio",
+  "musica": [
+   {
+    "umore": "marcia",
+    "da": 0,
+    "a": "02>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "racconto",
+    "da": "03-0.3",
+    "a": "07>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "rinascimento",
+    "da": "08-0.3",
+    "a": "09>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "marcia",
+    "da": "10"
+   }
+  ],
+  "colpi": [
+   [
+    0.02,
+    "tada"
+   ],
+   [
+    "04>+0.1",
+    "trombone"
+   ]
+  ],
+  "effetti": [],
+  "zitto": []
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "_nota": "Puntata d'esempio della rubrica \"The Derby\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova derby <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "rubrica": "derby",
+ "film": "NOME",
+ "titolo": "The Derby: Arancino or Arancina?",
+ "stato": "PROVA",
+ "lingua": "en",
+ "durata": 30,
+ "loop": true,
+ "testi": "manifesto_giorno",
+ "idea": "Due vicini litigano per una cosa minuscola che per loro e' tutto. Un terzo risolve mangiandola.",
+ "fatto": "VERO: nella Sicilia orientale (Catania) si dice arancino, al maschile; in quella occidentale (Palermo) arancina, al femminile. La forma a cono di Catania ricorda l'Etna. INVENTATO: il litigio.",
+ "scene": [
+  {
+   "titolo": "Il litigio",
+   "da": 0,
+   "a": 30,
+   "luogo": "via",
+   "luce": "pomeriggio",
+   "set": {
+    "regione": "sicilia"
+   },
+   "vita": true,
+   "firma": [
+    {
+     "da": 0,
+     "pos": [
+      0,
+      1.25,
+      3.5
+     ],
+     "guarda": [
+      0,
+      1.72,
+      0
+     ],
+     "fov": 44,
+     "limiti": false,
+     "mossa": "avanti",
+     "quanto": 0.08
+    },
+    {
+     "da": "02-0.12"
+    }
+   ],
+   "cartello": [
+    "*THE DERBY*",
+    "CATANIA VS PALERMO"
+   ],
+   "chi": {
+    "agata": {
+     "dove": "sinistra"
+    },
+    "tonio": {
+     "dove": "destra",
+     "vestito": "gilettino"
+    },
+    "leo": {
+     "dove": [
+      0,
+      1.25,
+      0
+     ]
+    }
+   },
+   "presenti": {
+    "leo": [
+     [
+      "10-0.8",
+      99
+     ]
+    ]
+   }
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "agata",
+   "testo": "Lovely. An *arancino.*",
+   "regia": "a nun from Catania, sweet, happy",
+   "dopo": 0.4,
+   "faccia": "contenta"
+  },
+  {
+   "n": "02",
+   "chi": "tonio",
+   "testo": "Arancin*A.*",
+   "regia": "a man from Palermo, instant, cold",
+   "dopo": 0.4,
+   "forte": true,
+   "faccia": "scandalizzata"
+  },
+  {
+   "n": "03",
+   "chi": "agata",
+   "testo": "In Catania it is a *man.* It has a point. Like the volcano.",
+   "regia": "proud, patient",
+   "dopo": 0.6,
+   "faccia": "fiera"
+  },
+  {
+   "n": "04",
+   "chi": "tonio",
+   "testo": "In Palermo she is *round.* Like an orange.",
+   "regia": "poetic, offended",
+   "dopo": 0.5,
+   "gesto": "spiega"
+  },
+  {
+   "n": "05",
+   "chi": "tonio",
+   "testo": "And you can *eat* an orange. Can you eat a volcano?",
+   "regia": "triumphant, his best argument",
+   "dopo": 0.5,
+   "faccia": "trionfante"
+  },
+  {
+   "n": "06",
+   "chi": "agata",
+   "testo": "*Watch* me.",
+   "regia": "very quiet, very serious",
+   "dopo": 0.9,
+   "forte": true,
+   "faccia": "sospettosa"
+  },
+  {
+   "n": "07",
+   "chi": "agata",
+   "testo": "I am a *nun.* I forgive you.",
+   "regia": "sweet, freezing",
+   "dopo": 0.7,
+   "faccia": "furba",
+   "gesto": "prega"
+  },
+  {
+   "n": "08",
+   "chi": "tonio",
+   "testo": "I don't *want* to be forgiven!",
+   "regia": "exploding",
+   "dopo": 0.4,
+   "faccia": "furiosa",
+   "gesto": "esaspera"
+  },
+  {
+   "n": "09",
+   "chi": "agata",
+   "testo": "Then you will be *wrong.* Forever.",
+   "regia": "serene",
+   "dopo": 0.6,
+   "forte": true
+  },
+  {
+   "n": "10",
+   "chi": "leo",
+   "testo": "It was a *ball.*",
+   "regia": "a little boy, mouth full, factual",
+   "dopo": 1.6,
+   "faccia": "golosa"
+  },
+  {
+   "n": "11",
+   "chi": "leo",
+   "testo": "It was *good.*",
+   "regia": "satisfied",
+   "dopo": 0.7,
+   "faccia": "beata"
+  }
+ ],
+ "suono": {
+  "tono": "D",
+  "tema": "mare",
+  "musica": [
+   {
+    "umore": "tarantella",
+    "da": 0,
+    "a": "02",
+    "esce": "taglio"
+   },
+   {
+    "umore": "duello",
+    "da": "03",
+    "a": "09>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": "10>"
+   }
+  ],
+  "colpi": [
+   [
+    "02>+0.05",
+    "spade"
+   ],
+   [
+    "10>+0.1",
+    "trombone"
+   ]
+  ],
+  "effetti": [
+   [
+    "10-0.6",
+    "morso",
+    -2
+   ]
+  ],
+  "zitto": [
+   [
+    "09>",
+    "10"
+   ]
+  ]
+ }
+}

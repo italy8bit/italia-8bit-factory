@@ -1,0 +1,188 @@
+{
+ "_nota": "Puntata d'esempio della rubrica \"Speak Italian Without Speaking\" [PROPOSTA]: le battute aspettano l'ok di Giulio. Per una puntata nuova: python3 -m manifesto.rubrica nuova hands <film>, poi si cambiano battute, persone e cartello; struttura, luogo e suoni restano.",
+ "rubrica": "hands",
+ "film": "NOME",
+ "titolo": "Lesson 1: What Do You Want?",
+ "stato": "PROVA",
+ "lingua": "en",
+ "durata": 30,
+ "loop": true,
+ "testi": "manifesto",
+ "idea": "La professoressa Teresa insegna l'italiano senza parole: un gesto per puntata, e l'errore di chi lo prova.",
+ "fatto": "VERO: la mano a carciofo vuol dire 'ma che vuoi?', 'che cosa dici?', e non 'buono'. I significati vanno fatti rileggere a Giulio.",
+ "scene": [
+  {
+   "titolo": "La lezione",
+   "da": 0,
+   "a": 30,
+   "luogo": "scuola",
+   "luce": "giorno",
+   "firma": [
+    {
+     "da": 0,
+     "pos": [
+      -0.2,
+      1.45,
+      1.5
+     ],
+     "guarda": [
+      -0.2,
+      1.85,
+      -2
+     ],
+     "fov": 46,
+     "limiti": false,
+     "mossa": "avanti",
+     "quanto": 0.08
+    },
+    {
+     "da": "02-0.12"
+    }
+   ],
+   "cartello": [
+    "*LESSON 1*",
+    "NO TALKING"
+   ],
+   "vita": true,
+   "chi": {
+    "teresa": {
+     "dove": "maestra"
+    },
+    "kelly": {
+     "dove": "interrogato"
+    }
+   }
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "teresa",
+   "testo": "Italian. Lesson one. *Close* your mouth.",
+   "regia": "a strict Florentine teacher, elegant, dry",
+   "dopo": 0.35
+  },
+  {
+   "n": "02",
+   "chi": "teresa",
+   "testo": "*This.*",
+   "regia": "one word, showing something sacred",
+   "dopo": 0.7,
+   "gesto": "chevuoi",
+   "faccia": "scettica"
+  },
+  {
+   "n": "03",
+   "chi": "kelly",
+   "testo": "I know it! It means *delicious!*",
+   "regia": "an American student, thrilled",
+   "dopo": 0.7,
+   "gesto": "chevuoi",
+   "faccia": "brilla"
+  },
+  {
+   "n": "04",
+   "chi": "teresa",
+   "testo": "*No.*",
+   "regia": "instant, quiet, final",
+   "dopo": 0.5,
+   "forte": true,
+   "faccia": "delusa"
+  },
+  {
+   "n": "05",
+   "chi": "teresa",
+   "testo": "Slow, it means: what do you *want?*",
+   "regia": "patient, precise",
+   "dopo": 0.7,
+   "gesto": "chevuoi"
+  },
+  {
+   "n": "06",
+   "chi": "teresa",
+   "testo": "Fast, it means: *what* do you want?!",
+   "regia": "suddenly furious, then calm",
+   "dopo": 0.5,
+   "gesto": "chevuoi",
+   "faccia": "furiosa"
+  },
+  {
+   "n": "07",
+   "chi": "teresa",
+   "testo": "The *volume* is in the wrist.",
+   "regia": "calm again, like a doctor",
+   "dopo": 1.0,
+   "faccia": "fiera"
+  },
+  {
+   "n": "08",
+   "chi": "kelly",
+   "testo": "And with *two* hands?",
+   "regia": "curious, innocent",
+   "dopo": 0.8,
+   "gesto": "esaspera"
+  },
+  {
+   "n": "09",
+   "chi": "teresa",
+   "testo": "That is for *family.*",
+   "regia": "lowering her voice, grave",
+   "dopo": 1.2,
+   "forte": true,
+   "faccia": "spaventata"
+  },
+  {
+   "n": "10",
+   "chi": "teresa",
+   "testo": "Homework: order a coffee. In *silence.*",
+   "regia": "brisk again",
+   "dopo": 1.4,
+   "faccia": "fiera"
+  }
+ ],
+ "suono": {
+  "tono": "G",
+  "tema": "casa",
+  "musica": [
+   {
+    "umore": "settecento",
+    "da": 0,
+    "a": "02",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": "03",
+    "a": "08>",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": "10"
+   }
+  ],
+  "colpi": [
+   [
+    "04>+0.05",
+    "sbadabum"
+   ],
+   [
+    "09-0.4",
+    "sospesa"
+   ]
+  ],
+  "effetti": [
+   [
+    0.05,
+    "campanella",
+    -6
+   ]
+  ],
+  "zitto": [
+   [
+    "08>",
+    "09"
+   ]
+  ]
+ }
+}
