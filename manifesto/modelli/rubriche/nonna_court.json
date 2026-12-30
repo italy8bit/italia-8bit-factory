@@ -74,7 +74,8 @@
    "testo": "You put *cream.* In the carbonara.",
    "regia": "low, slow, cold, a judge reading a terrible crime",
    "dopo": 0.4,
-   "faccia": "scettica"
+   "faccia": "scettica",
+   "filo": "apre A"
   },
   {
    "n": "02",
@@ -82,7 +83,8 @@
    "testo": "It's... *creamier?*",
    "regia": "an American tourist, hopeful, nervous, tiny smile",
    "dopo": 0.6,
-   "faccia": "colpevole"
+   "faccia": "colpevole",
+   "filo": "tira A"
   },
   {
    "n": "03",
@@ -91,14 +93,16 @@
    "regia": "a young lawyer, pleading, already losing",
    "dopo": 0.5,
    "faccia": "colpevole",
-   "gesto": "tiprego"
+   "gesto": "tiprego",
+   "filo": "tira A"
   },
   {
    "n": "04",
    "chi": "nonna",
    "testo": "Call the *witness.*",
    "regia": "dry, commanding",
-   "dopo": 0.6
+   "dopo": 0.6,
+   "filo": "apre B"
   },
   {
    "n": "05",
@@ -107,7 +111,8 @@
    "regia": "quiet, wounded, dangerous, pointing at a hen",
    "dopo": 1.4,
    "faccia": "delusa",
-   "gesto": "indica"
+   "gesto": "indica",
+   "filo": "paga B (risata)"
   },
   {
    "n": "06",
@@ -115,7 +120,8 @@
    "testo": "What is the *sentence?*",
    "regia": "terrified whisper",
    "dopo": 0.6,
-   "faccia": "spaventata"
+   "faccia": "spaventata",
+   "filo": "tira A"
   },
   {
    "n": "07",
@@ -124,7 +130,8 @@
    "regia": "solemn, final, a verdict",
    "dopo": 0.8,
    "forte": true,
-   "faccia": "fiera"
+   "faccia": "fiera",
+   "filo": "paga A (svolta), apre C"
   },
   {
    "n": "08",
@@ -132,7 +139,8 @@
    "testo": "That's it? *Lunch?*",
    "regia": "relieved, laughing",
    "dopo": 0.5,
-   "faccia": "ride"
+   "faccia": "ride",
+   "filo": "tira C"
   },
   {
    "n": "09",
@@ -141,7 +149,8 @@
    "regia": "sweet and terrible, very quiet",
    "dopo": 0.9,
    "forte": true,
-   "faccia": "furba"
+   "faccia": "furba",
+   "filo": "paga C (risata)"
   },
   {
    "n": "10",
@@ -149,7 +158,8 @@
    "testo": "And *you.* What do you put in it?",
    "regia": "turning slowly to the audience, suspicious",
    "dopo": 1.0,
-   "faccia": "sospettosa"
+   "faccia": "sospettosa",
+   "filo": "apre D"
   }
  ],
  "suono": {
@@ -201,5 +211,14 @@
     "05"
    ]
   ]
- }
+ },
+ "fili": {
+  "A": "Quale sarà la condanna?",
+  "B": "Chi è il testimone?",
+  "C": "Tutto qui?",
+  "D": "E tu, che cosa ci metti?"
+ },
+ "aperti": [
+  "D"
+ ]
 }

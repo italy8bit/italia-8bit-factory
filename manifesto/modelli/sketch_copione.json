@@ -1,5 +1,5 @@
 {
- "_nota": "Traccia da completare: qui ci sono solo le battute chiave. Per 30 s servono 55-65 parole (guida: GUIDA.md, nomi: NOMI.md).",
+ "_nota": "Traccia da completare: qui ci sono solo le battute chiave. Per 30 s servono 35-50 parole. Il filo di ogni battuta: STORYTELLING.md (guida: GUIDA.md, nomi: NOMI.md).",
  "film": "NOME",
  "titolo": "...",
  "stato": "PROVA",
@@ -16,6 +16,15 @@
   "nonna": {
    "campione": "nonna.wav"
   }
+ },
+ "gioco": "Se ... e' vero, allora ...",
+ "vuole": {
+  "nonna": "che mangi ancora",
+  "lei": "alzarsi da tavola"
+ },
+ "fili": {
+  "A": "La lascerà andare?",
+  "B": "Le è piaciuto?"
  },
  "scene": [
   {
@@ -42,7 +51,8 @@
    "testo": "You didn't *finish.*",
    "regia": "stern, slow, disappointed",
    "dopo": 0.3,
-   "faccia": "scettica"
+   "faccia": "scettica",
+   "filo": "apre A"
   },
   {
    "n": "02",
@@ -50,7 +60,8 @@
    "testo": "Nonna, it's my *third* plate.",
    "regia": "begging, exhausted",
    "dopo": 0.4,
-   "faccia": "stanca"
+   "faccia": "stanca",
+   "filo": "tira A"
   },
   {
    "n": "03",
@@ -58,7 +69,8 @@
    "testo": "So you don't *like* it.",
    "regia": "quiet, wounded, dangerous",
    "dopo": 0.8,
-   "faccia": "triste"
+   "faccia": "triste",
+   "filo": "tira A, apre B"
   },
   {
    "n": "04",
@@ -66,7 +78,8 @@
    "testo": "I *love* it!",
    "regia": "panicking, too fast",
    "dopo": 0.2,
-   "faccia": "spaventata"
+   "faccia": "spaventata",
+   "filo": "paga B (risata)"
   },
   {
    "n": "05",
@@ -75,7 +88,8 @@
    "regia": "warm, victorious",
    "dopo": 0.9,
    "forte": true,
-   "faccia": "contenta"
+   "faccia": "contenta",
+   "filo": "tira A"
   },
   {
    "n": "06",
@@ -83,7 +97,8 @@
    "testo": "I made *more.*",
    "regia": "sweet, final",
    "dopo": 0.5,
-   "gesto": "porge"
+   "gesto": "porge",
+   "filo": "paga A (svolta)"
   }
  ],
  "suono": {

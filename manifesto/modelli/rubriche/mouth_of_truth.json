@@ -244,7 +244,8 @@
    "chi": "bocca",
    "testo": "Lie to me, and I *bite.*",
    "regia": "an ancient stone giant, very deep, slow, amused",
-   "dopo": 0.4
+   "dopo": 0.4,
+   "filo": "apre A"
   },
   {
    "n": "02",
@@ -252,7 +253,8 @@
    "testo": "In one Italian town, it is illegal to *die.*",
    "regia": "an American tourist, reading a strange fact, doubtful",
    "dopo": 0.6,
-   "faccia": "perplessa"
+   "faccia": "perplessa",
+   "filo": "apre B"
   },
   {
    "n": "03",
@@ -260,7 +262,8 @@
    "testo": "*True.*",
    "regia": "deep, satisfied",
    "dopo": 2.9,
-   "forte": true
+   "forte": true,
+   "filo": "paga B (verità)"
   },
   {
    "n": "04",
@@ -268,14 +271,16 @@
    "testo": "Rome has more ancient obelisks than any *city.*",
    "regia": "braver, faster",
    "dopo": 0.6,
-   "faccia": "contenta"
+   "faccia": "contenta",
+   "filo": "apre C"
   },
   {
    "n": "05",
    "chi": "bocca",
    "testo": "*True.*",
    "regia": "deep, almost bored",
-   "dopo": 2.8
+   "dopo": 2.8,
+   "filo": "paga C (verità)"
   },
   {
    "n": "06",
@@ -283,7 +288,8 @@
    "testo": "My turn. A cappuccino after lunch is *fine.*",
    "regia": "an American tourist, relaxed, very sure of himself",
    "dopo": 0.8,
-   "faccia": "presuntuosa"
+   "faccia": "presuntuosa",
+   "filo": "tira A"
   },
   {
    "n": "07",
@@ -291,7 +297,8 @@
    "testo": "What? It's *legal!*",
    "regia": "nervous laugh",
    "dopo": 1.4,
-   "faccia": "colpevole"
+   "faccia": "colpevole",
+   "filo": "tira A"
   },
   {
    "n": "08",
@@ -299,7 +306,8 @@
    "testo": "Legal, yes. *Fine?*",
    "regia": "low growl, offended",
    "dopo": 2.6,
-   "forte": true
+   "forte": true,
+   "filo": "paga A (risata)"
   }
  ],
  "suono": {
@@ -353,5 +361,10 @@
    ]
   ],
   "zitto": []
+ },
+ "fili": {
+  "A": "Chi verrà morso?",
+  "B": "È vietato morire?",
+  "C": "Più obelischi di tutti?"
  }
 }

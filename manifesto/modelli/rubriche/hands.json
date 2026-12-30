@@ -60,7 +60,8 @@
    "chi": "teresa",
    "testo": "Italian. Lesson one. *Close* your mouth.",
    "regia": "a strict Florentine teacher, elegant, dry",
-   "dopo": 0.35
+   "dopo": 0.35,
+   "filo": "apre A"
   },
   {
    "n": "02",
@@ -69,7 +70,8 @@
    "regia": "one word, showing something sacred",
    "dopo": 0.7,
    "gesto": "chevuoi",
-   "faccia": "scettica"
+   "faccia": "scettica",
+   "filo": "tira A"
   },
   {
    "n": "03",
@@ -78,7 +80,8 @@
    "regia": "an American student, thrilled",
    "dopo": 0.7,
    "gesto": "chevuoi",
-   "faccia": "brilla"
+   "faccia": "brilla",
+   "filo": "tira A"
   },
   {
    "n": "04",
@@ -87,7 +90,8 @@
    "regia": "instant, quiet, final",
    "dopo": 0.5,
    "forte": true,
-   "faccia": "delusa"
+   "faccia": "delusa",
+   "filo": "paga A (risata), apre A"
   },
   {
    "n": "05",
@@ -95,7 +99,8 @@
    "testo": "Slow, it means: what do you *want?*",
    "regia": "patient, precise",
    "dopo": 0.7,
-   "gesto": "chevuoi"
+   "gesto": "chevuoi",
+   "filo": "tira A"
   },
   {
    "n": "06",
@@ -104,7 +109,8 @@
    "regia": "suddenly furious, then calm",
    "dopo": 0.5,
    "gesto": "chevuoi",
-   "faccia": "furiosa"
+   "faccia": "furiosa",
+   "filo": "paga A (verità)"
   },
   {
    "n": "07",
@@ -112,7 +118,8 @@
    "testo": "The *volume* is in the wrist.",
    "regia": "calm again, like a doctor",
    "dopo": 1.0,
-   "faccia": "fiera"
+   "faccia": "fiera",
+   "filo": "paga A (risata)"
   },
   {
    "n": "08",
@@ -120,7 +127,8 @@
    "testo": "And with *two* hands?",
    "regia": "curious, innocent",
    "dopo": 0.8,
-   "gesto": "esaspera"
+   "gesto": "esaspera",
+   "filo": "apre B"
   },
   {
    "n": "09",
@@ -129,7 +137,8 @@
    "regia": "lowering her voice, grave",
    "dopo": 1.2,
    "forte": true,
-   "faccia": "spaventata"
+   "faccia": "spaventata",
+   "filo": "paga B (risata), apre C"
   },
   {
    "n": "10",
@@ -137,7 +146,8 @@
    "testo": "Homework: order a coffee. In *silence.*",
    "regia": "brisk again",
    "dopo": 1.4,
-   "faccia": "fiera"
+   "faccia": "fiera",
+   "filo": "tira C"
   }
  ],
  "suono": {
@@ -184,5 +194,13 @@
     "09"
    ]
   ]
- }
+ },
+ "fili": {
+  "A": "Che cosa vuol dire quel gesto?",
+  "B": "E con due mani?",
+  "C": "Ci provi anche tu?"
+ },
+ "aperti": [
+  "C"
+ ]
 }

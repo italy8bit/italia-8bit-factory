@@ -120,7 +120,8 @@
    "chi": "gualtiero",
    "testo": "A man ordered a portrait of his *wife.*",
    "regia": "a pompous news anchor, grave",
-   "dopo": 0.35
+   "dopo": 0.35,
+   "filo": "apre A"
   },
   {
    "n": "02",
@@ -128,7 +129,8 @@
    "testo": "*Fourteen* years ago.",
    "regia": "scandalised, slower",
    "dopo": 0.4,
-   "faccia": "scandalizzata"
+   "faccia": "scandalizzata",
+   "filo": "paga A (risata), apre B"
   },
   {
    "n": "03",
@@ -136,7 +138,8 @@
    "testo": "Sir, what did he *promise* you?",
    "regia": "a reporter, fast, intense",
    "dopo": 2.0,
-   "gesto": "microfono"
+   "gesto": "microfono",
+   "filo": "apre C"
   },
   {
    "n": "04",
@@ -145,7 +148,8 @@
    "regia": "an old merchant, broken, shaking with rage",
    "dopo": 0.5,
    "faccia": "furiosa",
-   "forte": true
+   "forte": true,
+   "filo": "paga C (risata)"
   },
   {
    "n": "05",
@@ -153,14 +157,16 @@
    "testo": "I paid in *advance.*",
    "regia": "worse, a whisper",
    "dopo": 0.8,
-   "faccia": "triste"
+   "faccia": "triste",
+   "filo": "tira B"
   },
   {
    "n": "06",
    "chi": "renata",
    "testo": "And your *wife?*",
    "regia": "soft, compassionate",
-   "dopo": 0.6
+   "dopo": 0.6,
+   "filo": "apre D"
   },
   {
    "n": "07",
@@ -168,7 +174,8 @@
    "testo": "She stopped *smiling.*",
    "regia": "tragic, tiny",
    "dopo": 0.5,
-   "faccia": "triste"
+   "faccia": "triste",
+   "filo": "paga D (risata)"
   },
   {
    "n": "08",
@@ -177,7 +184,8 @@
    "regia": "a genius caught, very calm, not turning around",
    "dopo": 1.5,
    "faccia": "colpevole",
-   "gesto": "dipinge"
+   "gesto": "dipinge",
+   "filo": "tira B"
   },
   {
    "n": "09",
@@ -185,7 +193,8 @@
    "testo": "I'm working on the *eyebrows.*",
    "regia": "proud, dreamy",
    "dopo": 0.7,
-   "faccia": "fiera"
+   "faccia": "fiera",
+   "filo": "tira B"
   },
   {
    "n": "10",
@@ -193,14 +202,16 @@
    "testo": "He is still *painting.*",
    "regia": "deadpan, staring at us",
    "dopo": 1.4,
-   "faccia": "scettica"
+   "faccia": "scettica",
+   "filo": "paga B (risata), apre E"
   },
   {
    "n": "11",
    "chi": "gualtiero",
    "testo": "And now, *yesterday.*",
    "regia": "bright, professional, a new subject",
-   "dopo": 1.1
+   "dopo": 1.1,
+   "filo": "tira E"
   }
  ],
  "suono": {
@@ -242,5 +253,15 @@
   ],
   "effetti": [],
   "zitto": []
- }
+ },
+ "fili": {
+  "A": "Che cosa è successo al ritratto?",
+  "B": "Arriverà mai?",
+  "C": "Che cosa gli aveva promesso?",
+  "D": "E la moglie?",
+  "E": "La prossima notizia?"
+ },
+ "aperti": [
+  "E"
+ ]
 }

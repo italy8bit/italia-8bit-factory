@@ -55,8 +55,9 @@ previsione: non sappiamo ancora quale funzionerà.
 - **Fatto vero** in ogni puntata storica, scritto nel copione alla voce `fatto`: che cosa è vero, che cosa è leggenda, che
   cosa è inventato. Buono anche per la descrizione o il primo commento.
 - **Si prendono in giro le abitudini, mai le persone**: il turista è simpatico, l'impiegato pure.
-- **Loop**: l'ultima immagine torna nella prima.
-- Le battute si contano: circa 60 parole in 30 s. Se ce ne sono di più, si taglia.
+- **Loop**: l'ultima immagine torna nella prima, se non rovina il finale (Giulio, 30/12: "Un film può anche finire senza loop"). Il test è in `STORYTELLING.md`, 5.
+- Le battute si contano: 35-50 parole in 30 s. Se ce ne sono di più, si taglia.
+- **Lo scheletro** è quello di `STORYTELLING.md`: ogni esempio ha già i suoi fili, si controllano con `python3 -m manifesto.storia <rubrica>`.
 - Il colore della copertina lo sceglie il preset, diverso da quelle vicine.
 
 ---

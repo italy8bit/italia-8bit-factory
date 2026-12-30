@@ -80,7 +80,8 @@
    "testo": "Lovely. An *arancino.*",
    "regia": "a nun from Catania, sweet, happy",
    "dopo": 0.4,
-   "faccia": "contenta"
+   "faccia": "contenta",
+   "filo": "apre A"
   },
   {
    "n": "02",
@@ -89,7 +90,8 @@
    "regia": "a man from Palermo, instant, cold",
    "dopo": 0.4,
    "forte": true,
-   "faccia": "scandalizzata"
+   "faccia": "scandalizzata",
+   "filo": "tira A"
   },
   {
    "n": "03",
@@ -97,7 +99,8 @@
    "testo": "In Catania it is a *man.* It has a point. Like the volcano.",
    "regia": "proud, patient",
    "dopo": 0.6,
-   "faccia": "fiera"
+   "faccia": "fiera",
+   "filo": "tira A"
   },
   {
    "n": "04",
@@ -105,7 +108,8 @@
    "testo": "In Palermo she is *round.* Like an orange.",
    "regia": "poetic, offended",
    "dopo": 0.5,
-   "gesto": "spiega"
+   "gesto": "spiega",
+   "filo": "tira A"
   },
   {
    "n": "05",
@@ -113,7 +117,8 @@
    "testo": "And you can *eat* an orange. Can you eat a volcano?",
    "regia": "triumphant, his best argument",
    "dopo": 0.5,
-   "faccia": "trionfante"
+   "faccia": "trionfante",
+   "filo": "apre B"
   },
   {
    "n": "06",
@@ -122,7 +127,8 @@
    "regia": "very quiet, very serious",
    "dopo": 0.9,
    "forte": true,
-   "faccia": "sospettosa"
+   "faccia": "sospettosa",
+   "filo": "paga B (risata)"
   },
   {
    "n": "07",
@@ -131,7 +137,8 @@
    "regia": "sweet, freezing",
    "dopo": 0.7,
    "faccia": "furba",
-   "gesto": "prega"
+   "gesto": "prega",
+   "filo": "tira A"
   },
   {
    "n": "08",
@@ -140,7 +147,8 @@
    "regia": "exploding",
    "dopo": 0.4,
    "faccia": "furiosa",
-   "gesto": "esaspera"
+   "gesto": "esaspera",
+   "filo": "tira A"
   },
   {
    "n": "09",
@@ -148,7 +156,8 @@
    "testo": "Then you will be *wrong.* Forever.",
    "regia": "serene",
    "dopo": 0.6,
-   "forte": true
+   "forte": true,
+   "filo": "tira A"
   },
   {
    "n": "10",
@@ -156,7 +165,8 @@
    "testo": "It was a *ball.*",
    "regia": "a little boy, mouth full, factual",
    "dopo": 1.6,
-   "faccia": "golosa"
+   "faccia": "golosa",
+   "filo": "paga A (svolta), apre A"
   },
   {
    "n": "11",
@@ -164,7 +174,8 @@
    "testo": "It was *good.*",
    "regia": "satisfied",
    "dopo": 0.7,
-   "faccia": "beata"
+   "faccia": "beata",
+   "filo": "paga A (risata)"
   }
  ],
  "suono": {
@@ -211,5 +222,9 @@
     "10"
    ]
   ]
+ },
+ "fili": {
+  "A": "Chi ha ragione?",
+  "B": "E un vulcano, si mangia?"
  }
 }

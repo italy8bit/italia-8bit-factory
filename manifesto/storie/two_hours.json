@@ -1,0 +1,30 @@
+{
+ "fili": {
+  "A": "Farà il bagno?",
+  "B": "Perché due ore?",
+  "C": "Che fine ha fatto Carla?"
+ },
+ "filo": {
+  "01": "apre A",
+  "02": "tira A",
+  "03": "tira A",
+  "04": "apre B",
+  "05": "tira B",
+  "06": "paga B (risata)",
+  "07": "tira A",
+  "08": "tira A",
+  "09": "tira A",
+  "10": "tira A",
+  "11": "tira A",
+  "12": "apre C",
+  "13": "tira C",
+  "14": "paga C (risata)",
+  "15": "tira A",
+  "16": "paga A (gesto), apre A",
+  "17": "tira A",
+  "18": "tira A",
+  "19": "tira A",
+  "20": "paga A (risata)"
+ },
+ "eventi": []
+}

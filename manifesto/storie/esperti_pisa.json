@@ -1,0 +1,21 @@
+{
+ "fili": {
+  "A": "Pende o non pende?",
+  "B": "Chi è quello con le braccia avanti?"
+ },
+ "filo": {
+  "01": "apre A",
+  "02": "tira A",
+  "03": "tira A",
+  "04": "tira A",
+  "05": "tira A",
+  "06": "tira A",
+  "07": "tira A",
+  "08": "apre B",
+  "09": "paga B (risata)"
+ },
+ "eventi": [],
+ "aperti": [
+  "A"
+ ]
+}

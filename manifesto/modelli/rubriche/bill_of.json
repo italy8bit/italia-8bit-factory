@@ -100,7 +100,8 @@
    "testo": "It's *perfect.*",
    "regia": "a rich politician, 60, moved, looking up, breathless",
    "dopo": 0.4,
-   "faccia": "estasiata"
+   "faccia": "estasiata",
+   "filo": "apre A"
   },
   {
    "n": "02",
@@ -109,7 +110,8 @@
    "regia": "small, careful, the worst word in the world",
    "dopo": 1.6,
    "forte": true,
-   "faccia": "perplessa"
+   "faccia": "perplessa",
+   "filo": "tira A"
   },
   {
    "n": "03",
@@ -117,7 +119,8 @@
    "testo": "*Almost.*",
    "regia": "a tired sculptor, repeating it, very low, eyes closed",
    "dopo": 1.3,
-   "faccia": "stanca"
+   "faccia": "stanca",
+   "filo": "tira A"
   },
   {
    "n": "04",
@@ -125,7 +128,8 @@
    "testo": "The nose. It's a bit *big.*",
    "regia": "polite, apologetic, not sorry at all",
    "dopo": 0.7,
-   "gesto": "idea"
+   "gesto": "idea",
+   "filo": "paga A (risata), apre B"
   },
   {
    "n": "05",
@@ -133,7 +137,8 @@
    "testo": "He is *five metres tall.* Everything is a bit big.",
    "regia": "slow, explaining to a child, holding back",
    "dopo": 0.6,
-   "faccia": "scettica"
+   "faccia": "scettica",
+   "filo": "tira B"
   },
   {
    "n": "06",
@@ -141,7 +146,8 @@
    "testo": "I'm just the *client.*",
    "regia": "smiling, hands up, innocent",
    "dopo": 0.5,
-   "faccia": "furba"
+   "faccia": "furba",
+   "filo": "tira B"
   },
   {
    "n": "07",
@@ -149,14 +155,16 @@
    "testo": "Three years. One block of marble that *nobody* wanted.",
    "regia": "proud, exhausted",
    "dopo": 0.7,
-   "faccia": "fiera"
+   "faccia": "fiera",
+   "filo": "tira B"
   },
   {
    "n": "08",
    "chi": "priamo",
    "testo": "And one *nose.*",
    "regia": "quick, bright",
-   "dopo": 0.5
+   "dopo": 0.5,
+   "filo": "tira B"
   },
   {
    "n": "09",
@@ -164,7 +172,8 @@
    "testo": "...Give me five *minutes.*",
    "regia": "resigned, dangerous calm",
    "dopo": 1.3,
-   "faccia": "annoiata"
+   "faccia": "annoiata",
+   "filo": "tira B"
   },
   {
    "n": "10",
@@ -172,14 +181,16 @@
    "testo": "Is it *smaller?*",
    "regia": "shouting up, excited",
    "dopo": 4.2,
-   "gesto": "chiama"
+   "gesto": "chiama",
+   "filo": "tira B"
   },
   {
    "n": "11",
    "chi": "michelangelo",
    "testo": "What do you *think?*",
    "regia": "shouting back from above, bored",
-   "dopo": 0.6
+   "dopo": 0.6,
+   "filo": "tira B"
   },
   {
    "n": "12",
@@ -188,7 +199,8 @@
    "regia": "in tears, total victory",
    "dopo": 1.4,
    "forte": true,
-   "faccia": "commossa"
+   "faccia": "commossa",
+   "filo": "paga B (risata), apre B"
   },
   {
    "n": "13",
@@ -197,7 +209,8 @@
    "regia": "whispering to the audience, sly",
    "dopo": 0.7,
    "faccia": "furba",
-   "gesto": "sussurra"
+   "gesto": "sussurra",
+   "filo": "paga B (svolta), apre C"
   },
   {
    "n": "14",
@@ -206,7 +219,8 @@
    "regia": "explaining to the crowd, enormously pleased",
    "dopo": 1.0,
    "faccia": "presuntuosa",
-   "gesto": "spiega"
+   "gesto": "spiega",
+   "filo": "tira C"
   },
   {
    "n": "15",
@@ -214,7 +228,8 @@
    "testo": "...*Clearly.*",
    "regia": "without moving his lips",
    "dopo": 1.0,
-   "faccia": "stanca"
+   "faccia": "stanca",
+   "filo": "tira C"
   },
   {
    "n": "16",
@@ -222,14 +237,16 @@
    "testo": "How much for the *change?*",
    "regia": "cautious, taking out his purse",
    "dopo": 1.0,
-   "gesto": "soldi"
+   "gesto": "soldi",
+   "filo": "tira C"
   },
   {
    "n": "17",
    "chi": "michelangelo",
    "testo": "The first one is *free.*",
    "regia": "generous, tired",
-   "dopo": 0.8
+   "dopo": 0.8,
+   "filo": "tira C"
   },
   {
    "n": "18",
@@ -237,7 +254,8 @@
    "testo": "Wonderful! So... could he wear *trousers?*",
    "regia": "delighted, a new idea",
    "dopo": 1.8,
-   "faccia": "brilla"
+   "faccia": "brilla",
+   "filo": "tira C"
   },
   {
    "n": "19",
@@ -246,7 +264,8 @@
    "regia": "very low, final",
    "dopo": 2.6,
    "forte": true,
-   "faccia": "arrabbiata"
+   "faccia": "arrabbiata",
+   "filo": "paga C (risata)"
   }
  ],
  "suono": {
@@ -315,5 +334,10 @@
     "19"
    ]
   ]
+ },
+ "fili": {
+  "A": "Il cliente è contento?",
+  "B": "Michelangelo toccherà il naso?",
+  "C": "Chi l'avrà vinta?"
  }
 }

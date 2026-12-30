@@ -135,7 +135,8 @@
    "chi": "narratore",
    "testo": "In July 1831, the sea near Sicily started to *boil.*",
    "regia": "low, close, suspense",
-   "dopo": 0.4
+   "dopo": 0.4,
+   "filo": "apre B"
   },
   {
    "n": "02",
@@ -143,63 +144,72 @@
    "testo": "I put nothing in the *water.*",
    "regia": "a fisherman, scared, defending himself",
    "dopo": 0.7,
-   "faccia": "spaventata"
+   "faccia": "spaventata",
+   "filo": "tira B"
   },
   {
    "n": "03",
    "chi": "narratore",
    "testo": "Then it made an *island.* Black, smoking, sixty metres high. And nobody owned it.",
    "regia": "calm, wonder growing",
-   "dopo": 0.8
+   "dopo": 0.8,
+   "filo": "paga B (verità), apre A"
   },
   {
    "n": "04",
    "chi": "narratore",
    "testo": "Imagine what happened *next.*",
    "regia": "smiling, dry",
-   "dopo": 0.7
+   "dopo": 0.7,
+   "filo": "tira A"
   },
   {
    "n": "05",
    "chi": "narratore",
    "testo": "A man from Sicily landed first. He planted an *oar.*",
    "regia": "brisk, amused",
-   "dopo": 1.6
+   "dopo": 1.6,
+   "filo": "tira A"
   },
   {
    "n": "06",
    "chi": "narratore",
    "testo": "The British arrived with a *flag.* They named it after a politician.",
    "regia": "dry, precise",
-   "dopo": 0.7
+   "dopo": 0.7,
+   "filo": "tira A"
   },
   {
    "n": "07",
    "chi": "narratore",
    "testo": "The French came with a scientist, a painter, and a third *name.*",
    "regia": "elegant, amused",
-   "dopo": 0.7
+   "dopo": 0.7,
+   "filo": "tira A"
   },
   {
    "n": "08",
    "chi": "narratore",
    "testo": "The King of Naples sent a warship too. He called it *Ferdinandea.* After himself.",
    "regia": "deadpan, slow",
-   "dopo": 1.0
+   "dopo": 1.0,
+   "filo": "tira A"
   },
   {
    "n": "09",
    "chi": "narratore",
    "testo": "A French geologist said it looked like *champagne* being opened.",
    "regia": "charmed, light",
-   "dopo": 0.9
+   "dopo": 0.9,
+   "filo": "tira A"
   },
   {
    "n": "10",
    "chi": "narratore",
    "testo": "One rock. Three names. Warships in the *water.*",
    "regia": "tension, quick",
-   "dopo": 0.8
+   "dopo": 0.8,
+   "filo": "tira A"
   },
   {
    "n": "11",
@@ -208,14 +218,16 @@
    "regia": "loud, offended",
    "dopo": 0.6,
    "faccia": "arrabbiata",
-   "gesto": "chevuoi"
+   "gesto": "chevuoi",
+   "filo": "tira A"
   },
   {
    "n": "12",
    "chi": "narratore",
    "testo": "They wrote letters. They drew maps. They were ready to *fight.*",
    "regia": "fast, building",
-   "dopo": 0.7
+   "dopo": 0.7,
+   "filo": "tira A"
   },
   {
    "n": "13",
@@ -223,14 +235,16 @@
    "testo": "Nobody asked the *island.*",
    "regia": "stop, very quiet",
    "dopo": 1.8,
-   "forte": true
+   "forte": true,
+   "filo": "tira A"
   },
   {
    "n": "14",
    "chi": "narratore",
    "testo": "By December, there was *nothing.* It was made of ash. The waves simply took it back.",
    "regia": "soft, melancholic",
-   "dopo": 2.2
+   "dopo": 2.2,
+   "filo": "paga A (svolta), apre C"
   },
   {
    "n": "15",
@@ -238,14 +252,16 @@
    "testo": "...Who *won?*",
    "regia": "lost, small voice",
    "dopo": 1.6,
-   "faccia": "perplessa"
+   "faccia": "perplessa",
+   "filo": "tira C"
   },
   {
    "n": "16",
    "chi": "narratore",
    "testo": "Years later, Sicily lowered a marble plaque to the bottom. It said: *forever ours.*",
    "regia": "solemn, hiding a smile",
-   "dopo": 2.2
+   "dopo": 2.2,
+   "filo": "tira C"
   },
   {
    "n": "17",
@@ -253,14 +269,16 @@
    "testo": "Six months later, it was in twelve *pieces.*",
    "regia": "flat, perfect timing",
    "dopo": 1.5,
-   "forte": true
+   "forte": true,
+   "filo": "paga C (risata), apre D"
   },
   {
    "n": "18",
    "chi": "narratore",
    "testo": "It's still down there. *Waiting.* And sometimes, the water gets warm.",
    "regia": "whisper, close, threatening and tender",
-   "dopo": 2.0
+   "dopo": 2.0,
+   "filo": "tira D"
   }
  ],
  "suono": {
@@ -319,5 +337,14 @@
     "13"
    ]
   ]
- }
+ },
+ "fili": {
+  "A": "Di chi è l'isola?",
+  "B": "Che cosa c'è nel mare?",
+  "C": "Chi ha vinto?",
+  "D": "Tornerà?"
+ },
+ "aperti": [
+  "D"
+ ]
 }

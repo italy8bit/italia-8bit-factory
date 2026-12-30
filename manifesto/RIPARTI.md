@@ -1,6 +1,15 @@
 # Da dove si riparte (30/12/2026)
 
-## 0. La dispensa e le rubriche: APPROVATE (Giulio, 30/12: "Tutto bellissimo [...] Approvo tutto")
+## 0. Lo storytelling: [PROPOSTA], aspetta Giulio
+> "Voglio che studi il DOPAMINE ADDICTION LOOP e lo rendi lo scheletro del nostro storytelling." (Giulio, 30/12)
+
+- **Che cosa c'è:** le regole in `STORYTELLING.md`, il controllo `python3 -m manifesto.storia <film>`, il foglio `png/34_storytelling.png`, i fili dei film già fatti in `storie/`.
+- **Tre copioni nuovi, battute da approvare, senza voci:** `other_barber` (30 s, loop), `after_eleven` (60 s, finisce e basta), `mah` (60 s, finisce e basta).
+- **Dopo l'ok a un copione:** `GUIDA.md` dal passo 2. Note per la regia: in `after_eleven` servono i baffi di schiuma, le tazze al posto dei calici, lo scaffale che si apre, le candele che si spengono, e alla battuta 17 Bruna copre Don Pino; in `other_barber` il giornale del barone; in `mah` il telefono, le persiane che si chiudono, il treno.
+- **Corretto il 30/12:** le comparse di sfondo potevano cambiare vestito tra uno spezzone e l'altro (`js/elementi/compagnia.js`). Il riferimento di `esperti_pisa` e `compagnia_3` è stato risalvato; i video di prova consegnati prima possono avere ancora il difetto.
+- **Da rivedere:** `true_story` (l'isola) ha battute troppo lunghe e 54 s senza una paga; `yesterday_news` ha quattro risate di fila; `esperti_pisa` e `sportello4_michelangelo` hanno 5-6 s vuoti in fondo.
+
+## 0 bis. La dispensa e le rubriche: APPROVATE (Giulio, 30/12: "Tutto bellissimo [...] Approvo tutto")
 > "Ti chiedo di proseguire manifesto, creare schede npcs, in modo che molti abbiano voci e caratteristiche diverse. [...] Definisci delle rubriche fisse che possano essere realizzabili con il nostro motore."
 
 - **Che cosa c'è:** `ANALISI.md` (che cosa va e che cosa no), `RUBRICHE.md` (dieci format), `COMPAGNIA.pdf` (72 schede), `LUOGHI.md` (94 luoghi), `NOMI.md` (tutto il resto), fogli da `png/25` a `png/33` (si rifanno con `python3 -m manifesto.dispensa`).

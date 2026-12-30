@@ -1,0 +1,251 @@
+{
+ "film": "mah",
+ "titolo": "Mah",
+ "stato": "PROVA, battute da approvare",
+ "lingua": "en",
+ "testi": "manifesto_giorno",
+ "durata": 60,
+ "loop": false,
+ "idea": "Un manager di Milano chiede la strada a una vecchia signora siciliana che risponde con un suono solo. Una suora traduce.",
+ "gioco": "Se un solo suono contiene tutto, chi lo traduce ci trova dentro la tua vita intera.",
+ "fatto": "VERO: 'mah' ed 'eh' in Italia dicono dubbio, rassegnazione, giudizio, secondo il tono; in Sicilia e nel Sud uno schiocco di lingua col mento in su vuol dire no. INVENTATO: il resto.",
+ "vuole": {
+  "ambrogio": "la stazione, entro quattro minuti",
+  "agata": "che lui chiami la mamma",
+  "pina": "stare in pace"
+ },
+ "fili": {
+  "A": "Dov'è la stazione?",
+  "B": "Che cosa ha detto la signora?",
+  "C": "Quanto è grave?",
+  "D": "Chiamerà la mamma?",
+  "E": "E la promozione?"
+ },
+ "scene": [
+  {
+   "titolo": "La sedia",
+   "da": 0,
+   "a": 60,
+   "luogo": "via",
+   "luce": "pomeriggio",
+   "set": {
+    "regione": "sicilia",
+    "botteghe": false
+   },
+   "vita": true,
+   "cartello": [
+    "*SICILY*",
+    "3:56 PM"
+   ],
+   "chi": {
+    "pina": {
+     "dove": "sedia"
+    },
+    "ambrogio": {
+     "dove": "sinistra"
+    },
+    "agata": {
+     "dove": "destra"
+    }
+   },
+   "succede": "Ambrogio arriva di corsa con la valigetta. Pina non si muove. Suor Agata traduce."
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "ambrogio",
+   "testo": "The *station!* I have *four* minutes!",
+   "regia": "out of breath, very fast, Milanese manager",
+   "dopo": 0.3,
+   "filo": "apre A",
+   "faccia": "stanca"
+  },
+  {
+   "n": "02",
+   "chi": "pina",
+   "testo": "*Mah.*",
+   "regia": "one syllable, slow, a final judgment",
+   "dopo": 1.6,
+   "filo": "apre B",
+   "forte": true
+  },
+  {
+   "n": "03",
+   "chi": "ambrogio",
+   "testo": "What did she *say?*",
+   "regia": "lost, impatient",
+   "dopo": 0.9,
+   "filo": "tira B"
+  },
+  {
+   "n": "04",
+   "chi": "agata",
+   "testo": "You haven't called your *mother.*",
+   "regia": "bright, simply translating",
+   "dopo": 0.7,
+   "filo": "paga B (svolta), apre D"
+  },
+  {
+   "n": "05",
+   "chi": "ambrogio",
+   "testo": "She said all *that?*",
+   "regia": "offended, a little scared",
+   "dopo": 0.9,
+   "filo": "tira D"
+  },
+  {
+   "n": "06",
+   "chi": "agata",
+   "testo": "Since *Easter.*",
+   "regia": "sweet, terrible",
+   "dopo": 0.7,
+   "filo": "paga D (risata)",
+   "forte": true
+  },
+  {
+   "n": "07",
+   "chi": "ambrogio",
+   "testo": "I'm up for a *promotion!*",
+   "regia": "exploding, guilty, defending himself",
+   "dopo": 0.5,
+   "filo": "apre E",
+   "faccia": "colpevole"
+  },
+  {
+   "n": "08",
+   "chi": "pina",
+   "testo": "*Tsk.*",
+   "regia": "a click of the tongue, chin up: the Sicilian no",
+   "dopo": 1.2,
+   "filo": "tira E"
+  },
+  {
+   "n": "09",
+   "chi": "agata",
+   "testo": "Not with that *tie.*",
+   "regia": "cheerful translation",
+   "dopo": 0.7,
+   "filo": "paga E (risata)"
+  },
+  {
+   "n": "10",
+   "chi": "ambrogio",
+   "testo": "My *mother* gave me this tie.",
+   "regia": "quiet, touching it",
+   "dopo": 1.0,
+   "filo": "tira D",
+   "faccia": "triste"
+  },
+  {
+   "n": "11",
+   "chi": "pina",
+   "testo": "*Eh.*",
+   "regia": "one syllable, falling, like a door closing",
+   "dopo": 1.4,
+   "filo": "apre C",
+   "forte": true
+  },
+  {
+   "n": "12",
+   "chi": "ambrogio",
+   "testo": "...Was that *bad?*",
+   "regia": "small voice",
+   "dopo": 2.4,
+   "filo": "tira C"
+  },
+  {
+   "n": "13",
+   "chi": "agata",
+   "testo": "I've heard it only *twice.*",
+   "regia": "whispering, afraid",
+   "dopo": 1.6,
+   "filo": "paga C (risata), apre D",
+   "faccia": "spaventata"
+  },
+  {
+   "n": "14",
+   "chi": "agata",
+   "testo": "*Call* her.",
+   "regia": "firm, tender",
+   "dopo": 2.0,
+   "filo": "tira D"
+  },
+  {
+   "n": "15",
+   "chi": "ambrogio",
+   "testo": "...Mamma? Yes. No. I'm *eating.*",
+   "regia": "on the phone, suddenly eight years old",
+   "dopo": 2.2,
+   "filo": "paga D (risata), apre D"
+  },
+  {
+   "n": "16",
+   "chi": "ambrogio",
+   "testo": "...Yes. I'm *wearing* it.",
+   "regia": "very soft, honest, holding the tie",
+   "dopo": 2.8,
+   "filo": "paga D (tenero)",
+   "forte": true,
+   "faccia": "commossa"
+  },
+  {
+   "n": "17",
+   "chi": "pina",
+   "testo": "The station is *behind* you.",
+   "regia": "perfect clear English, calm",
+   "dopo": 5.0,
+   "filo": "paga A (svolta), apre B",
+   "forte": true
+  },
+  {
+   "n": "18",
+   "chi": "agata",
+   "testo": "You *SPEAK?!*",
+   "regia": "shocked, years of translating for nothing",
+   "dopo": 1.3,
+   "filo": "tira B",
+   "faccia": "scandalizzata"
+  },
+  {
+   "n": "19",
+   "chi": "pina",
+   "testo": "...*Mah.*",
+   "regia": "the same syllable as before, now with a tiny smile",
+   "dopo": 2.2,
+   "filo": "paga B (risata)",
+   "forte": true
+  }
+ ],
+ "eventi": [
+  {
+   "quando": "11>+0.7",
+   "filo": "paga C (gesto), apre C",
+   "che": "tutte le persiane della via si chiudono"
+  },
+  {
+   "quando": "16>+1.4",
+   "filo": "tira A",
+   "che": "in lontananza il treno fischia: perso"
+  }
+ ],
+ "suono": {
+  "tono": "G",
+  "tema": "casa",
+  "musica": [
+   {
+    "umore": "furbo"
+   }
+  ],
+  "zitto": [
+   [
+    "11",
+    "14"
+   ],
+   [
+    "15",
+    "17>"
+   ]
+  ]
+ }
+}

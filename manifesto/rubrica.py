@@ -15,7 +15,7 @@ def modelli(): return {os.path.basename(p)[:-5]: json.load(open(p, encoding="utf
 def monta(C):
     """Dal copione al film in memoria, con la voce stimata: serve per provare senza scrivere file."""
     from .regista import primo_montaggio, stima
-    V = stima(C); return primo_montaggio(C, V) | dict(_voce=V, _nome=C["rubrica"])
+    V = stima(C); return primo_montaggio(C, V) | dict(_voce=V, _nome=C.get("rubrica") or C["film"])
 
 
 def leggi(C):

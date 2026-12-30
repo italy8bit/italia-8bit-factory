@@ -1,0 +1,44 @@
+{
+ "fili": {
+  "A": "Come l'hanno rubata, e com'è finita?",
+  "B": "Che piano ha Vincenzo?",
+  "C": "La troveranno?",
+  "D": "Lo prenderanno?",
+  "E": "Perché l'ha fatto?",
+  "F": "Perché sorride?"
+ },
+ "filo": {
+  "01": "apre A",
+  "02": "tira A",
+  "03": "apre B",
+  "04": "tira B",
+  "05": "tira B",
+  "06": "tira B",
+  "07": "tira B",
+  "08": "paga B (risata)",
+  "09": "tira A",
+  "10": "paga A (verità), apre C",
+  "11": "tira C",
+  "12": "tira C",
+  "13": "tira C",
+  "14": "tira C",
+  "15": "tira C",
+  "16": "paga C (risata), apre D",
+  "17": "tira D",
+  "18": "paga C (verità)",
+  "19": "tira D",
+  "20": "tira D",
+  "21": "paga D (risata)",
+  "22": "apre E",
+  "23": "tira E",
+  "24": "tira E",
+  "25": "paga E (svolta)",
+  "26": "tira D",
+  "27": "paga A (verità), apre F",
+  "28": "tira F"
+ },
+ "eventi": [],
+ "aperti": [
+  "F"
+ ]
+}

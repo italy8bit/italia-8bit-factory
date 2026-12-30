@@ -1,0 +1,25 @@
+{
+ "fili": {
+  "A": "Riusciranno ad andarsene?",
+  "B": "Che cosa è successo a Carla?"
+ },
+ "filo": {
+  "01": "apre A",
+  "02": "tira A",
+  "03": "tira A",
+  "04": "tira A",
+  "05": "tira A",
+  "06": "tira A",
+  "07": "tira A",
+  "08": "tira A",
+  "10": "apre B",
+  "11": "tira B",
+  "12": "paga B (risata)",
+  "13": "tira A",
+  "14": "tira A",
+  "15": "paga A (risata)",
+  "17": "apre A",
+  "18": "paga A (svolta)"
+ },
+ "eventi": []
+}

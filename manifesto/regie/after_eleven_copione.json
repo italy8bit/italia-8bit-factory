@@ -1,0 +1,274 @@
+{
+ "film": "after_eleven",
+ "titolo": "After Eleven",
+ "stato": "PROVA, battute da approvare",
+ "lingua": "en",
+ "testi": "manifesto",
+ "durata": 60,
+ "loop": false,
+ "idea": "In Italia il cappuccino dopo le undici non si beve. In pubblico.",
+ "gioco": "Se il cappuccino di pomeriggio e' proibito, allora esiste un locale clandestino dove lo servono.",
+ "fatto": "VERO: per abitudine quasi nessun italiano ordina un cappuccino dopo la mattina, soprattutto dopo i pasti. E' un'usanza, non una legge. INVENTATO: la cantina.",
+ "vuole": {
+  "kelly": "il suo cappuccino",
+  "li": "non farsi scoprire",
+  "donpino": "berlo in pace",
+  "bruna": "non essere vista",
+  "nonna": "lo stesso di tutti"
+ },
+ "fili": {
+  "A": "Avrà il suo cappuccino?",
+  "B": "Chi l'ha mandata?",
+  "C": "Che cosa c'è sotto il bar?",
+  "D": "È legale?",
+  "E": "Chi bussa?",
+  "F": "Che cosa farà la Nonna?",
+  "G": "E chi lo perdona?"
+ },
+ "scene": [
+  {
+   "titolo": "Il banco",
+   "da": 0,
+   "a": 18,
+   "luogo": "bar",
+   "luce": "mattina",
+   "chi": {
+    "kelly": {
+     "dove": "banco2"
+    },
+    "li": {
+     "dove": "barista"
+    }
+   },
+   "cartello": [
+    "*4:07 PM*",
+    "ITALY"
+   ],
+   "succede": "Kelly si avvicina al banco e sussurra. Li controlla che nessuno ascolti, poi tocca una bottiglia: lo scaffale si apre."
+  },
+  {
+   "titolo": "La cantina",
+   "da": 18,
+   "a": 60,
+   "luogo": "cantina",
+   "luce": "candela",
+   "chi": {
+    "kelly": {
+     "dove": "centro"
+    },
+    "donpino": {
+     "dove": "destra"
+    },
+    "bruna": {
+     "dove": "botti"
+    },
+    "li": {
+     "dove": "sinistra"
+    },
+    "nonna": {
+     "dove": "scala"
+    }
+   },
+   "presenti": {
+    "nonna": [
+     [
+      "17>+0.3",
+      99
+     ]
+    ]
+   },
+   "succede": "Gente per bene, a lume di candela, coi baffi di schiuma. Bussano: si spengono le candele. Sulla scala, la Nonna."
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "kelly",
+   "testo": "I need a *cappuccino.*",
+   "regia": "whispering, looking around, like asking for something illegal",
+   "dopo": 0.5,
+   "filo": "apre A",
+   "faccia": "colpevole"
+  },
+  {
+   "n": "02",
+   "chi": "li",
+   "testo": "It's four in the *afternoon.*",
+   "regia": "flat, polite, dangerous",
+   "dopo": 0.7,
+   "filo": "tira A",
+   "faccia": "scettica"
+  },
+  {
+   "n": "03",
+   "chi": "kelly",
+   "testo": "I can *pay.*",
+   "regia": "desperate whisper",
+   "dopo": 0.6,
+   "filo": "tira A"
+  },
+  {
+   "n": "04",
+   "chi": "li",
+   "testo": "Who *sent* you?",
+   "regia": "low, eyes moving to the door",
+   "dopo": 1.4,
+   "filo": "apre B",
+   "faccia": "sospettosa"
+  },
+  {
+   "n": "05",
+   "chi": "kelly",
+   "testo": "...A *priest.*",
+   "regia": "ashamed, very small",
+   "dopo": 1.3,
+   "filo": "paga B (risata), apre C"
+  },
+  {
+   "n": "06",
+   "chi": "li",
+   "testo": "Downstairs. Don't *touch* the foam.",
+   "regia": "fast, serious, already moving",
+   "dopo": 1.6,
+   "filo": "tira C"
+  },
+  {
+   "n": "07",
+   "chi": "donpino",
+   "testo": "Welcome, my *child.*",
+   "regia": "warm, solemn, with a foam moustache",
+   "dopo": 6.0,
+   "filo": "paga C (svolta)",
+   "faccia": "contenta"
+  },
+  {
+   "n": "08",
+   "chi": "kelly",
+   "testo": "Is this... *legal?*",
+   "regia": "whispering, amazed",
+   "dopo": 1.1,
+   "filo": "apre D"
+  },
+  {
+   "n": "09",
+   "chi": "donpino",
+   "testo": "Before eleven, it's *breakfast.*",
+   "regia": "patient, teaching",
+   "dopo": 0.8,
+   "filo": "tira D"
+  },
+  {
+   "n": "10",
+   "chi": "donpino",
+   "testo": "After eleven... it's a *sin.*",
+   "regia": "leaning in, delighted",
+   "dopo": 0.6,
+   "filo": "tira D"
+  },
+  {
+   "n": "11",
+   "chi": "kelly",
+   "testo": "And who *forgives* you?",
+   "regia": "curious, innocent",
+   "dopo": 1.0,
+   "filo": "tira D, apre G"
+  },
+  {
+   "n": "12",
+   "chi": "donpino",
+   "testo": "I *do.* Every day.",
+   "regia": "serene, sipping",
+   "dopo": 0.8,
+   "filo": "paga G (risata)",
+   "faccia": "beata"
+  },
+  {
+   "n": "13",
+   "chi": "bruna",
+   "testo": "You saw *nothing.*",
+   "regia": "from the dark, deadpan, a policewoman with a foam moustache",
+   "dopo": 1.5,
+   "filo": "paga D (svolta)",
+   "forte": true
+  },
+  {
+   "n": "14",
+   "chi": "li",
+   "testo": "Nobody *breathe.*",
+   "regia": "a terrified whisper",
+   "dopo": 2.4,
+   "filo": "tira E"
+  },
+  {
+   "n": "15",
+   "chi": "kelly",
+   "testo": "Is it the *police?*",
+   "regia": "tiny whisper",
+   "dopo": 0.9,
+   "filo": "tira E"
+  },
+  {
+   "n": "16",
+   "chi": "bruna",
+   "testo": "I *am* the police.",
+   "regia": "offended whisper",
+   "dopo": 0.5,
+   "filo": "paga E (risata), apre F"
+  },
+  {
+   "n": "17",
+   "chi": "donpino",
+   "testo": "It's *worse.*",
+   "regia": "very slow, the end of the world",
+   "dopo": 1.0,
+   "filo": "tira F",
+   "faccia": "spaventata"
+  },
+  {
+   "n": "18",
+   "chi": "nonna",
+   "testo": "...Extra *foam.*",
+   "regia": "low, hoarse, quick, looking away",
+   "dopo": 4.8,
+   "filo": "paga F (svolta)",
+   "forte": true
+  }
+ ],
+ "eventi": [
+  {
+   "quando": "06>+0.7",
+   "filo": "tira C",
+   "che": "lo scaffale delle bottiglie si apre"
+  },
+  {
+   "quando": "13>+1.2",
+   "filo": "apre E",
+   "che": "tre colpi alla porta: le candele si spengono"
+  },
+  {
+   "quando": "17>+0.6",
+   "filo": "tira F",
+   "che": "la porta si apre: una figura con lo chignon"
+  },
+  {
+   "quando": "18>+2.6",
+   "filo": "paga A (tenero)",
+   "che": "Kelly beve accanto alla Nonna: hanno tutte e due i baffi di schiuma"
+  }
+ ],
+ "suono": {
+  "tono": "D",
+  "tema": "casa",
+  "musica": [
+   {
+    "umore": "mistero"
+   }
+  ],
+  "zitto": [
+   [
+    "13>+1.0",
+    "18>"
+   ]
+  ]
+ }
+}

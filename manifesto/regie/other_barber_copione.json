@@ -1,0 +1,189 @@
+{
+ "film": "other_barber",
+ "titolo": "The Other Barber",
+ "stato": "PROVA, battute da approvare",
+ "lingua": "en",
+ "testi": "manifesto",
+ "durata": 30,
+ "loop": true,
+ "idea": "Il barbiere scopre che il cliente e' andato da un altro. Per lui e' un tradimento, e ne parla come di un tradimento.",
+ "gioco": "Se un taglio di capelli e' un matrimonio, andare da un altro barbiere e' un tradimento.",
+ "fatto": "INVENTATO tutto. Nessun fatto da verificare.",
+ "vuole": {
+  "ciro": "sapere chi e' l'altro",
+  "toni": "uscirne vivo",
+  "ottavio": "non essere visto"
+ },
+ "fili": {
+  "A": "Chi è stato?",
+  "B": "È grave?",
+  "C": "L'altro era più bravo?",
+  "D": "E i capelli del barbiere, chi li taglia?"
+ },
+ "scene": [
+  {
+   "titolo": "Il tradimento",
+   "da": 0,
+   "a": 30,
+   "luogo": "barbiere",
+   "luce": "giorno",
+   "cartello": [
+    "*THE OTHER BARBER*"
+   ],
+   "chi": {
+    "ciro": {
+     "dove": "barbiere"
+    },
+    "toni": {
+     "dove": "poltrona"
+    },
+    "ottavio": {
+     "dove": "attesa2"
+    }
+   },
+   "succede": "Ciro guarda i capelli di Toni nello specchio, con le forbici ferme a mezz'aria. Il barone Ottavio aspetta col giornale."
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "ciro",
+   "testo": "Who did *this* to you?",
+   "regia": "quiet, wounded, trying to stay calm",
+   "dopo": 0.4,
+   "filo": "apre A",
+   "faccia": "triste"
+  },
+  {
+   "n": "02",
+   "chi": "toni",
+   "testo": "Did *what?*",
+   "regia": "too fast, too innocent",
+   "dopo": 0.7,
+   "filo": "tira A"
+  },
+  {
+   "n": "03",
+   "chi": "ciro",
+   "testo": "That is not *my* haircut.",
+   "regia": "very slow, very hurt",
+   "dopo": 0.6,
+   "filo": "tira A, apre B",
+   "faccia": "scettica"
+  },
+  {
+   "n": "04",
+   "chi": "toni",
+   "testo": "...It was *one* time.",
+   "regia": "small voice, caught, guilty",
+   "dopo": 1.1,
+   "filo": "paga B (risata), apre B",
+   "faccia": "colpevole"
+  },
+  {
+   "n": "05",
+   "chi": "ciro",
+   "testo": "*One?*",
+   "regia": "one word, ice cold, one eyebrow",
+   "dopo": 0.7,
+   "filo": "tira B"
+  },
+  {
+   "n": "06",
+   "chi": "toni",
+   "testo": "...*Three.*",
+   "regia": "giving up, tiny",
+   "dopo": 0.8,
+   "filo": "paga B (risata)"
+  },
+  {
+   "n": "07",
+   "chi": "ciro",
+   "testo": "*Where?*",
+   "regia": "he does not want to know",
+   "dopo": 0.7,
+   "filo": "tira A"
+  },
+  {
+   "n": "08",
+   "chi": "toni",
+   "testo": "...*Milan.*",
+   "regia": "whispered, like a sin",
+   "dopo": 0.9,
+   "filo": "paga A (svolta), apre C"
+  },
+  {
+   "n": "09",
+   "chi": "ciro",
+   "testo": "Was he... *better* than me?",
+   "regia": "broken, almost a whisper",
+   "dopo": 1.3,
+   "filo": "tira C",
+   "faccia": "triste"
+  },
+  {
+   "n": "10",
+   "chi": "toni",
+   "testo": "He didn't *talk.*",
+   "regia": "dreamy, he cannot help it",
+   "dopo": 1.0,
+   "filo": "paga C (risata), apre C",
+   "forte": true,
+   "faccia": "estasiata"
+  },
+  {
+   "n": "11",
+   "chi": "ottavio",
+   "testo": "How *marvellous.*",
+   "regia": "an old baron, sincere, from behind his newspaper",
+   "dopo": 0.8,
+   "filo": "paga C (risata)"
+  },
+  {
+   "n": "12",
+   "chi": "toni",
+   "testo": "Wait. Ciro... who cuts *yours?*",
+   "regia": "slowly realising, suspicious",
+   "dopo": 1.0,
+   "filo": "apre D",
+   "faccia": "sospettosa"
+  },
+  {
+   "n": "13",
+   "chi": "ciro",
+   "testo": "...*Milan.*",
+   "regia": "tiny voice, destroyed",
+   "dopo": 1.9,
+   "filo": "paga D (svolta)",
+   "forte": true,
+   "faccia": "colpevole"
+  }
+ ],
+ "eventi": [
+  {
+   "quando": "08>+0.5",
+   "filo": "tira C",
+   "che": "il barone abbassa il giornale"
+  },
+  {
+   "quando": "13>+0.8",
+   "filo": "paga D (gesto)",
+   "che": "il barone rialza piano il giornale: anche lui"
+  }
+ ],
+ "suono": {
+  "tono": "A",
+  "tema": "casa",
+  "musica": [
+   {
+    "umore": "furbo"
+   }
+  ],
+  "zitto": [
+   [
+    "10>",
+    "13>+0.5"
+   ]
+  ]
+ }
+}

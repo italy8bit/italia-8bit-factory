@@ -1,0 +1,38 @@
+{
+ "fili": {
+  "A": "Perché hanno ucciso Cesare, davvero?",
+  "B": "Che cosa fa paura a Cesare?",
+  "C": "Chi paga il conto?",
+  "D": "Come si dividono?",
+  "E": "Chi l'ha pagato, alla fine?"
+ },
+ "filo": {
+  "01": "apre A",
+  "02": "paga A (risata), apre B",
+  "03": "tira B",
+  "04": "tira B",
+  "05": "tira B",
+  "06": "tira B",
+  "07": "tira B",
+  "08": "paga B (svolta), apre C",
+  "09": "tira C",
+  "10": "paga C (risata)",
+  "11": "apre D",
+  "12": "tira D",
+  "13": "tira D",
+  "14": "tira D",
+  "15": "tira D",
+  "16": "paga D (risata), apre E",
+  "17": "tira E",
+  "18": "tira E",
+  "19": "tira E",
+  "20": "paga A (svolta)",
+  "21": "tira E",
+  "22": "paga E (risata), apre A",
+  "23": "tira A"
+ },
+ "eventi": [],
+ "aperti": [
+  "A"
+ ]
+}

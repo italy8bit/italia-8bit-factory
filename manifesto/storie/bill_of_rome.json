@@ -1,0 +1,21 @@
+{
+ "fili": {
+  "A": "Di che cosa ha paura Cesare?",
+  "B": "Cesare paga il conto?",
+  "C": "Come va a finire?",
+  "D": "È andata davvero così?"
+ },
+ "filo": {
+  "01": "apre A",
+  "02": "tira A",
+  "03": "tira A",
+  "04": "paga A (svolta), apre B",
+  "05": "tira B",
+  "06": "paga B (risata), apre C",
+  "07": "tira C",
+  "08": "paga C (svolta), apre D",
+  "09": "tira D",
+  "10": "paga D (risata)"
+ },
+ "eventi": []
+}

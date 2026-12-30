@@ -8,7 +8,7 @@ Ricorda: Manifesto è in prova, un video si pubblica solo se Giulio lo dice per 
 | | Cosa | Comando | Si consegna |
 |---|---|---|---|
 | 0 | Che film è? | se è una rubrica: `python3 -m manifesto.rubrica nuova <rubrica> <film>` fa il copione di partenza (`RUBRICHE.md`) | |
-| 1 | Idea e copione **[OK]** | si copia un modello da `modelli/` in `regie/<film>_copione.json` | le battute, nel messaggio |
+| 1 | Idea e copione **[OK]** | si copia un modello da `modelli/` in `regie/<film>_copione.json`; lo scheletro e i dialoghi seguono `STORYTELLING.md`; poi `python3 -m manifesto.storia <film>` finché il filo tiene | le battute, nel messaggio |
 | 2 | Primo montaggio, senza voce | `python3 -m manifesto.regista <film> --rifai` | niente, serve a noi |
 | 3 | Controllo della regia | `python3 -m manifesto.verifica <film>` | niente |
 | 4 | Voci | `voce_studio.py registra`, `giudica`, si scrive `"prova"` accanto alle battute, `prepara` | |
@@ -39,7 +39,7 @@ Dopo il passo 4 il passo 2 si rifà: i tagli si agganciano alle voci vere. Atten
 - `"forte": true` = la battuta che chiude: la camera va sul viso. Al massimo due in un minuto.
 - `"attore"` e `"vestito"` cambiano chi la interpreta: `"bruto": {"attore": "romano", "vestito": "toga", "dove": "destra"}`.
 
-**Quanto si può dire:** circa 2,3 parole al secondo, pause comprese. 30 s = 55-65 parole, 60 s = 120-135.
+**Quanto si può dire** (misurato sui film fatti): nei dialoghi 1-1,7 parole al secondo, pause comprese: 30 s = 35-50 parole, 60 s = 65-100, 90 s = 120-150. Solo il monologo va più veloce: fino a 70 in 30 s.
 
 ## I tre generi
 | | Storia | Narrazione | Sketch |

@@ -1,0 +1,24 @@
+{
+ "fili": {
+  "A": "Avrà il permesso?",
+  "B": "Perché è chiuso?"
+ },
+ "filo": {
+  "01": "apre A",
+  "02": "tira A",
+  "03": "tira A",
+  "04": "tira A",
+  "05": "tira A",
+  "06": "tira A",
+  "07": "tira A",
+  "08": "apre B",
+  "09": "paga B (svolta)"
+ },
+ "eventi": [
+  {
+   "quando": "09>+3.0",
+   "filo": "paga A (gesto)",
+   "che": "l'affresco col modulo"
+  }
+ ]
+}
