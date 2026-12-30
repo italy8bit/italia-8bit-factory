@@ -7,6 +7,7 @@
 - **Video di prova:** `esperti_pisa`, `sportello4_michelangelo` (i piloti), `compagnia_1`, `_2`, `_3` (le voci). Si rifanno con `python3 -m manifesto.film <nome> --prova`.
 - **Che cosa deve decidere Giulio:** quali rubriche partono, quali voci e personaggi non convincono (dal numero), se unire nel `main`.
 - **Prossimo passo dopo l'ok:** `python3 -m manifesto.rubrica nuova nonna_court <film>`: le battute sono già scritte, mancano le voci di quel film.
+- **Controlli del 30/12:** film chiusi identici alla 0.4, 94 luoghi in 473 luci tutti a posto, 72 schede a posto, nessun nome doppio.
 - Ramo: `claude/optimistic-franklin-cyd7wc`.
 
 

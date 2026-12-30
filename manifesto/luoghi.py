@@ -30,9 +30,11 @@ def prove(luogo, luci, posti, tutto=False, chi=CHI, w=360, h=640, vita=False, st
 def collauda(quali=None, processi=3):
     """Ogni luogo, con la gente di sfondo e in ogni luce, disegnato in piccolo: chi si rompe, o viene tutto dello stesso colore, finisce nell'elenco."""
     N = quali or nomi(); male = []; X = {}
-    for n in N:
-        try: X[n] = scheda(n)
-        except RuntimeError as e: male.append((n, "non si apre: " + errore(e)))
+    try: X = {n: x["punti"].get("elenco", x["punti"]) for n, x in zip(N, [x[0] for _F, x in disegna([dict(file="regista", nome="elenco", tempi=[0], opz=dict(luogo=n), dati=True) for n in N], processi=processi)])}
+    except RuntimeError:   # qualcuno non si apre: si cerca quale, uno per volta
+        for n in N:
+            try: X[n] = scheda(n)
+            except RuntimeError as e: male.append((n, "non si apre: " + errore(e)))
     J = [(n, l, j) for n, x in X.items() for l, (_t, j) in zip(x["luci"], prove(n, x["luci"], [q if q in x["segni"] else x["segni"][0] for q in x["prova"]], w=90, h=160, vita=True))]
     for i in range(0, len(J), 24):
         G = J[i:i + 24]
