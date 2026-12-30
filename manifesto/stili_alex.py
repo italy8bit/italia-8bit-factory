@@ -20,7 +20,7 @@ STILI = {
     "pixel": ("PIXEL ARCADE", 10, dict(modo="pose", ora="mattina", ricco=0), (W // 3, H // 3 + 1)),
     "cinema": ("CINEMA", 30, dict(modo="cinema", ora="tramonto", ricco=1, controluce=[1.7, [1.9, 1.05, .55]]), (W, H)),
 }
-P, F_, NA, BO, FO, GO, LI, DE, OC, IB, I, IC, PU, LU, OR, CU, LA = range(1, 18)      # i materiali di Alex (alex.js, MATERIE)
+P, F_, NA, BO, FO, GO, LI, DE, OC, IB, I, IC, PU, LU, OR, CU, LA, LR = range(1, 19)      # i materiali di Alex (alex.js, MATERIE)
 _c = lambda s: np.array([int(s[i:i + 2], 16) for i in (0, 2, 4)], float)
 
 
@@ -62,7 +62,7 @@ pixel = adesso
 
 # ------------------------------------------------------------------ 2. cartone: tre toni netti, contorno spesso, fondo piatto
 TRE = {P: "24377C 4A68C4 7C9BEC", F_: "C3AFC0 FBF1E0 FFFCF4", NA: "0B0E1C 1A2036 5C6A92", BO: "0C1028 0C1028 232C58", FO: "A3242E EA4A3E FF8468", GO: "4A0F20 6E1A2C 7E2234", LI: "C44E5C F07C80 FFA6A2", DE: "D4CCD2 FFFBF2 FFFFFF",
-       OC: "B9C8E0 FFFFFF FFFFFF", IB: "0C4A2C 128046 1C9A56", I: "15935A 2CC878 64E8A0", IC: "4ADC90 8CF4B8 C0FFDA", PU: "060814 0A0E1E 0A0E1E", LU: "FFFFFF FFFFFF FFFFFF", OR: "C08E96 EFC4B4 FFE0CE", CU: "96566C D98C9C F4B4BC", LA: "0C1028 0C1028 232C58"}
+       OC: "B9C8E0 FFFFFF FFFFFF", IB: "0C4A2C 128046 1C9A56", I: "15935A 2CC878 64E8A0", IC: "4ADC90 8CF4B8 C0FFDA", PU: "060814 0A0E1E 0A0E1E", LU: "FFFFFF FFFFFF FFFFFF", OR: "C08E96 EFC4B4 FFE0CE", CU: "96566C D98C9C F4B4BC", LA: "0C1028 0C1028 232C58", LR: "A86A7C D89AA2 F0C0C0"}
 _T3 = np.zeros((32, 3, 3)); [_T3.__setitem__(k, [_c(x) for x in v.split()]) for k, v in TRE.items()]
 def cartone(g, n):
     a, m, l, _ = pezzi(g); h, w = a.shape; y, x = np.mgrid[0:h, 0:w]; tratto = a & (l < .09) & ~np.isin(m, (NA, BO, PU, GO, LA, FO))
@@ -89,7 +89,7 @@ def stampa(g, n):
     b = np.where(a, l, 0); s = morbido(b, 3) / np.maximum(morbido(a.astype(np.float32), 3), .05); di = dita(a, m, l, s); omb = np.clip((.70 - s) / .42, 0, 1); luce_ = np.clip((s - .72) / .22, 0, 1)
     ra = raggi(h, w, w * .5, h * .56, 28); f = np.where((ra % 2 == 0)[..., None], CARTA, np.where((ra % 4 == 1)[..., None], _c("F0C060"), _c("F2CF86"))); f = np.where((giu(a, 6))[..., None], CARTA, f)
     base = np.zeros((h, w, 3)) + CARTA; sp = lambda k: sposta(np.isin(m, k) & a, 1, 2)      # il colore cade due pixel piu' in la' della linea
-    o = f.copy(); o[a] = CARTA; blu, ros, ver = sp((P,)), sp((FO, LI, GO)), sp((I, IB, IC)); o[blu] = BLU; o[ros] = ROSSO; o[ver] = VERDE; o[sp((IC,))] = _c("7CCB98"); o[sp((CU,))] = _c("E08A84")
+    o = f.copy(); o[a] = CARTA; blu, ros, ver = sp((P,)), sp((FO, LI, GO)), sp((I, IB, IC)); o[blu] = BLU; o[ros] = ROSSO; o[ver] = VERDE; o[sp((IC,))] = _c("7CCB98"); o[sp((CU, LR))] = _c("E08A84")
     o[blu & (ret < luce_ * .55)] = _c("8FB0E4"); o[blu & (ret < omb * .95)] = NOTTE; o[sp((F_, OR)) & (ret < omb * .62 + np.where(m == OR, .22, 0))] = _c("C98F7A"); o[ros & (ret < omb * .90)] = _c("7E1C2A"); o[ros & (ret < luce_ * .45)] = _c("F08A6A"); o[sp((GO,))] = _c("5A1424")
     ne = a & np.isin(m, (NA, BO, PU, LA)); o[ne] = NOTTE; o[a & (m == NA) & (l > .80)] = CARTA; o[a & np.isin(m, (LU, DE, OC))] = _c("FFF9EA"); tr = a & (l < .09); tr |= sposta(tr, 0, 1) & a & ~np.isin(m, (LU, OC, DE)); tr |= di; o[tr | (giu(a, 2) & ~a)] = NOTTE
     gr = 1 + .018 * rumore(h, w, 31) + .022 * rumore(h, w, 32, 2); manca = rumore(h, w, 33) > 2.75; o = o * gr[..., None]; o[manca] = o[manca] * .45 + CARTA * .55; return o

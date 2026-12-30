@@ -43,13 +43,20 @@ Per Alex Andrei permette di uscire dalle regole di Manifesto quando serve all'an
   - **Voce di prova [PROPOSTA]**: `voci/alex_prova.wav`, uomo sui quarant'anni, calda, un po' roca, sorniona; inventata con le parole, non è la copia di nessuno. "Capisci?" si registra dentro una frase italiana ("Eh, amico mio... capisci?") e si ritaglia: da solo, o in coda a una frase inglese, lo storpia. La voce definitiva la decide Giulio.
   - **Sguardo** (`"animato": 1`): partono gli occhi, poi la testa, poi il busto, con un battito di ciglia nel giro. Quando non parla la bocca resta quella della faccia.
   - Faccia rassegnata: `sorriso` a -0,85. Fra -0,25 e zero, quando parla sembra che sorrida.
+- **Ventesima prova, 29/12, IN REVISIONE: labbro di sotto e orecchie [PROPOSTA].** Andrei: "prima di fare altre [facce] dobbiamo correggere il labbro che si vede sotto la bocca, è troppo visibile ok che dà profondità però lo fa sembrare meno carino", e "farei di poco le orecchie più grandi". `labbro_orecchie_20.png` (prima e adesso), `facce_20.png` (tutte le 39 facce), clip `alex_giacca` rifatta.
+  - **Bocca chiusa**: via il rigonfiamento e la piega sotto la riga. La profondità la dà un mento piccolo e tondo, più in basso, uguale anche quando parla.
+  - **Bocca aperta**: il labbro è un filo rosa malva (materiale 18, `labbroR`), più fine verso gli angoli, in una curva sola: `cuore` toglie la punta in mezzo. I denti di sotto poggiano sul labbro. Riserva: `E.alex({ labbro: 'senza' })`. Nel modo classico resta scuro.
+  - **Bocca triste** che parla: arco sopra e quasi dritta sotto (`arco`), non più una V rovesciata.
+  - Quando fa la "O" la riga del sorriso si accorcia invece di diventare puntini.
+  - **Orecchie** +9% (`KO`): rispetto alla testa poco più di quelle che andavano bene nell'undicesima prova, ben sotto quelle "troppo grandi" della decima.
+  - Facce nuove: si riprendono dopo l'ok di Andrei su labbro e orecchie.
 
 Cosa c'è adesso (`manifesto/js/elementi/alex.js`):
 - **Alex "ricco"** (`ricco: 1`): sfumato, coi materiali suoi (`RICCO` in `colori.py`) a 540x960. Senza, resta nel modo classico a pochi toni: i film usano ancora quello.
 - **Testa**: cranio a cuneo con la nuca corta e un poco squadrata (`dQ`: un uovo con gli angoli tondi), ciocche blu sulla nuca, muso che si stacca dalla guancia (`MUSO`), occhi dentro le orbite (`OCCHI`), muso lungo e all'insù, orecchie piccole.
 - **Basette** (`basette.js`, vedi diciassettesima e diciottesima prova): tre ciuffi scolpiti con la guancia e tre scuri dietro, vivi. **Nuca** (`falda`): una superficie sola che parte dalla pelle con la stessa pendenza e finisce a ciocche curve, sfalsate su due file, con fili leggeri; le punte si muovono appena con l'aria. Mai coni infilati nella testa: dove escono si vede la riga.
 - **Occhi**: medi (rimpiccioliti nella dodicesima), quasi a filo della pelle, iride e luci grandi. **Sopracciglia** (`ARCO`): lunghe, sottili, a punta verso fuori; quando parla seguono la voce (`labialeAlex`).
-- **Bocca** (imparata dai video di Andrei): la riga del sorriso (`larga`) resta ferma sulla guancia e **si apre solo il mezzo** (`apre`): stretta per la O, larga per la A. Il mento quasi non si muove. Quattro canini, dentini in mezzo, buio ai lati, labbro di sotto scuro. A denti stretti le due file si toccano (`grata`).
+- **Bocca** (imparata dai video di Andrei): la riga del sorriso (`larga`) resta ferma sulla guancia e **si apre solo il mezzo** (`apre`): stretta per la O, larga per la A. Il mento quasi non si muove. Quattro canini, dentini in mezzo, buio ai lati, labbro di sotto sottile e rosa (ventesima prova). A denti stretti le due file si toccano (`grata`).
 - **Ritmo del parlato** (scena `parla` in `scene/alex.js`): apre in 4-5 fotogrammi, tiene, passa da una forma all'altra senza chiudere sempre; testa e sopracciglia seguono.
 - **Voce vera** (scena `voce`): pezzi di Columbus v2 con la voce approvata; la bocca letta da quei pezzi sta in `voci/alex_parla.json`, fatta con lo stesso metodo di `voce_studio.py` (`parole` e `bocca`). `labialeAlex` è tarato su questa: chiude su M, B e P, fa la O, si allarga sulla I.
 - La griglia della testa deve avere **sempre lo stesso numero di punti**, se no il fotogramma si rompe.
