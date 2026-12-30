@@ -1,0 +1,41 @@
+{
+ "film": "quaranta_secondi",
+ "titolo": "40 secondi senza lamentarsi",
+ "stato": "PROVA",
+ "lingua": "it",
+ "durata": 60,
+ "loop": true,
+ "testi": "manifesto",
+ "idea": "Alex scommette 50 euro che il vecchio non resiste 40 secondi senza lamentarsi. Il conto alla rovescia sullo schermo corre in tempo vero.",
+ "fatto": "Tutto inventato: e' uno sketch. I prezzi sono battute. Niente politica, niente marchi.",
+ "_note": "Rifa' da zero 'Il vecchio italiano' (V3, ramo claude/friendly-bohr-e8m5mz), che a Giulio non piaceva. Italiano, 60 s, Alex nuovo: decisi da Giulio il 30/12/2026. Dialogo [PROPOSTA], aspetta il suo ok. L'Alex nuovo sta nel ramo claude/alex-3d-k7sdir, non ancora approvato; la sua voce e' da scegliere.",
+ "_timer": "Livello grafico separato. Parte da 40 quando finisce la 03, corre in tempo vero, si ferma su 00:01 alla fine della 18.",
+ "scene": [
+  {"titolo": "La piazza", "da": 0, "a": 60, "luogo": "piazza", "luce": "mattina", "vita": true,
+   "chi": {"alex": {"dove": "tavoloS"}, "osvaldo": {"dove": "tavoloD"}, "li": {"dove": "destra"}, "kevin": {"dove": "lontano"}, "rocco": {"dove": "fontana"}}}
+ ],
+ "battute": [
+  {"n": "01", "chi": "alex", "testo": "Cinquanta euro se stai quaranta secondi senza *lamentarti.*", "regia": "low, sly, sure of himself, a quiet bet", "dopo": 0.3, "faccia": "furbo"},
+  {"n": "02", "chi": "osvaldo", "testo": "Solo *cinquanta?*", "regia": "instantly complaining, does not even notice", "dopo": 0.2, "faccia": "scettica"},
+  {"n": "03", "chi": "alex", "testo": "Il tempo parte *adesso.*", "regia": "slow, amused, after looking at us", "dopo": 0.7, "faccia": "pausa"},
+  {"n": "04", "chi": "li", "testo": "Il caffè. Due e *cinquanta.*", "regia": "quick, casual, passing by", "dopo": 0.7},
+  {"n": "05", "chi": "osvaldo", "testo": "Due e cinqu... *Regalato.*", "regia": "explodes, stops himself, swallows it, strangled politeness", "dopo": 0.3},
+  {"n": "06", "chi": "osvaldo", "testo": "Buongiorno, *giovanotto!*", "regia": "forced, cheerful, showing off", "dopo": 0.8},
+  {"n": "07", "chi": "kevin", "testo": "*Boh.*", "regia": "headphones on, does not look up", "dopo": 0.4},
+  {"n": "08", "chi": "osvaldo", "testo": "Ragazzo... *profondo.*", "regia": "through his teeth, shaking", "dopo": 0.9},
+  {"n": "09", "chi": "rocco", "testo": "Osvaldo! Il tubo l'ho messo dove dicevo *io!*", "regia": "happy, proud, shouting from the hole in the street", "dopo": 0.6},
+  {"n": "10", "chi": "osvaldo", "testo": "Che... *artista.*", "regia": "a man in physical pain, almost no voice", "dopo": 1.5},
+  {"n": "11", "chi": "alex", "testo": "Oh. Questo *vince.*", "regia": "whisper, worried about his money", "dopo": 0.6, "faccia": "beccato"},
+  {"n": "12", "chi": "li", "testo": "Chiedigli come *sta.*", "regia": "whisper, wicked", "dopo": 0.3},
+  {"n": "13", "chi": "alex", "testo": "No. È *crudele.*", "regia": "whisper, shocked", "dopo": 0.5},
+  {"n": "14", "chi": "li", "testo": "Sono cinquanta *euro.*", "regia": "whisper, flat", "dopo": 0.4},
+  {"n": "15", "chi": "alex", "testo": "Osvaldo... come *stai?*", "regia": "sweet, slow, terrible", "dopo": 0.8},
+  {"n": "16", "chi": "osvaldo", "testo": "*Bene.*", "regia": "after a long silence, a tiny voice, one tear", "dopo": 3.6, "forte": true},
+  {"n": "17", "chi": "li", "testo": "Ha detto *bene?!*", "regia": "stunned", "dopo": 0.7},
+  {"n": "18", "chi": "osvaldo", "testo": "Finito? Eh... una volta quaranta secondi duravano di *più.*", "regia": "relaxed at last, nostalgic, does not see the clock", "dopo": 1.2},
+  {"n": "19", "chi": "alex", "testo": "Mancava un *secondo.*", "regia": "very quiet, gentle, deadly", "dopo": 0.8, "forte": true, "faccia": "te l'avevo detto"},
+  {"n": "20", "chi": "osvaldo", "testo": "Un secondo?! E il caffè due e cinquanta! E quello che non saluta! E il tubo *storto!* E il *ginocchio!*", "regia": "the dam breaks, one breath, faster and faster, happier and happier", "dopo": 0.4, "ritmo": 1.25},
+  {"n": "21", "chi": "alex", "testo": "Adesso sì che sta *bene.* Capisci?", "regia": "warm, low, to us; Capisci almost a whisper, then the wink", "dopo": 0.4, "faccia": "capisci"},
+  {"n": "22", "chi": "osvaldo", "testo": "*Rivincita!*", "regia": "slams the table, delighted", "dopo": 0.3}
+ ]
+}
