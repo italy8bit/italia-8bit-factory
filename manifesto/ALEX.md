@@ -50,6 +50,8 @@ Per Alex Andrei permette di uscire dalle regole di Manifesto quando serve all'an
   - Quando fa la "O" la riga del sorriso si accorcia invece di diventare puntini.
   - **Orecchie** +9% (`KO`): rispetto alla testa poco più di quelle che andavano bene nell'undicesima prova, ben sotto quelle "troppo grandi" della decima.
   - Facce nuove: si riprendono dopo l'ok di Andrei su labbro e orecchie.
+- **Voce in italiano, provini del 30/12, PROVA [PROPOSTA].** Andrei: "deve essere calda un po arrogante che ripeti il suo carattere", per "40 secondi senza lamentarsi". Quattro voci sulle battute vere: A velluto, B sfacciato, C roco, D boss (`voci/proposte/alex_it/`, `note.json` spiega come usarle). Video: `python3 -m manifesto.provini_alex` (`voci_alex.mp4`). Quella di "The Jacket" in italiano cambia troppo da una battuta all'altra: scartata.
+  - Regia delle battute: "amused" o "arrogant" su una frase corta fa gridare la voce in alto; meglio "low", "calm", "quiet". Registrare almeno tre prese e controllare l'altezza.
 
 Cosa c'è adesso (`manifesto/js/elementi/alex.js`):
 - **Alex "ricco"** (`ricco: 1`): sfumato, coi materiali suoi (`RICCO` in `colori.py`) a 540x960. Senza, resta nel modo classico a pochi toni: i film usano ancora quello.

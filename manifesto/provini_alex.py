@@ -28,11 +28,11 @@ def prepara(f):
 def gira(f, esci, processi=4):
     from .font import scrivi; from .video import disegna
     R = json.load(open(f[:-5] + "_pronti.json", encoding="utf8")); W, H = 540, 960
-    F = disegna([dict(file="alex", nome="provino", w=W, h=H, tempi=[i / FPS for i in range(int(round(r["durata"] * FPS)))], opz=dict(ora="mattina", ricco=1, voce=r["voce"], da=0, passi=r["passi"], occhiolino=r["occhiolino"])) for r in R], processi=processi)
+    F = (disegna([dict(file="alex", nome="provino", w=W, h=H, tempi=[i / FPS for i in range(int(round(r["durata"] * FPS)))], opz=dict(ora="mattina", ricco=1, voce=r["voce"], da=0, passi=r["passi"], occhiolino=r["occhiolino"]))], processi=processi)[0] for r in R)      # una voce per volta: tutte insieme non stanno in memoria
     fuori = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *[x for r in R for x in ("-i", r["wav"])], "-filter_complex", "".join(f"[{i + 1}:a]" for i in range(len(R))) + f"concat=n={len(R)}:v=0:a=1,loudnorm=I=-14:TP=-1.5,aresample=48000[a]", "-map", "0:v", "-map", "[a]",
                               "-vf", "scale=1080:1920:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "17", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", esci], stdin=subprocess.PIPE)
     for r, (X, _x) in zip(R, F):
-        for x in X[..., :3]: x = np.ascontiguousarray(x).copy(); scrivi(x, r["nome"], W // 2, 108, 30, 2, 3, "c", glow=0); fuori.stdin.write(x.tobytes())
+        for x in X[..., :3]: x = np.ascontiguousarray(x).copy(); scrivi(x, r["nome"], W // 2, 800, 40, 2, 3, "c", glow=3); fuori.stdin.write(x.tobytes())
     fuori.stdin.close(); assert fuori.wait() == 0; print(esci)
 
 
