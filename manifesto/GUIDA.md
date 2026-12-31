@@ -76,6 +76,12 @@ Altri campi utili: `"cose"` (oggetti: `{"e": "gallina", "x": 1, "z": 0, "va": [[
    chi tiene un oggetto usa `tieni` (braccio fermo) e, quando serve, `["03:parola", "tieni", {"scuoti": 1, "da": 1}]`; chi parla senza gesto scritto muove le mani da solo: con `"calmo": true` nella scena seguono la frase e non la sillaba (metterlo sempre); `racconta` smette di sfregare le mani con `{"per": 0.8, "da": 1}`.
 7. In piedi vicini: segni `sinistra` e `destra`. Chi parla a noi: `"guarda": "noi"`.
 
+### Alex in un film [PROPOSTA]
+Nelle opzioni della scena (`opz`): `"ricco": 1` (Alex sfumato, scena disegnata a 540x960; testi e firma restano sulla solita griglia) e `"animato": 1` (lo sguardo parte dagli occhi, poi testa e busto; il pelo resta indietro e rimbalza). In `chi`: `"alex": {"dove": [...], "opzioni": {"ricco": 1}}`. Esempio completo: `regie/alex_giacca.json`.
+Due trucchi del cinema, buoni per tutti:
+- `"va": {"nonna": [["03-0.22", null, [0.44, 1.98, -136], {"taglio": true}]]}`: si sposta di colpo **sullo stacco**, dove non si vede, per avere dietro lo sfondo giusto. Il tempo deve essere lo stesso del piano nuovo.
+- `"riempi": [["03-0.22", "03>", "alex", 0.5]]`: la luce morbida accanto alla camera per un viso in ombra (0,5 basta quasi sempre).
+
 ### Viaggio nel tempo (da oggi a una storia di ieri)
 Tre pezzi pronti, l'esempio e' in `regie/bill_of_rome_2_regia.py`:
 1. la camera si tuffa in qualcosa della scena di oggi (camino, finestra, libro): due piani con `pos`, il secondo con `"passa": 0.4, "come": "entra"`;

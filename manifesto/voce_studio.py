@@ -174,7 +174,9 @@ def prepara(film):
         mu = pul(b["testo"]).endswith(("t", "p", "d", "k", "b", "g", "ch")); y = rifila(y, b.get("soglia", -38), muta=mu); y = stringi_pause(y, b.get("pausa", .18)); y = tempo(y, b.get("tempo", 1), b.get("tono", 0)); y = rifila(y, b.get("soglia", -38), muta=mu); P = b["testo"].split(); bt = b.get("battiti")
         if bt: y = su_misura(y, parole(y, b["testo"])[0], {next(i for i, p in enumerate(P) if pul(p).startswith(k)): s - b["batte"][1] for k, s in bt.items()})
         d = livello(y); y *= 10 ** ((-20 + b.get("volume", 0) - 10 * np.log10(np.mean(10 ** (d[d > d.max() - 25] / 10)))) / 20); y = np.tanh(y * 1.02) / 1.02
-        sf.write(os.path.join(dove, b["n"] + ".wav"), y, SR, subtype="PCM_16"); w, lettere, sicuro = parole(y, b["testo"]); a, l, e = bocca(y, lettere); chi = b.get("chi", "lei"); m = M.setdefault(chi, {k: np.zeros(nf) for k in "ale"}); T = len(y) / SR
+        sf.write(os.path.join(dove, b["n"] + ".wav"), y, SR, subtype="PCM_16"); w, lettere, sicuro = parole(y, b["testo"]); a, l, e = bocca(y, lettere)
+        if b.get("subito"): d = livello(y); w[0][1] = round(float(np.argmax(d > d.max() - 18)) * .01, 3)      # la prima parola comincia col suono: serve quando si attacca con una vocale gridata ("Alex!"), che l'allineamento sente tardi
+        chi = b.get("chi", "lei"); m = M.setdefault(chi, {k: np.zeros(nf) for k in "ale"}); T = len(y) / SR
         da = prima + b.get("dopo", .1) - w[0][1] if "batte" not in b else b["batte"][1] - next(x for q, (_w, x, _z) in zip(P, w) if pul(q).startswith(b["batte"][0])); b["da"] = da; pausa = da + w[0][1] - prima; prima = da + w[-1][2]
         for i in range(nf):
             t = i / FPS - b["da"]

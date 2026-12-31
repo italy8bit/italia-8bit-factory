@@ -143,7 +143,7 @@ Statue, capelli bianchi e toghe restano bianchi. Con la scura le labbra rosse si
   Per cambiare attrice si cambia il `campione` nel copione e si registra di nuovo. Le prove scelte restano in `voci/<film>/prove/`.
 - Vale solo qui: le voci ufficiali di Alex e Spicchio restano quelle della Bibbia (5.6).
 - **Le parole comandano tutto**: gesti, luci, camera, oggetti e musica partono sul secondo esatto di una parola (`V.parola('14', 'home')`),
-  e le parole forti cadono sul battito dei 120 BPM (`"batte": ["home", 22.55]`).
+  e le parole forti cadono sul battito dei 120 BPM (`"batte": ["home", 22.55]`). Se la battuta attacca con una vocale gridata ("Alex!") serve anche `"subito": true`: senza, la parola risulta un decimo di secondo in ritardo.
 - **Sottotitoli**: due righe al massimo, ogni parola entra quando viene detta, accesa in Sun mentre si sente. Sei modi:
   normale, titolo, piatto (la battuta secca), sussurra, grida, sparse (una parola per finestra). Mai sopra un viso.
 - Musica 17 dB sotto la voce; sta zitta quando la battuta è nel silenzio.
@@ -173,6 +173,7 @@ python manifesto/voce_studio.py prepara <film>     # taglia, allinea parole e bo
 | `two_hours` | 60 s, loop, in inglese | "The Two-Hour Rule", di giorno, in spiaggia. Copione, giorno, voci, regia (`png/regia_two_hours_0..4.png`) e prova animata approvati il 27/12. Chiuso come test: niente render completo, non si pubblica |
 | `bill_of_rome` | 30 s, loop, in inglese | Lo sketch fatto solo coi pezzi pronti: storia, narrazione e battuta. Pelle mediterranea. Prova animata approvata il 27/12 ("PERFETTO"): niente render completo, non si pubblica |
 | `alex_prova` | 20 s, senza voce | Alex in 3D [PROPOSTA]: camminata, foulard, passaggi fra le facce, scena con la Nonna, occhiolino |
+| `alex_giacca` | 10 s, in inglese | Alex sfumato dentro una scena vera, con la Nonna in piazza [PROPOSTA]: voce di prova, sguardo che parte dagli occhi, pelo vivo |
 | `prima_versione/clip_moka.py` | 5 s, muta | La prima clip (25/12), col disegno originale lento |
 
 I video sono in `clip/` ma non nei commit (circa 65 MB l'uno, più la copia leggera `_ipad.mp4`): si rifanno con un comando.

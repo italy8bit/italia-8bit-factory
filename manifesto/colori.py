@@ -41,6 +41,20 @@ MANTO = ["10142C 1A2244 263160 35447C 495B98 6C7FBE A9B8E6", "3A3140 6A5A62 9A8A
 
 # I colori del quadro della Gioconda, presi dalla foto mandata da Giulio e APPROVATI il 28/12/2026 ("Scelgo A"): colli, veste, pelle, capelli, seta, terra, cielo, monti, labbra, oro, poi i contorni. Li usa solo lei (gioconda.js): il resto del mondo resta nella tavolozza Manifesto.
 DIPINTO = ["1D1418 33251F 50402A 6B5B34 867443 A49258 C4B479", "0B0718 161022 231B28 353029 4C4732 6D663C 978E54", "3A2019 6A4526 966C38 BC9450 D8B768 EACD82 F7E6A6", "0E0710 1C0F16 301A1C 4A281F 6B3C24 8E5B32 B98D52", "1A0D1A 351B1E 56301F 7C4A24 A56C2E CB9745 E8C873", "2D1A22 4C2A28 6E3C2E 8C5434 A8703F C49158 DDB882", "4F5B41 68744F 7F8A5E 96A06C ACB47D C1C593 D8D6AE", "1E2A2A 2E3F3B 41554D 566D60 6F8674 8DA08A AEBB9F", "3A1818 5A2820 7C3C28 9C5636 B87348 D09463 E4B888", "24130F 47270F 754713 A87321 D3A03C EFC96A FBEBB0", "33251F 0B0718 6A4526 0E0710 351B1E 4C2A28 68744F 2E3F3B 5A2820 47270F"]
+# [PROPOSTA] Alex "ricco" (Andrei, 28/12/2026: "se devi uscire dalle regole del manifesto per rendere meglio l'animazione di alex fai pure"): colori solo suoi, sfumati e senza puntini.
+# Il motore non manda un colore ma (materiale, quanta luce, luce calda o fredda) con la trasparenza a 128; qui diventa colore. Una riga per materiale, dal buio alla luce piena.
+RICCO = {1: "0E1430 1B2654 2B3C78 3E5499 5570B8 7690D2 A9BFEA", 2: "54465A 9A8B96 CABCBE E6DACF F5ECE0 FCF6EC FFFDF6", 3: "05070E 0B0E1A 131726 1E2436 30384E 55607A 98A4BC", 4: "070A18 0B0F22 11162E 1A213F 27305A 3C487C 6C7BB0",
+         5: "3E0F1C 741B28 A92B30 D53F3A EC5D4C F88A70 FFBCA2", 6: "1A060E 2E0A16 4A1220 66192A 7E2434 96323E B04A50", 7: "4A1424 8A2C3E B94A56 DC6A70 EE8A8A F8AFAA FFD6CE", 8: "5A4E62 8E8492 BDB4B4 E0D8CE F4EEE2 FCF8F0 FFFFFF",
+         9: "5A668A 8E9CBA BCC6D6 DEE3E8 F3F4F2 FCFBF8 FFFFFF", 10: "04160F 08281B 0D3C28 135237 1B6946 268258 3A9E70", 11: "0A3A26 115838 1B7A4C 2A9C62 42B878 66D094 98E6B6", 12: "1A6A40 2C8E56 46AF6E 66CB88 8CE0A4 B4F0C2 DAFBE0", 13: "02040A 04070F 070B16 0B101E 121829 1D253A 343E58", 14: "C8D2E0 DCE4EE EEF2F6 F8FAFB FFFFFF FFFFFF FFFFFF",
+         15: "46384A 80686E B2978F D6BDAE E9D6C6 F4E7DA FCF5EC", 16: "3E2440 6A4460 966A80 BC8C9C D6ACB4 E8CACC F6E4E2", 17: "0C0A18 161228 221A34 322640 44364E 5E4E62 86768A",
+         18: "4A2A3A 6E4656 8E6270 AC7E88 C49A9E D8B6B4 ECD6D0"}
+
+
+def _ricco():
+    """Una tabella (materiale, luce 0-255) -> colore, sfumata fra i sette toni."""
+    L = np.zeros((32, 256, 3)); x = np.linspace(0, 6, 256)
+    for k, r in RICCO.items(): t = _toni(r) ** 1.6; L[k] = np.stack([np.interp(x, np.arange(7), t[:, c]) for c in range(3)], 1) ** (1 / 1.6)
+    return L
 
 
 # Prove di pelle chieste da Giulio il 27/12: stessa scala di sette toni. Solo per il foglio 21, nessun film le usa
@@ -48,6 +62,12 @@ PELLI_PROVA = {"mediterranea": PELLI[1], "gialla": "2E2A38 5C4B3B 96793A CFA940 
 
 
 def _toni(s): return np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in s.split()], float)
+
+
+_TAB = []
+def _RICCO():
+    if not _TAB: _TAB.append(_ricco())
+    return _TAB[0]
 
 
 def _chiavi():
@@ -77,15 +97,20 @@ class Tavolozza:
 
     def scambia(s, img):
         """Fotogrammi del motore (…, 3 o 4 canali) -> stessi pixel, colori di questa tavolozza."""
-        if s.uguale: return img
+        if s.uguale and not (img.shape[-1] == 4 and (img[..., 3] == 128).any()): return img
         if s._lut is None:
             s._lut = np.zeros(1 << 24, np.uint8); s._col = np.zeros((len(s.coppie) + 1, 3), np.uint8)
             for i, ((r, g, b), v) in enumerate(s.coppie.items(), 1): s._lut[r << 16 | g << 8 | b] = i; s._col[i] = v
         out = img.copy(); piano = out.reshape(-1, *img.shape[-3:]) if img.ndim > 3 else out[None]
         for f in piano:
+            ri = f[..., 3] == 128 if f.shape[-1] == 4 else None      # Alex "ricco": materiale, luce, caldo
+            if ri is not None and ri.any():
+                m = f[ri]; w = (m[:, 2].astype(float) - 128)[:, None] / 128 * np.array([.55, .08, -.55]); col = np.clip(_RICCO()[m[:, 0], m[:, 1]] * (1 + w), 0, 255); f[ri] = 0; f[ri, :3] = [int(c) for c in next(iter(s.coppie))]
+            else: col = None
             i = s._lut[f[..., 0].astype(np.uint32) << 16 | f[..., 1].astype(np.uint32) << 8 | f[..., 2]]
             if not i.all(): raise ValueError(f"colore fuori tavolozza: {f[i == 0][0][:3]}")
             f[..., :3] = s._col[i]
+            if col is not None: f[ri, :3] = np.round(col).astype(np.uint8); f[ri, 3] = 255
         return out
 
 

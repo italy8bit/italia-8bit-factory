@@ -1,0 +1,62 @@
+{
+ "stato": "[PROPOSTA] Andrei sceglie; voci inventate con le parole (VoxCPM2), non copie di persone vere. <nome>.wav = campione da mettere in \"voci\" del copione, _1.._5.flac = battute del provino (voci_alex.mp4)",
+ "voci": {
+  "A_velluto": {
+   "regia": "an Italian man in his forties, low velvety intimate voice, close to the microphone, seductive and conceited, half smile, native Italian speaker",
+   "seme": 3,
+   "testo": "Cinquanta euro, se stai quaranta secondi senza lamentarti. Tranquillo, amico mio... qui comando io. Il tempo parte adesso. Capisci?"
+  },
+  "B_sfacciato": {
+   "regia": "an Italian man in his thirties, warm smooth baritone, cocky grin while he talks, playful, teasing, very lively, native Italian speaker",
+   "seme": 3,
+   "testo": "Cinquanta euro, se stai quaranta secondi senza lamentarti. Tranquillo, amico mio... qui comando io. Il tempo parte adesso. Capisci?"
+  },
+  "C_roco": {
+   "regia": "an Italian man in his forties, rich warm theatrical voice, charming show-off, plays with the words, amused by himself, native Italian speaker",
+   "seme": 3,
+   "testo": "Cinquanta euro, se stai quaranta secondi senza lamentarti. Tranquillo, amico mio... qui comando io. Il tempo parte adesso. Capisci?"
+  },
+  "D_boss": {
+   "regia": "an Italian man in his fifties, deep warm chest voice, gravelly, calm neighborhood boss, smug, slow, in total control, native Italian speaker",
+   "seme": 3,
+   "testo": "Cinquanta euro, se stai quaranta secondi senza lamentarti. Tranquillo, amico mio... qui comando io. Il tempo parte adesso. Capisci?"
+  }
+ },
+ "battute": [
+  {
+   "testo": "Cinquanta euro se stai quaranta secondi senza lamentarti.",
+   "gesto": "fianco",
+   "faccia": "furbo",
+   "giro": 20
+  },
+  {
+   "testo": "Il tempo parte adesso.",
+   "gesto": "foulard",
+   "faccia": "arrogante",
+   "giro": 2,
+   "dopo": 0.45
+  },
+  {
+   "testo": "No. È crudele.",
+   "gesto": "fermo",
+   "faccia": "ma che fai",
+   "giro": -22,
+   "dopo": 0.6,
+   "volume": -2
+  },
+  {
+   "testo": "Osvaldo... come stai?",
+   "gesto": "fianco",
+   "faccia": "finto tonto",
+   "giro": -20,
+   "dopo": 0.6
+  },
+  {
+   "testo": "Adesso sì che sta bene. Capisci?",
+   "gesto": "fianco",
+   "faccia": "compiaciuto",
+   "giro": 4,
+   "dopo": 0.6
+  }
+ ]
+}

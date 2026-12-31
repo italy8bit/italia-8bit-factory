@@ -115,7 +115,7 @@ Costumi per tutti: `toga` (Roma), `togaPorpora` (Roma), `cittadino` (Roma), `cen
 `fermo` `numero` `porge` `asciuga` `cammina` `saluta` `chevuoi` `indica` `boh` `bacio` `buono` `ok` `abbraccio` `fianchi` `conte` `applaude` `beve` `brinda` `serve` `stop` `dirige` `impasta` `gira` `suona` `balla` `siede` `guida` `rema` `telefono` `palleggia` `esulta` `ciao2` `ciao1` `confida` `nono` `gala` `conta` `orologio` `cielo` `esaspera` `tieni` `mostra` `sussurra` `scandalo` `racconta` `chiama` `dietro` `sollievo` `corre` `bloccata` `mangia` `sbarre` `blocchi` `distesa` `crollata` `morde` `riposa`
 
 ## Alex [PROPOSTA]
-Attore `alex`, regole in `ALEX.md`. Facce sue: `sicuro` `capisci` `ma che fai` `odio amo` `sorriso vero` `occhiolino` `risata` `arrabbiato` `imbronciato` `sorpreso` `spaventato` `preoccupato` `determinato` `tenero` `scettico`. Gesti suoi: `fermo` `fianco` `boss` `foulard` `indica` `tu` `saluta` `tada` `boh` `chevuoi` `brinda` `beve` `telefono` `conte` `giuro` `capisci` `cammina`. Capisce anche facce e gesti degli altri.
+Attore `alex`, regole in `ALEX.md`. Facce sue: `sicuro` `capisci` `ma che fai` `odio amo` `sorriso vero` `occhiolino` `risata` `arrabbiato` `imbronciato` `sorpreso` `spaventato` `preoccupato` `determinato` `tenero` `scettico` `boss` `pausa` `giudico` `furbo` `sospettoso` `beccato` `finta di niente` `goloso` `commosso` `schifato` `occhi al cielo` `fiero` `offeso` `assonnato` `perde la pazienza` `sfacciato` `arrogante` `sprezzante` `compiaciuto` `annoiato` `provoca` `finto tonto` `sfida`. Gesti suoi: `fermo` `fianco` `boss` `appoggiato` `foulard` `indica` `tu` `saluta` `tada` `boh` `chevuoi` `brinda` `beve` `telefono` `conte` `giuro` `capisci` `dito` `basta` `preghiera` `pensa` `sconforto` `spolvera` `vieni` `passeggia` `scaccia` `esplode` `adora` `buono` `segreto` `spiega` `beccato` `unghie` `mento` `io` `applauso` `occhio` `orologio` `orecchio` `inchino` `bacio` `nega` `snobba` `sghignazza` `ciuffo` `cammina`. Capisce anche facce e gesti degli altri.
 
 ## Inquadrature
 Piani: `dettaglio` `primissimo` `primo` `mezza` `figura` `totale` `lungo` `lunghissimo`
@@ -167,10 +167,11 @@ Da vedere con `python3 -m manifesto.catalogo <file>`.
 - **_cose**: sacco, pick, bott, stella, riempi, anta, ore
 - **acconciature**: imbuto
 - **affresco**: affresco
-- **alex**: alex, facciaAlex, diceAlex
+- **alex**: alex, filaViva, peloVivo, facciaAlex, diceAlex, labialeAlex
 - **animali**: loft, quadrupede, cane, micio, cavallo, asino, mucca, bue, maiale, pecora, agnello, capra, stambecco, coniglio, topo, volpe, cinghiale, orso, cervo, leone, elefante, cammello, riccio, uccello, gallina, gallo, pulcino, anatra, oca, cigno, rondine, gufo, aquila, passero, corvo, fenicottero, pavone, pesce, delfino, polpo, granchio, tartaruga, medusa, stellaMare, cavalluccio, farfalla, insetto, lucertola, rana, stormo
 - **antico**: vampa, braciere, torciaMuro, candela, candelabro, falo, camino, colonnaRomana, scalinata, statua, anfora, stendardo, scudo, lancia, spada, pergamena, cavalletto, armillare, alianteVinci, libri, quadro, pianoforte, lampadario, alberoNave, murata, barra, timone, barile, cassa, cordame, lumeNave, briccola, tendaCampo, mura, pozzo, carretto
 - **arredo**: fornello, frigo, lavello, mensola, pentola, mestoli, treccia, finestra, tavolo, poltrona, letto, abatjour, telefonoFisso, pianta, sportello, transenna, cassetta, sedile, paesaggio, cruscotto
+- **basette**: basette
 - **borghi**: riveste, edificio, casaRegione, condominio, villetta, grattacielo, fabbrica, castello, villaVeneta, mulino, mulinoVento, nuraghe, serra, fienile, insula, domus, municipio, stazione, scuola, cascina, stadio, via, paesino
 - **botteghe**: icona, insegnaBottega, arredaBottega
 - **case**: casa, burano, palazzo, casale, trullo, chiesa, campanile, bar, torre, rifugio, ponte, tempio, acquedotto, panni
