@@ -13,6 +13,7 @@ Fatto da `python3 -m manifesto.nomi`: non si scrive a mano. Si usano tali e qual
 | `attesa` | centro, sinistra, destra, sedia1, sedia2, sedia3, sedia4, porta, ingresso | giorno, sera | attesa |
 | `auto` | guida, passeggero | giorno, tramonto, notte | motore |
 | `autostrada` | centro, sinistra, destra, auto, sportello, sdraio, passaggioS, passaggioD | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte | coda |
+| `azienda` | centro, sinistra, destra, scrivania, inPiedi, collegaS, collegaD, accantoD, accantoS, davantiS, davantiD, portaCapo, finestra, uscita, corridoio | giorno, neon, presto, straordinari, polvere, allarme | aria |
 | `bagno` | centro, sinistra, destra, bidet, bidetS, bidetD, water, sulBidet, vasca, specchio, porta | giorno, sera, notte | gocce |
 | `balconi` | centro, sinistra, destra, balconeS, balconeD, balconeS2, balconeD2, balconeAlto, strada | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte | strada_vecchia |
 | `bar` | cliente, banco1, banco2, banco3, barista, barista2, porta, centro, tavoloA, tavoloB, tavolo2A, tavolo2B | sera, mattina, notte | bar |
@@ -93,6 +94,7 @@ Fatto da `python3 -m manifesto.nomi`: non si scrive a mano. Si usano tali e qual
 | `treno` | finestraS, finestraD, corridoioS, corridoioD, porta | giorno, tramonto, notte | treno |
 | `tribunale` | giudice, imputato, prova, guardia, centro, sinistra, destra | giorno | folla |
 | `ufficio` | sportello, impiegato, impiegatoS, fila1, fila2, fila3, sedia1, sedia2, sedia3, sinistra, destra, porta | giorno, chiuso | ufficio |
+| `ufficioCapo` | centro, sinistra, destra, capo, capoInPiedi, interprete, ospite, ospiteS, ospiteD, porta | giorno, sera | aria |
 | `vagone` | centro, sinistra, destra, posto1, posto2, posto3, posto4, portaS, portaD | neon, giorno, sera, notte | treno |
 | `venezia` | centro, sinistra, destra, riva, ponte, lontanoS, lontanoD, gondola | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, notte, carnevale | canale |
 | `via` | centro, sinistra, destra, muroS, muroD, sedia, fondo, meta | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte | strada_vecchia |
@@ -172,7 +174,7 @@ Da vedere con `python3 -m manifesto.catalogo <file>`.
 - **animali**: loft, quadrupede, cane, micio, cavallo, asino, mucca, bue, maiale, pecora, agnello, capra, stambecco, coniglio, topo, volpe, cinghiale, orso, cervo, leone, elefante, cammello, riccio, uccello, gallina, gallo, pulcino, anatra, oca, cigno, rondine, gufo, aquila, passero, corvo, fenicottero, pavone, pesce, delfino, polpo, granchio, tartaruga, medusa, stellaMare, cavalluccio, farfalla, insetto, lucertola, rana, stormo
 - **antico**: vampa, braciere, torciaMuro, candela, candelabro, falo, camino, colonnaRomana, scalinata, statua, anfora, stendardo, scudo, lancia, spada, pergamena, cavalletto, armillare, alianteVinci, libri, quadro, pianoforte, lampadario, alberoNave, murata, barra, timone, barile, cassa, cordame, lumeNave, briccola, tendaCampo, mura, pozzo, carretto
 - **arredo**: fornello, frigo, lavello, mensola, pentola, mestoli, treccia, finestra, tavolo, poltrona, letto, abatjour, telefonoFisso, pianta, sportello, transenna, cassetta, sedile, paesaggio, cruscotto
-- **azienda**: ritrattoCapo, graficoCrisi, berrettoCapitano, canottino, remoA, cimaTraino
+- **azienda**: ritrattoCapo, graficoCrisi, berrettoCapitano, canottino, remoA, cimaTraino, borsaGhiaccio, termometroB, cuffiaInterprete, pennaPremio, panettoneScaduto, bustaDimissioni
 - **basette**: basette
 - **borghi**: riveste, edificio, casaRegione, condominio, villetta, grattacielo, fabbrica, castello, villaVeneta, mulino, mulinoVento, nuraghe, serra, fienile, insula, domus, municipio, stazione, scuola, cascina, stadio, via, paesino
 - **botteghe**: icona, insegnaBottega, arredaBottega

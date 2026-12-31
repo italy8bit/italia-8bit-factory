@@ -35,6 +35,10 @@ segni: guida, passeggero
 luci: mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte  
 segni: centro, sinistra, destra, auto, sportello, sdraio, passaggioS, passaggioD
 
+**`azienda`** · [PROPOSTA] L'azienda italiana: la scrivania di Alex in mezzo, due colleghi dietro, orologio, ritratto del titolare, porta del capo, finestra sul parcheggio, sirena per chi esce in orario. Luce in piu': allarme, neon, straordinari, polvere  
+luci: giorno, neon, presto, straordinari, polvere, allarme  
+segni: centro, sinistra, destra, scrivania, inPiedi, collegaS, collegaD, accantoD, accantoS, davantiS, davantiD, portaCapo, finestra, uscita, corridoio
+
 **`bagno`** · Il bagno di casa: vasca con la papera, lavabo, water e soprattutto il bidet. "set": {"acqua": true} riempie la vasca di schiuma.  
 luci: giorno, sera, notte  
 segni: centro, sinistra, destra, bidet, bidetS, bidetD, water, sulBidet, vasca, specchio, porta
@@ -354,6 +358,10 @@ segni: giudice, imputato, prova, guardia, centro, sinistra, destra
 **`ufficio`** · L'ufficio pubblico: tre sportelli, un impiegato, la fila, l'orologio che non va avanti. Per gli sketch sulla burocrazia.  
 luci: giorno, chiuso  
 segni: sportello, impiegato, impiegatoS, fila1, fila2, fila3, sedia1, sedia2, sedia3, sinistra, destra, porta
+
+**`ufficioCapo`** · [PROPOSTA] L'ufficio del titolare: scrivania enorme, trono rosso, ritratto di se stesso gigante, coppe, cassaforte, mappamondo. Chi entra resta in piedi.  
+luci: giorno, sera  
+segni: centro, sinistra, destra, capo, capoInPiedi, interprete, ospite, ospiteS, ospiteD, porta
 
 **`vagone`** · Il vagone visto da dentro: "set": { "di": "metro" | "regionale", "fuori": "galleria" | "campagna" | "citta", "fermate": [[t0, t1]] }. Alle fermate il treno frena, arriva la stazione e si aprono le porte (metro).  
 luci: neon, giorno, sera, notte  
