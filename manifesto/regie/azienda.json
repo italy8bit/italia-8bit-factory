@@ -67,13 +67,13 @@
    {
     "umore": "tenerezza",
     "da": 38.266666666666666,
-    "a": "14-0.35",
+    "a": 40.03333333333333,
     "volume": 0,
     "esce": "taglio"
    },
    {
     "umore": "noir",
-    "da": "14-0.35",
+    "da": 40.03333333333333,
     "a": 43.333333333333336,
     "volume": -1,
     "esce": "taglio"
@@ -261,7 +261,7 @@
     -8
    ],
    [
-    "14-0.35",
+    40.03333333333333,
     "interruttore",
     -5
    ],
@@ -2146,49 +2146,17 @@
   {
    "titolo": "La famiglia",
    "da": 38.166666666666664,
-   "a": 43.333333333333336,
-   "succede": "L'abbraccio di gruppo. Poi e' notte, e in famiglia non si paga",
-   "camera": "il gruppo stretto nell'abbraccio; la scrivania al buio, il titolare spegne la luce ed esce",
-   "luce": "giorno, poi straordinari",
-   "testi": [
-    {
-     "testo": "*+5* ORE",
-     "da": 2.2,
-     "a": 3.97,
-     "y": 104,
-     "h": 36,
-     "entra": "neon",
-     "passo": 0.08,
-     "velo": 0.45
-    },
-    {
-     "testo": "+0 EURO",
-     "da": 2.45,
-     "a": 3.97,
-     "y": 153,
-     "h": 24,
-     "entra": "fisso",
-     "glow": 7,
-     "velo": 0.45
-    }
-   ],
+   "a": 40.03333333333333,
+   "succede": "L'abbraccio di gruppo",
+   "camera": "il gruppo stretto nell'abbraccio",
+   "luce": "giorno",
    "opz": {
     "luogo": "azienda",
     "pelle": 2,
     "calmo": true,
     "ricco": 1,
     "animato": 1,
-    "luce": [
-     [
-      0,
-      "giorno"
-     ],
-     [
-      "14-0.35",
-      "straordinari",
-      0.01
-     ]
-    ],
+    "luce": "giorno",
     "set": {
      "ore": [
       [
@@ -2196,16 +2164,8 @@
        9.9
       ],
       [
-       "14-0.37",
-       9.92
-      ],
-      [
-       "14-0.35",
-       22.5
-      ],
-      [
        99,
-       22.52
+       9.95
       ]
      ],
      "carte": 3
@@ -2245,57 +2205,6 @@
       ]
      }
     },
-    "va": {
-     "alex": [
-      [
-       "14-0.35",
-       null,
-       "scrivania",
-       {
-        "taglio": true
-       }
-      ]
-     ],
-     "fulvio": [
-      [
-       "14-0.35",
-       null,
-       "collegaS",
-       {
-        "taglio": true
-       }
-      ]
-     ],
-     "teresa": [
-      [
-       "14-0.35",
-       null,
-       "collegaD",
-       {
-        "taglio": true
-       }
-      ]
-     ],
-     "capo": [
-      [
-       "14-0.35",
-       null,
-       [
-        1.75,
-        -0.75,
-        -20
-       ],
-       {
-        "taglio": true
-       }
-      ],
-      [
-       "14:famiglia>",
-       "14:pagare",
-       "portaCapo"
-      ]
-     ]
-    },
     "guarda": {
      "alex": [
       [
@@ -2305,56 +2214,24 @@
       [
        "13:famiglia-0.1",
        "noi"
-      ],
-      [
-       "14-0.35",
-       [
-        0,
-        0.9,
-        0.5
-       ]
-      ],
-      [
-       "14:pagare-0.15",
-       "noi"
       ]
      ],
      "capo": [
       [
        -9,
        "noi"
-      ],
-      [
-       "14-0.35",
-       "alex"
       ]
      ],
      "fulvio": [
       [
        -9,
        "capo"
-      ],
-      [
-       "14-0.35",
-       [
-        -0.8,
-        0.9,
-        -0.6
-       ]
       ]
      ],
      "teresa": [
       [
        -9,
        "capo"
-      ],
-      [
-       "14-0.35",
-       [
-        0.8,
-        0.9,
-        -0.6
-       ]
       ]
      ]
     },
@@ -2363,16 +2240,6 @@
       [
        -9,
        "fermo"
-      ],
-      [
-       "14-0.35",
-       "tastiera"
-      ],
-      [
-       "14:pagare-0.1",
-       "sconforto",
-       {},
-       0.3
       ]
      ],
      "capo": [
@@ -2385,30 +2252,18 @@
        "abbraccio",
        {},
        0.3
-      ],
-      [
-       "14-0.35",
-       "ciao1"
       ]
      ],
      "fulvio": [
       [
        -9,
        "applausolento"
-      ],
-      [
-       "14-0.35",
-       "tastiera"
       ]
      ],
      "teresa": [
       [
        -9,
        "applausolento"
-      ],
-      [
-       "14-0.35",
-       "tastiera"
       ]
      ]
     },
@@ -2422,15 +2277,6 @@
        "13:famiglia",
        "finto tonto",
        0.2
-      ],
-      [
-       "14-0.35",
-       "assonnato"
-      ],
-      [
-       "14:pagare-0.1",
-       "annoiato",
-       0.2
       ]
      ],
      "capo": [
@@ -2442,30 +2288,18 @@
        "13:famiglia",
        "estasiata",
        0.2
-      ],
-      [
-       "14-0.35",
-       "beata"
       ]
      ],
      "fulvio": [
       [
        -9,
        "commossa"
-      ],
-      [
-       "14-0.35",
-       "sfinita"
       ]
      ],
      "teresa": [
       [
        -9,
        "contenta"
-      ],
-      [
-       "14-0.35",
-       "stanca"
       ]
      ]
     },
@@ -2486,9 +2320,176 @@
       "mossa": "avanti",
       "quanto": 0.08,
       "limiti": false
+     }
+    ]
+   },
+   "n": 7,
+   "nome": "scena",
+   "testi": [],
+   "suono": ""
+  },
+  {
+   "titolo": "Gli straordinari",
+   "da": 40.03333333333333,
+   "a": 43.333333333333336,
+   "succede": "Le dieci e mezza di sera: tutti ancora alla scrivania. In famiglia non si paga",
+   "camera": "la scrivania al buio, uguale a quella delle 7:50; su 'pagare' Alex crolla con la testa fra le zampe",
+   "luce": "buio, solo la lampada",
+   "testi": [
+    {
+     "testo": "*+5* ORE",
+     "da": 0.33,
+     "a": 2.1,
+     "y": 104,
+     "h": 36,
+     "entra": "neon",
+     "passo": 0.08,
+     "velo": 0.45
+    },
+    {
+     "testo": "+0 EURO",
+     "da": 0.58,
+     "a": 2.1,
+     "y": 153,
+     "h": 24,
+     "entra": "fisso",
+     "glow": 7,
+     "velo": 0.45
+    }
+   ],
+   "opz": {
+    "luogo": "azienda",
+    "pelle": 2,
+    "calmo": true,
+    "ricco": 1,
+    "animato": 1,
+    "luce": "straordinari",
+    "set": {
+     "ore": [
+      [
+       0,
+       22.5
+      ],
+      [
+       99,
+       22.52
+      ]
+     ],
+     "carte": 3
+    },
+    "chi": {
+     "alex": {
+      "dove": "scrivania",
+      "opzioni": {
+       "ricco": 1,
+       "seme": 0.573
+      }
      },
+     "fulvio": {
+      "dove": "collegaS"
+     },
+     "teresa": {
+      "dove": "collegaD"
+     }
+    },
+    "guarda": {
+     "alex": [
+      [
+       -9,
+       [
+        0,
+        0.9,
+        0.5
+       ]
+      ],
+      [
+       "14:pagare-0.15",
+       "noi"
+      ]
+     ],
+     "fulvio": [
+      [
+       -9,
+       [
+        -0.8,
+        0.9,
+        -0.6
+       ]
+      ]
+     ],
+     "teresa": [
+      [
+       -9,
+       [
+        0.8,
+        0.9,
+        -0.6
+       ]
+      ]
+     ]
+    },
+    "azioni": {
+     "alex": [
+      [
+       -9,
+       "tastiera"
+      ],
+      [
+       "14:pagare-0.1",
+       "sconforto",
+       {},
+       0.3
+      ]
+     ],
+     "fulvio": [
+      [
+       -9,
+       "tastiera"
+      ]
+     ],
+     "teresa": [
+      [
+       -9,
+       "tastiera"
+      ]
+     ]
+    },
+    "facce": {
+     "alex": [
+      [
+       -9,
+       "assonnato"
+      ],
+      [
+       "14:pagare-0.1",
+       "annoiato",
+       0.2
+      ]
+     ],
+     "fulvio": [
+      [
+       -9,
+       "sfinita"
+      ]
+     ],
+     "teresa": [
+      [
+       -9,
+       "stanca"
+      ]
+     ]
+    },
+    "riempi": [
+     [
+      0,
+      99,
+      "alex",
+      0.3
+     ]
+    ],
+    "inquadra": [
      {
-      "da": "14-0.35",
+      "da": 0,
       "pos": [
        0,
        1.42,
@@ -2506,7 +2507,7 @@
      }
     ]
    },
-   "n": 7,
+   "n": 8,
    "nome": "scena",
    "suono": ""
   },
@@ -2553,12 +2554,12 @@
        "cranio"
       ],
       "o": {
-       "r": 0.272,
-       "h": 0.27
+       "r": 0.278,
+       "h": 0.335
       },
       "x": 0,
       "y": -0.01,
-      "z": 0.02
+      "z": 0.0
      }
     ],
     "presenti": {
@@ -2604,7 +2605,7 @@
        "capo"
       ],
       [
-       "21-0.15",
+       "21-0.55",
        "noi"
       ]
      ],
@@ -2790,7 +2791,7 @@
        0.2
       ],
       [
-       "21",
+       "19:poco",
        "sconvolta",
        0.15
       ]
@@ -2910,12 +2911,12 @@
      {
       "da": "21-0.14",
       "pos": [
-       -0.8,
+       -0.88,
        1.36,
-       0.75
+       1.0
       ],
       "guarda": [
-       -1.03,
+       -1.13,
        1.27,
        -0.98
       ],
@@ -2926,7 +2927,7 @@
      }
     ]
    },
-   "n": 8,
+   "n": 9,
    "nome": "scena",
    "testi": [],
    "suono": ""
@@ -3538,7 +3539,7 @@
      }
     ]
    },
-   "n": 9,
+   "n": 10,
    "nome": "scena",
    "testi": [],
    "suono": ""
@@ -3929,7 +3930,7 @@
      }
     ]
    },
-   "n": 10,
+   "n": 11,
    "nome": "scena",
    "testi": [],
    "suono": ""
@@ -4260,7 +4261,7 @@
      }
     ]
    },
-   "n": 11,
+   "n": 12,
    "nome": "scena",
    "testi": [],
    "suono": ""
@@ -4376,7 +4377,7 @@
      }
     ]
    },
-   "n": 12,
+   "n": 13,
    "nome": "scena",
    "testi": [],
    "suono": ""
@@ -4783,7 +4784,7 @@
      }
     ]
    },
-   "n": 13,
+   "n": 14,
    "nome": "scena",
    "testi": [],
    "suono": ""
