@@ -3,7 +3,7 @@
  "stato": "PROVA [PROPOSTA], non si pubblica (chiesta da Andrei, 31/12/2026)",
  "lingua": "it",
  "scene_js": "regista",
- "durata": 116,
+ "durata": 110.2,
  "fps": 30,
  "bpm": 120,
  "loop": true,
@@ -25,34 +25,34 @@
    {
     "umore": "tensione",
     "da": "01:orario",
-    "a": 10.7,
+    "a": 9.4,
     "volume": -3,
     "esce": "taglio"
    },
    {
     "umore": "furbo",
-    "da": 10.799999999999999,
+    "da": 9.5,
     "a": "05:l'esempio>",
     "volume": -1,
     "esce": "taglio"
    },
    {
     "umore": "tenerezza",
-    "da": 18.366666666666667,
+    "da": 16.333333333333336,
     "a": "06:oggi-0.1",
     "volume": -2,
     "esce": "taglio"
    },
    {
     "umore": "furbo",
-    "da": 23.833333333333336,
+    "da": 21.133333333333336,
     "a": "08>",
     "volume": -1,
     "esce": "taglio"
    },
    {
     "umore": "racconto",
-    "da": 27.333333333333336,
+    "da": 25.033333333333335,
     "a": "10:nuovo",
     "volume": 0,
     "esce": "taglio"
@@ -66,7 +66,7 @@
    },
    {
     "umore": "tenerezza",
-    "da": 40.266666666666666,
+    "da": 38.1,
     "a": "14-0.35",
     "volume": 0,
     "esce": "taglio"
@@ -74,20 +74,20 @@
    {
     "umore": "noir",
     "da": "14-0.35",
-    "a": 45.666666666666664,
+    "a": 43.13333333333333,
     "volume": -1,
     "esce": "taglio"
    },
    {
     "umore": "furbo",
-    "da": 45.766666666666666,
+    "da": 43.233333333333334,
     "a": "20>",
     "volume": -1,
     "esce": "taglio"
    },
    {
     "umore": "furbo",
-    "da": 60.43333333333334,
+    "da": 57.266666666666666,
     "a": "23:sacrifici",
     "volume": 0,
     "esce": "taglio"
@@ -95,13 +95,13 @@
    {
     "umore": "furbo",
     "da": "28-0.4",
-    "a": 79.76666666666667,
+    "a": 77.5,
     "volume": -2,
     "esce": "taglio"
    },
    {
     "umore": "racconto",
-    "da": 79.86666666666666,
+    "da": 77.6,
     "a": "31-0.2",
     "volume": -2,
     "esce": "taglio"
@@ -109,27 +109,27 @@
    {
     "umore": "furbo",
     "da": "33>+0.3",
-    "a": 92.3,
+    "a": 88.3,
     "volume": -3,
     "esce": "taglio"
    },
    {
     "umore": "tensione",
-    "da": 92.39999999999999,
+    "da": 88.39999999999999,
     "a": "35>",
     "volume": -2,
     "esce": "taglio"
    },
    {
     "umore": "twist",
-    "da": 99.56666666666666,
-    "a": 102.9,
+    "da": 95.06666666666666,
+    "a": 98.46666666666667,
     "volume": 1,
     "esce": "taglio"
    },
    {
     "umore": "tenerezza",
-    "da": 103.10000000000001,
+    "da": 98.66666666666667,
     "a": "38>-0.05",
     "volume": -1,
     "esce": "taglio"
@@ -144,7 +144,7 @@
    {
     "umore": "furbo",
     "da": "40-0.1",
-    "a": 116,
+    "a": 110.2,
     "volume": -1,
     "esce": "taglio"
    }
@@ -248,7 +248,7 @@
     -9
    ],
    [
-    18.316666666666666,
+    16.283333333333335,
     "starnuto",
     -6
    ],
@@ -317,61 +317,61 @@
    [
     "ufficio",
     0,
-    18.066666666666666,
+    16.033333333333335,
     -2
    ],
    [
     "tv",
-    18.066666666666666,
-    23.733333333333334,
+    16.033333333333335,
+    21.033333333333335,
     -4
    ],
    [
     "ufficio",
-    23.733333333333334,
-    45.666666666666664,
+    21.033333333333335,
+    43.13333333333333,
     -2
    ],
    [
     "aria",
-    45.666666666666664,
-    60.333333333333336,
+    43.13333333333333,
+    57.166666666666664,
     0
    ],
    [
     "ufficio",
-    60.333333333333336,
+    57.166666666666664,
     "23:sacrifici+0.4",
     0
    ],
    [
     "porto",
     "23:sacrifici",
-    79.76666666666667,
+    77.5,
     2
    ],
    [
     "ufficio",
-    79.76666666666667,
-    92.3,
+    77.5,
+    88.3,
     -2
    ],
    [
     "aria",
-    92.3,
-    99.46666666666667,
+    88.3,
+    94.96666666666667,
     0
    ],
    [
     "uccellini",
-    99.46666666666667,
-    102.9,
+    94.96666666666667,
+    98.46666666666667,
     0
    ],
    [
     "ufficio",
-    102.9,
-    116,
+    98.46666666666667,
+    110.2,
     -2
    ]
   ],
@@ -388,51 +388,51 @@
   ]
  },
  "scritte_via": {
-  "01": 4.95,
-  "02": 7.84,
-  "03": 10.36,
-  "04": 13.73,
-  "05": 17.72,
-  "06": 23.24,
-  "08": 26.73,
-  "09": 31.77,
-  "10": 34.92,
-  "11": 37.93,
-  "12": 39.46,
-  "13": 42.31,
-  "14": 45.23,
-  "15": 47.87,
-  "16": 50.48,
-  "17": 53.73,
-  "18": 55.56,
-  "19": 56.64,
-  "20": 59.41,
-  "21": 59.93,
-  "22": 63.44,
-  "23": 67.96,
-  "24": 71.81,
-  "25": 72.92,
-  "26": 73.77,
-  "27": 74.77,
-  "28": 79.17,
-  "29": 83.87,
-  "30": 87.52,
-  "31": 88.57,
-  "32": 90.3,
-  "33": 91.69,
-  "34": 93.77,
-  "35": 96.26,
-  "36": 98.6,
-  "37": 103.36,
-  "38": 106.36,
-  "39": 113.31,
-  "40": 114.19
+  "01": 4.37,
+  "02": 6.95,
+  "03": 9.05,
+  "04": 11.97,
+  "05": 15.7,
+  "06": 20.73,
+  "08": 24.42,
+  "09": 29.04,
+  "10": 31.75,
+  "11": 34.74,
+  "12": 37.08,
+  "13": 39.8,
+  "14": 42.68,
+  "15": 45.22,
+  "16": 47.52,
+  "17": 50.54,
+  "18": 52.2,
+  "19": 53.31,
+  "20": 56.11,
+  "21": 56.77,
+  "22": 60.12,
+  "23": 64.63,
+  "24": 69.08,
+  "25": 70.56,
+  "26": 71.46,
+  "27": 72.44,
+  "28": 76.91,
+  "29": 80.32,
+  "30": 83.1,
+  "31": 84.93,
+  "32": 86.64,
+  "33": 87.7,
+  "34": 89.45,
+  "35": 91.64,
+  "36": 94.11,
+  "37": 99.08,
+  "38": 101.52,
+  "39": 108.21,
+  "40": 109.28
  },
  "scene": [
   {
    "titolo": "Il reato",
    "da": 0,
-   "a": 10.7,
+   "a": 9.4,
    "succede": "Le cinque in punto: Alex si alza e scatta l'allarme. Colleghi sconvolti, il titolare lo ferma",
    "camera": "la scrivania da davanti; l'orologio; Alex in piedi sotto la sirena; il titolare; Alex",
    "luce": "giorno, poi allarme rosso",
@@ -828,8 +828,8 @@
   },
   {
    "titolo": "Dieci minuti prima",
-   "da": 10.7,
-   "a": 13.966666666666667,
+   "da": 9.4,
+   "a": 12.033333333333333,
    "succede": "All'alba sono gia' tutti dentro. Gratis",
    "camera": "la scrivania al buio, dormono tutti; su 'gratis' Alex ci guarda",
    "luce": "buio",
@@ -837,7 +837,7 @@
     {
      "testo": "*7:50*",
      "da": 0.08,
-     "a": 2.53,
+     "a": 1.9,
      "y": 104,
      "h": 40,
      "entra": "neon",
@@ -1006,8 +1006,8 @@
   },
   {
    "titolo": "Quando vuole",
-   "da": 13.966666666666667,
-   "a": 18.066666666666666,
+   "da": 12.033333333333333,
+   "a": 16.033333333333335,
    "succede": "Il titolare arriva a meta' mattina col macchinone, ed entra come a teatro",
    "camera": "dalla finestra arriva il macchinone; il titolare entra e saluta",
    "luce": "giorno",
@@ -1015,7 +1015,7 @@
     {
      "testo": "*10:50*",
      "da": 0.05,
-     "a": 2.73,
+     "a": 2.67,
      "y": 104,
      "h": 40,
      "entra": "neon",
@@ -1238,8 +1238,8 @@
   },
   {
    "titolo": "Trentanove",
-   "da": 18.066666666666666,
-   "a": 23.733333333333334,
+   "da": 16.033333333333335,
+   "a": 21.033333333333335,
    "succede": "Alex sul divano con la borsa del ghiaccio chiama per dire che sta male. Spera. Poi sente la fine della frase",
    "camera": "il viso di Alex: tutta la scena la fa lui, che ascolta",
    "luce": "sera",
@@ -1400,8 +1400,8 @@
   },
   {
    "titolo": "Bravo!",
-   "da": 23.733333333333334,
-   "a": 27.233333333333334,
+   "da": 21.033333333333335,
+   "a": 24.933333333333334,
    "succede": "Alex al lavoro con la febbre. Starnutisce. Il titolare applaude: pero' in pausa",
    "camera": "Alex malato alla scrivania; il titolare accanto; Alex ci guarda",
    "luce": "giorno",
@@ -1649,8 +1649,8 @@
   },
   {
    "titolo": "Vent'anni dopo",
-   "da": 27.233333333333334,
-   "a": 40.166666666666664,
+   "da": 24.933333333333334,
+   "a": 38.0,
    "succede": "L'orologio corre, le carte crescono, arrivano le ragnatele. Alex si prepara a essere nominato. Il responsabile e' un altro",
    "camera": "la scrivania ferma mentre il tempo vola; il titolare con Alex che si sistema; il figlio; padre e figlio; la faccia di Alex",
    "luce": "giorno, poi la polvere di vent'anni",
@@ -1658,7 +1658,7 @@
     {
      "testo": "*20* ANNI",
      "da": 0.3,
-     "a": 2.97,
+     "a": 2.6,
      "y": 104,
      "h": 36,
      "entra": "neon",
@@ -1668,7 +1668,7 @@
     {
      "testo": "DOPO",
      "da": 0.55,
-     "a": 2.97,
+     "a": 2.6,
      "y": 153,
      "h": 22,
      "entra": "fisso",
@@ -2128,16 +2128,16 @@
   },
   {
    "titolo": "La famiglia",
-   "da": 40.166666666666664,
-   "a": 45.666666666666664,
+   "da": 38.0,
+   "a": 43.13333333333333,
    "succede": "L'abbraccio di gruppo. Poi e' notte, e in famiglia non si paga",
    "camera": "il gruppo stretto nell'abbraccio; la scrivania al buio, il titolare spegne la luce ed esce",
    "luce": "giorno, poi straordinari",
    "testi": [
     {
      "testo": "*+5* ORE",
-     "da": 2.8,
-     "a": 4.57,
+     "da": 2.17,
+     "a": 3.93,
      "y": 104,
      "h": 36,
      "entra": "neon",
@@ -2146,8 +2146,8 @@
     },
     {
      "testo": "+0 EURO",
-     "da": 3.05,
-     "a": 4.57,
+     "da": 2.42,
+     "a": 3.93,
      "y": 153,
      "h": 24,
      "entra": "fisso",
@@ -2176,7 +2176,11 @@
      "ore": [
       [
        0,
-       16.9
+       9.9
+      ],
+      [
+       "14-0.37",
+       9.92
       ],
       [
        "14-0.35",
@@ -2491,8 +2495,8 @@
   },
   {
    "titolo": "Il traduttore",
-   "da": 45.666666666666664,
-   "a": 60.333333333333336,
+   "da": 43.13333333333333,
+   "a": 57.166666666666664,
    "succede": "Un colloquio di lavoro. Accanto al titolare c'e' Alex con la cuffia da interprete e traduce tutto in diretta",
    "camera": "l'ufficio intero; il titolare; Alex; i due insieme; la candidata che capisce; il titolare; il no",
    "luce": "giorno",
@@ -2912,8 +2916,8 @@
   },
   {
    "titolo": "Lo yacht",
-   "da": 60.333333333333336,
-   "a": 79.76666666666667,
+   "da": 57.166666666666664,
+   "a": 77.5,
    "succede": "Sembra un ufficio: Alex chiede le ferie, il titolare parla di crisi. La camera arretra ed e' uno yacht. L'azienda siamo tutti: Alex rema",
    "camera": "due persone davanti alla parete, primo piano del titolare, carrello all'indietro che svela tutto, campo e controcampo, lungo dal mare che si stringe su Alex",
    "luce": "ufficio, poi mattina",
@@ -3524,8 +3528,8 @@
   },
   {
    "titolo": "La penna",
-   "da": 79.76666666666667,
-   "a": 92.3,
+   "da": 77.5,
+   "a": 88.3,
    "succede": "Il collega modello sgrida Alex che esce in orario. Trent'anni di azienda: gli hanno dato una penna. Non scrive",
    "camera": "i due di fronte; il collega; Alex; la penna alzata come una coppa; Alex; il collega che la prova",
    "luce": "pomeriggio in ufficio",
@@ -3915,8 +3919,8 @@
   },
   {
    "titolo": "Le dimissioni",
-   "da": 92.3,
-   "a": 99.46666666666667,
+   "da": 88.3,
+   "a": 94.96666666666667,
    "succede": "Alex consegna la busta. Il titolare la prende come un tradimento: dopo tutto quello che ha dato. Un panettone. Scaduto",
    "camera": "Alex davanti alla scrivania; il titolare ferito; il panettone sul tavolo fra i due",
    "luce": "giorno",
@@ -4246,8 +4250,8 @@
   },
   {
    "titolo": "Libero",
-   "da": 99.46666666666667,
-   "a": 102.9,
+   "da": 94.96666666666667,
+   "a": 98.46666666666667,
    "succede": "La piazza, il sole, il foulard al vento: finalmente libero. Dura cinque secondi",
    "camera": "Alex intero con la piazza dietro, poi il viso",
    "luce": "mattina",
@@ -4275,7 +4279,7 @@
      "alex": [
       [
        0,
-       0.73,
+       0.7,
        "centro"
       ]
      ]
@@ -4362,8 +4366,8 @@
   },
   {
    "titolo": "Diversa",
-   "da": 102.9,
-   "a": 116,
+   "da": 98.46666666666667,
+   "a": 110.2,
    "succede": "Un'altra vernice, lo stesso titolare, la stessa frase. Alle cinque Alex si alza e la sirena riparte. Capisci?",
    "camera": "il titolare nuovo a braccia aperte; Alex che capisce; la scrivania dell'inizio con altri colori; il viso di Alex",
    "luce": "giorno, poi allarme",

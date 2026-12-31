@@ -38,7 +38,7 @@ S2C = dict(titolo="Quando vuole", da=S2B, a=S3, succede="Il titolare arriva a me
   inquadra=[L(0, [-1.75, 1.92, -.55], [-2.12, 1.40, -3.0], 50, **A(.06)), L("05:dare-0.20", [.12, 1.48, 3.20], [.42, 1.24, -.62], 47, **A(.05))]))
 
 # ---------------------------------------------------------------- 3. la febbre: a casa, al telefono
-S4 = T("06>+0.45"); S3S = dict(titolo="Trentanove", da=S3, a=S4, succede="Alex sul divano con la borsa del ghiaccio chiama per dire che sta male. Spera. Poi sente la fine della frase", camera="il viso di Alex: tutta la scena la fa lui, che ascolta", luce="sera",
+S4 = T("06>+0.25"); S3S = dict(titolo="Trentanove", da=S3, a=S4, succede="Alex sul divano con la borsa del ghiaccio chiama per dire che sta male. Spera. Poi sente la fine della frase", camera="il viso di Alex: tutta la scena la fa lui, che ascolta", luce="sera",
  opz=O("soggiorno", luce="sera", chi=AL("divanoC", voce="nessuno"), tiene=dict(alex=[["D", "telefono", -99, 99]]), cose=MALATO(),
   guarda=dict(alex=[[-9, [.5, 1.1, 2.2]], ["06:oggi-0.1", "noi"]]), azioni=dict(alex=[[-9, "telefono"]]), facce=dict(alex=[[-9, "assonnato"], ["06:febbre", "preoccupato", .25], ["06:bene-0.1", "tenero", .3], ["06:oggi+0.15", "sospettoso", .25], ["06:cinque+0.1", "ma che fai", .2]]),
   riempi=[[0, 99, "alex", .5]], inquadra=[L(0, [.42, 1.36, 2.25], [0, 1.12, -.52], 46, **A(.05)), L("06:oggi-0.12", [.18, 1.28, 1.20], [0, 1.18, -.52], 44, mossa="avanti", quanto=.12)]))
@@ -50,7 +50,7 @@ S5 = T("08>+0.45"); S4S = dict(titolo="Bravo!", da=S4, a=S5, succede="Alex al la
   inquadra=[FRONTE(0), L("08-0.16", [.12, 1.46, 3.20], [.42, 1.24, -.60], 47, **A(.05))]))
 
 # ---------------------------------------------------------------- 4. la carriera
-VOLA = ["09-0.25", "09:euro"]; S6 = T("12>+0.65"); S5S = dict(titolo="Vent'anni dopo", da=S5, a=S6, succede="L'orologio corre, le carte crescono, arrivano le ragnatele. Alex si prepara a essere nominato. Il responsabile e' un altro", camera="la scrivania ferma mentre il tempo vola; il titolare con Alex che si sistema; il figlio; padre e figlio; la faccia di Alex", luce="giorno, poi la polvere di vent'anni",
+VOLA = ["09-0.25", "09:euro"]; S6 = T("12>+0.88"); S5S = dict(titolo="Vent'anni dopo", da=S5, a=S6, succede="L'orologio corre, le carte crescono, arrivano le ragnatele. Alex si prepara a essere nominato. Il responsabile e' un altro", camera="la scrivania ferma mentre il tempo vola; il titolare con Alex che si sistema; il figlio; padre e figlio; la faccia di Alex", luce="giorno, poi la polvere di vent'anni",
  testi=cartello("*20* ANNI", "DOPO", .30, round(T("09:forse") - S5, 2), y=104, h=36, h2=22),
  opz=O("azienda", luce=[[0, "giorno"], ["09:cento", "polvere", .8]], set=dict(ore=[[0, 9.0], [VOLA[0], 9.0], [VOLA[1], 57.0], [99, 57.2]], carte=3, cresce=VOLA), chi=AL("scrivania") | COLL | CAPO([.78, .98, -34]) | dict(figlio=dict(dove=[-.40, .98, 4])),
   presenti=dict(capo=[["10-0.35", "12>+0.02"]], figlio=[["11-0.16", "12>+0.02"]]), va=dict(alex=[["09:diventi-0.2", "09:diventi+0.4", "inPiedi"]], capo=[["11-0.16", None, [.52, .92, -10], TAGLIO]]),
@@ -64,7 +64,7 @@ VOLA = ["09-0.25", "09:euro"]; S6 = T("12>+0.65"); S5S = dict(titolo="Vent'anni 
 # ---------------------------------------------------------------- 5. la famiglia
 B5 = "14-0.35"; S7 = T("14>+0.40"); S6S = dict(titolo="La famiglia", da=S6, a=S7, succede="L'abbraccio di gruppo. Poi e' notte, e in famiglia non si paga", camera="il gruppo stretto nell'abbraccio; la scrivania al buio, il titolare spegne la luce ed esce", luce="giorno, poi straordinari",
  testi=cartello("*+5* ORE", "+0 EURO", round(T("14") - S6, 2), round(T("14:pagare-0.1") - S6, 2), y=104, h=36, h2=24),
- opz=O("azienda", luce=[[0, "giorno"], [B5, "straordinari", .01]], set=dict(ore=[[0, 16.9], [B5, 22.5], [99, 22.52]], carte=3), chi=AL([-.42, 1.05, 18]) | dict(fulvio=dict(dove=[-.96, .72, 26]), teresa=dict(dove=[.98, .74, -26])) | CAPO([.32, .98, -4]),
+ opz=O("azienda", luce=[[0, "giorno"], [B5, "straordinari", .01]], set=dict(ore=[[0, 9.9], ["14-0.37", 9.92], [B5, 22.5], [99, 22.52]], carte=3), chi=AL([-.42, 1.05, 18]) | dict(fulvio=dict(dove=[-.96, .72, 26]), teresa=dict(dove=[.98, .74, -26])) | CAPO([.32, .98, -4]),
   va=dict(alex=[[B5, None, "scrivania", TAGLIO]], fulvio=[[B5, None, "collegaS", TAGLIO]], teresa=[[B5, None, "collegaD", TAGLIO]], capo=[[B5, None, [1.75, -.75, -20], TAGLIO], ["14:famiglia>", "14:pagare", "portaCapo"]]),
   guarda=dict(alex=[[-9, "capo"], ["13:famiglia-0.1", "noi"], [B5, [0, .9, .5]], ["14:pagare-0.15", "noi"]], capo=[[-9, "noi"], [B5, "alex"]], fulvio=[[-9, "capo"], [B5, [-.8, .9, -.6]]], teresa=[[-9, "capo"], [B5, [.8, .9, -.6]]]),
   azioni=dict(alex=[[-9, "fermo"], [B5, "tastiera"], ["14:pagare-0.1", "sconforto", {}, .3]], capo=[[-9, "gala"], ["13:qui-0.1", "abbraccio", {}, .3], [B5, "ciao1"]], fulvio=[[-9, "applausolento"], [B5, "tastiera"]], teresa=[[-9, "applausolento"], [B5, "tastiera"]]),
