@@ -6,7 +6,7 @@
  "gioco": "Se in azienda uscire in orario è un reato, tutto il resto (febbre, ferie, aumento) è un favore del capo.",
  "fatto": "Si prendono in giro le abitudini, non le persone né un'azienda vera. Copione di partenza approvato da Andrei il 26/12/2026 (docs/scripts/azienda_italiana_90.md, ramo tender-fermat); il traduttore dal vivo e la penna che non scrive sono aggiunte [PROPOSTA] del 31/12, con la libertà data da Andrei.",
  "lingua": "it",
- "durata": 110.2,
+ "durata": 111.0,
  "loop": true,
  "testi": "manifesto_giorno",
  "voci": {
@@ -91,7 +91,7 @@
    "regia": "pompous Italian company owner, 65, theatrical, proud, cheerful, then strict",
    "dopo": 1.35,
    "prova": "azienda/08_3",
-   "tempo": 1.06
+   "tempo": 1.0
   },
   {
    "n": "09",
@@ -135,7 +135,7 @@
    "regia": "pompous Italian company owner, 65, theatrical, warm, embracing everybody, emotional",
    "dopo": 0.95,
    "prova": "azienda/13_2",
-   "tempo": 1.03
+   "tempo": 1.0
   },
   {
    "n": "14",
@@ -161,7 +161,7 @@
    "regia": "pompous Italian company owner, 65, theatrical, official, solemn, job interview",
    "dopo": 0.35,
    "prova": "azienda/16_1",
-   "tempo": 1.06
+   "tempo": 1.0
   },
   {
    "n": "17",
@@ -312,7 +312,7 @@
    "regia": "an Italian clerk, 56, grumpy, bitter, offended, proud of never going home",
    "dopo": 0.6,
    "prova": "azienda/29_3",
-   "tempo": 1.06
+   "tempo": 1.0
   },
   {
    "n": "30",
@@ -321,7 +321,7 @@
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, calm, curious, low, a bit cheeky",
    "dopo": 0.22,
    "prova": "azienda/30_3",
-   "tempo": 1.12
+   "tempo": 1.05
   },
   {
    "n": "31",
@@ -403,7 +403,7 @@
    "regia": "pompous Italian company owner, 65, theatrical, warm, embracing, identical salesman smile",
    "dopo": 0.5,
    "prova": "azienda/38_2",
-   "tempo": 1.08
+   "tempo": 1.0
   },
   {
    "n": "39",
