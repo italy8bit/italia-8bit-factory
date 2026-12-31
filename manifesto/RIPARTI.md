@@ -59,3 +59,12 @@ può richiamare per nome), `CAST.md` (personaggi e voci), `SCHEDA.md` (stile).
 - **Ultimo passo (ventesima prova, in revisione):** labbro di sotto rifatto e orecchie +9% (`labbro_orecchie_20.png`, `facce_20.png`). Si aspetta il giudizio di Andrei, poi si riprendono le facce nuove. **In pausa dal 30/12** (Andrei: "per ora fermiamoci qua"): prima prova un video in un'altra sessione, poi si riparte da qui. Labbro e orecchie non sono ancora approvati.
 - **Codice:** `js/elementi/alex.js`. L'Alex ufficiale della V3 (`characters/`) non si tocca. La voce definitiva viene dopo e la decide Giulio: quella di `alex_giacca` è solo di prova.
 - Dopo ogni modifica: `python3 -m manifesto.controllo` (i film chiusi devono restare identici) e `python3 -m manifesto.fogli alex alex_facce`.
+
+## 3. "Come funziona un'azienda italiana" in Manifesto con l'Alex nuovo (Andrei, 31/12): PROVA [PROPOSTA]
+> "secondo te rifare con la grafica nuova del manifesto e con alex nuovo il video che abbiamo fatto su all'azienda italiana, è fattibile? se si puoi fare una piccola prova"
+
+- **Che cosa c'è:** una scena sola, lo yacht (21 s, italiano, battute approvate della versione V3). Copione `regie/azienda_yacht_copione.json`; la regia si cambia in `regie/azienda_yacht_regia.py`, che scrive `azienda_yacht.json`. Si rifà con `python3 -m manifesto.film azienda_yacht --prova`.
+- **Pezzi nuovi, tutti [PROPOSTA]:** luogo `yacht` (da vicino sembra un ufficio, luce `ufficio`), attore `titolare`, oggetti `canottino`, `remoA`, `cimaTraino`, `berrettoCapitano`, `ritrattoCapo`, `graficoCrisi` (`js/elementi/azienda.js`), gesto `rema` di Alex. Nella regia le `cose` con `"mano"` e `"mira"` partono dal palmo e puntano dove serve: è così che i remi seguono le zampe.
+- **Provvisorio:** voce di Alex `proposte/alex_it/A_velluto`, voce del titolare `proposte/azienda/capo.wav`: le sceglie Andrei.
+- **Per il video intero (94 s)** mancano le altre scene della versione V3 (`docs/scripts/azienda_italiana_90.md`, ramo `claude/tender-fermat-mlsw7y`): una parte alla volta, come piace ad Andrei.
+- In questo ramo (`claude/serene-clarke-ykhimx`) c'è già l'Alex del ramo `claude/alex-3d-k7sdir` unito al motore 0.5: i film chiusi non cambiano.

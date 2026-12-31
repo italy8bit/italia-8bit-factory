@@ -1,0 +1,138 @@
+{
+ "film": "azienda_yacht",
+ "titolo": "Come funziona un'azienda italiana: lo yacht",
+ "stato": "PROVA [PROPOSTA], non si pubblica (chiesta da Andrei, 31/12/2026: vedere come esce il video sull'azienda italiana in Manifesto con l'Alex nuovo)",
+ "idea": "Il capo parla di crisi e sacrifici in quello che sembra un ufficio. La camera arretra: e' il suo yacht. E l'azienda siamo tutti: indovina chi rema.",
+ "fatto": "Si prende in giro un'abitudine (i sacrifici li fa sempre lo stesso), non una persona ne' un'azienda vera. Battute approvate da Andrei il 26/12/2026 (docs/scripts/azienda_italiana_90.md, ramo tender-fermat).",
+ "lingua": "it",
+ "durata": 21,
+ "loop": false,
+ "testi": "manifesto_giorno",
+ "voci": {
+  "alex": {
+   "campione": "proposte/alex_it/A_velluto.wav"
+  },
+  "capo": {
+   "campione": "proposte/azienda/capo.wav"
+  },
+  "narratore": {
+   "campione": "narratore.wav"
+  }
+ },
+ "scene": [
+  {
+   "titolo": "Lo yacht",
+   "da": 0,
+   "a": 21,
+   "luogo": "yacht",
+   "luce": "mattina",
+   "chi": {
+    "alex": {
+     "dove": "dipendente"
+    },
+    "capo": {
+     "attore": "titolare",
+     "dove": "capo"
+    }
+   }
+  }
+ ],
+ "battute": [
+  {
+   "n": "01",
+   "chi": "alex",
+   "testo": "Vorrei una settimana di *ferie,* ad agosto.",
+   "regia": "low warm voice, confident, casual, smiling, a little smug",
+   "dopo": 0.35,
+   "prova": "azienda_yacht/01_1"
+  },
+  {
+   "n": "02",
+   "chi": "capo",
+   "testo": "Ad agosto? Ma c'è *crisi!* Dobbiamo fare tutti dei *sacrifici.*",
+   "regia": "shocked, indignant, then pompous and sorrowful, theatrical",
+   "dopo": 0.2,
+   "prova": "azienda_yacht/02_2"
+  },
+  {
+   "n": "03",
+   "chi": "alex",
+   "testo": "Capo... ma lo *yacht?*",
+   "regia": "low warm voice, dry, suspicious, articulating clearly",
+   "dopo": 2.35,
+   "prova": "azienda_yacht_b/03c_2",
+   "detto": "Capo... ma lo yacht? Lo yacht, dico!",
+   "togli": [
+    [
+     2.09,
+     4.0
+    ]
+   ]
+  },
+  {
+   "n": "04",
+   "chi": "capo",
+   "testo": "È *aziendale.*",
+   "regia": "smug, calm, satisfied, dismissive",
+   "dopo": 0.35,
+   "prova": "azienda_yacht/04_3"
+  },
+  {
+   "n": "05",
+   "chi": "alex",
+   "testo": "E *io?*",
+   "regia": "low voice, puzzled, slightly offended question",
+   "dopo": 0.45,
+   "prova": "azienda_yacht/05_3",
+   "togli": [
+    [
+     0.86,
+     1.92
+    ]
+   ]
+  },
+  {
+   "n": "06",
+   "chi": "capo",
+   "testo": "*Pure tu.*",
+   "regia": "smug, calm, deep voice, jovial, slow and clear",
+   "dopo": 0.45,
+   "prova": "azienda_yacht_b/06a_2",
+   "detto": "Ma certo. Anche tu. Pure tu.",
+   "togli": [
+    [
+     0,
+     2.88
+    ]
+   ]
+  },
+  {
+   "n": "07",
+   "chi": "narratore",
+   "testo": "Siamo tutti sulla stessa barca. Cambia solo chi *rema.*",
+   "regia": "warm storyteller, ironic, calm, a pause between the two sentences, dry ending",
+   "dopo": 0.85,
+   "scritta": {
+    "y": 466,
+    "pagine": [
+     [
+      "Siamo tutti"
+     ],
+     [
+      "sulla stessa"
+     ],
+     [
+      "*barca.*"
+     ],
+     [
+      "Cambia solo"
+     ],
+     [
+      "chi *rema.*"
+     ]
+    ]
+   },
+   "prova": "azienda_yacht/07_1"
+  }
+ ]
+}

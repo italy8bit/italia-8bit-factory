@@ -1,0 +1,684 @@
+{
+ "titolo": "Come funziona un'azienda italiana: lo yacht",
+ "stato": "PROVA [PROPOSTA], non si pubblica (chiesta da Andrei, 31/12/2026: vedere come esce il video sull'azienda italiana in Manifesto con l'Alex nuovo)",
+ "lingua": "it",
+ "scene_js": "regista",
+ "durata": 21,
+ "fps": 30,
+ "bpm": 120,
+ "loop": false,
+ "stacco": 0.15,
+ "idea": "Il capo parla di crisi e sacrifici in quello che sembra un ufficio. La camera arretra: e' il suo yacht. E l'azienda siamo tutti: indovina chi rema.",
+ "fatto": "Si prende in giro un'abitudine (i sacrifici li fa sempre lo stesso), non una persona ne' un'azienda vera. Battute approvate da Andrei il 26/12/2026 (docs/scripts/azienda_italiana_90.md, ramo tender-fermat).",
+ "testi": "manifesto_giorno",
+ "suono": {
+  "tono": "A",
+  "tema": "casa",
+  "musica": [
+   {
+    "umore": "furbo",
+    "da": 0,
+    "a": "02:sacrifici",
+    "esce": "taglio"
+   },
+   {
+    "umore": "furbo",
+    "da": "07-0.4",
+    "volume": -2,
+    "a": 21
+   }
+  ],
+  "colpi": [
+   [
+    "02>+0.40",
+    "tada",
+    -3
+   ],
+   [
+    "06>+0.30",
+    "colpo",
+    -4
+   ]
+  ],
+  "effetti": [
+   [
+    "02>+0.02",
+    "soffio",
+    -6
+   ],
+   [
+    "06>+0.45",
+    "gulp",
+    -40
+   ]
+  ],
+  "ambiente": [
+   [
+    "ufficio",
+    0,
+    "02:sacrifici+0.4",
+    0
+   ],
+   [
+    "porto",
+    "02:sacrifici",
+    21,
+    2
+   ]
+  ]
+ },
+ "scene": [
+  {
+   "n": 1,
+   "nome": "scena",
+   "titolo": "Lo yacht",
+   "da": 0,
+   "a": 21,
+   "succede": "Sembra un ufficio: Alex chiede le ferie, il titolare parla di crisi. La camera arretra ed e' uno yacht. L'azienda siamo tutti: Alex rema.",
+   "camera": "due persone davanti alla parete, primo piano del titolare, carrello all'indietro che svela tutto, campo e controcampo, lungo dal mare che si stringe su Alex",
+   "luce": "ufficio, poi mattina",
+   "suono": "musica furba che si taglia sui sacrifici, gabbiani e mare",
+   "testi": [],
+   "opz": {
+    "luogo": "yacht",
+    "pelle": 2,
+    "calmo": true,
+    "ricco": 1,
+    "animato": 1,
+    "luce": [
+     [
+      0,
+      "ufficio"
+     ],
+     [
+      "02:sacrifici+0.10",
+      "mattina",
+      0.7
+     ]
+    ],
+    "chi": {
+     "alex": {
+      "dove": "dipendente",
+      "opzioni": {
+       "ricco": 1,
+       "seme": 0.573
+      }
+     },
+     "capo": {
+      "attore": "titolare",
+      "dove": "capo"
+     }
+    },
+    "va": {
+     "alex": [
+      [
+       "03-0.20",
+       null,
+       "dialogoA",
+       {
+        "taglio": true
+       }
+      ],
+      [
+       "06>+0.30",
+       null,
+       "canottino",
+       {
+        "taglio": true
+       }
+      ]
+     ],
+     "capo": [
+      [
+       "03-0.20",
+       null,
+       "dialogoC",
+       {
+        "taglio": true
+       }
+      ],
+      [
+       "06>+0.30",
+       null,
+       "prua",
+       {
+        "taglio": true
+       }
+      ]
+     ]
+    },
+    "guarda": {
+     "alex": [
+      [
+       -9,
+       "capo"
+      ],
+      [
+       "02>+0.35",
+       "mare"
+      ],
+      [
+       "02>+1.25",
+       "cappello"
+      ],
+      [
+       "03-0.20",
+       "capo"
+      ],
+      [
+       "06>-0.15",
+       "noi"
+      ],
+      [
+       "06>+0.30",
+       "noi"
+      ]
+     ],
+     "capo": [
+      [
+       -9,
+       "alex"
+      ],
+      [
+       "02:dobbiamo",
+       "noi"
+      ],
+      [
+       "02>+0.30",
+       "alex"
+      ],
+      [
+       "06>+0.30",
+       "noi"
+      ]
+     ]
+    },
+    "azioni": {
+     "alex": [
+      [
+       -9,
+       "fianco"
+      ],
+      [
+       "01:ferie-0.25",
+       "tada",
+       {},
+       0.35
+      ],
+      [
+       "02-0.10",
+       "fermo",
+       {},
+       0.35
+      ],
+      [
+       "03-0.20",
+       "fermo"
+      ],
+      [
+       "03:yacht-0.25",
+       "chevuoi",
+       {
+        "da": 1
+       },
+       0.3
+      ],
+      [
+       "04+0.10",
+       "conte",
+       {},
+       0.4
+      ],
+      [
+       "05-0.20",
+       "io",
+       {},
+       0.3
+      ],
+      [
+       "06>+0.30",
+       "rema"
+      ]
+     ],
+     "capo": [
+      [
+       -9,
+       "conserte"
+      ],
+      [
+       "02-0.12",
+       "scandalo",
+       {
+        "da": 1
+       },
+       0.25
+      ],
+      [
+       "02:dobbiamo-0.2",
+       "tieni",
+       {},
+       0.35
+      ],
+      [
+       "02>+0.45",
+       "brinda",
+       {},
+       0.4
+      ],
+      [
+       "03-0.20",
+       "tieni"
+      ],
+      [
+       "06-0.10",
+       "brinda",
+       {},
+       0.35
+      ],
+      [
+       "06>+0.30",
+       "brinda"
+      ]
+     ]
+    },
+    "facce": {
+     "alex": [
+      [
+       -9,
+       "sfacciato"
+      ],
+      [
+       "02+0.15",
+       "ma che fai",
+       0.2
+      ],
+      [
+       "02:dobbiamo",
+       "scettico",
+       0.25
+      ],
+      [
+       "02>+0.35",
+       "sorpreso",
+       0.2
+      ],
+      [
+       "03-0.20",
+       "sospettoso"
+      ],
+      [
+       "04+0.25",
+       "giudico",
+       0.25
+      ],
+      [
+       "05-0.10",
+       "preoccupato",
+       0.25
+      ],
+      [
+       "06+0.25",
+       "beccato",
+       0.2
+      ],
+      [
+       "06>+0.30",
+       "pausa"
+      ],
+      [
+       "07:cambia-0.10",
+       "annoiato",
+       0.3
+      ],
+      [
+       "07:rema>+0.10",
+       "occhi al cielo",
+       0.3
+      ]
+     ],
+     "capo": [
+      [
+       -9,
+       "neutra"
+      ],
+      [
+       "02-0.12",
+       "scandalizzata",
+       0.15
+      ],
+      [
+       "02:dobbiamo-0.1",
+       "commossa",
+       0.3
+      ],
+      [
+       "02>+0.35",
+       "fiera",
+       0.3
+      ],
+      [
+       "03+0.4",
+       "sorpresa",
+       0.2
+      ],
+      [
+       "04-0.15",
+       "presuntuosa",
+       0.25
+      ],
+      [
+       "06-0.10",
+       "furba",
+       0.2
+      ],
+      [
+       "06>+0.30",
+       "trionfante"
+      ]
+     ]
+    },
+    "tiene": {
+     "capo": [
+      [
+       "D",
+       "spritz",
+       "02:dobbiamo-0.1",
+       99
+      ]
+     ]
+    },
+    "cose": [
+     {
+      "e": "berrettoCapitano",
+      "addosso": [
+       "capo",
+       "testa"
+      ],
+      "da": "02>+0.02",
+      "va": [
+       [
+        "02>+0.02",
+        [
+         0,
+         1.7,
+         0
+        ]
+       ],
+       [
+        "02>+0.40",
+        [
+         0,
+         0,
+         0
+        ],
+        "entra"
+       ]
+      ]
+     },
+     {
+      "e": "canottino",
+      "x": 0.05,
+      "y": -1.53,
+      "z": 9.0,
+      "gira": 14,
+      "da": "06>+0.30"
+     },
+     {
+      "e": "cimaTraino",
+      "o": {
+       "a": [
+        -0.2,
+        -1.23,
+        7.95
+       ],
+       "b": [
+        0,
+        0.3,
+        6.35
+       ]
+      },
+      "da": "06>+0.30"
+     },
+     {
+      "e": "remoA",
+      "mano": [
+       "alex",
+       "D"
+      ],
+      "presa": [
+       0,
+       -0.09,
+       0.02
+      ],
+      "mira": [
+       -0.63,
+       -1.09,
+       9.27
+      ],
+      "da": "06>+0.30"
+     },
+     {
+      "e": "remoA",
+      "mano": [
+       "alex",
+       "S"
+      ],
+      "presa": [
+       0,
+       -0.09,
+       0.02
+      ],
+      "mira": [
+       0.75,
+       -1.09,
+       8.93
+      ],
+      "da": "06>+0.30"
+     }
+    ],
+    "riempi": [
+     [
+      0,
+      "02-0.12",
+      "alex",
+      0.35
+     ],
+     [
+      "03-0.20",
+      "04-0.12",
+      "alex",
+      0.45
+     ],
+     [
+      "05-0.12",
+      "06-0.12",
+      "alex",
+      0.5
+     ],
+     [
+      "06>+0.30",
+      99,
+      "alex",
+      0.35
+     ]
+    ],
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       -0.1,
+       1.3,
+       3.45
+      ],
+      "guarda": [
+       -0.1,
+       1.16,
+       -0.4
+      ],
+      "fov": 46,
+      "mossa": "avanti",
+      "quanto": 0.1,
+      "limiti": false
+     },
+     {
+      "da": "02-0.12",
+      "pos": [
+       0.16,
+       1.6,
+       1.6
+      ],
+      "guarda": [
+       0.45,
+       1.4,
+       -0.36
+      ],
+      "fov": 36,
+      "mossa": "avanti",
+      "quanto": 0.06,
+      "limiti": false
+     },
+     {
+      "da": "02:dobbiamo-0.05",
+      "pos": [
+       0.3,
+       1.52,
+       1.25
+      ],
+      "guarda": [
+       0.42,
+       1.44,
+       -0.36
+      ],
+      "fov": 36,
+      "mossa": "avanti",
+      "quanto": 0.05,
+      "limiti": false
+     },
+     {
+      "da": "02:sacrifici+0.10",
+      "pos": [
+       4.7,
+       4.35,
+       12.3
+      ],
+      "guarda": [
+       0.22,
+       0.3,
+       1.0
+      ],
+      "fov": 45,
+      "passa": 1.75,
+      "come": "morbida",
+      "mossa": "avanti",
+      "quanto": 0.05,
+      "limiti": false
+     },
+     {
+      "da": "03-0.20",
+      "pos": [
+       0.8,
+       1.45,
+       2.75
+      ],
+      "guarda": [
+       -0.66,
+       1.24,
+       1.12
+      ],
+      "fov": 46,
+      "mossa": "avanti",
+      "quanto": 0.06,
+      "limiti": false
+     },
+     {
+      "da": "04-0.14",
+      "pos": [
+       -0.55,
+       1.52,
+       2.95
+      ],
+      "guarda": [
+       0.7,
+       1.34,
+       0.95
+      ],
+      "fov": 42,
+      "mossa": "avanti",
+      "quanto": 0.05,
+      "limiti": false
+     },
+     {
+      "da": "05-0.14",
+      "pos": [
+       0.72,
+       1.4,
+       2.3
+      ],
+      "guarda": [
+       -0.64,
+       1.32,
+       1.12
+      ],
+      "fov": 42,
+      "mossa": "avanti",
+      "quanto": 0.05,
+      "limiti": false
+     },
+     {
+      "da": "06-0.14",
+      "pos": [
+       -0.32,
+       1.5,
+       2.55
+      ],
+      "guarda": [
+       0.72,
+       1.42,
+       0.95
+      ],
+      "fov": 38,
+      "mossa": "avanti",
+      "quanto": 0.05,
+      "limiti": false
+     },
+     {
+      "da": "06>+0.30",
+      "pos": [
+       2.7,
+       0.95,
+       17.2
+      ],
+      "guarda": [
+       0.2,
+       -0.78,
+       6.5
+      ],
+      "fov": 33,
+      "mossa": "avanti",
+      "quanto": 0.05,
+      "limiti": false
+     },
+     {
+      "da": "07:cambia-0.15",
+      "pos": [
+       1.15,
+       0.05,
+       12.9
+      ],
+      "guarda": [
+       0.1,
+       -0.9,
+       9.0
+      ],
+      "fov": 34,
+      "passa": 1.1,
+      "come": "morbida",
+      "mossa": "avanti",
+      "quanto": 0.05,
+      "limiti": false
+     }
+    ]
+   }
+  }
+ ]
+}
