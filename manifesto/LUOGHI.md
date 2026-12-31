@@ -379,3 +379,7 @@ segni: centro, sinistra, destra, fondo, vicino, muroA, muroB, porta
 luci: mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte  
 segni: centro, sinistra, destra, tino, filare, fondo
 
+**`yacht`** · [PROPOSTA] Lo yacht del titolare: sul ponte c'e' una parete di legno con ritratto e grafico, che da vicino sembra un ufficio; da lontano si vedono prua, mare, ombrellone, tricolore e paese colorato. Luce in piu': ufficio  
+luci: mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte, ufficio  
+segni: centro, sinistra, destra, dipendente, capo, dialogoA, dialogoC, prua, canottino
+

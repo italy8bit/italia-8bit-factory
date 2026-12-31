@@ -8,6 +8,13 @@
  "bpm": 120,
  "loop": false,
  "stacco": 0.15,
+ "scritte_via": {
+  "01": 2.87,
+  "03": 11.75,
+  "04": 13.27,
+  "05": 14.35,
+  "06": 15.28
+ },
  "idea": "Il capo parla di crisi e sacrifici in quello che sembra un ufficio. La camera arretra: e' il suo yacht. E l'azienda siamo tutti: indovina chi rema.",
  "fatto": "Si prende in giro un'abitudine (i sacrifici li fa sempre lo stesso), non una persona ne' un'azienda vera. Battute approvate da Andrei il 26/12/2026 (docs/scripts/azienda_italiana_90.md, ramo tender-fermat).",
  "testi": "manifesto_giorno",
@@ -246,7 +253,7 @@
        "conserte"
       ],
       [
-       "02-0.12",
+       "02-0.45",
        "scandalo",
        {
         "da": 1
@@ -479,7 +486,7 @@
     "riempi": [
      [
       0,
-      "02-0.12",
+      "02-0.02",
       "alex",
       0.35
      ],
@@ -521,7 +528,7 @@
       "limiti": false
      },
      {
-      "da": "02-0.12",
+      "da": "02-0.02",
       "pos": [
        0.16,
        1.6,
@@ -581,11 +588,11 @@
        2.75
       ],
       "guarda": [
-       -0.66,
+       -0.55,
        1.24,
        1.12
       ],
-      "fov": 46,
+      "fov": 47,
       "mossa": "avanti",
       "quanto": 0.06,
       "limiti": false
@@ -610,16 +617,16 @@
      {
       "da": "05-0.14",
       "pos": [
-       0.72,
+       0.74,
        1.4,
-       2.3
+       2.42
       ],
       "guarda": [
-       -0.64,
-       1.32,
+       -0.53,
+       1.31,
        1.12
       ],
-      "fov": 42,
+      "fov": 46,
       "mossa": "avanti",
       "quanto": 0.05,
       "limiti": false

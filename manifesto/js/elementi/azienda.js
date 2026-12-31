@@ -1,5 +1,5 @@
 // [PROPOSTA] "Come funziona un'azienda italiana" rifatta in Manifesto (chiesta da Andrei, 31/12/2026): il titolare con le cose sue (ritratto, grafico della crisi, cappello da capitano) e il canottino di chi rema.
-import { Modello, boxR, box, unisci, cil, telo, tubo, estrudi, poli, rett, disco, ell, cap, toro } from '../forme.js';
+import { Modello, boxR, box, unisci, cil, telo, tubo, estrudi, poli, rett, disco, ell, cap, toro, FAM } from '../forme.js';
 import { VOLTI } from './cast.js';
 import { volto } from './compagnia.js';
 import { COPRICAPI } from './acconciature.js';
@@ -7,6 +7,7 @@ const G = 6.28318, R90 = Math.PI / 2, sen = Math.sin, cos = Math.cos;
 
 /** Il titolare: pelato, due ciuffi grigi ai lati, baffoni, occhiali, giacca blu e cravatta rossa, come nel video vecchio. */
 VOLTI.titolare = volto({ seme: 143, capelli: ['ciuffiLati', 'bianco'], barba: ['tricheco', 'bianco'], lenti: ['pince', 'bianco'], forma: { testa: 'tonda', naso: 'patata', corpo: 'pancione', sopracciglia: 1.35 }, vestito: 'giacca' }, 'titolare');
+{ const V = VOLTI.titolare, plasma = V.dopo; V.dopo = (m, o) => { plasma(m, o); for (const q of m.pezzi) if (q.parte === 'arcoC') Object.assign(q, { fam: FAM.bianco, scuro: false }); }; }      // sopracciglia bianche come nel ritratto: nere, sotto la visiera, sembravano una frangetta
 
 /** Il ritratto del titolare, appeso dietro al titolare. */
 export function ritrattoCapo(o = {}) {
