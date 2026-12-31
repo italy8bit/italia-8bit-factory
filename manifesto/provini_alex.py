@@ -12,8 +12,8 @@ def prepara(f):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import voce_studio as VS
     C = json.load(open(f, encoding="utf8")); R = []
     for i, v in enumerate(C["voci"]):
-        pezzi, B, t = [], {}, TESTA
-        for k, (b, p) in enumerate(zip(C["battute"], v["prese"])):
+        pezzi, B, t, BT = [], {}, TESTA, v.get("battute", C["battute"])      # una voce puo' avere battute sue (il paragone con l'originale)
+        for k, (b, p) in enumerate(zip(BT, v["prese"])):
             y, sr = sf.read(p); assert sr == SR; y = y if y.ndim == 1 else y.mean(1); y = VS.stringi_pause(VS.rifila(y), b.get("pausa", .45)); d = VS.livello(y); y = np.tanh(y * 10 ** ((-20 + b.get("volume", 0) - 10 * np.log10(np.mean(10 ** (d[d > d.max() - 25] / 10)))) / 20) * 1.02) / 1.02
             w, lettere, sicuro = VS.parole(y, b["testo"]); t += b.get("dopo", .5) if k else 0; pezzi.append((t, y, VS.bocca(y, lettere))); B[f"{k + 1:02d}"] = dict(da=round(t, 3), a=round(t + len(y) / SR - .06, 3), chi="alex", testo=b["testo"], parole=[dict(p=p_, da=round(t + a, 3), a=round(t + z, 3)) for p_, a, z in w]); t += len(y) / SR; print(v["nome"], k + 1, "%.2f s  sicuro %.1f" % (len(y) / SR, sicuro), flush=True)
         dur = round((t + CODA) * FPS) / FPS; n = int(dur * FPS); T = np.arange(n) / FPS; m = {c: np.zeros(n) for c in "ale"}; suono = np.zeros(int(dur * SR))
@@ -21,7 +21,7 @@ def prepara(f):
             i0 = int(q * SR); suono[i0:i0 + len(y)] += y[:len(suono) - i0]; dentro = (T >= q) & (T < q + len(y) / SR)
             for c, x in zip("ale", bo): m[c][dentro] = np.interp((T[dentro] - q) * 100 - .5, np.arange(len(x)), x)
         w = f"{f[:-5]}_{i}.wav"; sf.write(w, suono, SR, subtype="PCM_16"); cap = B[f"{len(pezzi):02d}"]["parole"][-1]["da"]
-        R.append(dict(nome=v["nome"], wav=w, durata=dur, occhiolino=round(cap - .12, 3), passi=[[0 if not k else round(B[f"{k + 1:02d}"]["da"] - .28, 3), b["gesto"], b["faccia"], b["giro"]] for k, b in enumerate(C["battute"])], voce=dict(fps=FPS, battute=B, bocca=dict(alex=dict(i=0, **{c: [int(round(100 * x)) for x in m[c]] for c in m})))))
+        R.append(dict(nome=v["nome"], wav=w, durata=dur, occhiolino=round(cap - .12, 3), passi=[[0 if not k else round(B[f"{k + 1:02d}"]["da"] - .28, 3), b["gesto"], b["faccia"], b["giro"]] for k, b in enumerate(BT)], voce=dict(fps=FPS, battute=B, bocca=dict(alex=dict(i=0, **{c: [int(round(100 * x)) for x in m[c]] for c in m})))))
     json.dump(R, open(f[:-5] + "_pronti.json", "w", encoding="utf8"), ensure_ascii=False)
 
 
