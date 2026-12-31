@@ -1,0 +1,146 @@
+"""La regia di "Come funziona un'azienda italiana" rifatta in Manifesto con l'Alex nuovo (chiesta da Andrei, 31/12/2026). Uso: python3 manifesto/regie/azienda_regia.py  ->  regie/azienda.json
+Tredici scene: il reato delle 17, la puntualita', la febbre a casa e in ufficio, la carriera, la famiglia, il traduttore, lo yacht (la scena approvata, uguale), la penna, le dimissioni, la piazza, l'azienda "diversa".
+L'ultima inquadratura e' la prima con un'altra vernice: si ricomincia da capo."""
+from _attrezzi import Film, L, cartello
+F = Film("azienda"); T = F.T; V = F.V["battute"]; D = F.durata
+AL = lambda dove, **k: dict(alex=dict(dove=dove, opzioni=dict(ricco=1, seme=.573), **k)); CAPO = lambda dove, a="titolare": dict(capo=dict(attore=a, dove=dove)); COLL = dict(fulvio=dict(dove="collegaS"), teresa=dict(dove="collegaD"))
+def O(luogo, **k):
+    for p in k["inquadra"]: p.setdefault("limiti", False)
+    return dict(luogo=luogo, pelle=2, calmo=True, ricco=1, animato=1) | k
+A = lambda q=.05: dict(mossa="avanti", quanto=q); TAGLIO = dict(taglio=True)
+FRONTE = lambda da, **k: L(da, [0, 1.42, 3.55], [0, 1.28, -.6], 46, **(A(.04) | k))      # la scrivania di Alex vista da davanti: apre e chiude il film
+MALATO = lambda chi="alex", **k: [dict(e="borsaGhiaccio", addosso=[chi, "cranio"], x=0, y=.215, z=.03, rx=8, s=1.25, **k), dict(e="termometroB", addosso=[chi, "cranio"], x=.045, y=-.105, z=.25, gira=24, s=1.2, **k)]
+
+# ---------------------------------------------------------------- 1. il reato delle 17
+S2 = T("03>+0.30"); S1 = dict(titolo="Il reato", da=0, a=S2, succede="Le cinque in punto: Alex si alza e scatta l'allarme. Colleghi sconvolti, il titolare lo ferma", camera="la scrivania da davanti; l'orologio; Alex in piedi sotto la sirena; il titolare; Alex", luce="giorno, poi allarme rosso",
+ opz=O("azienda", luce=[[0, "giorno"], ["01:orario-0.05", "allarme", .08]], set=dict(ore=[[0, 16.94], ["01:orario-0.30", 16.984], ["01:orario-0.10", 17.0]], sirena=["01:orario-0.05", 99]),
+  chi=AL("scrivania") | COLL | CAPO("accantoD"), presenti=dict(capo=[["02-0.30", 99]]), va=dict(alex=[["01:orario-0.10", "01:orario+0.45", "inPiedi"]]),
+  guarda=dict(alex=[[-9, "noi"], ["01:lavoro", "orologio"], ["01:orario-0.10", "noi"], ["02-0.10", "capo"], ["03:finito>+0.05", "noi"]], capo=[[-9, "alex"]], fulvio=[[-9, [-.8, 1.0, -.6]], ["01:orario", "alex"]], teresa=[[-9, [.8, 1.0, -.6]], ["01:orario", "alex"]]),
+  azioni=dict(alex=[[-9, "fermo"], ["01:reato-0.2", "segreto", dict(da=1), .3], ["01:uscire", "fermo", {}, .3], ["01:orario+0.30", "foulard", dict(da=1), .3], ["02+0.10", "fermo", {}, .3], ["03-0.15", "orologio", {}, .3], ["03:pure-0.20", "boss", {}, .3]],
+   capo=[[-9, "fianchi"], ["02-0.25", "chevuoi", {}, .2], ["02:mezza-0.15", "orologio", {}, .3]], fulvio=[[-9, "tastiera"], ["01:orario+0.05", "scandalo", dict(da=1), .2]], teresa=[[-9, "tastiera"], ["01:orario+0.05", "paura", {}, .2]]),
+  facce=dict(alex=[[-9, "furbo"], ["01:reato", "sospettoso", .25], ["01:orario", "sfacciato", .2], ["02+0.15", "ma che fai", .2], ["03-0.10", "sprezzante", .2], ["03:pure-0.1", "sfacciato", .2]], capo=[[-9, "scandalizzata"], ["02:mezza", "arrabbiata", .2]], fulvio=[[-9, "stanca"], ["01:orario", "sconvolta", .1]], teresa=[[-9, "concentrata"], ["01:orario", "sconvolta", .1]]),
+  riempi=[["01:orario-0.05", 99, "alex", .5]],
+  inquadra=[FRONTE(0), L("01:lavoro-0.10", [-.08, 1.95, -.95], [-.12, 2.40, -3.0], 38, **A(.10)), L("01:orario-0.08", [0, 1.34, 3.55], [0, 1.44, -.6], 49, mossa="avanti", quanto=.10), L("02-0.12", [.30, 1.56, 1.30], [1.02, 1.42, -.66], 42, **A()), L("03-0.12", [1.05, 1.44, 1.70], [.12, 1.24, -.52], 42, **A(.07))]))
+
+# ---------------------------------------------------------------- 2. la puntualita' (due scene: fuori dalla finestra prima e' buio, poi e' giorno)
+S2B = T("05-0.25"); S3 = T("05>+0.30"); S2S = dict(titolo="Dieci minuti prima", da=S2, a=S2B, succede="All'alba sono gia' tutti dentro. Gratis", camera="la scrivania al buio, dormono tutti; su 'gratis' Alex ci guarda", luce="buio",
+ testi=cartello("*7:50*", None, .08, round(T("04:gratis-0.1") - S2, 2), y=104, h=40),
+ opz=O("azienda", luce="presto", set=dict(ore=[[0, 7.83], [99, 7.9]]), chi=AL("scrivania") | COLL,
+  guarda=dict(alex=[[-9, [0, .9, .6]], ["04:gratis-0.15", "noi"]], fulvio=[[-9, [-.8, .9, -.6]]], teresa=[[-9, [.8, .9, -.6]]]),
+  azioni=dict(alex=[[-9, "dormicchia"], ["04:gratis-0.20", "fermo", {}, .25], ["04:gratis", "boh", {}, .25]], fulvio=[[-9, "dormicchia"]], teresa=[[-9, "sbadiglia"]]),
+  facce=dict(alex=[[-9, "assonnato"], ["04:gratis-0.15", "annoiato", .15]], fulvio=[[-9, "dorme"]], teresa=[[-9, "sfinita"]]), riempi=[[0, 99, "alex", .3]], inquadra=[FRONTE(0)]))
+S2C = dict(titolo="Quando vuole", da=S2B, a=S3, succede="Il titolare arriva a meta' mattina col macchinone, ed entra come a teatro", camera="dalla finestra arriva il macchinone; il titolare entra e saluta", luce="giorno",
+ testi=cartello("*10:50*", None, .05, round(T("05:dare-0.15") - S2B, 2), y=104, h=40),
+ opz=O("azienda", luce="giorno", set=dict(ore=[[0, 10.83], [99, 10.9]], suv=["05-0.15", "05:quando"], apre=[[0, 1]]), chi=AL("scrivania") | COLL | CAPO("portaCapo"), presenti=dict(capo=[["05:dare-0.4", 99]]), va=dict(capo=[["05:dare-0.4", "05:l'esempio", [1.06, -.60, -18]]]),
+  guarda=dict(alex=[[-9, "finestra"], ["05:dare-0.15", "capo"], ["05:l'esempio-0.1", "noi"]], capo=[[-9, "noi"]], fulvio=[[-9, "capo"]], teresa=[[-9, "capo"]]),
+  azioni=dict(alex=[[-9, "fermo"], ["05:l'esempio-0.1", "applauso", {}, .3]], fulvio=[[-9, "tastiera"]], teresa=[[-9, "tastiera"]], capo=[[-9, "saluta"], ["05:l'esempio-0.15", "gala", {}, .3]]),
+  facce=dict(alex=[[-9, "scettico"], ["05:l'esempio-0.1", "occhi al cielo", .25]], fulvio=[[-9, "stanca"]], teresa=[[-9, "annoiata"]], capo=[[-9, "trionfante"]]),
+  inquadra=[L(0, [-1.75, 1.92, -.55], [-2.12, 1.40, -3.0], 50, **A(.06)), L("05:dare-0.20", [.12, 1.48, 3.20], [.42, 1.24, -.62], 47, **A(.05))]))
+
+# ---------------------------------------------------------------- 3. la febbre: a casa, al telefono
+S4 = T("06>+0.45"); S3S = dict(titolo="Trentanove", da=S3, a=S4, succede="Alex sul divano con la borsa del ghiaccio chiama per dire che sta male. Spera. Poi sente la fine della frase", camera="il viso di Alex: tutta la scena la fa lui, che ascolta", luce="sera",
+ opz=O("soggiorno", luce="sera", chi=AL("divanoC", voce="nessuno"), tiene=dict(alex=[["D", "telefono", -99, 99]]), cose=MALATO(),
+  guarda=dict(alex=[[-9, [.5, 1.1, 2.2]], ["06:oggi-0.1", "noi"]]), azioni=dict(alex=[[-9, "telefono"]]), facce=dict(alex=[[-9, "assonnato"], ["06:febbre", "preoccupato", .25], ["06:bene-0.1", "tenero", .3], ["06:oggi+0.15", "sospettoso", .25], ["06:cinque+0.1", "ma che fai", .2]]),
+  riempi=[[0, 99, "alex", .5]], inquadra=[L(0, [.42, 1.36, 2.25], [0, 1.12, -.52], 46, **A(.05)), L("06:oggi-0.12", [.18, 1.28, 1.20], [0, 1.18, -.52], 44, mossa="avanti", quanto=.12)]))
+S5 = T("08>+0.45"); S4S = dict(titolo="Bravo!", da=S4, a=S5, succede="Alex al lavoro con la febbre. Starnutisce. Il titolare applaude: pero' in pausa", camera="Alex malato alla scrivania; il titolare accanto; Alex ci guarda", luce="giorno",
+ opz=O("azienda", luce="giorno", set=dict(ore=[[0, 9.0], [99, 9.1]], carte=2), chi=AL("scrivania") | COLL | CAPO("accantoD"), presenti=dict(capo=[["08-0.16", 99]]), cose=MALATO(),
+  guarda=dict(alex=[[-9, [0, 1.0, .5]], ["08-0.1", "capo"], ["08:starnutisci", "noi"]], capo=[[-9, "alex"]], fulvio=[[-9, "alex"]], teresa=[[-9, "alex"]]),
+  azioni=dict(alex=[[-9, "tastiera"], ["08-0.16", "fermo"]], capo=[[-9, "applaude"], ["08:però", "nono", dict(da=1), .25]], fulvio=[[-9, "tastiera"]], teresa=[[-9, "tastiera"]]),
+  facce=dict(alex=[[-9, "assonnato"], [.28, "perde la pazienza", .1], ["08-0.16", "tenero", .1], ["08:starnutisci", "giudico", .2], ["08:pausa", "occhi al cielo", .2]], capo=[[-9, "contenta"], ["08:però", "presuntuosa", .2]], fulvio=[[-9, "spaventata"]], teresa=[[-9, "spaventata"]]),
+  inquadra=[FRONTE(0), L("08-0.16", [.12, 1.46, 3.20], [.42, 1.24, -.60], 47, **A(.05))]))
+
+# ---------------------------------------------------------------- 4. la carriera
+VOLA = ["09-0.25", "09:euro"]; S6 = T("12>+0.65"); S5S = dict(titolo="Vent'anni dopo", da=S5, a=S6, succede="L'orologio corre, le carte crescono, arrivano le ragnatele. Alex si prepara a essere nominato. Il responsabile e' un altro", camera="la scrivania ferma mentre il tempo vola; il titolare con Alex che si sistema; il figlio; padre e figlio; la faccia di Alex", luce="giorno, poi la polvere di vent'anni",
+ testi=cartello("*20* ANNI", "DOPO", .30, round(T("09:forse") - S5, 2), y=104, h=36, h2=22),
+ opz=O("azienda", luce=[[0, "giorno"], ["09:cento", "polvere", .8]], set=dict(ore=[[0, 9.0], [VOLA[0], 9.0], [VOLA[1], 57.0], [99, 57.2]], carte=3, cresce=VOLA), chi=AL("scrivania") | COLL | CAPO([.78, .98, -34]) | dict(figlio=dict(dove=[-.40, .98, 4])),
+  presenti=dict(capo=[["10-0.35", "12>+0.02"]], figlio=[["11-0.16", "12>+0.02"]]), va=dict(alex=[["09:diventi-0.2", "09:diventi+0.4", "inPiedi"]], capo=[["11-0.16", None, [.52, .92, -10], TAGLIO]]),
+  cose=[dict(e="cade", o=dict(cosa="coriandoli", n=50, largo=2.6, alto=2.6, fondo=1.6), x=0, y=0, z=1.0, da="11-0.16")],
+  guarda=dict(alex=[[-9, [0, .9, .5]], ["09:cento", "noi"], ["10-0.2", "capo"], ["10:nuovo", "noi"], ["11-0.16", "figlio"], ["12:solo>", "noi"]], capo=[[-9, "noi"], ["12-0.1", "figlio"], ["12:solo", "noi"]], figlio=[[-9, "noi"]], fulvio=[[-9, [-.8, .9, -.6]], ["10-0.2", "capo"]], teresa=[[-9, [.8, .9, -.6]], ["10-0.2", "capo"]]),
+  azioni=dict(alex=[[-9, "tastiera"], ["09:cento", "conte", {}, .3], ["09:diventi-0.1", "foulard", dict(da=1), .3], ["10+0.2", "fermo", {}, .3], ["10:nuovo-0.1", "inchino", {}, .3], ["11-0.16", "fermo"]], capo=[[-9, "annuncia"], ["10:nuovo-0.2", "presenta", {}, .3], ["11-0.16", "applaude"], ["12-0.15", "conforta", {}, .25]], figlio=[[-9, "ciao2"], ["11:papà-0.15", "colletto", {}, .3], ["12", "ok", {}, .3]], fulvio=[[-9, "tastiera"]], teresa=[[-9, "tastiera"]]),
+  facce=dict(alex=[[-9, "determinato"], ["09:cento", "annoiato", .3], ["09:diventi", "compiaciuto", .3], ["10:nuovo", "fiero", .25], ["11-0.16", "sorpreso", .1], ["12>-0.2", "ma che fai", .2]], capo=[[-9, "trionfante"], ["12-0.1", "commossa", .2]], figlio=[[-9, "presuntuosa"], ["11:papà", "beata", .25], ["12", "furba", .2]], fulvio=[[-9, "sfinita"]], teresa=[[-9, "sfinita"]]),
+  riempi=[["11-0.16", "12>+0.06", "figlio", .4]],
+  inquadra=[FRONTE(0, quanto=.02), L("10-0.20", [-.30, 1.50, 4.00], [.30, 1.24, .20], 47, **A(.05)), L("11-0.16", [.08, 1.46, 4.55], [.06, 1.26, .95], 45, **A(.05)), L("12>+0.02", [-.10, 1.40, 1.75], [-.02, 1.26, -.52], 42, mossa="avanti", quanto=.10)]))
+
+# ---------------------------------------------------------------- 5. la famiglia
+B5 = "14-0.35"; S7 = T("14>+0.40"); S6S = dict(titolo="La famiglia", da=S6, a=S7, succede="L'abbraccio di gruppo. Poi e' notte, e in famiglia non si paga", camera="il gruppo stretto nell'abbraccio; la scrivania al buio, il titolare spegne la luce ed esce", luce="giorno, poi straordinari",
+ testi=cartello("*+5* ORE", "+0 EURO", round(T("14") - S6, 2), round(T("14:pagare-0.1") - S6, 2), y=104, h=36, h2=24),
+ opz=O("azienda", luce=[[0, "giorno"], [B5, "straordinari", .01]], set=dict(ore=[[0, 16.9], [B5, 22.5], [99, 22.52]], carte=3), chi=AL([-.42, 1.05, 18]) | dict(fulvio=dict(dove=[-.96, .72, 26]), teresa=dict(dove=[.98, .74, -26])) | CAPO([.32, .98, -4]),
+  va=dict(alex=[[B5, None, "scrivania", TAGLIO]], fulvio=[[B5, None, "collegaS", TAGLIO]], teresa=[[B5, None, "collegaD", TAGLIO]], capo=[[B5, None, [1.75, -.75, -20], TAGLIO], ["14:famiglia>", "14:pagare", "portaCapo"]]),
+  guarda=dict(alex=[[-9, "capo"], ["13:famiglia-0.1", "noi"], [B5, [0, .9, .5]], ["14:pagare-0.15", "noi"]], capo=[[-9, "noi"], [B5, "alex"]], fulvio=[[-9, "capo"], [B5, [-.8, .9, -.6]]], teresa=[[-9, "capo"], [B5, [.8, .9, -.6]]]),
+  azioni=dict(alex=[[-9, "fermo"], [B5, "tastiera"], ["14:pagare-0.1", "sconforto", {}, .3]], capo=[[-9, "gala"], ["13:qui-0.1", "abbraccio", {}, .3], [B5, "ciao1"]], fulvio=[[-9, "applausolento"], [B5, "tastiera"]], teresa=[[-9, "applausolento"], [B5, "tastiera"]]),
+  facce=dict(alex=[[-9, "scettico"], ["13:famiglia", "finto tonto", .2], [B5, "assonnato"], ["14:pagare-0.1", "annoiato", .2]], capo=[[-9, "commossa"], ["13:famiglia", "estasiata", .2], [B5, "beata"]], fulvio=[[-9, "commossa"], [B5, "sfinita"]], teresa=[[-9, "contenta"], [B5, "stanca"]]),
+  inquadra=[L(0, [.02, 1.46, 5.35], [0, 1.18, .95], 53, **A(.08)), FRONTE(B5)]))
+
+# ---------------------------------------------------------------- 6. il traduttore
+S8 = T("21>+0.35"); CUF = dict(e="cuffiaInterprete", addosso=["alex", "cranio"], o=dict(r=.272, h=.27), x=0, y=-.01, z=.02); S7S = dict(titolo="Il traduttore", da=S7, a=S8, succede="Un colloquio di lavoro. Accanto al titolare c'e' Alex con la cuffia da interprete e traduce tutto in diretta", camera="l'ufficio intero; il titolare; Alex; i due insieme; la candidata che capisce; il titolare; il no", luce="giorno",
+ opz=O("ufficioCapo", luce="giorno", chi=AL("interprete") | CAPO("capo") | dict(giada=dict(dove=[-.02, 1.45, 184], vestito="cardigan")), cose=[CUF], presenti=dict(giada=[[-99, "16-0.15"], ["19>+0.05", "20-0.12"]]),
+  guarda=dict(alex=[[-9, "giada"], ["15:tradotto-0.1", "noi"], ["16-0.1", "capo"], ["17-0.1", "noi"], ["18-0.1", "capo"], ["19-0.1", "noi"], ["20-0.1", "capo"], ["21-0.15", "noi"]], capo=[[-9, "giada"]], giada=[[-9, "capo"], ["17-0.1", "alex"], ["18-0.1", "capo"], ["19-0.1", "alex"], ["20-0.1", "capo"], ["21-0.1", "alex"]]),
+  azioni=dict(alex=[[-9, "fermo"], ["15:tradotto-0.2", "tada", {}, .3], ["16+0.1", "orecchio", {}, .35], ["17-0.1", "spiega", {}, .3], ["18+0.05", "orecchio", {}, .3], ["19-0.1", "conte", {}, .25], ["20+0.05", "orecchio", {}, .3], ["21-0.15", "nega", {}, .25]], capo=[[-9, "fermo"], ["16-0.1", "racconta", {}, .3], ["18-0.1", "spiega", {}, .3], ["20-0.1", "dopo", {}, .3]], giada=[[-9, "fermo"]]),
+  facce=dict(alex=[[-9, "furbo"], ["16", "scettico", .25], ["17-0.05", "annoiato", .2], ["18", "scettico", .2], ["19-0.05", "sprezzante", .2], ["20", "sospettoso", .2], ["21-0.1", "giudico", .15]], capo=[[-9, "presuntuosa"], ["18-0.1", "commossa", .2], ["20-0.1", "furba", .2]], giada=[[-9, "contenta"], ["17:trenta", "perplessa", .2], ["19", "delusa", .2], ["21", "sconvolta", .15]]),
+  riempi=[[0, 99, "alex", .35]],
+  inquadra=[L(0, [-1.30, 1.72, 4.40], [-.32, 1.10, -.70], 50, **A(.06)), L("16-0.15", [.22, 1.50, 1.30], [.02, 1.38, -1.0], 44, **A(.06)), L("17-0.12", [-.62, 1.42, 1.15], [-1.02, 1.24, -.98], 42, **A(.05)), L("18-0.12", [-.40, 1.45, 2.65], [-.50, 1.22, -1.0], 50, **A(.05)), L("19>+0.05", [-.75, 1.52, -.55], [-.02, 1.38, 1.45], 42, **A(.06)), L("20-0.12", [.34, 1.48, .95], [.02, 1.40, -1.0], 44, **A(.06)), L("21-0.14", [-.80, 1.36, .75], [-1.03, 1.27, -.98], 40, mossa="avanti", quanto=.10)]))
+
+# ---------------------------------------------------------------- 7. lo yacht: la scena approvata da Andrei il 31/12, uguale (cambia la voce di Alex)
+Y = [.05, -1.53, 9.0]; R = "23:sacrifici+0.10"; W = "27>+0.30"; S9 = T("28>+0.55"); S8S = dict(titolo="Lo yacht", da=S8, a=S9, succede="Sembra un ufficio: Alex chiede le ferie, il titolare parla di crisi. La camera arretra ed e' uno yacht. L'azienda siamo tutti: Alex rema", camera="due persone davanti alla parete, primo piano del titolare, carrello all'indietro che svela tutto, campo e controcampo, lungo dal mare che si stringe su Alex", luce="ufficio, poi mattina",
+ opz=O("yacht", luce=[[0, "ufficio"], [R, "mattina", .7]], chi=AL("dipendente") | CAPO("capo"),
+  va=dict(alex=[["24-0.20", None, "dialogoA", TAGLIO], [W, None, "canottino", TAGLIO]], capo=[["24-0.20", None, "dialogoC", TAGLIO], [W, None, "prua", TAGLIO]]),
+  guarda=dict(alex=[[-9, "capo"], ["23>+0.35", "mare"], ["23>+1.25", "cappello"], ["24-0.20", "capo"], ["27>-0.15", "noi"], [W, "noi"]], capo=[[-9, "alex"], ["23:dobbiamo", "noi"], ["23>+0.30", "alex"], [W, "noi"]]),
+  azioni=dict(alex=[[-9, "fianco"], ["22:ferie-0.25", "tada", {}, .35], ["23-0.10", "fermo", {}, .35], ["24-0.20", "fermo"], ["24:yacht-0.25", "chevuoi", dict(da=1), .3], ["25+0.10", "conte", {}, .4], ["26-0.20", "io", {}, .3], [W, "rema"]],
+   capo=[[-9, "conserte"], ["23-0.45", "scandalo", dict(da=1), .25], ["23:dobbiamo-0.2", "tieni", {}, .35], ["23>+0.45", "brinda", {}, .4], ["24-0.20", "tieni"], ["27-0.10", "brinda", {}, .35], [W, "brinda"]]),
+  facce=dict(alex=[[-9, "sfacciato"], ["23+0.15", "ma che fai", .2], ["23:dobbiamo", "scettico", .25], ["23>+0.35", "sorpreso", .2], ["24-0.20", "sospettoso"], ["25+0.25", "giudico", .25], ["26-0.10", "preoccupato", .25], ["27+0.25", "beccato", .2], [W, "pausa"], ["28:cambia-0.10", "annoiato", .3], ["28:rema>+0.10", "occhi al cielo", .3]],
+   capo=[[-9, "neutra"], ["23-0.12", "scandalizzata", .15], ["23:dobbiamo-0.1", "commossa", .3], ["23>+0.35", "fiera", .3], ["24+0.4", "sorpresa", .2], ["25-0.15", "presuntuosa", .25], ["27-0.10", "furba", .2], [W, "trionfante"]]),
+  tiene=dict(capo=[["D", "spritz", "23:dobbiamo-0.1", 99]]),
+  cose=[dict(e="berrettoCapitano", addosso=["capo", "testa"], da="23>+0.02", va=[["23>+0.02", [0, 1.7, 0]], ["23>+0.40", [0, 0, 0], "entra"]]), dict(e="canottino", x=Y[0], y=Y[1], z=Y[2], gira=14, da=W), dict(e="cimaTraino", o=dict(a=[Y[0] - .25, Y[1] + .30, Y[2] - 1.05], b=[0, .30, 6.35]), da=W),
+   dict(e="remoA", mano=["alex", "D"], presa=[0, -.09, .02], mira=[Y[0] - .68, Y[1] + .44, Y[2] + .27], da=W), dict(e="remoA", mano=["alex", "S"], presa=[0, -.09, .02], mira=[Y[0] + .70, Y[1] + .44, Y[2] - .07], da=W)],
+  riempi=[[0, "23-0.02", "alex", .35], ["24-0.20", "25-0.12", "alex", .45], ["26-0.12", "27-0.12", "alex", .5], [W, 99, "alex", .35]],
+  inquadra=[L(0, [-.10, 1.30, 3.45], [-.10, 1.16, -.4], 46, **A(.10)), L("23-0.02", [.16, 1.60, 1.60], [.45, 1.40, -.36], 36, **A(.06)), L("23:dobbiamo-0.05", [.30, 1.52, 1.25], [.42, 1.44, -.36], 36, **A()), L(R, [4.7, 4.35, 12.3], [.22, .30, 1.0], 45, passa=1.75, come="morbida", **A()), L("24-0.20", [.80, 1.45, 2.75], [-.55, 1.24, 1.12], 47, **A(.06)),
+   L("25-0.14", [-.55, 1.52, 2.95], [.70, 1.34, .95], 42, **A()), L("26-0.14", [.74, 1.40, 2.42], [-.53, 1.31, 1.12], 46, **A()), L("27-0.14", [-.32, 1.50, 2.55], [.72, 1.42, .95], 38, **A()), L(W, [2.7, .95, 17.2], [.20, -.78, 6.5], 33, **A()), L("28:cambia-0.15", [1.15, .05, 12.9], [.10, -.90, 9.0], 34, passa=1.1, come="morbida", **A())]))
+
+# ---------------------------------------------------------------- 8. la penna
+S10 = T("33>+0.55"); S9S = dict(titolo="La penna", da=S9, a=S10, succede="Il collega modello sgrida Alex che esce in orario. Trent'anni di azienda: gli hanno dato una penna. Non scrive", camera="i due di fronte; il collega; Alex; la penna alzata come una coppa; Alex; il collega che la prova", luce="pomeriggio in ufficio",
+ opz=O("azienda", luce="neon", set=dict(ore=[[0, 17.03], [99, 17.1]]), chi=AL([-.55, 1.15, 40]) | dict(fulvio=dict(dove=[.54, 1.15, -40]), teresa=dict(dove="collegaD")),
+  presenti=dict(alex=[[-99, "31-0.14"], ["32-0.14", "33-0.45"]]),
+  cose=[dict(e="pennaPremio", mano=["fulvio", "D"], presa=[0, -.06, .03], s=1.5, da="31-0.05")],
+  guarda=dict(alex=[[-9, "uscita"], ["29:giovani", "fulvio"], ["32>+0.05", "noi"], ["33-0.1", "fulvio"]], fulvio=[[-9, "alex"], ["31+0.05", "noi"], ["32-0.1", "alex"], ["33-0.45", [.45, 1.35, 2.1]], ["33:no", "noi"]], teresa=[[-9, [.8, .9, -.6]], ["29", "fulvio"]]),
+  azioni=dict(alex=[[-9, "ciao1"], ["29:giovani", "fermo", {}, .3], ["30-0.1", "chevuoi", dict(da=1), .3], ["31-0.1", "fermo", {}, .3], ["32-0.15", "mento", {}, .3], ["33-0.2", "fermo", {}, .3]], fulvio=[[-9, "orologio"], ["29:voi-0.1", "nono", dict(da=1), .25], ["30", "fianchi", {}, .3], ["31-0.12", "mostra", {}, .2], ["33:no-0.1", "tieni", {}, .3]], teresa=[[-9, "tastiera"]]),
+  facce=dict(alex=[[-9, "sfacciato"], ["29:giovani", "scettico", .2], ["30", "sospettoso", .2], ["31+0.15", "sorpreso", .2], ["32-0.1", "finto tonto", .2], ["32>+0.1", "furbo", .2], ["33:no+0.1", "tenero", .3]], fulvio=[[-9, "scandalizzata"], ["29:voi", "arrabbiata", .2], ["30:cosa", "pensa", .25], ["31-0.1", "trionfante", .15], ["32>", "perplessa", .25], ["33:no-0.05", "triste", .2]], teresa=[[-9, "stanca"]]),
+  riempi=[[0, 99, "alex", .35]],
+  inquadra=[L(0, [.0, 1.44, 5.15], [-.06, 1.18, 1.10], 49, **A(.05)), L("30-0.14", [.62, 1.42, 3.10], [-.36, 1.22, 1.15], 43, **A(.05)), L("31-0.14", [-.22, 1.46, 3.10], [.44, 1.42, 1.15], 43, **A(.08)), L("32-0.14", [.46, 1.40, 3.00], [-.38, 1.25, 1.15], 41, **A(.05)), L("33-0.45", [-.10, 1.50, 3.05], [.50, 1.34, 1.15], 41, mossa="avanti", quanto=.10)]))
+
+# ---------------------------------------------------------------- 9. le dimissioni
+S11 = T("36>+0.80"); PAN = "36-0.25"; S10S = dict(titolo="Le dimissioni", da=S10, a=S11, succede="Alex consegna la busta. Il titolare la prende come un tradimento: dopo tutto quello che ha dato. Un panettone. Scaduto", camera="Alex davanti alla scrivania; il titolare ferito; il panettone sul tavolo fra i due", luce="giorno",
+ opz=O("ufficioCapo", luce="giorno", chi=AL([-.30, .98, 180]) | CAPO("capo"), presenti=dict(alex=[[-99, "35-0.14"], ["36:scaduto-0.15", 99]], capo=[[-99, "36:scaduto-0.15"]]),
+  cose=[dict(e="bustaDimissioni", mano=["alex", "D"], z=-.05, y=.02, gira=180, da=-99, a="35-0.14"), dict(e="bustaDimissioni", x=-.34, y=.845, z=.18, rx=-90, gira=0, da="35-0.14"), dict(e="panettoneScaduto", x=0, y=.83, z=.12, s=1.2, da=PAN, va=[[PAN, [0, 1.25, .12]], ["36-0.02", [0, .83, .12], "entra"]])],
+  guarda=dict(alex=[[-9, "capo"], ["35-0.14", "capo"], ["36:scaduto-0.15", "noi"]], capo=[[-9, "alex"], [PAN, [0, .95, .1]], ["36:scaduto>", "noi"]]),
+  azioni=dict(alex=[[-9, "fianco"], ["34-0.25", "mostra", {}, .25], ["35-0.14", "fermo"], ["36+0.05", "tada", {}, .3], ["36:scaduto-0.15", "fianco", {}, .3]], capo=[[-9, "fermo"], ["34:dimetto", "scandalo", dict(da=1), .2], ["35-0.14", "giuro"], ["35:dato-0.2", "esaspera", {}, .3], ["36:scaduto", "fermo", {}, .3]]),
+  facce=dict(alex=[[-9, "sfacciato"], ["34", "determinato", .2], ["35", "scettico", .2], ["36-0.1", "giudico", .2], ["36:scaduto-0.1", "sprezzante", .2]], capo=[[-9, "presuntuosa"], ["34:dimetto", "sconvolta", .15], ["35-0.1", "commossa", .2], ["36", "sorpresa", .2], ["36:scaduto+0.1", "imbarazzata", .2]]),
+  riempi=[[0, 99, "alex", .45]],
+  inquadra=[L(0, [.62, 1.50, -1.25], [-.25, 1.18, .98], 45, **A(.05)), L("35-0.14", [.12, 1.48, 1.15], [.02, 1.36, -1.0], 44, **A(.06)), L(PAN, [0, 1.42, 1.95], [0, 1.14, -.60], 46, **A(.05)), L("36:scaduto-0.15", [.02, 1.42, -1.05], [-.17, 1.14, .98], 46, **A(.05))]))
+
+# ---------------------------------------------------------------- 10. libero
+S12 = T("37:un'azienda>+0.30"); S11S = dict(titolo="Libero", da=S11, a=S12, succede="La piazza, il sole, il foulard al vento: finalmente libero. Dura cinque secondi", camera="Alex intero con la piazza dietro, poi il viso", luce="mattina",
+ opz=O("piazza", luce="mattina", chi=AL([.1, -1.6, 0]), va=dict(alex=[[0, round(T("37:libero") - S11, 2), "centro"]]), vita=True, guarda=dict(alex=[[-9, "noi"], ["37:trova", [2.2, 1.7, 2.5]]]), azioni=dict(alex=[[-9, "fermo"], ["37:libero-0.1", "tada", {}, .35], ["37:trova", "ciuffo", {}, .35]]), facce=dict(alex=[[-9, "sorriso vero"], ["37:libero", "risata", .3], ["37:trova", "furbo", .25]]),
+  inquadra=[L(0, [.55, 1.15, 5.6], [.05, 1.30, .4], 48, **A(.10))]))
+
+# ---------------------------------------------------------------- 11. l'azienda "diversa": la prima inquadratura con un'altra vernice
+NU = dict(nuova=True); C12 = "39-0.45"; S13 = D; S12S = dict(titolo="Diversa", da=S12, a=S13, succede="Un'altra vernice, lo stesso titolare, la stessa frase. Alle cinque Alex si alza e la sirena riparte. Capisci?", camera="il titolare nuovo a braccia aperte; Alex che capisce; la scrivania dell'inizio con altri colori; il viso di Alex", luce="giorno, poi allarme",
+ opz=O("azienda", luce=[[0, "giorno"], ["39:reato-0.05", "allarme", .08], ["40-0.10", "giorno", .25]], set=NU | dict(ore=[[0, 9.0], ["39-0.60", 9.0], [C12, 16.95], ["39:orario", 16.984], ["39:orario+0.2", 17.0]], sirena=["39:reato-0.05", "40-0.10"]),
+  chi=AL([-.55, 1.15, 34]) | CAPO([.62, .98, -18], "titolare2") | dict(ambrogio=dict(dove="collegaS"), samira=dict(dove="collegaD", vestito="giornalista")), va=dict(alex=[[C12, None, "scrivania", TAGLIO], ["39:orario", "39:orario+0.5", "inPiedi"]]), presenti=dict(capo=[[-99, C12]]),
+  guarda=dict(alex=[[-9, "capo"], ["38:famiglia-0.05", "ritratto"], ["38>-0.05", "noi"], [C12, [0, .9, .5]], ["39:uscire", "noi"]], capo=[[-9, "alex"], ["38:qui", "noi"]], ambrogio=[[-9, [-.8, .9, -.6]], ["39:orario+0.2", "alex"]], samira=[[-9, [.8, .9, -.6]], ["39:orario+0.2", "alex"]]),
+  azioni=dict(alex=[[-9, "fermo"], ["38+0.1", "saluta", {}, .3], ["38:qui", "fermo", {}, .3], [C12, "tastiera"], ["39:uscire", "fermo", {}, .3], ["40-0.10", "capisci", dict(da=1), .25]], capo=[[-9, "gala"], ["38:qui-0.1", "abbraccio", {}, .3]], ambrogio=[[-9, "tastiera"], ["39:orario+0.25", "scandalo", dict(da=1), .2]], samira=[[-9, "tastiera"], ["39:orario+0.25", "paura", {}, .2]]),
+  facce=dict(alex=[[-9, "sorriso vero"], ["38:qui", "sospettoso", .2], ["38>-0.1", "ma che fai", .2], [C12, "assonnato"], ["39:uscire", "furbo", .25], ["39:reato", "beccato", .15], ["40-0.1", "capisci", .2], ["40>+0.15", "occhiolino", .12]], capo=[[-9, "estasiata"]], ambrogio=[[-9, "sfinita"], ["39:orario+0.2", "sconvolta", .1]], samira=[[-9, "stanca"], ["39:orario+0.2", "sconvolta", .1]]),
+  riempi=[[0, C12, "alex", .4]],
+  inquadra=[L(0, [.02, 1.46, 5.0], [0, 1.20, 1.08], 47, **A(.04)), L("38>-0.12", [.42, 1.42, 3.15], [-.40, 1.25, 1.15], 42, **A(.08)), FRONTE(C12, quanto=.02), L("40-0.14", [.16, 1.50, 1.75], [-.03, 1.33, -.52], 42, mossa="avanti", quanto=.06)]))
+
+SCENE = [S1, S2S, S2C, S3S, S4S, S5S, S6S, S7S, S8S, S9S, S10S, S11S, S12S]
+M = lambda umore, da, a, v=0, **k: dict(umore=umore, da=da, a=a, volume=v, esce="taglio", **k)
+suono = dict(tono="A", tema="casa",
+ musica=[M("racconto", 0, "01:orario-0.15", -1), M("tensione", "01:orario", S2, -3), M("furbo", S2 + .1, "05:l'esempio>", -1), M("tenerezza", S3 + .3, "06:oggi-0.1", -2), M("furbo", S4 + .1, "08>", -1), M("racconto", S5 + .1, "10:nuovo", 0), M("furbo", "11-0.1", "12>", -1), M("tenerezza", S6 + .1, B5, 0), M("noir", B5, S7, -1), M("furbo", S7 + .1, "20>", -1),
+  M("furbo", S8 + .1, "23:sacrifici", 0), M("furbo", "28-0.4", S9, -2), M("racconto", S9 + .1, "31-0.2", -2), M("furbo", "33>+0.3", S10, -3), M("tensione", S10 + .1, "35>", -2), M("twist", S11 + .1, S12, 1), M("tenerezza", S12 + .2, "38>-0.05", -1), M("racconto", C12, "39:orario>", -1), M("furbo", "40-0.1", D, -1)],
+ colpi=[["05:dare-0.2", "tada", -5], ["06:cinque+0.1", "trombone", -6], ["11-0.16", "tada", -5], ["12>+0.02", "trombone", -5], ["15:tradotto", "idea", -6], ["21-0.02", "colpo", -4], ["23>+0.40", "tada", -3], [W, "colpo", -4], ["31-0.12", "luccichio", -4], ["33:no+0.3", "trombone", -4], ["34:dimetto-0.05", "colpo", -4], ["36:scaduto>+0.1", "sbadabum", -4], ["38>-0.05", "colpo", -5], ["40>+0.1", "idea", -7]],
+ effetti=[[.15, "ticchettio", -10], ["01:orario-0.05", "sirena", -9], ["04-0.55", "russare", -10], ["05-0.25", "auto_passa", -6], ["05:vuole+0.1", "clacson", -9], [S3 + .25, "starnuto", -6], ["08>+0.05", "starnuto", -5], ["09-0.2", "ticchettio", -8], ["09:cento>", "moneta", -8], [B5, "interruttore", -5], ["23>+0.02", "soffio", -6], ["27>+0.45", "gulp", -40], ["33-0.45", "carta", -9], ["34-0.10", "carta", -5], ["36-0.10", "plop", -5], ["36:scaduto", "mosca", -10], [C12, "soffio", -10], ["39:reato-0.05", "sirena", -9]],
+ ambiente=[["ufficio", 0, S3, -2], ["tv", S3, S4, -4], ["ufficio", S4, S7, -2], ["aria", S7, S8, 0], ["ufficio", S8, "23:sacrifici+0.4", 0], ["porto", "23:sacrifici", S9, 2], ["ufficio", S9, S10, -2], ["aria", S10, S11, 0], ["uccellini", S11, S12, 0], ["ufficio", S12, D, -2]],
+ voci={}, zitto=[["31>", "33:no+0.2"], ["35>", "36:scaduto>"]])
+VIA = {n: round(V[n]["a"] - .05, 2) for n in V}
+for a, b in zip(SCENE, SCENE[1:]): assert abs(a["a"] - b["da"]) < 1e-6 and a["a"] > a["da"], (a["titolo"], a["da"], a["a"])
+F.salva(SCENE, suono, scritte_via=VIA)

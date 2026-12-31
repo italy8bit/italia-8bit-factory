@@ -6,7 +6,7 @@
  "gioco": "Se in azienda uscire in orario è un reato, tutto il resto (febbre, ferie, aumento) è un favore del capo.",
  "fatto": "Si prendono in giro le abitudini, non le persone né un'azienda vera. Copione di partenza approvato da Andrei il 26/12/2026 (docs/scripts/azienda_italiana_90.md, ramo tender-fermat); il traduttore dal vivo e la penna che non scrive sono aggiunte [PROPOSTA] del 31/12, con la libertà data da Andrei.",
  "lingua": "it",
- "durata": 110,
+ "durata": 116,
  "loop": true,
  "testi": "manifesto_giorno",
  "voci": {
@@ -36,84 +36,77 @@
    "chi": "narratore",
    "testo": "In Italia c'è un *reato* gravissimo. Uscire dal lavoro... in *orario.*",
    "regia": "warm storyteller, ironic, grave crime-show tone, slow, a dramatic pause before the last word",
-   "dopo": 0.4
+   "dopo": 0.35
   },
   {
    "n": "02",
    "chi": "capo",
    "testo": "Dove vai? Fai *mezza giornata?*",
    "regia": "pompous Italian company owner, 65, theatrical, shocked, sarcastic, offended question",
-   "dopo": 0.4
+   "dopo": 0.75
   },
   {
    "n": "03",
    "chi": "alex",
    "testo": "Il turno è *finito.* E pure *io.*",
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, calm, dry, tired, smug",
-   "dopo": 0.4
+   "dopo": 0.25
   },
   {
    "n": "04",
    "chi": "narratore",
-   "testo": "Prima regola, la *puntualità.* Si arriva dieci minuti prima. *Gratis.*",
-   "regia": "warm storyteller, ironic, teacher of rules, dry ending on the last word",
-   "dopo": 0.4
+   "testo": "Si arriva dieci minuti prima. *Gratis.*",
+   "regia": "warm storyteller, ironic, matter of fact, then a dry aside",
+   "dopo": 0.75
   },
   {
    "n": "05",
    "chi": "narratore",
-   "testo": "Il titolare, invece, arriva quando *vuole.* Per dare l'*esempio.*",
-   "regia": "warm storyteller, ironic, amused, sly, dry ending",
-   "dopo": 0.4
+   "testo": "Il titolare arriva quando *vuole.* Per dare l'*esempio.*",
+   "regia": "warm storyteller, ironic, smooth, admiring on the surface, sarcastic underneath",
+   "dopo": 0.45
   },
   {
    "n": "06",
    "chi": "capo",
    "testo": "*Trentanove* di febbre? Va bene, dai. Oggi esci alle *cinque.*",
    "regia": "pompous Italian company owner, 65, theatrical, on the phone, generous, magnanimous, doing a big favour",
-   "dopo": 0.4
-  },
-  {
-   "n": "07",
-   "chi": "narratore",
-   "testo": "La salute è *importante.* Quella del *fatturato.*",
-   "regia": "warm storyteller, ironic, tender at first, then dry and cynical",
-   "dopo": 0.4
+   "dopo": 1.1
   },
   {
    "n": "08",
    "chi": "capo",
    "testo": "Bravo! Però starnutisci in *pausa.*",
    "regia": "pompous Italian company owner, 65, theatrical, proud, cheerful, then strict",
-   "dopo": 0.4
+   "dopo": 1.15
   },
   {
    "n": "09",
    "chi": "narratore",
    "testo": "Dopo *vent'anni,* cento euro in più. E forse diventi *responsabile.*",
    "regia": "warm storyteller, ironic, solemn, hopeful, almost moved",
-   "dopo": 0.4
+   "dopo": 0.6
   },
   {
    "n": "10",
    "chi": "capo",
    "testo": "Ragazzi, vi presento il nuovo *responsabile!*",
    "regia": "pompous Italian company owner, 65, theatrical, announcing with pride, showman",
-   "dopo": 0.4
+   "dopo": 0.35
   },
   {
    "n": "11",
    "chi": "figlio",
    "testo": "Piacere! *Papà* dice che sono portato.",
    "regia": "a spoiled Italian rich kid, 22, lazy smug drawl, relaxed, pleased with himself",
-   "dopo": 0.4
+   "dopo": 0.45
   },
   {
    "n": "12",
    "chi": "capo",
    "testo": "Si è fatto da *solo!*",
    "regia": "pompous Italian company owner, 65, theatrical, moved, very proud father",
-   "dopo": 0.4,
+   "dopo": 0.2,
    "detto": "Mio figlio! Si è fatto da solo!"
   },
   {
@@ -121,21 +114,21 @@
    "chi": "capo",
    "testo": "Ragazzi, qui siamo una *famiglia!*",
    "regia": "pompous Italian company owner, 65, theatrical, warm, embracing everybody, emotional",
-   "dopo": 0.4
+   "dopo": 0.7
   },
   {
    "n": "14",
    "chi": "narratore",
-   "testo": "E in famiglia, si sa, non ci si fa *pagare.*",
+   "testo": "E in famiglia non ci si fa *pagare.*",
    "regia": "warm storyteller, ironic, quiet, night time, bitter smile",
-   "dopo": 0.4
+   "dopo": 0.6
   },
   {
    "n": "15",
    "chi": "narratore",
-   "testo": "Per capire il capo, serve un *traduttore.*",
-   "regia": "warm storyteller, ironic, brisk, playful, introducing a trick",
-   "dopo": 0.4
+   "testo": "Il capo, però, va *tradotto.*",
+   "regia": "warm storyteller, ironic, brisk, playful, quick, introducing a trick",
+   "dopo": 0.6
   },
   {
    "n": "16",
@@ -149,7 +142,7 @@
    "chi": "alex",
    "testo": "Deve avere vent'anni. E lavorare da *trenta.*",
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, flat interpreter tone, quick, deadpan",
-   "dopo": 0.4
+   "dopo": 0.25
   },
   {
    "n": "18",
@@ -164,7 +157,7 @@
    "chi": "alex",
    "testo": "Ti pago *poco.*",
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, flat interpreter tone, low, deadpan",
-   "dopo": 0.4,
+   "dopo": 0.2,
    "detto": "Traduco. Ti pago poco."
   },
   {
@@ -172,14 +165,14 @@
    "chi": "capo",
    "testo": "L'aumento? Vediamo più *avanti.*",
    "regia": "pompous Italian company owner, 65, theatrical, evasive, vague, smiling",
-   "dopo": 0.4
+   "dopo": 0.65
   },
   {
    "n": "21",
    "chi": "alex",
    "testo": "*No.*",
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, calm, dry, final",
-   "dopo": 0.4,
+   "dopo": 0.3,
    "detto": "Allora, no. No."
   },
   {
@@ -187,14 +180,14 @@
    "chi": "alex",
    "testo": "Vorrei una settimana di *ferie,* ad agosto.",
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, polite, calm, confident, a little sly",
-   "dopo": 0.4
+   "dopo": 0.75
   },
   {
    "n": "23",
    "chi": "capo",
    "testo": "Ad agosto? Ma c'è *crisi!* Dobbiamo fare tutti dei *sacrifici.*",
    "regia": "",
-   "dopo": 0.4,
+   "dopo": 0.2,
    "prova": "azienda_yacht/02_2"
   },
   {
@@ -202,7 +195,7 @@
    "chi": "alex",
    "testo": "Capo... ma lo *yacht?*",
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, low, dry, suspicious, articulating clearly",
-   "dopo": 0.4,
+   "dopo": 2.35,
    "detto": "Capo... ma lo yacht? Lo yacht, dico!"
   },
   {
@@ -210,7 +203,7 @@
    "chi": "capo",
    "testo": "È *aziendale.*",
    "regia": "",
-   "dopo": 0.4,
+   "dopo": 0.35,
    "prova": "azienda_yacht/04_3"
   },
   {
@@ -218,7 +211,7 @@
    "chi": "alex",
    "testo": "E *io?*",
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, low, puzzled, slightly offended question",
-   "dopo": 0.4,
+   "dopo": 0.45,
    "detto": "Scusi, capo. E io?"
   },
   {
@@ -226,7 +219,7 @@
    "chi": "capo",
    "testo": "*Pure tu.*",
    "regia": "",
-   "dopo": 0.4,
+   "dopo": 0.45,
    "prova": "azienda_yacht_b/06a_2",
    "togli": [
     [
@@ -240,7 +233,7 @@
    "chi": "narratore",
    "testo": "Siamo tutti sulla stessa barca. Cambia solo chi *rema.*",
    "regia": "",
-   "dopo": 0.4,
+   "dopo": 0.75,
    "prova": "azienda_yacht/07_1"
   },
   {
@@ -248,14 +241,14 @@
    "chi": "fulvio",
    "testo": "Già te ne vai? Voi *giovani* non avete voglia di lavorare!",
    "regia": "an Italian clerk, 56, grumpy, bitter, offended, proud of never going home",
-   "dopo": 0.4
+   "dopo": 0.75
   },
   {
    "n": "30",
    "chi": "alex",
    "testo": "Tu lavori qui da *trent'anni.* Cosa ti hanno *dato?*",
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, calm, curious, low, a bit cheeky",
-   "dopo": 0.4
+   "dopo": 0.25
   },
   {
    "n": "31",
@@ -277,7 +270,7 @@
    "chi": "fulvio",
    "testo": "Eh... *no.*",
    "regia": "an Italian clerk, 56, small voice, ashamed, sad",
-   "dopo": 0.4,
+   "dopo": 0.6,
    "detto": "Eh... no. No, non scrive."
   },
   {
@@ -285,42 +278,42 @@
    "chi": "alex",
    "testo": "Capo, mi *dimetto.*",
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, low, calm, proud, firm",
-   "dopo": 0.4
+   "dopo": 0.85
   },
   {
    "n": "35",
    "chi": "capo",
    "testo": "Dopo tutto quello che ti ho *dato?*",
    "regia": "pompous Italian company owner, 65, theatrical, wounded, betrayed, melodramatic question",
-   "dopo": 0.4
+   "dopo": 0.3
   },
   {
    "n": "36",
    "chi": "alex",
    "testo": "Un *panettone.* *Scaduto.*",
    "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, low, dry, deadpan, a pause between the two words",
-   "dopo": 0.4
+   "dopo": 0.7
   },
   {
    "n": "37",
    "chi": "narratore",
-   "testo": "Finalmente è *libero.* E trova subito un'azienda... *diversa.*",
+   "testo": "Finalmente *libero!* E trova subito un'azienda... *diversa.*",
    "regia": "warm storyteller, ironic, happy, sunny, relieved, then a suspicious pause",
-   "dopo": 0.4
+   "dopo": 0.9
   },
   {
    "n": "38",
    "chi": "capo2",
    "testo": "Benvenuto! Qui siamo una *famiglia.*",
    "regia": "pompous Italian company owner, 65, theatrical, warm, embracing, identical salesman smile",
-   "dopo": 0.4
+   "dopo": 0.6
   },
   {
    "n": "39",
    "chi": "narratore",
    "testo": "In Italia, non pagare gli straordinari è *normale.* Uscire in orario, invece, è *reato.*",
    "regia": "warm storyteller, ironic, calm conclusion, dry, ironic, slow",
-   "dopo": 0.4
+   "dopo": 0.9
   },
   {
    "n": "40",
