@@ -4455,9 +4455,9 @@
      "capo": {
       "attore": "titolare2",
       "dove": [
-       0.62,
+       0.68,
        0.98,
-       -18
+       -16
       ]
      },
      "ambrogio": {
@@ -4523,7 +4523,11 @@
      "capo": [
       [
        -9,
-       "alex"
+       [
+        -0.1,
+        1.3,
+        3.2
+       ]
       ],
       [
        "38:qui",
@@ -4656,9 +4660,9 @@
        "assonnato"
       ],
       [
-       "39:uscire",
+       "39:uscire-0.1",
        "furbo",
-       0.25
+       0.15
       ],
       [
        "39:reato",
@@ -4717,16 +4721,16 @@
      {
       "da": 0,
       "pos": [
-       0.02,
+       0.06,
        1.46,
-       5.0
+       5.1
       ],
       "guarda": [
-       0,
+       0.06,
        1.2,
        1.08
       ],
-      "fov": 47,
+      "fov": 48,
       "mossa": "avanti",
       "quanto": 0.04,
       "limiti": false
@@ -4762,7 +4766,41 @@
       ],
       "fov": 46,
       "mossa": "avanti",
-      "quanto": 0.02,
+      "quanto": 0.05,
+      "limiti": false
+     },
+     {
+      "da": "39:uscire-0.18",
+      "pos": [
+       -0.08,
+       1.95,
+       -0.95
+      ],
+      "guarda": [
+       -0.12,
+       2.4,
+       -3.0
+      ],
+      "fov": 38,
+      "mossa": "avanti",
+      "quanto": 0.08,
+      "limiti": false
+     },
+     {
+      "da": "39:orario-0.08",
+      "pos": [
+       0,
+       1.34,
+       3.55
+      ],
+      "guarda": [
+       0,
+       1.44,
+       -0.6
+      ],
+      "fov": 49,
+      "mossa": "avanti",
+      "quanto": 0.1,
       "limiti": false
      },
      {
