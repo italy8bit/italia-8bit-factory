@@ -1,7 +1,7 @@
 {
  "film": "nobodys_home",
  "titolo": "Nobody's Home",
- "stato": "Dialogo e finale APPROVATI (Giulio, 1/1/2027: \"Procedi\", alla domanda se andasse bene il dialogo con la Nonna che si rivela la vera ladra). Voci e immagine dell'hook IN REVISIONE",
+ "stato": "Dialogo e finale APPROVATI (Giulio, 1/1/2027: \"Procedi\", alla domanda se andasse bene il dialogo con la Nonna che si rivela la vera ladra). Voci registrate e scelte, IN REVISIONE (provino mandato a Giulio); immagine dell'hook IN REVISIONE; l'urlo 02b e' un'aggiunta da approvare",
  "idea": "Un ladro entra in una casa vuota e al buio trova la Nonna, che lo aspettava e lo sequestra a colpi di cibo. Al mattino tornano i padroni di casa: loro non hanno nessuna nonna. Ruba ai ladri. 'Nobody's home' e 'You're late', le due battute dell'hook, sono vere alla lettera: lo si capisce solo alla fine.",
  "fatto": "Storia inventata dall'inizio alla fine: nessun fatto da controllare.",
  "indizi": [
@@ -48,14 +48,16 @@
    "scritta": {
     "modo": "sussurra",
     "y": 112
-   }
+   },
+   "prova": "nobodys_home/01_3"
   },
   {
    "n": "02",
    "chi": "nonna",
    "testo": "You're *late.*",
    "regia": "calm, low, hoarse, not surprised at all, in the dark",
-   "dopo": 1.5
+   "dopo": 1.5,
+   "prova": "nobodys_home/02_4"
   },
   {
    "n": "02b",
@@ -63,63 +65,79 @@
    "testo": "*AAAH!*",
    "detto": "Aaaaah! Aaaaaah!",
    "regia": "a grown man screaming in terror, high pitched, sudden, very loud",
-   "dopo": 0.35
+   "dopo": 0.45,
+   "prova": "nobodys_home/02b_1",
+   "togli": [
+    [
+     1.62,
+     6.88
+    ]
+   ],
+   "subito": true
   },
   {
    "n": "03",
    "chi": "ladro",
    "testo": "This is a *robbery!*",
    "regia": "after a scream, voice cracking, trying to sound dangerous",
-   "dopo": 1.2
+   "dopo": 0.8,
+   "prova": "nobodys_home/03_2"
   },
   {
    "n": "04",
    "chi": "nonna",
    "testo": "This is a *carpet.* Shoes.",
    "regia": "flat correction, then an order, one word",
-   "dopo": 0.5
+   "dopo": 0.5,
+   "prova": "nobodys_home/04_4"
   },
   {
    "n": "05",
    "chi": "ladro",
    "testo": "The money! *Now!*",
    "regia": "loud, threatening, but he is in his socks",
-   "dopo": 3.2
+   "dopo": 3.2,
+   "prova": "nobodys_home/05_2"
   },
   {
    "n": "06",
    "chi": "nonna",
    "testo": "Did you *eat?*",
    "regia": "stern, suspicious, slow",
-   "dopo": 0.7
+   "dopo": 0.7,
+   "prova": "nobodys_home/06_3"
   },
   {
    "n": "07",
    "chi": "ladro",
    "testo": "Lady... I have a *crowbar.*",
    "regia": "confused, explaining the obvious, losing authority",
-   "dopo": 0.6
+   "dopo": 0.6,
+   "prova": "nobodys_home/07_3"
   },
   {
    "n": "08",
    "chi": "nonna",
    "testo": "I have *lasagna.*",
    "regia": "slow, calm, final, she knows she has won",
-   "dopo": 0.8
+   "dopo": 0.8,
+   "prova": "nobodys_home/08_3"
   },
   {
    "n": "09",
    "chi": "nonna",
    "testo": "Who keeps the salt up *here?*",
    "regia": "muttering to herself, annoyed, opening cupboards",
-   "dopo": 2.6
+   "dopo": 2.6,
+   "prova": "nobodys_home/09_4"
   },
   {
    "n": "10",
    "chi": "ladro",
    "testo": "It's... *your* kitchen.",
    "regia": "puzzled, small voice",
-   "dopo": 0.6
+   "dopo": 0.6,
+   "prova": "nobodys_home/10_2"
   },
   {
    "n": "11",
@@ -127,84 +145,102 @@
    "testo": "*Eat.*",
    "regia": "instant, dry, closing the subject",
    "dopo": 0.6,
-   "detto": "Sit down. Eat."
+   "detto": "Sit down. Eat.",
+   "prova": "nobodys_home/11_1",
+   "togli": [
+    [
+     0,
+     1.2
+    ]
+   ]
   },
   {
    "n": "12",
    "chi": "ladro",
    "testo": "Five *minutes.*",
    "regia": "mouth full, moved, almost crying, surrendering",
-   "dopo": 3.0
+   "dopo": 3.0,
+   "prova": "nobodys_home/12_3"
   },
   {
    "n": "13",
    "chi": "nonna",
    "testo": "Your mother. Does she *know?*",
    "regia": "quiet, sudden, straight to the heart",
-   "dopo": 1.4
+   "dopo": 1.4,
+   "prova": "nobodys_home/13_3"
   },
   {
    "n": "14",
    "chi": "ladro",
    "testo": "She thinks I'm a *lawyer.*",
    "regia": "ashamed, tiny voice",
-   "dopo": 1.1
+   "dopo": 1.1,
+   "prova": "nobodys_home/14_4"
   },
   {
    "n": "15",
    "chi": "nonna",
    "testo": "Hasn't she suffered *enough?*",
    "regia": "shaking her head, very dry, sincere pity",
-   "dopo": 0.7
+   "dopo": 0.7,
+   "prova": "nobodys_home/15_3"
   },
   {
    "n": "16",
    "chi": "ladro",
    "testo": "Please... I have a *family.*",
    "regia": "begging like a hostage, exhausted, unable to breathe",
-   "dopo": 3.6
+   "dopo": 3.6,
+   "prova": "nobodys_home/16_3"
   },
   {
    "n": "17",
    "chi": "nonna",
    "testo": "Good. I'll make them a *plate.*",
    "regia": "pleased, practical, loving, unstoppable",
-   "dopo": 0.7
+   "dopo": 0.7,
+   "prova": "nobodys_home/17_4"
   },
   {
    "n": "18",
    "chi": "ladro",
    "testo": "Police? I'm robbing a *house.*",
    "regia": "desperate whisper on the phone, under the table",
-   "dopo": 2.4
+   "dopo": 2.4,
+   "prova": "nobodys_home/18_3"
   },
   {
    "n": "19",
    "chi": "bruna",
    "testo": "Are you *armed?*",
    "regia": "on the phone, firm, professional, deadpan",
-   "dopo": 0.9
+   "dopo": 0.9,
+   "prova": "nobodys_home/19_1"
   },
   {
    "n": "20",
    "chi": "ladro",
    "testo": "I'm *full.* Help me. She's making *tiramisù.*",
    "regia": "terrified whisper, near tears",
-   "dopo": 0.6
+   "dopo": 0.6,
+   "prova": "nobodys_home/20_3"
   },
   {
    "n": "21",
    "chi": "bruna",
    "testo": "...What's the *address?*",
    "regia": "after a long silence, suddenly very interested, low",
-   "dopo": 1.9
+   "dopo": 1.9,
+   "prova": "nobodys_home/21_1"
   },
   {
    "n": "22",
    "chi": "bruna",
    "testo": "Police! Nobody *move!*",
    "regia": "shouting, heroic, kicking the door open",
-   "dopo": 2.4
+   "dopo": 2.4,
+   "prova": "nobodys_home/22_4"
   },
   {
    "n": "23",
@@ -212,56 +248,76 @@
    "testo": "*Shoes.*",
    "regia": "without even turning around, same tone as the first time",
    "dopo": 0.8,
-   "detto": "No, no. Shoes."
+   "detto": "No, no. Shoes.",
+   "prova": "nobodys_home/23_4",
+   "togli": [
+    [
+     0,
+     1.45
+    ]
+   ]
   },
   {
    "n": "24",
    "chi": "padrone",
    "testo": "Who are *you?!*",
    "regia": "a Milanese man back from holiday, outraged, suitcase in hand",
-   "dopo": 5.0
+   "dopo": 5.0,
+   "prova": "nobodys_home/24_1"
   },
   {
    "n": "25",
    "chi": "ladro",
    "testo": "Shhh! Your grandmother's *sleeping.*",
    "regia": "tender scolding whisper, protective",
-   "dopo": 0.7
+   "dopo": 0.7,
+   "prova": "nobodys_home/25_3",
+   "togli": [
+    [
+     0.95,
+     4.47
+    ]
+   ]
   },
   {
    "n": "26",
    "chi": "padrone",
    "testo": "We don't *have* a grandmother.",
    "regia": "slow, cold, every word separate",
-   "dopo": 1.1
+   "dopo": 1.1,
+   "prova": "nobodys_home/26_2"
   },
   {
    "n": "27",
    "chi": "ladro",
    "testo": "Where's my *bag?*",
    "regia": "small voice, slowly understanding",
-   "dopo": 2.8
+   "dopo": 2.8,
+   "prova": "nobodys_home/27_3"
   },
   {
    "n": "28",
    "chi": "bruna",
    "testo": "Where's my *car?*",
    "regia": "even smaller voice, horror",
-   "dopo": 1.0
+   "dopo": 1.0,
+   "prova": "nobodys_home/28_3"
   },
   {
    "n": "29",
    "chi": "nonna",
    "testo": "They do the *stealing.* I do the *cooking.*",
    "regia": "to us, serene, proud of her trade, driving",
-   "dopo": 3.0
+   "dopo": 3.0,
+   "prova": "nobodys_home/29_4"
   },
   {
    "n": "30",
    "chi": "nonna",
    "testo": "He's *late.*",
    "regia": "whispering in the dark, looking at the clock, a professional",
-   "dopo": 5.0
+   "dopo": 5.0,
+   "prova": "nobodys_home/30_2"
   }
  ],
  "scene_previste": [
