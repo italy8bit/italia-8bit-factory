@@ -36,7 +36,7 @@ luci: mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte
 segni: centro, sinistra, destra, auto, sportello, sdraio, passaggioS, passaggioD
 
 **`azienda`** · [PROPOSTA] L'azienda italiana: la scrivania di Alex in mezzo, due colleghi dietro, orologio, ritratto del titolare, porta del capo, finestra sul parcheggio, sirena per chi esce in orario. Luce in piu': allarme, neon, straordinari, polvere  
-luci: giorno, neon, presto, straordinari, polvere, allarme  
+luci: giorno, neon, presto, straordinari, polvere, sospetto, bitono, allarme  
 segni: centro, sinistra, destra, scrivania, inPiedi, collegaS, collegaD, accantoD, accantoS, davantiS, davantiD, portaCapo, finestra, uscita, corridoio
 
 **`bagno`** · Il bagno di casa: vasca con la papera, lavabo, water e soprattutto il bidet. "set": {"acqua": true} riempie la vasca di schiuma.  
@@ -71,8 +71,8 @@ segni: centro, sinistra, destra, tronco, ceppo, sentiero, albero
 luci: giorno, candele  
 segni: cavalletto, modella, banco, finestra, centro, sinistra, destra, porta
 
-**`camera`** · La camera da letto dei nonni: lettone, comodini, crocifisso, armadio, la finestra sul borgo. A letto si parla e non si dorme: i segni "letto1" e "letto2" stanno seduti sotto le coperte.  
-luci: notte, giorno, sera  
+**`camera`** · set: sobria: true (senza crocifisso) | luce in piu': febbre [PROPOSTA] (la mattina con le tende chiuse, per la telefonata col capo di cubetti)  
+luci: notte, giorno, febbre, sera  
 segni: centro, sinistra, destra, letto1, letto2, bordoS, piedi, finestra, specchio, porta
 
 **`cameretta`** · La cameretta: letto a castello, trenino che gira, aeroplanino appeso, giochi per terra dove si inciampa sempre.  
