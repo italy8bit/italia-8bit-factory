@@ -1,0 +1,40 @@
+{
+ "schema": "solo",
+ "cartellino": "39 DI FEBBRE",
+ "titolo": [
+  "OGGI ESCI",
+  "*ALLE 5!*"
+ ],
+ "chi": "alex",
+ "faccia": "ma che fai",
+ "gesto": "boh",
+ "cose": [
+  {
+   "e": "borsaGhiaccio",
+   "addosso": [
+    "a",
+    "cranio"
+   ],
+   "x": 0,
+   "y": 0.215,
+   "z": 0.03,
+   "rx": 8,
+   "s": 1.25
+  },
+  {
+   "e": "termometroB",
+   "addosso": [
+    "a",
+    "cranio"
+   ],
+   "x": 0.045,
+   "y": -0.105,
+   "z": 0.25,
+   "gira": 24,
+   "s": 1.2
+  }
+ ],
+ "tinta": "giallo",
+ "copre": -22,
+ "zoom": 0.92
+}

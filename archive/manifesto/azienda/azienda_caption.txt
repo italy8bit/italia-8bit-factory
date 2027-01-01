@@ -1,0 +1,40 @@
+# Pacchetto pubblicazione: "Come funziona un'azienda italiana" (1/1/2027)
+
+Video: 1 minuto e 59 secondi, 1080x1920, 30 fps, italiano. **MOTORE: MANIFESTO (non V3). STATO: FINITO, NON PUBBLICATO (decide Giulio).**
+Originale a piena qualita' (non nel repo): `manifesto/clip/azienda.mp4`, si rifa' con `python3 -m manifesto.film azienda`.
+Copertina: `azienda_thumbnail.png` (proposta n.1; le altre due in `manifesto/png/copertine/`).
+
+## Instagram Reels
+In Italia c'è un reato gravissimo: uscire dal lavoro in orario. 🚨
+
+Trentanove di febbre? "Va bene, dai. Oggi esci alle cinque." 🤒
+L'aumento? "Vediamo più avanti."
+Lo yacht? "È aziendale." 🛥️
+
+Qual è la frase più assurda che ti ha detto un capo? Scrivila qui sotto 👇
+(Senza nomi, che qui siamo una famiglia.)
+
+#lavoro #ufficio #capo #umorismoitaliano #pixelart
+
+## TikTok
+In Italia uscire dal lavoro in orario è reato 🚨 Qual è la frase più assurda che ti ha detto un capo? #lavoro #ufficio #capo #umorismoitaliano #pixelart
+
+## YouTube Shorts
+Titolo: Uscire dal lavoro in orario è REATO 🚨 #shorts
+Descrizione:
+Alle 17:00 Alex si alza dalla scrivania e parte la sirena.
+Come funziona un'azienda italiana: dieci minuti prima gratis, trentanove di febbre, cento euro in più dopo vent'anni e uno yacht "aziendale". Capisci?
+#lavoro #ufficio #pixelart
+
+## Primo commento, da fissare in alto
+Alle 17:01 tu dove sei? 👀 A = già in macchina, B = "finisco una cosa", C = non ho il permesso di rispondere
+
+## Varianti della prima riga
+1. "Dove vai? Fai mezza giornata? 🕔"
+2. "Qui siamo una famiglia. Infatti non ti pago. 👨‍👩‍👧"
+3. "Siamo tutti sulla stessa barca. Cambia solo chi rema. 🚣"
+
+## Da sapere
+- Dura quasi due minuti: prima di caricarlo controllare che l'app accetti la durata (i limiti cambiano spesso).
+- Le voci sono sintetiche: se la piattaforma chiede di segnalare i contenuti creati con strumenti digitali, valutare l'etichetta.
+- Si prendono in giro le abitudini, non le persone: nessuna azienda vera, nessun marchio, nessuna parolaccia.

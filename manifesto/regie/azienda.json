@@ -545,7 +545,7 @@
    "da": 0,
    "a": 12.666666666666666,
    "succede": "Un interrogatorio? No: e' un ufficio. La lancetta scatta sulle cinque, parte la sirena e Alex e' gia' sulla porta, mani in alto. Il titolare lo ferma",
-   "camera": "il muso di Alex vicinissimo; la camera gli vola sopra la testa fino all'orologio; frustata sulla sirena; all'indietro di corsa su tutto l'ufficio; il titolare; Alex",
+   "camera": "Alex alla scrivania con l'ufficio attorno; la camera gli vola sopra la testa fino all'orologio; frustata sulla sirena; all'indietro di corsa su tutto l'ufficio; il titolare; Alex",
    "luce": "il faro da interrogatorio, poi i neon dell'ufficio, poi la sirena rossa e blu",
    "opz": {
     "luogo": "azienda",
@@ -946,31 +946,31 @@
        {
         "t": 0,
         "pos": [
-         0.2,
-         1.27,
-         1.16
+         0.3,
+         1.46,
+         3.1
         ],
         "guarda": [
          0.0,
-         1.235,
+         1.29,
          -0.5
         ],
-        "fov": 41,
+        "fov": 47,
         "rullio": 0
        },
        {
         "t": 2.566666666666667,
         "pos": [
-         0.05,
-         1.3,
-         0.86
+         0.1,
+         1.44,
+         2.35
         ],
         "guarda": [
          0.0,
-         1.262,
+         1.29,
          -0.5
         ],
-        "fov": 38,
+        "fov": 45,
         "rullio": 0
        }
       ],
@@ -983,16 +983,16 @@
        {
         "t": 2.566666666666667,
         "pos": [
-         0.05,
-         1.3,
-         0.86
+         0.1,
+         1.44,
+         2.35
         ],
         "guarda": [
          0.0,
-         1.262,
+         1.29,
          -0.5
         ],
-        "fov": 38,
+        "fov": 45,
         "rullio": 0
        },
        {

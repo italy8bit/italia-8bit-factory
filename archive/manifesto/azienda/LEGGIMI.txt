@@ -1,0 +1,16 @@
+MOTORE: MANIFESTO (non V3)
+STATO: FINITO l'1/1/2027, NON PUBBLICATO (decide Giulio)
+
+ARCHIVIO: "COME FUNZIONA UN'AZIENDA ITALIANA" (119 s, 9:16, italiano, stile MANIFESTO, Alex in 3D con la voce "2 allegro 19 anni")
+Giulio, 1/1/2027, vista la prova di hook e febbre: "Tutto perfetto. Scena 1 campo piu' largo, si deve vedere anche l'ufficio. Per il resto bellissimo. [...] Renderizzare, thumbnail e caption".
+- azienda_final.mp4: video finale (copia leggera 1080p, stesso audio)
+- azienda_caption.txt: titolo, caption, descrizione, hashtag, primo commento
+- azienda_qa.txt: controlli sull'originale
+- azienda_contatto.jpg: un fotogramma ogni 0,5 s
+- azienda_thumbnail.png: copertina proposta (n.1, gialla, "Reato gravissimo"): la sceglie Giulio
+Rigenerare l'originale (circa 40 minuti):
+  python3 -m manifesto.film azienda        (le voci sono gia' in manifesto/voci/azienda/)
+  python3 -m manifesto.verifica azienda --video
+  python3 -m manifesto.copertina azienda_solo
+Codice: manifesto/regie/azienda_regia.py, manifesto/regie/azienda_copione.json, manifesto/js/luoghi/ (azienda, ufficioCapo, yacht, camera), manifesto/js/elementi/particelle.js.
+Versione V3 di partenza: docs/scripts/azienda_italiana_90.md (ramo claude/tender-fermat-mlsw7y).

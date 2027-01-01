@@ -1,0 +1,14 @@
+{
+ "schema": "solo",
+ "cartellino": "UFFICIO, ORE 17:00",
+ "titolo": [
+  "REATO",
+  "*GRAVISSIMO*"
+ ],
+ "chi": "alex",
+ "faccia": "beccato",
+ "gesto": "resa",
+ "tinta": "giallo",
+ "copre": -6,
+ "zoom": 0.94
+}

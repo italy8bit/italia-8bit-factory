@@ -1,0 +1,25 @@
+{
+ "schema": "duello",
+ "cartellino": "UFFICIO, ORE 17:00",
+ "titolo": [
+  "MEZZA",
+  "*GIORNATA?*"
+ ],
+ "chi": [
+  "alex",
+  "titolare"
+ ],
+ "faccia": [
+  "sfacciato",
+  "arrabbiata"
+ ],
+ "gesto": [
+  "boss",
+  "orologio"
+ ],
+ "tinta": [
+  "giallo",
+  "verde"
+ ],
+ "copre": -4
+}
