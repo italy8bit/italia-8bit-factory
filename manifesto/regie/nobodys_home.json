@@ -1,9 +1,9 @@
 {
  "titolo": "Nobody's Home",
- "stato": "PROVA hook",
+ "stato": "PROVA: hook e provino delle voci",
  "lingua": "en",
  "scene_js": "regista",
- "durata": 10,
+ "durata": 100,
  "fps": 30,
  "bpm": 120,
  "loop": true,
@@ -11,12 +11,9 @@
  "testi": "manifesto",
  "scene": [
   {
-   "n": 1,
-   "nome": "scena",
-   "titolo": "hook",
+   "titolo": "Nobody's home",
    "da": 0,
-   "a": 10,
-   "testi": [],
+   "a": 11.9,
    "opz": {
     "luogo": "ritratti",
     "pelle": 2,
@@ -27,7 +24,7 @@
       "torcia"
      ],
      [
-      5.0,
+      4.966666666666667,
       "lampada",
       0.05
      ]
@@ -46,47 +43,47 @@
         1.36
        ],
        [
-        0.35,
+        0.1,
         -0.8,
         1.36
        ],
        [
-        1.0,
+        0.7833333333333333,
         0.05,
         1.33,
         "dolce"
        ],
        [
-        1.15,
+        0.9833333333333334,
         0.05,
         1.33
        ],
        [
-        1.55,
+        1.3833333333333333,
         1.15,
         1.5,
         "dolce"
        ],
        [
-        1.95,
+        1.9166666666666665,
         1.2,
         1.5
        ],
        [
-        2.3,
+        2.2666666666666666,
         0.05,
         1.34,
         "dolce"
        ]
       ],
-      "spenta": 3.75,
+      "spenta": 3.7666666666666666,
       "mano": [
        0,
-       3.75
+       3.7666666666666666
       ],
       "terra": {
-       "da": 3.75,
-       "a": 4.75,
+       "da": 3.7666666666666666,
+       "a": 4.966666666666667,
        "pos": [
         -0.05,
         0.12,
@@ -112,9 +109,9 @@
       "dove": "poltrona",
       "opzioni": {
        "sbatte": {
-        "fino": 3.4,
+        "fino": 3.7666666666666666,
         "quando": [
-         2.5
+         2.3866666666666667
         ]
        }
       }
@@ -123,7 +120,7 @@
     "presenti": {
      "ladro": [
       [
-       3.75,
+       3.7666666666666666,
        99
       ]
      ]
@@ -133,7 +130,7 @@
       [
        "D",
        "piedePorco",
-       5.9,
+       5.633333333333334,
        99
       ]
      ]
@@ -147,14 +144,14 @@
       "x": -0.25,
       "y": 0,
       "z": 0.78,
-      "da": 5.0
+      "da": 4.966666666666667
      },
      {
       "e": "saccoLadro",
       "x": -0.95,
       "y": 0,
       "z": 1.0,
-      "da": 3.75
+      "da": 3.7666666666666666
      }
     ],
     "azioni": {
@@ -164,7 +161,7 @@
        "paura"
       ],
       [
-       5.9,
+       5.633333333333334,
        "regge",
        {
         "y": 1.55,
@@ -173,7 +170,7 @@
        }
       ],
       [
-       8.3,
+       8.5,
        "fermo"
       ]
      ],
@@ -191,7 +188,7 @@
        "neutra"
       ],
       [
-       2.45,
+       2.3666666666666667,
        "scettica"
       ]
      ],
@@ -201,15 +198,15 @@
        "scandalizzata"
       ],
       [
-       4.9,
+       4.966666666666667,
        "spaventata"
       ],
       [
-       5.9,
+       5.633333333333334,
        "arrabbiata"
       ],
       [
-       8.4,
+       8.5,
        "colpevole"
       ]
      ]
@@ -221,7 +218,7 @@
        "noi"
       ],
       [
-       2.4,
+       2.4166666666666665,
        "ladro"
       ]
      ],
@@ -251,7 +248,7 @@
         "fov": 37
        },
        {
-        "t": 0.35,
+        "t": 0.1,
         "pos": [
          -0.08,
          1.6,
@@ -265,9 +262,9 @@
         "fov": 37
        },
        {
-        "t": 1.0,
+        "t": 0.8333333333333334,
         "pos": [
-         0.0,
+         0,
          1.6,
          1.95
         ],
@@ -279,7 +276,7 @@
         "fov": 37
        },
        {
-        "t": 1.65,
+        "t": 1.4833333333333334,
         "pos": [
          0.06,
          1.6,
@@ -293,7 +290,7 @@
         "fov": 37
        },
        {
-        "t": 2.3,
+        "t": 2.3166666666666664,
         "pos": [
          0.04,
          1.56,
@@ -307,7 +304,7 @@
         "fov": 36
        },
        {
-        "t": 3.7,
+        "t": 3.7666666666666666,
         "pos": [
          0.05,
          1.44,
@@ -325,7 +322,7 @@
       "limiti": false
      },
      {
-      "da": 3.75,
+      "da": 3.7666666666666666,
       "piano": "primo",
       "chi": "ladro",
       "lato": 10,
@@ -334,7 +331,7 @@
       "mossa": "schianto"
      },
      {
-      "da": 5.0,
+      "da": 4.966666666666667,
       "pos": [
        2.35,
        1.45,
@@ -349,7 +346,7 @@
       "limiti": false
      },
      {
-      "da": 5.9,
+      "da": 5.633333333333334,
       "piano": "mezza",
       "chi": "ladro",
       "quota": "basso",
@@ -357,14 +354,14 @@
       "mossa": "avanti"
      },
      {
-      "da": 7.2,
+      "da": 6.866666666666666,
       "piano": "primo",
       "chi": "nonna",
       "lato": 10,
       "mossa": "avanti"
      },
      {
-      "da": 8.6,
+      "da": 8.4,
       "pos": [
        0.55,
        0.95,
@@ -379,7 +376,512 @@
       "limiti": false
      }
     ]
-   }
+   },
+   "n": 1,
+   "nome": "scena",
+   "testi": []
+  },
+  {
+   "titolo": "In cucina",
+   "da": 11.9,
+   "a": 30.666666666666668,
+   "opz": {
+    "luogo": "cucina",
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "ladro": {
+      "attore": "ladro",
+      "vestito": "ladroCalzini",
+      "dove": "tavoloS"
+     },
+     "nonna": {
+      "dove": "tavoloD"
+     }
+    },
+    "facce": {
+     "ladro": [
+      [
+       -9,
+       "arrabbiata"
+      ],
+      [
+       3.4,
+       "sorpresa"
+      ],
+      [
+       17.267,
+       "commossa"
+      ]
+     ],
+     "nonna": [
+      [
+       -9,
+       "scettica"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "primo",
+      "chi": "ladro",
+      "lato": 12
+     },
+     {
+      "da": 2.0,
+      "piano": "primo",
+      "chi": "nonna",
+      "lato": -12
+     },
+     {
+      "da": 3.433,
+      "piano": "primo",
+      "chi": "ladro",
+      "lato": 12
+     },
+     {
+      "da": 6.067,
+      "piano": "primo",
+      "chi": "nonna",
+      "lato": -12
+     },
+     {
+      "da": 12.067,
+      "piano": "primo",
+      "chi": "ladro",
+      "lato": 12
+     },
+     {
+      "da": 14.133,
+      "piano": "primo",
+      "chi": "nonna",
+      "lato": -12
+     },
+     {
+      "da": 17.4,
+      "piano": "primo",
+      "chi": "ladro",
+      "lato": 12
+     }
+    ]
+   },
+   "n": 2,
+   "nome": "scena",
+   "testi": []
+  },
+  {
+   "titolo": "La mamma",
+   "da": 30.666666666666668,
+   "a": 48.06666666666667,
+   "opz": {
+    "luogo": "cucina",
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "ladro": {
+      "attore": "ladro",
+      "vestito": "ladroCalzini",
+      "dove": "tavoloS"
+     },
+     "nonna": {
+      "dove": "tavoloD"
+     }
+    },
+    "facce": {
+     "ladro": [
+      [
+       -9,
+       "colpevole"
+      ],
+      [
+       11.2,
+       "spaventata"
+      ]
+     ],
+     "nonna": [
+      [
+       -9,
+       "scettica"
+      ],
+      [
+       13.967,
+       "contenta"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "primo",
+      "chi": "nonna",
+      "lato": -12
+     },
+     {
+      "da": 4.0,
+      "piano": "primo",
+      "chi": "ladro",
+      "lato": 12
+     },
+     {
+      "da": 6.267,
+      "piano": "primo",
+      "chi": "nonna",
+      "lato": -12
+     },
+     {
+      "da": 11.567,
+      "piano": "primo",
+      "chi": "ladro",
+      "lato": 12
+     },
+     {
+      "da": 14.133,
+      "piano": "primo",
+      "chi": "nonna",
+      "lato": -12
+     }
+    ]
+   },
+   "n": 3,
+   "nome": "scena",
+   "testi": []
+  },
+  {
+   "titolo": "La telefonata",
+   "da": 48.06666666666667,
+   "a": 52.233333333333334,
+   "opz": {
+    "luogo": "cucina",
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "ladro": {
+      "attore": "ladro",
+      "vestito": "ladroCalzini",
+      "dove": "tavoloS"
+     }
+    },
+    "facce": {
+     "ladro": [
+      [
+       -9,
+       "spaventata"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "piano": "primo",
+      "chi": "ladro",
+      "lato": -14,
+      "da": 0
+     }
+    ]
+   },
+   "n": 4,
+   "nome": "scena",
+   "testi": []
+  },
+  {
+   "titolo": "La telefonata",
+   "da": 52.233333333333334,
+   "a": 53.86666666666667,
+   "opz": {
+    "luogo": "auto",
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "bruna": {
+      "attore": "bruna",
+      "dove": "guida"
+     }
+    },
+    "inquadra": [
+     {
+      "piano": "primo",
+      "chi": "bruna",
+      "da": 0
+     }
+    ]
+   },
+   "n": 5,
+   "nome": "scena",
+   "testi": []
+  },
+  {
+   "titolo": "La telefonata",
+   "da": 53.86666666666667,
+   "a": 57.93333333333333,
+   "opz": {
+    "luogo": "cucina",
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "ladro": {
+      "attore": "ladro",
+      "vestito": "ladroCalzini",
+      "dove": "tavoloS"
+     }
+    },
+    "facce": {
+     "ladro": [
+      [
+       -9,
+       "spaventata"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "piano": "primo",
+      "chi": "ladro",
+      "lato": -14,
+      "da": 0
+     }
+    ]
+   },
+   "n": 6,
+   "nome": "scena",
+   "testi": []
+  },
+  {
+   "titolo": "La telefonata",
+   "da": 57.93333333333333,
+   "a": 61.93333333333333,
+   "opz": {
+    "luogo": "auto",
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "bruna": {
+      "attore": "bruna",
+      "dove": "guida"
+     }
+    },
+    "inquadra": [
+     {
+      "piano": "primo",
+      "chi": "bruna",
+      "da": 0
+     }
+    ]
+   },
+   "n": 7,
+   "nome": "scena",
+   "testi": []
+  },
+  {
+   "titolo": "Police!",
+   "da": 61.93333333333333,
+   "a": 68.46666666666667,
+   "opz": {
+    "luogo": "cucina",
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "bruna": {
+      "attore": "bruna",
+      "dove": "sinistra"
+     },
+     "nonna": {
+      "dove": "fornello"
+     }
+    },
+    "facce": {
+     "bruna": [
+      [
+       -9,
+       "furiosa"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "mezza",
+      "chi": "bruna",
+      "lato": 12
+     },
+     {
+      "da": 3.0,
+      "piano": "primo",
+      "chi": "nonna",
+      "lato": 150
+     }
+    ]
+   },
+   "n": 8,
+   "nome": "scena",
+   "testi": []
+  },
+  {
+   "titolo": "I padroni di casa",
+   "da": 68.46666666666667,
+   "a": 84.46666666666667,
+   "opz": {
+    "luogo": "soggiorno",
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "ladro": {
+      "attore": "ladro",
+      "vestito": "ladroCalzini",
+      "dove": "divanoS"
+     },
+     "bruna": {
+      "attore": "bruna",
+      "dove": "divanoD"
+     },
+     "padrone": {
+      "attore": "ambrogio",
+      "dove": "centro"
+     }
+    },
+    "facce": {
+     "padrone": [
+      [
+       -9,
+       "scandalizzata"
+      ],
+      [
+       3.4,
+       "scettica"
+      ]
+     ],
+     "ladro": [
+      [
+       -9,
+       "colpevole"
+      ],
+      [
+       11.133,
+       "sorpresa"
+      ]
+     ],
+     "bruna": [
+      [
+       -9,
+       "sorpresa"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "primo",
+      "chi": "padrone",
+      "lato": 12
+     },
+     {
+      "da": 3.367,
+      "piano": "primo",
+      "chi": "ladro",
+      "lato": 12
+     },
+     {
+      "da": 6.8,
+      "piano": "primo",
+      "chi": "padrone",
+      "lato": 12
+     },
+     {
+      "da": 11.4,
+      "piano": "primo",
+      "chi": "ladro",
+      "lato": 12
+     },
+     {
+      "da": 13.367,
+      "piano": "primo",
+      "chi": "bruna",
+      "lato": -12
+     }
+    ]
+   },
+   "n": 9,
+   "nome": "scena",
+   "testi": []
+  },
+  {
+   "titolo": "All'alba",
+   "da": 84.46666666666667,
+   "a": 91.33333333333333,
+   "opz": {
+    "luogo": "auto",
+    "pelle": 2,
+    "calmo": true,
+    "chi": {
+     "nonna": {
+      "dove": "guida"
+     }
+    },
+    "facce": {
+     "nonna": [
+      [
+       -9,
+       "complice"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "piano": "primo",
+      "chi": "nonna"
+     }
+    ]
+   },
+   "n": 10,
+   "nome": "scena",
+   "testi": []
+  },
+  {
+   "titolo": "Un'altra casa",
+   "da": 91.33333333333333,
+   "a": 100,
+   "opz": {
+    "luogo": "ritratti",
+    "pelle": 2,
+    "calmo": true,
+    "luce": "torcia",
+    "set": {
+     "casa": 2
+    },
+    "chi": {
+     "nonna": {
+      "dove": "poltrona"
+     }
+    },
+    "azioni": {
+     "nonna": [
+      [
+       -9,
+       "conserte"
+      ]
+     ]
+    },
+    "inquadra": [
+     {
+      "da": 0,
+      "pos": [
+       0.03,
+       1.55,
+       1.7
+      ],
+      "guarda": [
+       0.05,
+       1.33,
+       -1.35
+      ],
+      "fov": 36,
+      "limiti": false
+     }
+    ]
+   },
+   "n": 11,
+   "nome": "scena",
+   "testi": []
   }
  ]
 }
