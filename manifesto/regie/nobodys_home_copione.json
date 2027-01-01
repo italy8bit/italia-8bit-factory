@@ -1,7 +1,7 @@
 {
  "film": "nobodys_home",
  "titolo": "Nobody's Home",
- "stato": "IN REVISIONE: idea e dialogo [PROPOSTA] dell'1/1/2027, aspettano l'ok di Giulio. Niente voci, regia o prova prima dell'ok",
+ "stato": "Dialogo e finale APPROVATI (Giulio, 1/1/2027: \"Procedi\", alla domanda se andasse bene il dialogo con la Nonna che si rivela la vera ladra). Voci e immagine dell'hook IN REVISIONE",
  "idea": "Un ladro entra in una casa vuota e al buio trova la Nonna, che lo aspettava e lo sequestra a colpi di cibo. Al mattino tornano i padroni di casa: loro non hanno nessuna nonna. Ruba ai ladri. 'Nobody's home' e 'You're late', le due battute dell'hook, sono vere alla lettera: lo si capisce solo alla fine.",
  "fatto": "Storia inventata dall'inizio alla fine: nessun fatto da controllare.",
  "indizi": [
@@ -44,7 +44,11 @@
    "chi": "ladro",
    "testo": "Nobody's *home.*",
    "regia": "whispering to himself, sure of himself, creeping in the dark",
-   "dopo": 0.3
+   "dopo": 0.3,
+   "scritta": {
+    "modo": "sussurra",
+    "y": 112
+   }
   },
   {
    "n": "02",
@@ -54,11 +58,19 @@
    "dopo": 1.5
   },
   {
+   "n": "02b",
+   "chi": "ladro",
+   "testo": "*AAAH!*",
+   "detto": "Aaaaah! Aaaaaah!",
+   "regia": "a grown man screaming in terror, high pitched, sudden, very loud",
+   "dopo": 0.35
+  },
+  {
    "n": "03",
    "chi": "ladro",
    "testo": "This is a *robbery!*",
    "regia": "after a scream, voice cracking, trying to sound dangerous",
-   "dopo": 2.6
+   "dopo": 1.2
   },
   {
    "n": "04",
@@ -114,7 +126,8 @@
    "chi": "nonna",
    "testo": "*Eat.*",
    "regia": "instant, dry, closing the subject",
-   "dopo": 0.6
+   "dopo": 0.6,
+   "detto": "Sit down. Eat."
   },
   {
    "n": "12",
@@ -198,7 +211,8 @@
    "chi": "nonna",
    "testo": "*Shoes.*",
    "regia": "without even turning around, same tone as the first time",
-   "dopo": 0.8
+   "dopo": 0.8,
+   "detto": "No, no. Shoes."
   },
   {
    "n": "24",

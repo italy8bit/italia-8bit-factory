@@ -251,6 +251,10 @@ segni: centro, sinistra, destra, rete, riva, casse, passaggioS, passaggioD
 luci: sera, giorno  
 segni: centro, sinistra, destra, conduttore, ospite, dietro, divano, porta
 
+**`ritratti`** · [PROPOSTA] La stanza dei ritratti, di notte: una parete di quadri di famiglia e una poltroncina bassa proprio davanti a una cornice vuota. Chi ci siede, al buio, sembra un ritratto.  
+luci: torcia, lampada  
+segni: poltrona, centro, ladro, sinistra, destra, porta
+
 **`sagra`** · La sagra di paese, di sera: tavolate, luminarie, il palco con l'orchestrina, la griglia che fuma, si balla. set: fuochi: [secondi] = i botti in cielo  
 luci: mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte  
 segni: centro, sinistra, destra, tavolaS, tavolaS2, tavolaD, tavolaD2, palco, palcoS, palcoD, pista, griglia

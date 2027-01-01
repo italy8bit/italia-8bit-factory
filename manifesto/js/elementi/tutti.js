@@ -3,4 +3,4 @@ export * from './piazza.js'; export * from './recita.js'; export * from './sala.
 export * from './alex.js'; export * from './conto.js'; export * from './rapimento.js'; export * from './azienda.js';
 // la libreria grande (29/12/2026): corpi, compagnia, guardaroba e tutto il resto. Un file per argomento
 export * from './affresco.js'; export * from './corpi.js'; export * from './acconciature.js'; export * from './guardaroba.js'; export * from './compagnia.js'; export * from './animali.js'; export * from './veicoli.js'; export * from './viaggi.js'; export * from './cielo.js'; export * from './botteghe.js'; export * from './borghi.js'; export * from './grandi.js'; export * from './strade.js'; export * from './verde.js'; export * from './gesti.js'; export * from './cose.js'; export * from './prese2.js';
-export * from './particelle.js';
+export * from './particelle.js'; export * from './ladri.js';

@@ -67,6 +67,7 @@ Fatto da `python3 -m manifesto.nomi`: non si scrive a mano. Si usano tali e qual
 | `pompei` | centro, sinistra, destra, banco, dietroBanco, marciapiedeD, massi, fondo | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte | strada_vecchia |
 | `porto` | centro, sinistra, destra, rete, riva, casse, passaggioS, passaggioD | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte | porto |
 | `radio` | centro, sinistra, destra, conduttore, ospite, dietro, divano, porta | sera, giorno | aria |
+| `ritratti` | poltrona, centro, ladro, sinistra, destra, porta | torcia, lampada | aria |
 | `sagra` | centro, sinistra, destra, tavolaS, tavolaS2, tavolaD, tavolaD2, palco, palcoS, palcoD, pista, griglia | mattina, mezzogiorno, pomeriggio, alba, tramonto, nuvolo, temporale, notte | festa, grilli |
 | `sala` | porta, capotavola, sedutaS, sedutaS2, sedutaD, sedutaD2, sinistra, destra, credenza | sera, candele, porta | aria |
 | `salotto` | poltronaS, poltronaD, camino, caminoS, caminoD, piano, finestra, centro, sinistra, destra, porta | sera, fuoco, giorno | camino |
@@ -188,6 +189,7 @@ Da vedere con `python3 -m manifesto.catalogo <file>`.
 - **gioconda**: monnalisa
 - **grandi**: duomoMilano, santaMaria, sanPietro, sanMarco, pantheon, trevi, arcoTrionfo, ponteVecchio, rialto, mole, castelDelMonte, trinita, lupa, boccaVerita
 - **interni**: macchina, interno, gatto, filo2
+- **ladri**: torciaElettrica, piedePorco, saccoLadro, impronte, busto
 - **milano**: guglie, pioggia, piccione, carla
 - **monumenti**: colosseo, pisa, duomo, faro
 - **natura**: pino, cipresso, abete, ulivo, arancio, vite, montagna, vesuvio, sbuffi, vapore, nuvola, luna, sole, scoglio, papavero, collina, onda
@@ -217,8 +219,8 @@ Sono nella gente di sfondo (`"vita"`): `{"chi": {"n": 434, "epoca": "oggi", "chi
 ## Guardaroba (vestiti moderni e antichi): 107
 `tuta` `felpa` `jeans` `canotta` `gessato` `polo` `vacanziere` `meccanico` `muratore` `postina` `infermiera` `chirurgo` `calciatore` `portiere` `arbitro` `ciclista` `sciatore` `bagnino` `costumeRighe` `palestra` `sposa` `sposo` `laureata` `prete` `suora` `pompiere` `hostess` `pilota` `studente` `grembiulino` `piumone` `trench` `vestaglia` `commessa` `discoteca` `paninaro` `astronauta` `sub` `motociclista` `leopardata` `sciura` `mezzemaniche` `tassista` `pescatore` `cerata` `giornalista` `presentatore` `cardigan` `gilettino` `noir` `pastore` `babboNatale` `befana` `angelo` `barbiere` `alpino` `ferroviere` `vigilessa` `trattore` `cuoca` `smoking` `tifoso` `pensionato` `maga` `mondina` `minatore` `aviatore` `futurista` `primoNovecento` `compositore` `charleston` `dopoguerra` `anni50` `anni60` `capellone` `bersagliere` `brigante` `popolana` `scugnizzo` `garzone` `cavaliere` `giullare` `mercante` `contadinoMed` `doge` `alchimista` `medicoPeste` `cardinale` `cicisbeo` `illuminista` `damaBarocca` `nobildonna` `regina` `corsaro` `colombina` `pantalone` `balanzone` `brighella` `gladiatore` `servo` `vestale` `imperatrice` `oste` `etrusco` `greca` `barbaro` `egizia`
 
-## Costumi: 145
-`toga` `togaPorpora` `cittadino` `centurione` `legionario` `matrona` `dante` `frate` `popolano` `re` `pittore` `nobile` `dama` `navigatore` `studioso` `veneziano` `damaVeneziana` `garibaldino` `camiciaRossa` `gentiluomo` `ottocento` `emigrante` `gioconda` `camice` `operaio` `parigino` `custode` `gendarme` `giudice` `soldato` `completo` `giacca` `dolcevita` `pulcinella` `arlecchino` `cuoco` `dottore` `pigiama` `tuta` `felpa` `jeans` `canotta` `gessato` `polo` `vacanziere` `meccanico` `muratore` `postina` `infermiera` `chirurgo` `calciatore` `portiere` `arbitro` `ciclista` `sciatore` `bagnino` `costumeRighe` `palestra` `sposa` `sposo` `laureata` `prete` `suora` `pompiere` `hostess` `pilota` `studente` `grembiulino` `piumone` `trench` `vestaglia` `commessa` `discoteca` `paninaro` `astronauta` `sub` `motociclista` `leopardata` `sciura` `mezzemaniche` `tassista` `pescatore` `cerata` `giornalista` `presentatore` `cardigan` `gilettino` `noir` `pastore` `babboNatale` `befana` `angelo` `barbiere` `alpino` `ferroviere` `vigilessa` `trattore` `cuoca` `smoking` `tifoso` `pensionato` `maga` `mondina` `minatore` `aviatore` `futurista` `primoNovecento` `compositore` `charleston` `dopoguerra` `anni50` `anni60` `capellone` `bersagliere` `brigante` `popolana` `scugnizzo` `garzone` `cavaliere` `giullare` `mercante` `contadinoMed` `doge` `alchimista` `medicoPeste` `cardinale` `cicisbeo` `illuminista` `damaBarocca` `nobildonna` `regina` `corsaro` `colombina` `pantalone` `balanzone` `brighella` `gladiatore` `servo` `vestale` `imperatrice` `oste` `etrusco` `greca` `barbaro` `egizia`
+## Costumi: 147
+`toga` `togaPorpora` `cittadino` `centurione` `legionario` `matrona` `dante` `frate` `popolano` `re` `pittore` `nobile` `dama` `navigatore` `studioso` `veneziano` `damaVeneziana` `garibaldino` `camiciaRossa` `gentiluomo` `ottocento` `emigrante` `gioconda` `camice` `operaio` `parigino` `custode` `gendarme` `giudice` `soldato` `completo` `giacca` `dolcevita` `pulcinella` `arlecchino` `cuoco` `dottore` `pigiama` `tuta` `felpa` `jeans` `canotta` `gessato` `polo` `vacanziere` `meccanico` `muratore` `postina` `infermiera` `chirurgo` `calciatore` `portiere` `arbitro` `ciclista` `sciatore` `bagnino` `costumeRighe` `palestra` `sposa` `sposo` `laureata` `prete` `suora` `pompiere` `hostess` `pilota` `studente` `grembiulino` `piumone` `trench` `vestaglia` `commessa` `discoteca` `paninaro` `astronauta` `sub` `motociclista` `leopardata` `sciura` `mezzemaniche` `tassista` `pescatore` `cerata` `giornalista` `presentatore` `cardigan` `gilettino` `noir` `pastore` `babboNatale` `befana` `angelo` `barbiere` `alpino` `ferroviere` `vigilessa` `trattore` `cuoca` `smoking` `tifoso` `pensionato` `maga` `mondina` `minatore` `aviatore` `futurista` `primoNovecento` `compositore` `charleston` `dopoguerra` `anni50` `anni60` `capellone` `bersagliere` `brigante` `popolana` `scugnizzo` `garzone` `cavaliere` `giullare` `mercante` `contadinoMed` `doge` `alchimista` `medicoPeste` `cardinale` `cicisbeo` `illuminista` `damaBarocca` `nobildonna` `regina` `corsaro` `colombina` `pantalone` `balanzone` `brighella` `gladiatore` `servo` `vestale` `imperatrice` `oste` `etrusco` `greca` `barbaro` `egizia` `ladro` `ladroCalzini`
 
 ## Facce in piu': 18
 `furba` `occhiolino` `imbarazzata` `disgustata` `estasiata` `malinconica` `concentrata` `brilla` `delusa` `commossa` `sospettosa` `golosa` `beata` `perplessa` `sfinita` `trionfante` `presuntuosa` `sconvolta`
@@ -238,8 +240,8 @@ Sono nella gente di sfondo (`"vita"`): `{"chi": {"n": 434, "epoca": "oggi", "chi
 ## Barbe: 11
 `corta` `piena` `barbone` `collare` `pizzetto` `mosca` `baffoni` `baffetti` `tricheco` `favoriti` `punta`
 
-## Occhiali: 8
-`quadri` `gatto` `goccia` `mezzaluna` `maschera` `monocolo` `pince` `suTesta`
+## Occhiali: 9
+`quadri` `gatto` `goccia` `mezzaluna` `maschera` `monocolo` `pince` `suTesta` `mezzaMascherina`
 
 ## Cappelli: 34
 `visiera` `lana` `cantiere` `saturno` `velo` `berritta` `secchio` `cerata` `bandana` `mondina` `cuffie` `bici` `aviatore` `capitano` `bersagliere` `feluca` `doge` `cavaliere` `gladiatore` `giullare` `turbante` `bustina` `pompiere` `veloSposa` `cerchietto` `fiocco` `fiori` `fasciaS` `corsaro` `alpino` `ferroviere` `vigile` `zuccotto` `papalina`

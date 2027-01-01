@@ -78,12 +78,12 @@ export function attore(chi, o = {}) {
   const { di, ok, epoca, in: cuci, testa, chioma, sottoCappello, senzaCapelli, ...veste } = W, { vestito, ...resto } = o, B = { ...V.base, ...(resto.capelli ? { capelli: resto.capelli } : {}) }, corti = ['corti', 'ciuffo', 'ricci', 'chignon', 'frangia', 'codini']; if (senzaCapelli) B.capelli = ['nessuno', B.capelli[1]]; else if (sottoCappello && corti.includes(B.capelli[0])) B.capelli = ['sotto', B.capelli[1]];      // sotto un cappello restano solo i capelli ai lati
   const { capelli: _c, ...altro } = resto, m = persona({ nome: chi, ...PULITO, ...V.base, ...veste, ...altro, ...(B.capelli ? { capelli: B.capelli } : {}) });
   if (V.chioma && chioma !== false) m.p('capelli', V.capelli || 'rosso', V.chioma(), { su: 'testa', y: .2, lucido: .5, alfa: .95 });
-  if (cuci) cuci(m, V); if (V.in) V.in(m, W); recita(m, { rossetto: V.rossetto, ciglia: V.ciglia }); if (V.dopo) V.dopo(m, o); return Object.assign(m, { chi, voce: V.voce, vestito: nome, alto: 1.735 * m.scala });
+  if (cuci) cuci(m, V); if (V.in) V.in(m, W); recita(m, { rossetto: V.rossetto, ciglia: V.ciglia }); if (V.dopo) V.dopo(m, o); if (o.sbatte) m.sbatte = o.sbatte; return Object.assign(m, { chi, voce: V.voce, vestito: nome, alto: 1.735 * m.scala });
 }
 export const fiamma = (o = {}) => attore('fiamma', o), nonna = (o = {}) => attore('nonna', o);
 
-/** Quanto sono aperte le palpebre adesso (1 aperte, .1 chiuse): battiti irregolari, diversi per ogni persona. */
-export function palpebre(t, m) { const g = 3.4, k = Math.floor((t + m.fase * 1.7) / g), u = (t + m.fase * 1.7) - k * g, q = .5 + 2.2 * (Math.sin(k * 12.9898 + m.seme * 4.1) * .5 + .5), v = u - q; return v < 0 || v > .2 ? 1 : v < .05 ? .5 : v < .12 ? .1 : .5; }
+/** Quanto sono aperte le palpebre adesso (1 aperte, .1 chiuse): battiti irregolari, diversi per ogni persona. Con "opzioni": {"sbatte": {"fino": 3, "quando": [2.4]}} fino al secondo 3 batte solo a 2.4 (chi finge di essere un quadro). */
+export function palpebre(t, m) { if (m.sbatte && t < m.sbatte.fino) { for (const q of m.sbatte.quando || []) { const v = t - q; if (v >= 0 && v < .24) return v < .05 ? .5 : v < .15 ? .1 : .5; } return 1; } const g = 3.4, k = Math.floor((t + m.fase * 1.7) / g), u = (t + m.fase * 1.7) - k * g, q = .5 + 2.2 * (Math.sin(k * 12.9898 + m.seme * 4.1) * .5 + .5), v = u - q; return v < 0 || v > .2 ? 1 : v < .05 ? .5 : v < .12 ? .1 : .5; }
 /** Mette una faccia (nome in FACCE, o un oggetto con gli stessi campi) sopra una posa. u = quanto (0..1), bat = palpebre(t, m). */
 export function faccia(p, f, u = 1, bat = 1) {
   const F = typeof f === 'string' ? FACCE[f] : f; if (!F) throw new Error(`faccia sconosciuta: ${f}. Ci sono: ${Object.keys(FACCE).join(', ')}`); const S = { occhi: 1, ciglia: 0, cS: 0, cD: 0, aggrotta: 0, sorriso: .5, storta: 0, bocca: 0, larga: 0, ...(F.chiudeS || p.chiudeS ? { chiudeS: 0 } : {}), ...(F.chiudeD || p.chiudeD ? { chiudeD: 0 } : {}) };
