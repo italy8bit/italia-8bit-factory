@@ -1,6 +1,6 @@
 # Pacchetto pubblicazione: "The Man Who Stole the Mona Lisa" (28/12/2026)
 
-Video: 90 s, 1080x1920, 30 fps, inglese, loop perfetto. **MOTORE: MANIFESTO (non V3). STATO: FINITO, NON PUBBLICATO (decide Giulio).**
+Video: 90 s, 1080x1920, 30 fps, inglese, loop perfetto. **MOTORE: MANIFESTO (non V3). STATO: PUBBLICATO (detto da Giulio l'1/1/2027).**
 Originale a piena qualita' (non nel repo): `manifesto/clip/mona_lisa.mp4`, si rifa' con `python3 -m manifesto.film mona_lisa`.
 Copertina: `mona_lisa_thumbnail.png`.
 

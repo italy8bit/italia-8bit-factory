@@ -1,6 +1,6 @@
 # Pacchetto pubblicazione: "Come funziona un'azienda italiana" (1/1/2027)
 
-Video: 1 minuto e 59 secondi, 1080x1920, 30 fps, italiano. **MOTORE: MANIFESTO (non V3). STATO: FINITO, NON PUBBLICATO (decide Giulio).**
+Video: 1 minuto e 59 secondi, 1080x1920, 30 fps, italiano. **MOTORE: MANIFESTO (non V3). STATO: PUBBLICATO l'1/1/2027 (detto da Giulio).**
 Originale a piena qualita' (non nel repo): `manifesto/clip/azienda.mp4`, si rifa' con `python3 -m manifesto.film azienda`.
 Copertina: `azienda_thumbnail.png` (la n.2, scelta da Giulio). Testi approvati da Giulio l'1/1/2027.
 
