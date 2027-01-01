@@ -3,7 +3,7 @@
  "stato": "PROVA [PROPOSTA], non si pubblica (chiesta da Andrei, 31/12/2026)",
  "lingua": "it",
  "scene_js": "regista",
- "durata": 111.0,
+ "durata": 119.0,
  "fps": 30,
  "bpm": 120,
  "loop": true,
@@ -16,43 +16,50 @@
   "tema": "casa",
   "musica": [
    {
-    "umore": "racconto",
+    "umore": "mistero",
     "da": 0,
-    "a": "01:orario-0.15",
-    "volume": -1,
+    "a": 2.5,
+    "volume": 0,
     "esce": "taglio"
    },
    {
     "umore": "tensione",
-    "da": "01:orario",
-    "a": 9.4,
-    "volume": -3,
+    "da": 6.5,
+    "a": 12.666666666666666,
+    "volume": -4,
     "esce": "taglio"
    },
    {
     "umore": "furbo",
-    "da": 9.5,
+    "da": 12.766666666666666,
     "a": "05:l'esempio>",
     "volume": -1,
     "esce": "taglio"
    },
    {
     "umore": "tenerezza",
-    "da": 16.333333333333336,
-    "a": "06:oggi-0.1",
-    "volume": -2,
+    "da": 19.433333333333334,
+    "a": 22.266333333333332,
+    "volume": -1,
+    "esce": "taglio"
+   },
+   {
+    "umore": "trionfo",
+    "da": "06-0.45",
+    "a": "06:oggi-0.05",
+    "volume": -6,
     "esce": "taglio"
    },
    {
     "umore": "furbo",
-    "da": 21.133333333333336,
+    "da": 28.700000000000003,
     "a": "08>",
     "volume": -1,
     "esce": "taglio"
    },
    {
     "umore": "racconto",
-    "da": 25.166666666666668,
+    "da": 32.7,
     "a": "10:nuovo",
     "volume": 0,
     "esce": "taglio"
@@ -66,28 +73,28 @@
    },
    {
     "umore": "tenerezza",
-    "da": 38.266666666666666,
-    "a": 40.03333333333333,
+    "da": 45.800000000000004,
+    "a": 47.53333333333333,
     "volume": 0,
     "esce": "taglio"
    },
    {
     "umore": "noir",
-    "da": 40.03333333333333,
-    "a": 43.333333333333336,
+    "da": 47.53333333333333,
+    "a": 50.86666666666667,
     "volume": -1,
     "esce": "taglio"
    },
    {
     "umore": "furbo",
-    "da": 43.43333333333334,
+    "da": 50.96666666666667,
     "a": "20>",
     "volume": -1,
     "esce": "taglio"
    },
    {
     "umore": "furbo",
-    "da": 57.7,
+    "da": 65.23333333333333,
     "a": "23:sacrifici",
     "volume": 0,
     "esce": "taglio"
@@ -95,34 +102,34 @@
    {
     "umore": "furbo",
     "da": "28-0.4",
-    "a": 77.96666666666667,
+    "a": 85.5,
     "volume": -2,
     "esce": "taglio"
    },
    {
     "umore": "racconto",
-    "da": 78.06666666666666,
+    "da": 85.6,
     "a": "31-0.2",
     "volume": -2,
     "esce": "taglio"
    },
    {
     "umore": "tensione",
-    "da": 89.16666666666666,
+    "da": 96.69999999999999,
     "a": "35>",
     "volume": -2,
     "esce": "taglio"
    },
    {
     "umore": "twist",
-    "da": 95.83333333333333,
-    "a": 99.23333333333333,
+    "da": 103.33333333333333,
+    "a": 106.76666666666667,
     "volume": 1,
     "esce": "taglio"
    },
    {
     "umore": "tenerezza",
-    "da": 99.43333333333334,
+    "da": 106.96666666666667,
     "a": "38>-0.05",
     "volume": -1,
     "esce": "taglio"
@@ -137,21 +144,36 @@
    {
     "umore": "furbo",
     "da": "40:capisci-0.16",
-    "a": 111.0,
+    "a": 119.0,
     "volume": -1,
     "esce": "taglio"
    }
   ],
   "colpi": [
    [
+    "01:gravissimo+0.05",
+    "colpo",
+    -6
+   ],
+   [
+    5.5,
+    "colpo",
+    -1
+   ],
+   [
+    "02-0.12",
+    "orchestra",
+    -7
+   ],
+   [
     "05:dare-0.2",
     "tada",
     -5
    ],
    [
-    "06:cinque+0.1",
+    "06>+0.80",
     "trombone",
-    -6
+    -2
    ],
    [
     "11-0.16",
@@ -216,13 +238,70 @@
   ],
   "effetti": [
    [
-    0.15,
-    "ticchettio",
-    -10
+    1.5,
+    "tic",
+    -6
    ],
    [
-    "01:orario-0.05",
-    "sirena",
+    2.516666666666667,
+    "soffio",
+    -4
+   ],
+   [
+    3.5,
+    "tic",
+    2
+   ],
+   [
+    4.0,
+    "tic",
+    5,
+    {
+     "alto": false
+    }
+   ],
+   [
+    4.5,
+    "tic",
+    7
+   ],
+   [
+    5.0,
+    "tic",
+    7,
+    {
+     "alto": false
+    }
+   ],
+   [
+    5.5,
+    "timbro",
+    1
+   ],
+   [
+    6.0,
+    "bitono",
+    6,
+    {
+     "d": 2.0
+    }
+   ],
+   [
+    8.0,
+    "bitono",
+    -9,
+    {
+     "d": 4.67
+    }
+   ],
+   [
+    6.62,
+    "soffio",
+    -8
+   ],
+   [
+    7.3,
+    "timbro",
     -9
    ],
    [
@@ -241,9 +320,36 @@
     -9
    ],
    [
-    16.283333333333335,
-    "starnuto",
-    -6
+    21.816333333333333,
+    "vibra",
+    -1
+   ],
+   [
+    22.416333333333334,
+    "cubetti",
+    1,
+    {
+     "d": 0.8
+    }
+   ],
+   [
+    "06:oggi-0.12",
+    "soffio",
+    -10
+   ],
+   [
+    "06>+0.04",
+    "cubetti",
+    5,
+    {
+     "d": 0.6,
+     "giu": true
+    }
+   ],
+   [
+    "06>+0.68",
+    "interruttore",
+    2
    ],
    [
     "08>+0.05",
@@ -261,7 +367,7 @@
     -8
    ],
    [
-    40.03333333333333,
+    47.53333333333333,
     "interruttore",
     -5
    ],
@@ -302,74 +408,83 @@
    ],
    [
     "39:reato-0.05",
-    "sirena",
-    -9
+    "bitono",
+    -5,
+    {
+     "d": 0.77
+    }
    ]
   ],
   "ambiente": [
    [
     "ufficio",
     0,
-    16.033333333333335,
-    -2
-   ],
-   [
-    "tv",
-    16.033333333333335,
-    21.033333333333335,
-    -4
-   ],
-   [
-    "ufficio",
-    21.033333333333335,
-    43.333333333333336,
+    19.333333333333332,
     -2
    ],
    [
     "aria",
-    43.333333333333336,
-    57.6,
+    19.333333333333332,
+    28.6,
     0
    ],
    [
     "ufficio",
-    57.6,
+    28.6,
+    50.86666666666667,
+    -2
+   ],
+   [
+    "aria",
+    50.86666666666667,
+    65.13333333333334,
+    0
+   ],
+   [
+    "ufficio",
+    65.13333333333334,
     "23:sacrifici+0.4",
     0
    ],
    [
     "porto",
     "23:sacrifici",
-    77.96666666666667,
+    85.5,
     2
    ],
    [
     "ufficio",
-    77.96666666666667,
-    89.06666666666666,
+    85.5,
+    96.6,
     -2
    ],
    [
     "aria",
-    89.06666666666666,
-    95.73333333333333,
+    96.6,
+    103.23333333333333,
     0
    ],
    [
     "uccellini",
-    95.73333333333333,
-    99.23333333333333,
+    103.23333333333333,
+    106.76666666666667,
     0
    ],
    [
     "ufficio",
-    99.23333333333333,
-    111.0,
+    106.76666666666667,
+    119.0,
     -2
    ]
   ],
-  "voci": {},
+  "voci": {
+   "06": "telefono"
+  },
   "zitto": [
+   [
+    2.5,
+    6.0
+   ],
    [
     "31>",
     "33:no+0.2"
@@ -381,54 +496,57 @@
   ]
  },
  "scritte_via": {
-  "01": 4.74,
-  "02": 7.08,
-  "03": 9.38,
-  "04": 12.01,
-  "05": 16.01,
-  "06": 21.01,
-  "08": 24.94,
-  "09": 29.28,
-  "10": 32.15,
-  "11": 35.05,
-  "12": 37.31,
-  "13": 40.02,
-  "14": 43.26,
-  "15": 45.65,
-  "16": 48.05,
-  "17": 51.15,
-  "18": 52.84,
-  "19": 53.85,
-  "20": 56.75,
-  "21": 57.58,
-  "22": 60.58,
-  "23": 65.45,
-  "24": 69.68,
-  "25": 71.21,
-  "26": 72.15,
-  "27": 73.21,
-  "28": 77.73,
-  "29": 81.01,
-  "30": 84.05,
-  "31": 85.88,
-  "32": 87.77,
-  "33": 88.84,
-  "34": 90.38,
-  "35": 92.71,
-  "36": 95.24,
-  "37": 100.22,
-  "38": 102.81,
-  "39": 109.35,
-  "40": 110.56
+  "01": 2.48,
+  "01b": 4.18,
+  "01c": 5.77,
+  "02": 10.35,
+  "03": 12.65,
+  "04": 15.28,
+  "05": 19.31,
+  "05b": 22.14,
+  "06": 27.39,
+  "08": 32.47,
+  "09": 36.81,
+  "10": 39.68,
+  "11": 42.58,
+  "12": 44.85,
+  "13": 47.55,
+  "14": 50.79,
+  "15": 53.18,
+  "16": 55.58,
+  "17": 58.68,
+  "18": 60.37,
+  "19": 61.38,
+  "20": 64.28,
+  "21": 65.11,
+  "22": 68.08,
+  "23": 72.98,
+  "24": 77.21,
+  "25": 78.75,
+  "26": 79.68,
+  "27": 80.75,
+  "28": 85.26,
+  "29": 88.55,
+  "30": 91.58,
+  "31": 93.41,
+  "32": 95.3,
+  "33": 96.37,
+  "34": 97.91,
+  "35": 100.25,
+  "36": 102.77,
+  "37": 107.75,
+  "38": 110.34,
+  "39": 116.88,
+  "40": 118.09
  },
  "scene": [
   {
    "titolo": "Il reato",
    "da": 0,
-   "a": 9.4,
-   "succede": "Le cinque in punto: Alex si alza e scatta l'allarme. Colleghi sconvolti, il titolare lo ferma",
-   "camera": "la scrivania da davanti; l'orologio; Alex in piedi sotto la sirena; il titolare; Alex",
-   "luce": "giorno, poi allarme rosso",
+   "a": 12.666666666666666,
+   "succede": "Un interrogatorio? No: e' un ufficio. La lancetta scatta sulle cinque, parte la sirena e Alex e' gia' sulla porta, mani in alto. Il titolare lo ferma",
+   "camera": "il muso di Alex vicinissimo; la camera gli vola sopra la testa fino all'orologio; frustata sulla sirena; all'indietro di corsa su tutto l'ufficio; il titolare; Alex",
+   "luce": "il faro da interrogatorio, poi i neon dell'ufficio, poi la sirena rossa e blu",
    "opz": {
     "luogo": "azienda",
     "pelle": 2,
@@ -438,31 +556,88 @@
     "luce": [
      [
       0,
-      "giorno"
+      "sospetto"
      ],
      [
-      "01:orario-0.05",
-      "allarme",
-      0.08
+      2.566666666666667,
+      "giorno",
+      0.1
+     ],
+     [
+      6.0,
+      "bitono",
+      0.05
+     ]
+    ],
+    "scossa": [
+     [
+      5.5,
+      0.8,
+      0.22
+     ],
+     [
+      6.0,
+      1.4,
+      0.45
+     ],
+     [
+      "02-0.12",
+      0.7,
+      0.3
      ]
     ],
     "set": {
+     "bitono": true,
+     "faro": [
+      -0.7,
+      1.2
+     ],
      "ore": [
       [
        0,
-       16.94
+       16.955
       ],
       [
-       "01:orario-0.30",
-       16.984
+       5.48,
+       16.983
       ],
       [
-       "01:orario-0.10",
+       5.55,
        17.0
       ]
      ],
+     "secondi": [
+      [
+       0,
+       54
+      ],
+      [
+       1.5,
+       55
+      ],
+      [
+       3.5,
+       56
+      ],
+      [
+       4.0,
+       57
+      ],
+      [
+       4.5,
+       58
+      ],
+      [
+       5.0,
+       59
+      ],
+      [
+       5.5,
+       60
+      ]
+     ],
      "sirena": [
-      "01:orario-0.05",
+      6.0,
       99
      ]
     },
@@ -482,13 +657,17 @@
      },
      "capo": {
       "attore": "titolare",
-      "dove": "accantoD"
+      "dove": [
+       0.66,
+       1.0,
+       -62
+      ]
      }
     },
     "presenti": {
      "capo": [
       [
-       "02-0.30",
+       "02-0.12",
        99
       ]
      ]
@@ -496,12 +675,56 @@
     "va": {
      "alex": [
       [
-       "01:orario-0.10",
-       "01:orario+0.45",
-       "inPiedi"
+       6.0,
+       null,
+       [
+        -0.7,
+        1.2,
+        -42
+       ],
+       {
+        "taglio": true
+       }
       ]
      ]
     },
+    "cose": [
+     {
+      "e": "cartellaLavoro",
+      "x": -1.08,
+      "y": 0.6,
+      "z": 1.5,
+      "gira": -30,
+      "da": 6.0,
+      "va": [
+       [
+        0,
+        [
+         -1.08,
+         0.62,
+         1.5
+        ]
+       ],
+       [
+        6.95,
+        [
+         -1.08,
+         0.62,
+         1.5
+        ]
+       ],
+       [
+        7.35,
+        [
+         -1.12,
+         0,
+         1.58
+        ],
+        "rimbalzo"
+       ]
+      ]
+     }
+    ],
     "guarda": {
      "alex": [
       [
@@ -509,11 +732,15 @@
        "noi"
       ],
       [
-       "01:lavoro",
-       "orologio"
+       "01:italia+0.10",
+       [
+        -1.5,
+        1.15,
+        1.6
+       ]
       ],
       [
-       "01:orario-0.10",
+       "01:gravissimo-0.04",
        "noi"
       ],
       [
@@ -528,27 +755,19 @@
      "capo": [
       [
        -9,
-       [
-        0.3,
-        1.4,
-        0.55
-       ]
+       "alex"
       ],
       [
        "02:mezza-0.15",
        [
-        0.62,
-        1.05,
-        0.35
+        0.3,
+        1.02,
+        1.55
        ]
       ],
       [
        "02:giornata",
-       [
-        0.3,
-        1.4,
-        0.55
-       ]
+       "alex"
       ]
      ],
      "fulvio": [
@@ -561,7 +780,7 @@
        ]
       ],
       [
-       "01:orario",
+       6.0,
        "alex"
       ]
      ],
@@ -575,7 +794,7 @@
        ]
       ],
       [
-       "01:orario",
+       6.0,
        "alex"
       ]
      ]
@@ -587,32 +806,11 @@
        "fermo"
       ],
       [
-       "01:reato-0.2",
-       "segreto",
+       6.0,
+       "resa",
        {
         "da": 1
-       },
-       0.3
-      ],
-      [
-       "01:uscire",
-       "fermo",
-       {},
-       0.3
-      ],
-      [
-       "01:orario+0.30",
-       "foulard",
-       {
-        "da": 1
-       },
-       0.3
-      ],
-      [
-       "02+0.10",
-       "fermo",
-       {},
-       0.3
+       }
       ],
       [
        "03-0.15",
@@ -633,7 +831,7 @@
        "fianchi"
       ],
       [
-       "02-0.25",
+       "02-0.10",
        "chevuoi",
        {},
        0.2
@@ -651,7 +849,7 @@
        "tastiera"
       ],
       [
-       "01:orario+0.05",
+       6.0,
        "scandalo",
        {
         "da": 1
@@ -665,7 +863,7 @@
        "tastiera"
       ],
       [
-       "01:orario+0.05",
+       6.0,
        "paura",
        {},
        0.2
@@ -676,22 +874,17 @@
      "alex": [
       [
        -9,
-       "furbo"
+       "sospettoso"
       ],
       [
-       "01:reato",
-       "sospettoso",
+       "01:gravissimo+0.10",
+       "furbo",
        0.25
       ],
       [
-       "01:orario",
-       "sfacciato",
-       0.2
-      ],
-      [
-       "02+0.15",
-       "ma che fai",
-       0.2
+       6.0,
+       "beccato",
+       0.05
       ],
       [
        "03-0.10",
@@ -721,7 +914,7 @@
        "stanca"
       ],
       [
-       "01:orario",
+       6.0,
        "sconvolta",
        0.1
       ]
@@ -732,7 +925,7 @@
        "concentrata"
       ],
       [
-       "01:orario",
+       6.0,
        "sconvolta",
        0.1
       ]
@@ -740,96 +933,303 @@
     },
     "riempi": [
      [
-      "01:orario-0.05",
+      "02>",
       99,
       "alex",
-      0.5
+      0.35
      ]
     ],
     "inquadra": [
      {
       "da": 0,
-      "pos": [
-       0,
-       1.42,
-       3.55
+      "via": [
+       {
+        "t": 0,
+        "pos": [
+         0.2,
+         1.27,
+         1.16
+        ],
+        "guarda": [
+         0.0,
+         1.235,
+         -0.5
+        ],
+        "fov": 41,
+        "rullio": 0
+       },
+       {
+        "t": 2.566666666666667,
+        "pos": [
+         0.05,
+         1.3,
+         0.86
+        ],
+        "guarda": [
+         0.0,
+         1.262,
+         -0.5
+        ],
+        "fov": 38,
+        "rullio": 0
+       }
       ],
-      "guarda": [
-       0,
-       1.28,
-       -0.6
-      ],
-      "fov": 46,
-      "mossa": "avanti",
-      "quanto": 0.04,
+      "trema": 0.004,
       "limiti": false
      },
      {
-      "da": "01:lavoro-0.10",
-      "pos": [
-       -0.08,
-       1.95,
-       -0.95
+      "da": 2.566666666666667,
+      "via": [
+       {
+        "t": 2.566666666666667,
+        "pos": [
+         0.05,
+         1.3,
+         0.86
+        ],
+        "guarda": [
+         0.0,
+         1.262,
+         -0.5
+        ],
+        "fov": 38,
+        "rullio": 0
+       },
+       {
+        "t": 2.827,
+        "pos": [
+         0.02,
+         1.98,
+         0.05
+        ],
+        "guarda": [
+         -0.04,
+         1.95,
+         -2.2
+        ],
+        "fov": 56,
+        "rullio": 3
+       },
+       {
+        "t": 3.2,
+        "pos": [
+         -0.12,
+         2.37,
+         -1.02
+        ],
+        "guarda": [
+         -0.12,
+         2.42,
+         -3.0
+        ],
+        "fov": 42,
+        "rullio": 0
+       }
       ],
-      "guarda": [
-       -0.12,
-       2.4,
-       -3.0
-      ],
-      "fov": 38,
-      "mossa": "avanti",
-      "quanto": 0.1,
       "limiti": false
      },
      {
-      "da": "01:orario-0.08",
-      "pos": [
-       0,
-       1.34,
-       3.55
+      "da": 3.2,
+      "via": [
+       {
+        "t": 3.2,
+        "pos": [
+         -0.12,
+         2.37,
+         -1.02
+        ],
+        "guarda": [
+         -0.12,
+         2.42,
+         -3.0
+        ],
+        "fov": 42,
+        "rullio": 0
+       },
+       {
+        "t": 5.5,
+        "pos": [
+         -0.12,
+         2.39,
+         -1.42
+        ],
+        "guarda": [
+         -0.12,
+         2.42,
+         -3.0
+        ],
+        "fov": 41,
+        "rullio": 0
+       },
+       {
+        "t": 5.94,
+        "pos": [
+         -0.12,
+         2.39,
+         -1.42
+        ],
+        "guarda": [
+         -0.12,
+         2.42,
+         -3.0
+        ],
+        "fov": 41,
+        "rullio": 0
+       }
       ],
-      "guarda": [
-       0,
-       1.44,
-       -0.6
+      "trema": 0.003,
+      "limiti": false
+     },
+     {
+      "da": 5.94,
+      "via": [
+       {
+        "t": 5.94,
+        "pos": [
+         -0.12,
+         2.39,
+         -1.42
+        ],
+        "guarda": [
+         -0.12,
+         2.42,
+         -3.0
+        ],
+        "fov": 41,
+        "rullio": 0
+       },
+       {
+        "t": 6.12,
+        "pos": [
+         -0.72,
+         2.36,
+         -1.72
+        ],
+        "guarda": [
+         -0.98,
+         2.5,
+         -2.9
+        ],
+        "fov": 46,
+        "rullio": 0
+       },
+       {
+        "t": 6.62,
+        "pos": [
+         -0.76,
+         2.38,
+         -1.9
+        ],
+        "guarda": [
+         -0.98,
+         2.5,
+         -2.9
+        ],
+        "fov": 46,
+        "rullio": -3
+       }
       ],
-      "fov": 49,
-      "mossa": "avanti",
-      "quanto": 0.1,
+      "limiti": false
+     },
+     {
+      "da": 6.62,
+      "via": [
+       {
+        "t": 6.62,
+        "pos": [
+         -0.76,
+         2.38,
+         -1.9
+        ],
+        "guarda": [
+         -0.98,
+         2.5,
+         -2.9
+        ],
+        "fov": 46,
+        "rullio": -3
+       },
+       {
+        "t": 6.84,
+        "pos": [
+         0.35,
+         1.95,
+         1.7
+        ],
+        "guarda": [
+         -0.55,
+         1.6,
+         -1.6
+        ],
+        "fov": 60,
+        "rullio": 2
+       },
+       {
+        "t": 7.08,
+        "pos": [
+         0.1,
+         1.42,
+         5.35
+        ],
+        "guarda": [
+         -0.38,
+         1.22,
+         -0.2
+        ],
+        "fov": 50,
+        "rullio": 0
+       },
+       {
+        "t": 8.1,
+        "pos": [
+         0.02,
+         1.4,
+         4.85
+        ],
+        "guarda": [
+         -0.48,
+         1.22,
+         -0.1
+        ],
+        "fov": 49,
+        "rullio": 0
+       }
+      ],
       "limiti": false
      },
      {
       "da": "02-0.12",
       "pos": [
-       0.3,
-       1.56,
-       1.3
+       -0.42,
+       1.5,
+       2.85
       ],
       "guarda": [
-       1.02,
+       0.6,
        1.42,
-       -0.66
+       0.95
       ],
-      "fov": 42,
-      "mossa": "avanti",
-      "quanto": 0.05,
+      "fov": 40,
+      "mossa": "schianto",
+      "quanto": 1.55,
+      "tempo": 0.22,
       "limiti": false
      },
      {
       "da": "03-0.12",
       "pos": [
-       1.05,
+       0.34,
        1.44,
-       1.7
+       2.8
       ],
       "guarda": [
-       0.12,
-       1.24,
-       -0.52
+       -0.66,
+       1.25,
+       1.2
       ],
-      "fov": 42,
+      "fov": 41,
       "mossa": "avanti",
-      "quanto": 0.07,
+      "quanto": 0.08,
       "limiti": false
      }
     ]
@@ -841,8 +1241,8 @@
   },
   {
    "titolo": "Dieci minuti prima",
-   "da": 9.4,
-   "a": 12.033333333333333,
+   "da": 12.666666666666666,
+   "a": 15.3,
    "succede": "All'alba sono gia' tutti dentro. Gratis",
    "camera": "la scrivania al buio, dormono tutti; su 'gratis' Alex ci guarda",
    "luce": "buio",
@@ -1019,8 +1419,8 @@
   },
   {
    "titolo": "Quando vuole",
-   "da": 12.033333333333333,
-   "a": 16.033333333333335,
+   "da": 15.3,
+   "a": 19.333333333333332,
    "succede": "Il titolare arriva a meta' mattina col macchinone, ed entra come a teatro",
    "camera": "dalla finestra arriva il macchinone; il titolare entra e saluta",
    "luce": "giorno",
@@ -1251,37 +1651,81 @@
   },
   {
    "titolo": "Trentanove",
-   "da": 16.033333333333335,
-   "a": 21.033333333333335,
-   "succede": "Alex sul divano con la borsa del ghiaccio chiama per dire che sta male. Spera. Poi sente la fine della frase",
-   "camera": "il viso di Alex: tutta la scena la fa lui, che ascolta",
-   "luce": "sera",
+   "da": 19.333333333333332,
+   "a": 28.6,
+   "succede": "Si e' svegliato con la febbre: a letto, borsa del ghiaccio e termometro. Chiama il capo in viva voce: dal telefono esce una nuvola di cubetti che diventa il capo e parla. Poi il telefono se lo risucchia",
+   "camera": "dal termometro all'indietro fino ad Alex nel letto; i due insieme; il capo che si gonfia; il viso di Alex",
+   "luce": "la mattina con le tende chiuse, la luce la fanno i cubetti",
    "opz": {
-    "luogo": "soggiorno",
+    "luogo": "camera",
     "pelle": 2,
     "calmo": true,
     "ricco": 1,
     "animato": 1,
-    "luce": "sera",
+    "luce": "febbre",
+    "set": {
+     "sobria": true
+    },
     "chi": {
      "alex": {
-      "dove": "divanoC",
+      "dove": "letto1",
       "opzioni": {
        "ricco": 1,
        "seme": 0.573
       },
       "voce": "nessuno"
+     },
+     "capo": {
+      "attore": "titolare",
+      "dove": [
+       0.44,
+       -1.02,
+       -20
+      ],
+      "particelle": {
+       "n": 7600,
+       "da": "telefono",
+       "bocca": [
+        0,
+        0.02,
+        0.06
+       ],
+       "nasce": [
+        3.153,
+        0.75
+       ],
+       "muore": [
+        7.8,
+        0.62
+       ],
+       "s": 1.1,
+       "su": 0.02,
+       "gonfia": [
+        [
+         "06:oggi-0.1",
+         1
+        ],
+        [
+         "06:oggi+0.25",
+         1.16
+        ],
+        [
+         "06:cinque-0.05",
+         1.16
+        ],
+        [
+         "06:cinque+0.15",
+         1.34
+        ]
+       ],
+       "onde": true,
+       "verso": [
+        -0.48,
+        1.25,
+        -1.5
+       ]
+      }
      }
-    },
-    "tiene": {
-     "alex": [
-      [
-       "D",
-       "telefono",
-       -99,
-       99
-      ]
-     ]
     },
     "cose": [
      {
@@ -1307,6 +1751,22 @@
       "z": 0.25,
       "gira": 24,
       "s": 1.2
+     },
+     {
+      "e": "vivaVoce",
+      "nome": "telefono",
+      "o": {
+       "squilla": [
+        2.483,
+        2.953
+       ]
+      },
+      "x": 0.06,
+      "y": 0.8,
+      "z": -0.66,
+      "rx": 22,
+      "gira": -6,
+      "s": 1.15
      }
     ],
     "guarda": {
@@ -1314,14 +1774,68 @@
       [
        -9,
        [
-        0.5,
+        0.3,
         1.1,
-        2.2
+        1.2
        ]
       ],
       [
-       "06:oggi-0.1",
+       "05b:febbre",
        "noi"
+      ],
+      [
+       2.683,
+       [
+        0.06,
+        0.8,
+        -0.6
+       ]
+      ],
+      [
+       3.283,
+       [
+        0.44,
+        1.55,
+        -1.0
+       ]
+      ],
+      [
+       "06>+0.10",
+       [
+        0.06,
+        0.8,
+        -0.6
+       ]
+      ],
+      [
+       "06>+0.80",
+       "noi"
+      ]
+     ],
+     "capo": [
+      [
+       -9,
+       [
+        -0.55,
+        1.35,
+        -0.2
+       ]
+      ],
+      [
+       "06:va",
+       [
+        -0.1,
+        1.5,
+        1.8
+       ]
+      ],
+      [
+       "06:oggi",
+       [
+        -0.55,
+        1.3,
+        0.3
+       ]
       ]
      ]
     },
@@ -1329,7 +1843,45 @@
      "alex": [
       [
        -9,
-       "telefono"
+       "fermo"
+      ],
+      [
+       "06:va-0.1",
+       "preghiera",
+       {},
+       0.3
+      ],
+      [
+       "06:cinque",
+       "fermo",
+       {},
+       0.3
+      ]
+     ],
+     "capo": [
+      [
+       -9,
+       "fianchi"
+      ],
+      [
+       "06-0.1",
+       "chevuoi",
+       {},
+       0.25
+      ],
+      [
+       "06:va-0.1",
+       "gala",
+       {},
+       0.3
+      ],
+      [
+       "06:oggi-0.1",
+       "nono",
+       {
+        "da": 1
+       },
+       0.25
       ]
      ]
     },
@@ -1337,26 +1889,52 @@
      "alex": [
       [
        -9,
-       "assonnato"
+       "dorme"
       ],
       [
-       "06:febbre",
-       "preoccupato",
+       "05b:svegliato-0.15",
+       "assonnato",
        0.25
       ],
       [
-       "06:bene-0.1",
+       "05b:febbre",
+       "commosso",
+       0.3
+      ],
+      [
+       3.183,
+       "sorpreso",
+       0.12
+      ],
+      [
+       "06:va-0.1",
        "tenero",
        0.3
       ],
       [
-       "06:oggi+0.15",
-       "sospettoso",
-       0.25
-      ],
-      [
        "06:cinque+0.1",
        "ma che fai",
+       0.2
+      ],
+      [
+       "06>+0.75",
+       "annoiato",
+       0.2
+      ]
+     ],
+     "capo": [
+      [
+       -9,
+       "scandalizzata"
+      ],
+      [
+       "06:va",
+       "contenta",
+       0.2
+      ],
+      [
+       "06:oggi",
+       "presuntuosa",
        0.2
       ]
      ]
@@ -1366,42 +1944,193 @@
       0,
       99,
       "alex",
-      0.5
+      0.4
      ]
     ],
     "inquadra": [
      {
       "da": 0,
-      "pos": [
-       0.42,
-       1.36,
-       2.25
+      "via": [
+       {
+        "t": 0,
+        "pos": [
+         0.1,
+         1.13,
+         -0.52
+        ],
+        "guarda": [
+         -0.35,
+         1.1,
+         -1.3
+        ],
+        "fov": 38,
+        "rullio": 0
+       },
+       {
+        "t": 0.45,
+        "pos": [
+         0.09,
+         1.14,
+         -0.46
+        ],
+        "guarda": [
+         -0.35,
+         1.11,
+         -1.3
+        ],
+        "fov": 38,
+        "rullio": 0
+       },
+       {
+        "t": 2.5,
+        "pos": [
+         0.02,
+         1.44,
+         0.95
+        ],
+        "guarda": [
+         -0.34,
+         1.14,
+         -1.45
+        ],
+        "fov": 42,
+        "rullio": 0
+       }
       ],
-      "guarda": [
-       0,
-       1.12,
-       -0.52
+      "limiti": false
+     },
+     {
+      "da": 2.5,
+      "via": [
+       {
+        "t": 2.5,
+        "pos": [
+         0.02,
+         1.44,
+         0.95
+        ],
+        "guarda": [
+         -0.34,
+         1.14,
+         -1.45
+        ],
+        "fov": 42,
+        "rullio": 0
+       },
+       {
+        "t": 3.583,
+        "pos": [
+         0.1,
+         1.5,
+         2.15
+        ],
+        "guarda": [
+         0.08,
+         1.27,
+         -1.25
+        ],
+        "fov": 48,
+        "rullio": 0
+       },
+       {
+        "t": 6.167,
+        "pos": [
+         0.12,
+         1.5,
+         1.95
+        ],
+        "guarda": [
+         0.1,
+         1.29,
+         -1.25
+        ],
+        "fov": 47,
+        "rullio": 0
+       }
       ],
-      "fov": 46,
-      "mossa": "avanti",
-      "quanto": 0.05,
       "limiti": false
      },
      {
       "da": "06:oggi-0.12",
       "pos": [
-       0.18,
-       1.28,
-       1.2
+       -0.34,
+       1.3,
+       1.35
       ],
       "guarda": [
-       0,
-       1.18,
-       -0.52
+       0.14,
+       1.43,
+       -1.1
       ],
-      "fov": 44,
+      "fov": 51,
       "mossa": "avanti",
-      "quanto": 0.12,
+      "quanto": 0.08,
+      "limiti": false
+     },
+     {
+      "da": 7.7,
+      "via": [
+       {
+        "t": 7.7,
+        "pos": [
+         0.42,
+         1.16,
+         0.62
+        ],
+        "guarda": [
+         -0.1,
+         1.1,
+         -1.25
+        ],
+        "fov": 48,
+        "rullio": 0
+       },
+       {
+        "t": 8.233,
+        "pos": [
+         0.38,
+         1.18,
+         0.45
+        ],
+        "guarda": [
+         -0.16,
+         1.12,
+         -1.3
+        ],
+        "fov": 46,
+        "rullio": 0
+       },
+       {
+        "t": 8.667,
+        "pos": [
+         -0.2,
+         1.3,
+         0.1
+        ],
+        "guarda": [
+         -0.45,
+         1.19,
+         -1.55
+        ],
+        "fov": 42,
+        "rullio": 0
+       },
+       {
+        "t": 9.267,
+        "pos": [
+         -0.24,
+         1.3,
+         -0.02
+        ],
+        "guarda": [
+         -0.46,
+         1.2,
+         -1.55
+        ],
+        "fov": 41,
+        "rullio": 0
+       }
+      ],
       "limiti": false
      }
     ]
@@ -1413,8 +2142,8 @@
   },
   {
    "titolo": "Bravo!",
-   "da": 21.033333333333335,
-   "a": 25.066666666666666,
+   "da": 28.6,
+   "a": 32.6,
    "succede": "Alex al lavoro con la febbre. Starnutisce. Il titolare applaude: pero' in pausa",
    "camera": "Alex malato alla scrivania; il titolare accanto; Alex ci guarda",
    "luce": "giorno",
@@ -1666,8 +2395,8 @@
   },
   {
    "titolo": "Vent'anni dopo",
-   "da": 25.066666666666666,
-   "a": 38.166666666666664,
+   "da": 32.6,
+   "a": 45.7,
    "succede": "L'orologio corre, le carte crescono, arrivano le ragnatele. Alex si prepara a essere nominato. Il responsabile e' un altro",
    "camera": "la scrivania ferma mentre il tempo vola; il titolare con Alex che si sistema; il figlio; padre e figlio; la faccia di Alex",
    "luce": "giorno, poi la polvere di vent'anni",
@@ -2145,8 +2874,8 @@
   },
   {
    "titolo": "La famiglia",
-   "da": 38.166666666666664,
-   "a": 40.03333333333333,
+   "da": 45.7,
+   "a": 47.53333333333333,
    "succede": "L'abbraccio di gruppo",
    "camera": "il gruppo stretto nell'abbraccio",
    "luce": "giorno",
@@ -2330,16 +3059,16 @@
   },
   {
    "titolo": "Gli straordinari",
-   "da": 40.03333333333333,
-   "a": 43.333333333333336,
+   "da": 47.53333333333333,
+   "a": 50.86666666666667,
    "succede": "Le dieci e mezza di sera: tutti ancora alla scrivania. In famiglia non si paga",
    "camera": "la scrivania al buio, uguale a quella delle 7:50; su 'pagare' Alex crolla con la testa fra le zampe",
    "luce": "buio, solo la lampada",
    "testi": [
     {
      "testo": "*+5* ORE",
-     "da": 0.33,
-     "a": 2.1,
+     "da": 0.37,
+     "a": 2.13,
      "y": 104,
      "h": 36,
      "entra": "neon",
@@ -2348,8 +3077,8 @@
     },
     {
      "testo": "+0 EURO",
-     "da": 0.58,
-     "a": 2.1,
+     "da": 0.62,
+     "a": 2.13,
      "y": 153,
      "h": 24,
      "entra": "fisso",
@@ -2513,8 +3242,8 @@
   },
   {
    "titolo": "Il traduttore",
-   "da": 43.333333333333336,
-   "a": 57.6,
+   "da": 50.86666666666667,
+   "a": 65.13333333333334,
    "succede": "Un colloquio di lavoro. Accanto al titolare c'e' Alex con la cuffia da interprete e traduce tutto in diretta",
    "camera": "l'ufficio intero; il titolare; Alex; i due insieme; la candidata che capisce; il titolare; il no",
    "luce": "giorno",
@@ -2934,8 +3663,8 @@
   },
   {
    "titolo": "Lo yacht",
-   "da": 57.6,
-   "a": 77.96666666666667,
+   "da": 65.13333333333334,
+   "a": 85.5,
    "succede": "Sembra un ufficio: Alex chiede le ferie, il titolare parla di crisi. La camera arretra ed e' uno yacht. L'azienda siamo tutti: Alex rema",
    "camera": "due persone davanti alla parete, primo piano del titolare, carrello all'indietro che svela tutto, campo e controcampo, lungo dal mare che si stringe su Alex",
    "luce": "ufficio, poi mattina",
@@ -3546,8 +4275,8 @@
   },
   {
    "titolo": "La penna",
-   "da": 77.96666666666667,
-   "a": 89.06666666666666,
+   "da": 85.5,
+   "a": 96.6,
    "succede": "Il collega modello sgrida Alex che esce in orario. Trent'anni di azienda: gli hanno dato una penna. Non scrive",
    "camera": "i due di fronte; il collega; Alex; la penna alzata come una coppa; Alex; il collega che la prova",
    "luce": "pomeriggio in ufficio",
@@ -3937,8 +4666,8 @@
   },
   {
    "titolo": "Le dimissioni",
-   "da": 89.06666666666666,
-   "a": 95.73333333333333,
+   "da": 96.6,
+   "a": 103.23333333333333,
    "succede": "Alex consegna la busta. Il titolare la prende come un tradimento: dopo tutto quello che ha dato. Un panettone. Scaduto",
    "camera": "Alex davanti alla scrivania; il titolare ferito; il panettone sul tavolo fra i due",
    "luce": "giorno",
@@ -4268,8 +4997,8 @@
   },
   {
    "titolo": "Libero",
-   "da": 95.73333333333333,
-   "a": 99.23333333333333,
+   "da": 103.23333333333333,
+   "a": 106.76666666666667,
    "succede": "La piazza, il sole, il foulard al vento: finalmente libero. Dura cinque secondi",
    "camera": "Alex intero con la piazza dietro, poi il viso",
    "luce": "mattina",
@@ -4297,7 +5026,7 @@
      "alex": [
       [
        0,
-       0.7,
+       0.73,
        "centro"
       ]
      ]
@@ -4384,8 +5113,8 @@
   },
   {
    "titolo": "Diversa",
-   "da": 99.23333333333333,
-   "a": 111.0,
+   "da": 106.76666666666667,
+   "a": 119.0,
    "succede": "Un'altra vernice, lo stesso titolare, la stessa frase. Alle cinque Alex si alza e la sirena riparte. Capisci?",
    "camera": "il titolare nuovo a braccia aperte; Alex che capisce; la scrivania dell'inizio con altri colori; il viso di Alex",
    "luce": "giorno, poi allarme",
@@ -4402,8 +5131,8 @@
      ],
      [
       "39:reato-0.05",
-      "allarme",
-      0.08
+      "bitono",
+      0.05
      ],
      [
       "40:capisci-0.16",
@@ -4413,6 +5142,7 @@
     ],
     "set": {
      "nuova": true,
+     "bitono": true,
      "ore": [
       [
        0,

@@ -33,6 +33,12 @@ def risolvi(f, s):
     """Le opzioni della scena con tutti i tempi in secondi. "come": n = la stessa ripresa della scena n (per chiudere il giro: l'ultima scena e' l'inizio della prima, con t0 negativo)."""
     s0 = next(x for x in f["scene"] if x["n"] == s["come"]) if "come" in s else s; z = json.loads(json.dumps(s0.get("opz") or {})); v = f.get("_voce"); da = s0["da"] - s0.get("t0", 0); q = lambda x: secondo(x, v, da)
     for p in z.get("inquadra", []): p.update({k: q(p[k]) for k in ("da", "a") if k in p})
+    for p in z.get("inquadra", []):
+        for k in p.get("via", []): k["t"] = q(k["t"])      # una camera che passa per piu' punti senza fermarsi
+    if "scossa" in z: z["scossa"] = [[q(x[0])] + x[1:] for x in z["scossa"]]
+    for c in z.get("chi", {}).values():
+        o = c.get("particelle")
+        if o: o.update({k: [q(o[k][0]), o[k][1]] for k in ("nasce", "muore") if k in o}); o.update({"gonfia": [[q(x[0]), x[1]] for x in o["gonfia"]]} if "gonfia" in o else {})
     for c in ("azioni", "facce", "guarda"):
         for n, l in (z.get(c) or {}).items(): z[c][n] = [[q(x[0])] + x[1:] for x in l]
     for n, l in (z.get("va") or {}).items(): z["va"][n] = [[q(x[0]), q(x[1])] + x[2:] for x in l]

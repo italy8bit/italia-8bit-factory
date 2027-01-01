@@ -96,6 +96,19 @@ def auto_non_parte(): m = lambda d, k: filtra(np.sin(P2 * k * tempo(d)) ** 2 * r
 def frenata(d=.95): t = tempo(d); f = 1050 - 260 * (t / d) + 25 * np.interp(t, np.arange(0, d + .02, .012), np.random.default_rng(827).normal(0, 1, len(np.arange(0, d + .02, .012)))); w = P2 * np.cumsum(f) / SR; return (np.sin(w) + .6 * np.sin(2.02 * w) + .35 * np.sin(3.1 * w) + filtra(rumore(d, 828), 700, 4500, 1) * .7) * np.interp(t / d, [0, .05, .75, 1], [0, 1, .8, 0]) * .6
 @_e(EFFETTI, "sirena", "l'ambulanza: ni-no, ni-no (3 s)", .8)
 def sirena(d=3.): t = tempo(d); f = np.where((t % 1.) < .5, 660., 466.); w = P2 * np.cumsum(filtra(np.pad(f, 4000, mode="edge"), 0, 60, 1)[4000:-4000]) / SR; return sum(np.sin(k * w) / k for k in (1, 2, 3, 4, 5)) * .5 * busta(len(t), .05, .2)
+@_e(EFFETTI, "bitono", "la sirena bitonale: due trombe, mezzo secondo l'una, a tempo coi 120 BPM (dura d secondi)", .95)
+def bitono(d=2.5):
+    """Due note tenute (la bassa e la sua quinta di sopra meno un tono, come le trombe dei mezzi di soccorso), timbro di tromba: molte armoniche, attacco secco, un filo di battimento fra le due trombe."""
+    t = tempo(d); due = (t % 1.) < .5; f = np.where(due, 622.25, 466.16); f = filtra(np.pad(f, 4000, mode="edge"), 0, 90, 1)[4000:-4000]; v = lambda k: P2 * np.cumsum(f * k) / SR; tromba = lambda w: sum(np.sin(n * w) * g for n, g in ((1, .55), (2, .85), (3, 1.), (4, .6), (5, .42), (6, .25), (7, .14)))
+    u = t % .5; fiato = np.interp(u, [0, .018, .10, .44, .5], [.25, 1.15, 1, .95, .25]); x = np.tanh(.9 * (tromba(v(1.)) + .7 * tromba(v(1.0045)))) * fiato; eco = np.zeros_like(x); n = int(.085 * SR); eco[n:] = x[:-n] * .28; return filtra(x + eco, 260, 5200, 1) * .55 * busta(len(t), .006, .12)
+@_e(EFFETTI, "tic", "uno scatto solo della lancetta dell'orologio (alto=True: tic, alto=False: tac)", .8)
+def tic(alto=True): k = 1.28 if alto else 1.; return fila([(0, modi(.16, 1150 * k, ((1, 1, 60), (2.3, .5, 90), (.42, .7, 45)), 1.4, 90, 900, 7000, 5), 1), (.012, modi(.12, 620 * k, ((1, .6, 55), (1.9, .3, 80)), .6, 90, 400, 3000, 6), .5)])
+@_e(EFFETTI, "cubetti", "una nuvola di cubetti che prende forma: tante note piccole che salgono (giu=True: risucchiata, scendono; dura d secondi)", .8)
+def cubetti(d=.8, giu=False):
+    r = np.random.default_rng(871); scala = [0, 3, 5, 7, 10]; N = int(46 * d); pezzi = []
+    for i in range(N):
+        u = (i + r.random() * .8) / N; h = (1 - u if giu else u) * 24; g = scala[int(h) % 5] + 12 * (int(h) // 5); q = .045 + .03 * r.random(); w = tempo(q); hz = 220 * 2 ** (min(g, 48) / 12); pezzi.append((u * d, np.sign(np.sin(P2 * hz * w)) * np.exp(-w * 60) * .5 + np.sin(P2 * 2 * hz * w) * np.exp(-w * 45) * .4, .35 + .5 * r.random()))
+    x = filtra(fila(pezzi), 200, 6500, 1); t = np.arange(len(x)) / SR; v = filtra(r.normal(0, 1, len(x)), 500, 4200, 1) * (np.clip(t / d, 0, 1) ** 2 if giu else np.clip(1 - t / d, 0, 1)) * .35; return (x + v) * busta(len(x), .01, .06)
 @_e(EFFETTI, "autobus_porte", "l'autobus sbuffa e apre le porte", .9)
 def autobus_porte(): return fila([(0, filtra(rumore(.7, 829), 1800, 9000, 1) * np.interp(tempo(.7), [0, .02, .3, .7], [0, 1, .5, 0]), 1), (.55, modi(.3, 140, ((1, 1, 26), (2.7, .4, 40)), 1.2, 50, 120, 1800), .8), (.72, filtra(rumore(.35, 830), 300, 2200, 1) * np.sin(np.pi * tempo(.35) / .35) * .5, 1), (1.02, modi(.3, 120, ((1, 1, 30), (2.4, .5, 45)), 1.4, 50, 120, 2200, 2), .9)])
 @_e(EFFETTI, "treno_frena", "il treno frena in stazione", .9)

@@ -6,7 +6,7 @@
  "gioco": "Se in azienda uscire in orario è un reato, tutto il resto (febbre, ferie, aumento) è un favore del capo.",
  "fatto": "Si prendono in giro le abitudini, non le persone né un'azienda vera. Copione di partenza approvato da Andrei il 26/12/2026 (docs/scripts/azienda_italiana_90.md, ramo tender-fermat); il traduttore dal vivo e la penna che non scrive sono aggiunte [PROPOSTA] del 31/12, con la libertà data da Andrei.",
  "lingua": "it",
- "durata": 111.0,
+ "durata": 119.0,
  "loop": true,
  "testi": "manifesto_giorno",
  "voci": {
@@ -34,18 +34,58 @@
   {
    "n": "01",
    "chi": "narratore",
-   "testo": "In Italia c'è un *reato* gravissimo. Uscire dal lavoro... in *orario.*",
-   "regia": "warm storyteller, ironic, grave crime-show tone, slow, a dramatic pause before the last word",
-   "dopo": 0.3,
+   "testo": "In Italia c'è un *reato* gravissimo.",
+   "regia": "warm storyteller, ironic, grave crime-show tone, slow",
+   "dopo": 0.25,
    "prova": "azienda/01_1",
-   "tempo": 1.05
+   "togli": [
+    [
+     2.25,
+     4.96
+    ]
+   ],
+   "tempo": 1.02
+  },
+  {
+   "n": "01b",
+   "chi": "narratore",
+   "testo": "Uscire dal *lavoro...*",
+   "regia": "warm storyteller, ironic, grave crime-show tone, slow, suspense",
+   "dopo": 0.42,
+   "prova": "azienda/01_1",
+   "togli": [
+    [
+     0,
+     2.25
+    ],
+    [
+     3.9,
+     4.96
+    ]
+   ],
+   "tempo": 1.0
+  },
+  {
+   "n": "01c",
+   "chi": "narratore",
+   "testo": "In *orario.*",
+   "regia": "warm storyteller, ironic, grave, dry",
+   "dopo": 0.85,
+   "prova": "azienda/01_1",
+   "togli": [
+    [
+     0,
+     3.9
+    ]
+   ],
+   "tempo": 0.96
   },
   {
    "n": "02",
    "chi": "capo",
    "testo": "Dove vai? Fai *mezza giornata?*",
    "regia": "pompous Italian company owner, 65, theatrical, shocked, sarcastic, offended question",
-   "dopo": 0.6,
+   "dopo": 2.85,
    "prova": "azienda/02_3",
    "tempo": 1.04
   },
@@ -76,11 +116,20 @@
    "tempo": 1.12
   },
   {
+   "n": "05b",
+   "chi": "alex",
+   "testo": "Oggi mi sono svegliato con la *febbre...*",
+   "regia": "a young Italian man, 19, cheeky and cocky, light male tenor, hoarse and feverish, tired, low, narrating to a friend, a little dramatic",
+   "dopo": 0.75,
+   "prova": "azienda_f/51_3",
+   "tempo": 0.94
+  },
+  {
    "n": "06",
    "chi": "capo",
    "testo": "*Trentanove* di febbre? Va bene, dai. Oggi esci alle *cinque.*",
    "regia": "pompous Italian company owner, 65, theatrical, on the phone, generous, magnanimous, doing a big favour",
-   "dopo": 1.0,
+   "dopo": 1.15,
    "prova": "azienda/06_2",
    "tempo": 1.12
   },
@@ -89,7 +138,7 @@
    "chi": "capo",
    "testo": "Bravo! Però starnutisci in *pausa.*",
    "regia": "pompous Italian company owner, 65, theatrical, proud, cheerful, then strict",
-   "dopo": 1.35,
+   "dopo": 2.6,
    "prova": "azienda/08_3",
    "tempo": 1.0
   },

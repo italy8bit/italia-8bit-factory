@@ -468,6 +468,8 @@ export const ATTI_ALEX = {
   // ---- [PROPOSTA] le pose del carattere, dalla scheda (docs/ALEX_BIBBIA.md)
   /** "No no": il dito dondola, il resto sta fermo. E' piu' autorevole cosi'. */
   dito(t, m) { const p = nuova(t, m), w = onda(t, .5); br(p, 'D', { qui: [.315 + .012 * w, .895, .245], gomito: [.8, -1, -.1], dita: [.05 + .34 * w, 1, .12], palmo: [-.1, -.1, 1], forma: MANI.punta }); br(p, 'S', { qui: [.268, .565, .055], gomito: [1, .1, -.55], dita: [-.55, -.60, .55], palmo: [-.75, .1, -.3], forma: MANI.rilassata }); p.testa.rx = -.05; p.testa.ry += .03 * w; p.testa.rz += .04; return p; },
+  /** [PROPOSTA] Mani in alto: preso sul fatto. Le zampe ai lati della testa, aperte, tremano appena; un passo a mezz'aria. q.da = parte da zero. */
+  resa(t, m) { const p = nuova(t, m), u = curva.scatto(clamp(t / .22)), w = onda(t, .25) * Math.exp(-t * 1.6); for (const [l, s] of [['S', 1], ['D', -1]]) br(p, l, { qui: [mix(.30, .455, u), mix(.62, 1.045 + .010 * w * s, u), mix(.10, .11, u)], gomito: [1, mix(-.4, -.85, u), -.15], dita: [.10 + .05 * w, 1, .06], palmo: [0, .05, 1], forma: MANI.aperta }); p.busto.rx = -.05 * u; p.testa.rx = -.02; p.spalle = .9 * u; p.corpo.y = .03 * sin(clamp(t / .25) * PI); p.or = .6 * u; return p; },
   /** "Basta cosi'": le due zampe davanti, si aprono e chiudono il discorso. */
   basta(t, m) { const p = nuova(t, m), u = curva.morbida(clamp(.5 + .8 * onda(t, 2, -.25))); for (const l of ['S', 'D']) br(p, l, { qui: [mix(.085, .30, u), .700, mix(.33, .28, u)], gomito: [.9, -.7, -.2], dita: [mix(-.25, .30, u), 1, .15], palmo: [.05, -.1, 1], forma: MANI.tesa }); p.testa.rx = -.04; p.testa.ry += .10 * (u - .5); p.busto.rx = -.05; return p; },
   /** "Ma ti prego": zampe giunte che vanno su e giu'. */
