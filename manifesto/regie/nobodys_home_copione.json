@@ -1,0 +1,327 @@
+{
+ "film": "nobodys_home",
+ "titolo": "Nobody's Home",
+ "stato": "IN REVISIONE: idea e dialogo [PROPOSTA] dell'1/1/2027, aspettano l'ok di Giulio. Niente voci, regia o prova prima dell'ok",
+ "idea": "Un ladro entra in una casa vuota e al buio trova la Nonna, che lo aspettava e lo sequestra a colpi di cibo. Al mattino tornano i padroni di casa: loro non hanno nessuna nonna. Ruba ai ladri. 'Nobody's home' e 'You're late', le due battute dell'hook, sono vere alla lettera: lo si capisce solo alla fine.",
+ "fatto": "Storia inventata dall'inizio alla fine: nessun fatto da controllare.",
+ "indizi": [
+  "01 'Nobody's home': in casa non c'e' davvero nessuno che ci abiti",
+  "02 'You're late': aspettava un ladro, non un ospite",
+  "i ritratti dell'hook: nessuno le somiglia",
+  "09 non sa dove sta il sale"
+ ],
+ "dopamine_loop": {
+  "hook": "01-04",
+  "curiosita": "05-23, ogni gradino ribalta chi comanda",
+  "payoff": "24-29",
+  "open_loop": "30, che riporta al primo fotogramma"
+ },
+ "lingua": "en",
+ "durata": 100,
+ "loop": true,
+ "testi": "manifesto",
+ "attrice": {
+  "nome": "Nonna",
+  "campione": "nonna.wav"
+ },
+ "voci": {
+  "ladro": {
+   "campione": "compagnia/ettore.flac"
+  },
+  "nonna": {
+   "campione": "nonna.wav"
+  },
+  "bruna": {
+   "campione": "compagnia/bruna.flac"
+  },
+  "padrone": {
+   "campione": "compagnia/ambrogio.flac"
+  }
+ },
+ "battute": [
+  {
+   "n": "01",
+   "chi": "ladro",
+   "testo": "Nobody's *home.*",
+   "regia": "whispering to himself, sure of himself, creeping in the dark",
+   "dopo": 0.3
+  },
+  {
+   "n": "02",
+   "chi": "nonna",
+   "testo": "You're *late.*",
+   "regia": "calm, low, hoarse, not surprised at all, in the dark",
+   "dopo": 1.5
+  },
+  {
+   "n": "03",
+   "chi": "ladro",
+   "testo": "This is a *robbery!*",
+   "regia": "after a scream, voice cracking, trying to sound dangerous",
+   "dopo": 2.6
+  },
+  {
+   "n": "04",
+   "chi": "nonna",
+   "testo": "This is a *carpet.* Shoes.",
+   "regia": "flat correction, then an order, one word",
+   "dopo": 0.5
+  },
+  {
+   "n": "05",
+   "chi": "ladro",
+   "testo": "The money! *Now!*",
+   "regia": "loud, threatening, but he is in his socks",
+   "dopo": 3.2
+  },
+  {
+   "n": "06",
+   "chi": "nonna",
+   "testo": "Did you *eat?*",
+   "regia": "stern, suspicious, slow",
+   "dopo": 0.7
+  },
+  {
+   "n": "07",
+   "chi": "ladro",
+   "testo": "Lady... I have a *crowbar.*",
+   "regia": "confused, explaining the obvious, losing authority",
+   "dopo": 0.6
+  },
+  {
+   "n": "08",
+   "chi": "nonna",
+   "testo": "I have *lasagna.*",
+   "regia": "slow, calm, final, she knows she has won",
+   "dopo": 0.8
+  },
+  {
+   "n": "09",
+   "chi": "nonna",
+   "testo": "Who keeps the salt up *here?*",
+   "regia": "muttering to herself, annoyed, opening cupboards",
+   "dopo": 2.6
+  },
+  {
+   "n": "10",
+   "chi": "ladro",
+   "testo": "It's... *your* kitchen.",
+   "regia": "puzzled, small voice",
+   "dopo": 0.6
+  },
+  {
+   "n": "11",
+   "chi": "nonna",
+   "testo": "*Eat.*",
+   "regia": "instant, dry, closing the subject",
+   "dopo": 0.6
+  },
+  {
+   "n": "12",
+   "chi": "ladro",
+   "testo": "Five *minutes.*",
+   "regia": "mouth full, moved, almost crying, surrendering",
+   "dopo": 3.0
+  },
+  {
+   "n": "13",
+   "chi": "nonna",
+   "testo": "Your mother. Does she *know?*",
+   "regia": "quiet, sudden, straight to the heart",
+   "dopo": 1.4
+  },
+  {
+   "n": "14",
+   "chi": "ladro",
+   "testo": "She thinks I'm a *lawyer.*",
+   "regia": "ashamed, tiny voice",
+   "dopo": 1.1
+  },
+  {
+   "n": "15",
+   "chi": "nonna",
+   "testo": "Hasn't she suffered *enough?*",
+   "regia": "shaking her head, very dry, sincere pity",
+   "dopo": 0.7
+  },
+  {
+   "n": "16",
+   "chi": "ladro",
+   "testo": "Please... I have a *family.*",
+   "regia": "begging like a hostage, exhausted, unable to breathe",
+   "dopo": 3.6
+  },
+  {
+   "n": "17",
+   "chi": "nonna",
+   "testo": "Good. I'll make them a *plate.*",
+   "regia": "pleased, practical, loving, unstoppable",
+   "dopo": 0.7
+  },
+  {
+   "n": "18",
+   "chi": "ladro",
+   "testo": "Police? I'm robbing a *house.*",
+   "regia": "desperate whisper on the phone, under the table",
+   "dopo": 2.4
+  },
+  {
+   "n": "19",
+   "chi": "bruna",
+   "testo": "Are you *armed?*",
+   "regia": "on the phone, firm, professional, deadpan",
+   "dopo": 0.9
+  },
+  {
+   "n": "20",
+   "chi": "ladro",
+   "testo": "I'm *full.* Help me. She's making *tiramisù.*",
+   "regia": "terrified whisper, near tears",
+   "dopo": 0.6
+  },
+  {
+   "n": "21",
+   "chi": "bruna",
+   "testo": "...What's the *address?*",
+   "regia": "after a long silence, suddenly very interested, low",
+   "dopo": 1.9
+  },
+  {
+   "n": "22",
+   "chi": "bruna",
+   "testo": "Police! Nobody *move!*",
+   "regia": "shouting, heroic, kicking the door open",
+   "dopo": 2.4
+  },
+  {
+   "n": "23",
+   "chi": "nonna",
+   "testo": "*Shoes.*",
+   "regia": "without even turning around, same tone as the first time",
+   "dopo": 0.8
+  },
+  {
+   "n": "24",
+   "chi": "padrone",
+   "testo": "Who are *you?!*",
+   "regia": "a Milanese man back from holiday, outraged, suitcase in hand",
+   "dopo": 5.0
+  },
+  {
+   "n": "25",
+   "chi": "ladro",
+   "testo": "Shhh! Your grandmother's *sleeping.*",
+   "regia": "tender scolding whisper, protective",
+   "dopo": 0.7
+  },
+  {
+   "n": "26",
+   "chi": "padrone",
+   "testo": "We don't *have* a grandmother.",
+   "regia": "slow, cold, every word separate",
+   "dopo": 1.1
+  },
+  {
+   "n": "27",
+   "chi": "ladro",
+   "testo": "Where's my *bag?*",
+   "regia": "small voice, slowly understanding",
+   "dopo": 2.8
+  },
+  {
+   "n": "28",
+   "chi": "bruna",
+   "testo": "Where's my *car?*",
+   "regia": "even smaller voice, horror",
+   "dopo": 1.0
+  },
+  {
+   "n": "29",
+   "chi": "nonna",
+   "testo": "They do the *stealing.* I do the *cooking.*",
+   "regia": "to us, serene, proud of her trade, driving",
+   "dopo": 3.0
+  },
+  {
+   "n": "30",
+   "chi": "nonna",
+   "testo": "He's *late.*",
+   "regia": "whispering in the dark, looking at the clock, a professional",
+   "dopo": 5.0
+  }
+ ],
+ "scene_previste": [
+  {
+   "titolo": "L'hook: il ritratto che parla",
+   "battuta": "01",
+   "da": 0,
+   "a": 10.2,
+   "luogo": "soggiorno",
+   "luce": "notte, solo la torcia"
+  },
+  {
+   "titolo": "Le scarpe, poi la lasagna",
+   "battuta": "05",
+   "da": 10.2,
+   "a": 31.3,
+   "luogo": "cucina",
+   "luce": "notte"
+  },
+  {
+   "titolo": "La mamma",
+   "battuta": "13",
+   "da": 31.3,
+   "a": 40.2,
+   "luogo": "cucina",
+   "luce": "notte"
+  },
+  {
+   "titolo": "Due ore dopo",
+   "battuta": "16",
+   "da": 40.2,
+   "a": 48.4,
+   "luogo": "cucina",
+   "luce": "notte"
+  },
+  {
+   "titolo": "La telefonata",
+   "battuta": "18",
+   "da": 48.4,
+   "a": 61.5,
+   "luogo": "cucina, sotto il tavolo",
+   "luce": "notte"
+  },
+  {
+   "titolo": "Arriva la polizia",
+   "battuta": "22",
+   "da": 61.5,
+   "a": 67.2,
+   "luogo": "cucina",
+   "luce": "notte, lampeggiante"
+  },
+  {
+   "titolo": "Tornano i padroni",
+   "battuta": "24",
+   "da": 67.2,
+   "a": 84.3,
+   "luogo": "cucina",
+   "luce": "mattina"
+  },
+  {
+   "titolo": "La Nonna al volante",
+   "battuta": "29",
+   "da": 84.3,
+   "a": 90.6,
+   "luogo": "auto",
+   "luce": "alba"
+  },
+  {
+   "titolo": "Un'altra casa",
+   "battuta": "30",
+   "da": 90.6,
+   "a": 97.0,
+   "luogo": "soggiorno",
+   "luce": "notte"
+  }
+ ]
+}
