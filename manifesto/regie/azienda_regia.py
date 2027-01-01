@@ -167,7 +167,7 @@ suono = dict(tono="A", tema="casa",
  voci={"06": "telefono"}, zitto=[[2.5, SIR],["31>", "33:no+0.2"], ["35>", "36:scaduto>"]])
 STACCHI = sorted({round(x["a"], 3) for x in SCENE} | {round(x["da"] if p["da"] in (0, x["da"]) else T(p["da"]), 3) for x in SCENE for p in x["opz"]["inquadra"]}); INIZI = sorted(q["parole"][0]["da"] for q in V.values())
 def via(b):      # la scritta resta un attimo dopo la voce (le battute di una parola sola se no non si leggono), ma sparisce allo stacco e prima di chi parla dopo
-    r = b["parole"][-1]["a"]; return round(max(r, min([b["a"] + .32] + [x - .02 for x in STACCHI if x > r - .02][:1] + [x - .08 for x in INIZI if x > r - .02][:1])), 2)
+    r = b["parole"][-1]["a"]; return round(max(r - .05, min([b["a"] + .32] + [x - .11 for x in STACCHI if x > r - .02][:1] + [x - .08 for x in INIZI if x > r - .02][:1])), 2)
 VIA = {n: via(V[n]) for n in V}
 for a, b in zip(SCENE, SCENE[1:]): assert abs(a["a"] - b["da"]) < 1e-6 and a["a"] > a["da"], (a["titolo"], a["da"], a["a"])
 F.salva(SCENE, suono, scritte_via=VIA)
