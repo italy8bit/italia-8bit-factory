@@ -43,7 +43,7 @@
    "n": "01",
    "chi": "ladro",
    "testo": "Nobody's *home.*",
-   "regia": "whispering to himself, sure of himself, creeping in the dark",
+   "regia": "whispering to himself, smug, delighted, sneaking in the dark",
    "dopo": 0.3,
    "scritta": {
     "modo": "sussurra",
@@ -79,15 +79,15 @@
    "n": "03",
    "chi": "ladro",
    "testo": "This is a *robbery!*",
-   "regia": "after a scream, voice cracking, trying to sound dangerous",
+   "regia": "just recovered from a scream, out of breath, voice cracking and jumping up, trying to sound dangerous",
    "dopo": 0.8,
    "prova": "nobodys_home/03_2"
   },
   {
    "n": "04",
    "chi": "nonna",
-   "testo": "This is a *carpet.* Shoes.",
-   "regia": "flat correction, then an order, one word",
+   "testo": "This is a carpet. Take off your *shoes.*",
+   "regia": "flat correction, then a calm order, dry, like a mother",
    "dopo": 0.5,
    "prova": "nobodys_home/04_4"
   },
@@ -95,7 +95,7 @@
    "n": "05",
    "chi": "ladro",
    "testo": "The money! *Now!*",
-   "regia": "loud, threatening, but he is in his socks",
+   "regia": "shouting a threat, but his voice cracks, nervous, losing courage",
    "dopo": 3.2,
    "prova": "nobodys_home/05_2"
   },
@@ -111,7 +111,7 @@
    "n": "07",
    "chi": "ladro",
    "testo": "Lady... I have a *crowbar.*",
-   "regia": "confused, explaining the obvious, losing authority",
+   "regia": "bewildered, pleading, voice going up and down, he cannot believe it",
    "dopo": 0.6,
    "prova": "nobodys_home/07_3"
   },
@@ -135,7 +135,7 @@
    "n": "10",
    "chi": "ladro",
    "testo": "It's... *your* kitchen.",
-   "regia": "puzzled, small voice",
+   "regia": "frightened, confused, very small trembling voice",
    "dopo": 0.6,
    "prova": "nobodys_home/10_2"
   },
@@ -158,7 +158,7 @@
    "n": "12",
    "chi": "ladro",
    "testo": "Five *minutes.*",
-   "regia": "mouth full, moved, almost crying, surrendering",
+   "regia": "terrified, mouth full, trembling, bargaining, close to tears",
    "dopo": 3.0,
    "prova": "nobodys_home/12_3"
   },
@@ -174,7 +174,7 @@
    "n": "14",
    "chi": "ladro",
    "testo": "She thinks I'm a *lawyer.*",
-   "regia": "ashamed, tiny voice",
+   "regia": "ashamed, voice breaking, trembling, almost crying",
    "dopo": 1.1,
    "prova": "nobodys_home/14_4"
   },
@@ -190,7 +190,7 @@
    "n": "16",
    "chi": "ladro",
    "testo": "Please... I have a *family.*",
-   "regia": "begging like a hostage, exhausted, unable to breathe",
+   "regia": "sobbing, begging for his life like a hostage, exhausted, voice breaking",
    "dopo": 3.6,
    "prova": "nobodys_home/16_3"
   },
@@ -206,7 +206,7 @@
    "n": "18",
    "chi": "ladro",
    "testo": "Police? I'm robbing a *house.*",
-   "regia": "desperate whisper on the phone, under the table",
+   "regia": "terrified whisper on the phone, panicking, breathless, hiding under a table",
    "dopo": 2.4,
    "prova": "nobodys_home/18_3"
   },
@@ -222,7 +222,7 @@
    "n": "20",
    "chi": "ladro",
    "testo": "I'm *full.* Help me. She's making *tiramisù.*",
-   "regia": "terrified whisper, near tears",
+   "regia": "panicking, whimpering, hysterical whisper, voice breaking on every word, about to cry",
    "dopo": 0.6,
    "prova": "nobodys_home/20_3"
   },
@@ -269,7 +269,7 @@
    "n": "25",
    "chi": "ladro",
    "testo": "Shhh! Your grandmother's *sleeping.*",
-   "regia": "tender scolding whisper, protective",
+   "regia": "tender urgent whisper, scolding, protective",
    "dopo": 0.7,
    "prova": "nobodys_home/25_3",
    "togli": [
@@ -291,7 +291,7 @@
    "n": "27",
    "chi": "ladro",
    "testo": "Where's my *bag?*",
-   "regia": "small voice, slowly understanding",
+   "regia": "small voice, slowly understanding, going up at the end, heartbroken",
    "dopo": 2.8,
    "prova": "nobodys_home/27_3"
   },

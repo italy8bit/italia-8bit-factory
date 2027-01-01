@@ -1,44 +1,121 @@
-# Nobody's Home: regia dell'hook (scena 1) e quadri provvisori per ogni altra battuta (servono al provino delle voci). Uso: python3 manifesto/regie/nobodys_home_regia.py -> regie/nobodys_home.json
-import json, os, sys
-R = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, R)
-from _attrezzi import P, L, secondo
-C = json.load(open(os.path.join(R, "nobodys_home_copione.json"), encoding="utf8")); v = os.path.join(R, "nobodys_home_voce.json")
-if os.path.exists(v): V = json.load(open(v, encoding="utf8"))
-else: from manifesto.regista import stima; V = stima(C)      # finche' non ci sono le registrazioni
-T = lambda x: round(secondo(x, V) * 30) / 30; FINE = C["durata"]
-# scena 1: la camera sono gli occhi del ladro; la torcia passa su un quadro, sulla Nonna (che sembra un quadro), sul muro, e torna indietro
+"""La regia di "Nobody's Home", 14 scene. Uso: python3 manifesto/regie/nobodys_home_regia.py   ->  regie/nobodys_home.json
+I piani sono agganciati alle parole: cambiano le voci -> si rilancia questo file e i tagli tornano a posto."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _attrezzi import P, L, Film, cartello
+F = Film("nobodys_home"); FINE = F.durata; DIETRO = -9      # DIETRO = da prima che cominci la scena
+class Ora(float):
+    """Un secondo del film (quelli che tornano da T). Nelle opzioni di una scena i numeri contano dall'inizio della scena: S() toglie da solo l'inizio a tutti gli Ora."""
+    def __add__(s, k): return Ora(float(s) + k)
+    def __sub__(s, k): return Ora(float(s) - k)
+    def __round__(s, n=0): return Ora(round(float(s), n))
+T = lambda x: Ora(F.T(x))
+
+
+def dentro(x, da):
+    if isinstance(x, dict): return {k: dentro(v, da) for k, v in x.items()}
+    if isinstance(x, (list, tuple)): return [dentro(v, da) for v in x]
+    return round(float(x) - da, 4) if isinstance(x, Ora) else x
+
+
+# ---------------------------------------------------------------- i confini delle scene (secondi del film)
+CALZINI, TAVOLA, DUEORE, SOTTO, BRUNA1, SOTTO2, BRUNA2, IRRUZIONE, SCARPE, MATTINA, ALBA, ALTRA = (T(x) for x in ("04>+0.30", "08>+0.35", "15>+0.45", "17>+0.35", "19-0.45", "20-0.20", "20>+0.95", "21>+0.45", "23>+0.30", "24-3.00", "29-1.75", "29>+0.55"))
+CLIC = T("30>+0.75"); TORCIA = Ora(round(FINE - .6, 4))      # la Nonna spegne la lampada; l'ultimo mezzo secondo e' di nuovo la torcia dell'inizio
+via = lambda t, p, g, f: dict(t=t, pos=p, guarda=g, fov=f)
+ladro = lambda v="ladroTavola", a="ladro2", **k: dict(attore=a, vestito=v, voce="ladro") | k      # senza maschera; a="ladro" = con la mascherina
+# ---------------------------------------------------------------- 1, il gancio: la camera sono gli occhi del ladro
 h, late, urlo, luce, rob = T("01:home"), T("02"), T("02b"), T("03-0.35"), T("03:robbery"); Q = -.80, 1.36
 mira = [[0, *Q], [max(.1, h - .75), *Q], [h - .05, .05, 1.33, "dolce"], [h + .15, .05, 1.33], [h + .55, 1.15, 1.5, "dolce"], [late - .75, 1.2, 1.5], [late - .4, .05, 1.34, "dolce"]]
-via = lambda t, p, g, f: dict(t=t, pos=p, guarda=g, fov=f)
-hook = dict(luogo="ritratti", pelle=2, calmo=True, luce=[[0, "torcia"], [luce, "lampada", .05]], set=dict(torcia=dict(da=[.24, 1.40, .92], mira=mira, spenta=urlo, mano=[0, urlo], terra=dict(da=urlo, a=luce, pos=[-.05, .12, .05], guarda=[-.25, 1.5, .72]))),
+torcia = dict(da=[.24, 1.40, .92], mira=mira, spenta=urlo, mano=[0, urlo], terra=dict(da=urlo, a=luce, pos=[-.05, .12, .05], guarda=[-.25, 1.5, .72]))
+occhi0 = [-.10, 1.60, 1.95], [-.52, 1.38, -1.35], 37
+hook = dict(luogo="ritratti", luce=[[0, "torcia"], [luce, "lampada", .05]], set=dict(torcia=torcia),
  chi=dict(ladro=dict(dove=[-.25, .72, 178]), nonna=dict(dove="poltrona", opzioni=dict(sbatte=dict(fino=urlo, quando=[late - .28])))), presenti=dict(ladro=[[urlo, 99]]),
  tiene=dict(ladro=[["D", "piedePorco", T("03:is"), 99]]), cose=[dict(e="impronte", o=dict(n=7), x=-.25, y=0, z=.78, da=luce), dict(e="saccoLadro", x=-.95, y=0, z=1.0, da=urlo)],
- azioni=dict(ladro=[[-9, "paura"], [T("03:is"), "regge", {"y": 1.55, "x": .34, "z": .22}], [T("04:Shoes"), "fermo"]], nonna=[[-9, "conserte"]]),
- facce=dict(nonna=[[-9, "neutra"], [late - .3, "scettica"]], ladro=[[-9, "scandalizzata"], [luce, "spaventata"], [T("03:is"), "arrabbiata"], [T("04:Shoes"), "colpevole"]]), guarda=dict(nonna=[[-9, "noi"], [late - .25, "ladro"]], ladro=[[-9, "nonna"]]),
- inquadra=[dict(da=0, via=[via(0, [-.10, 1.60, 1.95], [-.52, 1.38, -1.35], 37), via(max(.1, h - .75), [-.08, 1.60, 1.95], [-.48, 1.38, -1.35], 37), via(h, [0, 1.60, 1.95], [.04, 1.37, -1.35], 37), via(h + .65, [.06, 1.60, 1.92], [.50, 1.40, -1.35], 37), via(late - .35, [.04, 1.56, 1.80], [.05, 1.33, -1.35], 36), via(urlo, [.05, 1.44, 1.05], [.05, 1.30, -1.35], 34)], trema=.006, limiti=False),
-  dict(da=urlo, piano="primo", chi="ladro", lato=10, quota="basso", aria=.9, mossa="schianto"), L(luce, [2.35, 1.45, 2.9], [-.12, 1.0, .1], 50, limiti=False), P(T("03:is"), "mezza", "ladro", quota="basso", lato=-16, mossa="avanti"), P(T("04-0.15"), "primo", "nonna", lato=10, mossa="avanti"), L(T("04:Shoes-0.1"), [.55, .95, -.15], [-.20, .10, 1.0], 44, limiti=False)])
-# da qui in poi: quadri provvisori, uno per battuta
-LD = dict(attore="ladro", vestito="ladroCalzini"); CU = dict(luogo="cucina", pelle=2, calmo=True); PA = dict(attore="ambrogio"); VIG = dict(attore="bruna")
-pr = lambda n, chi, lato=12, piano="primo", **k: P(T(n + "-0.15"), piano, chi, lato=lato, **k)
-def scena(titolo, da, a, **o): return dict(titolo=titolo, da=T(da) if isinstance(da, str) else da, a=T(a) if isinstance(a, str) else a, opz=o)
-S = [scena("Nobody's home", 0, "05-0.2"), 
- scena("In cucina", "05-0.2", "13-1.0", **CU, chi=dict(ladro=LD | dict(dove="tavoloS"), nonna=dict(dove="tavoloD")), facce=dict(ladro=[[-9, "arrabbiata"], [T("07-0.2"), "sorpresa"], [T("12-0.3"), "commossa"]], nonna=[[-9, "scettica"]]), inquadra=[pr("05", "ladro"), pr("06", "nonna", -12), pr("07", "ladro"), pr("08", "nonna", -12), pr("10", "ladro"), pr("11", "nonna", -12), pr("12", "ladro")]),
- scena("La mamma", "13-1.0", "18-1.5", **CU, chi=dict(ladro=LD | dict(dove="tavoloS"), nonna=dict(dove="tavoloD")), facce=dict(ladro=[[-9, "colpevole"], [T("16-0.5"), "spaventata"]], nonna=[[-9, "scettica"], [T("17-0.3"), "contenta"]]), inquadra=[pr("13", "nonna", -12), pr("14", "ladro"), pr("15", "nonna", -12), pr("16", "ladro"), pr("17", "nonna", -12)]),
- *[scena("La telefonata", a, b, **(dict(luogo="auto", pelle=2, calmo=True, chi=dict(bruna=VIG | dict(dove="guida")), inquadra=[dict(piano="primo", chi="bruna", da=T(a))]) if chi == "bruna" else CU | dict(chi=dict(ladro=LD | dict(dove="tavoloS")), facce=dict(ladro=[[-9, "spaventata"]]), inquadra=[dict(piano="primo", chi="ladro", lato=-14, da=T(a))]))) for a, b, chi in [("18-1.5", "19-0.3", "ladro"), ("19-0.3", "20-0.2", "bruna"), ("20-0.2", "21-1.2", "ladro"), ("21-1.2", "22-0.8", "bruna")]],
- scena("Police!", "22-0.8", "24-2.0", **CU, chi=dict(bruna=VIG | dict(dove="sinistra"), nonna=dict(dove="fornello")), facce=dict(bruna=[[-9, "furiosa"]]), inquadra=[pr("22", "bruna", piano="mezza"), pr("23", "nonna", 150)]),
- scena("I padroni di casa", "24-2.0", "29-1.5", luogo="soggiorno", pelle=2, calmo=True, chi=dict(ladro=LD | dict(dove="divanoS"), bruna=VIG | dict(dove="divanoD"), padrone=PA | dict(dove="centro")), facce=dict(padrone=[[-9, "scandalizzata"], [T("25-0.1"), "scettica"]], ladro=[[-9, "colpevole"], [T("27-0.4"), "sorpresa"]], bruna=[[-9, "sorpresa"]]), inquadra=[pr("24", "padrone"), pr("25", "ladro"), pr("26", "padrone"), pr("27", "ladro"), pr("28", "bruna", -12)]),
- scena("All'alba", "29-1.5", "30-2.5", luogo="auto", pelle=2, calmo=True, chi=dict(nonna=dict(dove="guida")), facce=dict(nonna=[[-9, "complice"]]), inquadra=[P(T("29-1.5"), "primo", "nonna")]),
- scena("Un'altra casa", "30-2.5", FINE, luogo="ritratti", pelle=2, calmo=True, luce="torcia", set=dict(casa=2), chi=dict(nonna=dict(dove="poltrona")), azioni=dict(nonna=[[-9, "conserte"]]), inquadra=[L(T("30-2.5"), [.03, 1.55, 1.7], [.05, 1.33, -1.35], 36, limiti=False)])]
-S[0]["opz"] = hook; relativa = lambda o, d: o      # i tempi dentro le scene sono secondi della scena: si toglie l'inizio
-def sposta(o, d):
-    """I tempi scritti sopra sono secondi del film; nelle scene contano dall'inizio della scena."""
-    for q in o.get("inquadra", []): q["da"] = round(max(0, q["da"] - d), 3)
-    if o.get("inquadra"): o["inquadra"][0]["da"] = 0
-    for k in ("facce", "azioni", "guarda"):
-        for r in o.get(k, {}).values():
-            for x in r: x[0] = x[0] if x[0] < 0 else round(x[0] - d, 3)
-for i, s in enumerate(S):
-    if i: sposta(s["opz"], s["da"])
-    s |= dict(n=i + 1, nome="scena", testi=[])
-json.dump(dict(titolo=C["titolo"], stato="PROVA: hook e provino delle voci", lingua="en", scene_js="regista", durata=FINE, fps=30, bpm=120, loop=True, stacco=.15, testi="manifesto", scene=S), open(os.path.join(R, "nobodys_home.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
-print(len(S), "scene:", " ".join(f"{s['da']:.1f}" for s in S), FINE)
+ azioni=dict(ladro=[[DIETRO, "paura"], ["03:is", "regge", dict(y=1.55, x=.34, z=.22)], ["04:off", "fermo"]], nonna=[[DIETRO, "conserte"]]),
+ facce=dict(nonna=[[DIETRO, "neutra"], [late - .3, "scettica"]], ladro=[[DIETRO, "scandalizzata"], [luce, "spaventata"], ["03:is", "arrabbiata"], ["04:carpet", "sorpresa"], ["04:off", "colpevole"]]), guarda=dict(nonna=[[DIETRO, "noi"], [late - .25, "ladro"]], ladro=[[DIETRO, "nonna"], ["04:off", [-.25, 0, .2]]]),
+ inquadra=[dict(da=0, via=[via(0, *occhi0), via(max(.1, h - .75), [-.08, 1.60, 1.95], [-.48, 1.38, -1.35], 37), via(h, [0, 1.60, 1.95], [.04, 1.37, -1.35], 37), via(h + .65, [.06, 1.60, 1.92], [.50, 1.40, -1.35], 37), via(late - .35, [.04, 1.56, 1.80], [.05, 1.33, -1.35], 36), via(urlo, [.05, 1.44, 1.05], [.05, 1.30, -1.35], 34)], trema=.006, limiti=False),
+  P(urlo, "primo", "ladro", lato=10, quota="basso", aria=.9, mossa="schianto"), L(luce, [2.35, 1.45, 2.9], [-.12, 1.0, .1], 50, limiti=False), P("03:is", "mezza", "ladro", quota="basso", lato=-8, sx=-.20, stringi=1.16, mossa="avanti", quanto=.08), P("04-0.15", "primo", "nonna", lato=10, mossa="avanti"), L("04:take-0.12", [.42, .66, -.72], [-.36, .16, .74], 46, limiti=False, mossa="avanti", quanto=.10), P("04>-0.10", "primo", "ladro", lato=6, sx=.10)])
+# ---------------------------------------------------------------- 2, in calzini
+calzini = dict(luogo="ritratti", luce="lampada", chi=dict(ladro=ladro("ladroCalzini", "ladro", dove=[-.25, .72, 178]), nonna=dict(dove="poltrona")), va=dict(nonna=[["05>+0.30", "06-0.15", [-.12, -.10, -8]]]),
+ tiene=dict(ladro=[["D", "piedePorco"]]), cose=[dict(e="impronte", o=dict(n=7), x=-.25, y=0, z=.78), dict(e="scarpeInFila", x=-.62, y=.012, z=.58, gira=180), dict(e="saccoLadro", x=-1.25, y=0, z=1.0)],
+ azioni=dict(ladro=[[DIETRO, "regge", dict(y=1.0, x=.30, z=.16)], ["05-0.30", "regge", dict(y=1.60, x=.44, z=.02)], ["05>+0.3", "regge", dict(y=1.0, x=.34, z=.10)], ["07:crowbar-0.15", "regge", dict(y=1.30, x=.16, z=.40)]], nonna=[[DIETRO, "conserte"], ["05>+0.2", "fermo"], ["08-0.15", "fianchi"]]),
+ facce=dict(ladro=[[DIETRO, "imbarazzata"], ["05-0.25", "arrabbiata"], ["05>+0.5", "sospettosa"], ["06>", "perplessa"], ["07:crowbar", "spaventata"], ["08>", "sconvolta"]], nonna=[[DIETRO, "scettica"], ["08-0.1", "furba"]]), guarda=dict(ladro=[[DIETRO, [-.25, 0, .2]], ["05-0.35", "nonna"]], nonna=[[DIETRO, [-.25, 0, .8]], ["05", "ladro"]]),
+ inquadra=[L(CALZINI, [-.50, .56, -.66], [-.43, .12, .66], 42, limiti=False, mossa="avanti", quanto=.10), P("05-0.40", "figura", "ladro", quota="basso", lato=34, sx=.06, mossa="avanti", quanto=.08), P("05>+0.25", "mezza", "nonna", quota=-6, lato=-16), P("06-0.12", "primo", "nonna", dietro="ladro"), P("07-0.15", "mezza", "ladro", lato=14, mossa="avanti"), P("08-0.15", "primo", "nonna", lato=-10, quota=-6, mossa="avanti")])
+# ---------------------------------------------------------------- 3, a tavola: la lasagna, il sale, la mamma
+cucina = dict(luogo="cucina", luce="sera"); notte = dict(finestra="notte", apparecchia=False)
+piatto = dict(e="lasagna", x=-.34, y=.765, z=.55, s=1.05); ferro = dict(e="piedePorco", x=-.42, y=.79, z=.86, rz=90, gira=90, s=.9)
+bicchiere = [dict(e="fiasco", x=.06, y=.765, z=.22, s=.14)]
+atterra = T("08>+0.62")
+suda = dict(e="sudore", addosso=["ladro", "testa"])
+tavola = dict(cucina, set=notte, chi=dict(ladro=ladro("ladroTavola", "ladro", dove="tavoloS"), nonna=dict(dove="dietro")), scossa=[[atterra, .8, .3]],
+ va=dict(nonna=[["09-0.75", "09-0.75", "fornello", dict(taglio=True)], ["11-0.28", "11-0.28", "fornelloVoltata", dict(taglio=True)], ["11>+0.15", "11>+0.15", "dietro", dict(taglio=True)], ["13-0.55", "13-0.55", "tavoloD", dict(taglio=True)]]), cose=[piatto | dict(va=[[atterra - .30, [-.34, 1.42, .50]], [atterra, [-.34, .765, .55], "entra"]]), ferro, *bicchiere, suda],
+ tiene=dict(ladro=[["D", "forchettaM", "11>+0.15", "15>"]], nonna=[["D", "mestolo", "11-0.28", "11>+0.15"]]),
+ azioni=dict(nonna=[[DIETRO, "fianchi"], ["09-0.75", "fruga"], ["11-0.28", "regge", dict(y=1.30, x=.22, z=.34)], ["11>+0.15", "conserte"], ["13-0.55", "fermo"], ["15-0.05", "prega"]], ladro=[[DIETRO, "aggrappato"], ["11>+0.15", "boccone", dict(su=0)], ["12-1.20", "boccone", dict(su=1)], ["12-0.35", "boccone", dict(su=.1)], ["15>-0.1", "aggrappato"]]),
+ facce=dict(ladro=[[DIETRO, "terrorizzata"], ["10-0.3", "spaventata"], ["11", "terrorizzata"], ["12-0.60", "supplica"], ["13-0.3", "terrorizzata"], ["14-0.2", "colpevole"], ["15>-0.2", "supplica"]], nonna=[[DIETRO, "scettica"], ["11-0.28", "arrabbiata"], ["11>+0.3", "scettica"], ["15-0.1", "delusa"]]),
+ guarda=dict(ladro=[[DIETRO, [-.34, .80, .55]], [atterra + .45, "nonna"], ["12-2.1", [-.34, .80, .55]], ["12-0.4", "nonna"], ["14-0.3", [-.34, .80, .55]], ["14:lawyer", "nonna"], ["15>-0.2", [-.34, .80, .55]]], nonna=[[DIETRO, "ladro"], ["09-0.75", [1.1, 2.0, -1.6]], ["10>-0.1", "ladro"]]),
+ inquadra=[L(TAVOLA, [.58, 1.16, .88], [-.72, 1.06, .52], 51, limiti=False), L("09-0.70", [-.70, 1.62, .95], [.74, 1.50, -1.0], 46, limiti=False, mossa="avanti", quanto=.08), P("10-0.25", "primo", "ladro", lato=20, mossa="avanti"), L("11-0.25", [.34, 1.26, .62], [.60, 1.36, -.66], 40, limiti=False, mossa="avanti", quanto=.10), L("11>+0.12", [-.05, 1.30, 3.65], [-.42, 1.06, .2], 46, limiti=False, mossa="avanti", quanto=.10), P("12-1.35", "primo", "ladro", lato=16, mossa="avanti"),
+  P("13-0.55", "primo", "nonna", lato=-14, mossa="avanti", quanto=.22), P("14-0.40", "primo", "ladro", lato=10, quota=8, mossa="avanti"), P("15-0.15", "mezza", "nonna", lato=-20)])
+# ---------------------------------------------------------------- 4, due ore dopo
+torri = [dict(e="cosa", o=dict(tipo="pilaPiatti", n=n), x=x, y=.765, z=z, s=.92) for n, x, z in ((26, -.50, .24), (17, -.22, .20), (30, .46, .28))]
+dueore = dict(cucina, set=notte, chi=dict(ladro=ladro(dove="tavoloS"), nonna=dict(dove="tavoloD")), va=dict(nonna=[["17-0.25", "17-0.25", [.13, -.28, 0], dict(taglio=True)]]), cose=[*torri, dict(e="lasagna", o=dict(strati=3), x=-.34, y=.765, z=.62, s=.95), dict(e="piedePorco", x=.10, y=.79, z=.88, rz=90, gira=80, s=.9), suda],
+ tiene=dict(nonna=[["D", "teglia", "17-0.25"]]), azioni=dict(ladro=[[DIETRO, "aggrappato", dict(trema=.5)], ["16-0.20", "implora"]], nonna=[[DIETRO, "conserte"], ["17-0.25", "duemani"]]), facce=dict(ladro=[[DIETRO, "sfinita"], ["16-0.3", "supplica"], ["17:plate", "terrorizzata"]], nonna=[[DIETRO, "contenta"], ["17-0.2", "ride"]]), guarda=dict(ladro=[[DIETRO, [-.40, .80, .64]], ["16-0.35", "nonna"]]),
+ inquadra=[L(DUEORE, [.02, 1.26, 3.35], [-.28, 1.10, .3], 46, limiti=False, mossa="avanti", quanto=.14), P("16-0.35", "primo", "ladro", lato=14, mossa="avanti"), L("17-0.22", [.06, 1.16, 1.85], [.13, 1.24, -.28], 42, limiti=False, mossa="avanti", quanto=.12)])
+# ---------------------------------------------------------------- 5 e 7, sotto il tavolo: le pantofole della Nonna passano dietro la tovaglia
+def sotto(da, *piani, **k): return dict(cucina, set=dict(finestra="notte", tavolo=False), chi=dict(ladro=ladro(dove=[-.06, .74, 4, .06], guarda="noi"), nonna=dict(dove=[-1.55, -.42, 90])), cose=[dict(e="sottoTavola", x=0, y=0, z=.55), suda], tiene=dict(ladro=[["D", "telefono"]]), azioni=dict(ladro=[[DIETRO, "allOrecchio", dict(copre=1, trema=1)]]), riempi=[[DIETRO, 99, "ladro", 1.0]], inquadra=list(piani)) | k
+sotto1 = sotto(SOTTO, L(SOTTO, [.30, .52, 2.75], [.0, .64, .4], 46, limiti=False, mossa="avanti", quanto=.16), P("18:robbing-0.1", "primo", "ladro", lato=8, limiti=False, mossa="avanti"), va=dict(nonna=[[round(SOTTO + .15, 3), "18>+0.5", [1.55, -.42, 90]]]), facce=dict(ladro=[[DIETRO, "terrorizzata"], ["18>-0.1", "supplica"]]), guarda=dict(ladro=[[DIETRO, "nonna"], ["18-0.25", "noi"]]))
+spunta = T("20>+0.10")      # la Nonna sta gia' li' accanto, col tiramisu'
+sotto2 = sotto(SOTTO2, P(SOTTO2, "primissimo", "ladro", lato=6, limiti=False, mossa="avanti", quanto=.10), L("20:she's-0.1", [.36, .52, 2.35], [.08, .64, .4], 46, limiti=False), L(spunta, [.20, .78, 2.55], [.16, .74, .6], 47, limiti=False), presenti=dict(nonna=[[DIETRO, spunta]], nonna2=[[spunta, 999]]), va=dict(nonna=[["20:help-0.2", "20:making", [.34, -.42, 90]]]),
+ tiene=dict(ladro=[["D", "telefono"]], nonna2=[["D", "tegliaT", spunta, 999, dict(dy=-.02)]]), azioni=dict(ladro=[[DIETRO, "allOrecchio", dict(copre=1, trema=1)]], nonna2=[[DIETRO, "duemani", dict(y=1.20, z=.40)]]), facce=dict(ladro=[[DIETRO, "supplica"], ["20:help-0.1", "terrorizzata"], [spunta + .25, "sconvolta"]], nonna2=[[DIETRO, "ride"]]), guarda=dict(ladro=[[DIETRO, "noi"], [spunta + .25, "nonna2"]], nonna2=[[DIETRO, "ladro"]]))
+# in ginocchio: sta 60 cm sotto il pavimento, la gonna si appoggia a terra
+sotto2["chi"] = sotto2["chi"] | dict(nonna2=dict(attore="nonna", voce="nessuno", dove=[.52, .66, -44, 0, -.60]))
+# ---------------------------------------------------------------- 6 e 8, Bruna in macchina
+def volante(*piani, **k): return dict(luogo="auto", luce="notte", set=dict(colore="azzurro", v=0), chi=dict(bruna=dict(dove="guida", guarda="noi")), cose=[dict(e="barraSirena", o=dict(spenta=True), x=0, y=1.70, z=-.20)], tiene=dict(bruna=[["D", "telefono"]]), azioni=dict(bruna=[[DIETRO, "allOrecchio"]]), inquadra=list(piani)) | k
+bruna1 = volante(P(BRUNA1, "mezza", "bruna", lato=-10, mossa="avanti"), facce=dict(bruna=[[DIETRO, "scettica"]]))
+bruna2 = volante(P(BRUNA2, "primo", "bruna", lato=8, mossa="avanti", quanto=.25), facce=dict(bruna=[[DIETRO, "sorpresa"], [BRUNA2 + .45, "concentrata"], ["21-0.15", "golosa"]]))
+# ---------------------------------------------------------------- 9 e 10, l'irruzione e le scarpe
+irruzione = dict(cucina, set=notte, chi=dict(nonna=dict(dove="fornello"), bruna=dict(dove=[-1.85, 2.35, 144])), presenti=dict(bruna=[["22-0.30", 999]]), va=dict(bruna=[["22-0.30", "22:nobody", [-1.05, 1.55, 144]]]), cose=[dict(torri[2], x=.52, z=.30), dict(torri[1], x=.27, z=.24)], tiene=dict(nonna=[["D", "mestolo"]]), azioni=dict(nonna=[[DIETRO, "regge", dict(y=1.14, x=.16, z=.36)]], bruna=[[DIETRO, "stop"], ["23", "fermo"]]),
+ facce=dict(nonna=[[DIETRO, "contenta"], ["22>", "scettica"]], bruna=[[DIETRO, "furiosa"], ["23>-0.1", "imbarazzata"]]), guarda=dict(nonna=[[DIETRO, [.42, 1.0, -1.2]]], bruna=[[DIETRO, "nonna"], ["23>-0.1", [-.80, 0, 1.20]]]), scossa=[["22-0.28", 1, .35]],
+ inquadra=[L(IRRUZIONE, [-.42, 1.52, 1.75], [.36, 1.22, -1.3], 48, limiti=False, mossa="avanti", quanto=.10), L("22-0.28", [.10, 1.10, .02], [-1.02, 1.34, 1.55], 44, limiti=False, mossa="avanti", quanto=.16), L("23-0.28", [-.70, 1.46, .30], [.50, 1.36, -.78], 42, limiti=False), L("23>-0.06", [.05, 1.50, .02], [-1.02, 1.22, 1.55], 42, limiti=False)])
+fila = dict(luogo="ritratti", luce="lampada", chi={}, cose=[dict(e="impronte", o=dict(n=7), x=-.25, y=0, z=.78), dict(e="scarpeInFila", x=-.42, y=.012, z=.62, gira=180), dict(e="scarpeInFila", o=dict(paia=["stivali"]), x=-.06, y=.012, z=.62, gira=180, va=[[SCARPE + .18, [-.06, .42, .62]], [SCARPE + .42, [-.06, .012, .62], "entra"]])], scossa=[[SCARPE + .42, .5, .25]], inquadra=[L(SCARPE, [-.47, .60, -.66], [-.22, .17, .62], 45, limiti=False, mossa="avanti", quanto=.08)])
+# ---------------------------------------------------------------- 11, la mattina dopo
+gira = T("26>+0.30"); vuoti = dict(e="postoVuoto", o=dict(quadri=[[0, 0, .75, .5], [-1.05, .18, .46, .58], [.95, .10, .42, .52]]), x=.62, y=1.62, z=-1.695)
+poltrona = [1.42, .55]; girata = 168, -125      # prima ci volta le spalle (sopra lo schienale spunta una crocchia bianca), poi il padrone la gira: si scambia sullo stacco
+mattina = dict(luogo="soggiorno", luce="giorno", set=dict(poltrona=False, quadro=False), chi=dict(ladro=ladro("ladroCalzini", dove="divanoS"), bruna=dict(vestito="vigilessaCalzini", dove="divanoD"), padrone=dict(attore="ambrogio", vestito="vacanziere", dove=[-2.15, 1.00, 100])), presenti=dict(padrone=[["24-0.75", 999]]), va=dict(padrone=[["24-0.75", "24-0.05", [-1.20, .95, 100]]]),
+ cose=[vuoti, *[dict(e=e, o=o, x=poltrona[0], y=y, z=poltrona[1], gira=g, da=d, a=a) for g, d, a in ((girata[0], DIETRO, gira), (girata[1], gira, 999)) for e, o, y in (("poltrona", dict(colore="rosso", borchie=False), 0), ("nonnaFinta", {}, .44))], dict(e="cosa", o=dict(tipo="pilaPiatti", n=14), x=-.10, y=.02, z=.30, s=1), dict(e="teglia", o=dict(tipo="tiramisu"), x=.34, y=.02, z=.38, gira=14), dict(e="valigia", o=dict(colore="rosso"), x=-1.55, y=0, z=1.36, gira=80, da="24-0.75", s=.9, va=[["24-0.75", [-2.45, 0, 1.40]], ["24-0.05", [-1.55, 0, 1.36], "dolce"]])], 
+ azioni=dict(ladro=[[DIETRO, "dormicchia"], ["24:you", "fermo"], ["25-0.15", "silenzio"], ["25:sleeping", "fermo"], ["27-0.2", "boh"]], padrone=[[DIETRO, "fermo"], ["24-0.05", "chevuoi"], ["25>", "fermo"]], bruna=[[DIETRO, "dormicchia"], ["24:you", "fermo"], ["28-0.35", "scandalo", dict(da=1)]]),
+ facce=dict(ladro=[[DIETRO, "dorme"], ["24:you", "sorpresa"], ["25-0.1", "innamorata"], ["26:have", "perplessa"], ["27-0.5", "triste"]], bruna=[[DIETRO, "dorme"], ["24:you", "sorpresa"], ["26:have", "sospettosa"], ["28-0.3", "sconvolta"]], padrone=[[DIETRO, "contenta"], ["24-0.15", "scandalizzata"], ["25:your", "perplessa"], ["26-0.1", "scettica"]]),
+ guarda=dict(ladro=[["24-0.4", "padrone"], ["26>", [*poltrona[:1], .9, poltrona[1]]], ["27-0.3", "noi"]], bruna=[["24-0.4", "padrone"], ["26>", [*poltrona[:1], .9, poltrona[1]]], ["28-0.3", "noi"]], padrone=[[DIETRO, "ladro"]]),
+ inquadra=[L(MATTINA, [.24, 1.50, 5.0], [.36, .98, -.3], 49, limiti=False, mossa="avanti", quanto=.07), P("24-0.60", "mezza", "padrone", lato=14, sx=.12), P("25-0.22", "primo", "ladro", lato=10, mossa="avanti"), L("25:grandmother's+0.25", [.72, 1.36, 2.10], [1.40, 1.00, .50], 38, limiti=False, mossa="avanti", quanto=.10), P("26-0.25", "primo", "padrone", lato=8, mossa="avanti"),
+  dict(da=gira, limiti=False, trema=.003, via=[via(gira, [.62, 1.38, 1.70], [1.40, 1.02, .52], 40), via(gira + .25, [.60, 1.38, 1.60], [1.40, 1.00, .52], 40), via(gira + .95, [.40, 1.26, .02], [1.42, .84, .53], 46), via(gira + 2.2, [.46, 1.24, .06], [1.42, .84, .53], 44)]), P("27-0.30", "primo", "ladro", lato=-10, mossa="avanti"), P("28-0.32", "primo", "bruna", lato=10, mossa="avanti"), L("28>+0.12", [.25, 1.38, 4.6], [.28, 1.12, -.5], 47, limiti=False, mossa="indietro", quanto=.10)])
+# ---------------------------------------------------------------- 12, all'alba
+alba = dict(luogo="auto", luce="tramonto", set=dict(colore="azzurro", v=9), chi=dict(nonna=dict(dove="guida", vestito="nonnaVigile", guarda="noi")), cose=[dict(e="barraSirena", x=0, y=1.70, z=-.20), dict(e="saccoLadro", x=-.37, y=.36, z=-.16, s=.92), dict(e="cinturaAuto", x=-.37, y=.40, z=.12)], azioni=dict(nonna=[[DIETRO, "volante", dict(y=.90, z=.50, r=.15)]]), facce=dict(nonna=[[DIETRO, "contenta"], ["29-0.1", "complice"], ["29:cooking", "occhiolino"]]), guarda=dict(nonna=[[DIETRO, [.4, 1.2, 9]], ["29-0.35", "noi"]]),
+ inquadra=[L(ALBA, [-.62, 1.20, 4.45], [.10, 1.00, 0], 43, limiti=False, mossa="avanti", quanto=.16), P("29-0.30", "mezza", "nonna", lato=-14, limiti=False, mossa="avanti"), P("29:i-0.12", "primissimo", "nonna", lato=4, limiti=False, mossa="avanti")])
+# ---------------------------------------------------------------- 13 e 14, un'altra casa, e da capo
+SIEDE = T("30-2.60"); altra = dict(luogo="ritratti", luce=[[DIETRO, "lampada"], [CLIC, "torcia", .05]], set=dict(casa=2), chi=dict(nonna=dict(dove=[.95, 1.05, 200])), va=dict(nonna=[[round(ALTRA + .1, 3), SIEDE, [.05, -.28, 0]], [round(SIEDE + .05, 3), round(SIEDE + .5, 3), "poltrona"]]), cose=[dict(e="saccoLadro", x=-.72, y=0, z=-.62)],
+ azioni=dict(nonna=[[DIETRO, "fermo"], ["30-1.25", "orologio"], ["30>+0.10", "fermo"], [round(CLIC + .25, 3), "conserte"]]), facce=dict(nonna=[[DIETRO, "contenta"], ["30-0.9", "scettica"], [CLIC, "neutra"]]), guarda=dict(nonna=[[DIETRO, "libero"], [SIEDE, [.2, .9, .2]], ["30-0.15", "noi"]]), riempi=[[round(CLIC + .05, 3), 999, "nonna", .16]],
+ inquadra=[L(ALTRA, [1.35, 1.62, 3.55], [-.05, 1.22, -.6], 50, limiti=False, mossa="avanti", quanto=.12), P("30-1.35", "mezza", "nonna", lato=-12, mossa="avanti"), L("30>+0.30", [.03, 1.50, 1.55], [.05, 1.30, -1.35], 37, limiti=False)])
+dacapo = dict(luogo="ritratti", luce="torcia", set=dict(torcia=dict(da=[.24, 1.40, .92], mira=[[0, *Q]], mano=[-9, 99])), chi={}, inquadra=[dict(da=TORCIA, pos=occhi0[0], guarda=occhi0[1], fov=occhi0[2], limiti=False, trema=0)])
+# ---------------------------------------------------------------- il film
+S = lambda titolo, da, a, opz, succede, camera, luce, suono="", **k: dict(titolo=titolo, da=float(da), a=float(a), succede=succede, camera=camera, luce=luce, suono=suono, opz=dentro(opz, float(da)) | dict(pelle=2, calmo=True)) | k
+scene = [
+ S("Nobody's home", 0, CALZINI, hook, "La torcia del ladro scorre sui ritratti di famiglia e passa sopra la Nonna, che sembra un quadro. Il quadro batte le palpebre: 'You're late'. Urlo, lampada accesa, rapina. Ma lui ha le scarpe infangate sul tappeto", "gli occhi del ladro, poi lui addosso alla camera, campo largo, le impronte di fango", "solo la torcia; poi la lampada rossa", "buio e passi, silenzio, urlo"),
+ S("In calzini", CALZINI, TAVOLA, calzini, "Si e' tolto le scarpe. Minaccia la Nonna col piede di porco, in calzini, con l'alluce di fuori. Lei si alza e gli va sotto il naso", "scarpe e alluce raso terra, lui intero dal basso, la Nonna da dietro la sua spalla", "la lampada rossa"),
+ S("A tavola", TAVOLA, DUEORE, tavola, "La lasagna atterra davanti al ladro: seduto, tovagliolo al collo, terrorizzato. La Nonna cerca il sale negli sportelli sbagliati. Poi la domanda sulla mamma", "dal piatto verso di lui, la Nonna di spalle, la tavolata larga col ladro piccolo, poi sempre piu' vicini", "la lampada sopra il tavolo, notte alla finestra"),
+ S("Due ore dopo", DUEORE, SOTTO, dueore, "Torri di piatti vuoti. Senza maschera, distrutto, il ladro implora. La Nonna capisce che ha altre bocche da sfamare", "larga fra le torri di piatti, lui che prega, lei dal basso con la teglia", "come prima, piu' notte", testi=cartello("*2 HOURS*", "LATER", .12, round(float(T("16-0.45")) - DUEORE, 3))),
+ S("Sotto il tavolo", SOTTO, BRUNA1, sotto1, "Il ladro chiama la polizia da sotto il tavolo. Dietro la tovaglia passano le pantofole della Nonna", "ad altezza di pavimento, poi il viso", "buio, solo il telefono sul viso"),
+ S("La volante", BRUNA1, SOTTO2, bruna1, "Bruna in macchina, di turno, non si scompone", "Bruna dal parabrezza", "il cruscotto e i lampioni che passano"),
+ S("Il tiramisu'", SOTTO2, BRUNA2, sotto2, "Le pantofole si fermano proprio dietro di lui. E la Nonna e' gia' li' sotto, col tiramisu'", "gli occhi del ladro, le pantofole, tutti e due", "buio, solo il telefono"),
+ S("L'indirizzo", BRUNA2, IRRUZIONE, bruna2, "Bruna ha sentito la parola tiramisu'. Ci pensa. Poi vuole l'indirizzo", "un solo piano che stringe piano sul viso", "cruscotto e lampioni"),
+ S("Police!", IRRUZIONE, SCARPE, irruzione, "La Nonna cucina tranquilla. La porta salta, Bruna entra da eroina. La Nonna non si gira nemmeno: 'Shoes'", "la Nonna ai fornelli, Bruna dal basso, la Nonna di spalle, Bruna che guarda i suoi stivali", "la cucina di notte"),
+ S("Le scarpe", SCARPE, MATTINA, fila, "Accanto agli scarponi del ladro atterrano gli stivali della vigilessa", "raso terra, la stessa della scena 2", "la lampada rossa"),
+ S("La mattina dopo", MATTINA, ALBA, mattina, "Ladro e vigilessa dormono sul divano, pieni. Entrano i padroni di casa: loro non hanno nessuna nonna. Sulla poltrona c'e' un cuscino con lo scialle e un gomitolo. Spariti il sacco, i quadri e l'auto della polizia", "larga sul divano, il padrone con la valigia, la poltrona di spalle, la camera gira e scopre il cuscino, larga sui muri vuoti", "sole del mattino"),
+ S("All'alba", ALBA, ALTRA, alba, "La Nonna guida l'auto della polizia col cappello di Bruna, il sacco accanto con la cintura allacciata. Ci dice il suo mestiere", "la macchina di fronte, poi lei, poi gli occhiolini", "alba rossa"),
+ S("Un'altra casa", ALTRA, TORCIA, altra, "Altri muri, altri antenati. La Nonna si accomoda, guarda l'orologio: e' in ritardo. Spegne la lampada e aspetta", "larga sulla stanza, lei, poi la stessa inquadratura dell'inizio al buio", "lampada, poi clic: buio"),
+ S("Da capo", TORCIA, FINE, dacapo, "Nel buio si accende una torcia su un ritratto: e' il primo fotogramma del film", "gli occhi di un ladro", "solo la torcia"),
+]
+suono = dict(tono="D", tema="segreto",
+ musica=[dict(umore="mistero", da=0, a="02-0.15", esce="taglio"), dict(umore="furbo", da="04>+0.3", a="08-0.2", esce="taglio"), dict(umore="tensione", da="11>+0.1", a="12-0.5", esce="taglio", volume=-2), dict(umore="tenerezza", da="13-0.3", a="15>+0.3", volume=-3, esce="taglio"), dict(umore="tarantella", da=DUEORE, a="16-0.4", esce="taglio"), dict(umore="tensione", da=SOTTO, a=spunta, volume=-2, esce="taglio"), dict(umore="fuga", da="21>+0.3", a="23-0.2", esce="taglio"), dict(umore="tenerezza", da=MATTINA, a="24-0.15", esce="taglio"), dict(umore="tensione", da="26>+0.1", a="28>", volume=-2, esce="taglio"), dict(umore="dolcevita", da=ALBA, a="29>+0.5"), dict(umore="mistero", da="30-0.4", a=FINE)],
+ colpi=[["08>+0.62", "colpo", -2], ["20:tiramisù+0.1", "orchestra", -2], [round(gira + .95, 3), "trombone", -4], ["15>+0.45", "tada", -6]],
+ effetti=[["01>+0.2", "passo", -6, dict(suolo="legno")], [urlo, "piatto_rotto", -8], [luce, "interruttore", 2], [round(CALZINI + .1, 3), "passo", -2, dict(suolo="legno")], [round(atterra, 3), "piatto_rotto", -9], ["09-0.5", "porta_apre", -6], ["09>+0.1", "porta_chiude", -4], ["12-1.1", "morso", -2], ["13-0.5", "sedia", -4], ["16-1.4", "gulp", -2], [round(BRUNA2 + .8, 3), "gulp", 0], [round(IRRUZIONE + .2, 3), "sirena", -10], ["22-0.28", "porta_sbatte", 3], [round(SCARPE + .42, 3), "passo", 3, dict(suolo="legno")], [round(MATTINA + .1, 3), "russare", -2], ["24-0.8", "chiavi", -2], [round(CLIC, 3), "interruttore", 2], [TORCIA, "interruttore", 0]],
+ ambiente=[], zitto=[["02-0.15", "02b"], ["08-0.1", "08>+0.5"], ["12-0.5", "12>"], ["17>", "18-0.6"], ["21-0.3", "21>+0.2"], ["26-0.3", "26>+0.1"], ["28>", ALBA]])
+F.salva(scene, suono); print("confini:", " ".join(f"{s['da']:.2f}" for s in scene), FINE)
