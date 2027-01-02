@@ -1,0 +1,39 @@
+{
+ "schema": "solo",
+ "tinta": "verde",
+ "cartellino": "BURGLAR CALLS POLICE",
+ "titolo": [
+  "HELP ME.",
+  "*I'M FULL.*"
+ ],
+ "chi": "ladro2",
+ "vestito": "ladroTavola",
+ "faccia": "terrorizzata",
+ "gesto": [
+  "allOrecchio",
+  {
+   "copre": 1
+  }
+ ],
+ "posa": {
+  "tiene": {
+   "a": [
+    [
+     "D",
+     "telefono"
+    ]
+   ]
+  }
+ },
+ "cose": [
+  {
+   "e": "sudore",
+   "addosso": [
+    "a",
+    "testa"
+   ]
+  }
+ ],
+ "copre": -2,
+ "zoom": 0.94
+}

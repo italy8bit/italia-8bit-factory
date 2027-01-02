@@ -1,0 +1,46 @@
+# Pacchetto pubblicazione: "Nobody's Home" (2/1/2027)
+
+Video: 98 s, 1080x1920, 30 fps, inglese, loop perfetto. **MOTORE: MANIFESTO (non V3). STATO: FINITO, NON PUBBLICATO.**
+Originale a piena qualita' (non nel repo): `manifesto/clip/nobodys_home.mp4`, si rifa' con `python3 -m manifesto.film nobodys_home`.
+Testi: [PROPOSTA], aspettano l'ok di Giulio.
+
+## Instagram Reels
+He broke in at 2 a.m. She asked if he had eaten. 🍝
+
+He brought a crowbar. She had lasagna.
+Two hours later, the burglar called the police. 🚨
+
+Watch until the morning. Then count how many people actually live in that house. 👀
+
+Tag the friend who would survive the robbery but not the third plate. 👇🇮🇹
+
+#nonna #italianhumor #italianfood #animation #pixelart
+
+## TikTok
+He brought a crowbar. She had lasagna. 🍝 Wait for the morning... Tag the friend who never says no to a third plate. #nonna #italianhumor #italianfood #animation #pixelart
+
+## YouTube Shorts
+Titolo: He Robbed the Wrong Nonna 🍝 #shorts
+Descrizione:
+A burglar breaks into an empty house. The house is not empty. Two hours and a mountain of plates later, he is the one calling the police.
+Watch until the morning: something about that Nonna doesn't add up.
+#nonna #italianhumor #pixelart
+
+## Primo commento, da fissare in alto
+Be honest: crowbar or lasagna, who wins? 🍝 (And did you see it coming?)
+
+## Varianti della prima riga
+1. "He robbed the wrong house. 🏠"
+2. "This is a robbery." "This is a carpet. Take off your shoes. 👞"
+3. "The only crime scene with a second helping. 🍝"
+
+## Se qualcuno chiede nei commenti
+- "So who is she?" -> We don't know. Neither does the family. 👵
+- "Is the burglar okay?" -> Full. Very full.
+- "Recipe?" -> She keeps that one locked. Unlike the front door.
+
+## Da sapere
+- La caption non svela il finale: niente "la Nonna e' la vera ladra" nei testi, nemmeno nelle risposte ai commenti dei primi giorni.
+- Dura 98 secondi: prima di caricarlo controllare che l'app accetti la durata (i limiti cambiano spesso).
+- Le voci sono sintetiche: se la piattaforma chiede di segnalare i contenuti creati con strumenti digitali, valutare l'etichetta.
+- Nessun marchio, nessuna persona vera, nessuna parolaccia.

@@ -1,0 +1,76 @@
+{
+ "schema": "duello",
+ "tinta": [
+  "notte",
+  "verde"
+ ],
+ "cartellino": "BREAK-IN, 2 A.M.",
+ "titolo": [
+  "WRONG",
+  "*HOUSE*"
+ ],
+ "chi": [
+  "ladro",
+  "nonna"
+ ],
+ "vestito": [
+  "ladro",
+  null
+ ],
+ "faccia": [
+  "terrorizzata",
+  "furba"
+ ],
+ "gesto": [
+  "implora",
+  [
+   "duemani",
+   {
+    "y": 1.12,
+    "z": 0.4
+   }
+  ]
+ ],
+ "zoom": 0.98,
+ "posa": {
+  "tiene": {
+   "b": [
+    [
+     "D",
+     "teglia"
+    ]
+   ]
+  },
+  "chi": {
+   "a": {
+    "attore": "ladro",
+    "opzioni": {
+     "carnagione": 2
+    },
+    "vestito": "ladro",
+    "dove": [
+     -0.36,
+     0,
+     30
+    ],
+    "guarda": [
+     0.5,
+     1.45,
+     0.9
+    ]
+   },
+   "b": {
+    "attore": "nonna",
+    "opzioni": {
+     "carnagione": 2
+    },
+    "dove": [
+     0.35,
+     0.1,
+     -30
+    ],
+    "guarda": "noi"
+   }
+  }
+ }
+}
