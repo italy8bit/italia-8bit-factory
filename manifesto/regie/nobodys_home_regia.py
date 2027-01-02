@@ -19,7 +19,7 @@ def dentro(x, da):
 
 
 # ---------------------------------------------------------------- i confini delle scene (secondi del film)
-CALZINI, TAVOLA, DUEORE, SOTTO, BRUNA1, SOTTO2, BRUNA2, IRRUZIONE, SCARPE, MATTINA, ALBA, ALTRA = (T(x) for x in ("04>+0.30", "08>+0.35", "15>+0.45", "17>+0.35", "19-0.45", "20-0.20", "20>+0.95", "21>+0.45", "23>+0.30", "24-3.00", "29-1.75", "29>+0.55"))
+CALZINI, TAVOLA, DUEORE, SOTTO, BRUNA1, SOTTO2, BRUNA2, IRRUZIONE, SCARPE, MATTINA, ALBA, ALTRA = (T(x) for x in ("04>+0.58", "08>+0.35", "15>+0.45", "17>+0.35", "19-0.45", "20-0.20", "20>+0.95", "21>+0.45", "23>+0.62", "24-3.00", "29-1.75", "29>+0.55"))
 CLIC = T("30>+0.75"); TORCIA = Ora(round(FINE - .6, 4))      # la Nonna spegne la lampada; l'ultimo mezzo secondo e' di nuovo la torcia dell'inizio
 via = lambda t, p, g, f: dict(t=t, pos=p, guarda=g, fov=f)
 ladro = lambda v="ladroTavola", a="ladro2", **k: dict(attore=a, vestito=v, voce="ladro") | k      # senza maschera; a="ladro" = con la mascherina
@@ -40,7 +40,7 @@ calzini = dict(luogo="ritratti", luce="lampada", chi=dict(ladro=ladro("ladroCalz
  tiene=dict(ladro=[["D", "piedePorco"]]), cose=[dict(e="impronte", o=dict(n=7), x=-.25, y=0, z=.78), dict(e="scarpeInFila", x=-.62, y=.012, z=.58, gira=180), dict(e="saccoLadro", x=-1.25, y=0, z=1.0)],
  azioni=dict(ladro=[[DIETRO, "regge", dict(y=1.0, x=.30, z=.16)], ["05-0.30", "regge", dict(y=1.60, x=.44, z=.02)], ["05>+0.3", "regge", dict(y=1.0, x=.34, z=.10)], ["07:crowbar-0.15", "regge", dict(y=1.30, x=.16, z=.40)]], nonna=[[DIETRO, "conserte"], ["05>+0.2", "fermo"], ["08-0.15", "fianchi"]]),
  facce=dict(ladro=[[DIETRO, "imbarazzata"], ["05-0.25", "arrabbiata"], ["05>+0.5", "sospettosa"], ["06>", "perplessa"], ["07:crowbar", "spaventata"], ["08>", "sconvolta"]], nonna=[[DIETRO, "scettica"], ["08-0.1", "furba"]]), guarda=dict(ladro=[[DIETRO, [-.25, 0, .2]], ["05-0.35", "nonna"]], nonna=[[DIETRO, [-.25, 0, .8]], ["05", "ladro"]]),
- inquadra=[L(CALZINI, [-.50, .56, -.66], [-.43, .12, .66], 42, limiti=False, mossa="avanti", quanto=.10), P("05-0.40", "figura", "ladro", quota="basso", lato=34, sx=.06, mossa="avanti", quanto=.08), P("05>+0.25", "mezza", "nonna", quota=-6, lato=-16), P("06-0.12", "primo", "nonna", dietro="ladro"), P("07-0.15", "mezza", "ladro", lato=14, mossa="avanti"), P("08-0.15", "primo", "nonna", lato=-10, quota=-6, mossa="avanti")])
+ inquadra=[L(CALZINI, [-.50, .56, -.66], [-.43, .12, .66], 42, limiti=False, mossa="avanti", quanto=.10), P("05-0.40", "figura", "ladro", quota="basso", lato=34, sx=.06, mossa="avanti", quanto=.08), P("05>+0.08", "mezza", "nonna", quota=-6, lato=-16), P("06-0.12", "primo", "nonna", dietro="ladro"), P("07-0.15", "mezza", "ladro", lato=14, mossa="avanti"), P("08-0.15", "primo", "nonna", lato=-10, quota=-6, mossa="avanti")])
 # ---------------------------------------------------------------- 3, a tavola: la lasagna, il sale, la mamma
 cucina = dict(luogo="cucina", luce="sera"); notte = dict(finestra="notte", apparecchia=False)
 piatto = dict(e="lasagna", x=-.34, y=.765, z=.55, s=1.05); ferro = dict(e="piedePorco", x=-.42, y=.79, z=.86, rz=90, gira=90, s=.9)

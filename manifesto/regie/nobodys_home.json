@@ -1,9 +1,9 @@
 {
  "titolo": "Nobody's Home",
- "stato": "Dialogo e finale APPROVATI (Giulio, 1/1/2027: \"Procedi\", alla domanda se andasse bene il dialogo con la Nonna che si rivela la vera ladra). Voci registrate e scelte, IN REVISIONE (provino mandato a Giulio); immagine dell'hook IN REVISIONE; l'urlo 02b e' un'aggiunta da approvare",
+ "stato": "Dialogo e finale APPROVATI (Giulio, 1/1/2027: \"Procedi\", alla domanda se andasse bene il dialogo con la Nonna che si rivela la vera ladra). Primo provino sentito da Giulio l'1/1/2027: la voce del ladro non gli piaceva, la battuta 4 diventa \"This is a carpet. Take off your shoes.\", poi \"Sistema voci e procedi con regia\". Nuova voce del ladro (voci/ladro.flac), nuova battuta 4 e regia di tutte le 14 scene: IN REVISIONE. Da approvare anche l'urlo 02b e il cartello \"2 HOURS LATER\"",
  "lingua": "en",
  "scene_js": "regista",
- "durata": 100,
+ "durata": 98,
  "fps": 30,
  "bpm": 120,
  "loop": true,
@@ -43,14 +43,14 @@
    },
    {
     "umore": "tarantella",
-    "da": 40.6,
+    "da": 41.2,
     "a": "16-0.4",
     "esce": "taglio"
    },
    {
     "umore": "tensione",
-    "da": 47.93333333333333,
-    "a": 57.0,
+    "da": 49.56666666666667,
+    "a": 59.166666666666664,
     "volume": -2,
     "esce": "taglio"
    },
@@ -62,7 +62,7 @@
    },
    {
     "umore": "tenerezza",
-    "da": 67.2,
+    "da": 69.4,
     "a": "24-0.15",
     "esce": "taglio"
    },
@@ -75,13 +75,13 @@
    },
    {
     "umore": "dolcevita",
-    "da": 83.13333333333334,
+    "da": 84.8,
     "a": "29>+0.5"
    },
    {
     "umore": "mistero",
     "da": "30-0.4",
-    "a": 100
+    "a": 98
    }
   ],
   "colpi": [
@@ -96,7 +96,7 @@
     -2
    ],
    [
-    77.917,
+    79.55,
     "trombone",
     -4
    ],
@@ -116,17 +116,17 @@
     }
    ],
    [
-    4.0,
+    3.8666666666666667,
     "piatto_rotto",
     -8
    ],
    [
-    6.033333333333333,
+    5.6,
     "interruttore",
     2
    ],
    [
-    10.833,
+    11.1,
     "passo",
     -2,
     {
@@ -134,7 +134,7 @@
     }
    ],
    [
-    21.567,
+    21.967,
     "piatto_rotto",
     -9
    ],
@@ -164,12 +164,12 @@
     -2
    ],
    [
-    58.633,
+    60.833,
     "gulp",
     0
    ],
    [
-    60.5,
+    62.7,
     "bitono",
     -10,
     {
@@ -182,7 +182,7 @@
     3
    ],
    [
-    65.987,
+    68.52,
     "passo",
     3,
     {
@@ -190,7 +190,7 @@
     }
    ],
    [
-    67.3,
+    69.5,
     "russare",
     -2
    ],
@@ -200,12 +200,12 @@
     -2
    ],
    [
-    94.6,
+    95.967,
     "interruttore",
     2
    ],
    [
-    99.4,
+    97.4,
     "interruttore",
     0
    ]
@@ -237,7 +237,7 @@
    ],
    [
     "28>",
-    83.13333333333334
+    84.8
    ]
   ]
  },
@@ -245,7 +245,7 @@
   {
    "titolo": "Nobody's home",
    "da": 0.0,
-   "a": 10.733333333333333,
+   "a": 11.0,
    "succede": "La torcia del ladro scorre sui ritratti di famiglia e passa sopra la Nonna, che sembra un quadro. Il quadro batte le palpebre: 'You're late'. Urlo, lampada accesa, rapina. Ma lui ha le scarpe infangate sul tappeto",
    "camera": "gli occhi del ladro, poi lui addosso alla camera, campo largo, le impronte di fango",
    "luce": "solo la torcia; poi la lampada rossa",
@@ -258,7 +258,7 @@
       "torcia"
      ],
      [
-      6.0333,
+      5.6,
       "lampada",
       0.05
      ]
@@ -277,47 +277,47 @@
         1.36
        ],
        [
-        0.1833,
+        0.1167,
         -0.8,
         1.36
        ],
        [
-        0.8833,
+        0.8167,
         0.05,
         1.33,
         "dolce"
        ],
        [
-        1.0833,
+        1.0167,
         0.05,
         1.33
        ],
        [
-        1.4833,
+        1.4167,
         1.15,
         1.5,
         "dolce"
        ],
        [
-        2.05,
+        1.9167,
         1.2,
         1.5
        ],
        [
-        2.4,
+        2.2667,
         0.05,
         1.34,
         "dolce"
        ]
       ],
-      "spenta": 4.0,
+      "spenta": 3.8667,
       "mano": [
        0,
-       4.0
+       3.8667
       ],
       "terra": {
-       "da": 4.0,
-       "a": 6.0333,
+       "da": 3.8667,
+       "a": 5.6,
        "pos": [
         -0.05,
         0.12,
@@ -343,9 +343,9 @@
       "dove": "poltrona",
       "opzioni": {
        "sbatte": {
-        "fino": 4.0,
+        "fino": 3.8667,
         "quando": [
-         2.52
+         2.3867
         ]
        }
       }
@@ -354,7 +354,7 @@
     "presenti": {
      "ladro": [
       [
-       4.0,
+       3.8667,
        99
       ]
      ]
@@ -364,7 +364,7 @@
       [
        "D",
        "piedePorco",
-       6.6,
+       6.3333,
        99
       ]
      ]
@@ -378,14 +378,14 @@
       "x": -0.25,
       "y": 0,
       "z": 0.78,
-      "da": 6.0333
+      "da": 5.6
      },
      {
       "e": "saccoLadro",
       "x": -0.95,
       "y": 0,
       "z": 1.0,
-      "da": 4.0
+      "da": 3.8667
      }
     ],
     "azioni": {
@@ -422,7 +422,7 @@
        "neutra"
       ],
       [
-       2.5,
+       2.3667,
        "scettica"
       ]
      ],
@@ -432,7 +432,7 @@
        "scandalizzata"
       ],
       [
-       6.0333,
+       5.6,
        "spaventata"
       ],
       [
@@ -456,7 +456,7 @@
        "noi"
       ],
       [
-       2.55,
+       2.4167,
        "ladro"
       ]
      ],
@@ -494,7 +494,7 @@
         "fov": 37
        },
        {
-        "t": 0.1833,
+        "t": 0.1167,
         "pos": [
          -0.08,
          1.6,
@@ -508,7 +508,7 @@
         "fov": 37
        },
        {
-        "t": 0.9333,
+        "t": 0.8667,
         "pos": [
          0,
          1.6,
@@ -522,7 +522,7 @@
         "fov": 37
        },
        {
-        "t": 1.5833,
+        "t": 1.5167,
         "pos": [
          0.06,
          1.6,
@@ -536,7 +536,7 @@
         "fov": 37
        },
        {
-        "t": 2.45,
+        "t": 2.3167,
         "pos": [
          0.04,
          1.56,
@@ -550,7 +550,7 @@
         "fov": 36
        },
        {
-        "t": 4.0,
+        "t": 3.8667,
         "pos": [
          0.05,
          1.44,
@@ -568,7 +568,7 @@
       "limiti": false
      },
      {
-      "da": 4.0,
+      "da": 3.8667,
       "piano": "primo",
       "chi": "ladro",
       "lato": 10,
@@ -577,7 +577,7 @@
       "mossa": "schianto"
      },
      {
-      "da": 6.0333,
+      "da": 5.6,
       "pos": [
        2.35,
        1.45,
@@ -643,8 +643,8 @@
   },
   {
    "titolo": "In calzini",
-   "da": 10.733333333333333,
-   "a": 21.3,
+   "da": 11.0,
+   "a": 21.7,
    "succede": "Si e' tolto le scarpe. Minaccia la Nonna col piede di porco, in calzini, con l'alluce di fuori. Lei si alza e gli va sotto il naso",
    "camera": "scarpe e alluce raso terra, lui intero dal basso, la Nonna da dietro la sua spalla",
    "luce": "la lampada rossa",
@@ -863,7 +863,7 @@
       "quanto": 0.08
      },
      {
-      "da": "05>+0.25",
+      "da": "05>+0.08",
       "piano": "mezza",
       "chi": "nonna",
       "quota": -6,
@@ -900,8 +900,8 @@
   },
   {
    "titolo": "A tavola",
-   "da": 21.3,
-   "a": 40.6,
+   "da": 21.7,
+   "a": 41.2,
    "succede": "La lasagna atterra davanti al ladro: seduto, tovagliolo al collo, terrorizzato. La Nonna cerca il sale negli sportelli sbagliati. Poi la domanda sulla mamma",
    "camera": "dal piatto verso di lui, la Nonna di spalle, la tavolata larga col ladro piccolo, poi sempre piu' vicini",
    "luce": "la lampada sopra il tavolo, notte alla finestra",
@@ -1329,8 +1329,8 @@
   },
   {
    "titolo": "Due ore dopo",
-   "da": 40.6,
-   "a": 47.93333333333333,
+   "da": 41.2,
+   "a": 49.56666666666667,
    "succede": "Torri di piatti vuoti. Senza maschera, distrutto, il ladro implora. La Nonna capisce che ha altre bocche da sfamare",
    "camera": "larga fra le torri di piatti, lui che prega, lei dal basso con la teglia",
    "luce": "come prima, piu' notte",
@@ -1579,8 +1579,8 @@
   },
   {
    "titolo": "Sotto il tavolo",
-   "da": 47.93333333333333,
-   "a": 51.666666666666664,
+   "da": 49.56666666666667,
+   "a": 53.9,
    "succede": "Il ladro chiama la polizia da sotto il tavolo. Dietro la tovaglia passano le pantofole della Nonna",
    "camera": "ad altezza di pavimento, poi il viso",
    "luce": "buio, solo il telefono sul viso",
@@ -1686,7 +1686,7 @@
     "va": {
      "nonna": [
       [
-       0.1497,
+       0.1503,
        "18>+0.5",
        [
         1.55,
@@ -1729,8 +1729,8 @@
   },
   {
    "titolo": "La volante",
-   "da": 51.666666666666664,
-   "a": 53.7,
+   "da": 53.9,
+   "a": 55.93333333333333,
    "succede": "Bruna in macchina, di turno, non si scompone",
    "camera": "Bruna dal parabrezza",
    "luce": "il cruscotto e i lampioni che passano",
@@ -1801,8 +1801,8 @@
   },
   {
    "titolo": "Il tiramisu'",
-   "da": 53.7,
-   "a": 57.833333333333336,
+   "da": 55.93333333333333,
+   "a": 60.03333333333333,
    "succede": "Le pantofole si fermano proprio dietro di lui. E la Nonna e' gia' li' sotto, col tiramisu'",
    "camera": "gli occhi del ladro, le pantofole, tutti e due",
    "luce": "buio, solo il telefono",
@@ -1872,7 +1872,7 @@
       [
        "D",
        "tegliaT",
-       3.3,
+       3.2333,
        999,
        {
         "dy": -0.02
@@ -1936,7 +1936,7 @@
       "limiti": false
      },
      {
-      "da": 3.3,
+      "da": 3.2333,
       "pos": [
        0.2,
        0.78,
@@ -1955,12 +1955,12 @@
      "nonna": [
       [
        -9,
-       3.3
+       3.2333
       ]
      ],
      "nonna2": [
       [
-       3.3,
+       3.2333,
        999
       ]
      ]
@@ -1989,7 +1989,7 @@
        "terrorizzata"
       ],
       [
-       3.55,
+       3.4833,
        "sconvolta"
       ]
      ],
@@ -2007,7 +2007,7 @@
        "noi"
       ],
       [
-       3.55,
+       3.4833,
        "nonna2"
       ]
      ],
@@ -2027,8 +2027,8 @@
   },
   {
    "titolo": "L'indirizzo",
-   "da": 57.833333333333336,
-   "a": 60.3,
+   "da": 60.03333333333333,
+   "a": 62.5,
    "succede": "Bruna ha sentito la parola tiramisu'. Ci pensa. Poi vuole l'indirizzo",
    "camera": "un solo piano che stringe piano sul viso",
    "luce": "cruscotto e lampioni",
@@ -2108,8 +2108,8 @@
   },
   {
    "titolo": "Police!",
-   "da": 60.3,
-   "a": 65.56666666666666,
+   "da": 62.5,
+   "a": 68.1,
    "succede": "La Nonna cucina tranquilla. La porta salta, Bruna entra da eroina. La Nonna non si gira nemmeno: 'Shoes'",
    "camera": "la Nonna ai fornelli, Bruna dal basso, la Nonna di spalle, Bruna che guarda i suoi stivali",
    "luce": "la cucina di notte",
@@ -2339,8 +2339,8 @@
   },
   {
    "titolo": "Le scarpe",
-   "da": 65.56666666666666,
-   "a": 67.2,
+   "da": 68.1,
+   "a": 69.4,
    "succede": "Accanto agli scarponi del ladro atterrano gli stivali della vigilessa",
    "camera": "raso terra, la stessa della scena 2",
    "luce": "la lampada rossa",
@@ -2433,8 +2433,8 @@
   },
   {
    "titolo": "La mattina dopo",
-   "da": 67.2,
-   "a": 83.13333333333334,
+   "da": 69.4,
+   "a": 84.8,
    "succede": "Ladro e vigilessa dormono sul divano, pieni. Entrano i padroni di casa: loro non hanno nessuna nonna. Sulla poltrona c'e' un cuscino con lo scialle e un gomitolo. Spariti il sacco, i quadri e l'auto della polizia",
    "camera": "larga sul divano, il padrone con la valigia, la poltrona di spalle, la camera gira e scopre il cuscino, larga sui muri vuoti",
    "luce": "sole del mattino",
@@ -2528,7 +2528,7 @@
       "z": 0.55,
       "gira": 168,
       "da": -9,
-      "a": 9.7667
+      "a": 9.2
      },
      {
       "e": "nonnaFinta",
@@ -2538,7 +2538,7 @@
       "z": 0.55,
       "gira": 168,
       "da": -9,
-      "a": 9.7667
+      "a": 9.2
      },
      {
       "e": "poltrona",
@@ -2550,7 +2550,7 @@
       "y": 0,
       "z": 0.55,
       "gira": -125,
-      "da": 9.7667,
+      "da": 9.2,
       "a": 999
      },
      {
@@ -2560,7 +2560,7 @@
       "y": 0.44,
       "z": 0.55,
       "gira": -125,
-      "da": 9.7667,
+      "da": 9.2,
       "a": 999
      },
      {
@@ -2832,12 +2832,12 @@
       "mossa": "avanti"
      },
      {
-      "da": 9.7667,
+      "da": 9.2,
       "limiti": false,
       "trema": 0.003,
       "via": [
        {
-        "t": 9.7667,
+        "t": 9.2,
         "pos": [
          0.62,
          1.38,
@@ -2851,7 +2851,7 @@
         "fov": 40
        },
        {
-        "t": 10.0167,
+        "t": 9.45,
         "pos": [
          0.6,
          1.38,
@@ -2865,7 +2865,7 @@
         "fov": 40
        },
        {
-        "t": 10.7167,
+        "t": 10.15,
         "pos": [
          0.4,
          1.26,
@@ -2879,7 +2879,7 @@
         "fov": 46
        },
        {
-        "t": 11.9667,
+        "t": 11.4,
         "pos": [
          0.46,
          1.24,
@@ -2935,8 +2935,8 @@
   },
   {
    "titolo": "All'alba",
-   "da": 83.13333333333334,
-   "a": 88.26666666666667,
+   "da": 84.8,
+   "a": 89.93333333333334,
    "succede": "La Nonna guida l'auto della polizia col cappello di Bruna, il sacco accanto con la cintura allacciata. Ci dice il suo mestiere",
    "camera": "la macchina di fronte, poi lei, poi gli occhiolini",
    "luce": "alba rossa",
@@ -3065,8 +3065,8 @@
   },
   {
    "titolo": "Un'altra casa",
-   "da": 88.26666666666667,
-   "a": 99.4,
+   "da": 89.93333333333334,
+   "a": 97.4,
    "succede": "Altri muri, altri antenati. La Nonna si accomoda, guarda l'orologio: e' in ritardo. Spegne la lampada e aspetta",
    "camera": "larga sulla stanza, lei, poi la stessa inquadratura dell'inizio al buio",
    "luce": "lampada, poi clic: buio",
@@ -3079,7 +3079,7 @@
       "lampada"
      ],
      [
-      6.3333,
+      6.0333,
       "torcia",
       0.05
      ]
@@ -3099,8 +3099,8 @@
     "va": {
      "nonna": [
       [
-       0.1003,
-       1.7333,
+       0.0997,
+       1.4333,
        [
         0.05,
         -0.28,
@@ -3108,8 +3108,8 @@
        ]
       ],
       [
-       1.7833,
-       2.2333,
+       1.4837,
+       1.9337,
        "poltrona"
       ]
      ]
@@ -3137,7 +3137,7 @@
        "fermo"
       ],
       [
-       6.5833,
+       6.2837,
        "conserte"
       ]
      ]
@@ -3153,7 +3153,7 @@
        "scettica"
       ],
       [
-       6.3333,
+       6.0333,
        "neutra"
       ]
      ]
@@ -3165,7 +3165,7 @@
        "libero"
       ],
       [
-       1.7333,
+       1.4333,
        [
         0.2,
         0.9,
@@ -3180,7 +3180,7 @@
     },
     "riempi": [
      [
-      6.3833,
+      6.0837,
       999,
       "nonna",
       0.16
@@ -3236,8 +3236,8 @@
   },
   {
    "titolo": "Da capo",
-   "da": 99.4,
-   "a": 100.0,
+   "da": 97.4,
+   "a": 98.0,
    "succede": "Nel buio si accende una torcia su un ritratto: e' il primo fotogramma del film",
    "camera": "gli occhi di un ladro",
    "luce": "solo la torcia",
