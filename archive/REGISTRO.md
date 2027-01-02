@@ -8,6 +8,7 @@ Giulio, 28/12/2026: "mi interessa che sia flag differente da v3 per non confonde
 | The Bill of Rome 2 | `manifesto/bill_of_rome_2/` | PUBBLICATO il 28/12/2026 |
 | The Man Who Stole the Mona Lisa | `manifesto/mona_lisa/` | PUBBLICATO (detto da Giulio l'1/1/2027) |
 | Come funziona un'azienda italiana | `manifesto/azienda/` | PUBBLICATO l'1/1/2027 |
+| Nobody's Home | `manifesto/nobodys_home/` | PUBBLICATO il 2/1/2027 |
 
 ## 🟦 MOTORE UFFICIALE, V3 e precedenti (`archive/`)
 Lo stato di pubblicazione di questi non e' segnato qui: lo conferma Giulio.

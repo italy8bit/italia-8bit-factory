@@ -1,4 +1,4 @@
-// [PROPOSTA] "Nobody's Home" (Giulio, 1/1/2027): il ladro, i ferri del mestiere e i ritratti di famiglia. Niente armi vere: un piede di porco che non apre niente.
+// "Nobody's Home" (film pubblicato da Giulio il 2/1/2027): il ladro, i ferri del mestiere e i ritratti di famiglia. Niente armi vere: un piede di porco che non apre niente.
 import { Modello, box, boxR, cil, cap, ell, sfera, toro, tornio, tubo, telo, unisci, estrudi, rett } from '../forme.js';
 import { VOLTI, VESTITI, attore, faccia } from './cast.js';
 import { volto } from './compagnia.js';

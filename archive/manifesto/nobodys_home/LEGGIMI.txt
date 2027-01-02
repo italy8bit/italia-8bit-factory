@@ -1,13 +1,15 @@
 MOTORE: MANIFESTO (non V3)
-STATO: FINITO, NON PUBBLICATO (2/1/2027)
+STATO: PUBBLICATO il 2/1/2027 (detto da Giulio)
 
 ARCHIVIO: "NOBODY'S HOME" (98 s, 9:16, inglese, stile MANIFESTO: un ladro entra nella casa sbagliata e la Nonna lo aspetta con la lasagna)
-Giulio, 2/1/2027, vista la prova animata: "Render finale, thumnail e captions. Infine unisci tutto al main quando ti confermo la thumbnail".
+Giulio, 2/1/2027, vista la prova animata: "Render finale, thumnail e captions. Infine unisci tutto al main quando ti confermo la thumbnail". Poi: "Cop 2. Ottimo lavoro archivia come pubblicato. Unisci tutto nel main".
 - nobodys_home_final.mp4: video finale (copia leggera 1080p, stesso audio)
 - nobodys_home_caption.txt: titolo, caption, descrizione, hashtag, primo commento
 - nobodys_home_qa.txt: controlli su questo file
 - nobodys_home_contatto.jpg: un fotogramma ogni 0,5 s
+- nobodys_home_thumbnail.png: copertina scelta da Giulio (n.2, notte, "You're late")
 Rigenerare l'originale (circa 10 minuti):
   python3 -m manifesto.film nobodys_home        (le voci sono gia' in manifesto/voci/nobodys_home/)
   python3 -m manifesto.verifica nobodys_home --video
+  python3 -m manifesto.copertina nobodys_home_solo
 Codice: manifesto/regie/nobodys_home_regia.py, manifesto/regie/nobodys_home_copione.json, manifesto/js/elementi/ladri.js.

@@ -1,8 +1,8 @@
 # Pacchetto pubblicazione: "Nobody's Home" (2/1/2027)
 
-Video: 98 s, 1080x1920, 30 fps, inglese, loop perfetto. **MOTORE: MANIFESTO (non V3). STATO: FINITO, NON PUBBLICATO.**
+Video: 98 s, 1080x1920, 30 fps, inglese, loop perfetto. **MOTORE: MANIFESTO (non V3). STATO: PUBBLICATO il 2/1/2027 (detto da Giulio).**
 Originale a piena qualita' (non nel repo): `manifesto/clip/nobodys_home.mp4`, si rifa' con `python3 -m manifesto.film nobodys_home`.
-Testi: [PROPOSTA], aspettano l'ok di Giulio.
+Copertina: `nobodys_home_thumbnail.png` (la n.2, scelta da Giulio). Testi consegnati a Giulio il 2/1/2027, nessuna correzione chiesta.
 
 ## Instagram Reels
 He broke in at 2 a.m. She asked if he had eaten. 🍝
