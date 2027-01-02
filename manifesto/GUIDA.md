@@ -100,7 +100,7 @@ Si scrive in `"suono"` (spiegazione completa in cima a `partitura.py`). Il banco
 ## Le voci
 Serve lo studio (`bash manifesto/studio/installa.sh`, solo se si registra qualcosa di nuovo; circa 12 GB, 5 minuti). Il campione dice **chi** parla, la nota `regia` dice
 **come**: scrivere emozioni e azioni ("small voice, caught, guilty"), non aggettivi vaghi ("good, natural"). Una o due parole sole escono male: in `"detto"` si scrive
-una frase più lunga e se ne tiene un pezzo. In `giudica` contano `chiaro` (si capisce?) e `stessa` (è la stessa persona?); fra due prove buone vince la più viva.
+una frase più lunga e se ne tiene un pezzo. In `giudica` contano `chiaro` (si capisce?) e `stessa` (è la stessa persona?); fra due prove buone vince la più viva. Se una voce deve avere paura (o rabbia, o pianto): `python manifesto/studio/emozione.py <prove>` dice che emozione si sente; una frase di slancio davanti (`"detto": "Hello? Hello? Police?..."`, poi si taglia con `togli`) scalda la recitazione; `"pausa": 0.45` lascia le esitazioni, che `prepara` altrimenti accorcia a 0,18 s.
 
 ## La copertina (thumbnail) [OK di Giulio, 28/12]
 `python3 -m manifesto.copertina <nome>` legge `copertine/<nome>.json` e fa `png/copertine/<nome>.png` (1080x1920, circa 10 secondi). Un file sono sei righe (il colore lo sceglie il preset):

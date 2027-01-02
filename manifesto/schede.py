@@ -83,7 +83,7 @@ def pianta(X, w, h, mappa=(), nomi=True, dentro=()):
 
 def scheda(s, F, X, tempi, voce=()):
     I = np.zeros((H, W, 3), np.uint8); I[:] = BLU[1]; durata = s["a"] - s["da"]
-    scrivi(I, f"{s['n']}", M, 14, 34, 3, 3, glow=8); scrivi(I, s["titolo"].upper(), M + 44, 20, 24, 2, 1, glow=7); vir = lambda v: f"{v:g}".replace(".", ","); scrivi(I, f"DA {vir(s['da'])} A {vir(s['a'])} SECONDI", W - M, 26, 14, 2, 2, "d", glow=0)
+    scrivi(I, f"{s['n']}", M, 14, 34, 3, 3, glow=8); scrivi(I, s["titolo"].upper(), M + max(44, larghezza(str(s["n"]), 34) + 16), 20, 24, 2, 1, glow=7); vir = lambda v: f"{round(v, 1):g}".replace(".", ","); scrivi(I, f"DA {vir(s['da'])} A {vir(s['a'])} SECONDI", W - M, 26, 14, 2, 2, "d", glow=0)
     for i, t in enumerate(tempi):
         im = F[i][..., :3].copy(); velo(im, s.get("testi", []), t); scrivi_testi(im, s.get("testi", []), t, 30); velo(im, sottotitoli.veli(voce, s["da"] + t), s["da"] + t) if voce else None; sottotitoli.disegna(im, voce, s["da"] + t, 30); firma(im); x = M + i * 380; I[64:706, x - 1:x + 361] = BLU[4]; I[65:705, x:x + 360] = im
     y0 = 722; mw, mh = 400, H - y0 - M; I[y0 - 1:y0 + mh + 1, W - M - mw - 1:W - M + 1] = BLU[4]; I[y0:y0 + mh, W - M - mw:W - M] = pianta(X[3:], mw, mh, next((x["mappa"] for x in X if "mappa" in x), []))

@@ -637,6 +637,11 @@
     "pelle": 2,
     "calmo": true
    },
+   "chiave": [
+    0.275,
+    0.4,
+    0.88
+   ],
    "n": 1,
    "nome": "scena",
    "testi": []
@@ -648,7 +653,7 @@
    "succede": "Si e' tolto le scarpe. Minaccia la Nonna col piede di porco, in calzini, con l'alluce di fuori. Lei si alza e gli va sotto il naso",
    "camera": "scarpe e alluce raso terra, lui intero dal basso, la Nonna da dietro la sua spalla",
    "luce": "la lampada rossa",
-   "suono": "",
+   "suono": "musica furba; passi scalzi sul legno",
    "opz": {
     "luogo": "ritratti",
     "luce": "lampada",
@@ -838,16 +843,16 @@
      {
       "da": 0.0,
       "pos": [
-       -0.5,
-       0.56,
-       -0.66
+       -0.55,
+       0.57,
+       -0.7
       ],
       "guarda": [
-       -0.43,
-       0.12,
+       -0.5,
+       0.13,
        0.66
       ],
-      "fov": 42,
+      "fov": 46,
       "limiti": false,
       "mossa": "avanti",
       "quanto": 0.1
@@ -905,7 +910,7 @@
    "succede": "La lasagna atterra davanti al ladro: seduto, tovagliolo al collo, terrorizzato. La Nonna cerca il sale negli sportelli sbagliati. Poi la domanda sulla mamma",
    "camera": "dal piatto verso di lui, la Nonna di spalle, la tavolata larga col ladro piccolo, poi sempre piu' vicini",
    "luce": "la lampada sopra il tavolo, notte alla finestra",
-   "suono": "",
+   "suono": "il piatto che atterra, gli sportelli, la musica che si ferma prima di 'Five minutes'; poi solo un filo di tenerezza",
    "opz": {
     "luogo": "cucina",
     "luce": "sera",
@@ -1334,7 +1339,7 @@
    "succede": "Torri di piatti vuoti. Senza maschera, distrutto, il ladro implora. La Nonna capisce che ha altre bocche da sfamare",
    "camera": "larga fra le torri di piatti, lui che prega, lei dal basso con la teglia",
    "luce": "come prima, piu' notte",
-   "suono": "",
+   "suono": "tarantella, che si taglia di colpo sul suo 'Please'",
    "opz": {
     "luogo": "cucina",
     "luce": "sera",
@@ -1584,7 +1589,7 @@
    "succede": "Il ladro chiama la polizia da sotto il tavolo. Dietro la tovaglia passano le pantofole della Nonna",
    "camera": "ad altezza di pavimento, poi il viso",
    "luce": "buio, solo il telefono sul viso",
-   "suono": "",
+   "suono": "musica tesa, piano; la pentola che bolle",
    "opz": {
     "luogo": "cucina",
     "luce": "sera",
@@ -1734,7 +1739,7 @@
    "succede": "Bruna in macchina, di turno, non si scompone",
    "camera": "Bruna dal parabrezza",
    "luce": "il cruscotto e i lampioni che passano",
-   "suono": "",
+   "suono": "il motore; la voce di Bruna dal vivo",
    "opz": {
     "luogo": "auto",
     "luce": "notte",
@@ -1806,7 +1811,7 @@
    "succede": "Le pantofole si fermano proprio dietro di lui. E la Nonna e' gia' li' sotto, col tiramisu'",
    "camera": "gli occhi del ladro, le pantofole, tutti e due",
    "luce": "buio, solo il telefono",
-   "suono": "",
+   "suono": "musica tesa; orchestra sulla parola tiramisu'; silenzio quando lei spunta",
    "opz": {
     "luogo": "cucina",
     "luce": "sera",
@@ -1837,13 +1842,12 @@
      "nonna2": {
       "attore": "nonna",
       "voce": "nessuno",
-      "dove": [
-       0.52,
-       0.66,
-       -44,
-       0,
-       -0.6
-      ]
+      "dove": {
+       "x": 0.52,
+       "z": 0.66,
+       "gira": -44,
+       "y": -0.6
+      }
      }
     },
     "cose": [
@@ -2032,7 +2036,7 @@
    "succede": "Bruna ha sentito la parola tiramisu'. Ci pensa. Poi vuole l'indirizzo",
    "camera": "un solo piano che stringe piano sul viso",
    "luce": "cruscotto e lampioni",
-   "suono": "",
+   "suono": "silenzio, motore, un gulp",
    "opz": {
     "luogo": "auto",
     "luce": "notte",
@@ -2113,7 +2117,7 @@
    "succede": "La Nonna cucina tranquilla. La porta salta, Bruna entra da eroina. La Nonna non si gira nemmeno: 'Shoes'",
    "camera": "la Nonna ai fornelli, Bruna dal basso, la Nonna di spalle, Bruna che guarda i suoi stivali",
    "luce": "la cucina di notte",
-   "suono": "",
+   "suono": "sirena lontana, musica di fuga, la porta che salta; poi silenzio prima di 'Shoes'",
    "opz": {
     "luogo": "cucina",
     "luce": "sera",
@@ -2344,7 +2348,7 @@
    "succede": "Accanto agli scarponi del ladro atterrano gli stivali della vigilessa",
    "camera": "raso terra, la stessa della scena 2",
    "luce": "la lampada rossa",
-   "suono": "",
+   "suono": "un solo tonfo: gli stivali",
    "opz": {
     "luogo": "ritratti",
     "luce": "lampada",
@@ -2409,16 +2413,16 @@
      {
       "da": 0.0,
       "pos": [
-       -0.47,
-       0.6,
-       -0.66
+       -0.48,
+       0.63,
+       -0.76
       ],
       "guarda": [
-       -0.22,
+       -0.255,
        0.17,
        0.62
       ],
-      "fov": 45,
+      "fov": 50,
       "limiti": false,
       "mossa": "avanti",
       "quanto": 0.08
@@ -2438,7 +2442,7 @@
    "succede": "Ladro e vigilessa dormono sul divano, pieni. Entrano i padroni di casa: loro non hanno nessuna nonna. Sulla poltrona c'e' un cuscino con lo scialle e un gomitolo. Spariti il sacco, i quadri e l'auto della polizia",
    "camera": "larga sul divano, il padrone con la valigia, la poltrona di spalle, la camera gira e scopre il cuscino, larga sui muri vuoti",
    "luce": "sole del mattino",
-   "suono": "",
+   "suono": "russano; chiavi nella porta; silenzio prima di 'We don't have a grandmother'; trombone sulla finta Nonna",
    "opz": {
     "luogo": "soggiorno",
     "luce": "giorno",
@@ -2929,6 +2933,11 @@
     "pelle": 2,
     "calmo": true
    },
+   "chiave": [
+    0.08,
+    0.245,
+    0.675
+   ],
    "n": 11,
    "nome": "scena",
    "testi": []
@@ -2940,7 +2949,7 @@
    "succede": "La Nonna guida l'auto della polizia col cappello di Bruna, il sacco accanto con la cintura allacciata. Ci dice il suo mestiere",
    "camera": "la macchina di fronte, poi lei, poi gli occhiolini",
    "luce": "alba rossa",
-   "suono": "",
+   "suono": "dolce vita, motore",
    "opz": {
     "luogo": "auto",
     "luce": "tramonto",
@@ -3070,7 +3079,7 @@
    "succede": "Altri muri, altri antenati. La Nonna si accomoda, guarda l'orologio: e' in ritardo. Spegne la lampada e aspetta",
    "camera": "larga sulla stanza, lei, poi la stessa inquadratura dell'inizio al buio",
    "luce": "lampada, poi clic: buio",
-   "suono": "",
+   "suono": "il tema del mistero torna; l'interruttore: clic",
    "opz": {
     "luogo": "ritratti",
     "luce": [
@@ -3241,7 +3250,7 @@
    "succede": "Nel buio si accende una torcia su un ritratto: e' il primo fotogramma del film",
    "camera": "gli occhi di un ladro",
    "luce": "solo la torcia",
-   "suono": "",
+   "suono": "il clic della torcia: il film ricomincia",
    "opz": {
     "luogo": "ritratti",
     "luce": "torcia",
