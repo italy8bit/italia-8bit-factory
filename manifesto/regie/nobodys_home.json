@@ -1,6 +1,6 @@
 {
  "titolo": "Nobody's Home",
- "stato": "Dialogo e finale APPROVATI (Giulio, 1/1/2027: \"Procedi\", alla domanda se andasse bene il dialogo con la Nonna che si rivela la vera ladra). Primo provino sentito da Giulio l'1/1/2027: la voce del ladro non gli piaceva, la battuta 4 diventa \"This is a carpet. Take off your shoes.\", poi \"Sistema voci e procedi con regia\". Nuova voce del ladro (voci/ladro.flac), nuova battuta 4 e regia di tutte le 14 scene: IN REVISIONE. Da approvare anche l'urlo 02b e il cartello \"2 HOURS LATER\"",
+ "stato": "Dialogo e finale APPROVATI (Giulio, 1/1/2027: \"Procedi\", alla domanda se andasse bene il dialogo con la Nonna che si rivela la vera ladra). Primo provino sentito da Giulio l'1/1/2027: la voce del ladro non gli piaceva, la battuta 4 diventa \"This is a carpet. Take off your shoes.\", poi \"Sistema voci e procedi con regia\". Nuova voce del ladro (voci/ladro.flac), battuta 4 e schede di regia: Giulio ha risposto \"Procedo\" (2/1/2027). Prova animata IN REVISIONE",
  "lingua": "en",
  "scene_js": "regista",
  "durata": 98,
@@ -369,13 +369,13 @@
         "dolce"
        ]
       ],
-      "spenta": 3.8667,
+      "spenta": 3.8333,
       "mano": [
        0,
-       3.8667
+       3.8333
       ],
       "terra": {
-       "da": 3.8667,
+       "da": 3.8333,
        "a": 5.6,
        "pos": [
         -0.05,
@@ -402,7 +402,7 @@
       "dove": "poltrona",
       "opzioni": {
        "sbatte": {
-        "fino": 3.8667,
+        "fino": 3.8333,
         "quando": [
          2.3867
         ]
@@ -413,7 +413,7 @@
     "presenti": {
      "ladro": [
       [
-       3.8667,
+       3.8133,
        99
       ]
      ]
@@ -444,7 +444,7 @@
       "x": -0.95,
       "y": 0,
       "z": 1.0,
-      "da": 3.8667
+      "da": 3.8133
      }
     ],
     "azioni": {
@@ -609,7 +609,7 @@
         "fov": 36
        },
        {
-        "t": 3.8667,
+        "t": 3.8333,
         "pos": [
          0.05,
          1.44,
@@ -627,7 +627,7 @@
       "limiti": false
      },
      {
-      "da": 3.8667,
+      "da": 3.8333,
       "piano": "primo",
       "chi": "ladro",
       "lato": 10,

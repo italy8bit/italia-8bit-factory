@@ -24,13 +24,13 @@ CLIC = T("30>+0.75"); TORCIA = Ora(round(FINE - .6, 4))      # la Nonna spegne l
 via = lambda t, p, g, f: dict(t=t, pos=p, guarda=g, fov=f)
 ladro = lambda v="ladroTavola", a="ladro2", **k: dict(attore=a, vestito=v, voce="ladro") | k      # senza maschera; a="ladro" = con la mascherina
 # ---------------------------------------------------------------- 1, il gancio: la camera sono gli occhi del ladro
-h, late, urlo, luce, rob = T("01:home"), T("02"), T("02b"), T("03-0.35"), T("03:robbery"); Q = -.80, 1.36
+h, late, urlo, luce, rob = T("01:home"), T("02"), round(T("02b") - 1 / 30, 4), T("03-0.35"), T("03:robbery"); Q = -.80, 1.36
 mira = [[0, *Q], [max(.1, h - .75), *Q], [h - .05, .05, 1.33, "dolce"], [h + .15, .05, 1.33], [h + .55, 1.15, 1.5, "dolce"], [late - .75, 1.2, 1.5], [late - .4, .05, 1.34, "dolce"]]
 torcia = dict(da=[.24, 1.40, .92], mira=mira, spenta=urlo, mano=[0, urlo], terra=dict(da=urlo, a=luce, pos=[-.05, .12, .05], guarda=[-.25, 1.5, .72]))
 occhi0 = [-.10, 1.60, 1.95], [-.52, 1.38, -1.35], 37
 hook = dict(luogo="ritratti", luce=[[0, "torcia"], [luce, "lampada", .05]], set=dict(torcia=torcia),
- chi=dict(ladro=dict(dove=[-.25, .72, 178]), nonna=dict(dove="poltrona", opzioni=dict(sbatte=dict(fino=urlo, quando=[late - .28])))), presenti=dict(ladro=[[urlo, 99]]),
- tiene=dict(ladro=[["D", "piedePorco", T("03:is"), 99]]), cose=[dict(e="impronte", o=dict(n=7), x=-.25, y=0, z=.78, da=luce), dict(e="saccoLadro", x=-.95, y=0, z=1.0, da=urlo)],
+ chi=dict(ladro=dict(dove=[-.25, .72, 178]), nonna=dict(dove="poltrona", opzioni=dict(sbatte=dict(fino=urlo, quando=[late - .28])))), presenti=dict(ladro=[[urlo - .02, 99]]),
+ tiene=dict(ladro=[["D", "piedePorco", T("03:is"), 99]]), cose=[dict(e="impronte", o=dict(n=7), x=-.25, y=0, z=.78, da=luce), dict(e="saccoLadro", x=-.95, y=0, z=1.0, da=urlo - .02)],
  azioni=dict(ladro=[[DIETRO, "paura"], ["03:is", "regge", dict(y=1.55, x=.34, z=.22)], ["04:off", "fermo"]], nonna=[[DIETRO, "conserte"]]),
  facce=dict(nonna=[[DIETRO, "neutra"], [late - .3, "scettica"]], ladro=[[DIETRO, "scandalizzata"], [luce, "spaventata"], ["03:is", "arrabbiata"], ["04:carpet", "sorpresa"], ["04:off", "colpevole"]]), guarda=dict(nonna=[[DIETRO, "noi"], [late - .25, "ladro"]], ladro=[[DIETRO, "nonna"], ["04:off", [-.25, 0, .2]]]),
  inquadra=[dict(da=0, via=[via(0, *occhi0), via(max(.1, h - .75), [-.08, 1.60, 1.95], [-.48, 1.38, -1.35], 37), via(h, [0, 1.60, 1.95], [.04, 1.37, -1.35], 37), via(h + .65, [.06, 1.60, 1.92], [.50, 1.40, -1.35], 37), via(late - .35, [.04, 1.56, 1.80], [.05, 1.33, -1.35], 36), via(urlo, [.05, 1.44, 1.05], [.05, 1.30, -1.35], 34)], trema=.006, limiti=False),
